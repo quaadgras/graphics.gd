@@ -27,7 +27,7 @@ func (instance *instanceImplementation) cacheInterface(iface gdclass.Pointer) {}
 var nextInstanceID atomic.Uintptr
 
 func instanceID(instance *instanceImplementation, data reflect.Value) gdextension.ExtensionInstanceID {
-	return gdextension.ExtensionInstanceID(nextInstanceID.Add(1))
+	return gdextension.ExtensionInstanceID(nextInstanceID.Add(2)) // even: see gdunsafe.InstanceID
 }
 
 func repinInstance(instance *instanceImplementation) {}

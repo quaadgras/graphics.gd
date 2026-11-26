@@ -88,4 +88,29 @@ static void gdu_resident_variant_call(void *v) {
 }
 static void *gdu_resident_variant_call_addr(void) { return (void *)&gdu_resident_variant_call; }
 
+// Virtual calls and notifications. The engine makes them far more often
+// than any other callback, so three things are done for them here.
+//
+// gdu_virtual_entry, when Go has set it, is a function that enters Go for a
+// virtual call without the cost of a callback through cgo, and falls back
+// to gd_stock_instance_virtual_call (whose address Go gives it) whenever
+// that is not safe. The notifications that are sent to every processing
+// node every frame (16, 17, 25 and 26: the process and physics-process
+// ticks and their internal forms) are dropped until Go says that a class
+// wants them. And the calls a callback buffered are made as it returns.
+static void *gdu_stock_virtual_entry(void) { return (void *)&gd_stock_instance_virtual_call; }
+static void gdu_set_virtual_entry(void *entry) { gdu_virtual_entry = entry; }
+static void *gdu_get_virtual_entry(void) { return gdu_virtual_entry; }
+static void gdu_set_frame_notifications(bool wanted) { gdu_frame_notifications = wanted; }
+
+// gdu_object_set_instance_id is gd_object_set_instance for an extension
+// that keeps its own instance ids: the id is also recorded as the object's
+// binding, with no callbacks, which is how the instance of an object is
+// found again (gd_object_get_binding).
+static GDExtensionInstanceBindingCallbacks gdu_no_binding_callbacks;
+static void gdu_object_set_instance_id(gd_object object, gd_string_name class_name, gd_instance_id instance) {
+    gde_object_set_instance((GDExtensionObjectPtr)object.opaque, (GDExtensionConstStringNamePtr)&class_name, (GDExtensionClassInstancePtr)instance);
+    gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)instance, &gdu_no_binding_callbacks);
+}
+
 #endif // GD_GO_H

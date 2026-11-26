@@ -610,56 +610,172 @@ func gd_callable_get_id(callable [2]uint64) word {
 	return word(gdextension.Host.Callables.Lookup(gdextension.Callable(callable)))
 }
 
-// Extension classes: not here yet.
+// Extension classes. The table's lists and registrations are this package's
+// own, and its callbacks are answered by the [Extension].
 
-func gd_property_list_new(capacity int64) word { missing("NewPropertyList"); return 0 }
+func gd_property_list_new(capacity int64) word {
+	return word(gdextension.Host.ClassDB.PropertyList.Make(int(capacity)))
+}
 func gd_property_list_push(list word, vtype uint32, name, class_name word, hint uint32, hint_string word, usage, meta uint32) {
-	missing("PropertyList.Push")
+	gdextension.Host.ClassDB.PropertyList.Push(gdextension.PropertyList(list), xType(vtype), xName(name), xName(class_name), hint, xString(hint_string), usage, gdextension.ArgumentMetadata(meta))
 }
-func gd_property_list_free(list word)             { missing("PropertyList.Free") }
-func gd_property_info_type(info word) uint32      { missing("Property"); return 0 }
-func gd_property_info_name(info word) word        { missing("Property"); return 0 }
-func gd_property_info_class_name(info word) word  { missing("Property"); return 0 }
-func gd_property_info_hint(info word) uint32      { missing("Property"); return 0 }
-func gd_property_info_hint_string(info word) word { missing("Property"); return 0 }
-func gd_property_info_usage(info word) uint32     { missing("Property"); return 0 }
+func gd_property_list_free(list word) {
+	gdextension.Host.ClassDB.PropertyList.Free(gdextension.PropertyList(list))
+}
+func gd_property_info_type(info word) uint32 {
+	return uint32(gdextension.Host.ClassDB.PropertyList.Info.Type(gdextension.PropertyList(info)))
+}
+
+// The table answers with where a name is kept, not with the name.
+func gd_property_info_name(info word) word {
+	return PointerTo[StringName](gdextension.Host.ClassDB.PropertyList.Info.Name(gdextension.PropertyList(info))[0]).Get().raw
+}
+func gd_property_info_class_name(info word) word {
+	return PointerTo[StringName](gdextension.Host.ClassDB.PropertyList.Info.ClassName(gdextension.PropertyList(info))[0]).Get().raw
+}
+func gd_property_info_hint(info word) uint32 {
+	return gdextension.Host.ClassDB.PropertyList.Info.Hint(gdextension.PropertyList(info))
+}
+func gd_property_info_hint_string(info word) word {
+	return PointerTo[StringName](gdextension.Host.ClassDB.PropertyList.Info.HinString(gdextension.PropertyList(info))[0]).Get().raw
+}
+func gd_property_info_usage(info word) uint32 {
+	return gdextension.Host.ClassDB.PropertyList.Info.Usage(gdextension.PropertyList(info))
+}
 func gd_property_info_set(info word, vtype uint32, name, class_name word, hint uint32, hint_string word, usage uint32) {
-	missing("Property")
+	missing("changing a property as it is validated")
 }
-func gd_method_list_new(capacity int64) word { missing("NewMethodList"); return 0 }
+func gd_method_list_new(capacity int64) word {
+	return word(gdextension.Host.ClassDB.MethodList.Make(int(capacity)))
+}
 func gd_method_list_push(list, name, function word, flags uint32, result, arguments word, default_count int64, defaults Pointer) {
-	missing("MethodList.Push")
+	// the table takes the default arguments from this program's memory.
+	values := make([]Variant, default_count)
+	if default_count > 0 {
+		defaults.Read(unsafe.Pointer(unsafe.SliceData(values)), unsafe.Sizeof(Variant{})*uintptr(default_count))
+	}
+	gdextension.Host.ClassDB.MethodList.Push(gdextension.MethodList(list), xName(name), gdextension.FunctionID(function), gdextension.MethodFlags(flags),
+		gdextension.PropertyList(result), gdextension.PropertyList(arguments), int(default_count), xVariants(values))
 }
-func gd_method_list_free(list word) { missing("MethodList.Free") }
+func gd_method_list_free(list word) {
+	gdextension.Host.ClassDB.MethodList.Free(gdextension.MethodList(list))
+}
 func gd_class_register(name, parent, id word, is_virtual, is_abstract, is_exposed, is_runtime bool, icon_path word) {
-	missing("RegisterClass")
+	gdextension.Host.ClassDB.Register.Class(xName(name), xName(parent), gdextension.ExtensionClassID(id), is_virtual, is_abstract, is_exposed, is_runtime, xString(icon_path))
 }
-func gd_class_unregister(name word)                      { missing("Class.Unregister") }
-func gd_class_register_methods(class_name, methods word) { missing("Class.RegisterMethods") }
+func gd_class_unregister(name word) { gdextension.Host.ClassDB.Register.Removal(xName(name)) }
+func gd_class_register_methods(class_name, methods word) {
+	gdextension.Host.ClassDB.Register.Methods(xName(class_name), gdextension.MethodList(methods))
+}
 func gd_class_register_virtual(class_name, method word, flags uint32, result, arguments word) {
 	missing("Class.RegisterVirtual")
 }
 func gd_class_register_constant(class_name, enum_name, constant word, value int64, bitfield bool) {
-	missing("Class.RegisterConstant")
+	gdextension.Host.ClassDB.Register.Constant(xName(class_name), xName(enum_name), xName(constant), value, bitfield)
 }
 func gd_class_register_property(class_name, property, setter, getter word) {
-	missing("Class.RegisterProperty")
+	gdextension.Host.ClassDB.Register.Property(xName(class_name), gdextension.PropertyList(property), xName(setter), xName(getter))
 }
 func gd_class_register_property_indexed(class_name, property, setter, getter word, index int64) {
-	missing("Class.RegisterPropertyIndexed")
+	gdextension.Host.ClassDB.Register.PropertyIndexed(xName(class_name), gdextension.PropertyList(property), xName(setter), xName(getter), int(index))
 }
 func gd_class_register_property_group(class_name, group, prefix word) {
-	missing("Class.RegisterPropertyGroup")
+	gdextension.Host.ClassDB.Register.PropertyGroup(xName(class_name), xString(group), xString(prefix))
 }
 func gd_class_register_property_subgroup(class_name, subgroup, prefix word) {
-	missing("Class.RegisterPropertySubgroup")
+	gdextension.Host.ClassDB.Register.PropertySubgroup(xName(class_name), xString(subgroup), xString(prefix))
 }
-func gd_class_register_signal(class_name, signal, arguments word) { missing("Class.RegisterSignal") }
-func gd_object_set_instance(object, class_name, instance word)    { missing("Object.SetInstance") }
-func gd_object_set_binding(object, binding word)                  { missing("Object.SetBinding") }
-func gd_object_get_binding(object word, create bool) word         { missing("Object.Binding"); return 0 }
-func gd_object_free_binding(object word)                          { missing("Object.FreeBinding") }
-func gd_script_instance_new(instance word) word                   { missing("NewScriptInstance"); return 0 }
+func gd_class_register_signal(class_name, signal, arguments word) {
+	gdextension.Host.ClassDB.Register.Signal(xName(class_name), xName(signal), gdextension.PropertyList(arguments))
+}
+func gd_object_set_instance(object, class_name, instance word) { missing("Object.SetInstance") }
+func gd_object_set_instance_id(object, class_name, instance word) {
+	gdextension.Host.Objects.Extension.Setup(xObject(object), xName(class_name), gdextension.ExtensionInstanceID(instance))
+}
+func gd_object_set_binding(object, binding word) { missing("Object.SetBinding") }
+func gd_object_get_binding(object word, create bool) word {
+	return word(gdextension.Host.Objects.Extension.Fetch(xObject(object)))
+}
+func gd_object_free_binding(object word) { gdextension.Host.Objects.Extension.Close(xObject(object)) }
+
+func init() {
+	gdextension.On.Extension = gdextension.CallbacksForExtension{
+		Binding: gdextension.CallbacksForExtensionBinding{
+			Created: func(instance gdextension.ExtensionInstanceID) gdextension.ExtensionBindingID { return 0 },
+			Removed: func(instance gdextension.ExtensionInstanceID, binding gdextension.ExtensionBindingID) {},
+			Reference: func(instance gdextension.ExtensionInstanceID, increment bool) bool {
+				return false
+			},
+		},
+		Instance: gdextension.CallbacksForExtensionInstance{
+			Set: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, value gdextension.Variant) bool {
+				return extension.InstanceSet(InstanceID(instance), StringName{raw: word(field[0])}, Variant(value))
+			},
+			Get: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, result gdextension.Returns[gdextension.Variant]) bool {
+				v, ok := extension.InstanceGet(InstanceID(instance), StringName{raw: word(field[0])})
+				if ok {
+					MutablePointerTo[Variant](result).Set(v)
+				}
+				return ok
+			},
+			PropertyList: func(instance gdextension.ExtensionInstanceID) gdextension.PropertyList {
+				return gdextension.PropertyList(extension.InstancePropertyList(InstanceID(instance)).raw)
+			},
+			PropertyHasDefault: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName) bool {
+				return extension.InstanceHasDefault(InstanceID(instance), StringName{raw: word(field[0])})
+			},
+			PropertyGetDefault: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, result gdextension.Returns[gdextension.Variant]) bool {
+				v, ok := extension.InstanceGetDefault(InstanceID(instance), StringName{raw: word(field[0])})
+				if ok {
+					MutablePointerTo[Variant](result).Set(v)
+				}
+				return ok
+			},
+			PropertyValidation: func(instance gdextension.ExtensionInstanceID, list gdextension.PropertyList) bool {
+				property := propertyInfo(word(list))
+				return extension.InstanceValidateProperty(InstanceID(instance), &property)
+			},
+			Notification: func(instance gdextension.ExtensionInstanceID, what int32, reverse bool) {
+				extension.InstanceNotification(InstanceID(instance), what, reverse)
+			},
+			Stringify: func(instance gdextension.ExtensionInstanceID) gdextension.String {
+				return xString(extension.InstanceString(InstanceID(instance)).raw)
+			},
+			Reference: func(instance gdextension.ExtensionInstanceID, increment bool) bool {
+				extension.InstanceReference(InstanceID(instance), increment)
+				return true
+			},
+			RID: func(instance gdextension.ExtensionInstanceID, rid gdextension.Returns[uint64]) {
+				MutablePointerTo[uint64](rid).Set(0)
+			},
+			CheckedCall: func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[any], args gdextension.Accepts[any]) {
+				extension.PointerCall(InstanceID(instance), FunctionID(fn), PointerTo[Pointer](args), MutablePointer(result))
+			},
+			Called: func(instance gdextension.ExtensionInstanceID, callData gdextension.Pointer, result gdextension.Returns[any], args gdextension.Accepts[any]) {
+				extension.VirtualCall(InstanceID(instance), FunctionID(callData), PointerTo[Pointer](args), MutablePointer(result))
+			},
+			DynamicCall: func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[gdextension.Variant], arg_count int, args gdextension.Accepts[gdextension.Variant], call_err gdextension.Returns[gdextension.CallError]) {
+				v, err := extension.DynamicCall(InstanceID(instance), FunctionID(fn), Variants{first: PointerTo[PointerTo[Variant]](args), count: arg_count})
+				MutablePointerTo[Variant](result).Set(v)
+				MutablePointerTo[Error](call_err).Set(err)
+			},
+			Free: func(instance gdextension.ExtensionInstanceID) { extension.InstanceFree(InstanceID(instance)) },
+		},
+		Class: gdextension.CallbacksForExtensionClass{
+			Create: func(class gdextension.ExtensionClassID, notify_postinitialize bool) gdextension.Object {
+				return xObject(extension.ClassCreate(ClassID(class), notify_postinitialize).raw)
+			},
+			Method: func(class gdextension.ExtensionClassID, method gdextension.StringName, hash uint32) gdextension.FunctionID {
+				return 0
+			},
+			Caller: func(class gdextension.ExtensionClassID, method gdextension.StringName, hash uint32) uintptr {
+				return uintptr(extension.ClassVirtual(ClassID(class), StringName{raw: word(method[0])}, hash))
+			},
+		},
+	}
+}
+
+func gd_script_instance_new(instance word) word { missing("NewScriptInstance"); return 0 }
 func gd_script_placeholder_new(language, script, owner word) word {
 	missing("NewPlaceholder")
 	return 0

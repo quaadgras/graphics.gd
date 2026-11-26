@@ -15,6 +15,8 @@ import "C"
 import (
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+
 	"graphics.gd/internal/fastcb"
 	"graphics.gd/internal/pclntab"
 )
@@ -28,7 +30,7 @@ type iterArgs struct {
 }
 
 // StickyFastPathArmed reports whether the sticky fast path is armed.
-func StickyFastPathArmed() bool { return C.gd_sticky_call_virtual != nil }
+func StickyFastPathArmed() bool { return gdunsafe.VirtualEntry() != nil }
 
 // SetFrameActiveForTest toggles the frame-active gate. Test-only: lets a test
 // exercise the fast-path dispatch for a NON-allocating virtual without driving
@@ -80,3 +82,7 @@ func IterationHoldingP(obj, method, shape uintptr) bool {
 	C.gd_frame_active = 0
 	return a.result != 0
 }
+
+// setLegacyVirtualEntry sets the entry for classes that were registered by
+// the previous implementation, which a reloading host's guests still are.
+func setLegacyVirtualEntry(entry unsafe.Pointer) { C.gd_sticky_call_virtual = entry }

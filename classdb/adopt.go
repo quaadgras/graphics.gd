@@ -3,6 +3,9 @@ package classdb
 import (
 	"reflect"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
+
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdextension"
@@ -22,7 +25,7 @@ func init() {
 // so they keep dispatching into live Go code. The Go-side state of the
 // adopted instance starts from the class's zero value.
 func adoptForReload(class gdextension.ExtensionClassID, raw gdextension.Object) gdextension.ExtensionInstanceID {
-	impl := classes.Get(class)
+	impl := classes.Get(class >> 1) // the engine has twice where the class is
 	if impl == nil {
 		return 0
 	}
@@ -31,7 +34,7 @@ func adoptForReload(class gdextension.ExtensionClassID, raw gdextension.Object) 
 	gdreference.PinObject(super, raw)
 	instance := impl.reloadInstance(value, super)
 	id := instances.New(instance, value)
-	gdextension.Host.Objects.Extension.Setup(raw, pointers.Get(impl.Name), id)
+	gdcast.Object(raw).SetInstanceID(gdcast.Class(pointers.Get(impl.Name)), gdunsafe.InstanceID(id))
 	instance.carrySignals()
 	if keepalive := compile_keepalive_for_class(reflect.PointerTo(impl.Type)); keepalive != nil {
 		roots.Insert(value, keepalive)

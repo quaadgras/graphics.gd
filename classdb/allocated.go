@@ -6,6 +6,8 @@ import (
 	"strings"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+
 	"graphics.gd/internal/gdextension"
 )
 
@@ -36,8 +38,8 @@ func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdextension.Point
 		if pointersIn(elem) {
 			panic(fmt.Sprintf("classdb: %s.%s: Engine.Allocated[%s] can hold a Go pointer, which the collector would not see", rtype, field.Name, elem))
 		}
-		addr := gdextension.Host.Memory.Malloc(int(elem.Size()))
-		gdextension.Host.Memory.Clear(addr, int(elem.Size()))
+		addr := gdextension.Pointer(gdunsafe.Alloc(uintptr(int(elem.Size())), false))
+		gdunsafe.MutablePointer(addr).Clear(uintptr(int(elem.Size())))
 		*(*unsafe.Pointer)(unsafe.Add(base, field.Offset)) = unsafe.Pointer(uintptr(addr))
 		allocs = append(allocs, addr)
 	}

@@ -4,6 +4,8 @@ import (
 	"reflect"
 	"strings"
 
+	"graphics.gd/gdunsafe"
+
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdextension"
@@ -51,7 +53,7 @@ func (t *instanceTable) Del(id gdextension.ExtensionInstanceID) {
 	if impl, ok := t.table.Lookup(id); ok && impl != nil {
 		impl.pinner.Unpin()
 		for _, addr := range impl.engineMemory {
-			gdextension.Host.Memory.Free(addr)
+			gdunsafe.MutablePointer(addr).Free(false)
 		}
 		impl.engineMemory = nil
 	}

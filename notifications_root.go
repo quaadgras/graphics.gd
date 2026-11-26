@@ -4,6 +4,7 @@ package gd
 import "C"
 
 import (
+	"graphics.gd/gdunsafe"
 	"graphics.gd/internal/notifyfilter"
 )
 
@@ -15,6 +16,7 @@ import (
 func init() {
 	notifyfilter.Disable = func() {
 		C.gd_go_handles_notifications = true
+		gdunsafe.SetFrameNotifications(true)
 	}
 	if notifyfilter.Wanted() {
 		notifyfilter.Disable()

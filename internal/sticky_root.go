@@ -8,6 +8,8 @@ import "C"
 import (
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+
 	"graphics.gd/internal/sticky"
 )
 
@@ -32,11 +34,12 @@ import (
 func init() {
 	if addr := sticky.EntryAddr(); addr != 0 {
 		C.gd_sticky_call_virtual = unsafe.Pointer(addr)
+		gdunsafe.SetVirtualEntry(unsafe.Pointer(addr))
 	}
 }
 
 // ArmDiagnostics reports (EntryAddr from sticky, the C global as Go sees
 // it) so a test can localise whether arming took. Debug helper.
 func ArmDiagnostics() (entryAddr, cGlobal uintptr) {
-	return sticky.EntryAddr(), uintptr(C.gd_sticky_call_virtual)
+	return sticky.EntryAddr(), uintptr(gdunsafe.VirtualEntry())
 }

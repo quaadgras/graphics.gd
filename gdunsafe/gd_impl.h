@@ -265,6 +265,23 @@ static const uint8_t gd_shape_aligns[16] = { 1, 1, 2, 4, 8, 4, 4, 8, 4, 8, 4, 4,
 #define GD_STAGE_SIZE 1024 // 15 arguments of at most 64 bytes each always fit
 #endif
 
+// What a build can add around the callbacks that are made most often. Each
+// is defined before this file is included, or is nothing.
+//
+// GD_AFTER_CALLBACK() runs when a virtual call or a notification returns.
+// GD_SKIP_NOTIFICATION(what) is true for a notification not worth delivering.
+// GD_VIRTUAL_CALL(instance, name, function, args, result) makes a virtual
+// call, in place of gd_stock_instance_virtual_call with the same arguments.
+#ifndef GD_AFTER_CALLBACK
+#define GD_AFTER_CALLBACK() ((void)0)
+#endif
+#ifndef GD_SKIP_NOTIFICATION
+#define GD_SKIP_NOTIFICATION(what) 0
+#endif
+#ifndef GD_VIRTUAL_CALL
+#define GD_VIRTUAL_CALL(instance, name, function, args, result) gd_stock_instance_virtual_call(instance, name, function, args, result)
+#endif
+
 // Staged call frames. The arguments of a call arrive packed in the caller's
 // memory, and the engine binds its const-reference parameters straight to
 // wherever they are. For a caller whose stack can move while the engine
@@ -1474,7 +1491,9 @@ static GDExtensionBool gd_trampoline_instance_property_validation(GDExtensionCla
     return GD_ON(instance_property_validation)((gd_instance_id)p_instance, gd_plist_wrap(&one, p_property));
 }
 static void gd_trampoline_instance_notification(GDExtensionClassInstancePtr p_instance, int32_t p_what, GDExtensionBool p_reversed) {
+    if (GD_SKIP_NOTIFICATION(p_what)) return;
     GD_ON(instance_notification)((gd_instance_id)p_instance, p_what, p_reversed);
+    GD_AFTER_CALLBACK();
 }
 static void gd_trampoline_instance_to_string(GDExtensionClassInstancePtr p_instance, GDExtensionBool *r_is_valid, GDExtensionStringPtr r_out) {
     gd_string s = GD_ON(instance_to_string)((gd_instance_id)p_instance);
@@ -1501,8 +1520,13 @@ static GDExtensionClassInstancePtr gd_trampoline_class_recreate(void *p_class_us
 static void *gd_trampoline_class_virtual(void *p_class_userdata, GDExtensionConstStringNamePtr p_name, uint32_t p_hash) {
     return (void *)GD_ON(class_virtual)((gd_class_id)p_class_userdata, *(const gd_string_name *)p_name, p_hash);
 }
-static void gd_trampoline_instance_virtual_call(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, void *p_virtual_call_userdata, const GDExtensionConstTypePtr *p_args, GDExtensionTypePtr r_ret) {
+// The stock way a virtual call reaches the extension.
+static void gd_stock_instance_virtual_call(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, void *p_virtual_call_userdata, const GDExtensionConstTypePtr *p_args, GDExtensionTypePtr r_ret) {
     GD_ON(instance_virtual_call)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_function_id)p_virtual_call_userdata, (const void *const *)p_args, r_ret);
+}
+static void gd_trampoline_instance_virtual_call(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, void *p_virtual_call_userdata, const GDExtensionConstTypePtr *p_args, GDExtensionTypePtr r_ret) {
+    GD_VIRTUAL_CALL(p_instance, p_name, p_virtual_call_userdata, p_args, r_ret);
+    GD_AFTER_CALLBACK();
 }
 
 GD_API void gd_class_register(gd_string_name name, gd_string_name parent, gd_class_id id, bool is_virtual, bool is_abstract, bool is_exposed, bool is_runtime, gd_string icon_path) {

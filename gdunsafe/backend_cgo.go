@@ -29,6 +29,18 @@ static bool gdc_on_script_set_fallback(gd_instance_id instance, gd_string_name p
 #define go_gd_on_instance_set gdc_on_instance_set
 #define go_gd_on_script_set_fallback gdc_on_script_set_fallback
 
+// What the Go runtime adds around the callbacks made most often (see the
+// top of gd_impl.h, and gd_go.h for what these are).
+extern void gd_legacy_ring_drain(void);
+static void *gdu_virtual_entry;
+static bool gdu_frame_notifications;
+#define GD_AFTER_CALLBACK() gd_legacy_ring_drain()
+#define GD_SKIP_NOTIFICATION(what) (!gdu_frame_notifications && ((what) == 16 || (what) == 17 || (what) == 25 || (what) == 26))
+#define GD_VIRTUAL_CALL(instance, name, function, args, result) do { \
+    if (gdu_virtual_entry) ((void (*)(GDExtensionClassInstancePtr, GDExtensionConstStringNamePtr, void *, const GDExtensionConstTypePtr *, GDExtensionTypePtr))gdu_virtual_entry)(instance, name, function, args, result); \
+    else gd_stock_instance_virtual_call(instance, name, function, args, result); \
+} while (0)
+
 #include "gd_impl.h"
 #include "gd_cgo.h"
 #include "gd_go.h"
@@ -1085,3 +1097,29 @@ func gd_worker_thread_pool_add_group_task(pool, task uintptr, elements, tasks in
 	defer threadcheck.LeaveCall()
 	C.gd_worker_thread_pool_add_group_task(cObject(pool), C.gd_task_id(task), C.int32_t(elements), C.int32_t(tasks), C.bool(high_priority), cString(description))
 }
+
+func gd_object_set_instance_id(object, class_name, instance uintptr) {
+	threadcheck.EnterCall()
+	defer threadcheck.LeaveCall()
+	C.gdu_object_set_instance_id(cObject(object), cName(class_name), C.gd_instance_id(instance))
+}
+
+// StockVirtualEntry returns the address of the C function that delivers a
+// virtual call to the extension the stock way: what a faster entry (see
+// [SetVirtualEntry]) calls when it cannot be used.
+func StockVirtualEntry() unsafe.Pointer { return C.gdu_stock_virtual_entry() }
+
+// SetVirtualEntry has the engine's virtual calls made through the C
+// function at entry, which has the signature of the GDExtension interface's
+// call_virtual_with_data: a way into Go that costs less than a callback
+// through cgo. nil restores the stock way.
+func SetVirtualEntry(entry unsafe.Pointer) { C.gdu_set_virtual_entry(entry) }
+
+// SetFrameNotifications has the engine deliver the notifications it sends
+// every processing node on every frame (the process and physics-process
+// ticks), which are otherwise dropped before they reach Go: nearly all of
+// them would find nothing listening.
+func SetFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(wanted)) }
+
+// VirtualEntry returns what [SetVirtualEntry] was last given.
+func VirtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }

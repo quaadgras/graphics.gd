@@ -1344,6 +1344,7 @@ static void gd_ring_main_flush(gd_ring_buffer *r) {
         r->tail = tail;
     }
 }
+void gd_legacy_ring_drain(void);
 static void gd_ring_drain(void) {
     if (!gd_ring_owner) return;
     gd_ring_buffer *r = gd_ring_main;
@@ -1356,6 +1357,9 @@ static void gd_ring_drain(void) {
     // buffered by paths without a drain of their own (cheap when empty).
     if (r != NULL && r->tail != r->head) gd_ring_main_flush(r);
 }
+// gd_legacy_ring_drain is gd_ring_drain for the implementation in
+// gdunsafe, whose callbacks into Go end the same way while the ring is here.
+void gd_legacy_ring_drain(void) { gd_ring_drain(); }
 uint64_t gd_object_unsafe_call_8(uintptr_t obj, uintptr_t method, UINT64(shape), ANY args) {
     void *points[16]; GD_STAGE stage_callframe(1, &points[0], UINT64_FROM(shape), args);
     uint64_t result = 0;

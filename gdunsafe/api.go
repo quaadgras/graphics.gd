@@ -699,19 +699,11 @@ func NewMethodList(capacity int) MethodList {
 // default to the values given. The list keeps name, result and args
 // without copying them: they must stay valid until the list is freed.
 func (list MethodList) Push(name StringName, fn ExtensionFunction, flags uint32, result, args PropertyList, values ...Variant) {
-	var memory MutablePointer
-	if len(values) > 0 {
-		size := unsafe.Sizeof(Variant{}) * uintptr(len(values))
-		memory = Alloc(size, false)
-		memory.Write(unsafe.Pointer(unsafe.SliceData(values)), size)
-		kept, _ := defaults.Lookup(list.raw)
-		defaults.Insert(list.raw, append(kept, memory))
-	}
 	var handle word
 	if fn != nil {
-		handle = functions.New(fn)
+		handle = tagged(functions.New(fn))
 	}
-	gd_method_list_push(list.raw, name.raw, handle, flags, result.raw, args.raw, int64(len(values)), Pointer(memory))
+	list.push(name, handle, flags, result, args, values)
 }
 
 // Free frees the list.
@@ -727,7 +719,7 @@ func (list MethodList) Free() {
 
 // RegisterClass registers an extension class under a name.
 func RegisterClass(name Class, class ExtensionClass) {
-	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, classes.New(class),
+	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, tagged(classes.New(class)),
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
 }
 
@@ -790,7 +782,7 @@ func (class Class) RegisterSignal(signal StringName, args PropertyList) {
 // SetInstance makes the object an instance of an extension class: the
 // engine then reports on it through the instance.
 func (obj Object) SetInstance(class Class, instance ExtensionInstance) {
-	gd_object_set_instance(obj.raw, StringName(class).raw, instances.New(instance))
+	gd_object_set_instance(obj.raw, StringName(class).raw, tagged(instances.New(instance)))
 }
 
 // SetBinding attaches a binding to the object.
@@ -813,7 +805,7 @@ func (obj Object) FreeBinding() { gd_object_free_binding(obj.raw) }
 // NewScriptInstance returns a script instance backed by impl, to be
 // attached with [Object.SetScriptInstance].
 func NewScriptInstance(impl ExtensionScript) ScriptInstance {
-	return ScriptInstance{raw: gd_script_instance_new(instances.New(impl))}
+	return ScriptInstance{raw: gd_script_instance_new(tagged(instances.New(impl)))}
 }
 
 // NewPlaceholder returns one of the engine's own placeholder instances for
@@ -837,7 +829,7 @@ func (obj Object) SetScriptInstance(instance ScriptInstance) {
 // ScriptInstance returns the instance that a script of the given language
 // attached to the object, nil if there is none.
 func (obj Object) ScriptInstance(language Object) ExtensionScript {
-	script, _ := instances.Get(gd_object_get_script_instance(obj.raw, language.raw)).(ExtensionScript)
+	script, _ := instances.Get(untagged(gd_object_get_script_instance(obj.raw, language.raw))).(ExtensionScript)
 	return script
 }
 

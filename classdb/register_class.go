@@ -4,7 +4,6 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
-	"graphics.gd/gdunsafe"
 	"io"
 	"iter"
 	"maps"
@@ -18,6 +17,8 @@ import (
 	"sync/atomic"
 	"unsafe"
 	"weak"
+
+	"graphics.gd/gdunsafe"
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -266,10 +267,10 @@ func Register[T Class](exports ...any) {
 		if icon, ok := tags.Lookup("icon"); ok {
 			iconString = gd.NewString(icon)
 		}
-		gdextension.Host.ClassDB.Register.Class(pointers.Get(className), pointers.Get(superName), classes.New(impl), false, false, true, false, pointers.Get(iconString))
+		gdunsafe.RegisterClassID(gdcast.Class(pointers.Get(className)), gdcast.Class(pointers.Get(superName)), gdunsafe.ClassID(classes.New(impl))<<1, false, false, true, false, gdcast.String(pointers.Get(iconString)))
 
 		gd.RegisterCleanup(func() {
-			gdextension.Host.ClassDB.Register.Removal(pointers.Get(className))
+			gdcast.Class(pointers.Get(className)).Unregister()
 			gdclass.Registered.Delete(classType)
 			className.Free()
 			superName.Free()
@@ -287,13 +288,7 @@ func Register[T Class](exports ...any) {
 				maps.Copy(documentation, export)
 			case map[string]int:
 				for name, value := range export {
-					gdextension.Host.ClassDB.Register.Constant(
-						pointers.Get(className),
-						pointers.Get(gd.NewStringName("")),
-						pointers.Get(gd.NewStringName(name)),
-						int64(value),
-						false,
-					)
+					gdcast.Class(pointers.Get(className)).RegisterConstant(gdcast.StringName(pointers.Get(gd.NewStringName(""))), gdcast.StringName(pointers.Get(gd.NewStringName(name))), int64(value), false)
 				}
 			case map[string]any:
 				for name, fn := range export {
@@ -545,8 +540,8 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			class.Signals = append(class.Signals, signal)
 			return
 		}
-		var ptype gdextension.PropertyList
-		ptype = gdextension.Host.ClassDB.PropertyList.Make(1)
+		var ptype gdunsafe.PropertyList
+		ptype = gdunsafe.NewPropertyList(1)
 		if propertyOf(className, field, ptype) {
 			var exists bool
 			var member = new(docgen.Member)
@@ -567,23 +562,19 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			if docs, ok := docs[member.Name]; ok {
 				member.Description = extractDoc(docs)
 			}
-			member.Type = gdextension.Host.ClassDB.PropertyList.Info.Type(ptype).String()
+			member.Type = gdextension.VariantType(ptype.Info().Type).String()
 			if !exists {
 				class.Members = append(class.Members, *member)
 			}
-			gdextension.Host.ClassDB.Register.Property(pointers.Get(className), ptype, pointers.Get(gd.NewStringName("")), pointers.Get(gd.NewStringName("")))
+			gdcast.Class(pointers.Get(className)).RegisterProperty(ptype.Info(), gdcast.StringName(pointers.Get(gd.NewStringName(""))), gdcast.StringName(pointers.Get(gd.NewStringName(""))))
 		}
-		gdextension.Host.ClassDB.PropertyList.Free(ptype)
+		ptype.Free()
 	}
 	for _, field := range ungroupedFields {
 		registerField(field)
 	}
 	for groupName, fields := range groupedFields {
-		gdextension.Host.ClassDB.Register.PropertyGroup(
-			pointers.Get(className),
-			pointers.Get(gd.NewString(groupName)),
-			pointers.Get(gd.NewString("")),
-		)
+		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(gdcast.String(pointers.Get(gd.NewString(groupName))), gdcast.String(pointers.Get(gd.NewString(""))))
 		for _, field := range fields {
 			registerField(field)
 		}
@@ -706,7 +697,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// the orphan is collected) and an engine object — so hand back the
 	// existing instance instead.
 	if raw := gdreference.GetObject(*super); raw != 0 {
-		if id := gdextension.Host.Objects.Extension.Fetch(raw); id != 0 {
+		if id := gdextension.ExtensionInstanceID(gdcast.Object(raw).InstanceID()); id != 0 {
 			if existing := instances.Get(id); existing != nil {
 				if add_root {
 					s, _ := reflect.TypeAssert[gdclass.Pointer](value)
@@ -723,7 +714,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	gdreference.PinObject(super, gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass)))))
 	instance := class.reloadInstance(value, super)
 	id := instances.New(instance, value)
-	gdextension.Host.Objects.Extension.Setup(gdreference.GetObject(*super), pointers.Get(class.Name), id)
+	gdcast.Object(gdreference.GetObject(*super)).SetInstanceID(gdcast.Class(pointers.Get(class.Name)), gdunsafe.InstanceID(id))
 	instance.carrySignals()
 	if keepalive := compile_keepalive_for_class(reflect.PointerTo(class.Type)); keepalive != nil {
 		roots.Insert(value, keepalive)

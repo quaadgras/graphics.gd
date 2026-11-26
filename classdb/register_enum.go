@@ -4,8 +4,9 @@ import (
 	"iter"
 	"reflect"
 
+	"graphics.gd/internal/gdcast"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Enum"
 )
@@ -23,13 +24,7 @@ func registerEnumsFor(class gd.StringName, rtype reflect.Type) iter.Seq2[string,
 	defer enumName.Free()
 	var reference = reflect.New(rtype).Interface().(Enum.Any)
 	for name, value := range reference.Enum {
-		gdextension.Host.ClassDB.Register.Constant(
-			pointers.Get(class),
-			pointers.Get(enumName),
-			pointers.Get(gd.NewStringName(name)),
-			int64(value),
-			false,
-		)
+		gdcast.Class(pointers.Get(class)).RegisterConstant(gdcast.StringName(pointers.Get(enumName)), gdcast.StringName(pointers.Get(gd.NewStringName(name))), int64(value), false)
 	}
 	registered_enums[rtype] = reference.Enum
 	return reference.Enum
