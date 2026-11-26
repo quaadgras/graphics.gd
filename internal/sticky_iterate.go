@@ -2,14 +2,13 @@
 
 package gd
 
-// The C symbols are defined in the root package's gd.c and linked across the
-// whole binary; declaring them extern in the cgo preamble below lets this
+// The C symbols are defined in graphics.gd/gdunsafe (gd_go.h) and linked across
+// the whole binary; declaring them extern in the cgo preamble below lets this
 // package reach them.
 
-// extern int gd_frame_active;
 // extern void *gd_sticky_call_virtual;
-// extern void *gd_iterate_g0_addr(void);
-// extern void gd_iterate_g0(void*);
+// extern void *gdu_iterate_g0_addr(void);
+// extern void gdu_iterate_g0(void*);
 import "C"
 
 import (
@@ -37,11 +36,8 @@ func StickyFastPathArmed() bool { return gdunsafe.VirtualEntry() != nil }
 // a real held frame (the P is not actually held, so the virtual must not
 // allocate).
 func SetFrameActiveForTest(v bool) {
-	if v {
-		C.gd_frame_active = 1
-	} else {
-		C.gd_frame_active = 0
-	}
+	// nothing reads the gate any more: the entry checks residency itself.
+	_ = v
 }
 
 // IterationHoldingP runs one engine main-loop iteration (a bool-returning
@@ -71,15 +67,13 @@ func IterationHoldingP(obj, method, shape uintptr) bool {
 	// stock-cgo path's pointer check forbids Go pointers inside a, and the
 	// callframe walk never dereferences args for a zero-argument shape.
 	a := iterArgs{obj: obj, method: method, shape: uint64(shape)}
-	C.gd_frame_active = 1
 	if fastcb.FrameCgoAvailable() {
 		fastcb.FrameCgo(true)
-		C.gd_iterate_g0(unsafe.Pointer(&a))
+		C.gdu_iterate_g0(unsafe.Pointer(&a))
 		fastcb.FrameCgo(false)
 	} else {
-		pclntab.Asmcgocall(C.gd_iterate_g0_addr(), unsafe.Pointer(&a))
+		pclntab.Asmcgocall(C.gdu_iterate_g0_addr(), unsafe.Pointer(&a))
 	}
-	C.gd_frame_active = 0
 	return a.result != 0
 }
 

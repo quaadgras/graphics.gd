@@ -829,3 +829,19 @@ func gd_worker_thread_pool_add_task(pool, task word, high_priority bool, descrip
 func gd_worker_thread_pool_add_group_task(pool, task word, elements, tasks int32, high_priority bool, description word) {
 	missing("AddGroupTask")
 }
+
+// CallCallable calls the method on a [Callable] with one [Array] for its
+// arguments, which is the shape of Callable.callv, and returns the result.
+// The callable, the arguments and the result are on the heap for the call:
+// what is called can be Go code that moves the caller's stack.
+func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
+	frame := new(struct {
+		self   Callable
+		result Variant
+		args   struct{ Array }
+	})
+	frame.self = self
+	frame.args.Array = args
+	gd_builtin_call(fn.raw, unsafe.Pointer(&frame.self), ShapeVariant|ShapeCallable<<4|ShapeArray<<8, unsafe.Pointer(&frame.args), unsafe.Pointer(&frame.result))
+	return frame.result
+}

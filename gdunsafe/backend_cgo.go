@@ -31,10 +31,10 @@ static bool gdc_on_script_set_fallback(gd_instance_id instance, gd_string_name p
 
 // What the Go runtime adds around the callbacks made most often (see the
 // top of gd_impl.h, and gd_go.h for what these are).
-extern void gd_legacy_ring_drain(void);
+void gdu_ring_drain(void);
 static void *gdu_virtual_entry;
 static bool gdu_frame_notifications;
-#define GD_AFTER_CALLBACK() gd_legacy_ring_drain()
+#define GD_AFTER_CALLBACK() gdu_ring_drain()
 #define GD_SKIP_NOTIFICATION(what) (!gdu_frame_notifications && ((what) == 16 || (what) == 17 || (what) == 25 || (what) == 26))
 #define GD_VIRTUAL_CALL(instance, name, function, args, result) do { \
     if (gdu_virtual_entry) ((void (*)(GDExtensionClassInstancePtr, GDExtensionConstStringNamePtr, void *, const GDExtensionConstTypePtr *, GDExtensionTypePtr))gdu_virtual_entry)(instance, name, function, args, result); \
@@ -679,6 +679,7 @@ var (
 
 	residentCallAddr        = C.gdu_resident_call_addr()
 	residentVariantCallAddr = C.gdu_resident_variant_call_addr()
+	residentScriptCallAddr  = C.gdu_resident_script_call_addr()
 )
 
 // A method call is made the cheapest way open to it.
@@ -1027,6 +1028,22 @@ func gd_object_has_script_method(object, method uintptr) bool {
 	return bool(C.gd_object_has_script_method(cObject(object), cName(method)))
 }
 func gd_object_call_script_method(object, method uintptr, args []Variant, result *Variant, err *Error) {
+	// A script is what most often calls back into Go: while the main thread
+	// is resident the call is made so that those callbacks are cheap, and
+	// from a pack, as the engine writes the result and the error after Go
+	// code that can move this goroutine's stack has run.
+	if threadcheck.Main() && fastcb.Resident() && variantDepth < len(variantPacks) && len(args) <= len(variantPacks[0].args) {
+		p := &variantPacks[variantDepth]
+		variantDepth++
+		p.object = object
+		p.method = method
+		p.count = int64(len(args))
+		copy(p.args[:], args)
+		fastcb.CallC(residentScriptCallAddr, unsafe.Pointer(p))
+		variantDepth--
+		*result, *err = p.result, p.err
+		return
+	}
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
 	C.gd_object_call_script_method(cObject(object), cName(method), C.int64_t(len(args)), cVariants(args), cVariantPtr(result), cError(err))
@@ -1123,3 +1140,14 @@ func SetFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(w
 
 // VirtualEntry returns what [SetVirtualEntry] was last given.
 func VirtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
+
+// CallCallable calls the method on a [Callable] with one [Array] for its
+// arguments, which is the shape of Callable.callv, and returns the result.
+// Nothing the engine reads or writes during the call is in the caller's
+// memory: what is called can be Go code that moves the caller's stack.
+func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
+	threadcheck.EnterCall()
+	r := C.gdu_callable_callv(C.uintptr_t(fn.raw), C.uint64_t(self.raw[0]), C.uint64_t(self.raw[1]), C.uintptr_t(args.raw))
+	threadcheck.LeaveCall()
+	return *(*Variant)(unsafe.Pointer(&r))
+}

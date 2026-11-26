@@ -178,8 +178,8 @@ func (c Callable) Call(args ...Variant) Variant {
 	}
 	// Not callBuiltinMethod: the function being called can be Go code that
 	// moves this goroutine's stack, and the engine writes the result after
-	// it has returned (see noescape.CallableCallv).
-	return pointers.New[Variant]([3]uint64(noescape.CallableCallv(builtin.Callable.callv, gdextension.Callable(pointers.Get(c)), pointers.Get(array))))
+	// it has returned (see gdunsafe.DynamicMethod.CallCallable).
+	return pointers.New[Variant]([3]uint64(gdcast.To[gdunsafe.DynamicMethod](builtin.Callable.callv).CallCallable(gdcast.Callable(pointers.Get(c)), gdcast.Array(pointers.Get(array)))))
 }
 func (c Callable) CallDeferred() Variant {
 	var ptr = gdextension.Callable(pointers.Get(c))
@@ -632,16 +632,6 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gde
 		converted = append(converted, gdextension.Variant(pointers.Get(arg)))
 	}
 	if gdcast.Object(self).HasScriptMethod(gdcast.StringName(name)) {
-		if result, err, ok := noescape.ScriptCallResident(self, name, converted); ok {
-			// Resident-callback mode: script calls are the crossing Go
-			// callables re-enter under, so their nested callbacks take the
-			// resident fast path (and the result/error write-backs are staged
-			// through non-moving memory, immune to callback stack moves).
-			runtime.KeepAlive(o.Anchor())
-			runtime.KeepAlive(method)
-			runtime.KeepAlive(args)
-			return gdextension.Variant(result), err.Err()
-		}
 		result, err := gdcast.Object(self).CallScriptMethod(gdcast.StringName(name), gdcast.Variants(converted)...)
 		runtime.KeepAlive(o.Anchor())
 		runtime.KeepAlive(method)

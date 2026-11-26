@@ -113,4 +113,230 @@ static void gdu_object_set_instance_id(gd_object object, gd_string_name class_na
     gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)instance, &gdu_no_binding_callbacks);
 }
 
+// The ring. Calls with no result are written by Go to a ring of entries,
+// which are made here: in one crossing when Go flushes it, and with none
+// when a callback returns (gdu_ring_drain, see GD_AFTER_CALLBACK), where
+// the engine is being re-entered anyway. See graphics.gd/internal/ring,
+// whose layouts these mirror.
+
+typedef struct {
+    uintptr_t object;
+    uintptr_t method;
+    uint64_t  shape;
+    uint8_t   args[256];
+    uint8_t   result[64];
+    uint16_t  refs[16];
+    uintptr_t owner;
+    uintptr_t pc;
+} gdu_ring_entry;
+void gdu_ring_flush(void *entries, uint32_t tail, uint32_t head, uint32_t *crash_index) {
+    gdu_ring_entry *ring = (gdu_ring_entry *)entries;
+    for (uint32_t i = tail; i != head; i++) {
+        gdu_ring_entry *e = &ring[i & 0xFF];
+        *crash_index = i & 0xFF;
+        const void *points[16];
+        gd_frame(1, points, e->shape, e->args, NULL);
+        // The result slot must look like a default-constructed value before
+        // ptrcall writes to it: Godot's PtrToArg<T>::encode assigns through
+        // T::operator=, which unrefs whatever the destination bytes appear
+        // to point at. Entries are reused every lap of the ring, so stale
+        // result bytes from an earlier call would be unref'd here — freeing
+        // a value that a previous caller copied out and still owns (the
+        // direct call paths zero their local result buffer the same way).
+        // Void methods (result nibble empty) never write the slot, so the
+        // zeroing is skipped for them — they are the bulk of buffered calls.
+        if (e->shape & 0xF) __builtin_memset(e->result, 0, sizeof e->result);
+        gde_object_method_bind_ptrcall(
+            (GDExtensionMethodBindPtr)e->method,
+            (GDExtensionObjectPtr)e->object,
+            (const GDExtensionConstTypePtr*)&points[0],
+            (GDExtensionTypePtr)e->result
+        );
+    }
+    *crash_index = 0xFFFFFFFF;
+}
+// C-side draining of the main thread's call ring at engine->Go callback
+// boundaries. Go registers the ring once from the main thread (gdu_ring_adopt);
+// after that, the callback trampolines call gdu_ring_drain when a callback
+// returns, so entries the callback buffered execute right here in C — no
+// Go->C crossing pays for the flush, and Go's own Flush sites find the ring
+// already empty. gdu_ring_owner is thread-local: virtuals arriving on worker
+// threads (resource loader, audio) must not touch the main thread's ring.
+typedef struct {
+    uint32_t head;
+    uint32_t tail;
+    uint32_t floor;
+    uint32_t depth;
+    gdu_ring_entry entries[256];
+} gdu_ring_buffer;
+#if defined(__cplusplus)
+static_assert(offsetof(gdu_ring_buffer, entries) == 16,
+    "gdu_ring_buffer prefix must match ring.Ring (head, tail, floor, depth uint32)");
+#else
+_Static_assert(offsetof(gdu_ring_buffer, entries) == 16,
+    "gdu_ring_buffer prefix must match ring.Ring (head, tail, floor, depth uint32)");
+#endif
+// gdu_mpsc_shared mirrors the Go side's ring.mpscShared: the C-visible state of
+// the cross-thread (MPSC) command ring. head and seq are written by producer
+// goroutines on other threads, so C accesses them with the same atomic
+// ordering as Go's atomic.Uint32 (acquire on seq to observe the published
+// entry bytes, release on the slot's transition out of published). cursor,
+// draining and cdrained are main-thread-only, shared with the Go drain that
+// runs on this same thread.
+typedef struct {
+    uint32_t head;
+    uint32_t cursor;
+    uint32_t draining;
+    uint32_t cdrained;
+    uint32_t seq[256];
+    uint8_t  kind[256];
+    // executed counts kindCall entries either drain has run (loss
+    // diagnostics, mirrors ring.mpscShared.executed). Main-thread writes;
+    // atomic so Go may read it from any goroutine.
+    uint64_t executed;
+} gdu_mpsc_shared;
+#if defined(__cplusplus)
+static_assert(offsetof(gdu_mpsc_shared, seq) == 16 && offsetof(gdu_mpsc_shared, kind) == 1040,
+    "gdu_mpsc_shared must match ring.mpscShared");
+#else
+_Static_assert(offsetof(gdu_mpsc_shared, seq) == 16 && offsetof(gdu_mpsc_shared, kind) == 1040,
+    "gdu_mpsc_shared must match ring.mpscShared");
+#endif
+static gdu_ring_buffer *gdu_ring_main = NULL;
+static uint32_t *gdu_ring_main_crash_index = NULL;
+static gdu_mpsc_shared *gdu_ring_threads = NULL;
+static gdu_ring_entry *gdu_ring_threads_entries = NULL;
+static __thread int gdu_ring_owner = 0;
+void gdu_ring_adopt(void *ring, uint32_t *crash_index, void *threads_shared, void *threads_entries) {
+    gdu_ring_main = (gdu_ring_buffer *)ring;
+    gdu_ring_main_crash_index = crash_index;
+    gdu_ring_threads = (gdu_mpsc_shared *)threads_shared;
+    gdu_ring_threads_entries = (gdu_ring_entry *)threads_entries;
+    gdu_ring_owner = 1;
+}
+// Drains the published fire-and-forget prefix of the cross-thread ring: runs
+// of kind==0 entries (plain engine calls). Thunks and parked calls (kind!=0)
+// stop the scan — they need the Go drain (Go functions, cond signalling) and
+// FIFO order must hold. Claim-then-execute: cursor advances before the call so
+// a nested drain (from a callback the call triggers) skips the entry.
+static void gdu_ring_drain_threads(void) {
+    gdu_mpsc_shared *s = gdu_ring_threads;
+    if (s == NULL || s->draining) return;
+    // Empty fast path: nothing published at the cursor. This runs after
+    // EVERY engine->Go callback (gdu_ring_drain), so skip the draining-flag
+    // stores when there is no work; the acquire load is the same check the
+    // loop below would make first.
+    if (__atomic_load_n(&s->seq[s->cursor & 0xFF], __ATOMIC_ACQUIRE) != s->cursor + 1) return;
+    // Hold the drain flag for the loop, exactly like the Go drain: an entry's
+    // engine call can re-enter Go, and neither a nested Go flush nor a nested
+    // C drain may execute later entries before this one completes (FIFO).
+    s->draining = 1;
+    int released = 0;
+    for (;;) {
+        uint32_t i = s->cursor;
+        if (__atomic_load_n(&s->seq[i & 0xFF], __ATOMIC_ACQUIRE) != i + 1) break;
+        if (s->kind[i & 0xFF] != 0) break;
+        s->cursor = i + 1;
+        gdu_ring_flush(gdu_ring_threads_entries, i, i + 1, gdu_ring_main_crash_index);
+        __atomic_fetch_add(&s->executed, 1, __ATOMIC_RELAXED);
+        // released: free for the producer of index i+Size. C cannot signal the
+        // Go-side cond a lapped producer parks on; cdrained defers that wake
+        // to the next Go drain.
+        __atomic_store_n(&s->seq[i & 0xFF], i + 256, __ATOMIC_RELEASE);
+        released = 1;
+    }
+    if (released) s->cdrained = 1;
+    s->draining = 0;
+}
+// gdu_ring_main_flush runs the pending entries of the main ring: the same
+// protocol as the Go side's Ring.Flush. Claim-then-execute: tail advances
+// before executing, so re-entrant flushes (nested callbacks buffering and
+// flushing) only see newly-buffered entries. The claimed slots stay in use
+// until the batch returns, floor keeps the Go side's Buffer off them: it
+// holds at the start of the outermost running batch, and follows tail again
+// once nothing is running. A nested batch hands its slots back when it is
+// done and nothing was buffered behind it.
+static void gdu_ring_main_flush(gdu_ring_buffer *r) {
+    uint32_t tail = r->tail, head = r->head;
+    r->tail = head;
+    r->depth++;
+    gdu_ring_flush(r->entries, tail, head, gdu_ring_main_crash_index);
+    r->depth--;
+    if (r->depth == 0) {
+        r->floor = r->tail;
+    } else if (r->head == r->tail) {
+        r->head = tail;
+        r->tail = tail;
+    }
+}
+void gdu_ring_drain(void) {
+    if (!gdu_ring_owner) return;
+    gdu_ring_buffer *r = gdu_ring_main;
+    if (r != NULL) {
+        while (r->tail != r->head) gdu_ring_main_flush(r);
+    }
+    gdu_ring_drain_threads();
+    // A threads entry can buffer main-ring work via a nested callback whose
+    // own trampoline drained it already; this final sweep only catches calls
+    // buffered by paths without a drain of their own (cheap when empty).
+    if (r != NULL && r->tail != r->head) gdu_ring_main_flush(r);
+}
+
+// gdu_ring_flush_g0 is gdu_ring_flush behind a single pointer, so that a
+// resident main thread can flush without leaving Go's scheduler. The pack
+// is a Go global (see gdu_resident_call).
+struct gdu_ring_flush_pack {
+    void     *entries;
+    uint32_t  tail;
+    uint32_t  head;
+    uint32_t *crash_index;
+};
+static void gdu_ring_flush_g0(void *v) {
+    struct gdu_ring_flush_pack *p = (struct gdu_ring_flush_pack *)v;
+    gdu_ring_flush(p->entries, p->tail, p->head, p->crash_index);
+}
+void *gdu_ring_flush_g0_addr(void) { return (void *)&gdu_ring_flush_g0; }
+
+// gdu_iterate_g0 makes a call with a result of at most 8 bytes behind a
+// single pointer: the main loop's call of the engine's iteration, made
+// without leaving Go's scheduler so that the callbacks of a whole frame
+// find it as it was.
+struct gdu_iter_args { uintptr_t obj; uintptr_t method; uint64_t shape; void *args; uint64_t result; };
+void gdu_iterate_g0(struct gdu_iter_args *a) {
+    gd_method method = { a->method };
+    gd_object object = { a->obj };
+    a->result = gdu_method_call_8(method, object, a->shape, a->args);
+}
+void *gdu_iterate_g0_addr(void) { return (void *)&gdu_iterate_g0; }
+
+// gdu_resident_script_call is gdu_resident_variant_call for a method of an
+// object's script, named by the pack's method.
+static void gdu_resident_script_call(void *v) {
+    gdu_variant_pack *p = (gdu_variant_pack *)v;
+    GDExtensionConstVariantPtr points[GDU_VARIANT_PACK_ARGS];
+    for (int64_t i = 0; i < p->arg_count; i++) points[i] = &p->args[i];
+    gd_memset(&p->result, 0, sizeof p->result);
+    gd_memset(&p->err, 0, sizeof p->err);
+    gde_object_call_script_method((GDExtensionObjectPtr)p->object, (GDExtensionConstStringNamePtr)&p->method, points, p->arg_count,
+        (GDExtensionUninitializedVariantPtr)&p->result, (GDExtensionCallError *)&p->err);
+}
+void *gdu_resident_script_call_addr(void) { return (void *)&gdu_resident_script_call; }
+
+// gdu_callable_callv is Callable.callv with everything by value: the
+// callable and its arguments are on the C stack for the call and the result
+// comes back as the return value. What is called can be Go code that moves
+// the calling goroutine's stack, so nothing here may point into it.
+gd_variant gdu_callable_callv(uintptr_t fn, uint64_t c1, uint64_t c2, uintptr_t array) {
+    uint64_t self[2] = { c1, c2 };
+    const void *points[1] = { &array };
+    gd_variant result;
+    gd_memset(&result, 0, sizeof result);
+    ((GDExtensionPtrBuiltInMethod)fn)((GDExtensionTypePtr)&self[0], (const GDExtensionConstTypePtr *)&points[0], (GDExtensionTypePtr)&result, 1);
+    return result;
+}
+
+// gdu_ptrcall_fn_addr returns the engine's own function for calling a
+// method, which Go calls directly for the methods known to be trivial.
+uintptr_t gdu_ptrcall_fn_addr(void) { return (uintptr_t)gde_object_method_bind_ptrcall; }
+
 #endif // GD_GO_H
