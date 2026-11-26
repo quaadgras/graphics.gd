@@ -53,10 +53,10 @@ func TestThreadCheck(t *testing.T) {
 }
 
 func TestGetGodotVersion(t *testing.T) {
-	if gdextension.Host.Version.Major() != 4 {
+	if gdunsafe.VersionMajor() != 4 {
 		t.Fail()
 	}
-	if gdextension.Host.Version.Major() < 3 {
+	if gdunsafe.VersionMajor() < 3 {
 		t.Fail()
 	}
 	if gdcast.StringWord(gdunsafe.Version()) == (gdextension.String{}) {

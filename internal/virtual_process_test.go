@@ -7,6 +7,8 @@ import (
 	"sync"
 	"testing"
 
+	"graphics.gd/internal/gdcast"
+
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
@@ -71,9 +73,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdextension.Host.Objects.Method.Lookup(
-			pointers.Get(class), pointers.Get(method), notificationHash,
-		)
+		notify := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).Method(gdcast.StringName(pointers.Get(method)), notificationHash))
 		if notify == 0 {
 			B.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}

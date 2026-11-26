@@ -7,6 +7,8 @@ import (
 	"structs"
 	"testing"
 
+	"graphics.gd/internal/gdcast"
+
 	"graphics.gd/classdb/Node2D"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
@@ -102,9 +104,7 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 				class, method := gd.NewStringName("Node2D"), gd.NewStringName("set_position")
 				defer class.Free()
 				defer method.Free()
-				bind := gdextension.Host.Objects.Method.Lookup(
-					pointers.Get(class), pointers.Get(method), setPositionHash,
-				)
+				bind := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).Method(gdcast.StringName(pointers.Get(method)), setPositionHash))
 				if bind == 0 {
 					B.Fatal("Node2D.set_position method bind not found: the hash has drifted from this engine build")
 				}
