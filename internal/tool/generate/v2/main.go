@@ -385,6 +385,8 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdextension"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdreference"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/noescape"`)
+	fmt.Fprintln(file, `import "graphics.gd/internal/gdcast"`)
+	fmt.Fprintln(file, `import "graphics.gd/gdunsafe"`)
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {
 		fmt.Fprintln(file, `import "graphics.gd/internal/jumponly"`)
 	}
@@ -413,6 +415,8 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, "var _ Dictionary.Any")
 	fmt.Fprintln(file, "var _ RID.Any")
 	fmt.Fprintln(file, "var _ noescape.Variant")
+	fmt.Fprintln(file, "var _ gdunsafe.Object")
+	fmt.Fprintln(file, "var _ = gdcast.Object")
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {
 		fmt.Fprintln(file, "var _ = jumponly.PtrcallFn")
 	}
@@ -469,8 +473,8 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 
 	fmt.Fprintf(file, "// Instance of the class with convieniently typed arguments and results.\n")
 	fmt.Fprintf(file, "type Instance [1]gdclass.%s\n", class.Name)
-	fmt.Fprintf(file, "var otype gdextension.ObjectType\n")
-	fmt.Fprintf(file, "var sname gdextension.StringName\n")
+	fmt.Fprintf(file, "var otype gdunsafe.ClassTag\n")
+	fmt.Fprintf(file, "var sname gdunsafe.StringName\n")
 	fmt.Fprintf(file, "var methods struct {\n")
 	for _, method := range class.Methods {
 		if method.IsVirtual {
@@ -486,13 +490,13 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 			links = "PlatformLinks" // registered by the platform after the extension links
 		}
 		fmt.Fprintf(file, "\tgd.%[1]s = append(gd.%[1]s, func() {\n", links)
-		fmt.Fprintf(file, "\t\tsname = gdextension.Host.Strings.Intern.UTF8(%q)\n", class.Name)
-		fmt.Fprintf(file, "\t\totype = gdextension.Host.Objects.Type(sname)\n")
-		fmt.Fprintf(file, "\t\tgd.LinkMethods(sname, &methods, %v)\n", class.APIType == "editor")
+		fmt.Fprintf(file, "\t\tsname = gdunsafe.UTF8.Intern(%q)\n", class.Name)
+		fmt.Fprintf(file, "\t\totype = gdunsafe.Class(sname).Tag()\n")
+		fmt.Fprintf(file, "\t\tgd.LinkMethods(gdcast.StringNameWord(sname), &methods, %v)\n", class.APIType == "editor")
 		fmt.Fprintf(file, "\t\t})\n")
 	}
 	fmt.Fprintf(file, "\tgd.RegisterCleanup(func() {\n")
-	fmt.Fprintf(file, "\t\tnoescape.Free(gdextension.TypeStringName, &sname)\n")
+	fmt.Fprintf(file, "\t\tgdunsafe.Free(sname)\n")
 	fmt.Fprintf(file, "\t})\n")
 	fmt.Fprintf(file, "}\n")
 
@@ -503,7 +507,7 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 		fmt.Fprintf(file, "var self [1]gdclass.%s\n", class.Name)
 		fmt.Fprintf(file, "var once sync.Once\n")
 		fmt.Fprintf(file, "func singleton() {\n")
-		fmt.Fprintf(file, "\tself[0] = gdclass.New%[1]v(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))\n", class.Name)
+		fmt.Fprintf(file, "\tself[0] = gdclass.New%[1]v(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))\n", class.Name)
 		fmt.Fprintf(file, "}\n")
 	} else {
 		var hasDefaults bool
@@ -663,14 +667,14 @@ func generateAdvanced(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintf(file, "type class [1]gdclass.%s\n", class.Name)
 	fmt.Fprintf(file, "func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }\n")
 	fmt.Fprintln(file, "func (self *class) SetObject(obj [1]gdreference.Object) bool {")
-	fmt.Fprintln(file, "\tif gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {")
+	fmt.Fprintln(file, "\tif gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {")
 	fmt.Fprintf(file, "\t\tself[0] = gdclass.New%[1]s(obj[0])\n", class.Name)
 	fmt.Fprintln(file, "\t\treturn true")
 	fmt.Fprintln(file, "\t}")
 	fmt.Fprintln(file, "\treturn false")
 	fmt.Fprintln(file, "}")
 	fmt.Fprintln(file, "func (self *Instance) SetObject(obj [1]gdreference.Object) bool {")
-	fmt.Fprintln(file, "\tif gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {")
+	fmt.Fprintln(file, "\tif gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {")
 	fmt.Fprintf(file, "\t\tself[0] = gdclass.New%[1]s(obj[0])\n", class.Name)
 	fmt.Fprintln(file, "\t\treturn true")
 	fmt.Fprintln(file, "\t}")

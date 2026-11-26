@@ -5,6 +5,8 @@ import (
 	"reflect"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -90,6 +92,7 @@ func (VariantProxy) Quaternion(raw complex128) QuaternionType.IJKX {
 func (VariantProxy) AABB(raw complex128) AABBType.PositionSize {
 	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw), gdextension.TypeAABB)
 }
+
 // The engine stores a basis by rows, Go by columns (axes).
 func (VariantProxy) Basis(raw complex128) BasisType.XYZ {
 	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw), gdextension.TypeBasis))
@@ -267,7 +270,7 @@ func (VariantProxy) String(raw complex128) string {
 	// Untracked temporary conversion String, freed explicitly — a tracked
 	// temp here races the main-thread Cycle when called off-thread (same
 	// rationale as StringName.String).
-	tmp := pointers.Raw[String](gdextension.Host.Variants.Text(pointers.Get(pointers.Load[Variant](raw))))
+	tmp := pointers.Raw[String](gdcast.StringWord(gdunsafe.Variant(pointers.Get(pointers.Load[Variant](raw))).UnsafeString()))
 	out := tmp.String()
 	ptr := pointers.Get(tmp)
 	noescape.Free(gdextension.TypeString, &ptr)

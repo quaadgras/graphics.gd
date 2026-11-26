@@ -66,7 +66,7 @@ func generate_startup_cgo() error {
 	fmt.Fprint(f, "import \"graphics.gd/internal/gdextension\"\n")
 	fmt.Fprint(f, "import \"graphics.gd/internal/threadcheck\"\n\n")
 	fmt.Fprint(f, "// #include \"../../gdextension_interface.h\"\n")
-	fmt.Fprint(f, "// #include \"../../gd.h\"\n")
+	fmt.Fprint(f, "// #include \"../../gd_legacy.h\"\n")
 	fmt.Fprint(f, "// #include <stdlib.h>\n")
 	fmt.Fprint(f, "// #include <stdbool.h>\n")
 	fmt.Fprint(f, "import \"C\"\n\n")

@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"graphics.gd/gdunsafe"
 	"io"
 	"iter"
 	"maps"
@@ -39,6 +40,7 @@ import (
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/docgen"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
@@ -359,7 +361,7 @@ func Register[T Class](exports ...any) {
 		}
 		if Engine.IsEditorHint() {
 			if isEditorPlugin(super) {
-				gdextension.Host.Editor.AddPlugin(pointers.Get(className))
+				gdunsafe.EditorAddPlugin(gdcast.Class(pointers.Get(className)))
 			}
 		}
 		if embedded_name == "Singleton" {
@@ -456,7 +458,7 @@ var preloaded_documentation = make(map[string]docgen.Class)
 func init() {
 	gd.StartupFunctions = append(gd.StartupFunctions, func() {
 		if Engine.IsEditorHint() {
-			path := pointers.New[gd.String](gdextension.Host.Library.Location())
+			path := pointers.New[gd.String](gdcast.StringWord(gdunsafe.LibraryLocation()))
 			data, err := os.Open(filepath.Join(filepath.Dir(path.String()), "library_documentation.xml"))
 			if err != nil {
 				if errors.Is(err, os.ErrNotExist) {
@@ -615,7 +617,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 	gd.NewCallable(func() {
 		if Engine.IsEditorHint() {
 			docs, _ := xml.Marshal(class)
-			gdextension.Host.Editor.AddDocumentation(string(docs))
+			gdunsafe.EditorAddDocumentation(string(docs))
 		}
 	}).CallDeferred()
 }
@@ -718,7 +720,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// initial reference (refcount=1) for RefCounted built-in ancestors. This also
 	// satisfies the create_instance3 contract (Godot expects the creation func to
 	// return RefCounted with refcount=1), so we must NOT InitRef again here.
-	gdreference.PinObject(super, gdextension.Host.Objects.Make(pointers.Get(class.EngineClass)))
+	gdreference.PinObject(super, gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass)))))
 	instance := class.reloadInstance(value, super)
 	id := instances.New(instance, value)
 	gdextension.Host.Objects.Extension.Setup(gdreference.GetObject(*super), pointers.Get(class.Name), id)
@@ -743,7 +745,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	}
 	instance.cleanup = runtime.AddCleanup(super, func(obj owned) {
 		Callable.Defer(Callable.New(func() {
-			if gdextension.Host.Objects.Lookup(obj.id) != obj.raw {
+			if gdcast.ObjectWord(gdunsafe.ObjectID(obj.id).Object()) != obj.raw {
 				return
 			}
 			gd.Free(obj.raw)
@@ -1218,7 +1220,7 @@ func (instance *instanceImplementation) Free() {
 			ref := rvalue.FieldByIndex(field.Index).Interface().(RefCounted.Any).AsRefCounted()[0]
 			if ref.Unreference() {
 				gdreference.EndObject(gdreference.Object(ref))
-				gdextension.Host.Objects.Unsafe.Free(gdreference.GetObject(gdreference.Object(ref)))
+				gdcast.Object(gdreference.GetObject(gdreference.Object(ref))).Free()
 			}
 		}
 	}
@@ -1493,7 +1495,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	path := Path.ToNode(String.New(name))
 	if !Node.Advanced(parent).HasNode(path) {
 		if not_initialised {
-			child := [1]gdreference.Object{gdreference.OwnObject(gdextension.Host.Objects.Make(pointers.Get(gd.NewStringName(nameOf(field.Type)))), gd.Free)}
+			child := [1]gdreference.Object{gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type)))))), gd.Free)}
 			gd.ObjectNotification(child[0], 0, false)
 			defer gdreference.EndObject(child[0])
 			native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))
@@ -1534,7 +1536,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	Engine.RaiseWarning("graphics.gd DeclarativeChildren[" + nameOf(instance.Type) + "]: converting " + string(Node.Advanced(parent).GetPath().String()) + "/" + field.Name +
 		" into " + nameOf(field.Type) + " (previously " + Object.Instance(node.AsObject()).ClassName() + ")")
 	if not_initialised {
-		child := [1]gdreference.Object{gdreference.OwnObject(gdextension.Host.Objects.Make(pointers.Get(gd.NewStringName(nameOf(field.Type)))), gd.Free)}
+		child := [1]gdreference.Object{gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type)))))), gd.Free)}
 		gd.ObjectNotification(child[0], 0, false)
 		defer gdreference.EndObject(child[0])
 		native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))

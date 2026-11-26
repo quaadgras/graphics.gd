@@ -10,6 +10,8 @@ import (
 	"strings"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -57,8 +59,6 @@ func PointerWithOwnershipTransferredToGodot(obj gdreference.Object) EnginePointe
 	if raw == 0 {
 		return 0
 	}
-	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](unsafe.Pointer(&id)))
 	ExtensionInstanceGoOnly(raw, false)
 	return EnginePointer(raw)
 }
@@ -71,8 +71,7 @@ func PointerMustAssertInstanceID[T pointers.Generic[T, [3]uint64]](ptr gdextensi
 	if ptr == 0 {
 		return T{}
 	}
-	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(gdextension.Object(ptr), gdextension.CallReturns[gdextension.ObjectID](unsafe.Pointer(&id)))
+	id := gdcast.Object(ptr).ID()
 	return pointers.Let[T]([3]uint64{uint64(ptr), uint64(id)})
 }
 
@@ -109,7 +108,7 @@ func (self RefCounted) Free() {
 }
 
 func (self *RefCounted) SetObject(obj [1]gdreference.Object) bool {
-	ref := gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), refCountedClassTag)
+	ref := objectCast(gdreference.GetObject(obj[0]), refCountedClassTag)
 	if ref != 0 {
 		*self = RefCounted(obj[0])
 		return true
@@ -118,7 +117,7 @@ func (self *RefCounted) SetObject(obj [1]gdreference.Object) bool {
 }
 
 func ObjectIsAlive(raw [3]uint64) bool {
-	return raw[1] == 0 || gdextension.Host.Objects.Lookup(gdextension.ObjectID(raw[1])) != 0
+	return raw[1] == 0 || gdunsafe.ObjectID(raw[1]).Object() != (gdunsafe.Object{})
 }
 
 var debugFree = strings.Contains(os.Getenv("GDDEBUG"), "free")
@@ -126,7 +125,7 @@ var debugFree = strings.Contains(os.Getenv("GDDEBUG"), "free")
 // ReferenceCount returns the reference count of a RefCounted object, -1 for
 // any other object.
 func ReferenceCount(raw gdextension.Object) int {
-	ref := gdextension.Host.Objects.Cast(raw, refCountedClassTag)
+	ref := objectCast(raw, refCountedClassTag)
 	if ref == 0 {
 		return -1
 	}
@@ -136,7 +135,7 @@ func ReferenceCount(raw gdextension.Object) int {
 // Unreference drops one reference to a RefCounted object, which must not be
 // the last.
 func Unreference(raw gdextension.Object) {
-	if ref := gdextension.Host.Objects.Cast(raw, refCountedClassTag); ref != 0 {
+	if ref := objectCast(raw, refCountedClassTag); ref != 0 {
 		RefCounted(gdreference.RawObject(ref)).Unreference()
 	}
 }
@@ -145,7 +144,7 @@ func Free(raw gdextension.Object) {
 	if raw == 0 {
 		return
 	}
-	ref := gdextension.Host.Objects.Cast(raw, refCountedClassTag)
+	ref := objectCast(raw, refCountedClassTag)
 	if ref != 0 {
 		// Important that we don't destroy RefCounted objects, instead
 		// they should be unreferenced instead.
@@ -166,11 +165,11 @@ func Free(raw gdextension.Object) {
 		// thread, in queue order behind this goroutine's buffered uses.
 		ring.Threads.Run(func() {
 			ring.Main.Flush()
-			gdextension.Host.Objects.Unsafe.Free(raw)
+			gdcast.Object(raw).Free()
 		})
 		return
 	}
-	gdextension.Host.Objects.Unsafe.Free(raw)
+	gdcast.Object(raw).Free()
 }
 
 func ObjectFree(self gdreference.Object) {
@@ -254,3 +253,9 @@ type IsClassCastable interface {
 // resolve by node path relative to the object that was cast. See
 // [Object.As] and https://github.com/quaadgras/graphics.gd/discussions/283
 var BindStruct func(value any, root [1]gdreference.Object)
+
+// objectCast returns obj if it is of the class the tag is for (or of one
+// that extends it), 0 if it is not.
+func objectCast(obj gdextension.Object, to gdextension.ObjectType) gdextension.Object {
+	return gdcast.ObjectWord(gdcast.Object(obj).Cast(gdcast.ClassTag(to)))
+}

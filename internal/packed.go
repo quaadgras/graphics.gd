@@ -4,6 +4,8 @@ import (
 	"strings"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/noescape"
@@ -22,28 +24,28 @@ func (p *PackedVector3Array) Pointer() *PackedVector3Array { return p }
 func (p *PackedVector4Array) Pointer() *PackedVector4Array { return p }
 
 func (p PackedInt32Array) AsSlice() []int32 {
-	return gdmemory.IntoSlice[int32](gdextension.Host.Packed.Int32s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[int32](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedInt64Array) AsSlice() []int64 {
-	return gdmemory.IntoSlice[int64](gdextension.Host.Packed.Int64s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[int64](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedFloat32Array) AsSlice() []float32 {
-	return gdmemory.IntoSlice[float32](gdextension.Host.Packed.Float32s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[float32](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedFloat64Array) AsSlice() []float64 {
-	return gdmemory.IntoSlice[float64](gdextension.Host.Packed.Float64s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[float64](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedVector2Array) AsSlice() []Vector2 {
-	return gdmemory.IntoSlice[Vector2](gdextension.Host.Packed.Vector2s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[Vector2](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedVector3Array) AsSlice() []Vector3 {
-	return gdmemory.IntoSlice[Vector3](gdextension.Host.Packed.Vector3s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[Vector3](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedVector4Array) AsSlice() []Vector4 {
-	return gdmemory.IntoSlice[Vector4](gdextension.Host.Packed.Vector4s.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[Vector4](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedColorArray) AsSlice() []Color {
-	return gdmemory.IntoSlice[Color](gdextension.Host.Packed.Colors.Unsafe(pointers.Get(p)), int(p.Size()))
+	return gdmemory.IntoSlice[Color](packedData(pointers.Get(p)), int(p.Size()))
 }
 func (p PackedStringArray) Strings() []string {
 	var s = make([]string, p.Size())
@@ -54,14 +56,14 @@ func (p PackedStringArray) Strings() []string {
 }
 
 func (p PackedByteArray) Index(idx Int) byte {
-	return gdextension.Host.Packed.Bytes.Access(pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 func (p PackedByteArray) ToByteArray() PackedByteArray { return p.Duplicate() }
 func (p PackedByteArray) SetIndex(idx Int, value byte) {
 	if packedSet(p, builtin.PackedByteArray.set, gdextension.SizeInt, idx, int64(value)) {
 		return
 	}
-	gdmemory.Set[byte](gdextension.Host.Packed.Bytes.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[byte](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 // packedSet writes one element of a packed array through the engine's own
@@ -108,7 +110,7 @@ func (p PackedByteArray) Bytes() []byte {
 	out := make([]byte, n)
 	raw := pointers.Get(p)
 	for i := range out {
-		out[i] = gdextension.Host.Packed.Bytes.Access(raw, i)
+		out[i] = packedIndex(raw, i)
 	}
 	return out
 }
@@ -123,13 +125,13 @@ func (p PackedByteArray) Free() {
 }
 
 func (p PackedInt32Array) Index(idx Int) int32 {
-	return gdextension.Host.Packed.Int32s.Access(pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 func (p PackedInt32Array) SetIndex(idx Int, value int32) {
 	if packedSet(p, builtin.PackedInt32Array.set, gdextension.SizeInt, idx, int64(value)) {
 		return
 	}
-	gdmemory.Set[int32](gdextension.Host.Packed.Int32s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[int32](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedInt32Array) Free() {
@@ -143,7 +145,7 @@ func (p PackedInt32Array) Cap() int { return int(p.Size()) }
 
 func (p PackedInt64Array) Index(idx Int) int64 {
 	var i64 int64
-	gdextension.Host.Packed.Int64s.Access(pointers.Get(p), int(idx), gdextension.CallReturns[int64](unsafe.Pointer(&i64)))
+	i64 = packedIndex(pointers.Get(p), int(idx))
 	return i64
 }
 
@@ -151,7 +153,7 @@ func (p PackedInt64Array) SetIndex(idx Int, value int64) {
 	if packedSet(p, builtin.PackedInt64Array.set, gdextension.SizeInt, idx, value) {
 		return
 	}
-	gdmemory.Set[int64](gdextension.Host.Packed.Int64s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[int64](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedInt64Array) Free() {
@@ -164,14 +166,14 @@ func (p PackedInt64Array) Len() int { return int(p.Size()) }
 func (p PackedInt64Array) Cap() int { return int(p.Size()) }
 
 func (p PackedFloat32Array) Index(idx Int) float32 {
-	return gdextension.Host.Packed.Float32s.Access(pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedFloat32Array) SetIndex(idx Int, value float32) {
 	if packedSet(p, builtin.PackedFloat32Array.set, gdextension.SizeFloat, idx, float64(value)) {
 		return
 	}
-	gdmemory.Set[float32](gdextension.Host.Packed.Float32s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[float32](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedFloat32Array) Free() {
@@ -184,14 +186,14 @@ func (p PackedFloat32Array) Len() int { return int(p.Size()) }
 func (p PackedFloat32Array) Cap() int { return int(p.Size()) }
 
 func (p PackedFloat64Array) Index(idx Int) float64 {
-	return gdextension.Host.Packed.Float64s.Access(pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedFloat64Array) SetIndex(idx Int, value float64) {
 	if packedSet(p, builtin.PackedFloat64Array.set, gdextension.SizeFloat, idx, value) {
 		return
 	}
-	gdmemory.Set[float64](gdextension.Host.Packed.Float64s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[float64](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedFloat64Array) Free() {
@@ -218,7 +220,7 @@ func (p PackedStringArray) String() string {
 }
 
 func (p PackedStringArray) Index(idx Int) String {
-	return pointers.Raw[String](gdextension.Host.Packed.Strings.Access(pointers.Get(p), int(idx))).Copy()
+	return pointers.Raw[String](packedStringIndex(pointers.Get(p), int(idx))).Copy()
 }
 
 func (p PackedStringArray) SetIndex(idx Int, value String) {
@@ -226,11 +228,11 @@ func (p PackedStringArray) SetIndex(idx Int, value String) {
 		return // the engine takes its own share of the string
 	}
 	raw, _ := pointers.End(value.Copy())
-	gdmemory.Set[gdextension.String](gdextension.Host.Packed.Strings.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(gdextension.String{})), raw)
+	gdmemory.Set[gdextension.String](packedStringData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(gdextension.String{})), raw)
 }
 
 func (p PackedStringArray) AsSlice() []String {
-	var ptr = gdextension.Host.Packed.Strings.Unsafe(pointers.Get(p))
+	var ptr = packedStringData(pointers.Get(p))
 	var slice = make([]String, p.Size())
 	for i := range slice {
 		slice[i] = pointers.Raw[String](gdmemory.Get[gdextension.String](ptr + gdextension.Pointer(i)*gdextension.Pointer(unsafe.Sizeof([1]gdextension.String{}[0])))).Copy()
@@ -245,14 +247,14 @@ func (p PackedStringArray) Free() {
 }
 
 func (p PackedVector2Array) Index(idx Int) Vector2 {
-	return noescape.IndexPacked(gdextension.Host.Packed.Vector2s.Access, pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedVector2Array) SetIndex(idx Int, value Vector2) {
 	if packedSet(p, builtin.PackedVector2Array.set, gdextension.SizeVector2, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector2](gdextension.Host.Packed.Vector2s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector2](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector2Array) Free() {
@@ -265,14 +267,14 @@ func (p PackedVector2Array) Len() int { return int(p.Size()) }
 func (p PackedVector2Array) Cap() int { return int(p.Size()) }
 
 func (p PackedVector3Array) Index(idx Int) Vector3 {
-	return noescape.IndexPacked(gdextension.Host.Packed.Vector3s.Access, pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedVector3Array) SetIndex(idx Int, value Vector3) {
 	if packedSet(p, builtin.PackedVector3Array.set, gdextension.SizeVector3, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector3](gdextension.Host.Packed.Vector3s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector3](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector3Array) Free() {
@@ -285,14 +287,14 @@ func (p PackedVector3Array) Len() int { return int(p.Size()) }
 func (p PackedVector3Array) Cap() int { return int(p.Size()) }
 
 func (p PackedVector4Array) Index(idx Int) Vector4 {
-	return noescape.IndexPacked(gdextension.Host.Packed.Vector4s.Access, pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedVector4Array) SetIndex(idx Int, value Vector4) {
 	if packedSet(p, builtin.PackedVector4Array.set, gdextension.SizeVector4, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector4](gdextension.Host.Packed.Vector4s.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector4](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector4Array) Free() {
@@ -305,14 +307,14 @@ func (p PackedVector4Array) Len() int { return int(p.Size()) }
 func (p PackedVector4Array) Cap() int { return int(p.Size()) }
 
 func (p PackedColorArray) Index(idx Int) Color {
-	return noescape.IndexPacked(gdextension.Host.Packed.Colors.Access, pointers.Get(p), int(idx))
+	return packedIndex(pointers.Get(p), int(idx))
 }
 
 func (p PackedColorArray) SetIndex(idx Int, value Color) {
 	if packedSet(p, builtin.PackedColorArray.set, gdextension.SizeColor, idx, value) {
 		return
 	}
-	gdmemory.Set[Color](gdextension.Host.Packed.Colors.Unsafe(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Color](packedData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(value)), value)
 }
 
 func (p PackedColorArray) Free() {
@@ -332,7 +334,7 @@ func NewPackedByteArray() PackedByteArray {
 func NewPackedByteSlice(data []byte) PackedByteArray {
 	var array = NewPackedByteArray()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[byte](gdextension.Host.Packed.Bytes.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[byte](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -347,63 +349,63 @@ func (p PackedByteArray) CopyFromSlice(data []byte) {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[byte](gdextension.Host.Packed.Bytes.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[byte](packedData(pointers.Get(p)), data)
 }
 func (p PackedColorArray) CopyFromSlice(data []Color) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[Color](gdextension.Host.Packed.Colors.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[Color](packedData(pointers.Get(p)), data)
 }
 func (p PackedFloat32Array) CopyFromSlice(data []float32) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[float32](gdextension.Host.Packed.Float32s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[float32](packedData(pointers.Get(p)), data)
 }
 func (p PackedFloat64Array) CopyFromSlice(data []float64) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[float64](gdextension.Host.Packed.Float64s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[float64](packedData(pointers.Get(p)), data)
 }
 func (p PackedInt32Array) CopyFromSlice(data []int32) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[int32](gdextension.Host.Packed.Int32s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[int32](packedData(pointers.Get(p)), data)
 }
 func (p PackedInt64Array) CopyFromSlice(data []int64) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[int64](gdextension.Host.Packed.Int64s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[int64](packedData(pointers.Get(p)), data)
 }
 func (p PackedVector2Array) CopyFromSlice(data []Vector2) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[Vector2](gdextension.Host.Packed.Vector2s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[Vector2](packedData(pointers.Get(p)), data)
 }
 func (p PackedVector3Array) CopyFromSlice(data []Vector3) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[Vector3](gdextension.Host.Packed.Vector3s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[Vector3](packedData(pointers.Get(p)), data)
 }
 func (p PackedVector4Array) CopyFromSlice(data []Vector4) {
 	if len(data) == 0 {
 		return
 	}
 	p.SetIndex(0, data[0]) // unshares the buffer, see [packedSet]
-	gdmemory.LoadSlice[Vector4](gdextension.Host.Packed.Vector4s.Unsafe(pointers.Get(p)), data)
+	gdmemory.LoadSlice[Vector4](packedData(pointers.Get(p)), data)
 }
 
 func NewPackedColorArray() PackedColorArray {
@@ -413,7 +415,7 @@ func NewPackedColorArray() PackedColorArray {
 func NewPackedColorSlice(data []Color) PackedColorArray {
 	var array = NewPackedColorArray()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[Color](gdextension.Host.Packed.Colors.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[Color](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -424,7 +426,7 @@ func NewPackedFloat32Array() PackedFloat32Array {
 func NewPackedFloat32Slice(data []float32) PackedFloat32Array {
 	var array = NewPackedFloat32Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[float32](gdextension.Host.Packed.Float32s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[float32](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -435,7 +437,7 @@ func NewPackedInt32Array() PackedInt32Array {
 func NewPackedInt32Slice(data []int32) PackedInt32Array {
 	var array = NewPackedInt32Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[int32](gdextension.Host.Packed.Int32s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[int32](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -469,7 +471,7 @@ func NewPackedVector2Array() PackedVector2Array {
 func NewPackedVector2Slice(data []Vector2) PackedVector2Array {
 	var array = NewPackedVector2Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[Vector2](gdextension.Host.Packed.Vector2s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[Vector2](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -480,7 +482,7 @@ func NewPackedVector3Array() PackedVector3Array {
 func NewPackedVector3Slice(data []Vector3) PackedVector3Array {
 	var array = NewPackedVector3Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[Vector3](gdextension.Host.Packed.Vector3s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[Vector3](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -491,7 +493,7 @@ func NewPackedVector4Array() PackedVector4Array {
 func NewPackedVector4Slice(data []Vector4) PackedVector4Array {
 	var array = NewPackedVector4Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[Vector4](gdextension.Host.Packed.Vector4s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[Vector4](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -502,7 +504,7 @@ func NewPackedInt64Array() PackedInt64Array {
 func NewPackedInt64Slice(data []int64) PackedInt64Array {
 	var array = NewPackedInt64Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[int64](gdextension.Host.Packed.Int64s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[int64](packedData(pointers.Get(array)), data)
 	return array
 }
 
@@ -513,6 +515,33 @@ func NewPackedFloat64Array() PackedFloat64Array {
 func NewPackedFloat64Slice(data []float64) PackedFloat64Array {
 	var array = NewPackedFloat64Array()
 	array.Resize(Int(len(data)))
-	gdmemory.LoadSlice[float64](gdextension.Host.Packed.Float64s.Unsafe(pointers.Get(array)), data)
+	gdmemory.LoadSlice[float64](packedData(pointers.Get(array)), data)
 	return array
+}
+
+// packable is an element type of a packed array, other than a string.
+type packable interface {
+	byte | int32 | int64 | float32 | float64 | Color | Vector2 | Vector3 | Vector4
+}
+
+// packedData returns the address of the first element of a packed array,
+// for reading: the elements stay there until the array is modified or freed.
+func packedData[T packable](p gdextension.PackedArray[T]) gdextension.Pointer {
+	return gdextension.Pointer(gdcast.To[gdunsafe.PackedArray[T]](p).Pointer(0))
+}
+
+// packedIndex returns the element at an index of a packed array.
+func packedIndex[T packable](p gdextension.PackedArray[T], index int) T {
+	return gdcast.To[gdunsafe.PackedArray[T]](p).Index(index)
+}
+
+// packedStringData is packedData for a packed array of strings.
+func packedStringData(p gdextension.PackedArray[gdextension.String]) gdextension.Pointer {
+	return gdextension.Pointer(gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](p).Pointer(0))
+}
+
+// packedStringIndex returns the string at an index of a packed array, which
+// still belongs to the array.
+func packedStringIndex(p gdextension.PackedArray[gdextension.String], index int) gdextension.String {
+	return gdcast.StringWord(gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](p).Index(index))
 }

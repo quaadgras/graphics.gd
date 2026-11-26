@@ -3,8 +3,11 @@ package Engine
 import (
 	"runtime"
 	"sync"
+	"unsafe"
 
+	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/pointers"
@@ -25,7 +28,7 @@ func Allocate[T comparable](val T) Pointer[T] {
 
 // Version returns the version of the Engine.
 func Version() string {
-	return pointers.New[gd.String](gdextension.Host.Version.String()).String()
+	return pointers.New[gd.String](gdcast.StringWord(gdunsafe.Version())).String()
 }
 
 var (
@@ -36,12 +39,12 @@ var (
 	push_error_fn,
 	push_warning_fn gdextension.FunctionID
 	print_setup = sync.OnceFunc(func() {
-		print_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("print")), 2648703342)
-		print_rich_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("print_rich")), 2648703342)
-		print_err_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("printerr")), 2648703342)
-		print_verbose_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("print_verbose")), 2648703342)
-		push_error_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("push_error")), 2648703342)
-		push_warning_fn = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("push_warning")), 2648703342)
+		print_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("print"))), 2648703342))
+		print_rich_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("print_rich"))), 2648703342))
+		print_err_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("printerr"))), 2648703342))
+		print_verbose_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("print_verbose"))), 2648703342))
+		push_error_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("push_error"))), 2648703342))
+		push_warning_fn = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityOf(gdcast.StringName(pointers.Get(gd.NewStringName("push_warning"))), 2648703342))
 	})
 )
 
@@ -53,7 +56,7 @@ func Println(v ...any) { //gd:print
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(print_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](print_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }
 
 // PrintRich converts one or more arguments of any type to string in the best way possible
@@ -78,7 +81,7 @@ func PrintRich(v ...any) { //gd:print_rich
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(print_rich_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](print_rich_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }
 
 // Log prints one or more arguments to strings in the best way possible to standard error line
@@ -88,7 +91,7 @@ func Log(v ...any) { //gd:printerr
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(print_err_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](print_err_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }
 
 // Logv prints if verbose mode is enabled (OS.is_stdout_verbose returning true), converts one or
@@ -99,7 +102,7 @@ func Logv(v ...any) { //gd:print_verbose
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(print_verbose_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](print_verbose_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }
 
 // Print prints one or more arguments to strings in the best way possible to the OS terminal.
@@ -110,7 +113,7 @@ func Print(v ...any) { //gd:prints printraw printt
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(print_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](print_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }
 
 // Raise pushes an error message to Godot's built-in debugger and to the OS terminal.
@@ -118,12 +121,12 @@ func Raise(err error) { //gd:push_error
 	pc, file, line, ok := runtime.Caller(1)
 	if ok {
 		name := runtime.FuncForPC(pc).Name()
-		gdextension.Host.Log.Error(err.Error(), "", name, file, int32(line), false)
+		gdunsafe.Log(gdunsafe.LogError, err.Error(), "", name, file, int(int32(line)), false)
 	} else {
 		print_setup()
 		var variants []gdextension.Variant
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(err.Error()))))
-		gdextension.Host.Builtin.Functions.Call(push_error_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+		gdcast.To[gdunsafe.Utility](push_error_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 	}
 }
 
@@ -134,5 +137,5 @@ func RaiseWarning(v ...any) { //gd:push_warning
 	for _, value := range v {
 		variants = append(variants, gdextension.Variant(pointers.Get(gd.NewVariant(value))))
 	}
-	gdextension.Host.Builtin.Functions.Call(push_warning_fn, nil, gdextension.ShapeVariants(len(variants)), gdextension.CallAccepts[any](&variants[0]))
+	gdcast.To[gdunsafe.Utility](push_warning_fn).Call(gdunsafe.Shape(gdextension.ShapeVariants(len(variants))), unsafe.Pointer(&variants[0]), nil)
 }

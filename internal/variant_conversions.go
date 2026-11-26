@@ -8,10 +8,13 @@ import (
 	"time"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
+	"graphics.gd/variant"
 	VariantPkg "graphics.gd/variant"
 	ArrayType "graphics.gd/variant/Array"
 	BasisType "graphics.gd/variant/Basis"
@@ -460,7 +463,7 @@ func newArray(val reflect.Value) Array {
 		panic("gd.Variant: unsupported array element type " + val.Type().Elem().String())
 	}
 	var array = NewArray()
-	gdextension.Host.Builtin.Types.SetupArray(pointers.Get(array), vtype, gdextension.StringName{}, [3]uint64{})
+	gdcast.Array(pointers.Get(array)).SetTyped(variant.Type(vtype), gdunsafe.StringName{}, gdunsafe.Variant{})
 	array.Resize(Int(val.Len()))
 	for i := 0; i < val.Len(); i++ {
 		array.SetIndex(Int(i), NewVariant(val.Index(i).Interface()))
@@ -604,16 +607,16 @@ func (variant Variant) ConvenientInterface() any {
 		n := int(keys.Size())
 		converted := make(map[any]any, n)
 		for i := 0; i < n; i++ {
-			var keyRaw [3]uint64
-			gdextension.Host.Array.Get(pointers.Get(keys), i, gdextension.CallReturns[gdextension.Variant](&keyRaw[0]))
-			key := pointers.Raw[Variant](keyRaw)
+			keyRaw := gdcast.Array(pointers.Get(keys)).Index(i)
+			key := pointers.Raw[Variant]([3]uint64(keyRaw))
 			index := key.ConvenientInterface()
 			if index != nil && !reflect.TypeOf(index).Comparable() {
 				index = key.Interface()
 			}
-			var valRaw [3]uint64
-			gdextension.Host.Dictionaries.Get(pointers.Get(dictionary), pointers.Get(key), gdextension.CallReturns[gdextension.Variant](&valRaw))
-			converted[index] = pointers.Raw[Variant](valRaw).ConvenientInterface()
+			valRaw, _ := gdcast.Dictionary(pointers.Get(dictionary)).Lookup(keyRaw)
+			converted[index] = pointers.Raw[Variant]([3]uint64(valRaw)).ConvenientInterface()
+			valRaw.Free()
+			keyRaw.Free()
 		}
 		return converted
 	case gdextension.TypeArray:
@@ -621,9 +624,9 @@ func (variant Variant) ConvenientInterface() any {
 		n := int(array.Size())
 		converted := make([]any, n)
 		for i := 0; i < n; i++ {
-			var raw [3]uint64
-			gdextension.Host.Array.Get(pointers.Get(array), i, gdextension.CallReturns[gdextension.Variant](&raw[0]))
-			converted[i] = pointers.Raw[Variant](raw).ConvenientInterface()
+			raw := gdcast.Array(pointers.Get(array)).Index(i)
+			converted[i] = pointers.Raw[Variant]([3]uint64(raw)).ConvenientInterface()
+			raw.Free()
 		}
 		return converted
 	case gdextension.TypePackedByteArray:

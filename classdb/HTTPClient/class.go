@@ -39,6 +39,8 @@ import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
 import "graphics.gd/internal/noescape"
+import "graphics.gd/internal/gdcast"
+import "graphics.gd/gdunsafe"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -78,6 +80,8 @@ var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
 var _ noescape.Variant
+var _ gdunsafe.Object
+var _ = gdcast.Object
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -119,8 +123,8 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.HTTPClient
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
 	connect_to_host                    gdextension.MethodForClass `hash:"504540374"`
 	set_connection                     gdextension.MethodForClass `hash:"3281897016"`
@@ -148,12 +152,12 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("HTTPClient")
-		otype = gdextension.Host.Objects.Type(sname)
-		gd.LinkMethods(sname, &methods, false)
+		sname = gdunsafe.UTF8.Intern("HTTPClient")
+		otype = gdunsafe.Class(sname).Tag()
+		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -397,14 +401,14 @@ type class [1]gdclass.HTTPClient
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewHTTPClient(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewHTTPClient(obj[0])
 		return true
 	}
@@ -421,14 +425,14 @@ func New() Instance {
 				gdreference.SetObject(gdclass.GetHTTPClient(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
 					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+						gdcast.Object(raw).Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.HTTPClient{gdclass.NewHTTPClient(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.HTTPClient{gdclass.NewHTTPClient(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }

@@ -5,6 +5,8 @@ package gd
 import (
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -72,7 +74,7 @@ func (s String) String() string {
 	// and slice by the number of bytes actually written (which includes the
 	// NUL terminator when the string fits, so drop a trailing NUL).
 	var buf = make([]byte, s.Length()*4+1)
-	n := gdextension.Host.Strings.Encode.UTF8(pointers.Get(s), buf)
+	n := gdunsafe.UTF8.Encode(gdcast.String(pointers.Get(s)), buf)
 	if n > 0 && buf[n-1] == 0 {
 		n--
 	}
@@ -161,7 +163,7 @@ func InternalString(s StringType.Unicode) String {
 		if name, ok := static_strings[str]; ok {
 			return pointers.Raw[String](name)
 		}
-		name := gdextension.Host.Strings.Decode.UTF8(str)
+		name := gdcast.StringWord(gdunsafe.UTF8.String(str))
 		static_strings[str] = name
 		return pointers.Raw[String](name)
 	}
@@ -196,30 +198,30 @@ func (proxy StringProxy) String(raw complex128) string {
 	return pointers.Load[String](raw).String()
 }
 func (proxy StringProxy) Index(raw complex128, n int) byte {
-	return byte(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[String](raw)), n))
+	return byte(gdcast.String(pointers.Get(pointers.Load[String](raw))).Index(n))
 }
 func (proxy StringProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[String](raw)
 	next := s.Substr(0, s.Length())
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[String](raw)), 0)), 0, StringType.Via(WrapString(next))
+	return StringType.Rune(gdcast.String(pointers.Get(pointers.Load[String](raw))).Index(0)), 0, StringType.Via(WrapString(next))
 }
 func (proxy StringProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	str := s.Substr(0, s.Length())
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapString(str))
 }
 func (proxy StringProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	s2 := pointers.Load[String](raw2)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(s2)))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2)))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
@@ -231,7 +233,7 @@ func InternalNodePath(s Path.ToNode) NodePath {
 		if name, ok := static_nodepaths[str]; ok {
 			return pointers.Raw[NodePath](name)
 		}
-		name := gdextension.Host.Strings.Decode.UTF8(str)
+		name := gdcast.StringWord(gdunsafe.UTF8.String(str))
 		path := noescape.Make[gdextension.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&name))
 		static_nodepaths[str] = path
 		noescape.Free(gdextension.TypeString, &name)
@@ -269,31 +271,31 @@ func (NodePathProxy) String(raw complex128) string {
 	return pointers.Load[NodePath](raw).String()
 }
 func (NodePathProxy) Index(raw complex128, n int) byte {
-	return byte(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[NodePath](raw).InternalString()), n))
+	return byte(gdcast.String(pointers.Get(pointers.Load[NodePath](raw).InternalString())).Index(n))
 }
 func (NodePathProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[NodePath](raw)
 	str := s.InternalString()
 	next := str.Substr(0, 1)
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(str), 0)), 0, StringType.Via(WrapString(next))
+	return StringType.Rune(gdcast.String(pointers.Get(str)).Index(0)), 0, StringType.Via(WrapString(next))
 }
 func (NodePathProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	str := s.InternalString()
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapNodePath(str.NodePath()))
 }
 func (NodePathProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	s2 := pointers.Load[NodePath](raw2)
 	sub := s.InternalString()
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(s2.InternalString())))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2.InternalString())))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
 func (NodePathProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	sub := s.InternalString()
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
 func (NodePathProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
@@ -305,7 +307,7 @@ func InternalStringName(s StringType.Name) StringName {
 		if name, ok := static_string_names[str]; ok {
 			return pointers.Raw[StringName](name)
 		}
-		name := gdextension.Host.Strings.Intern.UTF8(str)
+		name := gdcast.StringNameWord(gdunsafe.UTF8.Intern(str))
 		static_string_names[str] = name
 		return pointers.Raw[StringName](name)
 	}
@@ -338,33 +340,47 @@ func (StringNameProxy) String(raw complex128) string {
 func (StringNameProxy) Index(raw complex128, n int) byte {
 	name := pointers.Load[StringName](raw)
 	s := name.Substr(0, name.Length())
-	return byte(gdextension.Host.Strings.Access(pointers.Get(s), n))
+	return byte(gdcast.String(pointers.Get(s)).Index(n))
 }
 func (StringNameProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[StringName](raw)
 	next := s.Substr(0, 1).StringName()
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(s.Substr(0, s.Length())), 0)), 0, StringType.Via(WrapStringName(next))
+	return StringType.Rune(gdcast.String(pointers.Get(s.Substr(0, s.Length()))).Index(0)), 0, StringType.Via(WrapStringName(next))
 }
 func (StringNameProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	str := s.Substr(0, s.Length())
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapStringName(str.StringName()))
 }
 func (StringNameProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	s2 := pointers.Load[StringName](raw2).String()
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(s2))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(s2))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
 func (StringNameProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
 func (StringNameProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
 	other := pointers.Load[StringName](raw2)
 	return int(pointers.Load[StringName](raw).CasecmpTo(other.Substr(0, other.Length())))
+}
+
+// stringAppend returns s with other appended, which replaces s.
+func stringAppend(s, other gdextension.String) gdextension.String {
+	str := gdcast.String(s)
+	str.Append(gdcast.String(other))
+	return gdcast.StringWord(str)
+}
+
+// stringAppendRune returns s with r appended, which replaces s.
+func stringAppendRune(s gdextension.String, r rune) gdextension.String {
+	str := gdcast.String(s)
+	str.AppendRune(r)
+	return gdcast.StringWord(str)
 }

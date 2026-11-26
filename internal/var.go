@@ -5,6 +5,7 @@ package gd
 import (
 	"reflect"
 
+	"graphics.gd/gdunsafe"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -68,7 +69,7 @@ func (s Variant) Free() {
 	if !ok {
 		return
 	}
-	gdextension.Host.Variants.Unsafe.Free(ptr)
+	gdunsafe.Variant(ptr).Free()
 }
 
 type Iterator struct {
@@ -80,23 +81,20 @@ type iterator pointers.Type[iterator, gdextension.Iterator]
 
 func (iter iterator) Free() {
 	if ptr, ok := pointers.End(iter); ok {
-		gdextension.Host.Variants.Unsafe.Free(gdextension.Variant(ptr))
+		gdunsafe.Variant(ptr).Free()
 	}
 }
 
 func (iter Iterator) Next() bool {
-	var err gdextension.CallError
-	var raw = pointers.Get(iter.iter)
-	next := gdextension.Host.Iterators.Next(pointers.Get(iter.self), gdextension.CallMutates[gdextension.Iterator](&raw), gdextension.CallReturns[gdextension.CallError](&err))
-	pointers.Set(iter.iter, raw)
+	var raw = gdunsafe.Iterator(pointers.Get(iter.iter))
+	next := raw.Next(gdunsafe.Variant(pointers.Get(iter.self)))
+	pointers.Set(iter.iter, gdextension.Iterator(raw))
 	return next
 }
 
 func (iter Iterator) Value() Variant {
-	var err gdextension.CallError
-	var raw gdextension.Variant
-	gdextension.Host.Iterators.Load(pointers.Get(iter.self), pointers.Get(iter.iter), gdextension.CallReturns[gdextension.Variant](&raw), gdextension.CallReturns[gdextension.CallError](&err))
-	if err.Type != 0 {
+	raw, ok := gdunsafe.Iterator(pointers.Get(iter.iter)).Value(gdunsafe.Variant(pointers.Get(iter.self)))
+	if !ok {
 		panic("failed to get iterator value")
 	}
 	return pointers.New[Variant]([3]uint64(raw))

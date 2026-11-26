@@ -38,6 +38,8 @@ import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
 import "graphics.gd/internal/noescape"
+import "graphics.gd/internal/gdcast"
+import "graphics.gd/gdunsafe"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -78,6 +80,8 @@ var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
 var _ noescape.Variant
+var _ gdunsafe.Object
+var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -120,8 +124,8 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.JavaClassWrapper
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
 	wrap                gdextension.MethodForClass `hash:"1124367868"`
 	get_exception       gdextension.MethodForClass `hash:"3277089691"`
@@ -131,12 +135,12 @@ var methods struct {
 
 func init() {
 	gd.PlatformLinks = append(gd.PlatformLinks, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("JavaClassWrapper")
-		otype = gdextension.Host.Objects.Type(sname)
-		gd.LinkMethods(sname, &methods, false)
+		sname = gdunsafe.UTF8.Intern("JavaClassWrapper")
+		otype = gdunsafe.Class(sname).Tag()
+		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -145,7 +149,7 @@ var self [1]gdclass.JavaClassWrapper
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewJavaClassWrapper(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewJavaClassWrapper(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
 }
 
 /*
@@ -253,14 +257,14 @@ type class [1]gdclass.JavaClassWrapper
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJavaClassWrapper(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJavaClassWrapper(obj[0])
 		return true
 	}

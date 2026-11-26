@@ -21,9 +21,9 @@ func generate_gdextension_web_cgo_callbacks() error {
 		return err
 	}
 	defer file.Close()
-	// The same trampolines are included by gd.h when it is compiled for the
+	// The same trampolines are included by gd_legacy.h when it is compiled for the
 	// web (see the __EMSCRIPTEN__ branch there); relink.sh copies this
-	// header next to gd.h in the engine tree.
+	// header next to gd_legacy.h in the engine tree.
 	root, err := os.Create("../gd_web_callbacks.h")
 	if err != nil {
 		return err

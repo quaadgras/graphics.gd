@@ -7,7 +7,7 @@
 #else
     #include "gdextension_interface.h"
 #endif
-#include "gd.h"
+#include "gd_legacy.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -54,6 +54,11 @@
 #define LOAD_PROC_ADDRESS(m_name, m_type) gdextension_##m_name = (m_type)p_get_proc_address(#m_name);
 
 static GDExtensionClassLibraryPtr gd_library = NULL;
+// What the engine passed to gd_extension_init, kept for gdunsafe to attach to
+// the same engine (see gdunsafe.Attach) while both implementations exist.
+static GDExtensionInterfaceGetProcAddress gd_get_proc_address = NULL;
+void *gd_legacy_get_proc_address(void) { return (void *)gd_get_proc_address; }
+void *gd_legacy_library(void) { return (void *)gd_library; }
 static GDExtensionGodotVersion2 gd_godot_version_cached = {};
 
 typedef struct { uint64_t part[2]; } result_16;
@@ -479,6 +484,7 @@ EXPORT GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_ge
 	LOAD_PROC_ADDRESS(image_ptr, GDExtensionInterfaceImagePtr);
 	LOAD_PROC_ADDRESS(register_main_loop_callbacks, GDExtensionInterfaceRegisterMainLoopCallbacks);
     gd_library = p_library;
+    gd_get_proc_address = p_get_proc_address;
     r_initialization->userdata = 0;
     r_initialization->minimum_initialization_level = GDEXTENSION_INITIALIZATION_CORE;
     r_initialization->initialize = engine_init;

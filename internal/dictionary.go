@@ -5,6 +5,8 @@ import (
 	"iter"
 	"reflect"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -13,15 +15,15 @@ import (
 )
 
 func (d Dictionary) Index(key Variant) Variant {
-	var raw [3]uint64
-	// Dictionaries.Get fills a shallow variant header; Copy() is required for
-	// independent ownership (same as Array.Index).
-	gdextension.Host.Dictionaries.Get(pointers.Get(d), pointers.Get(key), gdextension.CallReturns[gdextension.Variant](&raw))
-	return pointers.Raw[Variant](raw).Copy()
+	// the value comes back as a copy, which the result owns (Nil if the key
+	// is missing).
+	value, _ := gdcast.Dictionary(pointers.Get(d)).Lookup(gdunsafe.Variant(pointers.Get(key)))
+	return pointers.New[Variant]([3]uint64(value))
 }
 
 func (d Dictionary) SetIndex(key Variant, value Variant) {
-	gdextension.Host.Dictionaries.Set(pointers.Get(d), pointers.Get(key), pointers.Cut(value.Copy(), true))
+	// the dictionary takes a copy of the value.
+	gdcast.Dictionary(pointers.Get(d)).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(value)))
 }
 
 func (d Dictionary) Free() {

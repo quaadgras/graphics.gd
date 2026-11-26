@@ -9,7 +9,9 @@ import (
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/AudioEffectInstance"
 	"graphics.gd/classdb/Resource"
+	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadcheck"
@@ -57,7 +59,7 @@ func TestGetGodotVersion(t *testing.T) {
 	if gdextension.Host.Version.Major() < 3 {
 		t.Fail()
 	}
-	if gdextension.Host.Version.String() == (gdextension.String{}) {
+	if gdcast.StringWord(gdunsafe.Version()) == (gdextension.String{}) {
 		t.Fail()
 	}
 }
@@ -86,13 +88,13 @@ func TestNativeStructSize(t *testing.T) {
 		"PhysicsServer3DExtensionMotionCollision": unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionCollision{}),
 		"PhysicsServer3DExtensionMotionResult":    unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionResult{}),
 	} {
-		if size := gdextension.Host.Memory.Sizeof(pointers.Get(gd.NewStringName(name))); uintptr(size) != expectation {
+		if size := gdunsafe.Sizeof(gdcast.StringName(pointers.Get(gd.NewStringName(name)))); uintptr(size) != expectation {
 			t.Fatalf("Our size of %v is %v, but Godot's is %v", name, expectation, size)
 		}
 	}
 }
 
 func TestLog(t *testing.T) {
-	gdextension.Host.Log.Error("This is a test error message", "go", "gd_test.TestLog", "gd_test.go", 42, true)
-	gdextension.Host.Log.Warning("This is a test warning message", "go", "gd_test.TestLog", "gd_test.go", 43, true)
+	gdunsafe.Log(gdunsafe.LogError, "This is a test error message", "go", "gd_test.TestLog", "gd_test.go", int(42), true)
+	gdunsafe.Log(gdunsafe.LogWarning, "This is a test warning message", "go", "gd_test.TestLog", "gd_test.go", int(43), true)
 }

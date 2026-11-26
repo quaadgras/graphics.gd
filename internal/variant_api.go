@@ -3,8 +3,8 @@
 package gd
 
 import (
-	"unsafe"
-
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 )
@@ -14,67 +14,56 @@ import (
 
 // Copy returns a copy of the variant that will belong to the provided context.
 func (variant Variant) Copy() Variant {
-	var raw [3]uint64
-	gdextension.Host.Variants.Copy(pointers.Get(variant), gdextension.CallReturns[gdextension.Variant](&raw))
-	return pointers.New[Variant](raw)
+	return pointers.New[Variant]([3]uint64(gdunsafe.Variant(pointers.Get(variant)).Copy(false)))
 }
 
 // Type returns the variant's type, similar to [reflect.Kind] but for a variant
 // value.
 func (variant Variant) Type() gdextension.VariantType {
-	return gdextension.Host.Variants.Type(pointers.Get(variant))
+	return gdextension.VariantType(gdunsafe.Variant(pointers.Get(variant)).Type())
 }
 
 // Get returns the value specified by the given key variant and a boolean
 // indiciating whether the get operation was valid.
 func (variant Variant) Get(key Variant) (val Variant, ok bool) {
-	var raw [3]uint64
-	ok = gdextension.Host.Variants.Get.Index(pointers.Get(variant), pointers.Get(key), gdextension.CallReturns[gdextension.Variant](&raw))
-	return pointers.New[Variant](raw), ok
+	raw, ok := gdunsafe.Variant(pointers.Get(variant)).Lookup(gdunsafe.Variant(pointers.Get(key)))
+	return pointers.New[Variant]([3]uint64(raw)), ok
 }
 
 // Set sets the value specified by the given key variant to the given value
 // variant. Returns true if the set operation was valid.
 func (variant Variant) Set(key, val Variant) bool {
-	return gdextension.Host.Variants.Set.Index(pointers.Get(variant), pointers.Get(key), pointers.Get(val))
+	return gdunsafe.Variant(pointers.Get(variant)).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(val)))
 }
 
 // Call calls a method on the variant dynamically.
 func (variant Variant) Call(method StringName, args ...Variant) (Variant, error) {
-	var raw [3]uint64
-	var converted []gdextension.Variant
+	var converted []gdunsafe.Variant
 	for i := range args {
-		converted = append(converted, gdextension.Variant(pointers.Get(args[i])))
+		converted = append(converted, gdunsafe.Variant(pointers.Get(args[i])))
 	}
-	var err gdextension.CallError
-	gdextension.Host.Variants.Call(pointers.Get(variant), pointers.Get(method), gdextension.CallReturns[gdextension.Variant](&raw), len(args), gdextension.CallAccepts[gdextension.Variant](unsafe.SliceData(converted)), gdextension.CallReturns[gdextension.CallError](&err))
-	return pointers.New[Variant](raw), err.Err()
+	raw, err := gdunsafe.Variant(pointers.Get(variant)).Call(gdcast.StringName(pointers.Get(method)), converted...)
+	return pointers.New[Variant]([3]uint64(raw)), gdcast.ErrorWord(err).Err()
 }
 
 // Iterator returns an iterator for the variant.
 func (variant Variant) Iterator() Iterator {
-	var err gdextension.CallError
-	var raw gdextension.Iterator
-	gdextension.Host.Iterators.Make(pointers.Get(variant), gdextension.CallReturns[gdextension.Iterator](&raw), gdextension.CallReturns[gdextension.CallError](&err))
-	if err.Type != 0 {
+	raw, ok := gdunsafe.Variant(pointers.Get(variant)).Iterator()
+	if !ok {
 		panic("failed to initialize iterator")
 	}
 	return Iterator{
 		self: variant,
-		iter: pointers.New[iterator](raw),
+		iter: pointers.New[iterator](gdextension.Iterator(raw)),
 	}
 }
 
 // Hash returns the hash value of the variant.
 func (variant Variant) Hash() Int {
-	var hash int64
-	gdextension.Host.Variants.Hash(pointers.Get(variant), gdextension.CallReturns[int64](&hash))
-	return hash
+	return gdunsafe.Variant(pointers.Get(variant)).Hash(0)
 }
 
 // RecursiveHash returns the hash value of the variant recursively.
 func (variant Variant) RecursiveHash(count Int) Int {
-	var hash int64
-	gdextension.Host.Variants.Deep.Hash(pointers.Get(variant), int(count), gdextension.CallReturns[int64](&hash))
-	return hash
+	return gdunsafe.Variant(pointers.Get(variant)).Hash(int(count))
 }

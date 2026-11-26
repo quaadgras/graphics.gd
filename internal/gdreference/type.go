@@ -1,6 +1,8 @@
 package gdreference
 
 import (
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 )
 
@@ -25,7 +27,7 @@ func GC(free func(gdextension.Object)) {
 			}
 			if obj.inEngine == 0 {
 				if obj.objectID != 0 {
-					raw := gdextension.Host.Objects.Lookup(obj.objectID)
+					raw := gdcast.ObjectWord(gdunsafe.ObjectID(obj.objectID).Object())
 					*obj = object{}
 					free(raw)
 				}

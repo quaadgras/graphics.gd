@@ -345,14 +345,14 @@ func TestGoroutineReferenceLifetimes(t *testing.T) {
 		node.SetName("lifetimes")
 		image := Image.CreateEmpty(2, 2, false, Image.FormatRgba8)
 		var (
-			name      = Node.Advanced(node).GetName()                             // String.Name
+			name      = Node.Advanced(node).GetName()                               // String.Name
 			path      = Node.Advanced(node).GetPathTo([1]gdclass.Node(node), false) // Path.ToNode
-			renamed   = Node.Advanced(node).Renamed()                             // Signal.Any
-			host      = OS.Advanced().GetName()                                   // String.Readable
-			copyright = Engine.Advanced().GetCopyrightInfo()                      // Array.Contains[Dictionary.Any]
+			renamed   = Node.Advanced(node).Renamed()                               // Signal.Any
+			host      = OS.Advanced().GetName()                                     // String.Readable
+			copyright = Engine.Advanced().GetCopyrightInfo()                        // Array.Contains[Dictionary.Any]
 			numbers   = gd.ArrayFromSlice[Array.Contains[int64]]([]int64{10, 20, 30})
-			data      = Image.Advanced(image).GetData()                           // Packed.Bytes
-			class     = Object.Call(Object.New(), "get_class")                    // variant.Any
+			data      = Image.Advanced(image).GetData()        // Packed.Bytes
+			class     = Object.Call(Object.New(), "get_class") // variant.Any
 		)
 		runtime.GC() // the values must survive the Go collector (they are still referenced) ...
 		waitFrames(4)

@@ -8,8 +8,11 @@ import (
 	"strings"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
+	"graphics.gd/variant"
 )
 
 var Linked bool = false
@@ -44,6 +47,7 @@ func LinkPlatform() {
 
 func Init(level gdextension.InitializationLevel) {
 	if !LinkedCore && level == gdextension.InitializationLevelCore {
+		AttachUnsafe()
 		linkBuiltin()
 		linkTypeset()
 		linkTypesetCreation()
@@ -84,7 +88,7 @@ func linkBuiltin() {
 				panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 			}
 			vtype, _ := variantTypeFromName(class.Name)
-			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdextension.Host.Builtin.Types.Method(vtype, pointers.Get(methodName), Int(hash))
+			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.DynamicMethodOf(variant.Type(vtype), gdcast.StringName(pointers.Get(methodName)), hash))
 		}
 	}
 }
@@ -109,7 +113,7 @@ func LinkMethods(className gdextension.StringName, methods any, editor bool) {
 			panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 		}
 		// 0 for a method that the engine was built without.
-		*(direct.Interface().(*gdextension.MethodForClass)) = gdextension.Host.Objects.Method.Lookup(className, pointers.Get(methodName), hash)
+		*(direct.Interface().(*gdextension.MethodForClass)) = gdcast.MethodWord(gdcast.Class(className).Method(gdcast.StringName(pointers.Get(methodName)), hash))
 
 		methodName.Free()
 	}
@@ -118,7 +122,7 @@ func LinkMethods(className gdextension.StringName, methods any, editor bool) {
 var refCountedClassTag gdextension.ObjectType
 
 func linkTypeset() {
-	refCountedClassTag = gdextension.Host.Objects.Type(pointers.Get(NewStringName("RefCounted")))
+	refCountedClassTag = gdcast.ClassTagWord(gdcast.Class(pointers.Get(NewStringName("RefCounted"))).Tag())
 }
 
 // linkTypesetCreation, each field is an array of constructors.
@@ -129,7 +133,7 @@ func linkTypesetCreation() {
 		vtype, _ := variantTypeFromName(field.Name)
 		for i := 0; i < field.Type.Len(); i++ {
 			value := reflect.NewAt(field.Type.Elem(), unsafe.Add(rvalue.Addr().UnsafePointer(), field.Offset+uintptr(i)*esize))
-			*(value.Interface().(*gdextension.FunctionID)) = gdextension.Host.Builtin.Types.Constructor(vtype, i)
+			*(value.Interface().(*gdextension.FunctionID)) = gdcast.To[gdextension.FunctionID](gdunsafe.DynamicConstructorOf(variant.Type(vtype), i))
 		}
 	}
 }

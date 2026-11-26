@@ -4,6 +4,8 @@ import (
 	"runtime"
 	"unsafe"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/jumponly"
@@ -26,16 +28,8 @@ func callBuiltinMethod[T any](self unsafe.Pointer, method gdextension.MethodForB
 		ring.Main.Flush()
 	}
 	var result T
-	call_builtin_noescape(self, method, unsafe.Pointer(&result), shape, args)
+	gdcast.To[gdunsafe.DynamicMethod](method).Call(self, gdunsafe.Shape(shape), args, unsafe.Pointer(&result))
 	return result
-}
-
-//go:noescape
-func call_builtin_noescape(self unsafe.Pointer, method gdextension.MethodForBuiltinType, result unsafe.Pointer, shape gdextension.Shape, args unsafe.Pointer)
-
-//go:linkname call_builtin graphics.gd/internal.call_builtin_noescape
-func call_builtin(self unsafe.Pointer, method gdextension.MethodForBuiltinType, result unsafe.Pointer, shape gdextension.Shape, args unsafe.Pointer) {
-	gdextension.Host.Builtin.Types.Unsafe.Call(gdextension.CallMutates[any](self), method, gdextension.CallReturns[any](result), shape, gdextension.CallAccepts[any](args))
 }
 
 // builtin methods that are strictly required for graphics.gd to function.
@@ -637,7 +631,7 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gde
 	for _, arg := range args {
 		converted = append(converted, gdextension.Variant(pointers.Get(arg)))
 	}
-	if gdextension.Host.Objects.Script.DefinesMethod(self, name) {
+	if gdcast.Object(self).HasScriptMethod(gdcast.StringName(name)) {
 		if result, err, ok := noescape.ScriptCallResident(self, name, converted); ok {
 			// Resident-callback mode: script calls are the crossing Go
 			// callables re-enter under, so their nested callbacks take the
@@ -648,34 +642,20 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gde
 			runtime.KeepAlive(args)
 			return gdextension.Variant(result), err.Err()
 		}
-		var err gdextension.CallError
-		var result gdextension.Variant
-		gdextension.Host.Objects.Script.Call(self, name,
-			gdextension.CallReturns[gdextension.Variant](&result),
-			len(args),
-			gdextension.CallAccepts[gdextension.Variant](unsafe.SliceData(converted)),
-			gdextension.CallReturns[gdextension.CallError](&err),
-		)
+		result, err := gdcast.Object(self).CallScriptMethod(gdcast.StringName(name), gdcast.Variants(converted)...)
 		runtime.KeepAlive(o.Anchor())
 		runtime.KeepAlive(method)
 		runtime.KeepAlive(args)
-		return result, err.Err()
+		return gdextension.Variant(result), gdcast.ErrorWord(err).Err()
 	}
 	// FIXME is this ok?
 	vo := NewVariant(o)
-	var err gdextension.CallError
-	var result gdextension.Variant
-	gdextension.Host.Variants.Call(pointers.Get(vo), name,
-		gdextension.CallReturns[gdextension.Variant](&result),
-		len(converted),
-		gdextension.CallAccepts[gdextension.Variant](unsafe.SliceData(converted)),
-		gdextension.CallReturns[gdextension.CallError](&err),
-	)
+	result, err := gdunsafe.Variant(pointers.Get(vo)).Call(gdcast.StringName(name), gdcast.Variants(converted)...)
 	runtime.KeepAlive(vo)
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(args)
-	return result, err.Err()
+	return gdextension.Variant(result), gdcast.ErrorWord(err).Err()
 }
 
 func ObjectCanTranslateMessages(o gdreference.Object) bool {

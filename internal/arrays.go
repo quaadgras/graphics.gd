@@ -6,6 +6,8 @@ import (
 	"reflect"
 	"runtime"
 
+	"graphics.gd/gdunsafe"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -22,17 +24,13 @@ func IntsCollectAs[T, S ~int | ~int64 | ~int32](seq iter.Seq[S]) []T {
 }
 
 func (a Array) Index(index int64) Variant {
-	var raw [3]uint64
-	// Array.Get is a shallow memcpy of the element header (see gd_array_get);
-	// it does not add a reference. Copy() performs a real variant_new_copy so
-	// the returned Variant owns an independent value that is safe to Free.
-	gdextension.Host.Array.Get(pointers.Get(a), int(index), gdextension.CallReturns[gdextension.Variant](&raw[0]))
-	return pointers.Raw[Variant](raw).Copy()
+	// the element comes back as a copy, which the result owns.
+	return pointers.New[Variant]([3]uint64(gdcast.Array(pointers.Get(a)).Index(int(index))))
 }
 
 func (a Array) SetIndex(index int64, value Variant) {
-	raw, _ := pointers.End(value.Copy())
-	gdextension.Host.Array.Set(pointers.Get(a), int(index), raw)
+	// the array takes a copy of the value.
+	gdcast.Array(pointers.Get(a)).SetIndex(int(index), gdunsafe.Variant(pointers.Get(value)))
 }
 
 func (a Array) Free() {

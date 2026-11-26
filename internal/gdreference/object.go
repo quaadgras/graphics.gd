@@ -1,9 +1,11 @@
 package gdreference
 
 import (
+	"graphics.gd/gdunsafe"
 	"runtime"
 	"unsafe"
 
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/threadcheck"
 )
@@ -41,7 +43,7 @@ func RawObject(obj gdextension.Object) Object {
 		return Object{}
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(obj, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(obj).ID())
 	return Object{assigned: object{inEngine: obj, objectID: id}}
 }
 
@@ -51,7 +53,7 @@ func LetObject(obj gdextension.Object) Object {
 		return Object{}
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(obj, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(obj).ID())
 	var revision uint64
 	if threadcheck.Main() {
 		revision = now
@@ -75,7 +77,7 @@ func PinObject(obj *Object, raw gdextension.Object) {
 		return
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(raw).ID())
 	obj.sentinel = &obj.assigned
 	obj.assigned = object{objectID: id, inEngine: raw}
 }
@@ -96,7 +98,7 @@ func OwnObject(obj gdextension.Object, free func(gdextension.Object)) Object {
 		return Object{}
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(obj, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(obj).ID())
 	var sentinel *object
 	var revision uint64
 	var result Object
@@ -190,7 +192,7 @@ func SetObject(obj Object, val gdextension.Object) {
 		return
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(val, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(val).ID())
 	obj.sentinel.inEngine = val
 	obj.sentinel.objectID = id
 }
@@ -216,12 +218,12 @@ func AskObject(obj Object) (gdextension.Object, Type) {
 		if threadcheck.Main() && obj.revision == now {
 			return obj.assigned.inEngine, TypeBorrow
 		}
-		return gdextension.Host.Objects.Lookup(obj.assigned.objectID), TypeBorrow
+		return gdcast.ObjectWord(gdunsafe.ObjectID(obj.assigned.objectID).Object()), TypeBorrow
 	}
 	if obj.assigned.objectID == 0 {
 		if obj.assigned.inEngine == 0 {
 			if obj.sentinel.inEngine == 0 {
-				return gdextension.Host.Objects.Lookup(obj.sentinel.objectID), TypeStatic
+				return gdcast.ObjectWord(gdunsafe.ObjectID(obj.sentinel.objectID).Object()), TypeStatic
 			}
 			return obj.sentinel.inEngine, TypeStatic
 		}
@@ -232,7 +234,7 @@ func AskObject(obj Object) (gdextension.Object, Type) {
 			// Ownership was transferred to the engine (see EndObject):
 			// borrow the object back through the object database, which
 			// returns 0 if the engine has since freed it.
-			return gdextension.Host.Objects.Lookup(obj.sentinel.objectID), TypeBorrow
+			return gdcast.ObjectWord(gdunsafe.ObjectID(obj.sentinel.objectID).Object()), TypeBorrow
 		}
 		return obj.assigned.inEngine, TypeThread
 	}
@@ -242,7 +244,7 @@ func AskObject(obj Object) (gdextension.Object, Type) {
 		}
 		return obj.assigned.inEngine, TypePooled
 	}
-	return gdextension.Host.Objects.Lookup(obj.assigned.objectID), TypeBorrow
+	return gdcast.ObjectWord(gdunsafe.ObjectID(obj.assigned.objectID).Object()), TypeBorrow
 }
 
 // EndObject leaks the object, releasing ownership to the engine.
@@ -261,7 +263,7 @@ func EndObject(obj Object) (gdextension.Object, bool) {
 		// distinguishes this state from live cleanup bits, whose first word
 		// is a non-zero cleanup id.
 		var id gdextension.ObjectID
-		gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](&id))
+		id = gdextension.ObjectID(gdcast.Object(raw).ID())
 		*obj.sentinel = object{inEngine: 0, objectID: id}
 	case TypeUnsafe, TypePinned:
 	case TypeStatic:

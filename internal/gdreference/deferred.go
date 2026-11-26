@@ -1,9 +1,11 @@
 package gdreference
 
 import (
+	"graphics.gd/gdunsafe"
 	"sync"
 	"sync/atomic"
 
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 )
 
@@ -57,7 +59,7 @@ func DeferObject(context gdextension.ObjectID, resolver Resolver) Object {
 
 func resolveDeferred(obj Object) gdextension.Object {
 	if id := obj.sentinel.objectID; id != 0 {
-		return gdextension.Host.Objects.Lookup(id)
+		return gdcast.ObjectWord(gdunsafe.ObjectID(id).Object())
 	}
 	table := deferredFuncs.Load()
 	index := obj.revision &^ deferredBit
@@ -67,7 +69,7 @@ func resolveDeferred(obj Object) gdextension.Object {
 	raw := (*table)[index](obj.assigned.objectID)
 	if raw != 0 {
 		var id gdextension.ObjectID
-		gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](&id))
+		id = gdextension.ObjectID(gdcast.Object(raw).ID())
 		obj.sentinel.objectID = id
 	}
 	return raw

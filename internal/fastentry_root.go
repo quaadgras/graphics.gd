@@ -2,7 +2,7 @@
 
 package gd
 
-// #include "../gd.h"
+// #include "../gd_legacy.h"
 import "C"
 
 import (

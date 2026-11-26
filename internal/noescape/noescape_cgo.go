@@ -32,6 +32,16 @@ import (
 )
 
 func Call[T any](object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
+	if ViaUnsafe {
+		// gdunsafe buffers the call, or routes it to the right thread. This
+		// has to stay small enough to be inlined where the call is written
+		// (a nil args has a nil pointer already).
+		return unsafeCall[T](object, method, shape, (*eface)(unsafe.Pointer(&args)).data)
+	}
+	return callLegacy[T](object, method, shape, args)
+}
+
+func callLegacy[T any](object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
 	var argptr unsafe.Pointer = nil
 	var result T
 	if args != nil {
@@ -73,6 +83,9 @@ func Call[T any](object gdextension.Object, method gdextension.MethodForClass, s
 
 // direct performs the engine crossing on the calling thread.
 func direct[T any](object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, argptr unsafe.Pointer) T {
+	if ViaUnsafe {
+		return unsafeCallNow[T](object, method, shape, argptr)
+	}
 	if threadcheck.Main() {
 		if n, ok := residentAvailable(shape); ok {
 			// Resident-callback mode: cross via asmcgocall so nested engine->Go
@@ -181,6 +194,9 @@ func call_64(object gdextension.Object, method gdextension.MethodForClass, shape
 
 func (method MethodForClass) Call(self gdextension.Object, args ...gdextension.Variant) (gdextension.Variant, error) {
 	main := threadcheck.Main()
+	if ViaUnsafe && (main || threadcheck.Engine()) {
+		return unsafeVariantCall(self, gdextension.MethodForClass(method), args)
+	}
 	if main && residentVariantAvailable(args) {
 		// Resident-callback mode: script/vararg calls are the calls most
 		// likely to re-enter Go (GDScript invoking a Go callable), so the

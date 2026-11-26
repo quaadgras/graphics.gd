@@ -21,6 +21,10 @@ func variant_from_native_noescape(vtype gdextension.VariantType, result *gdexten
 
 //go:linkname variant_from_native graphics.gd/internal/noescape.variant_from_native_noescape
 func variant_from_native(vtype gdextension.VariantType, result *gdextension.Variant, size gdextension.Shape, ptr unsafe.Pointer) {
+	if ViaUnsafe {
+		unsafeVariantFrom(vtype, result, ptr)
+		return
+	}
 	gdextension.Host.Variants.Unsafe.FromNative(vtype, gdextension.CallReturns[gdextension.Variant](result), gdextension.SizeVariant|size<<4, gdextension.CallAccepts[any](ptr))
 }
 
@@ -35,6 +39,10 @@ func variant_into_native_noescape(vtype gdextension.VariantType, variant gdexten
 
 //go:linkname variant_into_native graphics.gd/internal/noescape.variant_into_native_noescape
 func variant_into_native(vtype gdextension.VariantType, variant gdextension.Variant, ptr unsafe.Pointer, size gdextension.Shape) {
+	if ViaUnsafe {
+		unsafeVariantInto(vtype, variant, ptr)
+		return
+	}
 	gdextension.Host.Variants.Unsafe.MakeNative(vtype, variant, size|gdextension.SizeVariant<<4, gdextension.CallReturns[any](ptr))
 }
 
@@ -56,6 +64,10 @@ func free_noescape(vtype gdextension.VariantType, size gdextension.Shape, ptr un
 
 //go:linkname free graphics.gd/internal/noescape.free_noescape
 func free(vtype gdextension.VariantType, size gdextension.Shape, ptr unsafe.Pointer) {
+	if ViaUnsafe {
+		unsafeFree(vtype, ptr)
+		return
+	}
 	gdextension.Host.Builtin.Types.Unsafe.Free(vtype, size<<4, gdextension.CallAccepts[any](ptr))
 }
 
@@ -70,6 +82,10 @@ func make_native_noescape(constructor gdextension.FunctionID, result unsafe.Poin
 
 //go:linkname make_native graphics.gd/internal/noescape.make_native_noescape
 func make_native(constructor gdextension.FunctionID, result unsafe.Pointer, shape gdextension.Shape, ptr unsafe.Pointer) {
+	if ViaUnsafe {
+		unsafeMake(constructor, shape, ptr, result)
+		return
+	}
 	gdextension.Host.Builtin.Types.Unsafe.Make(constructor, gdextension.CallReturns[any](unsafe.Pointer(result)), shape, gdextension.CallAccepts[any](ptr))
 }
 

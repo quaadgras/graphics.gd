@@ -1,11 +1,13 @@
 package Node
 
 import (
+	"graphics.gd/gdunsafe"
 	"reflect"
 	"sync"
 	"unsafe"
 
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
@@ -63,7 +65,7 @@ func bindStruct(value any, root [1]gdreference.Object) {
 		return
 	}
 	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](&id))
+	id = gdextension.ObjectID(gdcast.Object(raw).ID())
 	base := reflect.ValueOf(value).UnsafePointer()
 	for _, field := range plan {
 		*(*gdreference.Object)(unsafe.Add(base, field.offset)) = gdreference.DeferObject(id, field.resolver)
@@ -140,7 +142,7 @@ func instanceEmbedOf(rtype reflect.Type) (reflect.StructField, bool) {
 
 func resolverFor(path string, rtype reflect.Type) gdreference.Resolver {
 	return gdreference.NewResolver(func(context gdextension.ObjectID) gdextension.Object {
-		root := gdextension.Host.Objects.Lookup(context)
+		root := gdcast.ObjectWord(gdunsafe.ObjectID(context).Object())
 		if root == 0 {
 			return 0
 		}
