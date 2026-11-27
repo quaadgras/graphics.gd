@@ -545,7 +545,7 @@ func gd_method_call_now(method, object word, shape Shape, args, result unsafe.Po
 // ShapedCall calls a method of obj with the arguments at args, packed as
 // shape says, and returns its result, which the caller knows to be a T: see
 // [Object.ShapedCall].
-func ShapedCall[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) (result T) {
+func ShapedCall[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) (result T) {
 	if unsafe.Sizeof(result) == 0 {
 		gd_method_send(method.raw, obj.raw, shape, args)
 		return result
@@ -556,7 +556,7 @@ func ShapedCall[T any](obj Object, method Method, shape Shape, args unsafe.Point
 
 // ShapedCallNow is [ShapedCall] at once, whatever calls are being held
 // back.
-func ShapedCallNow[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) (result T) {
+func ShapedCallNow[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) (result T) {
 	gd_method_call_now(method.raw, obj.raw, shape, args, unsafe.Pointer(&result))
 	return result
 }

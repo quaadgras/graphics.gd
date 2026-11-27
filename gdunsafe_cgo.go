@@ -1166,7 +1166,7 @@ func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
 // The rules of [Object.ShapedCall] apply: a call with no result may be held
 // back, and a goroutine that is on neither the main thread nor one of the
 // engine's has the main thread make the call.
-func ShapedCall[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+func ShapedCall[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
 	var result T
 	if unsafe.Sizeof(result) == 0 {
 		if threadcheck.Main() {
@@ -1212,7 +1212,7 @@ func ShapedCall[T any](obj Object, method Method, shape Shape, args unsafe.Point
 // ShapedCallNow is [ShapedCall] on the calling thread and at once, whatever
 // thread that is and whatever calls are being held back: for the methods
 // the engine itself guards against concurrent use.
-func ShapedCallNow[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+func ShapedCallNow[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
 	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
 		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
 			return residentCall[T](obj.raw, method.raw, shape, n, args)
