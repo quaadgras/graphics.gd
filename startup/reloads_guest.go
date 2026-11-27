@@ -259,13 +259,13 @@ func init() {
 			reloadsStateMu.Unlock()
 			// An object handed over from an earlier module still has that
 			// module's instance as its binding, which the engine would keep.
-			if object := reloadsObject(stack[0]); object.InstanceID() != 0 {
-				object.FreeBinding()
+			if reloadsInstanceID(uintptr(stack[0])) != 0 {
+				reloadsObject(stack[0]).FreeBinding()
 			}
 			next(memory, stack)
 		}
 	}
-	// An object's instance is kept as its binding (gdunsafe.Object.InstanceID),
+	// An object's instance is kept as its binding (see reloadsInstanceID),
 	// which outlives the module that set it.
 	reloadsImports["gd_object_get_binding"] = func(next reloadsImport) reloadsImport {
 		return func(memory unsafe.Pointer, stack []uint64) {
@@ -419,6 +419,12 @@ func (c *reloadsCallable) ArgumentCount() int {
 // module's: a method it no longer has is not called.
 type reloadsExtension struct{ lifecycleCallbacks }
 
+// reloadsInstanceID returns the id an object's instance was given, 0 if it
+// has none.
+//
+//go:linkname reloadsInstanceID graphics%2egd.instanceID
+func reloadsInstanceID(object uintptr) uintptr
+
 func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.Object(gdextension.Object(raw)) }
 
 func reloadsNameWord(name gdunsafe.StringName) uint64 {
@@ -427,14 +433,14 @@ func reloadsNameWord(name gdunsafe.StringName) uint64 {
 
 // reloadsInstanceGuest returns the module to call for an instance, nil if
 // the instance is not the live module's.
-func reloadsInstanceGuest(instance gdunsafe.InstanceID) *reloadsGuestExports {
+func reloadsInstanceGuest(instance uintptr) *reloadsGuestExports {
 	if !reloadsInstanceLive(uint64(instance)) {
 		return nil
 	}
 	return reloadsGuest.Load()
 }
 
-func (reloadsExtension) ClassCreate(class gdunsafe.ClassID, notify bool) gdunsafe.Object {
+func (reloadsExtension) ClassCreate(class uintptr, notify bool) gdunsafe.Object {
 	reloadsStateMu.Lock()
 	id, ok := reloadsClassRemap[uint64(class)]
 	reloadsStateMu.Unlock()
@@ -450,11 +456,11 @@ func (reloadsExtension) ClassCreate(class gdunsafe.ClassID, notify bool) gdunsaf
 	return reloadsObject(stack[0])
 }
 
-func (reloadsExtension) ClassRecreate(class gdunsafe.ClassID, obj gdunsafe.Object) gdunsafe.InstanceID {
+func (reloadsExtension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {
 	return 0
 }
 
-func (reloadsExtension) ClassVirtual(class gdunsafe.ClassID, name gdunsafe.StringName, hash uint32) gdunsafe.FunctionID {
+func (reloadsExtension) ClassVirtual(class uintptr, name gdunsafe.StringName, hash uint32) uintptr {
 	reloadsStateMu.Lock()
 	id, ok := reloadsClassRemap[uint64(class)]
 	className := reloadsEngineClassNames[uint64(class)]
@@ -472,10 +478,10 @@ func (reloadsExtension) ClassVirtual(class gdunsafe.ClassID, name gdunsafe.Strin
 		reloadsStateMu.Unlock()
 		return 0
 	}
-	return gdunsafe.FunctionID(reloadsEngineTokenFor(key, stack[0]))
+	return uintptr(reloadsEngineTokenFor(key, stack[0]))
 }
 
-func (reloadsExtension) InstanceSet(instance gdunsafe.InstanceID, property gdunsafe.StringName, value gdunsafe.Variant) bool {
+func (reloadsExtension) InstanceSet(instance uintptr, property gdunsafe.StringName, value gdunsafe.Variant) bool {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -485,7 +491,7 @@ func (reloadsExtension) InstanceSet(instance gdunsafe.InstanceID, property gduns
 	return uint32(stack[0]) != 0
 }
 
-func (reloadsExtension) InstanceGet(instance gdunsafe.InstanceID, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+func (reloadsExtension) InstanceGet(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.Variant{}, false
@@ -496,7 +502,7 @@ func (reloadsExtension) InstanceGet(instance gdunsafe.InstanceID, property gduns
 	return *out, uint32(stack[0]) != 0
 }
 
-func (reloadsExtension) InstancePropertyList(instance gdunsafe.InstanceID) gdunsafe.PropertyList {
+func (reloadsExtension) InstancePropertyList(instance uintptr) gdunsafe.PropertyList {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.PropertyList{}
@@ -506,7 +512,7 @@ func (reloadsExtension) InstancePropertyList(instance gdunsafe.InstanceID) gduns
 	return gdunsafe.GuestPropertyList(stack[0])
 }
 
-func (reloadsExtension) InstanceHasDefault(instance gdunsafe.InstanceID, property gdunsafe.StringName) bool {
+func (reloadsExtension) InstanceHasDefault(instance uintptr, property gdunsafe.StringName) bool {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -516,7 +522,7 @@ func (reloadsExtension) InstanceHasDefault(instance gdunsafe.InstanceID, propert
 	return uint32(stack[0]) != 0
 }
 
-func (reloadsExtension) InstanceGetDefault(instance gdunsafe.InstanceID, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+func (reloadsExtension) InstanceGetDefault(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.Variant{}, false
@@ -527,7 +533,7 @@ func (reloadsExtension) InstanceGetDefault(instance gdunsafe.InstanceID, propert
 	return *out, uint32(stack[0]) != 0
 }
 
-func (reloadsExtension) InstanceValidateProperty(instance gdunsafe.InstanceID, property *gdunsafe.Property) bool {
+func (reloadsExtension) InstanceValidateProperty(instance uintptr, property *gdunsafe.Property) bool {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -545,13 +551,13 @@ func (reloadsExtension) InstanceValidateProperty(instance gdunsafe.InstanceID, p
 	return true
 }
 
-func (reloadsExtension) InstanceNotification(instance gdunsafe.InstanceID, what int32, reversed bool) {
+func (reloadsExtension) InstanceNotification(instance uintptr, what int32, reversed bool) {
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_notification, []uint64{uint64(instance), uint64(uint32(what)), reloadsBool(reversed)})
 	}
 }
 
-func (reloadsExtension) InstanceString(instance gdunsafe.InstanceID) gdunsafe.String {
+func (reloadsExtension) InstanceString(instance uintptr) gdunsafe.String {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.String{}
@@ -561,13 +567,13 @@ func (reloadsExtension) InstanceString(instance gdunsafe.InstanceID) gdunsafe.St
 	return gdcast.String(gdextension.String{gdextension.Pointer(stack[0])})
 }
 
-func (reloadsExtension) InstanceReference(instance gdunsafe.InstanceID, increment bool) {
+func (reloadsExtension) InstanceReference(instance uintptr, increment bool) {
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_reference, []uint64{uint64(instance), reloadsBool(increment)})
 	}
 }
 
-func (reloadsExtension) InstanceFree(instance gdunsafe.InstanceID) {
+func (reloadsExtension) InstanceFree(instance uintptr) {
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_free, []uint64{uint64(instance)})
 	}
@@ -577,7 +583,7 @@ func (reloadsExtension) InstanceFree(instance gdunsafe.InstanceID) {
 	reloadsStateMu.Unlock()
 }
 
-func (reloadsExtension) VirtualCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (reloadsExtension) VirtualCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return
@@ -587,7 +593,7 @@ func (reloadsExtension) VirtualCall(instance gdunsafe.InstanceID, function gduns
 	}
 }
 
-func (reloadsExtension) PointerCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (reloadsExtension) PointerCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return
@@ -597,7 +603,7 @@ func (reloadsExtension) PointerCall(instance gdunsafe.InstanceID, function gduns
 	}
 }
 
-func (reloadsExtension) DynamicCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+func (reloadsExtension) DynamicCall(instance uintptr, function uintptr, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
 	out := new(reloadsCallResult)
 	if g := reloadsInstanceGuest(instance); g != nil {
 		if fn := reloadsModuleToken(uint64(function)); fn != 0 {

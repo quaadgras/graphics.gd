@@ -66,7 +66,7 @@ var tickDisabled = strings.Contains(os.Getenv("GDDEBUG"), "notick")
 
 func init() {
 	gd.ExtensionInstanceLookup = func(obj gdextension.Object) any {
-		val := instances.Get(gdextension.ExtensionInstanceID(gdcast.Object(obj).InstanceID()))
+		val := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(uintptr(obj))))
 		if val == nil {
 			return nil
 		}
@@ -74,7 +74,7 @@ func init() {
 		return ptr
 	}
 	gd.ExtensionInstanceGoOnly = func(obj gdextension.Object, goOnly bool) (gdreference.Object, bool) {
-		impl := instances.Get(gdextension.ExtensionInstanceID(gdcast.Object(obj).InstanceID()))
+		impl := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(uintptr(obj))))
 		if impl == nil {
 			return gdreference.Object{}, false
 		}
@@ -136,25 +136,28 @@ func init() {
 		pinnedVirtualCache = threadsafe.Map[[2]uintptr, uintptr]{}
 	})
 
-	gd.ExtensionClasses = extension{}
+	gd.ExtensionWithClasses = func(program gdunsafe.Extension) gdunsafe.Extension {
+		return extension{program}
+	}
 }
 
 // extension is what the engine calls for the classes, instances and
 // functions registered here, by the ids they were registered with: a class
 // by twice where it is in classes, a method by twice where it is in
 // methods, an instance by its dispatch word (see instanceID) and a virtual
-// function by its own word (see virtualWord).
-type extension struct{}
+// function by its own word (see virtualWord). The rest of the program's
+// extension is the start-up's, which is what it has here.
+type extension struct{ gdunsafe.Extension }
 
-func classOf(id gdunsafe.ClassID) *classImplementation {
+func classOf(id uintptr) *classImplementation {
 	return classes.Get(gdextension.ExtensionClassID(id >> 1))
 }
 
-func methodOf(id gdunsafe.FunctionID) *methodImplementation {
+func methodOf(id uintptr) *methodImplementation {
 	return methods.Get(gdextension.FunctionID(id >> 1))
 }
 
-func instanceOf(id gdunsafe.InstanceID) *instanceImplementation {
+func instanceOf(id uintptr) *instanceImplementation {
 	return instances.Get(gdextension.ExtensionInstanceID(id))
 }
 
@@ -167,12 +170,12 @@ func handover(v gd.Variant) gdunsafe.Variant {
 	return gdunsafe.Variant(pointers.Get(v))
 }
 
-func (extension) InstanceSet(instance gdunsafe.InstanceID, field gdunsafe.StringName, value gdunsafe.Variant) bool {
+func (extension) InstanceSet(instance uintptr, field gdunsafe.StringName, value gdunsafe.Variant) bool {
 	defer gd.Recover()
 	return instanceOf(instance).Set(pointers.Let[gd.StringName](gdcast.StringNameWord(field)), pointers.Let[gd.Variant]([3]uint64(value)).Copy())
 }
 
-func (extension) InstanceGet(instance gdunsafe.InstanceID, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
+func (extension) InstanceGet(instance uintptr, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
 	defer gd.Recover()
 	v, ok := instanceOf(instance).Get(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
 	if !ok {
@@ -181,22 +184,22 @@ func (extension) InstanceGet(instance gdunsafe.InstanceID, field gdunsafe.String
 	return handover(v), true
 }
 
-func (extension) InstancePropertyList(instance gdunsafe.InstanceID) (list gdunsafe.PropertyList) {
+func (extension) InstancePropertyList(instance uintptr) (list gdunsafe.PropertyList) {
 	defer gd.Recover()
 	return instanceOf(instance).GetPropertyList()
 }
 
-func (extension) InstanceValidateProperty(instance gdunsafe.InstanceID, property *gdunsafe.Property) (ok bool) {
+func (extension) InstanceValidateProperty(instance uintptr, property *gdunsafe.Property) (ok bool) {
 	defer gd.Recover()
 	return instanceOf(instance).ValidateProperty(property)
 }
 
-func (extension) InstanceHasDefault(instance gdunsafe.InstanceID, field gdunsafe.StringName) (ok bool) {
+func (extension) InstanceHasDefault(instance uintptr, field gdunsafe.StringName) (ok bool) {
 	defer gd.Recover()
 	return instanceOf(instance).PropertyCanRevert(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
 }
 
-func (extension) InstanceGetDefault(instance gdunsafe.InstanceID, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
+func (extension) InstanceGetDefault(instance uintptr, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
 	defer gd.Recover()
 	v, ok := instanceOf(instance).PropertyGetRevert(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
 	if !ok {
@@ -205,7 +208,7 @@ func (extension) InstanceGetDefault(instance gdunsafe.InstanceID, field gdunsafe
 	return handover(v), true
 }
 
-func (extension) InstanceString(instance gdunsafe.InstanceID) (result gdunsafe.String) {
+func (extension) InstanceString(instance uintptr) (result gdunsafe.String) {
 	defer gd.Recover()
 	s, ok := instanceOf(instance).ToString()
 	if !ok {
@@ -217,7 +220,7 @@ func (extension) InstanceString(instance gdunsafe.InstanceID) (result gdunsafe.S
 	return gdcast.String(pointers.Get(s))
 }
 
-func (extension) InstanceReference(instance gdunsafe.InstanceID, increment bool) {
+func (extension) InstanceReference(instance uintptr, increment bool) {
 	if increment {
 		instanceOf(instance).Reference()
 		return
@@ -225,13 +228,13 @@ func (extension) InstanceReference(instance gdunsafe.InstanceID, increment bool)
 	instanceOf(instance).Unreference()
 }
 
-func (extension) InstanceNotification(instance gdunsafe.InstanceID, what int32, reverse bool) {
+func (extension) InstanceNotification(instance uintptr, what int32, reverse bool) {
 	defer gd.Recover()
 	instanceOf(instance).Notification(Object.Notification(what), reverse)
 	gdreference.Barrier()
 }
 
-func (extension) InstanceFree(instance gdunsafe.InstanceID) {
+func (extension) InstanceFree(instance uintptr) {
 	id := gdextension.ExtensionInstanceID(instance)
 	if impl := instances.Get(id); impl != nil {
 		impl.Free()
@@ -239,7 +242,7 @@ func (extension) InstanceFree(instance gdunsafe.InstanceID) {
 	instances.Del(id)
 }
 
-func (extension) PointerCall(instance gdunsafe.InstanceID, fn gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (extension) PointerCall(instance uintptr, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	defer gd.Recover()
 	var receiver *instanceImplementation
 	if instance != 0 {
@@ -249,7 +252,7 @@ func (extension) PointerCall(instance gdunsafe.InstanceID, fn gdunsafe.FunctionI
 	gdreference.Barrier()
 }
 
-func (extension) VirtualCall(instance gdunsafe.InstanceID, fn gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (extension) VirtualCall(instance uintptr, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	virtualCall(gdextension.ExtensionInstanceID(instance), gdextension.Pointer(fn), gdextension.Pointer(result), gdextension.Pointer(args))
 }
 
@@ -280,7 +283,7 @@ func virtualCall(instance gdextension.ExtensionInstanceID, callData, result, arg
 	gdreference.Barrier()
 }
 
-func (extension) DynamicCall(instance gdunsafe.InstanceID, fn gdunsafe.FunctionID, args gdunsafe.Variants) (result gdunsafe.Variant, failure gdunsafe.Error) {
+func (extension) DynamicCall(instance uintptr, fn uintptr, args gdunsafe.Variants) (result gdunsafe.Variant, failure gdunsafe.Error) {
 	defer gd.Recover() // a panic is reported, and the call returns nothing.
 	var receiver *instanceImplementation
 	if instance != 0 {
@@ -298,7 +301,7 @@ func (extension) DynamicCall(instance gdunsafe.InstanceID, fn gdunsafe.FunctionI
 	return handover(v), failure
 }
 
-func (extension) ClassCreate(class gdunsafe.ClassID, notify_postinitialize bool) gdunsafe.Object {
+func (extension) ClassCreate(class uintptr, notify_postinitialize bool) gdunsafe.Object {
 	obj := gdreference.GetObject(classOf(class).CreateInstance(notify_postinitialize)[0])
 	if threadcheck.Main() && ring.Main.Pending() {
 		ring.Main.Flush()
@@ -306,15 +309,15 @@ func (extension) ClassCreate(class gdunsafe.ClassID, notify_postinitialize bool)
 	return gdcast.Object(obj)
 }
 
-func (extension) ClassRecreate(class gdunsafe.ClassID, obj gdunsafe.Object) gdunsafe.InstanceID {
+func (extension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {
 	return 0
 }
 
-func (extension) ClassVirtual(class gdunsafe.ClassID, method gdunsafe.StringName, hash uint32) gdunsafe.FunctionID {
+func (extension) ClassVirtual(class uintptr, method gdunsafe.StringName, hash uint32) uintptr {
 	name := gdcast.StringNameWord(method)
 	key := [2]uintptr{uintptr(class), uintptr(name[0])}
 	if cached, ok := pinnedVirtualCache.Lookup(key); ok {
-		return gdunsafe.FunctionID(cached)
+		return cached
 	}
 	classImpl := classOf(class)
 	virtual, ok := classImpl.GetVirtual(pointers.Let[gd.StringName](name)).(gd.ExtensionClassCallVirtualFunc)
@@ -326,5 +329,5 @@ func (extension) ClassVirtual(class gdunsafe.ClassID, method gdunsafe.StringName
 	virtualPinner.Pin(pv)
 	pinnedVirtuals = append(pinnedVirtuals, pv)
 	pinnedVirtualCache.Insert(key, virtualWord(pv))
-	return gdunsafe.FunctionID(virtualWord(pv))
+	return uintptr(virtualWord(pv))
 }

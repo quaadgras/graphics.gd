@@ -24,10 +24,10 @@ type ExtensionClassCallVirtualFunc func(any, gdextension.Pointer, gdextension.Po
 var ExtensionInstanceLookup func(gdextension.Object) any
 var ExtensionInstanceGoOnly func(gdextension.Object, bool) (gdreference.Object, bool)
 
-// ExtensionClasses is what the engine calls for the classes that classdb
-// registers, which sets it. The start-up makes it part of the program's
-// extension (see gdunsafe.SetExtension).
-var ExtensionClasses gdunsafe.ExtensionClasses
+// ExtensionWithClasses returns the program's extension with what the engine
+// calls for the classes that classdb registers, which sets it, added to it.
+// The start-up sets what it returns (see gdunsafe.SetExtension).
+var ExtensionWithClasses func(gdunsafe.Extension) gdunsafe.Extension
 
 // ExtensionInstanceAdopt wraps an existing engine object of the given
 // registered class in a fresh Go instance and rebinds the object's

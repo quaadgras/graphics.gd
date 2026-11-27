@@ -267,7 +267,11 @@ func Register[T Class](exports ...any) {
 		if icon, ok := tags.Lookup("icon"); ok {
 			iconString = gd.NewString(icon)
 		}
-		gdunsafe.RegisterClassID(gdcast.Class(pointers.Get(className)), gdcast.Class(pointers.Get(superName)), gdunsafe.ClassID(classes.New(impl))<<1, false, false, true, false, gdcast.String(pointers.Get(iconString)))
+		gdunsafe.RegisterClass(gdcast.Class(pointers.Get(className)), classByID{
+			id:     uintptr(classes.New(impl)) << 1,
+			parent: gdcast.Class(pointers.Get(superName)),
+			icon:   gdcast.String(pointers.Get(iconString)),
+		})
 
 		gd.RegisterCleanup(func() {
 			gdcast.Class(pointers.Get(className)).Unregister()
@@ -699,7 +703,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// the orphan is collected) and an engine object — so hand back the
 	// existing instance instead.
 	if raw := gdreference.GetObject(*super); raw != 0 {
-		if id := gdextension.ExtensionInstanceID(gdcast.Object(raw).InstanceID()); id != 0 {
+		if id := gdextension.ExtensionInstanceID(objectInstanceID(uintptr(raw))); id != 0 {
 			if existing := instances.Get(id); existing != nil {
 				if add_root {
 					s, _ := reflect.TypeAssert[gdclass.Pointer](value)
@@ -715,8 +719,8 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// return RefCounted with refcount=1), so we must NOT InitRef again here.
 	gdreference.PinObject(super, gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass)))))
 	instance := class.reloadInstance(value, super)
-	id := instances.New(instance, value)
-	gdcast.Object(gdreference.GetObject(*super)).SetInstanceID(gdcast.Class(pointers.Get(class.Name)), gdunsafe.InstanceID(id))
+	instances.New(instance, value)
+	gdcast.Object(gdreference.GetObject(*super)).SetInstance(gdcast.Class(pointers.Get(class.Name)), (*instanceByID)(instance))
 	instance.carrySignals()
 	if keepalive := compile_keepalive_for_class(reflect.PointerTo(class.Type)); keepalive != nil {
 		roots.Insert(value, keepalive)
@@ -936,6 +940,7 @@ func (class classImplementation) getVirtual(name gd.StringName) any {
 }
 
 type instanceImplementation struct {
+	id     uintptr // what the engine knows the instance by (see instanceID)
 	object gdextension.Object
 	Type   reflect.Type
 	// strong roots the wrapper against Go's GC while the engine owns

@@ -23,8 +23,15 @@ func init() {
 		// dispatch below would fault on the first _process tick. Route
 		// through the extension that startup/reloads.go sets, which passes
 		// the call on to the guest.
+		type virtualCaller interface {
+			VirtualCall(instance, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer)
+		}
+		var guest virtualCaller // the extension, which is set after this runs
 		forward := func(instance, userdata, result, args uintptr) {
-			gdunsafe.CurrentExtension().VirtualCall(gdunsafe.InstanceID(instance), gdunsafe.FunctionID(userdata),
+			if guest == nil {
+				guest, _ = gdunsafe.CurrentExtension().(virtualCaller)
+			}
+			guest.VirtualCall(instance, userdata,
 				gdunsafe.PointerTo[gdunsafe.Pointer](args), gdunsafe.MutablePointer(result))
 		}
 		sticky.Dispatch = forward

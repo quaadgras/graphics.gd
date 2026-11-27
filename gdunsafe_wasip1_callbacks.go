@@ -71,28 +71,28 @@ func wire_on_final_frame() {
 
 //go:wasmexport gd_on_class_create
 func wire_on_class_create(id uint64, notify uint32) uint64 {
-	object := extension.ClassCreate(ClassID(id), notify != 0)
+	object := ids.ClassCreate(uintptr(id), notify != 0)
 	drain()
 	return uint64(object.raw)
 }
 
 //go:wasmexport gd_on_class_virtual
 func wire_on_class_virtual(id uint64, method uint64, hash uint32) uint64 {
-	return uint64(extension.ClassVirtual(ClassID(id), StringName{raw: word(method)}, hash))
+	return uint64(ids.ClassVirtual(uintptr(id), StringName{raw: word(method)}, hash))
 }
 
 // Instances.
 
 //go:wasmexport gd_on_instance_set
 func wire_on_instance_set(instance uint64, property uint64, v0, v1, v2 uint64) uint32 {
-	ok := extension.InstanceSet(InstanceID(instance), StringName{raw: word(property)}, Variant{v0, v1, v2})
+	ok := ids.InstanceSet(uintptr(instance), StringName{raw: word(property)}, Variant{v0, v1, v2})
 	drain()
 	return wireBool(ok)
 }
 
 //go:wasmexport gd_on_instance_get
 func wire_on_instance_get(instance uint64, property uint64, result uint64) uint32 {
-	v, ok := extension.InstanceGet(InstanceID(instance), StringName{raw: word(property)})
+	v, ok := ids.InstanceGet(uintptr(instance), StringName{raw: word(property)})
 	if ok {
 		MutablePointerTo[Variant](result).Set(v)
 	}
@@ -102,17 +102,17 @@ func wire_on_instance_get(instance uint64, property uint64, result uint64) uint3
 
 //go:wasmexport gd_on_instance_property_list
 func wire_on_instance_property_list(instance uint64) uint64 {
-	return uint64(extension.InstancePropertyList(InstanceID(instance)).raw)
+	return uint64(ids.InstancePropertyList(uintptr(instance)).raw)
 }
 
 //go:wasmexport gd_on_instance_property_has_default
 func wire_on_instance_property_has_default(instance uint64, property uint64) uint32 {
-	return wireBool(extension.InstanceHasDefault(InstanceID(instance), StringName{raw: word(property)}))
+	return wireBool(ids.InstanceHasDefault(uintptr(instance), StringName{raw: word(property)}))
 }
 
 //go:wasmexport gd_on_instance_property_get_default
 func wire_on_instance_property_get_default(instance uint64, property uint64, result uint64) uint32 {
-	v, ok := extension.InstanceGetDefault(InstanceID(instance), StringName{raw: word(property)})
+	v, ok := ids.InstanceGetDefault(uintptr(instance), StringName{raw: word(property)})
 	if ok {
 		MutablePointerTo[Variant](result).Set(v)
 	}
@@ -123,7 +123,7 @@ func wire_on_instance_property_get_default(instance uint64, property uint64, res
 func wire_on_instance_property_validation(instance uint64, info uint64) uint32 {
 	property := propertyInfo(word(info))
 	before := property
-	if !extension.InstanceValidateProperty(InstanceID(instance), &property) {
+	if !ids.InstanceValidateProperty(uintptr(instance), &property) {
 		return 0
 	}
 	if property != before {
@@ -134,41 +134,41 @@ func wire_on_instance_property_validation(instance uint64, info uint64) uint32 {
 
 //go:wasmexport gd_on_instance_notification
 func wire_on_instance_notification(instance uint64, what int32, reversed uint32) {
-	extension.InstanceNotification(InstanceID(instance), what, reversed != 0)
+	ids.InstanceNotification(uintptr(instance), what, reversed != 0)
 	drain()
 }
 
 //go:wasmexport gd_on_instance_to_string
 func wire_on_instance_to_string(instance uint64) uint64 {
-	return uint64(extension.InstanceString(InstanceID(instance)).raw)
+	return uint64(ids.InstanceString(uintptr(instance)).raw)
 }
 
 //go:wasmexport gd_on_instance_reference
 func wire_on_instance_reference(instance uint64, increment uint32) {
-	extension.InstanceReference(InstanceID(instance), increment != 0)
+	ids.InstanceReference(uintptr(instance), increment != 0)
 }
 
 //go:wasmexport gd_on_instance_free
 func wire_on_instance_free(instance uint64) {
-	extension.InstanceFree(InstanceID(instance))
+	ids.InstanceFree(uintptr(instance))
 	drain()
 }
 
 //go:wasmexport gd_on_instance_virtual_call
 func wire_on_instance_virtual_call(instance uint64, function uint64, args uint64, result uint64) {
-	extension.VirtualCall(InstanceID(instance), FunctionID(function), PointerTo[Pointer](args), MutablePointer(result))
+	ids.VirtualCall(uintptr(instance), uintptr(function), PointerTo[Pointer](args), MutablePointer(result))
 	drain()
 }
 
 //go:wasmexport gd_on_instance_checked_call
 func wire_on_instance_checked_call(instance uint64, function uint64, args uint64, result uint64) {
-	extension.PointerCall(InstanceID(instance), FunctionID(function), PointerTo[Pointer](args), MutablePointer(result))
+	ids.PointerCall(uintptr(instance), uintptr(function), PointerTo[Pointer](args), MutablePointer(result))
 	drain()
 }
 
 //go:wasmexport gd_on_instance_dynamic_call
 func wire_on_instance_dynamic_call(instance uint64, function uint64, count int64, args uint64, result uint64, err uint64) {
-	v, e := extension.DynamicCall(InstanceID(instance), FunctionID(function), wireVariants(count, args))
+	v, e := ids.DynamicCall(uintptr(instance), uintptr(function), wireVariants(count, args))
 	MutablePointerTo[Variant](result).Set(v)
 	MutablePointerTo[Error](err).Set(e)
 	drain()

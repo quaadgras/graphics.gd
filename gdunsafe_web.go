@@ -739,23 +739,23 @@ func init() {
 		},
 		Instance: gdextension.CallbacksForExtensionInstance{
 			Set: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, value gdextension.Variant) bool {
-				return extension.InstanceSet(InstanceID(instance), StringName{raw: word(field[0])}, Variant(value))
+				return ids.InstanceSet(uintptr(instance), StringName{raw: word(field[0])}, Variant(value))
 			},
 			Get: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, result gdextension.Returns[gdextension.Variant]) bool {
-				v, ok := extension.InstanceGet(InstanceID(instance), StringName{raw: word(field[0])})
+				v, ok := ids.InstanceGet(uintptr(instance), StringName{raw: word(field[0])})
 				if ok {
 					MutablePointerTo[Variant](result).Set(v)
 				}
 				return ok
 			},
 			PropertyList: func(instance gdextension.ExtensionInstanceID) gdextension.PropertyList {
-				return gdextension.PropertyList(extension.InstancePropertyList(InstanceID(instance)).raw)
+				return gdextension.PropertyList(ids.InstancePropertyList(uintptr(instance)).raw)
 			},
 			PropertyHasDefault: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName) bool {
-				return extension.InstanceHasDefault(InstanceID(instance), StringName{raw: word(field[0])})
+				return ids.InstanceHasDefault(uintptr(instance), StringName{raw: word(field[0])})
 			},
 			PropertyGetDefault: func(instance gdextension.ExtensionInstanceID, field gdextension.StringName, result gdextension.Returns[gdextension.Variant]) bool {
-				v, ok := extension.InstanceGetDefault(InstanceID(instance), StringName{raw: word(field[0])})
+				v, ok := ids.InstanceGetDefault(uintptr(instance), StringName{raw: word(field[0])})
 				if ok {
 					MutablePointerTo[Variant](result).Set(v)
 				}
@@ -763,43 +763,43 @@ func init() {
 			},
 			PropertyValidation: func(instance gdextension.ExtensionInstanceID, list gdextension.PropertyList) bool {
 				property := propertyInfo(word(list))
-				return extension.InstanceValidateProperty(InstanceID(instance), &property)
+				return ids.InstanceValidateProperty(uintptr(instance), &property)
 			},
 			Notification: func(instance gdextension.ExtensionInstanceID, what int32, reverse bool) {
-				extension.InstanceNotification(InstanceID(instance), what, reverse)
+				ids.InstanceNotification(uintptr(instance), what, reverse)
 			},
 			Stringify: func(instance gdextension.ExtensionInstanceID) gdextension.String {
-				return xString(extension.InstanceString(InstanceID(instance)).raw)
+				return xString(ids.InstanceString(uintptr(instance)).raw)
 			},
 			Reference: func(instance gdextension.ExtensionInstanceID, increment bool) bool {
-				extension.InstanceReference(InstanceID(instance), increment)
+				ids.InstanceReference(uintptr(instance), increment)
 				return true
 			},
 			RID: func(instance gdextension.ExtensionInstanceID, rid gdextension.Returns[uint64]) {
 				MutablePointerTo[uint64](rid).Set(0)
 			},
 			CheckedCall: func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[any], args gdextension.Accepts[any]) {
-				extension.PointerCall(InstanceID(instance), FunctionID(fn), PointerTo[Pointer](args), MutablePointer(result))
+				ids.PointerCall(uintptr(instance), uintptr(fn), PointerTo[Pointer](args), MutablePointer(result))
 			},
 			Called: func(instance gdextension.ExtensionInstanceID, callData gdextension.Pointer, result gdextension.Returns[any], args gdextension.Accepts[any]) {
-				extension.VirtualCall(InstanceID(instance), FunctionID(callData), PointerTo[Pointer](args), MutablePointer(result))
+				ids.VirtualCall(uintptr(instance), uintptr(callData), PointerTo[Pointer](args), MutablePointer(result))
 			},
 			DynamicCall: func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[gdextension.Variant], arg_count int, args gdextension.Accepts[gdextension.Variant], call_err gdextension.Returns[gdextension.CallError]) {
-				v, err := extension.DynamicCall(InstanceID(instance), FunctionID(fn), Variants{first: PointerTo[PointerTo[Variant]](args), count: arg_count})
+				v, err := ids.DynamicCall(uintptr(instance), uintptr(fn), Variants{first: PointerTo[PointerTo[Variant]](args), count: arg_count})
 				MutablePointerTo[Variant](result).Set(v)
 				MutablePointerTo[Error](call_err).Set(err)
 			},
-			Free: func(instance gdextension.ExtensionInstanceID) { extension.InstanceFree(InstanceID(instance)) },
+			Free: func(instance gdextension.ExtensionInstanceID) { ids.InstanceFree(uintptr(instance)) },
 		},
 		Class: gdextension.CallbacksForExtensionClass{
 			Create: func(class gdextension.ExtensionClassID, notify_postinitialize bool) gdextension.Object {
-				return xObject(extension.ClassCreate(ClassID(class), notify_postinitialize).raw)
+				return xObject(ids.ClassCreate(uintptr(class), notify_postinitialize).raw)
 			},
 			Method: func(class gdextension.ExtensionClassID, method gdextension.StringName, hash uint32) gdextension.FunctionID {
 				return 0
 			},
 			Caller: func(class gdextension.ExtensionClassID, method gdextension.StringName, hash uint32) uintptr {
-				return uintptr(extension.ClassVirtual(ClassID(class), StringName{raw: word(method[0])}, hash))
+				return uintptr(ids.ClassVirtual(uintptr(class), StringName{raw: word(method[0])}, hash))
 			},
 		},
 	}

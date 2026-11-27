@@ -41,6 +41,7 @@ func (t *instanceTable) Get(id gdextension.ExtensionInstanceID) *instanceImpleme
 // instance.weak.
 func (t *instanceTable) New(instance *instanceImplementation, data reflect.Value) gdextension.ExtensionInstanceID {
 	id := instanceID(instance, data)
+	instance.id = uintptr(id)
 	t.table.Insert(id, instance)
 	return id
 }

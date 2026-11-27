@@ -78,7 +78,7 @@ func go_gd_on_final_frame() {
 func go_gd_on_class_create(id C.gd_class_id, notify C.bool) C.gd_object {
 	threadcheck.Mark()
 	if byID(uintptr(id)) {
-		return C.gd_object{opaque: C.uintptr_t(extension.ClassCreate(ClassID(id), bool(notify)).raw)}
+		return C.gd_object{opaque: C.uintptr_t(ids.ClassCreate(uintptr(id), bool(notify)).raw)}
 	}
 	return C.gd_object{opaque: C.uintptr_t(classes.Get(untagged(uintptr(id))).Create(bool(notify)).raw)}
 }
@@ -87,7 +87,7 @@ func go_gd_on_class_create(id C.gd_class_id, notify C.bool) C.gd_object {
 func go_gd_on_class_recreate(id C.gd_class_id, object C.gd_object) C.gd_instance_id {
 	threadcheck.Mark()
 	if byID(uintptr(id)) {
-		return C.gd_instance_id(extension.ClassRecreate(ClassID(id), goObject(object)))
+		return C.gd_instance_id(ids.ClassRecreate(uintptr(id), goObject(object)))
 	}
 	instance := classes.Get(untagged(uintptr(id))).Recreate(goObject(object))
 	if instance == nil {
@@ -100,7 +100,7 @@ func go_gd_on_class_recreate(id C.gd_class_id, object C.gd_object) C.gd_instance
 func go_gd_on_class_virtual(id C.gd_class_id, method C.gd_string_name, hash C.uint32_t) C.gd_function_id {
 	threadcheck.Mark()
 	if byID(uintptr(id)) {
-		return C.gd_function_id(extension.ClassVirtual(ClassID(id), goName(method), uint32(hash)))
+		return C.gd_function_id(ids.ClassVirtual(uintptr(id), goName(method), uint32(hash)))
 	}
 	key := virtualKey{class: uintptr(id), name: uintptr(method.opaque), hash: uint32(hash)}
 	if handle, ok := virtuals.Lookup(key); ok {
@@ -120,7 +120,7 @@ func go_gd_on_class_virtual(id C.gd_class_id, method C.gd_string_name, hash C.ui
 func go_gd_on_instance_set_v(instance C.gd_instance_id, property C.gd_string_name, value C.gd_variant) C.bool {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		return C.bool(extension.InstanceSet(InstanceID(instance), goName(property), *(*Variant)(unsafe.Pointer(&value))))
+		return C.bool(ids.InstanceSet(uintptr(instance), goName(property), *(*Variant)(unsafe.Pointer(&value))))
 	}
 	return C.bool(instances.Get(untagged(uintptr(instance))).Set(goName(property), *(*Variant)(unsafe.Pointer(&value))))
 }
@@ -129,7 +129,7 @@ func go_gd_on_instance_set_v(instance C.gd_instance_id, property C.gd_string_nam
 func go_gd_on_instance_get(instance C.gd_instance_id, property C.gd_string_name, result *C.gd_variant) C.bool {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		v, ok := extension.InstanceGet(InstanceID(instance), goName(property))
+		v, ok := ids.InstanceGet(uintptr(instance), goName(property))
 		if ok {
 			*(*Variant)(unsafe.Pointer(result)) = v
 		}
@@ -146,7 +146,7 @@ func go_gd_on_instance_get(instance C.gd_instance_id, property C.gd_string_name,
 func go_gd_on_instance_property_list(instance C.gd_instance_id) C.gd_property_list {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		return C.gd_property_list{opaque: C.uintptr_t(extension.InstancePropertyList(InstanceID(instance)).raw)}
+		return C.gd_property_list{opaque: C.uintptr_t(ids.InstancePropertyList(uintptr(instance)).raw)}
 	}
 	return C.gd_property_list{opaque: C.uintptr_t(instances.Get(untagged(uintptr(instance))).PropertyList().raw)}
 }
@@ -155,7 +155,7 @@ func go_gd_on_instance_property_list(instance C.gd_instance_id) C.gd_property_li
 func go_gd_on_instance_property_has_default(instance C.gd_instance_id, property C.gd_string_name) C.bool {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		return C.bool(extension.InstanceHasDefault(InstanceID(instance), goName(property)))
+		return C.bool(ids.InstanceHasDefault(uintptr(instance), goName(property)))
 	}
 	return C.bool(instances.Get(untagged(uintptr(instance))).HasDefault(goName(property)))
 }
@@ -164,7 +164,7 @@ func go_gd_on_instance_property_has_default(instance C.gd_instance_id, property 
 func go_gd_on_instance_property_get_default(instance C.gd_instance_id, property C.gd_string_name, result *C.gd_variant) C.bool {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		v, ok := extension.InstanceGetDefault(InstanceID(instance), goName(property))
+		v, ok := ids.InstanceGetDefault(uintptr(instance), goName(property))
 		if ok {
 			*(*Variant)(unsafe.Pointer(result)) = v
 		}
@@ -183,7 +183,7 @@ func go_gd_on_instance_property_validation(instance C.gd_instance_id, info C.gd_
 	if byID(uintptr(instance)) {
 		property := propertyInfo(uintptr(info.opaque))
 		before := property
-		if !extension.InstanceValidateProperty(InstanceID(instance), &property) {
+		if !ids.InstanceValidateProperty(uintptr(instance), &property) {
 			return false
 		}
 		if property != before {
@@ -203,7 +203,7 @@ func go_gd_on_instance_property_validation(instance C.gd_instance_id, info C.gd_
 func go_gd_on_instance_notification(instance C.gd_instance_id, what C.int32_t, reversed C.bool) {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		extension.InstanceNotification(InstanceID(instance), int32(what), bool(reversed))
+		ids.InstanceNotification(uintptr(instance), int32(what), bool(reversed))
 		return
 	}
 	instances.Get(untagged(uintptr(instance))).Notification(int32(what), bool(reversed))
@@ -213,7 +213,7 @@ func go_gd_on_instance_notification(instance C.gd_instance_id, what C.int32_t, r
 func go_gd_on_instance_to_string(instance C.gd_instance_id) C.gd_string {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		return C.gd_string{opaque: C.uintptr_t(extension.InstanceString(InstanceID(instance)).raw)}
+		return C.gd_string{opaque: C.uintptr_t(ids.InstanceString(uintptr(instance)).raw)}
 	}
 	return C.gd_string{opaque: C.uintptr_t(instances.Get(untagged(uintptr(instance))).UnsafeString().raw)}
 }
@@ -222,7 +222,7 @@ func go_gd_on_instance_to_string(instance C.gd_instance_id) C.gd_string {
 func go_gd_on_instance_reference(instance C.gd_instance_id, increment C.bool) {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		extension.InstanceReference(InstanceID(instance), bool(increment))
+		ids.InstanceReference(uintptr(instance), bool(increment))
 		return
 	}
 	instances.Get(untagged(uintptr(instance))).Reference(bool(increment))
@@ -232,7 +232,7 @@ func go_gd_on_instance_reference(instance C.gd_instance_id, increment C.bool) {
 func go_gd_on_instance_free(instance C.gd_instance_id) {
 	threadcheck.Mark()
 	if byID(uintptr(instance)) {
-		extension.InstanceFree(InstanceID(instance))
+		ids.InstanceFree(uintptr(instance))
 		return
 	}
 	if freed, ok := instances.Get(untagged(uintptr(instance))).(interface{ Free() }); ok {
@@ -245,7 +245,7 @@ func go_gd_on_instance_free(instance C.gd_instance_id) {
 func go_gd_on_instance_virtual_call(instance C.gd_instance_id, method C.gd_string_name, function C.gd_function_id, args *unsafe.Pointer, result unsafe.Pointer) {
 	threadcheck.Mark()
 	if byID(uintptr(function)) {
-		extension.VirtualCall(InstanceID(instance), FunctionID(function), PointerTo[Pointer](uintptr(unsafe.Pointer(args))), MutablePointer(uintptr(result)))
+		ids.VirtualCall(uintptr(instance), uintptr(function), PointerTo[Pointer](uintptr(unsafe.Pointer(args))), MutablePointer(uintptr(result)))
 		return
 	}
 	functions.Get(untagged(uintptr(function))).PointerCall(instances.Get(untagged(uintptr(instance))),
@@ -256,7 +256,7 @@ func go_gd_on_instance_virtual_call(instance C.gd_instance_id, method C.gd_strin
 func go_gd_on_instance_checked_call(instance C.gd_instance_id, function C.gd_function_id, args *unsafe.Pointer, result unsafe.Pointer) {
 	threadcheck.Mark()
 	if byID(uintptr(function)) {
-		extension.PointerCall(InstanceID(instance), FunctionID(function), PointerTo[Pointer](uintptr(unsafe.Pointer(args))), MutablePointer(uintptr(result)))
+		ids.PointerCall(uintptr(instance), uintptr(function), PointerTo[Pointer](uintptr(unsafe.Pointer(args))), MutablePointer(uintptr(result)))
 		return
 	}
 	functions.Get(untagged(uintptr(function))).PointerCall(instances.Get(untagged(uintptr(instance))),
@@ -267,7 +267,7 @@ func go_gd_on_instance_checked_call(instance C.gd_instance_id, function C.gd_fun
 func go_gd_on_instance_dynamic_call(instance C.gd_instance_id, function C.gd_function_id, count C.int64_t, args **C.gd_variant, result *C.gd_variant, err *C.gd_call_error) {
 	threadcheck.Mark()
 	if byID(uintptr(function)) {
-		v, e := extension.DynamicCall(InstanceID(instance), FunctionID(function), goVariants(args, count))
+		v, e := ids.DynamicCall(uintptr(instance), uintptr(function), goVariants(args, count))
 		setResult(result, v, err, e)
 		return
 	}

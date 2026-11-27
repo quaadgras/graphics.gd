@@ -1307,7 +1307,9 @@ func NewMethodList(capacity int) MethodList {
 // without copying them: they must stay valid until the list is freed.
 func (list MethodList) Push(name StringName, fn ExtensionFunction, flags uint32, result, args PropertyList, values ...Variant) {
 	var handle word
-	if fn != nil {
+	if id, ok := idOf(fn); ok {
+		handle = id
+	} else if fn != nil {
 		handle = tagged(functions.New(fn))
 	}
 	list.push(name, handle, flags, result, args, values)
@@ -1326,7 +1328,11 @@ func (list MethodList) Free() {
 
 // RegisterClass registers an extension class under a name.
 func RegisterClass(name Class, class ExtensionClass) {
-	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, tagged(classes.New(class)),
+	id, ok := idOf(class)
+	if !ok {
+		id = tagged(classes.New(class))
+	}
+	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
 }
 
@@ -1389,6 +1395,10 @@ func (class Class) RegisterSignal(signal StringName, args PropertyList) {
 // SetInstance makes the object an instance of an extension class: the
 // engine then reports on it through the instance.
 func (obj Object) SetInstance(class Class, instance ExtensionInstance) {
+	if id, ok := idOf(instance); ok {
+		gd_object_set_instance_id(obj.raw, StringName(class).raw, id)
+		return
+	}
 	gd_object_set_instance(obj.raw, StringName(class).raw, tagged(instances.New(instance)))
 }
 
@@ -1499,23 +1509,6 @@ type task struct {
 	left   atomic.Int32
 }
 
-// Extension classes, with the extension's own ids.
-//
-// [RegisterClass] and its companions keep a table of what the engine holds
-// and hand the engine an entry's number. An extension that keeps its own
-// records can instead give the engine ids of its own, which are what gd.h
-// passes: the address of a pinned value, say, that it can find again
-// without a lookup. The engine hands them back to a single [Extension].
-//
-// An id must be even, and not zero: that is how it is told apart from the
-// entries of the tables, when both are in use.
-
-type (
-	ClassID    word // ClassID identifies an extension class to the extension that registered it.
-	InstanceID word // InstanceID identifies an instance of an extension class.
-	FunctionID word // FunctionID identifies a method, or the implementation of a virtual method.
-)
-
 // Extension is implemented by the program, to be called by the engine: see
 // [SetExtension]. It is gd.h's callbacks, but for those of the values that
 // are given to the engine one at a time ([NewCallable], [Object.SetInstance]
@@ -1540,85 +1533,93 @@ type Extension interface {
 	// uses to a packed array of strings, which the editor asks for when it
 	// works out what an export can leave out.
 	EditorClassesUsed(classes *PackedArray[String])
-
-	ExtensionClasses
 }
 
-// ExtensionClasses is the part of an [Extension] that the engine calls for
-// the classes, instances and functions that were given to it by id (see
-// [RegisterClassID], [Object.SetInstanceID] and [MethodList.PushID]).
-type ExtensionClasses interface {
+// extensionByID is what an [Extension] may have as well, to be called for
+// the classes, instances and functions that have ids of their own.
+//
+// [RegisterClass] and its companions keep a table of what the engine holds
+// and hand the engine an entry's number. A value with an ID method is not
+// kept: the engine is given what ID returns, which is what gd.h passes (the
+// address of a pinned value, say, that can be found again without a
+// lookup), and hands it back to these methods of the extension, the value's
+// own being left alone. An id must be even, and not zero: that is how it is
+// told apart from the entries of the tables.
+type extensionByID interface {
 	// ClassCreate returns a new instance of the class: see
 	// [ExtensionClass].
-	ClassCreate(class ClassID, notifyPostInitialize bool) Object
-	// ClassRecreate returns an instance for an object that already exists,
-	// 0 if that is not supported.
-	ClassRecreate(class ClassID, obj Object) InstanceID
-	// ClassVirtual returns the function that overrides the named virtual
-	// method, 0 if the class does not override it. The engine may ask more
-	// than once.
-	ClassVirtual(class ClassID, name StringName, hash uint32) FunctionID
+	ClassCreate(class uintptr, notifyPostInitialize bool) Object
+	// ClassRecreate returns the id of an instance for an object that
+	// already exists, 0 if that is not supported.
+	ClassRecreate(class uintptr, obj Object) uintptr
+	// ClassVirtual returns the id of the function that overrides the named
+	// virtual method, 0 if the class does not override it. The engine may
+	// ask more than once.
+	ClassVirtual(class uintptr, name StringName, hash uint32) uintptr
 
 	// The following are as the methods of [ExtensionInstance].
-	InstanceSet(instance InstanceID, property StringName, value Variant) bool
-	InstanceGet(instance InstanceID, property StringName) (Variant, bool)
-	InstancePropertyList(instance InstanceID) PropertyList
-	InstanceHasDefault(instance InstanceID, property StringName) bool
-	InstanceGetDefault(instance InstanceID, property StringName) (Variant, bool)
-	InstanceValidateProperty(instance InstanceID, property *Property) bool
-	InstanceNotification(instance InstanceID, what int32, reversed bool)
-	InstanceString(instance InstanceID) String
-	InstanceReference(instance InstanceID, increment bool)
+	InstanceSet(instance uintptr, property StringName, value Variant) bool
+	InstanceGet(instance uintptr, property StringName) (Variant, bool)
+	InstancePropertyList(instance uintptr) PropertyList
+	InstanceHasDefault(instance uintptr, property StringName) bool
+	InstanceGetDefault(instance uintptr, property StringName) (Variant, bool)
+	InstanceValidateProperty(instance uintptr, property *Property) bool
+	InstanceNotification(instance uintptr, what int32, reversed bool)
+	InstanceString(instance uintptr) String
+	InstanceReference(instance uintptr, increment bool)
 	// InstanceFree is called when the engine is done with the instance.
-	InstanceFree(instance InstanceID)
+	InstanceFree(instance uintptr)
 
-	// VirtualCall calls a function that [Extension.ClassVirtual] returned,
-	// with one pointer per argument and a place for the result.
-	VirtualCall(instance InstanceID, function FunctionID, args PointerTo[Pointer], result MutablePointer)
-	// PointerCall calls a method (see [MethodList.PushID]) the same way.
-	PointerCall(instance InstanceID, function FunctionID, args PointerTo[Pointer], result MutablePointer)
+	// VirtualCall calls a function that ClassVirtual returned, with one
+	// pointer per argument and a place for the result.
+	VirtualCall(instance, function uintptr, args PointerTo[Pointer], result MutablePointer)
+	// PointerCall calls a method the same way.
+	PointerCall(instance, function uintptr, args PointerTo[Pointer], result MutablePointer)
 	// DynamicCall calls a method with variants that have not been checked.
 	// The result is handed to the engine.
-	DynamicCall(instance InstanceID, function FunctionID, args Variants) (Variant, Error)
+	DynamicCall(instance, function uintptr, args Variants) (Variant, Error)
 }
 
-var extension Extension
+// identified is what a value has that the engine knows by an id of its own.
+type identified interface{ ID() uintptr }
+
+var (
+	extension Extension
+	ids       extensionByID // extension, if it answers by id
+)
 
 // SetExtension sets what the engine calls. There is one for the program, and
 // it has to be set before the engine starts.
-func SetExtension(impl Extension) { extension = impl }
+func SetExtension(impl Extension) {
+	extension = impl
+	ids, _ = impl.(extensionByID)
+}
 
 // CurrentExtension returns what [SetExtension] was last given.
 func CurrentExtension() Extension { return extension }
 
 // byID reports whether id is one of the extension's own.
-func byID(id word) bool { return id&1 == 0 && extension != nil }
+func byID(id word) bool { return id&1 == 0 && ids != nil }
 
 // The entries of the tables are given to the engine as odd numbers.
 func tagged(handle word) word { return handle<<1 | 1 }
 func untagged(id word) word   { return id >> 1 }
 
-// RegisterClassID registers an extension class that [Extension] answers
-// for, under id.
-func RegisterClassID(name, parent Class, id ClassID, isVirtual, isAbstract, isExposed, isRuntime bool, icon String) {
-	gd_class_register(StringName(name).raw, StringName(parent).raw, word(id), isVirtual, isAbstract, isExposed, isRuntime, icon.raw)
+// idOf returns the id of a value that has one (see extensionByID).
+func idOf(value any) (word, bool) {
+	if ids == nil {
+		return 0, false
+	}
+	known, ok := value.(identified)
+	if !ok {
+		return 0, false
+	}
+	return word(known.ID()), true
 }
 
-// SetInstanceID makes the object an instance of an extension class that
-// [Extension] answers for, under id.
-func (obj Object) SetInstanceID(class Class, id InstanceID) {
-	gd_object_set_instance_id(obj.raw, StringName(class).raw, word(id))
-}
-
-// InstanceID returns the id an object was given with [Object.SetInstanceID],
-// 0 if it was given none.
-func (obj Object) InstanceID() InstanceID { return InstanceID(gd_object_get_binding(obj.raw, false)) }
-
-// PushID is [MethodList.Push] for a method that [Extension] answers for,
-// under id.
-func (list MethodList) PushID(name StringName, id FunctionID, flags uint32, result, args PropertyList, values ...Variant) {
-	list.push(name, word(id), flags, result, args, values)
-}
+// instanceID returns the id of the object's instance, 0 if it has none of
+// its own. It is linked to by classdb and by the reload host.
+func instanceID(obj uintptr) uintptr { return uintptr(gd_object_get_binding(word(obj), false)) }
 
 // Info returns the last property that was pushed to the list.
 func (list PropertyList) Info() Property { return propertyInfo(list.raw) }
