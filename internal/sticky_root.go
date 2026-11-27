@@ -2,9 +2,6 @@
 
 package gd
 
-// #include "cgoexports/gd_legacy.h"
-import "C"
-
 import (
 	"unsafe"
 
@@ -33,7 +30,6 @@ import (
 // analysis in the graphics-gd-spritebench-optimization memory.
 func init() {
 	if addr := sticky.EntryAddr(); addr != 0 {
-		C.gd_sticky_call_virtual = unsafe.Pointer(addr)
 		gdunsafe.SetVirtualEntry(unsafe.Pointer(addr))
 	}
 }

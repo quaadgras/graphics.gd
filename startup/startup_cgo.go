@@ -17,7 +17,6 @@ import (
 
 	_ "graphics.gd"
 	gdunsafe "graphics.gd"
-	_ "graphics.gd/internal/cgoexports"
 
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"

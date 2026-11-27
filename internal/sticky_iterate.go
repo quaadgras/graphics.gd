@@ -6,13 +6,11 @@ package gd
 // the whole binary; declaring them extern in the cgo preamble below lets this
 // package reach them.
 
-// extern void *gd_sticky_call_virtual;
 // extern void *gdu_iterate_g0_addr(void);
 // extern void gdu_iterate_g0(void*);
 import "C"
 
 import (
-	_ "graphics.gd/internal/cgoexports" // gd_sticky_call_virtual is in its gd.c, while anything registers through it
 	"unsafe"
 
 	gdunsafe "graphics.gd"
@@ -77,7 +75,3 @@ func IterationHoldingP(obj, method, shape uintptr) bool {
 	}
 	return a.result != 0
 }
-
-// setLegacyVirtualEntry sets the entry for classes that were registered by
-// the previous implementation, which a reloading host's guests still are.
-func setLegacyVirtualEntry(entry unsafe.Pointer) { C.gd_sticky_call_virtual = entry }

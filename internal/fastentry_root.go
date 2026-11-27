@@ -38,7 +38,6 @@ func init() {
 	}
 	fastcb.ArmEntry(dispatchVirtual, gdunsafe.StockVirtualEntry(), func(pc uintptr) {
 		gdunsafe.SetVirtualEntry(unsafe.Pointer(pc))
-		setLegacyVirtualEntry(unsafe.Pointer(pc))
 	})
 }
 
@@ -54,7 +53,6 @@ func RearmVirtualDispatch(dispatch func(instance, userdata, result, args uintptr
 	}
 	fastcb.ArmEntry(dispatch, gdunsafe.StockVirtualEntry(), func(pc uintptr) {
 		gdunsafe.SetVirtualEntry(unsafe.Pointer(pc))
-		setLegacyVirtualEntry(unsafe.Pointer(pc))
 	})
 }
 

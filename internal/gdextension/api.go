@@ -110,7 +110,7 @@ type API struct {
 		Text func(v Variant) String                                                                                                                `gd:"variant_text"`
 		Type func(v Variant) VariantType                                                                                                           `gd:"variant_type"`
 		Deep struct {
-			Copy func(v Variant, result CallReturns[Variant])                    `gd:"variant_deep_copy"`
+			Copy func(v Variant, result CallReturns[Variant])                  `gd:"variant_deep_copy"`
 			Hash func(v Variant, recursion_count int, hash CallReturns[int64]) `gd:"variant_deep_hash"`
 		}
 		Set struct {
@@ -586,12 +586,12 @@ func (shape Shape) SizeArguments() (size int) {
 
 type VariantType uint32
 
-func (vtype VariantType) String() string {
-	name := Host.Builtin.Types.Name(vtype)
-	var buf = make([]byte, 32)
-	n := Host.Strings.Encode.UTF8(name, buf)
-	return unsafe.String(&buf[0], min(n, len(buf)))
-}
+func (vtype VariantType) String() string { return VariantTypeName(vtype) }
+
+// VariantTypeName returns the engine's name for a variant type. It is set by
+// the package that reaches the engine (graphics.gd), which this one cannot
+// import.
+var VariantTypeName = func(VariantType) string { return "" }
 
 const (
 	TypeNil                VariantType = 0

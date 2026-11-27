@@ -54,9 +54,21 @@ import (
 
 	"graphics.gd/internal/callerpc"
 	"graphics.gd/internal/fastcb"
+	"graphics.gd/internal/notifyfilter"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 )
+
+func init() {
+	threadcheck.IsMain = gd_thread_is_main
+	// The notifications sent every frame are dropped before they reach Go
+	// until classdb registers a class that listens for notifications, which
+	// can happen before this runs.
+	notifyfilter.Disable = func() { SetFrameNotifications(true) }
+	if notifyfilter.Wanted() {
+		notifyfilter.Disable()
+	}
+}
 
 // Init is the GDExtension entry point: an extension's entry symbol passes
 // its three arguments on, and returns what Init reports.

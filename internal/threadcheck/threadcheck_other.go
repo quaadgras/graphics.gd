@@ -2,15 +2,11 @@
 
 package threadcheck
 
-import "graphics.gd/internal/gdextension"
-
 func Init() {}
 
 // Main falls back to the cgo-based thread check on platforms
 // without assembly support or unsupported Go versions.
-func Main() bool {
-	return gdextension.Host.Threads.Main()
-}
+func Main() bool { return IsMain() }
 
 // FrameTemporaries reports whether the caller's wrappers may be tracked as
 // main-thread frame-temporaries, see the amd64/arm64 implementation.

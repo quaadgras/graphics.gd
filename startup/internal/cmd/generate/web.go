@@ -24,7 +24,7 @@ func generate_gdextension_web_cgo_callbacks() error {
 	// The same trampolines are included by gd_legacy.h when it is compiled for the
 	// web (see the __EMSCRIPTEN__ branch there); relink.sh copies this
 	// header next to gd_legacy.h in the engine tree.
-	root, err := os.Create("../internal/cgoexports/gd_web_callbacks.h")
+	root, err := os.Create("../internal/webtemplate/gd_web_callbacks.h")
 	if err != nil {
 		return err
 	}
@@ -292,7 +292,7 @@ func flatReturn(rtype reflect.Type) reflect.Type {
 // relink.sh copies the header next to gd.cpp in the engine tree; gd.c
 // includes it in its __EMSCRIPTEN__ section.
 func generate_gd_web_exports() error {
-	f, err := os.Create("../internal/cgoexports/gd_web_exports.h")
+	f, err := os.Create("../internal/webtemplate/gd_web_exports.h")
 	if err != nil {
 		return err
 	}

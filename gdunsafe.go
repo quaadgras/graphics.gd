@@ -19,6 +19,7 @@ import (
 	"sync/atomic"
 	"unsafe"
 
+	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/threadsafe"
 	"graphics.gd/variant"
 	"graphics.gd/variant/AABB"
@@ -958,6 +959,14 @@ func (iter Iterator) Free() { gd_variant_free(Variant(iter)) }
 
 // TypeName returns the name of a variant type, such as "Vector2".
 func TypeName(vtype variant.Type) String { return String{raw: gd_type_name(uint32(vtype))} }
+
+func init() {
+	gdextension.VariantTypeName = func(vtype gdextension.VariantType) string {
+		name := TypeName(variant.Type(vtype))
+		defer Free(name)
+		return UTF8.Text(name)
+	}
+}
 
 // TypeFind returns the variant type of that name, nil's if there is none.
 func TypeFind(name String) variant.Type { return variant.Type(gd_type_find(name.raw)) }
