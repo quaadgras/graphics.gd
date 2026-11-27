@@ -125,7 +125,7 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
+	lifecycle.Engine = engineCallbacks{
 		Init: func(level gdextension.InitializationLevel) {
 			gd.Init(level)
 			if level == 2 {
@@ -149,14 +149,14 @@ func init() {
 			}
 		},
 	}
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		Callable.Cycle()
 		if EngineClass.IsEditorHint() {
 			editorSetup()
 		}
 	}
-	gdextension.On.MainLoop.EveryFrame = func() {
+	lifecycle.MainLoop.EveryFrame = func() {
 		Callable.Cycle()
 		// Nothing drains the guest's ring at callback returns (natively
 		// gd.c does), so flush buffered calls once a frame, as the native
@@ -170,5 +170,5 @@ func init() {
 		gdreference.GC(gd.Free)
 		pointers.Cycle()
 	}
-	gdextension.On.MainLoop.FinalFrame = func() {}
+	lifecycle.MainLoop.FinalFrame = func() {}
 }

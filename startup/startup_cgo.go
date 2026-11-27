@@ -43,7 +43,7 @@ var testMainStarted = false
 var importOnly = false
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
+	lifecycle.Engine = engineCallbacks{
 		Init: func(level gdextension.InitializationLevel) {
 			if startup == nil {
 				startup = engineLoadingSharedGo{}
@@ -240,7 +240,7 @@ func (engineLoadingSharedGo) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		threadcheck.Init()
 		// FirstFrame can fire more than once (e.g. on android), so guard the

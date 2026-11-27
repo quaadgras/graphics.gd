@@ -50,7 +50,7 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
+	lifecycle.Engine = engineCallbacks{
 		Init: func(level gdextension.InitializationLevel) {
 			gd.Init(level)
 			if level == 2 {
@@ -86,7 +86,7 @@ func init() {
 			}
 		},
 	}
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		Callable.Cycle()
 		if EngineClass.IsEditorHint() {

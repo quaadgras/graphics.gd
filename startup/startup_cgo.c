@@ -29,11 +29,16 @@ static void pin_self_dll(void) {
 #define EXPORT
 #endif
 
-extern GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization);
+// The engine is initialised with gdunsafe, which has its initialisation
+// callbacks and its main loop's. What still runs on gd.c attaches to the same
+// engine.
+extern uint8_t gdu_extension_init(void *get_proc_address, void *library, void *initialization);
+extern void gd_legacy_attach(void *get_proc_address, void *library);
 
 EXPORT GDExtensionBool cgo_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
 #ifdef _WIN32
     pin_self_dll();
 #endif
-    return gd_extension_init(p_get_proc_address, p_library, r_initialization);
+    gd_legacy_attach((void *)p_get_proc_address, (void *)p_library);
+    return gdu_extension_init((void *)p_get_proc_address, (void *)p_library, (void *)r_initialization);
 }

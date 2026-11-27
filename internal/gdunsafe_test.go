@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/gdunsafe"
-	gd "graphics.gd/internal"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Vector2"
 )
@@ -16,8 +15,6 @@ import (
 // TestUnsafe exercises the gdunsafe package against the running engine,
 // attached alongside the implementation the rest of these tests use.
 func TestUnsafe(t *testing.T) {
-	gd.AttachUnsafe()
-
 	intern := func(s string) gdunsafe.StringName { return gdunsafe.UTF8.Intern(s) }
 	text := func(s gdunsafe.String) string {
 		defer gdunsafe.Free(s)

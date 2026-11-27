@@ -339,4 +339,10 @@ gd_variant gdu_callable_callv(uintptr_t fn, uint64_t c1, uint64_t c2, uintptr_t 
 // method, which Go calls directly for the methods known to be trivial.
 uintptr_t gdu_ptrcall_fn_addr(void) { return (uintptr_t)gde_object_method_bind_ptrcall; }
 
+// gdu_extension_init is the GDExtension entry point, for the C that the
+// engine is given as the extension's entry symbol to pass on to.
+uint8_t gdu_extension_init(void *get_proc_address, void *library, void *initialization) {
+    return gd_extension_init(get_proc_address, library, initialization);
+}
+
 #endif // GD_GO_H

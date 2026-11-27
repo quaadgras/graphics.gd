@@ -1,3 +1,5 @@
+//go:build !cgo || wasm
+
 package gd
 
 import (

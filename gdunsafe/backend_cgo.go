@@ -57,18 +57,10 @@ import (
 	"graphics.gd/internal/threadcheck"
 )
 
-// Attach connects the package to an engine that something else has
-// already initialised as a GDExtension, given the two values the engine
-// passed to its entry point. The engine's lifecycle callbacks stay with
-// whoever initialised it.
-func Attach(getProcAddress, library unsafe.Pointer) {
-	C.gd_attach(getProcAddress, library)
-}
-
 // Init is the GDExtension entry point: an extension's entry symbol passes
 // its three arguments on, and returns what Init reports.
 func Init(getProcAddress, library, initialization unsafe.Pointer) bool {
-	return C.gd_extension_init(getProcAddress, library, initialization) != 0
+	return C.gdu_extension_init(getProcAddress, library, initialization) != 0
 }
 
 // Get returns the T that ptr points to.

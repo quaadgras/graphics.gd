@@ -783,8 +783,8 @@ func reloadsForwardCallbacks() {
 		// startup.Start(), and are recorded (and forwarded) live.
 		reloadsInitLevels = []gdextension.InitializationLevel{0, 1}
 	}
-	engineInit := gdextension.On.Engine.Init
-	gdextension.On.Engine.Init = func(level gdextension.InitializationLevel) {
+	engineInit := lifecycle.Engine.Init
+	lifecycle.Engine.Init = func(level gdextension.InitializationLevel) {
 		reloadsInitLevels = append(reloadsInitLevels, level)
 		engineInit(level)
 		// Forward live to the guest: the scene level must reach it only
@@ -794,8 +794,8 @@ func reloadsForwardCallbacks() {
 			reloadsCall(g.on_engine_init, []uint64{uint64(level)})
 		}
 	}
-	engineExit := gdextension.On.Engine.Exit
-	gdextension.On.Engine.Exit = func(level gdextension.InitializationLevel) {
+	engineExit := lifecycle.Engine.Exit
+	lifecycle.Engine.Exit = func(level gdextension.InitializationLevel) {
 		if reloadsCShared && level == 2 && reloadsExitCode.Load() != reloadsShutdown {
 			// The engine is shutting down: unwind the guest session (its
 			// cleanups need the engine alive) before the host's own exit
@@ -817,8 +817,8 @@ func reloadsForwardCallbacks() {
 		}
 		engineExit(level)
 	}
-	firstFrame := gdextension.On.MainLoop.FirstFrame
-	gdextension.On.MainLoop.FirstFrame = func() {
+	firstFrame := lifecycle.MainLoop.FirstFrame
+	lifecycle.MainLoop.FirstFrame = func() {
 		gd.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		// The host's own first frame resumes the main coroutine, which
 		// is how a guest waiting in reloadsHostReady gets going.
@@ -828,8 +828,8 @@ func reloadsForwardCallbacks() {
 			reloadsCall(g.on_first_frame, nil)
 		}
 	}
-	everyFrame := gdextension.On.MainLoop.EveryFrame
-	gdextension.On.MainLoop.EveryFrame = func() {
+	everyFrame := lifecycle.MainLoop.EveryFrame
+	lifecycle.MainLoop.EveryFrame = func() {
 		everyFrame()
 		if g := reloadsGuest.Load(); g != nil {
 			reloadsCall(g.on_every_frame, nil)
@@ -838,8 +838,8 @@ func reloadsForwardCallbacks() {
 			resume_main()
 		}
 	}
-	finalFrame := gdextension.On.MainLoop.FinalFrame
-	gdextension.On.MainLoop.FinalFrame = func() {
+	finalFrame := lifecycle.MainLoop.FinalFrame
+	lifecycle.MainLoop.FinalFrame = func() {
 		finalFrame()
 		if g := reloadsGuest.Load(); g != nil {
 			reloadsCall(g.on_final_frame, nil)

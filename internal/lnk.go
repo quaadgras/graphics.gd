@@ -47,7 +47,6 @@ func LinkPlatform() {
 
 func Init(level gdextension.InitializationLevel) {
 	if !LinkedCore && level == gdextension.InitializationLevelCore {
-		AttachUnsafe()
 		linkBuiltin()
 		linkTypeset()
 		linkTypesetCreation()

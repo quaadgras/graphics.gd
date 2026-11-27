@@ -54,11 +54,6 @@
 #define LOAD_PROC_ADDRESS(m_name, m_type) gdextension_##m_name = (m_type)p_get_proc_address(#m_name);
 
 static GDExtensionClassLibraryPtr gd_library = NULL;
-// What the engine passed to gd_extension_init, kept for gdunsafe to attach to
-// the same engine (see gdunsafe.Attach) while both implementations exist.
-static GDExtensionInterfaceGetProcAddress gd_get_proc_address = NULL;
-void *gd_legacy_get_proc_address(void) { return (void *)gd_get_proc_address; }
-void *gd_legacy_library(void) { return (void *)gd_library; }
 static GDExtensionGodotVersion2 gd_godot_version_cached = {};
 
 typedef struct { uint64_t part[2]; } result_16;
@@ -307,25 +302,38 @@ uint64_t get_thread_caller_id() {
     gdextension_object_method_bind_ptrcall(OS_get_thread_caller_id, OS, NULL, &thread_id);
     return thread_id;
 }
+// gd_thread_link finds what tells the main thread from the others. The
+// engine has it from its core level on.
+static void gd_thread_link(void) {
+    uintptr_t string_name_OS;
+    gdextension_string_name_new_with_latin1_chars(&string_name_OS, "OS", true);
+    GDExtensionObjectPtr singleton = gdextension_global_get_singleton(&string_name_OS);
+    if (!singleton) return;
+    uintptr_t string_name_get_thread_caller_id;
+    gdextension_string_name_new_with_latin1_chars(&string_name_get_thread_caller_id, "get_thread_caller_id", true);
+    OS_get_thread_caller_id = gdextension_classdb_get_method_bind(&string_name_OS, &string_name_get_thread_caller_id, 3905245786);
+    uintptr_t string_name_get_main_thread_id;
+    gdextension_string_name_new_with_latin1_chars(&string_name_get_main_thread_id, "get_main_thread_id", true);
+    OS_get_main_thread_id = gdextension_classdb_get_method_bind(&string_name_OS, &string_name_get_main_thread_id, 3905245786);
+    gdextension_object_method_bind_ptrcall(OS_get_main_thread_id, singleton, NULL, &main_thread_id);
+    OS = singleton;
+}
 static void engine_init(void *ignore, GDExtensionInitializationLevel level) {
-    if (level == GDEXTENSION_INITIALIZATION_CORE) {
-        uintptr_t string_name_OS;
-        gdextension_string_name_new_with_latin1_chars(&string_name_OS, "OS", true);
-        OS = gdextension_global_get_singleton(&string_name_OS);
-        uintptr_t string_name_get_thread_caller_id;
-        gdextension_string_name_new_with_latin1_chars(&string_name_get_thread_caller_id, "get_thread_caller_id", true);
-        OS_get_thread_caller_id = gdextension_classdb_get_method_bind(&string_name_OS, &string_name_get_thread_caller_id, 3905245786);
-        uintptr_t string_name_get_main_thread_id;
-        gdextension_string_name_new_with_latin1_chars(&string_name_get_main_thread_id, "get_main_thread_id", true);
-        OS_get_main_thread_id = gdextension_classdb_get_method_bind(&string_name_OS, &string_name_get_main_thread_id, 3905245786);
-        gdextension_object_method_bind_ptrcall(OS_get_main_thread_id, OS, NULL, &main_thread_id);
-    }
+    if (level == GDEXTENSION_INITIALIZATION_CORE) gd_thread_link();
     gd_on_engine_init(level);
 }
 bool gd_thread_is_main() {
+    // Where the engine was initialised by gdunsafe (see gd_legacy_attach)
+    // nothing here hears of its core level, so this is found on first use.
+    if (!OS) {
+        gd_thread_link();
+        if (!OS) return true; // before the engine has threads to tell apart
+    }
     return get_thread_caller_id() == main_thread_id;
 }
-EXPORT GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
+// gd_legacy_load looks up the engine's functions and builds the per-type
+// tables.
+static void gd_legacy_load(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library) {
     LOAD_PROC_ADDRESS(mem_alloc2, GDExtensionInterfaceMemAlloc2);
 	LOAD_PROC_ADDRESS(mem_realloc2, GDExtensionInterfaceMemRealloc2);
 	LOAD_PROC_ADDRESS(mem_free2, GDExtensionInterfaceMemFree2);
@@ -484,18 +492,7 @@ EXPORT GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_ge
 	LOAD_PROC_ADDRESS(image_ptr, GDExtensionInterfaceImagePtr);
 	LOAD_PROC_ADDRESS(register_main_loop_callbacks, GDExtensionInterfaceRegisterMainLoopCallbacks);
     gd_library = p_library;
-    gd_get_proc_address = p_get_proc_address;
-    r_initialization->userdata = 0;
-    r_initialization->minimum_initialization_level = GDEXTENSION_INITIALIZATION_CORE;
-    r_initialization->initialize = engine_init;
-    r_initialization->deinitialize = engine_exit;
     gdextension_get_godot_version2(&gd_godot_version_cached);
-    GDExtensionMainLoopCallbacks callbacks = {
-    	.startup_func = gd_on_first_frame,
-    	.shutdown_func = gd_on_final_frame,
-    	.frame_func = gd_on_every_frame,
-    };
-    gdextension_register_main_loop_callbacks(p_library, &callbacks);
     for (int i = 1; i < GDEXTENSION_VARIANT_TYPE_VARIANT_MAX; i++) {
     	GDExtensionVariantType v = (GDExtensionVariantType)i;
         variant_from_type_constructors[i] = gdextension_get_variant_from_type_constructor(v);
@@ -507,6 +504,28 @@ EXPORT GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_ge
         variant_ptr_keyed_setters[i] = gdextension_variant_get_ptr_keyed_setter(v);
         variant_ptr_keyed_getters[i] = gdextension_variant_get_ptr_keyed_getter(v);
     }
+}
+// gd_legacy_attach is for an engine that gdunsafe has been initialised with
+// (every build but the web's): it takes what that initialisation was given,
+// for what still runs on this file, and leaves the initialisation callbacks
+// and the main loop to gdunsafe.
+void gd_legacy_attach(void *p_get_proc_address, void *p_library) {
+    gd_legacy_load((GDExtensionInterfaceGetProcAddress)p_get_proc_address, (GDExtensionClassLibraryPtr)p_library);
+}
+// gd_extension_init is the entry point where this file is all there is (the
+// web).
+EXPORT GDExtensionBool gd_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
+    gd_legacy_load(p_get_proc_address, p_library);
+    r_initialization->userdata = 0;
+    r_initialization->minimum_initialization_level = GDEXTENSION_INITIALIZATION_CORE;
+    r_initialization->initialize = engine_init;
+    r_initialization->deinitialize = engine_exit;
+    GDExtensionMainLoopCallbacks callbacks = {
+    	.startup_func = gd_on_first_frame,
+    	.shutdown_func = gd_on_final_frame,
+    	.frame_func = gd_on_every_frame,
+    };
+    gdextension_register_main_loop_callbacks(p_library, &callbacks);
     return true;
 }
 void prepare_variants(void **frame, uint32_t argc, ANY args) {

@@ -434,15 +434,6 @@ static void gd_load(GDExtensionInterfaceGetProcAddress get_proc_address, GDExten
     gd_array_copy = gde_variant_get_ptr_constructor(GDEXTENSION_VARIANT_TYPE_ARRAY, 1);
 }
 
-// gd_attach is gd_extension_init for an engine that something else has
-// already initialised this library with: it takes what that initialisation
-// was given, and leaves the initialisation callbacks and the main loop to
-// whoever has them.
-static void gd_attach(void *get_proc_address, void *library) {
-    gd_load((GDExtensionInterfaceGetProcAddress)get_proc_address, (GDExtensionClassLibraryPtr)library);
-    gd_thread_link();
-}
-
 GD_API uint8_t gd_extension_init(void *get_proc_address, void *library, void *initialization) {
     gd_load((GDExtensionInterfaceGetProcAddress)get_proc_address, (GDExtensionClassLibraryPtr)library);
     GDExtensionInitialization *init = (GDExtensionInitialization *)initialization;
