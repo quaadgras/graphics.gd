@@ -737,12 +737,11 @@ GD_API bool gd_variant_get(GD_VARIANT(v), GD_VARIANT(key), GD_OWNED gd_variant *
     gde_variant_get((GDExtensionConstVariantPtr)&self, (GDExtensionConstVariantPtr)&k, (GDExtensionUninitializedVariantPtr)result, &valid);
     return valid;
 }
-GD_API bool gd_variant_set(GD_VARIANT(v), GD_VARIANT(key), GD_VARIANT(value)) {
-    gd_variant self = GD_TAKE_VARIANT(v);
+GD_API bool gd_variant_set(gd_variant *v, GD_VARIANT(key), GD_VARIANT(value)) {
     gd_variant k = GD_TAKE_VARIANT(key);
     gd_variant val = GD_TAKE_VARIANT(value);
     GDExtensionBool valid = false;
-    gde_variant_set((GDExtensionVariantPtr)&self, (GDExtensionConstVariantPtr)&k, (GDExtensionConstVariantPtr)&val, &valid);
+    gde_variant_set((GDExtensionVariantPtr)v, (GDExtensionConstVariantPtr)&k, (GDExtensionConstVariantPtr)&val, &valid);
     return valid;
 }
 GD_API bool gd_variant_get_named(GD_VARIANT(v), gd_string_name name, GD_OWNED gd_variant *result) {
@@ -751,11 +750,10 @@ GD_API bool gd_variant_get_named(GD_VARIANT(v), gd_string_name name, GD_OWNED gd
     gde_variant_get_named((GDExtensionConstVariantPtr)&self, (GDExtensionConstStringNamePtr)&name, (GDExtensionUninitializedVariantPtr)result, &valid);
     return valid;
 }
-GD_API bool gd_variant_set_named(GD_VARIANT(v), gd_string_name name, GD_VARIANT(value)) {
-    gd_variant self = GD_TAKE_VARIANT(v);
+GD_API bool gd_variant_set_named(gd_variant *v, gd_string_name name, GD_VARIANT(value)) {
     gd_variant val = GD_TAKE_VARIANT(value);
     GDExtensionBool valid = false;
-    gde_variant_set_named((GDExtensionVariantPtr)&self, (GDExtensionConstStringNamePtr)&name, (GDExtensionConstVariantPtr)&val, &valid);
+    gde_variant_set_named((GDExtensionVariantPtr)v, (GDExtensionConstStringNamePtr)&name, (GDExtensionConstVariantPtr)&val, &valid);
     return valid;
 }
 GD_API bool gd_variant_get_keyed(GD_VARIANT(v), GD_VARIANT(key), GD_OWNED gd_variant *result) {
@@ -765,12 +763,11 @@ GD_API bool gd_variant_get_keyed(GD_VARIANT(v), GD_VARIANT(key), GD_OWNED gd_var
     gde_variant_get_keyed((GDExtensionConstVariantPtr)&self, (GDExtensionConstVariantPtr)&k, (GDExtensionUninitializedVariantPtr)result, &valid);
     return valid;
 }
-GD_API bool gd_variant_set_keyed(GD_VARIANT(v), GD_VARIANT(key), GD_VARIANT(value)) {
-    gd_variant self = GD_TAKE_VARIANT(v);
+GD_API bool gd_variant_set_keyed(gd_variant *v, GD_VARIANT(key), GD_VARIANT(value)) {
     gd_variant k = GD_TAKE_VARIANT(key);
     gd_variant val = GD_TAKE_VARIANT(value);
     GDExtensionBool valid = false;
-    gde_variant_set_keyed((GDExtensionVariantPtr)&self, (GDExtensionConstVariantPtr)&k, (GDExtensionConstVariantPtr)&val, &valid);
+    gde_variant_set_keyed((GDExtensionVariantPtr)v, (GDExtensionConstVariantPtr)&k, (GDExtensionConstVariantPtr)&val, &valid);
     return valid;
 }
 GD_API bool gd_variant_has_key(GD_VARIANT(v), GD_VARIANT(key), bool *valid) {
@@ -788,11 +785,10 @@ GD_API bool gd_variant_get_indexed(GD_VARIANT(v), int64_t index, GD_OWNED gd_var
     if (out_of_bounds) *out_of_bounds = oob;
     return valid && !oob;
 }
-GD_API bool gd_variant_set_indexed(GD_VARIANT(v), int64_t index, GD_VARIANT(value), bool *out_of_bounds) {
-    gd_variant self = GD_TAKE_VARIANT(v);
+GD_API bool gd_variant_set_indexed(gd_variant *v, int64_t index, GD_VARIANT(value), bool *out_of_bounds) {
     gd_variant val = GD_TAKE_VARIANT(value);
     GDExtensionBool valid = false, oob = false;
-    gde_variant_set_indexed((GDExtensionVariantPtr)&self, index, (GDExtensionConstVariantPtr)&val, &valid, &oob);
+    gde_variant_set_indexed((GDExtensionVariantPtr)v, index, (GDExtensionConstVariantPtr)&val, &valid, &oob);
     if (out_of_bounds) *out_of_bounds = oob;
     return valid && !oob;
 }

@@ -849,8 +849,11 @@ func (v Variant) Get(key Variant) (result Variant, ok bool) {
 	return result, ok
 }
 
-// Set sets what v[key] = value does in a script.
-func (v Variant) Set(key, value Variant) bool { return gd_variant_set(v, key, value) }
+// Set sets what v[key] = value does in a script. Like the setters below it
+// is a method of the variant where it is: one that holds its value itself (a
+// vector, say, where an array or an object is a reference) is changed in
+// place.
+func (v *Variant) Set(key, value Variant) bool { return gd_variant_set(v, key, value) }
 
 // Field gets a property or member by name.
 func (v Variant) Field(name StringName) (result Variant, ok bool) {
@@ -859,7 +862,7 @@ func (v Variant) Field(name StringName) (result Variant, ok bool) {
 }
 
 // SetField sets a property or member by name.
-func (v Variant) SetField(name StringName, value Variant) bool {
+func (v *Variant) SetField(name StringName, value Variant) bool {
 	return gd_variant_set_named(v, name.raw, value)
 }
 
@@ -870,7 +873,7 @@ func (v Variant) Lookup(key Variant) (result Variant, ok bool) {
 }
 
 // Insert sets the value under a key.
-func (v Variant) Insert(key, value Variant) bool { return gd_variant_set_keyed(v, key, value) }
+func (v *Variant) Insert(key, value Variant) bool { return gd_variant_set_keyed(v, key, value) }
 
 // Has reports whether the variant has a value under the key, and whether
 // it can be keyed that way at all.
@@ -887,7 +890,7 @@ func (v Variant) Index(index int) (result Variant, ok, outOfBounds bool) {
 }
 
 // SetIndex sets the value at an integer index.
-func (v Variant) SetIndex(index int, value Variant) (ok, outOfBounds bool) {
+func (v *Variant) SetIndex(index int, value Variant) (ok, outOfBounds bool) {
 	ok = gd_variant_set_indexed(v, int64(index), value, &outOfBounds)
 	return ok, outOfBounds
 }

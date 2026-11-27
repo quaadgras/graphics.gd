@@ -126,19 +126,19 @@ var GuestImports = map[string]GuestImport{
 		s[0] = uint64(wireBool(gd_variant_get(*(*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), (*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_set": {"iii", "i", func(m wireMemory, s []uint64) {
-		s[0] = uint64(wireBool(gd_variant_set(*(*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), *(*Variant)(m.at(s[2])))))
+		s[0] = uint64(wireBool(gd_variant_set((*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), *(*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_get_named": {"iIi", "i", func(m wireMemory, s []uint64) {
 		s[0] = uint64(wireBool(gd_variant_get_named(*(*Variant)(m.at(s[0])), word(s[1]), (*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_set_named": {"iIi", "i", func(m wireMemory, s []uint64) {
-		s[0] = uint64(wireBool(gd_variant_set_named(*(*Variant)(m.at(s[0])), word(s[1]), *(*Variant)(m.at(s[2])))))
+		s[0] = uint64(wireBool(gd_variant_set_named((*Variant)(m.at(s[0])), word(s[1]), *(*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_get_keyed": {"iii", "i", func(m wireMemory, s []uint64) {
 		s[0] = uint64(wireBool(gd_variant_get_keyed(*(*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), (*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_set_keyed": {"iii", "i", func(m wireMemory, s []uint64) {
-		s[0] = uint64(wireBool(gd_variant_set_keyed(*(*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), *(*Variant)(m.at(s[2])))))
+		s[0] = uint64(wireBool(gd_variant_set_keyed((*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), *(*Variant)(m.at(s[2])))))
 	}},
 	"gd_variant_has_key": {"iii", "i", func(m wireMemory, s []uint64) {
 		s[0] = uint64(wireBool(gd_variant_has_key(*(*Variant)(m.at(s[0])), *(*Variant)(m.at(s[1])), (*bool)(m.at(s[2])))))
@@ -147,7 +147,7 @@ var GuestImports = map[string]GuestImport{
 		s[0] = uint64(wireBool(gd_variant_get_indexed(*(*Variant)(m.at(s[0])), int64(s[1]), (*Variant)(m.at(s[2])), (*bool)(m.at(s[3])))))
 	}},
 	"gd_variant_set_indexed": {"iIii", "i", func(m wireMemory, s []uint64) {
-		s[0] = uint64(wireBool(gd_variant_set_indexed(*(*Variant)(m.at(s[0])), int64(s[1]), *(*Variant)(m.at(s[2])), (*bool)(m.at(s[3])))))
+		s[0] = uint64(wireBool(gd_variant_set_indexed((*Variant)(m.at(s[0])), int64(s[1]), *(*Variant)(m.at(s[2])), (*bool)(m.at(s[3])))))
 	}},
 	"gd_variant_iter_init": {"ii", "i", func(m wireMemory, s []uint64) {
 		s[0] = uint64(wireBool(gd_variant_iter_init(*(*Variant)(m.at(s[0])), (*Variant)(m.at(s[1])))))

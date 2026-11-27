@@ -350,30 +350,30 @@ func gd_variant_get(v, key Variant, result *Variant) bool {
 	defer threadcheck.LeaveCall()
 	return bool(C.gdv_variant_get(cVariant(v), cVariant(key), cVariantPtr(result)))
 }
-func gd_variant_set(v, key, value Variant) bool {
+func gd_variant_set(v *Variant, key, value Variant) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	return bool(C.gdv_variant_set(cVariant(v), cVariant(key), cVariant(value)))
+	return bool(C.gdv_variant_set(cVariantPtr(v), cVariant(key), cVariant(value)))
 }
 func gd_variant_get_named(v Variant, name uintptr, result *Variant) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
 	return bool(C.gdv_variant_get_named(cVariant(v), cName(name), cVariantPtr(result)))
 }
-func gd_variant_set_named(v Variant, name uintptr, value Variant) bool {
+func gd_variant_set_named(v *Variant, name uintptr, value Variant) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	return bool(C.gdv_variant_set_named(cVariant(v), cName(name), cVariant(value)))
+	return bool(C.gdv_variant_set_named(cVariantPtr(v), cName(name), cVariant(value)))
 }
 func gd_variant_get_keyed(v, key Variant, result *Variant) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
 	return bool(C.gdv_variant_get_keyed(cVariant(v), cVariant(key), cVariantPtr(result)))
 }
-func gd_variant_set_keyed(v, key, value Variant) bool {
+func gd_variant_set_keyed(v *Variant, key, value Variant) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	return bool(C.gdv_variant_set_keyed(cVariant(v), cVariant(key), cVariant(value)))
+	return bool(C.gdv_variant_set_keyed(cVariantPtr(v), cVariant(key), cVariant(value)))
 }
 func gd_variant_has_key(v, key Variant, valid *bool) bool {
 	threadcheck.EnterCall()
@@ -385,10 +385,10 @@ func gd_variant_get_indexed(v Variant, index int64, result *Variant, out_of_boun
 	defer threadcheck.LeaveCall()
 	return bool(C.gdv_variant_get_indexed(cVariant(v), C.int64_t(index), cVariantPtr(result), (*C.bool)(out_of_bounds)))
 }
-func gd_variant_set_indexed(v Variant, index int64, value Variant, out_of_bounds *bool) bool {
+func gd_variant_set_indexed(v *Variant, index int64, value Variant, out_of_bounds *bool) bool {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	return bool(C.gdv_variant_set_indexed(cVariant(v), C.int64_t(index), cVariant(value), (*C.bool)(out_of_bounds)))
+	return bool(C.gdv_variant_set_indexed(cVariantPtr(v), C.int64_t(index), cVariant(value), (*C.bool)(out_of_bounds)))
 }
 func gd_variant_iter_init(v Variant, iter *Variant) bool {
 	threadcheck.EnterCall()

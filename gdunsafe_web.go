@@ -312,18 +312,18 @@ func gd_variant_hash_compare(a, b Variant) bool {
 func gd_variant_get(v, key Variant, result *Variant) bool {
 	return gd_variant_get_keyed(v, key, result)
 }
-func gd_variant_set(v, key, value Variant) bool { return gd_variant_set_keyed(v, key, value) }
+func gd_variant_set(v *Variant, key, value Variant) bool { return gd_variant_set_keyed(v, key, value) }
 func gd_variant_get_named(v Variant, name word, result *Variant) bool {
 	return gdextension.Host.Variants.Get.Field(xVariant(v), xName(name), gdextension.CallReturns[gdextension.Variant](unsafe.Pointer(result)))
 }
-func gd_variant_set_named(v Variant, name word, value Variant) bool {
-	return gdextension.Host.Variants.Set.Field(xVariant(v), xName(name), xVariant(value))
+func gd_variant_set_named(v *Variant, name word, value Variant) bool {
+	return gdextension.Host.Variants.Set.Field(xVariant(*v), xName(name), xVariant(value))
 }
 func gd_variant_get_keyed(v, key Variant, result *Variant) bool {
 	return gdextension.Host.Variants.Get.Index(xVariant(v), xVariant(key), gdextension.CallReturns[gdextension.Variant](unsafe.Pointer(result)))
 }
-func gd_variant_set_keyed(v, key, value Variant) bool {
-	return gdextension.Host.Variants.Set.Index(xVariant(v), xVariant(key), xVariant(value))
+func gd_variant_set_keyed(v *Variant, key, value Variant) bool {
+	return gdextension.Host.Variants.Set.Index(xVariant(*v), xVariant(key), xVariant(value))
 }
 func gd_variant_has_key(v, key Variant, valid *bool) bool {
 	*valid = true
@@ -335,9 +335,9 @@ func gd_variant_get_indexed(v Variant, index int64, result *Variant, out_of_boun
 	*out_of_bounds = err.Failed()
 	return ok
 }
-func gd_variant_set_indexed(v Variant, index int64, value Variant, out_of_bounds *bool) bool {
+func gd_variant_set_indexed(v *Variant, index int64, value Variant, out_of_bounds *bool) bool {
 	var err Error
-	ok := gdextension.Host.Variants.Set.Array(xVariant(v), int(index), xVariant(value), xError(&err))
+	ok := gdextension.Host.Variants.Set.Array(xVariant(*v), int(index), xVariant(value), xError(&err))
 	*out_of_bounds = err.Failed()
 	return ok
 }

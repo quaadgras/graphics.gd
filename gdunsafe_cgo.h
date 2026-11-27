@@ -23,14 +23,14 @@ static inline bool gdv_variant_evaluate(gd_operator op, gd_variant a, gd_variant
 static inline bool gdv_variant_has_method(gd_variant v, gd_string_name method) { return gd_variant_has_method(GD_PASS_VARIANT(v), method); }
 static inline bool gdv_variant_hash_compare(gd_variant a, gd_variant b) { return gd_variant_hash_compare(GD_PASS_VARIANT(a), GD_PASS_VARIANT(b)); }
 static inline bool gdv_variant_get(gd_variant v, gd_variant key, gd_variant *result) { return gd_variant_get(GD_PASS_VARIANT(v), GD_PASS_VARIANT(key), result); }
-static inline bool gdv_variant_set(gd_variant v, gd_variant key, gd_variant value) { return gd_variant_set(GD_PASS_VARIANT(v), GD_PASS_VARIANT(key), GD_PASS_VARIANT(value)); }
+static inline bool gdv_variant_set(gd_variant *v, gd_variant key, gd_variant value) { return gd_variant_set(v, GD_PASS_VARIANT(key), GD_PASS_VARIANT(value)); }
 static inline bool gdv_variant_get_named(gd_variant v, gd_string_name name, gd_variant *result) { return gd_variant_get_named(GD_PASS_VARIANT(v), name, result); }
-static inline bool gdv_variant_set_named(gd_variant v, gd_string_name name, gd_variant value) { return gd_variant_set_named(GD_PASS_VARIANT(v), name, GD_PASS_VARIANT(value)); }
+static inline bool gdv_variant_set_named(gd_variant *v, gd_string_name name, gd_variant value) { return gd_variant_set_named(v, name, GD_PASS_VARIANT(value)); }
 static inline bool gdv_variant_get_keyed(gd_variant v, gd_variant key, gd_variant *result) { return gd_variant_get_keyed(GD_PASS_VARIANT(v), GD_PASS_VARIANT(key), result); }
-static inline bool gdv_variant_set_keyed(gd_variant v, gd_variant key, gd_variant value) { return gd_variant_set_keyed(GD_PASS_VARIANT(v), GD_PASS_VARIANT(key), GD_PASS_VARIANT(value)); }
+static inline bool gdv_variant_set_keyed(gd_variant *v, gd_variant key, gd_variant value) { return gd_variant_set_keyed(v, GD_PASS_VARIANT(key), GD_PASS_VARIANT(value)); }
 static inline bool gdv_variant_has_key(gd_variant v, gd_variant key, bool *valid) { return gd_variant_has_key(GD_PASS_VARIANT(v), GD_PASS_VARIANT(key), valid); }
 static inline bool gdv_variant_get_indexed(gd_variant v, int64_t index, gd_variant *result, bool *out_of_bounds) { return gd_variant_get_indexed(GD_PASS_VARIANT(v), index, result, out_of_bounds); }
-static inline bool gdv_variant_set_indexed(gd_variant v, int64_t index, gd_variant value, bool *out_of_bounds) { return gd_variant_set_indexed(GD_PASS_VARIANT(v), index, GD_PASS_VARIANT(value), out_of_bounds); }
+static inline bool gdv_variant_set_indexed(gd_variant *v, int64_t index, gd_variant value, bool *out_of_bounds) { return gd_variant_set_indexed(v, index, GD_PASS_VARIANT(value), out_of_bounds); }
 static inline bool gdv_variant_iter_init(gd_variant v, gd_variant *iter) { return gd_variant_iter_init(GD_PASS_VARIANT(v), iter); }
 static inline bool gdv_variant_iter_next(gd_variant v, gd_variant *iter) { return gd_variant_iter_next(GD_PASS_VARIANT(v), iter); }
 static inline bool gdv_variant_iter_get(gd_variant v, gd_variant iter, gd_variant *result) { return gd_variant_iter_get(GD_PASS_VARIANT(v), GD_PASS_VARIANT(iter), result); }

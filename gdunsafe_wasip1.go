@@ -380,8 +380,8 @@ func gd_variant_get(v Variant, key Variant, result *Variant) bool {
 //go:wasmimport gd gd_variant_set
 func wire_variant_set(v unsafe.Pointer, key unsafe.Pointer, value unsafe.Pointer) uint32
 
-func gd_variant_set(v Variant, key Variant, value Variant) bool {
-	return wire_variant_set(unsafe.Pointer(&v), unsafe.Pointer(&key), unsafe.Pointer(&value)) != 0
+func gd_variant_set(v *Variant, key Variant, value Variant) bool {
+	return wire_variant_set(unsafe.Pointer(v), unsafe.Pointer(&key), unsafe.Pointer(&value)) != 0
 }
 
 //go:wasmimport gd gd_variant_get_named
@@ -394,8 +394,8 @@ func gd_variant_get_named(v Variant, name word, result *Variant) bool {
 //go:wasmimport gd gd_variant_set_named
 func wire_variant_set_named(v unsafe.Pointer, name uint64, value unsafe.Pointer) uint32
 
-func gd_variant_set_named(v Variant, name word, value Variant) bool {
-	return wire_variant_set_named(unsafe.Pointer(&v), uint64(name), unsafe.Pointer(&value)) != 0
+func gd_variant_set_named(v *Variant, name word, value Variant) bool {
+	return wire_variant_set_named(unsafe.Pointer(v), uint64(name), unsafe.Pointer(&value)) != 0
 }
 
 //go:wasmimport gd gd_variant_get_keyed
@@ -408,8 +408,8 @@ func gd_variant_get_keyed(v Variant, key Variant, result *Variant) bool {
 //go:wasmimport gd gd_variant_set_keyed
 func wire_variant_set_keyed(v unsafe.Pointer, key unsafe.Pointer, value unsafe.Pointer) uint32
 
-func gd_variant_set_keyed(v Variant, key Variant, value Variant) bool {
-	return wire_variant_set_keyed(unsafe.Pointer(&v), unsafe.Pointer(&key), unsafe.Pointer(&value)) != 0
+func gd_variant_set_keyed(v *Variant, key Variant, value Variant) bool {
+	return wire_variant_set_keyed(unsafe.Pointer(v), unsafe.Pointer(&key), unsafe.Pointer(&value)) != 0
 }
 
 //go:wasmimport gd gd_variant_has_key
@@ -429,8 +429,8 @@ func gd_variant_get_indexed(v Variant, index int64, result *Variant, out_of_boun
 //go:wasmimport gd gd_variant_set_indexed
 func wire_variant_set_indexed(v unsafe.Pointer, index int64, value unsafe.Pointer, out_of_bounds unsafe.Pointer) uint32
 
-func gd_variant_set_indexed(v Variant, index int64, value Variant, out_of_bounds *bool) bool {
-	return wire_variant_set_indexed(unsafe.Pointer(&v), int64(index), unsafe.Pointer(&value), unsafe.Pointer(out_of_bounds)) != 0
+func gd_variant_set_indexed(v *Variant, index int64, value Variant, out_of_bounds *bool) bool {
+	return wire_variant_set_indexed(unsafe.Pointer(v), int64(index), unsafe.Pointer(&value), unsafe.Pointer(out_of_bounds)) != 0
 }
 
 //go:wasmimport gd gd_variant_iter_init

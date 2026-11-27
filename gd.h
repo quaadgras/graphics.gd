@@ -523,21 +523,23 @@ GD_API bool gd_variant_hash_compare(GD_VARIANT(a), GD_VARIANT(b));
 // reports whether that is possible; if not, result is nil.
 GD_API bool gd_variant_get(GD_VARIANT(v), GD_VARIANT(key), GD_OWNED gd_variant *result);
 // gd_variant_set sets what `v[key] = value` does in a script. It reports
-// whether that is possible.
-GD_API bool gd_variant_set(GD_VARIANT(v), GD_VARIANT(key), GD_VARIANT(value));
+// whether that is possible. Like the setters below, it takes the variant
+// where it is: a variant that holds its value itself (a vector, say, where
+// an array or an object is a reference) is changed in place.
+GD_API bool gd_variant_set(gd_variant *v, GD_VARIANT(key), GD_VARIANT(value));
 
 // gd_variant_get_named gets a property or member by name. It reports
 // whether there is one; if not, result is nil.
 GD_API bool gd_variant_get_named(GD_VARIANT(v), gd_string_name name, GD_OWNED gd_variant *result);
 // gd_variant_set_named sets a property or member by name. It reports
 // whether there is one that accepts the value.
-GD_API bool gd_variant_set_named(GD_VARIANT(v), gd_string_name name, GD_VARIANT(value));
+GD_API bool gd_variant_set_named(gd_variant *v, gd_string_name name, GD_VARIANT(value));
 // gd_variant_get_keyed gets the value under a key. It reports whether the
 // variant can be keyed that way; if not, result is nil.
 GD_API bool gd_variant_get_keyed(GD_VARIANT(v), GD_VARIANT(key), GD_OWNED gd_variant *result);
 // gd_variant_set_keyed sets the value under a key. It reports whether the
 // variant can be keyed that way.
-GD_API bool gd_variant_set_keyed(GD_VARIANT(v), GD_VARIANT(key), GD_VARIANT(value));
+GD_API bool gd_variant_set_keyed(gd_variant *v, GD_VARIANT(key), GD_VARIANT(value));
 // gd_variant_has_key reports whether the variant has a value under the
 // key. valid is set if the variant can be keyed that way at all.
 GD_API bool gd_variant_has_key(GD_VARIANT(v), GD_VARIANT(key), bool *valid);
@@ -548,7 +550,7 @@ GD_API bool gd_variant_get_indexed(GD_VARIANT(v), int64_t index, GD_OWNED gd_var
 // gd_variant_set_indexed sets the value at an integer index. It reports
 // whether the variant can be indexed and accepts the value; out_of_bounds
 // is set if it can but the index is past its end.
-GD_API bool gd_variant_set_indexed(GD_VARIANT(v), int64_t index, GD_VARIANT(value), bool *out_of_bounds);
+GD_API bool gd_variant_set_indexed(gd_variant *v, int64_t index, GD_VARIANT(value), bool *out_of_bounds);
 
 // gd_variant_iter_init starts iterating the variant, as `for x in v` does.
 // It sets iter to the iterator's state (which the caller owns) and reports

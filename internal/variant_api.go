@@ -33,7 +33,8 @@ func (variant Variant) Get(key Variant) (val Variant, ok bool) {
 // Set sets the value specified by the given key variant to the given value
 // variant. Returns true if the set operation was valid.
 func (variant Variant) Set(key, val Variant) bool {
-	return gdunsafe.Variant(pointers.Get(variant)).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(val)))
+	self := gdunsafe.Variant(pointers.Get(variant))
+	return self.Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(val)))
 }
 
 // Call calls a method on the variant dynamically.
