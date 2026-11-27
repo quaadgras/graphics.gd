@@ -562,7 +562,9 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			if docs, ok := docs[member.Name]; ok {
 				member.Description = extractDoc(docs)
 			}
-			member.Type = gdextension.VariantType(ptype.Info().Type).String()
+			typeName := gdunsafe.TypeName(ptype.Info().Type)
+			member.Type = gdunsafe.UTF8.Text(typeName)
+			gdunsafe.Free(typeName)
 			if !exists {
 				class.Members = append(class.Members, *member)
 			}

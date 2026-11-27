@@ -1,4 +1,4 @@
-//go:build wasm
+//go:build wasm && !wasip1
 
 package noescape
 

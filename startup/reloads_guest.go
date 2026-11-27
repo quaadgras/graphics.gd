@@ -1,0 +1,609 @@
+//go:build reloads && !wasip1
+
+package startup
+
+// The guest of the reloads host imports gd.h (the module "gd", see
+// gdunsafe.GuestImports) and exports its callbacks. This file has the two
+// directions: the imports, with what the host keeps track of as the guest
+// registers classes, sets up instances and makes callables, and the engine's
+// callbacks, which are passed on to the module that is live.
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"slices"
+	"sync/atomic"
+	"unsafe"
+
+	"github.com/tetratelabs/wazero"
+	"github.com/tetratelabs/wazero/api"
+	gdunsafe "graphics.gd"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+)
+
+var reloadsCtx = context.Background()
+
+func reloadsBool(v bool) uint64 {
+	if v {
+		return 1
+	}
+	return 0
+}
+
+// reloadsImport is one of the guest's imports: memory is where the guest's
+// memory starts, the stack has the arguments and takes the result.
+type reloadsImport = func(memory unsafe.Pointer, stack []uint64)
+
+// reloadsImports are the imports that the host has a hand in, each given
+// the function it stands in front of.
+var reloadsImports = map[string]func(next reloadsImport) reloadsImport{}
+
+func reloadsValueTypes(letters string) []api.ValueType {
+	types := make([]api.ValueType, len(letters))
+	for i, letter := range letters {
+		if letter == 'i' {
+			types[i] = api.ValueTypeI32
+		} else {
+			types[i] = api.ValueTypeI64
+		}
+	}
+	return types
+}
+
+// reloadsInstantiateHostModule gives the guest gd.h.
+func reloadsInstantiateHostModule(ctx context.Context, rt wazero.Runtime) error {
+	builder := rt.NewHostModuleBuilder("gd")
+	for name, fn := range gdunsafe.GuestImports {
+		call := reloadsImport(fn.Call)
+		if wrap, ok := reloadsImports[name]; ok {
+			call = wrap(call)
+		}
+		builder = builder.NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(func(_ context.Context, m api.Module, stack []uint64) {
+			// The guest's memory is allocated in one piece (see
+			// reloadsPrepareRuntime), so this is where it stays.
+			memory, _ := m.Memory().Read(0, 1)
+			call(unsafe.Pointer(unsafe.SliceData(memory)), stack)
+		}), reloadsValueTypes(fn.Params), reloadsValueTypes(fn.Results)).Export(name)
+	}
+	_, err := builder.Instantiate(ctx)
+	return err
+}
+
+// reloadsGuestExports are the callbacks of the module that is live.
+type reloadsGuestExports struct {
+	module api.Module
+	all    map[api.Function]struct{}
+
+	on_engine_init, on_engine_exit                                                                      api.Function
+	on_first_frame, on_every_frame, on_final_frame                                                      api.Function
+	on_class_create, on_class_virtual                                                                   api.Function
+	on_instance_set, on_instance_get, on_instance_property_list                                         api.Function
+	on_instance_property_has_default, on_instance_property_get_default, on_instance_property_validation api.Function
+	on_instance_notification, on_instance_to_string, on_instance_reference, on_instance_free            api.Function
+	on_instance_virtual_call, on_instance_checked_call, on_instance_dynamic_call                        api.Function
+	on_callable_call, on_callable_is_valid, on_callable_free, on_callable_hash                          api.Function
+	on_callable_equal, on_callable_less_than, on_callable_to_string, on_callable_argument_count         api.Function
+}
+
+func reloadsBindGuest(mod api.Module) *reloadsGuestExports {
+	g := &reloadsGuestExports{module: mod, all: make(map[api.Function]struct{})}
+	bind := func(name string) api.Function {
+		fn := mod.ExportedFunction("gd_" + name)
+		if fn == nil {
+			panic("graphics.gd: the reloads guest does not export gd_" + name)
+		}
+		g.all[fn] = struct{}{}
+		return fn
+	}
+	g.on_engine_init, g.on_engine_exit = bind("on_engine_init"), bind("on_engine_exit")
+	g.on_first_frame, g.on_every_frame, g.on_final_frame = bind("on_first_frame"), bind("on_every_frame"), bind("on_final_frame")
+	g.on_class_create, g.on_class_virtual = bind("on_class_create"), bind("on_class_virtual")
+	g.on_instance_set, g.on_instance_get, g.on_instance_property_list = bind("on_instance_set"), bind("on_instance_get"), bind("on_instance_property_list")
+	g.on_instance_property_has_default = bind("on_instance_property_has_default")
+	g.on_instance_property_get_default = bind("on_instance_property_get_default")
+	g.on_instance_property_validation = bind("on_instance_property_validation")
+	g.on_instance_notification, g.on_instance_to_string = bind("on_instance_notification"), bind("on_instance_to_string")
+	g.on_instance_reference, g.on_instance_free = bind("on_instance_reference"), bind("on_instance_free")
+	g.on_instance_virtual_call, g.on_instance_checked_call = bind("on_instance_virtual_call"), bind("on_instance_checked_call")
+	g.on_instance_dynamic_call = bind("on_instance_dynamic_call")
+	g.on_callable_call, g.on_callable_is_valid = bind("on_callable_call"), bind("on_callable_is_valid")
+	g.on_callable_free, g.on_callable_hash = bind("on_callable_free"), bind("on_callable_hash")
+	g.on_callable_equal, g.on_callable_less_than = bind("on_callable_equal"), bind("on_callable_less_than")
+	g.on_callable_to_string, g.on_callable_argument_count = bind("on_callable_to_string"), bind("on_callable_argument_count")
+	return g
+}
+
+// owns reports whether fn is one of this module's exports.
+func (g *reloadsGuestExports) owns(fn api.Function) bool {
+	_, ok := g.all[fn]
+	return ok
+}
+
+var reloadsGuest atomic.Pointer[reloadsGuestExports]
+
+func reloadsCall(fn api.Function, stack []uint64) { reloadsCallPooled(fn, stack) }
+
+func reloadsNameOf(name uint64) string {
+	return pointers.Raw[gd.StringName](gdextension.StringName{gdextension.Pointer(name)}).String()
+}
+
+// What the guest registers. Godot's unregister_extension_class frees method
+// binds with no live-instance protection, so classes are never unregistered
+// on a swap: the engine keeps the registration from the session that first
+// introduced each class, duplicate registrations from later sessions are
+// skipped, and the engine's id for the class is mapped to the live module's.
+// The engine is only ever given ids of the host's own (which are even, as
+// gdunsafe.Extension's have to be): every module numbers its own from
+// scratch.
+func init() {
+	reloadsImports["gd_class_register"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			name := reloadsNameOf(stack[0])
+			reloadsStateMu.Lock()
+			engineID, known := reloadsEngineClasses[name]
+			if known {
+				// The engine already has this class from an earlier session;
+				// keep that registration and route its callbacks to the
+				// current module's class. Its methods, properties and
+				// signals must not re-register either (see below).
+				reloadsClassRemap[engineID] = stack[2]
+				reloadsDeduped[name] = true
+				reloadsStateMu.Unlock()
+				return
+			}
+			reloadsEngineClassID += 2
+			engineID = reloadsEngineClassID
+			reloadsEngineClasses[name] = engineID
+			reloadsEngineClassNames[engineID] = name
+			reloadsClassRemap[engineID] = stack[2]
+			reloadsClasses = append(reloadsClasses, name)
+			reloadsStateMu.Unlock()
+			stack[2] = engineID
+			next(memory, stack)
+		}
+	}
+	reloadsImports["gd_class_unregister"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			if reloadsExitCode.Load() == reloadsSwap {
+				// A module on its way out must not unregister classes the
+				// engine may still have live instances of (Godot frees the
+				// method binds unconditionally).
+				return
+			}
+			name := reloadsNameOf(stack[0])
+			reloadsStateMu.Lock()
+			if i := slices.Index(reloadsClasses, name); i >= 0 {
+				reloadsClasses = slices.Delete(reloadsClasses, i, i+1)
+			}
+			if engineID, ok := reloadsEngineClasses[name]; ok {
+				delete(reloadsEngineClassNames, engineID)
+				delete(reloadsClassRemap, engineID)
+			}
+			delete(reloadsEngineClasses, name)
+			reloadsStateMu.Unlock()
+			next(memory, stack)
+		}
+	}
+	// Drop what is registered for a class whose registration was skipped
+	// this session: the engine has it from the original registration.
+	for _, name := range []string{
+		"gd_class_register_virtual", "gd_class_register_constant", "gd_class_register_property",
+		"gd_class_register_property_indexed", "gd_class_register_property_group",
+		"gd_class_register_property_subgroup", "gd_class_register_signal",
+	} {
+		reloadsImports[name] = func(next reloadsImport) reloadsImport {
+			return func(memory unsafe.Pointer, stack []uint64) {
+				reloadsStateMu.Lock()
+				skip := reloadsDeduped[reloadsNameOf(stack[0])]
+				reloadsStateMu.Unlock()
+				if !skip {
+					next(memory, stack)
+				}
+			}
+		}
+	}
+	// Methods registered through a method list reach the engine with a
+	// token of the host's own (see reloadsEngineTokenFor), which is only
+	// tied to its method once the list is registered for a class.
+	reloadsImports["gd_method_list_push"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			method := reloadsNameOf(stack[1])
+			reloadsStateMu.Lock()
+			reloadsEngineToken += 2
+			token := reloadsEngineToken
+			reloadsListPushes[stack[0]] = append(reloadsListPushes[stack[0]], reloadsListPush{
+				name:   method,
+				engine: token,
+				module: stack[2],
+			})
+			reloadsStateMu.Unlock()
+			stack[2] = token
+			next(memory, stack)
+		}
+	}
+	reloadsImports["gd_class_register_methods"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			className := reloadsNameOf(stack[0])
+			reloadsStateMu.Lock()
+			for _, m := range reloadsListPushes[stack[1]] {
+				key := reloadsMethodKey{class: className, method: m.name, kind: reloadsTokenRegistered}
+				reloadsModuleTokens[key] = m.module
+				// A class registered by an earlier module is deduplicated, so
+				// the engine keeps the token it was given back then.
+				if _, known := reloadsEngineTokenOf[key]; !known {
+					reloadsEngineTokens[m.engine] = key
+					reloadsEngineTokenOf[key] = m.engine
+				}
+			}
+			delete(reloadsListPushes, stack[1])
+			skip := reloadsDeduped[className]
+			reloadsStateMu.Unlock()
+			if !skip {
+				next(memory, stack)
+			}
+		}
+	}
+	reloadsImports["gd_object_set_instance_id"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			info := reloadsInstanceInfo{
+				obj:   stack[0],
+				class: reloadsNameOf(stack[1]),
+				epoch: reloadsEpoch.Load(),
+			}
+			reloadsStateMu.Lock()
+			reloadsInstances[stack[2]] = info
+			reloadsStateMu.Unlock()
+			// An object handed over from an earlier module still has that
+			// module's instance as its binding, which the engine would keep.
+			if object := reloadsObject(stack[0]); object.InstanceID() != 0 {
+				object.FreeBinding()
+			}
+			next(memory, stack)
+		}
+	}
+	// An object's instance is kept as its binding (gdunsafe.Object.InstanceID),
+	// which outlives the module that set it.
+	reloadsImports["gd_object_get_binding"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			stack[1] = 0 // nothing is made for an object that has none
+			next(memory, stack)
+			if stack[0] != 0 && !reloadsInstanceLive(stack[0]) {
+				stack[0] = 0
+			}
+		}
+	}
+	// A callable of the guest's is one of the host's to the engine, which
+	// keeps an earlier module's (a signal connection, say) past a swap.
+	reloadsImports["gd_callable_new"] = func(reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			callable := gdunsafe.NewCallable(&reloadsCallable{epoch: reloadsEpoch.Load(), id: stack[0]}, gdunsafe.ObjectID(stack[1]))
+			*(*gdunsafe.Callable)(unsafe.Add(memory, uint32(stack[2]))) = callable
+		}
+	}
+	reloadsImports["gd_callable_get_id"] = func(reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			callable := *(*gdunsafe.Callable)(unsafe.Add(memory, uint32(stack[0])))
+			stack[0] = 0
+			if guest, ok := callable.Extension().(*reloadsCallable); ok && guest.live() {
+				stack[0] = guest.id
+			}
+		}
+	}
+	// What the engine would call back for with a value of the guest's that
+	// the host has no stand-in for.
+	for _, name := range []string{
+		"gd_object_set_instance", "gd_object_set_binding", "gd_object_free_binding",
+		"gd_script_instance_new", "gd_worker_thread_pool_add_task", "gd_worker_thread_pool_add_group_task",
+	} {
+		reloadsImports[name] = func(reloadsImport) reloadsImport {
+			return func(memory unsafe.Pointer, stack []uint64) {
+				fmt.Fprintln(os.Stderr, "graphics.gd:", name, "is not available to a project that is being reloaded")
+				if len(stack) > 0 {
+					stack[0] = 0
+				}
+			}
+		}
+	}
+}
+
+// reloadsCallable is a callable of the guest's, for the engine.
+type reloadsCallable struct {
+	epoch uint32 // module epoch that made it
+	id    uint64 // the module's id for it
+}
+
+func (c *reloadsCallable) live() bool { return c.epoch == reloadsEpoch.Load() }
+
+// guest returns the module to call for the callable, nil if it is gone.
+func (c *reloadsCallable) guest() *reloadsGuestExports {
+	if !c.live() {
+		return nil
+	}
+	return reloadsGuest.Load()
+}
+
+func (c *reloadsCallable) Call(args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+	// The guest writes the result where it is told to, which cannot be this
+	// goroutine's stack: that may move while the guest runs.
+	out := new(reloadsCallResult)
+	if g := c.guest(); g != nil {
+		first, count := gdunsafe.GuestVariants(args)
+		reloadsCall(g.on_callable_call, []uint64{c.id, uint64(count), first, uint64(uintptr(unsafe.Pointer(&out.result))), uint64(uintptr(unsafe.Pointer(&out.err)))})
+	}
+	return out.result, out.err
+}
+
+type reloadsCallResult struct {
+	result gdunsafe.Variant
+	err    gdunsafe.Error
+}
+
+func (c *reloadsCallable) IsValid() bool {
+	g := c.guest()
+	if g == nil {
+		return false
+	}
+	stack := []uint64{c.id}
+	reloadsCall(g.on_callable_is_valid, stack)
+	return uint32(stack[0]) != 0
+}
+
+func (c *reloadsCallable) Free() {
+	if g := c.guest(); g != nil {
+		reloadsCall(g.on_callable_free, []uint64{c.id})
+	}
+}
+
+func (c *reloadsCallable) Hash() uint32 {
+	g := c.guest()
+	if g == nil {
+		return 0
+	}
+	stack := []uint64{c.id}
+	reloadsCall(g.on_callable_hash, stack)
+	return uint32(stack[0])
+}
+
+func (c *reloadsCallable) Compare(other gdunsafe.ExtensionCallable) int {
+	theirs, ok := other.(*reloadsCallable)
+	g := c.guest()
+	if !ok || g == nil || !theirs.live() {
+		if c == other {
+			return 0
+		}
+		return 1
+	}
+	stack := []uint64{c.id, theirs.id}
+	reloadsCall(g.on_callable_equal, stack)
+	if uint32(stack[0]) != 0 {
+		return 0
+	}
+	stack = []uint64{c.id, theirs.id}
+	reloadsCall(g.on_callable_less_than, stack)
+	if uint32(stack[0]) != 0 {
+		return -1
+	}
+	return 1
+}
+
+func (c *reloadsCallable) UnsafeString() gdunsafe.String {
+	g := c.guest()
+	if g == nil {
+		return gdunsafe.UTF8.String("")
+	}
+	stack := []uint64{c.id}
+	reloadsCall(g.on_callable_to_string, stack)
+	return gdcast.String(gdextension.String{gdextension.Pointer(stack[0])})
+}
+
+func (c *reloadsCallable) ArgumentCount() int {
+	g := c.guest()
+	if g == nil {
+		return -1
+	}
+	stack := []uint64{c.id}
+	reloadsCall(g.on_callable_argument_count, stack)
+	return int(int64(stack[0]))
+}
+
+// reloadsExtension is what the engine calls for the classes, instances and
+// functions of the guest: each call is passed on to the module that is
+// live. Class ids are mapped to that module's, classes it does not have are
+// answered inertly, and so is anything for an instance that died with a
+// module that was swapped out. Method binds and virtual functions carry the
+// host's tokens (see reloadsEngineTokenFor), which are translated to the
+// module's: a method it no longer has is not called.
+type reloadsExtension struct{}
+
+func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.Object(gdextension.Object(raw)) }
+
+func reloadsNameWord(name gdunsafe.StringName) uint64 {
+	return uint64(gdcast.StringNameWord(name)[0])
+}
+
+// reloadsInstanceGuest returns the module to call for an instance, nil if
+// the instance is not the live module's.
+func reloadsInstanceGuest(instance gdunsafe.InstanceID) *reloadsGuestExports {
+	if !reloadsInstanceLive(uint64(instance)) {
+		return nil
+	}
+	return reloadsGuest.Load()
+}
+
+func (reloadsExtension) ClassCreate(class gdunsafe.ClassID, notify bool) gdunsafe.Object {
+	reloadsStateMu.Lock()
+	id, ok := reloadsClassRemap[uint64(class)]
+	reloadsStateMu.Unlock()
+	g := reloadsGuest.Load()
+	if !ok || g == nil {
+		return gdunsafe.Object{}
+	}
+	stack := []uint64{id, reloadsBool(notify)}
+	reloadsCall(g.on_class_create, stack)
+	if reloadsTrace {
+		fmt.Fprintf(os.Stderr, "graphics.gd: class create id=%x -> obj=%x\n", id, stack[0])
+	}
+	return reloadsObject(stack[0])
+}
+
+func (reloadsExtension) ClassRecreate(class gdunsafe.ClassID, obj gdunsafe.Object) gdunsafe.InstanceID {
+	return 0
+}
+
+func (reloadsExtension) ClassVirtual(class gdunsafe.ClassID, name gdunsafe.StringName, hash uint32) gdunsafe.FunctionID {
+	reloadsStateMu.Lock()
+	id, ok := reloadsClassRemap[uint64(class)]
+	className := reloadsEngineClassNames[uint64(class)]
+	reloadsStateMu.Unlock()
+	g := reloadsGuest.Load()
+	if !ok || g == nil {
+		return 0
+	}
+	stack := []uint64{id, reloadsNameWord(name), uint64(hash)}
+	reloadsCall(g.on_class_virtual, stack)
+	key := reloadsMethodKey{class: className, method: reloadsNameOf(reloadsNameWord(name)), hash: hash, kind: reloadsTokenVirtual}
+	if stack[0] == 0 {
+		reloadsStateMu.Lock()
+		reloadsModuleTokens[key] = 0
+		reloadsStateMu.Unlock()
+		return 0
+	}
+	return gdunsafe.FunctionID(reloadsEngineTokenFor(key, stack[0]))
+}
+
+func (reloadsExtension) InstanceSet(instance gdunsafe.InstanceID, property gdunsafe.StringName, value gdunsafe.Variant) bool {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return false
+	}
+	stack := []uint64{uint64(instance), reloadsNameWord(property), value[0], value[1], value[2]}
+	reloadsCall(g.on_instance_set, stack)
+	return uint32(stack[0]) != 0
+}
+
+func (reloadsExtension) InstanceGet(instance gdunsafe.InstanceID, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return gdunsafe.Variant{}, false
+	}
+	out := new(gdunsafe.Variant)
+	stack := []uint64{uint64(instance), reloadsNameWord(property), uint64(uintptr(unsafe.Pointer(out)))}
+	reloadsCall(g.on_instance_get, stack)
+	return *out, uint32(stack[0]) != 0
+}
+
+func (reloadsExtension) InstancePropertyList(instance gdunsafe.InstanceID) gdunsafe.PropertyList {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return gdunsafe.PropertyList{}
+	}
+	stack := []uint64{uint64(instance)}
+	reloadsCall(g.on_instance_property_list, stack)
+	return gdunsafe.GuestPropertyList(stack[0])
+}
+
+func (reloadsExtension) InstanceHasDefault(instance gdunsafe.InstanceID, property gdunsafe.StringName) bool {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return false
+	}
+	stack := []uint64{uint64(instance), reloadsNameWord(property)}
+	reloadsCall(g.on_instance_property_has_default, stack)
+	return uint32(stack[0]) != 0
+}
+
+func (reloadsExtension) InstanceGetDefault(instance gdunsafe.InstanceID, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return gdunsafe.Variant{}, false
+	}
+	out := new(gdunsafe.Variant)
+	stack := []uint64{uint64(instance), reloadsNameWord(property), uint64(uintptr(unsafe.Pointer(out)))}
+	reloadsCall(g.on_instance_property_get_default, stack)
+	return *out, uint32(stack[0]) != 0
+}
+
+func (reloadsExtension) InstanceValidateProperty(instance gdunsafe.InstanceID, property *gdunsafe.Property) bool {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return false
+	}
+	// The guest reads the property from a list, and writes it back there.
+	list := gdunsafe.NewPropertyList(1)
+	defer list.Free()
+	list.Push(*property)
+	stack := []uint64{uint64(instance), gdunsafe.GuestPropertyListWord(list)}
+	reloadsCall(g.on_instance_property_validation, stack)
+	if uint32(stack[0]) == 0 {
+		return false
+	}
+	*property = list.Info()
+	return true
+}
+
+func (reloadsExtension) InstanceNotification(instance gdunsafe.InstanceID, what int32, reversed bool) {
+	if g := reloadsInstanceGuest(instance); g != nil {
+		reloadsCall(g.on_instance_notification, []uint64{uint64(instance), uint64(uint32(what)), reloadsBool(reversed)})
+	}
+}
+
+func (reloadsExtension) InstanceString(instance gdunsafe.InstanceID) gdunsafe.String {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return gdunsafe.String{}
+	}
+	stack := []uint64{uint64(instance)}
+	reloadsCall(g.on_instance_to_string, stack)
+	return gdcast.String(gdextension.String{gdextension.Pointer(stack[0])})
+}
+
+func (reloadsExtension) InstanceReference(instance gdunsafe.InstanceID, increment bool) {
+	if g := reloadsInstanceGuest(instance); g != nil {
+		reloadsCall(g.on_instance_reference, []uint64{uint64(instance), reloadsBool(increment)})
+	}
+}
+
+func (reloadsExtension) InstanceFree(instance gdunsafe.InstanceID) {
+	if g := reloadsInstanceGuest(instance); g != nil {
+		reloadsCall(g.on_instance_free, []uint64{uint64(instance)})
+	}
+	// Forget the instance now that the engine has released it.
+	reloadsStateMu.Lock()
+	delete(reloadsInstances, uint64(instance))
+	reloadsStateMu.Unlock()
+}
+
+func (reloadsExtension) VirtualCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return
+	}
+	if fn := reloadsModuleToken(uint64(function)); fn != 0 {
+		reloadsCall(g.on_instance_virtual_call, []uint64{uint64(instance), fn, uint64(args), uint64(result)})
+	}
+}
+
+func (reloadsExtension) PointerCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	g := reloadsInstanceGuest(instance)
+	if g == nil {
+		return
+	}
+	if fn := reloadsModuleToken(uint64(function)); fn != 0 {
+		reloadsCall(g.on_instance_checked_call, []uint64{uint64(instance), fn, uint64(args), uint64(result)})
+	}
+}
+
+func (reloadsExtension) DynamicCall(instance gdunsafe.InstanceID, function gdunsafe.FunctionID, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+	out := new(reloadsCallResult)
+	if g := reloadsInstanceGuest(instance); g != nil {
+		if fn := reloadsModuleToken(uint64(function)); fn != 0 {
+			first, count := gdunsafe.GuestVariants(args)
+			reloadsCall(g.on_instance_dynamic_call, []uint64{uint64(instance), fn, uint64(count), first, uint64(uintptr(unsafe.Pointer(&out.result))), uint64(uintptr(unsafe.Pointer(&out.err)))})
+		}
+	}
+	return out.result, out.err
+}

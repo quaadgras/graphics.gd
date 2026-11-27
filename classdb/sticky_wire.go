@@ -3,8 +3,7 @@
 package classdb
 
 import (
-	"unsafe"
-
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/sticky"
@@ -22,15 +21,11 @@ func init() {
 		// instance and userdata of a resident virtual call are the wasm
 		// guest's tokens, not host pointers to a pinnedVirtualFunc — the
 		// dispatch below would fault on the first _process tick. Route
-		// through On.Extension.Instance.Called, which startup/reloads.go
-		// chains to the guest forwarder.
+		// through the extension that startup/reloads.go sets, which passes
+		// the call on to the guest.
 		forward := func(instance, userdata, result, args uintptr) {
-			gdextension.On.Extension.Instance.Called(
-				gdextension.ExtensionInstanceID(instance),
-				gdextension.Pointer(userdata),
-				gdextension.Returns[any](unsafe.Pointer(result)),
-				gdextension.Accepts[any](unsafe.Pointer(args)),
-			)
+			gdunsafe.CurrentExtension().VirtualCall(gdunsafe.InstanceID(instance), gdunsafe.FunctionID(userdata),
+				gdunsafe.PointerTo[gdunsafe.Pointer](args), gdunsafe.MutablePointer(result))
 		}
 		sticky.Dispatch = forward
 		gd.RearmVirtualDispatch(forward)

@@ -1605,6 +1605,9 @@ var extension Extension
 // functions that were given to it by id. There is one for the program.
 func SetExtension(impl Extension) { extension = impl }
 
+// CurrentExtension returns what [SetExtension] was last given.
+func CurrentExtension() Extension { return extension }
+
 // byID reports whether id is one of the extension's own.
 func byID(id word) bool { return id&1 == 0 && extension != nil }
 

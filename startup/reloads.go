@@ -30,7 +30,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"reflect"
 	"runtime"
 	"slices"
 	"strings"
@@ -48,8 +47,10 @@ import (
 	"graphics.gd/classdb/Startup"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/pointers"
 )
+
+// reloadsGuestPages is the most memory a guest can have, in 64KiB pages: 2GiB.
+const reloadsGuestPages = 32768
 
 var reloadsExitCode atomic.Uint32 // reloadsKeepRunning/reloadsShutdown/reloadsSwap
 
@@ -264,32 +265,28 @@ type reloadsMethodKey struct {
 	class  string
 	method string
 	hash   uint32
-	kind   uint8 // reloadsTokenRegistered / reloadsTokenVirtual / reloadsTokenCaller
+	kind   uint8 // reloadsTokenRegistered / reloadsTokenVirtual
 }
 
 const (
 	reloadsTokenRegistered = iota
 	reloadsTokenVirtual
-	reloadsTokenCaller
 )
 
 var reloadsEpoch atomic.Uint32 // current module epoch, bumped on swap
 
 var (
-	reloadsEngineClasses    = map[string]gdextension.ExtensionClassID{}                       // name -> id the engine was registered with
-	reloadsEngineClassNames = map[gdextension.ExtensionClassID]string{}                       // reverse of the above
-	reloadsClassRemap       = map[gdextension.ExtensionClassID]gdextension.ExtensionClassID{} // engine id -> current module's token
-	reloadsEngineClassID    gdextension.ExtensionClassID                                      // last engine id handed out
-	reloadsDeduped          = map[string]bool{}                                               // classes whose re-registration was skipped this session
-	reloadsInstances        = map[uint64]reloadsInstanceInfo{}                                // extension instances by id
-	reloadsBindings         = map[uint64]bool{}                                               // live wrapper bindings of the current module
-	reloadsCallables        = map[uint64]uint64{}                                             // engine id -> the current module's id, of its live callables
-	reloadsCallableID       uint64                                                            // last engine id handed out for a callable
-	reloadsEngineTokens     = map[uint64]reloadsMethodKey{}                                   // engine token -> the method it stands for
-	reloadsEngineTokenOf    = map[reloadsMethodKey]uint64{}                                   // and back, a method keeps its engine token across modules
-	reloadsModuleTokens     = map[reloadsMethodKey]uint64{}                                   // current module's token for each method (0: it has none)
-	reloadsEngineToken      uint64                                                            // last engine token handed out
-	reloadsListPushes       = map[uint64][]reloadsListPush{}                                  // method-list handle -> pushed methods
+	reloadsEngineClasses    = map[string]uint64{}              // name -> id the engine was registered with
+	reloadsEngineClassNames = map[uint64]string{}              // reverse of the above
+	reloadsClassRemap       = map[uint64]uint64{}              // engine id -> current module's id
+	reloadsEngineClassID    uint64                             // last engine id handed out
+	reloadsDeduped          = map[string]bool{}                // classes whose re-registration was skipped this session
+	reloadsInstances        = map[uint64]reloadsInstanceInfo{} // extension instances by id
+	reloadsEngineTokens     = map[uint64]reloadsMethodKey{}    // engine token -> the method it stands for
+	reloadsEngineTokenOf    = map[reloadsMethodKey]uint64{}    // and back, a method keeps its engine token across modules
+	reloadsModuleTokens     = map[reloadsMethodKey]uint64{}    // current module's token for each method (0: it has none)
+	reloadsEngineToken      uint64                             // last engine token handed out
+	reloadsListPushes       = map[uint64][]reloadsListPush{}   // method-list handle -> pushed methods
 )
 
 type reloadsListPush struct {
@@ -301,169 +298,13 @@ type reloadsListPush struct {
 // reloadsClassToken resolves the current module's class token for an
 // engine-registered class name, if the current module has the class.
 // The caller holds reloadsStateMu.
-func reloadsClassToken(name string) (gdextension.ExtensionClassID, bool) {
+func reloadsClassToken(name string) (uint64, bool) {
 	engineID, ok := reloadsEngineClasses[name]
 	if !ok {
 		return 0, false
 	}
 	token, ok := reloadsClassRemap[engineID]
 	return token, ok
-}
-
-// reloadsTrackRegistrations wraps the native registration entry points:
-// class registrations are recorded (and deduplicated across sessions),
-// extension instance setups and callable creations are recorded so
-// stale callbacks can be recognized after a swap.
-func reloadsTrackRegistrations() {
-	register := gdextension.Host.ClassDB.Register.Class
-	gdextension.Host.ClassDB.Register.Class = func(class, parent_class gdextension.StringName, id gdextension.ExtensionClassID, virtual, abstract, exposed, runtime bool, icon_path gdextension.String) {
-		name := reloadsStringNameToString(class)
-		reloadsStateMu.Lock()
-		engineID, known := reloadsEngineClasses[name]
-		if known {
-			// The engine already has this class from an earlier session;
-			// keep that registration and route its callbacks to the
-			// current module's class token. Its methods, properties and
-			// signals must not re-register either (see below).
-			reloadsClassRemap[engineID] = id
-			reloadsDeduped[name] = true
-			reloadsStateMu.Unlock()
-			return
-		}
-		// The engine gets an id of the host's own rather than the module's
-		// token: every module numbers its classes from 1, so a class new
-		// to this session would otherwise share its id with a class an
-		// earlier module registered, and be answered as that class.
-		reloadsEngineClassID++
-		engineID = reloadsEngineClassID
-		reloadsEngineClasses[name] = engineID
-		reloadsEngineClassNames[engineID] = name
-		reloadsClassRemap[engineID] = id
-		reloadsClasses = append(reloadsClasses, name)
-		reloadsStateMu.Unlock()
-		register(class, parent_class, engineID, virtual, abstract, exposed, runtime, icon_path)
-	}
-	removal := gdextension.Host.ClassDB.Register.Removal
-	gdextension.Host.ClassDB.Register.Removal = func(class gdextension.StringName) {
-		if reloadsExitCode.Load() == reloadsSwap {
-			// A module on its way out must not unregister classes the
-			// engine may still have live instances of (Godot frees the
-			// method binds unconditionally).
-			return
-		}
-		name := reloadsStringNameToString(class)
-		reloadsStateMu.Lock()
-		if i := slices.Index(reloadsClasses, name); i >= 0 {
-			reloadsClasses = slices.Delete(reloadsClasses, i, i+1)
-		}
-		if engineID, ok := reloadsEngineClasses[name]; ok {
-			delete(reloadsEngineClassNames, engineID)
-			delete(reloadsClassRemap, engineID)
-		}
-		delete(reloadsEngineClasses, name)
-		reloadsStateMu.Unlock()
-		removal(class)
-	}
-	// Drop method/constant/property/signal registrations for classes
-	// whose (identical-name) registration was deduplicated this session:
-	// the engine already has them from the original registration.
-	registers := reflect.ValueOf(&gdextension.Host.ClassDB.Register).Elem()
-	for i := range registers.NumField() {
-		switch registers.Type().Field(i).Name {
-		case "Class", "Removal":
-			continue
-		}
-		f := registers.Field(i)
-		if f.Kind() != reflect.Func || f.IsNil() || f.Type().NumIn() == 0 || f.Type().In(0) != reflect.TypeFor[gdextension.StringName]() {
-			continue
-		}
-		prev := f.Interface()
-		ftype := f.Type()
-		f.Set(reflect.MakeFunc(ftype, func(args []reflect.Value) []reflect.Value {
-			class := args[0].Interface().(gdextension.StringName)
-			reloadsStateMu.Lock()
-			skip := reloadsDeduped[reloadsStringNameToString(class)]
-			reloadsStateMu.Unlock()
-			if skip {
-				out := make([]reflect.Value, ftype.NumOut())
-				for k := range out {
-					out[k] = reflect.Zero(ftype.Out(k))
-				}
-				return out
-			}
-			return reflect.ValueOf(prev).Call(args)
-		}))
-	}
-	// Methods registered through a method list reach the engine with a
-	// token of the host's own (see reloadsEngineTokenFor), which is only
-	// tied to its method once the list is registered for a class.
-	push := gdextension.Host.ClassDB.MethodList.Push
-	gdextension.Host.ClassDB.MethodList.Push = func(info gdextension.MethodList, name gdextension.StringName, call gdextension.FunctionID, method_flags gdextension.MethodFlags, return_value_info gdextension.PropertyList, arguments_info gdextension.PropertyList, count int, default_arguments gdextension.CallAccepts[gdextension.Variant]) {
-		method := reloadsStringNameToString(name)
-		reloadsStateMu.Lock()
-		reloadsEngineToken++
-		token := reloadsEngineToken
-		reloadsListPushes[uint64(info)] = append(reloadsListPushes[uint64(info)], reloadsListPush{
-			name:   method,
-			engine: token,
-			module: uint64(call),
-		})
-		reloadsStateMu.Unlock()
-		push(info, name, gdextension.FunctionID(token), method_flags, return_value_info, arguments_info, count, default_arguments)
-	}
-	registerMethods := gdextension.Host.ClassDB.Register.Methods
-	gdextension.Host.ClassDB.Register.Methods = func(class gdextension.StringName, list gdextension.MethodList) {
-		className := reloadsStringNameToString(class)
-		reloadsStateMu.Lock()
-		for _, m := range reloadsListPushes[uint64(list)] {
-			key := reloadsMethodKey{class: className, method: m.name, kind: reloadsTokenRegistered}
-			reloadsModuleTokens[key] = m.module
-			// A class registered by an earlier module is deduplicated, so
-			// the engine keeps the token it was given back then.
-			if _, known := reloadsEngineTokenOf[key]; !known {
-				reloadsEngineTokens[m.engine] = key
-				reloadsEngineTokenOf[key] = m.engine
-			}
-		}
-		delete(reloadsListPushes, uint64(list))
-		reloadsStateMu.Unlock()
-		registerMethods(class, list)
-	}
-	setup := gdextension.Host.Objects.Extension.Setup
-	gdextension.Host.Objects.Extension.Setup = func(obj gdextension.Object, name gdextension.StringName, id gdextension.ExtensionInstanceID) {
-		info := reloadsInstanceInfo{
-			obj:   uint64(obj),
-			class: reloadsStringNameToString(name),
-			epoch: reloadsEpoch.Load(),
-		}
-		reloadsStateMu.Lock()
-		reloadsInstances[uint64(id)] = info
-		reloadsStateMu.Unlock()
-		setup(obj, name, id)
-	}
-	// Callables reach the engine with an id of the host's own: every
-	// module numbers its callables from 1, and the engine keeps an earlier
-	// module's (a signal connection, say) past a swap.
-	callable := gdextension.Host.Callables.Create
-	gdextension.Host.Callables.Create = func(id gdextension.FunctionID, object gdextension.ObjectID, result gdextension.CallReturns[gdextension.Callable]) {
-		reloadsStateMu.Lock()
-		reloadsCallableID++
-		engineID := reloadsCallableID
-		reloadsCallables[engineID] = uint64(id)
-		reloadsStateMu.Unlock()
-		callable(gdextension.FunctionID(engineID), object, result)
-	}
-	lookup := gdextension.Host.Callables.Lookup
-	gdextension.Host.Callables.Lookup = func(c gdextension.Callable) gdextension.FunctionID {
-		engineID := uint64(lookup(c))
-		reloadsStateMu.Lock()
-		defer reloadsStateMu.Unlock()
-		return gdextension.FunctionID(reloadsCallables[engineID])
-	}
-}
-
-func reloadsStringNameToString(name gdextension.StringName) string {
-	return pointers.Raw[gd.StringName](name).String()
 }
 
 // reloadsMarkSessionStale invalidates everything owned by the module
@@ -475,8 +316,6 @@ func reloadsMarkSessionStale() {
 	reloadsStateMu.Lock()
 	defer reloadsStateMu.Unlock()
 	reloadsEpoch.Add(1)
-	clear(reloadsBindings)
-	clear(reloadsCallables)
 	clear(reloadsDeduped)
 	// The next module's registrations map each engine id to its token;
 	// classes it no longer has are left unmapped (answered inertly).
@@ -491,26 +330,6 @@ func reloadsInstanceLive(id uint64) bool {
 	info, ok := reloadsInstances[id]
 	reloadsStateMu.Unlock()
 	return ok && info.epoch == reloadsEpoch.Load()
-}
-
-func reloadsBindingLive(id uint64) bool {
-	reloadsStateMu.Lock()
-	defer reloadsStateMu.Unlock()
-	return reloadsBindings[id]
-}
-
-// reloadsLive translates ids that only need to be live, to themselves.
-func reloadsLive(live func(uint64) bool) func(uint64) (uint64, bool) {
-	return func(id uint64) (uint64, bool) { return id, live(id) }
-}
-
-// reloadsCallable translates the engine's id for a callable into the
-// current module's.
-func reloadsCallable(id uint64) (uint64, bool) {
-	reloadsStateMu.Lock()
-	defer reloadsStateMu.Unlock()
-	module, ok := reloadsCallables[id]
-	return module, ok
 }
 
 // reloadsAdoptInstances hands engine objects that outlived the previous
@@ -580,7 +399,7 @@ func reloadsEngineTokenFor(key reloadsMethodKey, module uint64) uint64 {
 	if token, ok := reloadsEngineTokenOf[key]; ok {
 		return token
 	}
-	reloadsEngineToken++
+	reloadsEngineToken += 2
 	reloadsEngineTokens[reloadsEngineToken] = key
 	reloadsEngineTokenOf[key] = reloadsEngineToken
 	return reloadsEngineToken
@@ -605,172 +424,14 @@ func reloadsModuleToken(token uint64) uint64 {
 	if !registered {
 		return 0
 	}
-	name := gd.NewStringName(key.method)
-	defer name.Free()
-	switch key.kind {
-	case reloadsTokenVirtual:
-		gdextension.On.Extension.Class.Method(engineID, pointers.Get(name), key.hash)
-	case reloadsTokenCaller:
-		gdextension.On.Extension.Class.Caller(engineID, pointers.Get(name), key.hash)
+	if key.kind == reloadsTokenVirtual {
+		name := gdunsafe.UTF8.Intern(key.method)
+		reloadsExtension{}.ClassVirtual(gdunsafe.ClassID(engineID), name, key.hash)
+		gdunsafe.Free(name)
 	}
 	reloadsStateMu.Lock()
 	defer reloadsStateMu.Unlock()
 	return reloadsModuleTokens[key]
-}
-
-// reloadsGuardStale wraps every callback in the given group whose
-// arguments carry an id of the given type: each id is translated for the
-// live module, and if it has no equivalent there, the callback returns
-// zero values instead of being forwarded. Must run after
-// reloadsInstallGuestCallbacks.
-func reloadsGuardStale(group any, idType reflect.Type, translate func(uint64) (uint64, bool)) {
-	v := reflect.ValueOf(group).Elem()
-	for i := range v.NumField() {
-		f := v.Field(i)
-		if f.Kind() != reflect.Func || f.IsNil() {
-			continue
-		}
-		var idArgs []int
-		for j := range f.Type().NumIn() {
-			if f.Type().In(j) == idType {
-				idArgs = append(idArgs, j)
-			}
-		}
-		if len(idArgs) == 0 {
-			continue
-		}
-		prev := f.Interface()
-		ftype := f.Type()
-		f.Set(reflect.MakeFunc(ftype, func(args []reflect.Value) []reflect.Value {
-			for _, j := range idArgs {
-				id, ok := translate(args[j].Uint())
-				args[j] = reflect.ValueOf(id).Convert(idType)
-				if !ok {
-					out := make([]reflect.Value, ftype.NumOut())
-					for k := range out {
-						out[k] = reflect.Zero(ftype.Out(k))
-					}
-					return out
-				}
-			}
-			return reflect.ValueOf(prev).Call(args)
-		}))
-	}
-}
-
-// reloadsInstallSwapGuards adapts the generated guest forwarders for
-// module swaps: class ids remap to the live module, and callbacks for
-// dead-module state answer inertly.
-func reloadsInstallSwapGuards() {
-	// Class callbacks: map the engine's class id (see
-	// reloadsTrackRegistrations) to the current module's token, classes
-	// the current module does not have answer inertly.
-	class := &gdextension.On.Extension.Class
-	createClass := class.Create
-	class.Create = func(engineID gdextension.ExtensionClassID, notify bool) gdextension.Object {
-		reloadsStateMu.Lock()
-		id, ok := reloadsClassRemap[engineID]
-		reloadsStateMu.Unlock()
-		if !ok {
-			return 0
-		}
-		return createClass(id, notify)
-	}
-	method := class.Method
-	class.Method = func(engineID gdextension.ExtensionClassID, name gdextension.StringName, hash uint32) gdextension.FunctionID {
-		reloadsStateMu.Lock()
-		id, ok := reloadsClassRemap[engineID]
-		className := reloadsEngineClassNames[engineID]
-		reloadsStateMu.Unlock()
-		if !ok {
-			return 0
-		}
-		fn := method(id, name, hash)
-		key := reloadsMethodKey{class: className, method: reloadsStringNameToString(name), hash: hash, kind: reloadsTokenVirtual}
-		if fn == 0 {
-			reloadsStateMu.Lock()
-			reloadsModuleTokens[key] = 0
-			reloadsStateMu.Unlock()
-			return 0
-		}
-		return gdextension.FunctionID(reloadsEngineTokenFor(key, uint64(fn)))
-	}
-	caller := class.Caller
-	class.Caller = func(engineID gdextension.ExtensionClassID, name gdextension.StringName, hash uint32) uintptr {
-		reloadsStateMu.Lock()
-		id, ok := reloadsClassRemap[engineID]
-		className := reloadsEngineClassNames[engineID]
-		reloadsStateMu.Unlock()
-		if !ok {
-			return 0
-		}
-		data := caller(id, name, hash)
-		key := reloadsMethodKey{class: className, method: reloadsStringNameToString(name), hash: hash, kind: reloadsTokenCaller}
-		if data == 0 {
-			reloadsStateMu.Lock()
-			reloadsModuleTokens[key] = 0
-			reloadsStateMu.Unlock()
-			return 0
-		}
-		return uintptr(reloadsEngineTokenFor(key, uint64(data)))
-	}
-	// Track wrapper bindings as they are created, then guard everything
-	// by liveness of the ids involved.
-	binding := &gdextension.On.Extension.Binding
-	created := binding.Created
-	binding.Created = func(instance gdextension.ExtensionInstanceID) gdextension.ExtensionBindingID {
-		id := created(instance)
-		reloadsStateMu.Lock()
-		reloadsBindings[uint64(id)] = true
-		reloadsStateMu.Unlock()
-		return id
-	}
-	reloadsGuardStale(binding, reflect.TypeFor[gdextension.ExtensionBindingID](), reloadsLive(reloadsBindingLive))
-	reloadsGuardStale(&gdextension.On.Extension.Instance, reflect.TypeFor[gdextension.ExtensionInstanceID](), reloadsLive(reloadsInstanceLive))
-	reloadsGuardStale(&gdextension.On.Extension.Script, reflect.TypeFor[gdextension.ExtensionInstanceID](), reloadsLive(reloadsInstanceLive))
-	reloadsGuardStale(&gdextension.On.Callables, reflect.TypeFor[gdextension.FunctionID](), reloadsCallable)
-	// Method binds and virtual call data carry the engine's tokens (see
-	// reloadsEngineTokenFor): translate them to the current module's, a
-	// method the module no longer has is not called.
-	checked := gdextension.On.Extension.Instance.CheckedCall
-	gdextension.On.Extension.Instance.CheckedCall = func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[any], args gdextension.Accepts[any]) {
-		if fn := reloadsModuleToken(uint64(fn)); fn != 0 {
-			checked(instance, gdextension.FunctionID(fn), result, args)
-		}
-	}
-	variantCall := gdextension.On.Extension.Instance.VariantCall
-	gdextension.On.Extension.Instance.VariantCall = func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[gdextension.Variant], args gdextension.Accepts[gdextension.Variant]) {
-		if fn := reloadsModuleToken(uint64(fn)); fn != 0 {
-			variantCall(instance, gdextension.FunctionID(fn), result, args)
-		}
-	}
-	dynamicCall := gdextension.On.Extension.Instance.DynamicCall
-	gdextension.On.Extension.Instance.DynamicCall = func(instance gdextension.ExtensionInstanceID, fn gdextension.FunctionID, result gdextension.Returns[gdextension.Variant], arg_count int, args gdextension.Accepts[gdextension.Variant], err gdextension.Returns[gdextension.CallError]) {
-		if fn := reloadsModuleToken(uint64(fn)); fn != 0 {
-			dynamicCall(instance, gdextension.FunctionID(fn), result, arg_count, args, err)
-		}
-	}
-	called := gdextension.On.Extension.Instance.Called
-	gdextension.On.Extension.Instance.Called = func(instance gdextension.ExtensionInstanceID, callData gdextension.Pointer, result gdextension.Returns[any], args gdextension.Accepts[any]) {
-		if callData := reloadsModuleToken(uint64(callData)); callData != 0 {
-			called(instance, gdextension.Pointer(callData), result, args)
-		}
-	}
-	// Forget instances and callables when the engine releases them.
-	free := gdextension.On.Extension.Instance.Free
-	gdextension.On.Extension.Instance.Free = func(id gdextension.ExtensionInstanceID) {
-		free(id)
-		reloadsStateMu.Lock()
-		delete(reloadsInstances, uint64(id))
-		reloadsStateMu.Unlock()
-	}
-	freeCallable := gdextension.On.Callables.Free
-	gdextension.On.Callables.Free = func(id gdextension.FunctionID) {
-		freeCallable(id)
-		reloadsStateMu.Lock()
-		delete(reloadsCallables, uint64(id))
-		reloadsStateMu.Unlock()
-	}
 }
 
 // reloadsForwardCallbacks chains the host's own engine/main-loop
@@ -932,7 +593,11 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 // touches nothing engine-side, so a failure can still be recovered from
 // by running the project natively.
 func reloadsPrepareRuntime() error {
-	runtimeConfig := wazero.NewRuntimeConfig()
+	// The guest's memory is allocated in one piece, up to the most a guest
+	// can have, so that it never moves: the engine is handed addresses in it
+	// (see gdunsafe.GuestImports), and what it calls can make the guest
+	// grow before it is done with them.
+	runtimeConfig := wazero.NewRuntimeConfig().WithMemoryLimitPages(reloadsGuestPages).WithMemoryCapacityFromMax(true)
 	if dir, err := os.UserCacheDir(); err == nil {
 		// Persist compiled wasm across runs so session startup is fast.
 		if cache, err := wazero.NewCompilationCacheWithDir(filepath.Join(dir, "graphics.gd", "reloads")); err == nil {
@@ -1020,35 +685,7 @@ func reloadsRun() {
 	}
 	loadingSceneWasCalled = true
 	reloadsForwardCallbacks()
-	reloadsTrackRegistrations()
-	reloadsInstallGuestCallbacks()
-	reloadsInstallSwapGuards()
-	if os.Getenv("GD_RELOADS_TRACE") != "" {
-		create := gdextension.On.Extension.Class.Create
-		gdextension.On.Extension.Class.Create = func(id gdextension.ExtensionClassID, notify bool) gdextension.Object {
-			obj := create(id, notify)
-			fmt.Fprintf(os.Stderr, "graphics.gd: class create id=%x -> obj=%x\n", uintptr(id), uintptr(obj))
-			return obj
-		}
-		var lookups int
-		lookup := gdextension.Host.Objects.Method.Lookup
-		gdextension.Host.Objects.Method.Lookup = func(name, method gdextension.StringName, hash int64) gdextension.MethodForClass {
-			bind := lookup(name, method, hash)
-			if lookups < 40 || bind == 0 && lookups < 400 {
-				lookups++
-				fmt.Fprintf(os.Stderr, "graphics.gd: method_lookup(%q, %q, %d) -> %x\n",
-					reloadsStringNameToString(name), reloadsStringNameToString(method), hash, uintptr(bind))
-			}
-			return bind
-		}
-		make_ := gdextension.Host.Objects.Make
-		gdextension.Host.Objects.Make = func(name gdextension.StringName) gdextension.Object {
-			obj := make_(name)
-			fmt.Fprintf(os.Stderr, "graphics.gd: object_make(%q) -> %x\n", reloadsStringNameToString(name), uintptr(obj))
-			return obj
-		}
-	}
-
+	gdunsafe.SetExtension(reloadsExtension{})
 	switch {
 	case reloadsCShared:
 		// The extension was loaded into a godot process: we are running
