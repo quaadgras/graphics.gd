@@ -20,6 +20,7 @@ import (
 	"slices"
 
 	EngineClass "graphics.gd/classdb/Engine"
+	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
@@ -126,8 +127,8 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 
 func init() {
 	lifecycle.Engine = engineCallbacks{
-		Init: func(level gdextension.InitializationLevel) {
-			gd.Init(level)
+		Init: func(level gdunsafe.InitializationLevel) {
+			gd.Init(gdextension.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()
@@ -137,7 +138,7 @@ func init() {
 				}
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			// On a module swap the engine keeps running and never fires
 			// exit callbacks, so cleanup normally runs at the end of
 			// Scene. When the host does forward the scene level exit,

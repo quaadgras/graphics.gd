@@ -45,6 +45,7 @@ import (
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Startup"
+	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
@@ -784,8 +785,8 @@ func reloadsForwardCallbacks() {
 		reloadsInitLevels = []gdextension.InitializationLevel{0, 1}
 	}
 	engineInit := lifecycle.Engine.Init
-	lifecycle.Engine.Init = func(level gdextension.InitializationLevel) {
-		reloadsInitLevels = append(reloadsInitLevels, level)
+	lifecycle.Engine.Init = func(level gdunsafe.InitializationLevel) {
+		reloadsInitLevels = append(reloadsInitLevels, gdextension.InitializationLevel(level))
 		engineInit(level)
 		// Forward live to the guest: the scene level must reach it only
 		// once the engine has its own scene classes registered, which is
@@ -795,7 +796,7 @@ func reloadsForwardCallbacks() {
 		}
 	}
 	engineExit := lifecycle.Engine.Exit
-	lifecycle.Engine.Exit = func(level gdextension.InitializationLevel) {
+	lifecycle.Engine.Exit = func(level gdunsafe.InitializationLevel) {
 		if reloadsCShared && level == 2 && reloadsExitCode.Load() != reloadsShutdown {
 			// The engine is shutting down: unwind the guest session (its
 			// cleanups need the engine alive) before the host's own exit

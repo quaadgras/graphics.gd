@@ -16,6 +16,7 @@ import (
 	"testing"
 
 	_ "graphics.gd"
+	"graphics.gd/gdunsafe"
 	_ "graphics.gd/internal/cgoexports"
 
 	"graphics.gd/classdb"
@@ -44,7 +45,7 @@ var importOnly = false
 
 func init() {
 	lifecycle.Engine = engineCallbacks{
-		Init: func(level gdextension.InitializationLevel) {
+		Init: func(level gdunsafe.InitializationLevel) {
 			if startup == nil {
 				startup = engineLoadingSharedGo{}
 				// little hack to enable `gd test` to work, we strip away the headless flag
@@ -63,7 +64,7 @@ func init() {
 					}
 				}
 			}
-			internal.Init(level)
+			internal.Init(gdextension.InitializationLevel(level))
 			if level == 0 {
 				initJumponly()
 			}
@@ -95,7 +96,7 @@ func init() {
 				initDone = true
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			if !exitDone && level == 2 {
 				// Run any still-buffered cross-thread calls while the engine
 				// is alive, then poison the ring so goroutines parked on it

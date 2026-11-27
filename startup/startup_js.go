@@ -8,6 +8,7 @@ import (
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/SceneTree"
+	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
@@ -51,8 +52,8 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 
 func init() {
 	lifecycle.Engine = engineCallbacks{
-		Init: func(level gdextension.InitializationLevel) {
-			gd.Init(level)
+		Init: func(level gdunsafe.InitializationLevel) {
+			gd.Init(gdextension.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()
@@ -66,7 +67,7 @@ func init() {
 				}
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			if level == 2 {
 				for _, cleanup := range slices.Backward(gd.Cleanups()) {
 					cleanup()

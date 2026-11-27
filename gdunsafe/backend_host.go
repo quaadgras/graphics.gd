@@ -571,6 +571,36 @@ func gd_ref_set(ref MutablePointer, object word) {
 	gdextension.Host.RefCounted.Set(gdextension.RefCounted(ref), xObject(object))
 }
 
+// Lifecycle: the table's callbacks are answered from this package's.
+
+func init() {
+	gdextension.On.Engine.Init = func(level gdextension.InitializationLevel) {
+		for _, fn := range onEngineInit {
+			fn(InitializationLevel(level))
+		}
+	}
+	gdextension.On.Engine.Exit = func(level gdextension.InitializationLevel) {
+		for _, fn := range onEngineExit {
+			fn(InitializationLevel(level))
+		}
+	}
+	gdextension.On.MainLoop.FirstFrame = func() {
+		for _, fn := range onFirstFrame {
+			fn()
+		}
+	}
+	gdextension.On.MainLoop.EveryFrame = func() {
+		for _, fn := range onEveryFrame {
+			fn()
+		}
+	}
+	gdextension.On.MainLoop.FinalFrame = func() {
+		for _, fn := range onFinalFrame {
+			fn()
+		}
+	}
+}
+
 // Callables: the table's callbacks are answered from this package's.
 
 func init() {
