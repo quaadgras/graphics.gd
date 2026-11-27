@@ -2,13 +2,13 @@
 
 package gd
 
-// #include "../gd_legacy.h"
+// #include "cgoexports/gd_legacy.h"
 import "C"
 
 import (
 	"unsafe"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/internal/sticky"
 )

@@ -6,10 +6,10 @@ import (
 	"testing"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/AudioEffectInstance"
 	"graphics.gd/classdb/Resource"
-	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"

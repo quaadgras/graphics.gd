@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"runtime"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"

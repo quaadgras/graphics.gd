@@ -1,7 +1,7 @@
 // Package gdcast views one of the engine's words as another type of the
 // same layout. It is how the code that still keeps its handles in the
 // integer types of graphics.gd/internal/gdextension passes them to
-// graphics.gd/gdunsafe and takes them back: a gdextension.Object and a
+// graphics.gd and takes them back: a gdextension.Object and a
 // gdunsafe.Object are the same word.
 package gdcast
 

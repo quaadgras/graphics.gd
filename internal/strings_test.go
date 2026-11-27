@@ -5,7 +5,7 @@ package gd_test
 import (
 	"testing"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 
 	gd "graphics.gd/internal"

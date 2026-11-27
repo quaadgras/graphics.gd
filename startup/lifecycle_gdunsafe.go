@@ -1,6 +1,6 @@
 package startup
 
-import "graphics.gd/gdunsafe"
+import gdunsafe "graphics.gd"
 
 // gdunsafe reports the engine's lifecycle, on every platform.
 func init() {

@@ -2,7 +2,7 @@
 package Object
 
 import (
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"reflect"
 	"unsafe"
 

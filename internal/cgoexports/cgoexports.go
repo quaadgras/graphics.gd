@@ -8,7 +8,7 @@ import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/threadcheck"
 
 // #include "../../gdextension_interface.h"
-// #include "../../gd_legacy.h"
+// #include "gd_legacy.h"
 // #include <stdlib.h>
 // #include <stdbool.h>
 import "C"

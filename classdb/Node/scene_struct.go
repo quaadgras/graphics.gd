@@ -1,7 +1,7 @@
 package Node
 
 import (
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"reflect"
 	"sync"
 	"unsafe"

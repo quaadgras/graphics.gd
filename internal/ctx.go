@@ -9,7 +9,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"

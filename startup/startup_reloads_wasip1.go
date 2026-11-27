@@ -19,8 +19,8 @@ import (
 	"os"
 	"slices"
 
+	gdunsafe "graphics.gd"
 	EngineClass "graphics.gd/classdb/Engine"
-	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"

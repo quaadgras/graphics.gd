@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Vector2"
 )

@@ -1,7 +1,7 @@
 package GDExtension
 
 import (
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/pointers"

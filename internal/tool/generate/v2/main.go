@@ -386,7 +386,7 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdreference"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/noescape"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdcast"`)
-	fmt.Fprintln(file, `import "graphics.gd/gdunsafe"`)
+	fmt.Fprintln(file, `import gdunsafe "graphics.gd"`)
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {
 		fmt.Fprintln(file, `import "graphics.gd/internal/jumponly"`)
 	}

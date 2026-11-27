@@ -9,13 +9,15 @@ package gdunsafe
 // Every call into C in this package has to be made from this file.
 
 /*
+#cgo CFLAGS: -DGD_CGO
+#define GD_CGO_UNIT
 #define GD_API static
 #define GD_CALLBACK(result, name, params) extern result go_##name params
 #define GD_ON(name) go_gd_on_##name
-#include "../gd.h"
+#include "gd.h"
 
 // The two callbacks that take a variant by value reach Go with the variant
-// as a struct (see gd_cgo.h for why).
+// as a struct (see gdunsafe_cgo.h for why).
 extern bool go_gd_on_instance_set_v(gd_instance_id instance, gd_string_name property, gd_variant value);
 extern bool go_gd_on_script_set_fallback_v(gd_instance_id instance, gd_string_name property, gd_variant value);
 static bool gdc_on_instance_set(gd_instance_id instance, gd_string_name property, GD_VARIANT(v)) {
@@ -30,7 +32,7 @@ static bool gdc_on_script_set_fallback(gd_instance_id instance, gd_string_name p
 #define go_gd_on_script_set_fallback gdc_on_script_set_fallback
 
 // What the Go runtime adds around the callbacks made most often (see the
-// top of gd_impl.h, and gd_go.h for what these are).
+// top of gd.c, and gdunsafe_cgo.h for what these are).
 void gdu_ring_drain(void);
 static void *gdu_virtual_entry;
 static bool gdu_frame_notifications;
@@ -41,9 +43,8 @@ static bool gdu_frame_notifications;
     else gd_stock_instance_virtual_call(instance, name, function, args, result); \
 } while (0)
 
-#include "gd_impl.h"
-#include "gd_cgo.h"
-#include "gd_go.h"
+#include "gd.c"
+#include "gdunsafe_cgo.h"
 */
 import "C"
 
@@ -270,7 +271,7 @@ func gd_variant_free(v Variant) {
 //go:noescape
 func gd_variant_from(vtype uint32, value unsafe.Pointer, result *Variant)
 
-//go:linkname gd_variant_from_escapes graphics.gd/gdunsafe.gd_variant_from
+//go:linkname gd_variant_from_escapes graphics%2egd.gd_variant_from
 func gd_variant_from_escapes(vtype uint32, value unsafe.Pointer, result *Variant) {
 	threadcheck.EnterCall()
 	C.gd_variant_from(C.gd_type(vtype), value, cVariantPtr(result))
@@ -280,7 +281,7 @@ func gd_variant_from_escapes(vtype uint32, value unsafe.Pointer, result *Variant
 //go:noescape
 func gd_variant_into(vtype uint32, v Variant, result unsafe.Pointer)
 
-//go:linkname gd_variant_into_escapes graphics.gd/gdunsafe.gd_variant_into
+//go:linkname gd_variant_into_escapes graphics%2egd.gd_variant_into
 func gd_variant_into_escapes(vtype uint32, v Variant, result unsafe.Pointer) {
 	threadcheck.EnterCall()
 	C.gdv_variant_into(C.gd_type(vtype), cVariant(v), result)
@@ -467,7 +468,7 @@ func gd_utility_find(name uintptr, hash int64) uintptr {
 //go:noescape
 func gd_builtin_construct(fn uintptr, shape Shape, args, result unsafe.Pointer)
 
-//go:linkname gd_builtin_construct_escapes graphics.gd/gdunsafe.gd_builtin_construct
+//go:linkname gd_builtin_construct_escapes graphics%2egd.gd_builtin_construct
 func gd_builtin_construct_escapes(fn uintptr, shape Shape, args, result unsafe.Pointer) {
 	threadcheck.EnterCall()
 	C.gd_builtin_construct(C.gd_builtin_constructor{opaque: C.uintptr_t(fn)}, C.gd_shape(shape), args, result)
@@ -477,7 +478,7 @@ func gd_builtin_construct_escapes(fn uintptr, shape Shape, args, result unsafe.P
 //go:noescape
 func gd_builtin_call(fn uintptr, self unsafe.Pointer, shape Shape, args, result unsafe.Pointer)
 
-//go:linkname gd_builtin_call_escapes graphics.gd/gdunsafe.gd_builtin_call
+//go:linkname gd_builtin_call_escapes graphics%2egd.gd_builtin_call
 func gd_builtin_call_escapes(fn uintptr, self unsafe.Pointer, shape Shape, args, result unsafe.Pointer) {
 	threadcheck.EnterCall()
 	C.gd_builtin_call(C.gd_builtin_method{opaque: C.uintptr_t(fn)}, self, C.gd_shape(shape), args, result)
@@ -528,7 +529,7 @@ func gd_builtin_has_key(vtype uint32, self unsafe.Pointer, shape Shape, args uns
 //go:noescape
 func gd_builtin_free(vtype uint32, value unsafe.Pointer)
 
-//go:linkname gd_builtin_free_escapes graphics.gd/gdunsafe.gd_builtin_free
+//go:linkname gd_builtin_free_escapes graphics%2egd.gd_builtin_free
 func gd_builtin_free_escapes(vtype uint32, value unsafe.Pointer) {
 	threadcheck.EnterCall()
 	C.gd_builtin_free(C.gd_type(vtype), value)
@@ -639,7 +640,7 @@ func gd_object_singleton(name uintptr) uintptr {
 	return uintptr(C.gd_object_singleton(cName(name)).opaque)
 }
 
-// callPack mirrors gdu_call_pack in gd_go.h: a call staged in memory that
+// callPack mirrors gdu_call_pack in gdunsafe_cgo.h: a call staged in memory that
 // does not move, for the resident crossing.
 type callPack struct {
 	_      structs.HostLayout
@@ -650,7 +651,7 @@ type callPack struct {
 	result [maxResult]byte
 }
 
-// variantPack mirrors gdu_variant_pack in gd_go.h.
+// variantPack mirrors gdu_variant_pack in gdunsafe_cgo.h.
 type variantPack struct {
 	_      structs.HostLayout
 	object uintptr
@@ -769,7 +770,7 @@ func store(dst, src unsafe.Pointer, size uintptr) {
 //go:noescape
 func method_call_8(method, object uintptr, shape Shape, args unsafe.Pointer) uint64
 
-//go:linkname method_call_8_escapes graphics.gd/gdunsafe.method_call_8
+//go:linkname method_call_8_escapes graphics%2egd.method_call_8
 //go:nosplit
 func method_call_8_escapes(method, object uintptr, shape Shape, args unsafe.Pointer) uint64 {
 	return uint64(C.gdu_method_call_8(C.gd_method{opaque: C.uintptr_t(method)}, cObject(object), C.gd_shape(shape), args))
@@ -778,7 +779,7 @@ func method_call_8_escapes(method, object uintptr, shape Shape, args unsafe.Poin
 //go:noescape
 func method_call_any(method, object uintptr, shape Shape, args unsafe.Pointer) [maxResult / 8]uint64
 
-//go:linkname method_call_any_escapes graphics.gd/gdunsafe.method_call_any
+//go:linkname method_call_any_escapes graphics%2egd.method_call_any
 //go:nosplit
 func method_call_any_escapes(method, object uintptr, shape Shape, args unsafe.Pointer) [maxResult / 8]uint64 {
 	r := C.gdu_method_call_any(C.gd_method{opaque: C.uintptr_t(method)}, cObject(object), C.gd_shape(shape), args)
@@ -814,7 +815,7 @@ type variantResult struct {
 //go:noescape
 func object_call(method, object uintptr, args []Variant) variantResult
 
-//go:linkname object_call_escapes graphics.gd/gdunsafe.object_call
+//go:linkname object_call_escapes graphics%2egd.object_call
 //go:nosplit
 func object_call_escapes(method, object uintptr, args []Variant) variantResult {
 	r := C.gdu_object_call(C.gd_method{opaque: C.uintptr_t(method)}, cObject(object), C.int64_t(len(args)), cVariants(args))
@@ -1142,4 +1143,111 @@ func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
 	r := C.gdu_callable_callv(C.uintptr_t(fn.raw), C.uint64_t(self.raw[0]), C.uint64_t(self.raw[1]), C.uintptr_t(args.raw))
 	threadcheck.LeaveCall()
 	return *(*Variant)(unsafe.Pointer(&r))
+}
+
+// ShapedCall calls a method of obj with the arguments at args, packed as
+// shape says, and returns its result, which the caller knows to be a T: use
+// struct{} for a method with no result. It is [Object.ShapedCall] for a
+// result whose type is known where the call is written, which costs less:
+// nothing about the result is worked out as the program runs.
+//
+// The rules of [Object.ShapedCall] apply: a call with no result may be held
+// back, and a goroutine that is on neither the main thread nor one of the
+// engine's has the main thread make the call.
+func ShapedCall[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+	var result T
+	if unsafe.Sizeof(result) == 0 {
+		if threadcheck.Main() {
+			ring.Main.Buffer(obj.raw, method.raw, uint64(shape), args, callerpc.Callerpc())
+			return result
+		}
+		if !threadcheck.Engine() {
+			ring.Threads.Buffer(obj.raw, method.raw, uint64(shape), args, callerpc.Callerpc())
+			return result
+		}
+		method_call_8(method.raw, obj.raw, shape, args)
+		return result
+	}
+	if threadcheck.Main() {
+		if ring.Main.Pending() {
+			ring.Main.Flush()
+		}
+		if fastcb.Resident() && callDepth < len(callPacks) {
+			if n := shape.SizeArguments(); n <= len(callPacks[0].args) && unsafe.Sizeof(result) <= maxResult {
+				// residentCall, written out: this is the way nearly every
+				// call with a result goes, and it is too large to be
+				// inlined.
+				p := &callPacks[callDepth]
+				callDepth++
+				p.object = obj.raw
+				p.method = method.raw
+				p.shape = uint64(shape)
+				if n > 0 && args != nil {
+					copy(p.args[:n], unsafe.Slice((*byte)(args), n))
+				}
+				fastcb.CallC(residentCallAddr, unsafe.Pointer(p))
+				callDepth--
+				return *(*T)(unsafe.Pointer(&p.result))
+			}
+		}
+	} else if !threadcheck.Engine() {
+		ring.Threads.Call(obj.raw, method.raw, uint64(shape), args, callerpc.Callerpc(), unsafe.Pointer(&result), unsafe.Sizeof(result))
+		return result
+	}
+	return crossingCall[T](obj.raw, method.raw, shape, args)
+}
+
+// ShapedCallNow is [ShapedCall] on the calling thread and at once, whatever
+// thread that is and whatever calls are being held back: for the methods
+// the engine itself guards against concurrent use.
+func ShapedCallNow[T any](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
+		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
+			return residentCall[T](obj.raw, method.raw, shape, n, args)
+		}
+	}
+	return crossingCall[T](obj.raw, method.raw, shape, args)
+}
+
+// residentCall crosses without leaving Go's scheduler, which the main
+// thread can while it is resident. The call is staged in a pack: the engine
+// holds pointers to the arguments and the result while Go code the method
+// runs can move this goroutine's stack.
+func residentCall[T any](object, method uintptr, shape Shape, n int, args unsafe.Pointer) T {
+	p := &callPacks[callDepth]
+	callDepth++
+	p.object = object
+	p.method = method
+	p.shape = uint64(shape)
+	if n > 0 && args != nil {
+		copy(p.args[:n], unsafe.Slice((*byte)(args), n))
+	}
+	fastcb.CallC(residentCallAddr, unsafe.Pointer(p))
+	callDepth--
+	var result T
+	if unsafe.Sizeof(result) > maxResult {
+		panic("gdunsafe: result too large")
+	}
+	if unsafe.Sizeof(result) > 0 {
+		result = *(*T)(unsafe.Pointer(&p.result))
+	}
+	return result
+}
+
+// crossingCall crosses through cgo, with the result coming back by value.
+func crossingCall[T any](object, method uintptr, shape Shape, args unsafe.Pointer) T {
+	var result T
+	switch {
+	case unsafe.Sizeof(result) <= 8:
+		r := method_call_8(method, object, shape, args)
+		if unsafe.Sizeof(result) > 0 {
+			result = *(*T)(unsafe.Pointer(&r))
+		}
+	case unsafe.Sizeof(result) <= maxResult:
+		r := method_call_any(method, object, shape, args)
+		result = *(*T)(unsafe.Pointer(&r))
+	default:
+		panic("gdunsafe: result too large")
+	}
+	return result
 }

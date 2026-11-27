@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unsafe"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/internal/gdextension"
 )

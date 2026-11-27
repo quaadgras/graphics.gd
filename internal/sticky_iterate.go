@@ -2,7 +2,7 @@
 
 package gd
 
-// The C symbols are defined in graphics.gd/gdunsafe (gd_go.h) and linked across
+// The C symbols are defined in graphics.gd (gdunsafe_cgo.h) and linked across
 // the whole binary; declaring them extern in the cgo preamble below lets this
 // package reach them.
 
@@ -12,9 +12,10 @@ package gd
 import "C"
 
 import (
+	_ "graphics.gd/internal/cgoexports" // gd_sticky_call_virtual is in its gd.c, while anything registers through it
 	"unsafe"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/internal/fastcb"
 	"graphics.gd/internal/pclntab"

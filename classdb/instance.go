@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strings"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"

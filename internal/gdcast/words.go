@@ -1,11 +1,11 @@
 package gdcast
 
 import (
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdextension"
 )
 
-// The handles of graphics.gd/gdunsafe, from the words that
+// The handles of graphics.gd, from the words that
 // graphics.gd/internal/gdextension keeps them in.
 
 func Object(obj gdextension.Object) gdunsafe.Object { return To[gdunsafe.Object](obj) }

@@ -3,7 +3,7 @@
 /*
  * Assembled by the C toolchain in cgo builds. This file plays the role the
  * empty .s file plays in a package without cgo: it marks the package as
- * containing assembly so the bodyless //go:noescape stubs in backend_cgo.go
+ * containing assembly so the bodyless //go:noescape stubs in gdunsafe_cgo.go
  * are accepted.
  *
  * A hand-written assembly object does not receive a .note.GNU-stack section

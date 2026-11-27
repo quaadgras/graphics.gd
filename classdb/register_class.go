@@ -18,7 +18,7 @@ import (
 	"unsafe"
 	"weak"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"

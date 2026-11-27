@@ -1,6 +1,6 @@
 package startup
 
-import "graphics.gd/gdunsafe"
+import gdunsafe "graphics.gd"
 
 // lifecycle is what this package does as the engine starts, runs its frames
 // and stops. Each platform's start-up fills it in (and the reloads host

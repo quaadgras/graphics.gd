@@ -3,7 +3,7 @@ package gd_test
 import (
 	"testing"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/variant"

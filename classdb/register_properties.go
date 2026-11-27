@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/variant"
 
 	"graphics.gd/classdb/Engine"

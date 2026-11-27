@@ -3,11 +3,11 @@
 package gdunsafe
 
 // The callbacks of gd.h, exported to C with a go_ prefix (see
-// backend_cgo.go). This file only needs the header's types.
+// gdunsafe_cgo.go). This file only needs the header's types.
 
 /*
 #define GD_CALLBACK(result, name, params)
-#include "../gd.h"
+#include "gd.h"
 */
 import "C"
 

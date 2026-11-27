@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"strings"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/variant"
 

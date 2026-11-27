@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Resource"
-	"graphics.gd/gdunsafe"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"

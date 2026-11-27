@@ -5,7 +5,7 @@ package gd
 import (
 	"os"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"unsafe"
 
 	"graphics.gd/internal/fastcb"

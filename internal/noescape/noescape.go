@@ -3,7 +3,7 @@ package noescape
 import (
 	"unsafe"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/variant"
 

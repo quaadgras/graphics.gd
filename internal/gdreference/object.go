@@ -1,7 +1,7 @@
 package gdreference
 
 import (
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"runtime"
 	"unsafe"
 

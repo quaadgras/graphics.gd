@@ -15,7 +15,7 @@ import (
 	"graphics.gd/internal/threadcheck"
 )
 
-// flushPack mirrors struct gdu_ring_flush_pack in gdunsafe/gd_go.h. A Go global, because the
+// flushPack mirrors struct gdu_ring_flush_pack in gdunsafe/gdunsafe_cgo.h. A Go global, because the
 // resident flush path (fastcb.CallC) must not hand C a pointer into a
 // goroutine stack: callbacks triggered by flushed entries can move it.
 // Main-thread only, and gdu_ring_flush is re-entrancy-safe by tail/head
@@ -38,7 +38,7 @@ func init() { flushPack.crashIndex = &CrashIndex }
 var adopted bool
 
 // Adopt hands Main to the C side, which from then on drains it at engine->Go
-// callback boundaries (see gdu_ring_drain in gdunsafe/gd_go.h): entries a callback buffered
+// callback boundaries (see gdu_ring_drain in gdunsafe/gdunsafe_cgo.h): entries a callback buffered
 // execute in C as the callback returns, without a Go->C crossing to pay for
 // the flush. Must be called on the main thread (C records it as the ring's
 // owner thread); idempotent.

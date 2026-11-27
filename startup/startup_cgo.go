@@ -16,7 +16,7 @@ import (
 	"testing"
 
 	_ "graphics.gd"
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	_ "graphics.gd/internal/cgoexports"
 
 	"graphics.gd/classdb"

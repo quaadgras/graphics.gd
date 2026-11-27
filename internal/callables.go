@@ -6,7 +6,7 @@ import (
 	"hash/maphash"
 	"reflect"
 
-	"graphics.gd/gdunsafe"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 
 	"graphics.gd/internal/gdextension"
