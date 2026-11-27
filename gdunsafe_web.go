@@ -575,28 +575,28 @@ func gd_ref_set(ref MutablePointer, object word) {
 
 func init() {
 	gdextension.On.Engine.Init = func(level gdextension.InitializationLevel) {
-		for _, fn := range onEngineInit {
-			fn(InitializationLevel(level))
+		if extension != nil {
+			extension.EngineInit(InitializationLevel(level))
 		}
 	}
 	gdextension.On.Engine.Exit = func(level gdextension.InitializationLevel) {
-		for _, fn := range onEngineExit {
-			fn(InitializationLevel(level))
+		if extension != nil {
+			extension.EngineExit(InitializationLevel(level))
 		}
 	}
 	gdextension.On.MainLoop.FirstFrame = func() {
-		for _, fn := range onFirstFrame {
-			fn()
+		if extension != nil {
+			extension.FirstFrame()
 		}
 	}
 	gdextension.On.MainLoop.EveryFrame = func() {
-		for _, fn := range onEveryFrame {
-			fn()
+		if extension != nil {
+			extension.EveryFrame()
 		}
 	}
 	gdextension.On.MainLoop.FinalFrame = func() {
-		for _, fn := range onFinalFrame {
-			fn()
+		if extension != nil {
+			extension.FinalFrame()
 		}
 	}
 }

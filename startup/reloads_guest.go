@@ -417,7 +417,7 @@ func (c *reloadsCallable) ArgumentCount() int {
 // module that was swapped out. Method binds and virtual functions carry the
 // host's tokens (see reloadsEngineTokenFor), which are translated to the
 // module's: a method it no longer has is not called.
-type reloadsExtension struct{}
+type reloadsExtension struct{ lifecycleCallbacks }
 
 func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.Object(gdextension.Object(raw)) }
 

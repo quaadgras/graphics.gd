@@ -136,7 +136,7 @@ func init() {
 		pinnedVirtualCache = threadsafe.Map[[2]uintptr, uintptr]{}
 	})
 
-	gdunsafe.SetExtension(extension{})
+	gd.ExtensionClasses = extension{}
 }
 
 // extension is what the engine calls for the classes, instances and

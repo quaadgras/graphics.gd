@@ -531,46 +531,6 @@ const (
 	InitializationLevelEditor  InitializationLevel = 3
 )
 
-var (
-	onEngineInit []func(InitializationLevel)
-	onEngineExit []func(InitializationLevel)
-	onFirstFrame []func()
-	onEveryFrame []func()
-	onFinalFrame []func()
-
-	onBindingCreated    func(Object) ExtensionBinding
-	onEditorClassesUsed []func(classes *PackedArray[String])
-)
-
-// OnEngineInit adds a function to call as the engine reaches each level of
-// its start-up. Call it from an init function.
-func OnEngineInit(fn func(InitializationLevel)) { onEngineInit = append(onEngineInit, fn) }
-
-// OnEngineExit adds a function to call as the engine leaves each level.
-// Call it from an init function.
-func OnEngineExit(fn func(InitializationLevel)) { onEngineExit = append(onEngineExit, fn) }
-
-// OnFirstFrame adds a function to call once, before the first frame.
-func OnFirstFrame(fn func()) { onFirstFrame = append(onFirstFrame, fn) }
-
-// OnEveryFrame adds a function to call once a frame, after the scene has
-// processed. It cannot be removed.
-func OnEveryFrame(fn func()) { onEveryFrame = append(onEveryFrame, fn) }
-
-// OnFinalFrame adds a function to call once, after the last frame.
-func OnFinalFrame(fn func()) { onFinalFrame = append(onFinalFrame, fn) }
-
-// OnBindingCreated sets the function that supplies a binding for an object
-// that has none, when [Object.Binding] is asked to create one.
-func OnBindingCreated(fn func(Object) ExtensionBinding) { onBindingCreated = fn }
-
-// OnEditorClassesUsed adds a function that appends the names of the engine
-// classes the program uses to a packed array of strings, which the editor
-// asks for when it works out what an export can leave out.
-func OnEditorClassesUsed(fn func(classes *PackedArray[String])) {
-	onEditorClassesUsed = append(onEditorClassesUsed, fn)
-}
-
 // TypeOf returns the [variant.Type] of T.
 func TypeOf[T Any]() variant.Type { return typeOf(reflect.TypeFor[T]()) }
 
@@ -1436,7 +1396,7 @@ func (obj Object) SetBinding(binding ExtensionBinding) {
 
 // Binding returns the object's binding, nil if it has none. With create,
 // an object without one is given the binding that the function set by
-// [OnBindingCreated] returns for it.
+// [Extension.BindingCreated] returns for it.
 func (obj Object) Binding(create bool) ExtensionBinding {
 	return bindings.Get(gd_object_get_binding(obj.raw, create))
 }
@@ -1571,9 +1531,38 @@ type (
 	FunctionID word // FunctionID identifies a method, or the implementation of a virtual method.
 )
 
-// Extension is implemented by an extension that keeps its own ids, to be
-// called by the engine: see [SetExtension].
+// Extension is implemented by the program, to be called by the engine: see
+// [SetExtension]. It is gd.h's callbacks, but for those of the values that
+// are given to the engine one at a time ([NewCallable], [Object.SetInstance]
+// and the like).
 type Extension interface {
+	// EngineInit is called as the engine reaches each level of its
+	// start-up.
+	EngineInit(level InitializationLevel)
+	// EngineExit is called as the engine leaves each level.
+	EngineExit(level InitializationLevel)
+	// FirstFrame is called once, before the first frame.
+	FirstFrame()
+	// EveryFrame is called once a frame, after the scene has processed.
+	EveryFrame()
+	// FinalFrame is called once, after the last frame.
+	FinalFrame()
+
+	// BindingCreated supplies a binding for an object that has none, when
+	// [Object.Binding] is asked to create one: nil for none.
+	BindingCreated(obj Object) ExtensionBinding
+	// EditorClassesUsed appends the names of the engine classes the program
+	// uses to a packed array of strings, which the editor asks for when it
+	// works out what an export can leave out.
+	EditorClassesUsed(classes *PackedArray[String])
+
+	ExtensionClasses
+}
+
+// ExtensionClasses is the part of an [Extension] that the engine calls for
+// the classes, instances and functions that were given to it by id (see
+// [RegisterClassID], [Object.SetInstanceID] and [MethodList.PushID]).
+type ExtensionClasses interface {
 	// ClassCreate returns a new instance of the class: see
 	// [ExtensionClass].
 	ClassCreate(class ClassID, notifyPostInitialize bool) Object
@@ -1610,8 +1599,8 @@ type Extension interface {
 
 var extension Extension
 
-// SetExtension sets what the engine calls for the classes, instances and
-// functions that were given to it by id. There is one for the program.
+// SetExtension sets what the engine calls. There is one for the program, and
+// it has to be set before the engine starts.
 func SetExtension(impl Extension) { extension = impl }
 
 // CurrentExtension returns what [SetExtension] was last given.

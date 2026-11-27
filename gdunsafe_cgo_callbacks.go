@@ -35,40 +35,40 @@ func setResult(result *C.gd_variant, v Variant, err *C.gd_call_error, e Error) {
 //export go_gd_on_engine_init
 func go_gd_on_engine_init(level C.gd_init_level) {
 	threadcheck.Mark()
-	for _, fn := range onEngineInit {
-		fn(InitializationLevel(level))
+	if extension != nil {
+		extension.EngineInit(InitializationLevel(level))
 	}
 }
 
 //export go_gd_on_engine_exit
 func go_gd_on_engine_exit(level C.gd_init_level) {
 	threadcheck.Mark()
-	for _, fn := range onEngineExit {
-		fn(InitializationLevel(level))
+	if extension != nil {
+		extension.EngineExit(InitializationLevel(level))
 	}
 }
 
 //export go_gd_on_first_frame
 func go_gd_on_first_frame() {
 	threadcheck.Mark()
-	for _, fn := range onFirstFrame {
-		fn()
+	if extension != nil {
+		extension.FirstFrame()
 	}
 }
 
 //export go_gd_on_every_frame
 func go_gd_on_every_frame() {
 	threadcheck.Mark()
-	for _, fn := range onEveryFrame {
-		fn()
+	if extension != nil {
+		extension.EveryFrame()
 	}
 }
 
 //export go_gd_on_final_frame
 func go_gd_on_final_frame() {
 	threadcheck.Mark()
-	for _, fn := range onFinalFrame {
-		fn()
+	if extension != nil {
+		extension.FinalFrame()
 	}
 }
 
@@ -280,10 +280,10 @@ func go_gd_on_instance_dynamic_call(instance C.gd_instance_id, function C.gd_fun
 //export go_gd_on_binding_created
 func go_gd_on_binding_created(object C.gd_object) C.gd_binding_id {
 	threadcheck.Mark()
-	if onBindingCreated == nil {
+	if extension == nil {
 		return 0
 	}
-	binding := onBindingCreated(goObject(object))
+	binding := extension.BindingCreated(goObject(object))
 	if binding == nil {
 		return 0
 	}
@@ -520,8 +520,8 @@ func go_gd_on_script_get_language(instance C.gd_instance_id) C.gd_object {
 //export go_gd_on_editor_classes_used
 func go_gd_on_editor_classes_used(classes *C.gd_packed_array) {
 	threadcheck.Mark()
-	for _, fn := range onEditorClassesUsed {
-		fn((*PackedArray[String])(unsafe.Pointer(classes)))
+	if extension != nil {
+		extension.EditorClassesUsed((*PackedArray[String])(unsafe.Pointer(classes)))
 	}
 }
 

@@ -29,40 +29,40 @@ func wireVariants(count int64, args uint64) Variants {
 
 //go:wasmexport gd_on_engine_init
 func wire_on_engine_init(level uint32) {
-	for _, fn := range onEngineInit {
-		fn(InitializationLevel(level))
+	if extension != nil {
+		extension.EngineInit(InitializationLevel(level))
 	}
 	drain()
 }
 
 //go:wasmexport gd_on_engine_exit
 func wire_on_engine_exit(level uint32) {
-	for _, fn := range onEngineExit {
-		fn(InitializationLevel(level))
+	if extension != nil {
+		extension.EngineExit(InitializationLevel(level))
 	}
 	drain()
 }
 
 //go:wasmexport gd_on_first_frame
 func wire_on_first_frame() {
-	for _, fn := range onFirstFrame {
-		fn()
+	if extension != nil {
+		extension.FirstFrame()
 	}
 	drain()
 }
 
 //go:wasmexport gd_on_every_frame
 func wire_on_every_frame() {
-	for _, fn := range onEveryFrame {
-		fn()
+	if extension != nil {
+		extension.EveryFrame()
 	}
 	drain()
 }
 
 //go:wasmexport gd_on_final_frame
 func wire_on_final_frame() {
-	for _, fn := range onFinalFrame {
-		fn()
+	if extension != nil {
+		extension.FinalFrame()
 	}
 	drain()
 }
