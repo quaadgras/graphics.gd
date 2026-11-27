@@ -1460,31 +1460,32 @@ func EditorAddPlugin(class Class) { gd_editor_add_plugin(StringName(class).raw) 
 // EditorRemovePlugin removes it again.
 func EditorRemovePlugin(class Class) { gd_editor_remove_plugin(StringName(class).raw) }
 
-// Shortcuts.
+// What is about one class each is exported from that class's package
+// (graphics.gd/classdb/FileAccess and so on), whose extra.go links to the
+// function here. Each takes an object as the engine's address for it.
 
-// FileWrite writes buf to a FileAccess.
-func FileWrite(file Object, buf []byte) { gd_file_access_write(file.raw, buf) }
-
-// FileRead reads up to len(buf) bytes from a FileAccess and returns how
-// many it read.
-func FileRead(file Object, buf []byte) int { return int(gd_file_access_read(file.raw, buf)) }
-
-// ImageByte returns the byte at offset of an Image's pixels.
-func ImageByte(image Object, offset int) byte { return gd_image_byte(image.raw, int64(offset)) }
-
-// ImagePointer returns the address of an Image's pixels, for reading.
-func ImagePointer(image Object) PointerTo[byte] { return PointerTo[byte](gd_image_data(image.raw)) }
-
-// ImageEdit returns the address of an Image's pixels, for writing.
-func ImageEdit(image Object) MutablePointerTo[byte] {
-	return MutablePointerTo[byte](gd_image_edit(image.raw))
+func fileAccessWrite(file uintptr, buf []byte) { gd_file_access_write(word(file), buf) }
+func fileAccessRead(file uintptr, buf []byte) int {
+	return int(gd_file_access_read(word(file), buf))
 }
-
-// XMLParserLoad opens size bytes of XML in an XMLParser and returns the
-// engine's Error code. The parser reads from buf as it goes: the memory
-// must stay valid, and where it is, for as long as the parser is in use.
-func XMLParserLoad(parser Object, buf unsafe.Pointer, size int) int {
-	return int(gd_xml_parser_load(parser.raw, buf, size))
+func imageByte(image uintptr, offset int) byte { return gd_image_byte(word(image), int64(offset)) }
+func imageData(image uintptr) uintptr          { return uintptr(gd_image_data(word(image))) }
+func imageEdit(image uintptr) uintptr          { return uintptr(gd_image_edit(word(image))) }
+func xmlParserLoad(parser uintptr, buf unsafe.Pointer, size int) int {
+	return int(gd_xml_parser_load(word(parser), buf, size))
+}
+func workerThreadPoolAddTask(pool uintptr, fn func(), highPriority bool, description uintptr) {
+	t := &task{single: fn}
+	t.left.Store(1)
+	gd_worker_thread_pool_add_task(word(pool), tasks.New(t), highPriority, word(description))
+}
+func workerThreadPoolAddGroupTask(pool uintptr, fn func(index int), elements, threads int, highPriority bool, description uintptr) {
+	if elements <= 0 {
+		return
+	}
+	t := &task{group: fn}
+	t.left.Store(int32(elements))
+	gd_worker_thread_pool_add_group_task(word(pool), tasks.New(t), int32(elements), int32(threads), highPriority, word(description))
 }
 
 // task is a function queued on a worker thread pool, and how many more
@@ -1493,25 +1494,6 @@ type task struct {
 	single func()
 	group  func(index int)
 	left   atomic.Int32
-}
-
-// AddTask queues fn to run on one of a WorkerThreadPool's threads.
-func AddTask(pool Object, fn func(), highPriority bool, description String) {
-	t := &task{single: fn}
-	t.left.Store(1)
-	gd_worker_thread_pool_add_task(pool.raw, tasks.New(t), highPriority, description.raw)
-}
-
-// AddGroupTask queues fn to run once for each index below elements, spread
-// over at most threads of a WorkerThreadPool's threads (-1 for as many as
-// it has).
-func AddGroupTask(pool Object, fn func(index int), elements, threads int, highPriority bool, description String) {
-	if elements <= 0 {
-		return
-	}
-	t := &task{group: fn}
-	t.left.Store(int32(elements))
-	gd_worker_thread_pool_add_group_task(pool.raw, tasks.New(t), int32(elements), int32(threads), highPriority, description.raw)
 }
 
 // Extension classes, with the extension's own ids.
