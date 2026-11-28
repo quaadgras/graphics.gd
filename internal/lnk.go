@@ -87,7 +87,7 @@ func linkBuiltin() {
 				panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 			}
 			vtype, _ := variantTypeFromName(class.Name)
-			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.DynamicMethodOf(variant.Type(vtype), gdcast.StringName(pointers.Get(methodName)), hash))
+			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.TypeFrom(variant.Type(vtype)).DynamicMethod(gdcast.StringName(pointers.Get(methodName)), hash))
 		}
 	}
 }
@@ -132,7 +132,7 @@ func linkTypesetCreation() {
 		vtype, _ := variantTypeFromName(field.Name)
 		for i := 0; i < field.Type.Len(); i++ {
 			value := reflect.NewAt(field.Type.Elem(), unsafe.Add(rvalue.Addr().UnsafePointer(), field.Offset+uintptr(i)*esize))
-			*(value.Interface().(*gdextension.FunctionID)) = gdcast.To[gdextension.FunctionID](gdunsafe.DynamicConstructorOf(variant.Type(vtype), i))
+			*(value.Interface().(*gdextension.FunctionID)) = gdcast.To[gdextension.FunctionID](gdunsafe.TypeFrom(variant.Type(vtype)).DynamicConstructor(i))
 		}
 	}
 }

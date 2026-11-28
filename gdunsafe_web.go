@@ -362,7 +362,7 @@ func gd_type_name(vtype uint32) word {
 	return word(gdextension.Host.Builtin.Types.Name(xType(vtype))[0])
 }
 func gd_type_find(name word) uint32 {
-	missing("TypeFind")
+	missing("TypeByName")
 	return 0
 }
 func gd_type_convertible(from, to uint32, strict bool) bool {

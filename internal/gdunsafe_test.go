@@ -93,15 +93,15 @@ func TestUnsafe(t *testing.T) {
 		}
 		cp.Free()
 
-		if got := text(gdunsafe.TypeName(variant.TypeVector2)); got != "Vector2" {
+		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("TypeName %q", got)
 		}
 		name := gdunsafe.UTF8.String("Vector2")
-		if gdunsafe.TypeFind(name) != variant.TypeVector2 {
+		if gdunsafe.TypeByName(name).Variant() != variant.TypeVector2 {
 			t.Fatal("TypeFind")
 		}
 		gdunsafe.Free(name)
-		one := gdunsafe.Constant(variant.TypeVector2, intern("ONE"))
+		one := gdunsafe.TypeFrom(variant.TypeVector2).Constant(intern("ONE"))
 		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)
 		}
@@ -138,7 +138,7 @@ func TestUnsafe(t *testing.T) {
 	})
 
 	t.Run("Collections", func(t *testing.T) {
-		av, err := gdunsafe.Construct(variant.TypeArray)
+		av, err := gdunsafe.TypeFrom(variant.TypeArray).Construct()
 		if err.Failed() {
 			t.Fatal(err)
 		}
@@ -153,7 +153,7 @@ func TestUnsafe(t *testing.T) {
 		gdunsafe.Free(array)
 		av.Free()
 
-		dv, _ := gdunsafe.Construct(variant.TypeDictionary)
+		dv, _ := gdunsafe.TypeFrom(variant.TypeDictionary).Construct()
 		dict := dv.To[gdunsafe.Dictionary]()
 		key := gdunsafe.VariantFrom(int64(1))
 		dict.Insert(key, gdunsafe.VariantFrom(int64(2)))
@@ -166,7 +166,7 @@ func TestUnsafe(t *testing.T) {
 		gdunsafe.Free(dict)
 		dv.Free()
 
-		pv, _ := gdunsafe.Construct(variant.TypePackedInt32Array)
+		pv, _ := gdunsafe.TypeFrom(variant.TypePackedInt32Array).Construct()
 		pv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(5)))
 		pv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(6)))
 		packed := pv.To[gdunsafe.PackedArray[int32]]()

@@ -13,8 +13,6 @@ import "C"
 import (
 	"unsafe"
 
-	gdunsafe "graphics.gd"
-
 	"graphics.gd/internal/fastcb"
 	"graphics.gd/internal/pclntab"
 )
@@ -28,7 +26,7 @@ type iterArgs struct {
 }
 
 // StickyFastPathArmed reports whether the sticky fast path is armed.
-func StickyFastPathArmed() bool { return gdunsafe.VirtualEntry() != nil }
+func StickyFastPathArmed() bool { return virtualEntry() != nil }
 
 // SetFrameActiveForTest toggles the frame-active gate. Test-only: lets a test
 // exercise the fast-path dispatch for a NON-allocating virtual without driving

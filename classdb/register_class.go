@@ -566,7 +566,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			if docs, ok := docs[member.Name]; ok {
 				member.Description = extractDoc(docs)
 			}
-			typeName := gdunsafe.TypeName(ptype.Info().Type)
+			typeName := gdunsafe.TypeFrom(ptype.Info().Type).Name()
 			member.Type = gdunsafe.UTF8.Text(typeName)
 			gdunsafe.Free(typeName)
 			if !exists {

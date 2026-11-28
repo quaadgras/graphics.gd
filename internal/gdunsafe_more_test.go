@@ -198,7 +198,7 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("VariantContainers", func(t *testing.T) {
-		array, err := gdunsafe.Construct(variant.TypeArray)
+		array, err := gdunsafe.TypeFrom(variant.TypeArray).Construct()
 		if err.Failed() {
 			t.Fatal(err)
 		}
@@ -232,7 +232,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("an integer has a field")
 		}
 
-		dict, _ := gdunsafe.Construct(variant.TypeDictionary)
+		dict, _ := gdunsafe.TypeFrom(variant.TypeDictionary).Construct()
 		defer dict.Free()
 		key := gdunsafe.VariantFrom(int64(7))
 		if !dict.Set(key, gdunsafe.VariantFrom(int64(49))) {
@@ -256,9 +256,26 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		gdunsafe.Free(typed)
 
+		// A type has its shape, and one for objects has their class.
+		if got := gdunsafe.TypeFor[Vector2.XY](); got.Variant() != variant.TypeVector2 || got.Shape() != gdunsafe.ShapeVector2 {
+			t.Fatalf("TypeFor[Vector2.XY]: %v, shape %v", got.Variant(), got.Shape())
+		}
+		nodes := gdunsafe.Class(intern("Node")).Type()
+		if nodes.Variant() != variant.TypeObject || nodes.Shape() != gdunsafe.ShapeObject || nodes.Class() != gdunsafe.Class(intern("Node")) {
+			t.Fatal("the type of a class is not that of its objects")
+		}
+		na := gdunsafe.ConstructorOf[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
+		na.SetType(nodes)
+		nv := gdunsafe.VariantFrom(na)
+		gdunsafe.Free(na)
+		if got, _ := nv.Call(intern("get_typed_class_name")); text(got.To[gdunsafe.String]()) != "Node" {
+			t.Fatal("the array is not typed by class")
+		}
+		nv.Free()
+
 		// An array can be told its type while there is one reference to it.
 		ta := gdunsafe.ConstructorOf[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
-		ta.SetTyped(variant.TypeInt, intern(""), gdunsafe.Nil())
+		ta.SetType(gdunsafe.TypeFor[int64]())
 		tv := gdunsafe.VariantFrom(ta)
 		defer tv.Free()
 		if is, err := tv.Call(intern("is_typed")); err.Failed() || !is.Bool() {
@@ -280,36 +297,36 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("Types", func(t *testing.T) {
-		if got := text(gdunsafe.TypeName(variant.TypeVector2)); got != "Vector2" {
+		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("name of Vector2: %q", got)
 		}
 		vector2 := gdunsafe.UTF8.String("Vector2")
 		defer gdunsafe.Free(vector2)
-		if got := gdunsafe.TypeFind(vector2); got != variant.TypeVector2 {
+		if got := gdunsafe.TypeByName(vector2).Variant(); got != variant.TypeVector2 {
 			t.Fatalf("Vector2 by name: %v", got)
 		}
-		if !gdunsafe.Convertible(variant.TypeInt, variant.TypeFloat, false) {
+		if !gdunsafe.TypeFrom(variant.TypeInt).ConvertibleTo(gdunsafe.TypeFrom(variant.TypeFloat), false) {
 			t.Fatal("an integer does not convert to a float")
 		}
-		if gdunsafe.Convertible(variant.TypeDictionary, variant.TypeVector2, false) {
+		if gdunsafe.TypeFrom(variant.TypeDictionary).ConvertibleTo(gdunsafe.TypeFrom(variant.TypeVector2), false) {
 			t.Fatal("a dictionary converts to a vector")
 		}
-		if !gdunsafe.HasMember(variant.TypeVector2, intern("x")) || gdunsafe.HasMember(variant.TypeVector2, intern("w")) {
+		if !gdunsafe.TypeFrom(variant.TypeVector2).HasMember(intern("x")) || gdunsafe.TypeFrom(variant.TypeVector2).HasMember(intern("w")) {
 			t.Fatal("HasMember")
 		}
-		one := gdunsafe.Constant(variant.TypeVector2, intern("ONE"))
+		one := gdunsafe.TypeFrom(variant.TypeVector2).Constant(intern("ONE"))
 		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)
 		}
-		right, err := gdunsafe.CallStatic(variant.TypeVector2, intern("from_angle"), gdunsafe.VariantFrom(float64(0)))
+		right, err := gdunsafe.TypeFrom(variant.TypeVector2).Call(intern("from_angle"), gdunsafe.VariantFrom(float64(0)))
 		if err.Failed() || right.To[Vector2.XY]() != (Vector2.XY{X: 1, Y: 0}) {
 			t.Fatalf("Vector2.from_angle(0): %v", err)
 		}
-		made, err := gdunsafe.Construct(variant.TypeVector2, gdunsafe.VariantFrom(float64(5)), gdunsafe.VariantFrom(float64(6)))
+		made, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.VariantFrom(float64(5)), gdunsafe.VariantFrom(float64(6)))
 		if err.Failed() || made.To[Vector2.XY]() != (Vector2.XY{X: 5, Y: 6}) {
 			t.Fatalf("Vector2(5, 6): %v", err)
 		}
-		if _, err := gdunsafe.Construct(variant.TypeVector2, gdunsafe.VariantFrom(int64(1))); !err.Failed() {
+		if _, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.VariantFrom(int64(1))); !err.Failed() {
 			t.Fatal("Vector2(1) was constructed")
 		}
 		sum, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.VariantFrom(int64(2)), gdunsafe.VariantFrom(float64(0.5)))
@@ -329,14 +346,14 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("Vector2(3, 4) = %v", got)
 		}
 		var made Vector2.XY
-		gdunsafe.DynamicConstructorOf(variant.TypeVector2, 3).Call(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
+		gdunsafe.TypeFrom(variant.TypeVector2).DynamicConstructor(3).Call(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
 		if made != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) by its type = %v", made)
 		}
 		// String.length() takes nothing and returns an integer.
 		s := gdunsafe.UTF8.String("four")
 		var length int64
-		gdunsafe.DynamicMethodOf(variant.TypeString, intern("length"), 3173160232).Call(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
+		gdunsafe.TypeFrom(variant.TypeString).DynamicMethod(intern("length"), 3173160232).Call(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
 		gdunsafe.Free(s)
 		if length != 4 {
 			t.Fatalf("length of \"four\" = %d", length)

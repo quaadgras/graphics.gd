@@ -64,7 +64,7 @@ func init() {
 	// The notifications sent every frame are dropped before they reach Go
 	// until classdb registers a class that listens for notifications, which
 	// can happen before this runs.
-	notifyfilter.Disable = func() { SetFrameNotifications(true) }
+	notifyfilter.Disable = func() { setFrameNotifications(true) }
 	if notifyfilter.Wanted() {
 		notifyfilter.Disable()
 	}
@@ -1126,25 +1126,28 @@ func gd_object_set_instance_id(object, class_name, instance uintptr) {
 	C.gdu_object_set_instance_id(cObject(object), cName(class_name), C.gd_instance_id(instance))
 }
 
-// StockVirtualEntry returns the address of the C function that delivers a
-// virtual call to the extension the stock way: what a faster entry (see
-// [SetVirtualEntry]) calls when it cannot be used.
-func StockVirtualEntry() unsafe.Pointer { return C.gdu_stock_virtual_entry() }
+// The following are for this module's own way into Go for a virtual call,
+// which graphics.gd/internal links to.
 
-// SetVirtualEntry has the engine's virtual calls made through the C
+// stockVirtualEntry returns the address of the C function that delivers a
+// virtual call to the extension the stock way: what a faster entry (see
+// setVirtualEntry) calls when it cannot be used.
+func stockVirtualEntry() unsafe.Pointer { return C.gdu_stock_virtual_entry() }
+
+// setVirtualEntry has the engine's virtual calls made through the C
 // function at entry, which has the signature of the GDExtension interface's
 // call_virtual_with_data: a way into Go that costs less than a callback
 // through cgo. nil restores the stock way.
-func SetVirtualEntry(entry unsafe.Pointer) { C.gdu_set_virtual_entry(entry) }
+func setVirtualEntry(entry unsafe.Pointer) { C.gdu_set_virtual_entry(entry) }
 
-// SetFrameNotifications has the engine deliver the notifications it sends
+// setFrameNotifications has the engine deliver the notifications it sends
 // every processing node on every frame (the process and physics-process
 // ticks), which are otherwise dropped before they reach Go: nearly all of
 // them would find nothing listening.
-func SetFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(wanted)) }
+func setFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(wanted)) }
 
-// VirtualEntry returns what [SetVirtualEntry] was last given.
-func VirtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
+// virtualEntry returns what setVirtualEntry was last given.
+func virtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
 
 // CallCallable calls the method on a [Callable] with one [Array] for its
 // arguments, which is the shape of Callable.callv, and returns the result.

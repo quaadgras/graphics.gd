@@ -581,6 +581,14 @@ var typeInfos = map[reflect.Type]typeInfo{
 	reflect.TypeFor[PackedArray[Vector4.XYZW]](): {variant.TypePackedVector4Array, ShapePackedArray},
 }
 
+// shapes has the shape of each variant type.
+var shapes = func() (shapes [variant.TypePackedVector4Array + 1]Shape) {
+	for _, info := range typeInfos {
+		shapes[info.vtype] = info.shape
+	}
+	return shapes
+}()
+
 func typeOf(rtype reflect.Type) variant.Type {
 	info, ok := typeInfos[rtype]
 	if !ok {
@@ -921,46 +929,89 @@ func (iter Iterator) Free() { gd_variant_free(Variant(iter)) }
 
 // Variant types.
 
-// TypeName returns the name of a variant type, such as "Vector2".
-func TypeName(vtype variant.Type) String { return String{raw: gd_type_name(uint32(vtype))} }
+// Type is a type that the engine's values have: one of the variant types,
+// and for objects the class and the script that narrow it, if any. The
+// zero Type is nil's.
+type Type struct {
+	vtype  variant.Type
+	class  Class
+	script Variant
+}
+
+// TypeFrom returns a variant type as a [Type].
+func TypeFrom(vtype variant.Type) Type { return Type{vtype: vtype} }
+
+// TypeFor returns the [Type] of T.
+func TypeFor[T Any]() Type { return Type{vtype: TypeOf[T]()} }
+
+// TypeByName returns the variant type of that name, such as "Vector2":
+// nil's if there is none.
+func TypeByName(name String) Type { return Type{vtype: variant.Type(gd_type_find(name.raw))} }
+
+// Type returns the type of the objects of the class.
+func (class Class) Type() Type { return Type{vtype: variant.TypeObject, class: class} }
+
+// ClassWithScript returns the type of the objects of the class that have
+// the script, which is a variant holding the Script object. The Type
+// borrows both: they must outlive it.
+func ClassWithScript(class Class, script Variant) Type {
+	return Type{vtype: variant.TypeObject, class: class, script: script}
+}
+
+// Variant returns the variant type.
+func (t Type) Variant() variant.Type { return t.vtype }
+
+// Class returns the class that objects of the type have, empty for any.
+func (t Type) Class() Class { return t.class }
+
+// Script returns the script that objects of the type have, nil for any.
+func (t Type) Script() Variant { return t.script }
+
+// Shape returns how a value of the type is packed for a call.
+func (t Type) Shape() Shape {
+	if int(t.vtype) >= len(shapes) {
+		return 0
+	}
+	return shapes[t.vtype]
+}
+
+// Name returns the name of the variant type, such as "Vector2".
+func (t Type) Name() String { return String{raw: gd_type_name(uint32(t.vtype))} }
 
 func init() {
 	gdextension.VariantTypeName = func(vtype gdextension.VariantType) string {
-		name := TypeName(variant.Type(vtype))
+		name := TypeFrom(variant.Type(vtype)).Name()
 		defer Free(name)
 		return UTF8.Text(name)
 	}
 }
 
-// TypeFind returns the variant type of that name, nil's if there is none.
-func TypeFind(name String) variant.Type { return variant.Type(gd_type_find(name.raw)) }
-
-// Convertible reports whether a value of one type converts to another.
+// ConvertibleTo reports whether a value of the type converts to another.
 // With strict, only conversions that lose nothing count.
-func Convertible(from, to variant.Type, strict bool) bool {
-	return gd_type_convertible(uint32(from), uint32(to), strict)
+func (t Type) ConvertibleTo(to Type, strict bool) bool {
+	return gd_type_convertible(uint32(t.vtype), uint32(to.vtype), strict)
 }
 
 // HasMember reports whether the type has a member of that name.
-func HasMember(vtype variant.Type, member StringName) bool {
-	return gd_type_has_member(uint32(vtype), member.raw)
+func (t Type) HasMember(member StringName) bool {
+	return gd_type_has_member(uint32(t.vtype), member.raw)
 }
 
 // Constant returns a constant of the type, such as Vector2.ZERO.
-func Constant(vtype variant.Type, name StringName) (result Variant) {
-	gd_type_constant(uint32(vtype), name.raw, &result)
+func (t Type) Constant(name StringName) (result Variant) {
+	gd_type_constant(uint32(t.vtype), name.raw, &result)
 	return result
 }
 
 // Construct constructs a value of the type from variant arguments.
-func Construct(vtype variant.Type, args ...Variant) (result Variant, err Error) {
-	gd_type_construct(uint32(vtype), args, &result, &err)
+func (t Type) Construct(args ...Variant) (result Variant, err Error) {
+	gd_type_construct(uint32(t.vtype), args, &result, &err)
 	return result, err
 }
 
-// CallStatic calls a static method of the type by name.
-func CallStatic(vtype variant.Type, method StringName, args ...Variant) (result Variant, err Error) {
-	gd_type_call(uint32(vtype), method.raw, args, &result, &err)
+// Call calls a static method of the type by name.
+func (t Type) Call(method StringName, args ...Variant) (result Variant, err Error) {
+	gd_type_call(uint32(t.vtype), method.raw, args, &result, &err)
 	return result, err
 }
 
@@ -1139,10 +1190,9 @@ func (array Array) SetIndex(index int, value Variant) { gd_array_set(array.raw, 
 // reference it held.
 func (array *Array) Ref(from Array) { gd_array_ref(&array.raw, from.raw) }
 
-// SetTyped restricts an empty array to elements of one type. For objects,
-// class and script (nil for none) narrow it further.
-func (array Array) SetTyped(vtype variant.Type, class StringName, script Variant) {
-	gd_array_set_typed(array.raw, uint32(vtype), class.raw, script)
+// SetType restricts an empty array to elements of one type.
+func (array Array) SetType(t Type) {
+	gd_array_set_typed(array.raw, uint32(t.vtype), StringName(t.class).raw, t.script)
 }
 
 // Lookup returns a new reference to the value under key.
@@ -1155,10 +1205,11 @@ func (dict Dictionary) Lookup(key Variant) (result Variant, ok bool) {
 // to both.
 func (dict Dictionary) Insert(key, value Variant) { gd_dictionary_set(dict.raw, key, value) }
 
-// SetTyped restricts an empty dictionary to keys and values of one type
-// each, as [Array.SetTyped] does for an array's elements.
-func (dict Dictionary) SetTyped(keyType variant.Type, keyClass StringName, keyScript Variant, valueType variant.Type, valueClass StringName, valueScript Variant) {
-	gd_dictionary_set_typed(dict.raw, uint32(keyType), keyClass.raw, keyScript, uint32(valueType), valueClass.raw, valueScript)
+// SetType restricts an empty dictionary to keys and values of one type
+// each, as [Array.SetType] does for an array's elements.
+func (dict Dictionary) SetType(key, value Type) {
+	gd_dictionary_set_typed(dict.raw, uint32(key.vtype), StringName(key.class).raw, key.script,
+		uint32(value.vtype), StringName(value.class).raw, value.script)
 }
 
 // Pointer returns the address of the element at index: the elements from
@@ -1625,10 +1676,10 @@ type DynamicConstructor struct {
 	raw word
 }
 
-// DynamicConstructorOf returns the nth constructor of the type, in the
+// DynamicConstructor returns the nth constructor of the type, in the
 // order of the engine's API description.
-func DynamicConstructorOf(vtype variant.Type, n int) DynamicConstructor {
-	return DynamicConstructor{raw: gd_builtin_constructor_find(uint32(vtype), int64(n))}
+func (t Type) DynamicConstructor(n int) DynamicConstructor {
+	return DynamicConstructor{raw: gd_builtin_constructor_find(uint32(t.vtype), int64(n))}
 }
 
 // Call constructs a value where result points from the arguments at args,
@@ -1643,10 +1694,10 @@ type DynamicMethod struct {
 	raw word
 }
 
-// DynamicMethodOf returns a method of the type. The hash is the one the
+// DynamicMethod returns a method of the type. The hash is the one the
 // engine's API description gives for it.
-func DynamicMethodOf(vtype variant.Type, method StringName, hash int64) DynamicMethod {
-	return DynamicMethod{raw: gd_builtin_method_find(uint32(vtype), method.raw, hash)}
+func (t Type) DynamicMethod(method StringName, hash int64) DynamicMethod {
+	return DynamicMethod{raw: gd_builtin_method_find(uint32(t.vtype), method.raw, hash)}
 }
 
 // Call calls the method on the value at self, which it may modify in

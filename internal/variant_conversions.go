@@ -463,7 +463,7 @@ func newArray(val reflect.Value) Array {
 		panic("gd.Variant: unsupported array element type " + val.Type().Elem().String())
 	}
 	var array = NewArray()
-	gdcast.Array(pointers.Get(array)).SetTyped(variant.Type(vtype), gdunsafe.StringName{}, gdunsafe.Variant{})
+	gdcast.Array(pointers.Get(array)).SetType(gdunsafe.TypeFrom(variant.Type(vtype)))
 	array.Resize(Int(val.Len()))
 	for i := 0; i < val.Len(); i++ {
 		array.SetIndex(Int(i), NewVariant(val.Index(i).Interface()))
