@@ -23,6 +23,7 @@ import (
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
 
+	"graphics.gd/classdb/Editor"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/MainLoop"
 	"graphics.gd/classdb/Node"
@@ -360,7 +361,7 @@ func Register[T Class](exports ...any) {
 		}
 		if Engine.IsEditorHint() {
 			if isEditorPlugin(super) {
-				gdunsafe.EditorAddPlugin(gdcast.Class(pointers.Get(className)))
+				Editor.AddPlugin(className.String())
 			}
 		}
 		if embedded_name == "Singleton" {
@@ -614,7 +615,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 	gd.NewCallable(func() {
 		if Engine.IsEditorHint() {
 			docs, _ := xml.Marshal(class)
-			gdunsafe.EditorAddDocumentation(string(docs))
+			Editor.AddDocumentation(string(docs))
 		}
 	}).CallDeferred()
 }

@@ -757,8 +757,19 @@ func (s *String) AppendRune(r rune) { s.raw = gd_string_append_rune(s.raw, r) }
 
 // Variants.
 
+// Freeable is the types whose values hold something of the engine's, which
+// is released with [Free]. The others are plain values, with nothing to
+// release, and an [Object] is freed as its class has it (see
+// [Object.Free]).
+type Freeable interface {
+	String | StringName | NodePath | Callable | Signal | Dictionary | Array |
+		PackedArray[byte] | PackedArray[int32] | PackedArray[int64] | PackedArray[float32] |
+		PackedArray[float64] | PackedArray[String] | PackedArray[Vector2.XY] |
+		PackedArray[Vector3.XYZ] | PackedArray[Color.RGBA] | PackedArray[Vector4.XYZW]
+}
+
 // Free releases a value of type T that the caller owns.
-func Free[T Any](value T) {
+func Free[T Freeable](value T) {
 	gd_builtin_free(uint32(TypeOf[T]()), unsafe.Pointer(&value))
 }
 
@@ -951,10 +962,10 @@ func TypeByName(name String) Type { return Type{vtype: variant.Type(gd_type_find
 // Type returns the type of the objects of the class.
 func (class Class) Type() Type { return Type{vtype: variant.TypeObject, class: class} }
 
-// ClassWithScript returns the type of the objects of the class that have
-// the script, which is a variant holding the Script object. The Type
-// borrows both: they must outlive it.
-func ClassWithScript(class Class, script Variant) Type {
+// TypeObject returns the type of the objects of the class (empty for any)
+// that have the script, which is a variant holding the Script object (nil
+// for any). The Type borrows both: they must outlive it.
+func TypeObject(class Class, script Variant) Type {
 	return Type{vtype: variant.TypeObject, class: class, script: script}
 }
 
@@ -1492,15 +1503,18 @@ func (obj Object) CallScriptMethod(method StringName, args ...Variant) (result V
 
 // Editor.
 
-// EditorAddDocumentation loads class documentation: the XML that the
-// engine's --doctool writes, in UTF-8.
-func EditorAddDocumentation(xml string) { gd_editor_add_documentation(xml) }
+// These are exported from graphics.gd/classdb/Editor, whose extra.go links
+// to them.
 
-// EditorAddPlugin adds the named EditorPlugin class to the editor.
-func EditorAddPlugin(class Class) { gd_editor_add_plugin(StringName(class).raw) }
+// editorAddDocumentation loads class documentation: the XML that the
+// editor's --doctool writes.
+func editorAddDocumentation(xml string) { gd_editor_add_documentation(xml) }
 
-// EditorRemovePlugin removes it again.
-func EditorRemovePlugin(class Class) { gd_editor_remove_plugin(StringName(class).raw) }
+// editorAddPlugin adds the named EditorPlugin class to the editor.
+func editorAddPlugin(class Class) { gd_editor_add_plugin(StringName(class).raw) }
+
+// editorRemovePlugin removes it again.
+func editorRemovePlugin(class Class) { gd_editor_remove_plugin(StringName(class).raw) }
 
 // What is about one class each is exported from that class's package
 // (graphics.gd/classdb/FileAccess and so on), whose extra.go links to the
