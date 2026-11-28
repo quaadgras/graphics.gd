@@ -1157,16 +1157,16 @@ func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
 	return *(*Variant)(unsafe.Pointer(&r))
 }
 
-// ShapedCall calls a method of obj with the arguments at args, packed as
-// shape says, and returns its result, which the caller knows to be a T: use
-// struct{} for a method with no result. It is [Object.ShapedCall] for a
-// result whose type is known where the call is written, which costs less:
-// nothing about the result is worked out as the program runs.
+// ShapedCall calls a method with the arguments at args, packed as shape
+// says, and returns its result, which the caller knows to be a T: use
+// struct{} for a method with no result.
 //
-// The rules of [Object.ShapedCall] apply: a call with no result may be held
-// back, and a goroutine that is on neither the main thread nor one of the
-// engine's has the main thread make the call.
-func ShapedCall[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+// A call with no result may be held back and delivered later, in order,
+// with others like it: before the next call that is not, when the engine
+// next returns from a callback, or at the end of the frame. From a
+// goroutine that is on neither the main thread nor one of the engine's, the
+// call is handed to the main thread, and one with a result waits for it.
+func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
 	var result T
 	if unsafe.Sizeof(result) == 0 {
 		if threadcheck.Main() {
@@ -1209,10 +1209,10 @@ func ShapedCall[T Returnable](obj Object, method Method, shape Shape, args unsaf
 	return crossingCall[T](obj.raw, method.raw, shape, args)
 }
 
-// ShapedCallNow is [ShapedCall] on the calling thread and at once, whatever
+// ShapedCallNow is [Object.ShapedCall] on the calling thread and at once, whatever
 // thread that is and whatever calls are being held back: for the methods
 // the engine itself guards against concurrent use.
-func ShapedCallNow[T Returnable](obj Object, method Method, shape Shape, args unsafe.Pointer) T {
+func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
 	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
 		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
 			return residentCall[T](obj.raw, method.raw, shape, n, args)

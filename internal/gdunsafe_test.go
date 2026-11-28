@@ -207,8 +207,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatal("no Node.get_child_count")
 		}
 		var args struct{ internal bool }
-		var children int64 = -1
-		obj.ShapedCall(count, gdunsafe.ShapeInt.With(gdunsafe.ShapeBool), unsafe.Pointer(&args), unsafe.Pointer(&children))
+		children := obj.ShapedCall[int64](count, gdunsafe.ShapeInt.With(gdunsafe.ShapeBool), unsafe.Pointer(&args))
 		if children != 0 {
 			t.Fatalf("children = %d", children)
 		}

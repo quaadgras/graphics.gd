@@ -382,7 +382,7 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		internal := struct{ internal bool }{}
 		countShape := gdunsafe.ShapeInt.With(gdunsafe.ShapeBool)
-		if got := gdunsafe.ShapedCall[int64](parent, count, countShape, unsafe.Pointer(&internal)); got != 0 {
+		if got := parent.ShapedCall[int64](count, countShape, unsafe.Pointer(&internal)); got != 0 {
 			t.Fatalf("children before: %d", got)
 		}
 		// A call with no result may be held back: one with a result comes
@@ -393,17 +393,12 @@ func TestUnsafeMore(t *testing.T) {
 			mode     int64
 		}{node: child}
 		addShape := gdunsafe.Shape(0).With(gdunsafe.ShapeObject).With(gdunsafe.ShapeBool).With(gdunsafe.ShapeInt)
-		gdunsafe.ShapedCall[struct{}](parent, addChild, addShape, unsafe.Pointer(&add))
-		if got := gdunsafe.ShapedCall[int64](parent, count, countShape, unsafe.Pointer(&internal)); got != 1 {
+		parent.ShapedCall[struct{}](addChild, addShape, unsafe.Pointer(&add))
+		if got := parent.ShapedCall[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children after: %d", got)
 		}
-		if got := gdunsafe.ShapedCallNow[int64](parent, count, countShape, unsafe.Pointer(&internal)); got != 1 {
+		if got := parent.ShapedCallNow[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children, asked at once: %d", got)
-		}
-		var now int64
-		parent.ShapedCallNow(count, countShape, unsafe.Pointer(&internal), unsafe.Pointer(&now))
-		if now != 1 {
-			t.Fatalf("children, asked at once through a pointer: %d", now)
 		}
 		if _, err := parent.Call(count, gdunsafe.VariantFrom(false), gdunsafe.VariantFrom(false)); !err.Failed() {
 			t.Fatal("a call with too many arguments succeeded")

@@ -20,7 +20,7 @@ import (
 	"graphics.gd/variant/Vector4"
 )
 
-// Call calls a method of an engine class: see [gdunsafe.ShapedCall], which
+// Call calls a method of an engine class: see [gdunsafe.Object.ShapedCall], which
 // buffers the call or routes it to the right thread. T is one of this
 // module's own types (a handle, a value or an enumeration), and the call is
 // made with the type of gdunsafe's that the engine returns in as many bytes,
@@ -30,29 +30,29 @@ func Call[T any](object gdextension.Object, method gdextension.MethodForClass, s
 	obj, fn, shape, args := gdcast.Object(object), gdcast.Method(method), gdunsafe.Shape(sig), (*eface)(unsafe.Pointer(&arguments)).data
 	switch size := unsafe.Sizeof(result); {
 	case size == 0:
-		*(*struct{})(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[struct{}](obj, fn, shape, args)
+		*(*struct{})(unsafe.Pointer(&result)) = obj.ShapedCall[struct{}](fn, shape, args)
 	case size == 1:
-		*(*bool)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[bool](obj, fn, shape, args)
+		*(*bool)(unsafe.Pointer(&result)) = obj.ShapedCall[bool](fn, shape, args)
 	case size == 8:
-		*(*int64)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[int64](obj, fn, shape, args)
+		*(*int64)(unsafe.Pointer(&result)) = obj.ShapedCall[int64](fn, shape, args)
 	case size == unsafe.Sizeof(Vector2.XY{}):
-		*(*Vector2.XY)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Vector2.XY](obj, fn, shape, args)
+		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.ShapedCall[Vector2.XY](fn, shape, args)
 	case size == unsafe.Sizeof(Vector3.XYZ{}):
-		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Vector3.XYZ](obj, fn, shape, args)
+		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = obj.ShapedCall[Vector3.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Callable{}):
-		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[gdunsafe.Callable](obj, fn, shape, args)
+		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = obj.ShapedCall[gdunsafe.Callable](fn, shape, args)
 	case size == unsafe.Sizeof(Vector4.XYZW{}):
-		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Vector4.XYZW](obj, fn, shape, args)
+		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = obj.ShapedCall[Vector4.XYZW](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Variant{}):
-		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[gdunsafe.Variant](obj, fn, shape, args)
+		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = obj.ShapedCall[gdunsafe.Variant](fn, shape, args)
 	case size == unsafe.Sizeof(Transform2D.OriginXY{}):
-		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Transform2D.OriginXY](obj, fn, shape, args)
+		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = obj.ShapedCall[Transform2D.OriginXY](fn, shape, args)
 	case size == unsafe.Sizeof(Basis.XYZ{}):
-		*(*Basis.XYZ)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Basis.XYZ](obj, fn, shape, args)
+		*(*Basis.XYZ)(unsafe.Pointer(&result)) = obj.ShapedCall[Basis.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(Transform3D.BasisOrigin{}):
-		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Transform3D.BasisOrigin](obj, fn, shape, args)
+		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = obj.ShapedCall[Transform3D.BasisOrigin](fn, shape, args)
 	case size == unsafe.Sizeof(Projection.XYZW{}):
-		*(*Projection.XYZW)(unsafe.Pointer(&result)) = gdunsafe.ShapedCall[Projection.XYZW](obj, fn, shape, args)
+		*(*Projection.XYZW)(unsafe.Pointer(&result)) = obj.ShapedCall[Projection.XYZW](fn, shape, args)
 	default:
 		panic("noescape: the engine returns nothing of this size")
 	}
@@ -81,7 +81,7 @@ func CallThreadSafeIf[T any](safe *atomic.Bool, object gdextension.Object, metho
 	return Call[T](object, method, shape, args)
 }
 
-// shapedNow is gdunsafe.ShapedCallNow for a T that is one of this module's
+// shapedNow is gdunsafe.Object.ShapedCallNow for a T that is one of this module's
 // own types (a handle, a value or an enumeration): the call is made with the
 // type of gdunsafe's that the engine returns in as many bytes, which is what
 // the T is underneath. The size of a T is known where this is compiled, so
@@ -90,29 +90,29 @@ func CallThreadSafeIf[T any](safe *atomic.Bool, object gdextension.Object, metho
 func shapedNow[T any](obj gdunsafe.Object, fn gdunsafe.Method, shape gdunsafe.Shape, args unsafe.Pointer) (result T) {
 	switch size := unsafe.Sizeof(result); {
 	case size == 0:
-		*(*struct{})(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[struct{}](obj, fn, shape, args)
+		*(*struct{})(unsafe.Pointer(&result)) = obj.ShapedCallNow[struct{}](fn, shape, args)
 	case size == 1:
-		*(*bool)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[bool](obj, fn, shape, args)
+		*(*bool)(unsafe.Pointer(&result)) = obj.ShapedCallNow[bool](fn, shape, args)
 	case size == 8:
-		*(*int64)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[int64](obj, fn, shape, args)
+		*(*int64)(unsafe.Pointer(&result)) = obj.ShapedCallNow[int64](fn, shape, args)
 	case size == unsafe.Sizeof(Vector2.XY{}):
-		*(*Vector2.XY)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Vector2.XY](obj, fn, shape, args)
+		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Vector2.XY](fn, shape, args)
 	case size == unsafe.Sizeof(Vector3.XYZ{}):
-		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Vector3.XYZ](obj, fn, shape, args)
+		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Vector3.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Callable{}):
-		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[gdunsafe.Callable](obj, fn, shape, args)
+		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = obj.ShapedCallNow[gdunsafe.Callable](fn, shape, args)
 	case size == unsafe.Sizeof(Vector4.XYZW{}):
-		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Vector4.XYZW](obj, fn, shape, args)
+		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Vector4.XYZW](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Variant{}):
-		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[gdunsafe.Variant](obj, fn, shape, args)
+		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = obj.ShapedCallNow[gdunsafe.Variant](fn, shape, args)
 	case size == unsafe.Sizeof(Transform2D.OriginXY{}):
-		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Transform2D.OriginXY](obj, fn, shape, args)
+		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Transform2D.OriginXY](fn, shape, args)
 	case size == unsafe.Sizeof(Basis.XYZ{}):
-		*(*Basis.XYZ)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Basis.XYZ](obj, fn, shape, args)
+		*(*Basis.XYZ)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Basis.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(Transform3D.BasisOrigin{}):
-		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Transform3D.BasisOrigin](obj, fn, shape, args)
+		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Transform3D.BasisOrigin](fn, shape, args)
 	case size == unsafe.Sizeof(Projection.XYZW{}):
-		*(*Projection.XYZW)(unsafe.Pointer(&result)) = gdunsafe.ShapedCallNow[Projection.XYZW](obj, fn, shape, args)
+		*(*Projection.XYZW)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Projection.XYZW](fn, shape, args)
 	default:
 		panic("noescape: the engine returns nothing of this size")
 	}

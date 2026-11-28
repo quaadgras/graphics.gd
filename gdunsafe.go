@@ -1214,29 +1214,6 @@ func (obj Object) ID() ObjectID { return ObjectID(gd_object_id(obj.raw)) }
 // exists.
 func (id ObjectID) Object() Object { return Object{raw: gd_object_from_id(uint64(id))} }
 
-// ShapedCall calls a method with the arguments at args, packed as shape
-// says, and writes its result to result.
-//
-// A call with no result may be held back and delivered later, in order,
-// with others like it: before the next call that is not, when the engine
-// next returns from a callback, or at the end of the frame. From a
-// goroutine that is on neither the main thread nor one of the engine's, the
-// call is handed to the main thread, and one with a result waits for it.
-func (obj Object) ShapedCall(method Method, shape Shape, args, result unsafe.Pointer) {
-	if shape&0xF == 0 {
-		gd_method_send(method.raw, obj.raw, shape, args)
-		return
-	}
-	gd_method_call(method.raw, obj.raw, shape, args, result)
-}
-
-// ShapedCallNow is ShapedCall on the calling thread and at once, whatever
-// thread that is and whatever calls are being held back: for the methods
-// the engine itself guards against concurrent use.
-func (obj Object) ShapedCallNow(method Method, shape Shape, args, result unsafe.Pointer) {
-	gd_method_call_now(method.raw, obj.raw, shape, args, result)
-}
-
 // Call calls a method with variant arguments, which the engine checks and
 // converts.
 func (obj Object) Call(method Method, args ...Variant) (result Variant, err Error) {
