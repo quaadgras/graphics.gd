@@ -765,9 +765,16 @@ func VariantFromUnsafe(vtype variant.Type, value unsafe.Pointer) (v Variant) {
 	return v
 }
 
-// IntoUnsafe converts the variant to the given type and stores the value,
-// which the caller then owns, where result points.
-func (v Variant) IntoUnsafe(vtype variant.Type, result unsafe.Pointer) {
+// To converts the variant to T. The caller owns the result.
+func (v Variant) To[T Any]() (value T) {
+	gd_variant_into(uint32(TypeOf[T]()), v, unsafe.Pointer(&value))
+	return value
+}
+
+// ToUnsafe is [Variant.To] for a caller that only knows the type at run
+// time: the value, which the caller then owns, is stored where result
+// points.
+func (v Variant) ToUnsafe(vtype variant.Type, result unsafe.Pointer) {
 	gd_variant_into(uint32(vtype), v, result)
 }
 
@@ -782,12 +789,6 @@ func Nil() (v Variant) {
 func VariantFrom[T Any](value T) (v Variant) {
 	gd_variant_from(uint32(TypeOf[T]()), unsafe.Pointer(&value), &v)
 	return v
-}
-
-// VariantInto converts the variant to T. The caller owns the result.
-func VariantInto[T Any](v Variant) (value T) {
-	gd_variant_into(uint32(TypeOf[T]()), v, unsafe.Pointer(&value))
-	return value
 }
 
 // VariantData returns the address of the T inside a variant, for the types

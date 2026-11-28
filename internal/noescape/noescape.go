@@ -39,7 +39,7 @@ func variant_into_native_noescape(vtype gdextension.VariantType, variant gdexten
 
 //go:linkname variant_into_native graphics.gd/internal/noescape.variant_into_native_noescape
 func variant_into_native(vtype gdextension.VariantType, v gdextension.Variant, ptr unsafe.Pointer, size gdextension.Shape) {
-	gdunsafe.Variant(v).IntoUnsafe(variant.Type(vtype), ptr)
+	gdunsafe.Variant(v).ToUnsafe(variant.Type(vtype), ptr)
 }
 
 func Free[T gdextension.AnyVariant](vtype gdextension.VariantType, val *T) {

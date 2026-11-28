@@ -30,7 +30,7 @@ func TestUnsafeMore(t *testing.T) {
 		defer gdunsafe.Free(s)
 		return gdunsafe.UTF8.Text(s)
 	}
-	integer := func(v gdunsafe.Variant) int64 { return gdunsafe.VariantInto[int64](v) }
+	integer := func(v gdunsafe.Variant) int64 { return v.To[int64]() }
 
 	t.Run("Version", func(t *testing.T) {
 		want := gdunsafe.VersionMajor()<<16 | gdunsafe.VersionMinor()<<8 | gdunsafe.VersionPatch()
@@ -164,14 +164,14 @@ func TestUnsafeMore(t *testing.T) {
 		var raw float64 = 2.5
 		f := gdunsafe.VariantFromUnsafe(variant.TypeFloat, unsafe.Pointer(&raw))
 		var back float64
-		f.IntoUnsafe(variant.TypeFloat, unsafe.Pointer(&back))
+		f.ToUnsafe(variant.TypeFloat, unsafe.Pointer(&back))
 		if f.Type() != variant.TypeFloat || back != 2.5 {
 			t.Fatalf("unsafe round trip: %v %v", f.Type(), back)
 		}
 
 		v := gdunsafe.VariantFrom(Vector2.XY{X: 3, Y: 4})
 		x, ok := v.Field(intern("x"))
-		if !ok || gdunsafe.VariantInto[float64](x) != 3 {
+		if !ok || x.To[float64]() != 3 {
 			t.Fatal("Vector2.x")
 		}
 		if _, ok := v.Field(intern("no_such_field")); ok {
@@ -180,10 +180,10 @@ func TestUnsafeMore(t *testing.T) {
 		if !v.SetField(intern("y"), gdunsafe.VariantFrom(float64(8))) {
 			t.Fatal("SetField")
 		}
-		if got := gdunsafe.VariantInto[Vector2.XY](v); got != (Vector2.XY{X: 3, Y: 8}) {
+		if got := v.To[Vector2.XY](); got != (Vector2.XY{X: 3, Y: 8}) {
 			t.Fatalf("after SetField: %v", got)
 		}
-		if got, ok, out := v.Index(1); !ok || out || gdunsafe.VariantInto[float64](got) != 8 {
+		if got, ok, out := v.Index(1); !ok || out || got.To[float64]() != 8 {
 			t.Fatal("Vector2[1]")
 		}
 		if _, _, out := v.Index(5); !out {
@@ -247,7 +247,7 @@ func TestUnsafeMore(t *testing.T) {
 		if has, _ := dict.Has(gdunsafe.VariantFrom(int64(8))); has {
 			t.Fatal("has a key that was never set")
 		}
-		typed := gdunsafe.VariantInto[gdunsafe.Dictionary](dict)
+		typed := dict.To[gdunsafe.Dictionary]()
 		if !gdunsafe.HasKey(typed, key) {
 			t.Fatal("HasKey")
 		}
@@ -298,22 +298,22 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("HasMember")
 		}
 		one := gdunsafe.Constant(variant.TypeVector2, intern("ONE"))
-		if got := gdunsafe.VariantInto[Vector2.XY](one); got != (Vector2.XY{X: 1, Y: 1}) {
+		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)
 		}
 		right, err := gdunsafe.CallStatic(variant.TypeVector2, intern("from_angle"), gdunsafe.VariantFrom(float64(0)))
-		if err.Failed() || gdunsafe.VariantInto[Vector2.XY](right) != (Vector2.XY{X: 1, Y: 0}) {
+		if err.Failed() || right.To[Vector2.XY]() != (Vector2.XY{X: 1, Y: 0}) {
 			t.Fatalf("Vector2.from_angle(0): %v", err)
 		}
 		made, err := gdunsafe.Construct(variant.TypeVector2, gdunsafe.VariantFrom(float64(5)), gdunsafe.VariantFrom(float64(6)))
-		if err.Failed() || gdunsafe.VariantInto[Vector2.XY](made) != (Vector2.XY{X: 5, Y: 6}) {
+		if err.Failed() || made.To[Vector2.XY]() != (Vector2.XY{X: 5, Y: 6}) {
 			t.Fatalf("Vector2(5, 6): %v", err)
 		}
 		if _, err := gdunsafe.Construct(variant.TypeVector2, gdunsafe.VariantFrom(int64(1))); !err.Failed() {
 			t.Fatal("Vector2(1) was constructed")
 		}
 		sum, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.VariantFrom(int64(2)), gdunsafe.VariantFrom(float64(0.5)))
-		if !ok || gdunsafe.VariantInto[float64](sum) != 2.5 {
+		if !ok || sum.To[float64]() != 2.5 {
 			t.Fatal("2 + 0.5")
 		}
 		if _, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.VariantFrom(int64(2)), made); ok {
@@ -419,7 +419,7 @@ func TestUnsafeMore(t *testing.T) {
 		if ov.ObjectID() != parent.ID() {
 			t.Fatal("the ID of an object in a variant")
 		}
-		if gdunsafe.VariantInto[gdunsafe.Object](ov) != parent {
+		if ov.To[gdunsafe.Object]() != parent {
 			t.Fatal("an object out of a variant")
 		}
 
@@ -494,7 +494,7 @@ func TestUnsafeMore(t *testing.T) {
 		if hash, err := cv.Call(intern("hash")); err.Failed() || integer(hash) != 1 {
 			t.Fatalf("hash %d: %v", integer(hash), err)
 		}
-		again := gdunsafe.VariantInto[gdunsafe.Callable](cv)
+		again := cv.To[gdunsafe.Callable]()
 		if again.Extension() != gdunsafe.ExtensionCallable(impl) {
 			t.Fatal("the callable out of the variant is another")
 		}

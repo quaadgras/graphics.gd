@@ -59,14 +59,14 @@ func TestUnsafe(t *testing.T) {
 
 	t.Run("Variants", func(t *testing.T) {
 		v := gdunsafe.VariantFrom(int64(42))
-		if v.Type() != variant.TypeInt || gdunsafe.VariantInto[int64](v) != 42 || !v.Bool() {
+		if v.Type() != variant.TypeInt || v.To[int64]() != 42 || !v.Bool() {
 			t.Fatal("int round trip")
 		}
 		if got := text(v.UnsafeString()); got != "42" {
 			t.Fatalf("text %q", got)
 		}
 		sum, ok := gdunsafe.Evaluate(variant.OpAdd, v, gdunsafe.VariantFrom(int64(8)))
-		if !ok || gdunsafe.VariantInto[int64](sum) != 50 {
+		if !ok || sum.To[int64]() != 50 {
 			t.Fatal("42 + 8")
 		}
 		if gdunsafe.Nil().Type() != variant.TypeNil {
@@ -78,11 +78,11 @@ func TestUnsafe(t *testing.T) {
 		gdunsafe.Free(s) // the variant has its own reference
 		cp := sv.Copy(false)
 		sv.Free()
-		if got := text(gdunsafe.VariantInto[gdunsafe.String](cp)); got != "shared" {
+		if got := text(cp.To[gdunsafe.String]()); got != "shared" {
 			t.Fatalf("string through a variant: %q", got)
 		}
 		length, err := cp.Call(intern("length"))
-		if err.Failed() || gdunsafe.VariantInto[int64](length) != 6 {
+		if err.Failed() || length.To[int64]() != 6 {
 			t.Fatalf("length: %v", err)
 		}
 		if _, err := cp.Call(intern("no_such_method")); !err.Failed() {
@@ -102,7 +102,7 @@ func TestUnsafe(t *testing.T) {
 		}
 		gdunsafe.Free(name)
 		one := gdunsafe.Constant(variant.TypeVector2, intern("ONE"))
-		if got := gdunsafe.VariantInto[Vector2.XY](one); got != (Vector2.XY{X: 1, Y: 1}) {
+		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)
 		}
 	})
@@ -145,19 +145,19 @@ func TestUnsafe(t *testing.T) {
 		if _, err := av.Call(intern("push_back"), gdunsafe.VariantFrom(int64(1))); err.Failed() {
 			t.Fatal(err)
 		}
-		array := gdunsafe.VariantInto[gdunsafe.Array](av)
+		array := av.To[gdunsafe.Array]()
 		array.SetIndex(0, gdunsafe.VariantFrom(int64(7)))
-		if got := gdunsafe.VariantInto[int64](array.Index(0)); got != 7 {
+		if got := array.Index(0).To[int64](); got != 7 {
 			t.Fatalf("array[0] = %d", got)
 		}
 		gdunsafe.Free(array)
 		av.Free()
 
 		dv, _ := gdunsafe.Construct(variant.TypeDictionary)
-		dict := gdunsafe.VariantInto[gdunsafe.Dictionary](dv)
+		dict := dv.To[gdunsafe.Dictionary]()
 		key := gdunsafe.VariantFrom(int64(1))
 		dict.Insert(key, gdunsafe.VariantFrom(int64(2)))
-		if got, ok := dict.Lookup(key); !ok || gdunsafe.VariantInto[int64](got) != 2 {
+		if got, ok := dict.Lookup(key); !ok || got.To[int64]() != 2 {
 			t.Fatal("dict[1]")
 		}
 		if _, ok := dict.Lookup(gdunsafe.VariantFrom(int64(9))); ok {
@@ -169,7 +169,7 @@ func TestUnsafe(t *testing.T) {
 		pv, _ := gdunsafe.Construct(variant.TypePackedInt32Array)
 		pv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(5)))
 		pv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(6)))
-		packed := gdunsafe.VariantInto[gdunsafe.PackedArray[int32]](pv)
+		packed := pv.To[gdunsafe.PackedArray[int32]]()
 		if packed.Index(1) != 6 {
 			t.Fatalf("packed[1] = %d", packed.Index(1))
 		}
@@ -213,7 +213,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatalf("children = %d", children)
 		}
 		result, err := obj.Call(count, gdunsafe.VariantFrom(false))
-		if err.Failed() || gdunsafe.VariantInto[int64](result) != 0 {
+		if err.Failed() || result.To[int64]() != 0 {
 			t.Fatalf("variant call: %v", err)
 		}
 		if node.Method(intern("no_such_method"), 1) != (gdunsafe.Method{}) {
@@ -235,7 +235,7 @@ func TestUnsafe(t *testing.T) {
 		cv := gdunsafe.VariantFrom(callable)
 		gdunsafe.Free(callable)
 		result, err := cv.Call(intern("call"), gdunsafe.VariantFrom(int64(20)), gdunsafe.VariantFrom(int64(22)))
-		if err.Failed() || gdunsafe.VariantInto[int64](result) != 42 {
+		if err.Failed() || result.To[int64]() != 42 {
 			t.Fatalf("callable result: %v", err)
 		}
 		cv.Free()
@@ -269,7 +269,7 @@ func TestUnsafe(t *testing.T) {
 		}
 		ov := gdunsafe.VariantFrom(obj)
 		answer, err := ov.Call(intern("answer"))
-		if err.Failed() || gdunsafe.VariantInto[int64](answer) != 42 {
+		if err.Failed() || answer.To[int64]() != 42 {
 			t.Fatalf("answer: %v", err)
 		}
 		instance := lastUnsafeInstance
@@ -282,7 +282,7 @@ func TestUnsafe(t *testing.T) {
 
 // text0 returns the text of a string name, as a String the caller owns.
 func text0(name gdunsafe.StringName) gdunsafe.String {
-	return gdunsafe.VariantInto[gdunsafe.String](gdunsafe.VariantFrom(name))
+	return gdunsafe.VariantFrom(name).To[gdunsafe.String]()
 }
 
 type unsafeCallable struct{ freed bool }
@@ -296,7 +296,7 @@ func (c *unsafeCallable) Call(args gdunsafe.Variants) (gdunsafe.Variant, gdunsaf
 		return gdunsafe.Nil(), err
 	}
 	b := args.Index(1)
-	return gdunsafe.VariantFrom(gdunsafe.VariantInto[int64](a) + gdunsafe.VariantInto[int64](b)), gdunsafe.Error{}
+	return gdunsafe.VariantFrom(a.To[int64]() + b.To[int64]()), gdunsafe.Error{}
 }
 func (c *unsafeCallable) IsValid() bool                          { return true }
 func (c *unsafeCallable) Hash() uint32                           { return 1 }
