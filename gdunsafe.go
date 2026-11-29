@@ -799,10 +799,6 @@ func Free[T Freeable](value T) {
 	gd_builtin_free(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)))
 }
 
-// FreeUnsafe is [Free] for a caller that only knows the type at run time:
-// it releases the value of the type that value points to.
-func (t Type) FreeUnsafe(value unsafe.Pointer) { gd_builtin_free(uint32(t.vtype), noescape(value)) }
-
 // VariantFromUnsafe is [NewVariant] for a caller that only knows the type
 // at run time: it returns a variant holding the value of the type that
 // value points to, with its own reference to it.

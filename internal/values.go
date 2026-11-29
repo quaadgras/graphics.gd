@@ -32,15 +32,58 @@ func makeValue[T gdextension.AnyVariant](constructor gdextension.FunctionID, siz
 	return value
 }
 
-// freeValue releases the value at val. On a goroutine of the program's own
-// (typically a garbage-collector cleanup), it is released behind the calls
-// that are buffered, which may still refer to it.
+// freeValue releases the value at val, of the variant type. On a goroutine
+// of the program's own (typically a garbage-collector cleanup), it is
+// released behind the calls that are buffered, which may still refer to it.
 func freeValue[T gdextension.AnyVariant](vtype gdextension.VariantType, val *T) {
-	t := gdunsafe.TypeFrom(variant.Type(vtype))
 	if !threadcheck.Main() && !threadcheck.Engine() {
 		v := *val
-		ring.Threads.Defer(func() { t.FreeUnsafe(unsafe.Pointer(&v)) })
+		ring.Threads.Defer(func() { freeAs(vtype, unsafe.Pointer(&v)) })
 		return
 	}
-	t.FreeUnsafe(unsafe.Pointer(val))
+	freeAs(vtype, unsafe.Pointer(val))
+}
+
+// freeAs releases the value at p, of the variant type, as gdunsafe's own
+// type for it.
+func freeAs(vtype gdextension.VariantType, p unsafe.Pointer) {
+	packed := func() gdextension.PackedArray[byte] { return *(*gdextension.PackedArray[byte])(p) }
+	switch vtype {
+	case gdextension.TypeString:
+		gdunsafe.Free(gdcast.String(*(*gdextension.String)(p)))
+	case gdextension.TypeStringName:
+		gdunsafe.Free(gdcast.StringName(*(*gdextension.StringName)(p)))
+	case gdextension.TypeNodePath:
+		gdunsafe.Free(gdcast.To[gdunsafe.NodePath](*(*gdextension.NodePath)(p)))
+	case gdextension.TypeArray:
+		gdunsafe.Free(gdcast.Array(*(*gdextension.Array)(p)))
+	case gdextension.TypeDictionary:
+		gdunsafe.Free(gdcast.Dictionary(*(*gdextension.Dictionary)(p)))
+	case gdextension.TypeCallable:
+		gdunsafe.Free(gdcast.Callable(*(*gdextension.Callable)(p)))
+	case gdextension.TypeSignal:
+		gdunsafe.Free(gdcast.To[gdunsafe.Signal](*(*gdextension.Signal)(p)))
+	case gdextension.TypePackedByteArray:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[byte]](packed()))
+	case gdextension.TypePackedInt32Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[int32]](packed()))
+	case gdextension.TypePackedInt64Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[int64]](packed()))
+	case gdextension.TypePackedFloat32Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[float32]](packed()))
+	case gdextension.TypePackedFloat64Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[float64]](packed()))
+	case gdextension.TypePackedStringArray:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](packed()))
+	case gdextension.TypePackedVector2Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector2]](packed()))
+	case gdextension.TypePackedVector3Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector3]](packed()))
+	case gdextension.TypePackedColorArray:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Color]](packed()))
+	case gdextension.TypePackedVector4Array:
+		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector4]](packed()))
+	default:
+		panic("gd: a value of type " + vtype.String() + " has nothing to free")
+	}
 }
