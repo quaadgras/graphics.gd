@@ -161,7 +161,7 @@ type Addressable interface {
 }
 
 // Indexable is the types whose elements can be got and set by index (see
-// [Index]): the vectors, by component, the matrices, by row or column, a
+// [IndexerOf]): the vectors, by component, the matrices, by row or column, a
 // String, by character, and the arrays.
 type Indexable interface {
 	String | Vector2.XY | Vector2i.XY | Vector3.XYZ | Vector3i.XYZ |
@@ -1150,18 +1150,70 @@ func (fn Setter[T, E]) Call(self *T, value E) {
 	gd_builtin_set(fn.raw, unsafe.Pointer(self), empty.With(ShapeOf[T]()).With(ShapeOf[E]()), unsafe.Pointer(&value))
 }
 
-// Index gets the element at index of self, which must be long enough. E is
-// the type of T's elements: float64 for a Vector2.XY, int64 for a
-// Vector2i.XY or a PackedArray[byte], the vector for a row of a matrix,
-// a String for a String, and Variant for an Array.
-func Index[T Indexable, E Any | Variant](self T, index int) (result E) {
-	gd_builtin_get_indexed(uint32(TypeOf[T]()), unsafe.Pointer(&self), int64(index), ShapeOf[E]().With(ShapeOf[T]()), unsafe.Pointer(&result))
+// Indexer gets and sets the elements, of type E, of a T by index.
+type Indexer[T Indexable, E Any | Variant] struct {
+	_        [0]*T
+	_        [0]*E
+	vtype    uint32
+	get, set Shape
+}
+
+// IndexerOf returns the indexer of T's elements. E must be their type, which
+// it panics if it is not: float64 for a Vector2.XY, int64 for a Vector2i.XY
+// or a PackedArray[byte], the vector for a row of a matrix, a String for a
+// String, and Variant for an Array (see [ElementType]).
+func IndexerOf[T Indexable, E Any | Variant]() Indexer[T, E] {
+	if want, got := elementTypes[reflect.TypeFor[T]()], reflect.TypeFor[E](); got != want {
+		panic("gdunsafe: the elements of " + reflect.TypeFor[T]().String() + " are " + want.String() + ", not " + got.String())
+	}
+	return Indexer[T, E]{
+		vtype: uint32(TypeOf[T]()),
+		get:   ShapeOf[E]().With(ShapeOf[T]()),
+		set:   empty.With(ShapeOf[T]()).With(ShapeOf[E]()),
+	}
+}
+
+// Get gets the element at index of self, which must be long enough.
+func (ix Indexer[T, E]) Get(self T, index int) (result E) {
+	gd_builtin_get_indexed(ix.vtype, unsafe.Pointer(&self), int64(index), ix.get, unsafe.Pointer(&result))
 	return result
 }
 
-// SetIndex sets the element at index of self, in place.
-func SetIndex[T Indexable, E Any | Variant](self *T, index int, value E) {
-	gd_builtin_set_indexed(uint32(TypeOf[T]()), unsafe.Pointer(self), int64(index), empty.With(ShapeOf[T]()).With(ShapeOf[E]()), unsafe.Pointer(&value))
+// Set sets the element at index of self, in place.
+func (ix Indexer[T, E]) Set(self *T, index int, value E) {
+	gd_builtin_set_indexed(ix.vtype, unsafe.Pointer(self), int64(index), ix.set, unsafe.Pointer(&value))
+}
+
+// ElementType returns the type of an [Indexable] T's elements.
+func ElementType[T Indexable]() reflect.Type { return elementTypes[reflect.TypeFor[T]()] }
+
+// elementTypes is the type of each [Indexable] type's elements, as the
+// engine's API description has it (indexing_return_type), for the way that
+// the engine passes them: the numbers widened to int64 and float64.
+var elementTypes = map[reflect.Type]reflect.Type{
+	reflect.TypeFor[String]():                    reflect.TypeFor[String](),
+	reflect.TypeFor[Vector2.XY]():                reflect.TypeFor[float64](),
+	reflect.TypeFor[Vector2i.XY]():               reflect.TypeFor[int64](),
+	reflect.TypeFor[Vector3.XYZ]():               reflect.TypeFor[float64](),
+	reflect.TypeFor[Vector3i.XYZ]():              reflect.TypeFor[int64](),
+	reflect.TypeFor[Transform2D.OriginXY]():      reflect.TypeFor[Vector2.XY](),
+	reflect.TypeFor[Vector4.XYZW]():              reflect.TypeFor[float64](),
+	reflect.TypeFor[Vector4i.XYZW]():             reflect.TypeFor[int64](),
+	reflect.TypeFor[Quaternion.IJKX]():           reflect.TypeFor[float64](),
+	reflect.TypeFor[Basis.XYZ]():                 reflect.TypeFor[Vector3.XYZ](),
+	reflect.TypeFor[Projection.XYZW]():           reflect.TypeFor[Vector4.XYZW](),
+	reflect.TypeFor[Color.RGBA]():                reflect.TypeFor[float64](),
+	reflect.TypeFor[Array]():                     reflect.TypeFor[Variant](),
+	reflect.TypeFor[PackedArray[byte]]():         reflect.TypeFor[int64](),
+	reflect.TypeFor[PackedArray[int32]]():        reflect.TypeFor[int64](),
+	reflect.TypeFor[PackedArray[int64]]():        reflect.TypeFor[int64](),
+	reflect.TypeFor[PackedArray[float32]]():      reflect.TypeFor[float64](),
+	reflect.TypeFor[PackedArray[float64]]():      reflect.TypeFor[float64](),
+	reflect.TypeFor[PackedArray[String]]():       reflect.TypeFor[String](),
+	reflect.TypeFor[PackedArray[Vector2.XY]]():   reflect.TypeFor[Vector2.XY](),
+	reflect.TypeFor[PackedArray[Vector3.XYZ]]():  reflect.TypeFor[Vector3.XYZ](),
+	reflect.TypeFor[PackedArray[Color.RGBA]]():   reflect.TypeFor[Color.RGBA](),
+	reflect.TypeFor[PackedArray[Vector4.XYZW]](): reflect.TypeFor[Vector4.XYZW](),
 }
 
 // Lookup gets the element under a key of self.

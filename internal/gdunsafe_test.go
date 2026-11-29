@@ -124,10 +124,11 @@ func TestUnsafe(t *testing.T) {
 		if v.X != 9 {
 			t.Fatalf("x = %v", v.X)
 		}
-		if got := gdunsafe.Index[Vector2.XY, float64](v, 1); got != 4 {
+		components := gdunsafe.IndexerOf[Vector2.XY, float64]()
+		if got := components.Get(v, 1); got != 4 {
 			t.Fatalf("v[1] = %v", got)
 		}
-		gdunsafe.SetIndex(&v, 0, float64(7))
+		components.Set(&v, 0, 7)
 		if v.X != 7 {
 			t.Fatalf("v[0] = %v", v.X)
 		}
@@ -155,7 +156,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatalf("array[0] = %d", got)
 		}
 		// An array's elements are variants, by the engine's own indexing too.
-		element := gdunsafe.Index[gdunsafe.Array, gdunsafe.Variant](array, 0)
+		element := gdunsafe.IndexerOf[gdunsafe.Array, gdunsafe.Variant]().Get(array, 0)
 		if got := element.To[int64](); got != 7 {
 			t.Fatalf("Index(array, 0) = %d", got)
 		}
@@ -187,8 +188,23 @@ func TestUnsafe(t *testing.T) {
 		if packed.Index(0) != 50 {
 			t.Fatalf("packed[0] = %d", packed.Index(0))
 		}
+		// The engine indexes a packed array of int32 with int64s.
+		ints := gdunsafe.IndexerOf[gdunsafe.PackedArray[int32], int64]()
+		ints.Set(&packed, 1, 60)
+		if got := ints.Get(packed, 1); got != 60 || packed.Index(1) != 60 {
+			t.Fatalf("packed[1] = %d", got)
+		}
 		gdunsafe.Free(packed)
 		pv.Free()
+	})
+
+	t.Run("Indexers", func(t *testing.T) {
+		defer func() {
+			if recover() == nil {
+				t.Fatal("an indexer of Vector2.XY for String was made")
+			}
+		}()
+		gdunsafe.IndexerOf[Vector2.XY, gdunsafe.String]()
 	})
 
 	t.Run("Objects", func(t *testing.T) {
