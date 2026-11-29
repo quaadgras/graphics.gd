@@ -503,10 +503,11 @@ type ScriptImplementation interface {
 	ReferenceCount(increment bool) bool
 }
 
-// Association is what the extension keeps alongside an engine object it
-// holds on to: see [Object.Associate].
-type Association interface {
-	// Removed is called as the object is destroyed, or dissociated.
+// ObjectAssociation is what the extension keeps alongside an engine object
+// it holds on to: see [Object.SetAssociation].
+type ObjectAssociation interface {
+	// Removed is called as the object is destroyed, or its association is
+	// set to nil.
 	Removed()
 	// ReferenceCount is called when the reference count of a RefCounted
 	// object goes up (increment) or down. It reports whether the object
@@ -519,7 +520,7 @@ var (
 	instances    threadsafe.Handles[InstanceImplementation, word]
 	functions    threadsafe.Handles[MethodImplementation, word]
 	callables    threadsafe.Handles[CallableImplementation, word]
-	associations threadsafe.Handles[Association, word]
+	associations threadsafe.Handles[ObjectAssociation, word]
 	tasks        threadsafe.Handles[*task, word]
 
 	// virtuals remembers the function handed out for each virtual method of
@@ -1662,20 +1663,22 @@ func (obj Object) SetInstance(class Class, instance InstanceImplementation) {
 	gd_object_set_instance(obj.raw, StringName(class).raw, tagged(instances.New(instance)))
 }
 
-// Associate associates the object with what the extension keeps for it.
-func (obj Object) Associate(association Association) {
+// SetAssociation associates the object with what the extension keeps for
+// it. With nil, the object's association ends, after its Removed is called.
+func (obj Object) SetAssociation(association ObjectAssociation) {
+	if association == nil {
+		gd_object_dissociate(obj.raw)
+		return
+	}
 	gd_object_associate(obj.raw, associations.New(association))
 }
 
-// Association returns what the object is associated with, nil if nothing.
+// ObjectAssociation returns what the object is associated with, nil if nothing.
 // With create, an object without an association is given the one that
 // [ExtensionImplementation.NewAssociation] returns for it.
-func (obj Object) Association(create bool) Association {
+func (obj Object) Association(create bool) ObjectAssociation {
 	return associations.Get(gd_object_association(obj.raw, create))
 }
-
-// Dissociate ends the object's association, after its Removed is called.
-func (obj Object) Dissociate() { gd_object_dissociate(obj.raw) }
 
 // Extension scripts.
 
@@ -1791,7 +1794,7 @@ type ExtensionImplementation interface {
 
 	// NewAssociation supplies an association for an object that has none,
 	// when [Object.Association] is asked to create one: nil for none.
-	NewAssociation(obj Object) Association
+	NewAssociation(obj Object) ObjectAssociation
 	// EditorClassesUsed appends the names of the engine classes the program
 	// uses to a packed array of strings, which the editor asks for when it
 	// works out what an export can leave out.

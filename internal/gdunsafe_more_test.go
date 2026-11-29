@@ -495,8 +495,8 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("a new object has an association")
 		}
 		association := &unsafeAssociation{}
-		obj.Associate(association)
-		if obj.Association(false) != gdunsafe.Association(association) {
+		obj.SetAssociation(association)
+		if obj.Association(false) != gdunsafe.ObjectAssociation(association) {
 			t.Fatal("the association that was made is not the one returned")
 		}
 		obj.Free()

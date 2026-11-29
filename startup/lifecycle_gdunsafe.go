@@ -21,8 +21,8 @@ func (lifecycleCallbacks) FinalFrame() { lifecycle.MainLoop.FinalFrame() }
 
 // Nothing here keeps an association of its own for an engine object, or
 // tells the editor which classes are in use.
-func (lifecycleCallbacks) NewAssociation(gdunsafe.Object) gdunsafe.Association      { return nil }
-func (lifecycleCallbacks) EditorClassesUsed(*gdunsafe.PackedArray[gdunsafe.String]) {}
+func (lifecycleCallbacks) NewAssociation(gdunsafe.Object) gdunsafe.ObjectAssociation { return nil }
+func (lifecycleCallbacks) EditorClassesUsed(*gdunsafe.PackedArray[gdunsafe.String])  {}
 
 // extension is what the engine is to call, which the program gives to
 // gdunsafe.Init as it starts: this package's part, and classdb's, which has
