@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	"graphics.gd/classdb"
-	gd "graphics.gd/internal"
 	"graphics.gd/classdb/Image"
 	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
 	"graphics.gd/variant/Object"
 )
 

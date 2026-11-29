@@ -26,10 +26,17 @@ func Allocate[T comparable](val T) Pointer[T] {
 	return gdmemory.New(val)
 }
 
-// Version returns the version of the Engine.
+// Version returns the version of the Engine, such as
+// "Godot Engine v4.7.1.stable.official".
 func Version() string {
-	return pointers.New[gd.String](gdcast.StringWord(gdunsafe.Version())).String()
+	return pointers.New[gd.String](gdcast.StringWord(version())).String()
 }
+
+// version is the engine's, by way of graphics.gd, which leaves exporting
+// the engine's version to this package.
+//
+//go:linkname version graphics%2egd.version
+func version() gdunsafe.String
 
 var (
 	print_fn,

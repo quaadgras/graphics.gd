@@ -633,32 +633,35 @@ func packedType[T Packable]() variant.Type {
 
 // Engine.
 
-// VersionMajor returns the engine's major version, the 4 of 4.7.1.
-func VersionMajor() uint32 { return gd_version_major() }
+// The engine's version is graphics.gd/classdb/Engine's to export, which
+// links to these.
 
-// VersionMinor returns the engine's minor version, the 7 of 4.7.1.
-func VersionMinor() uint32 { return gd_version_minor() }
+// versionMajor returns the engine's major version, the 4 of 4.7.1.
+func versionMajor() uint32 { return gd_version_major() }
 
-// VersionPatch returns the engine's patch version, the 1 of 4.7.1.
-func VersionPatch() uint32 { return gd_version_patch() }
+// versionMinor returns the engine's minor version, the 7 of 4.7.1.
+func versionMinor() uint32 { return gd_version_minor() }
 
-// VersionHex returns the version as 0xMMmmpp.
-func VersionHex() uint32 { return gd_version_hex() }
+// versionPatch returns the engine's patch version, the 1 of 4.7.1.
+func versionPatch() uint32 { return gd_version_patch() }
 
-// VersionTimestamp returns when the engine was built, in Unix seconds.
-func VersionTimestamp() uint64 { return gd_version_timestamp() }
+// versionHex returns the version as 0xMMmmpp.
+func versionHex() uint32 { return gd_version_hex() }
 
-// Version returns the full version, such as "Godot Engine v4.7.1.stable.official".
-func Version() String { return String{raw: gd_version_string()} }
+// versionTimestamp returns when the engine was built, in Unix seconds.
+func versionTimestamp() uint64 { return gd_version_timestamp() }
 
-// VersionStatus returns the release status, such as "stable" or "beta1".
-func VersionStatus() String { return String{raw: gd_version_status()} }
+// version returns the full version, such as "Godot Engine v4.7.1.stable.official".
+func version() String { return String{raw: gd_version_string()} }
 
-// VersionBuild returns the build name, such as "official".
-func VersionBuild() String { return String{raw: gd_version_build()} }
+// versionStatus returns the release status, such as "stable" or "beta1".
+func versionStatus() String { return String{raw: gd_version_status()} }
 
-// VersionHash returns the hash of the commit the engine was built from.
-func VersionHash() String { return String{raw: gd_version_hash()} }
+// versionBuild returns the build name, such as "official".
+func versionBuild() String { return String{raw: gd_version_build()} }
+
+// versionHash returns the hash of the commit the engine was built from.
+func versionHash() String { return String{raw: gd_version_hash()} }
 
 // LibraryLocation returns the path of the extension's library.
 func LibraryLocation() String { return String{raw: gd_library_location()} }

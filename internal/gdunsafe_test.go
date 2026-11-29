@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
+	gd "graphics.gd/internal"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Vector2"
 )
@@ -22,10 +23,10 @@ func TestUnsafe(t *testing.T) {
 	}
 
 	t.Run("Version", func(t *testing.T) {
-		if gdunsafe.VersionMajor() != 4 {
-			t.Fatalf("major version %d", gdunsafe.VersionMajor())
+		if gd.VersionMajor() != 4 {
+			t.Fatalf("major version %d", gd.VersionMajor())
 		}
-		if v := text(gdunsafe.Version()); !strings.Contains(v, "Godot") {
+		if v := text(gd.Version()); !strings.Contains(v, "Godot") {
 			t.Fatalf("version %q", v)
 		}
 		if got, want := gdunsafe.OnTheMainThread(), gdunsafe.OnTheMainThread(); got != want {

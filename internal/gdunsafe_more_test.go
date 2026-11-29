@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
+	gd "graphics.gd/internal"
 	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Vector2"
@@ -33,18 +34,18 @@ func TestUnsafeMore(t *testing.T) {
 	integer := func(v gdunsafe.Variant) int64 { return v.To[int64]() }
 
 	t.Run("Version", func(t *testing.T) {
-		want := gdunsafe.VersionMajor()<<16 | gdunsafe.VersionMinor()<<8 | gdunsafe.VersionPatch()
-		if got := gdunsafe.VersionHex(); got != want {
+		want := gd.VersionMajor()<<16 | gd.VersionMinor()<<8 | gd.VersionPatch()
+		if got := gd.VersionHex(); got != want {
 			t.Fatalf("hex %x, want %x", got, want)
 		}
-		if gdunsafe.VersionTimestamp() == 0 {
+		if gd.VersionTimestamp() == 0 {
 			t.Fatal("no timestamp")
 		}
-		if status := text(gdunsafe.VersionStatus()); status == "" {
+		if status := text(gd.VersionStatus()); status == "" {
 			t.Fatal("no status")
 		}
-		text(gdunsafe.VersionBuild())
-		text(gdunsafe.VersionHash())
+		text(gd.VersionBuild())
+		text(gd.VersionHash())
 		text(gdunsafe.LibraryLocation())
 	})
 
