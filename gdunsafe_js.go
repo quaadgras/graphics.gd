@@ -44,19 +44,58 @@ func web_copy_in(dst uint32, src unsafe.Pointer, size uint32)
 //go:wasmimport gd bulk_copy_from
 func web_copy_out(dst unsafe.Pointer, src uint32, size uint32)
 
-// Read copies size bytes from the engine's memory to dst.
-func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) {
-	if size > 0 {
-		web_copy_out(dst, uint32(ptr), uint32(size))
+//go:wasmimport gd gd_memory_load_u8
+func web_memory_load_u8(addr uint32) uint32
+
+//go:wasmimport gd gd_memory_load_u64
+func web_memory_load_u64(addr uint32) uint64
+
+//go:wasmimport gd gd_memory_store_u8
+func web_memory_store_u8(addr uint32, value uint32)
+
+//go:wasmimport gd gd_memory_store_u64
+func web_memory_store_u64(addr uint32, value uint64)
+
+// A few bytes are copied a word at a time by the engine's own loads and
+// stores, which this program calls directly: a copy through engine.js costs
+// more than several of those. Anything larger is copied through engine.js.
+const smallCopy = 64
+
+// copyIn copies size bytes from src to dst, in the engine's memory.
+func copyIn(dst uint32, src unsafe.Pointer, size uintptr) {
+	if size > smallCopy {
+		web_copy_in(dst, src, uint32(size))
+		return
+	}
+	done := uintptr(0)
+	for ; size-done >= 8; done += 8 {
+		web_memory_store_u64(dst+uint32(done), *(*uint64)(unsafe.Add(src, done)))
+	}
+	for ; done < size; done++ {
+		web_memory_store_u8(dst+uint32(done), uint32(*(*uint8)(unsafe.Add(src, done))))
 	}
 }
 
-// Write copies size bytes from src to the engine's memory.
-func (ptr MutablePointer) Write(src unsafe.Pointer, size uintptr) {
-	if size > 0 {
-		web_copy_in(uint32(ptr), src, uint32(size))
+// copyOut copies size bytes from src, in the engine's memory, to dst.
+func copyOut(dst unsafe.Pointer, src uint32, size uintptr) {
+	if size > smallCopy {
+		web_copy_out(dst, src, uint32(size))
+		return
+	}
+	done := uintptr(0)
+	for ; size-done >= 8; done += 8 {
+		*(*uint64)(unsafe.Add(dst, done)) = web_memory_load_u64(src + uint32(done))
+	}
+	for ; done < size; done++ {
+		*(*uint8)(unsafe.Add(dst, done)) = uint8(web_memory_load_u8(src + uint32(done)))
 	}
 }
+
+// Read copies size bytes from the engine's memory to dst.
+func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) { copyOut(dst, uint32(ptr), size) }
+
+// Write copies size bytes from src to the engine's memory.
+func (ptr MutablePointer) Write(src unsafe.Pointer, size uintptr) { copyIn(uint32(ptr), src, size) }
 
 // Get returns the T that ptr points to.
 func (ptr PointerTo[T]) Get() (v T) {
@@ -117,9 +156,7 @@ func in(src unsafe.Pointer, size uintptr) uint32 {
 		return 0
 	}
 	at := stage(size)
-	if size > 0 {
-		web_copy_in(at, src, uint32(size))
-	}
+	copyIn(at, src, size)
 	return at
 }
 
@@ -133,8 +170,8 @@ func out(dst unsafe.Pointer, size uintptr) uint32 {
 
 // back copies size bytes that the engine wrote at src to dst.
 func back(dst unsafe.Pointer, src uint32, size uintptr) {
-	if dst != nil && src != 0 && size > 0 {
-		web_copy_out(dst, src, uint32(size))
+	if dst != nil && src != 0 {
+		copyOut(dst, src, size)
 	}
 }
 
@@ -1027,15 +1064,57 @@ func gd_object_singleton(name word) word { return web_object_singleton(name) }
 //go:wasmimport gd gd_method_call
 func web_method_call(method uint32, object uint32, shape uint64, args uint32, result uint32)
 
+//go:wasmimport gd gdu_method_call_words
+func web_method_call_words(method uint32, object uint32, shape uint64, a0, a1, a2, a3, a4, a5, a6, a7 uint64) uint64
+
+//go:wasmimport gd gdu_method_call_words_into
+func web_method_call_words_into(method uint32, object uint32, shape uint64, result uint32, a0, a1, a2, a3, a4, a5, a6, a7 uint64)
+
+// gd_method_call makes a call that has a result, after the buffered calls.
 func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
 	if ring.Main.Pending() {
 		ring.Main.Flush()
 	}
+	gd_method_call_now(method, object, shape, args, result)
+}
+
+// gd_method_call_now makes a call at once, whatever calls are buffered.
+//
+// Nearly every call's packed arguments fit in eight words, and are passed as
+// them (see the web template's gdu_method_call_words), so that only a result
+// of more than a word is staged in the engine's memory, and nothing at all
+// is for the rest. A variant result starts as a copy of the Go program's,
+// as the engine leaves some of it as it finds it.
+func gd_method_call_now(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
+	n, size := sizeAfter(shape, 1), uintptr(shape.Size())
+	if n > 64 {
+		m := mark()
+		a := in(args, n)
+		r := out(result, size)
+		web_method_call(method, object, uint64(shape), a, r)
+		back(result, r, size)
+		release(m)
+		return
+	}
+	var w [8]uint64
+	if n > 0 {
+		copy(unsafe.Slice((*byte)(unsafe.Pointer(&w)), n), unsafe.Slice((*byte)(args), n))
+	}
+	if size <= 8 {
+		r := web_method_call_words(method, object, uint64(shape), w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7])
+		if result != nil && size > 0 {
+			copy(unsafe.Slice((*byte)(result), size), unsafe.Slice((*byte)(unsafe.Pointer(&r)), size))
+		}
+		return
+	}
 	m := mark()
-	a := in(args, sizeAfter(shape, 1))
-	size := uintptr(shape.Size())
-	r := out(result, size)
-	web_method_call(method, object, uint64(shape), a, r)
+	var r uint32
+	if shape&0xF == ShapeVariant {
+		r = in(result, size)
+	} else {
+		r = stage(size)
+	}
+	web_method_call_words_into(method, object, uint64(shape), r, w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7])
 	back(result, r, size)
 	release(m)
 }
@@ -1046,17 +1125,6 @@ func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, 
 // stack, which costs more than the call.
 func gd_method_send(method word, object word, shape Shape, args unsafe.Pointer) {
 	ring.Main.Buffer(uintptr(object), uintptr(method), uint64(shape), args, 0)
-}
-
-// gd_method_call_now makes a call at once, whatever calls are buffered.
-func gd_method_call_now(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
-	m := mark()
-	a := in(args, sizeAfter(shape, 1))
-	size := uintptr(shape.Size())
-	r := out(result, size)
-	web_method_call(method, object, uint64(shape), a, r)
-	back(result, r, size)
-	release(m)
 }
 
 //go:wasmimport gd gd_object_call
