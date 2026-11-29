@@ -308,20 +308,14 @@ func (ios IOS) BuildMain(args ...string) error {
 	// engine's own exporter has them: an app installed over one built
 	// before (or by Xcode) must have the same identifier. iOS takes
 	// versions of numbers and dots alone.
-	option := func(name, otherwise string) string {
-		if v, _ := presetOption("iOS", name); v != "" {
-			return v
-		}
-		return otherwise
-	}
 	replacer := strings.NewReplacer(
 		"$(INFOPLIST_KEY_CFBundleDisplayName)", project.Name,
 		"$(EXECUTABLE_NAME)", project.AppleSafePackageName(project.Name),
-		"$(PRODUCT_BUNDLE_IDENTIFIER)", option("application/bundle_identifier", "gd.graphics"),
+		"$(PRODUCT_BUNDLE_IDENTIFIER)", iosBundleID(),
 		"$(BUNDLE_NAME)", project.AppleSafePackageName(project.Name),
 		"$(PRODUCT_NAME)", project.Name,
-		"$(MARKETING_VERSION)", option("application/short_version", "0.1.0"),
-		"$(CURRENT_PROJECT_VERSION)", option("application/version", "1"),
+		"$(MARKETING_VERSION)", iosOption("application/short_version", "0.1.0"),
+		"$(CURRENT_PROJECT_VERSION)", iosOption("application/version", "1"),
 	)
 	// Honor display/window/handheld/orientation from the project. The
 	// engine's own iOS exporter substitutes these arrays from the
@@ -467,6 +461,17 @@ func androidLocalIP() (net.IP, error) {
 	return nil, fmt.Errorf("no non-loopback IPv4 address found")
 }
 
+// iosOption is the iOS preset's option, or otherwise if it has none.
+func iosOption(name, otherwise string) string {
+	if v, _ := presetOption("iOS", name); v != "" {
+		return v
+	}
+	return otherwise
+}
+
+// iosBundleID is the app's bundle identifier.
+func iosBundleID() string { return iosOption("application/bundle_identifier", "gd.graphics") }
+
 func (ios IOS) Run(args ...string) error {
 	if err := ios.BuildMain(splitDeviceRunArgs(args)...); err != nil {
 		return xray.New(err)
@@ -477,8 +482,12 @@ func (ios IOS) Run(args ...string) error {
 		return xray.New(err)
 	}
 
+	// SideStore takes the app the file at the URL is for by its name: it is
+	// served as the bundle's identifier, an install over the app before
+	// otherwise refused as the bundle not matching its source.
+	served := iosBundleID() + ".ipa"
 	values := url.Values{}
-	values.Add("url", "http://"+host.String()+":4431/"+project.AppleSafePackageName(project.Name)+".ipa")
+	values.Add("url", "http://"+host.String()+":4431/"+served)
 	sidestore_url := url.URL{
 		Scheme:   "sidestore",
 		Path:     "install",
@@ -499,7 +508,7 @@ func (ios IOS) Run(args ...string) error {
 	fmt.Println("(no QR? in SideStore: + > Add via URL >", values.Get("url"), ")")
 
 	return http.ListenAndServe(":4431", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Println("Serving", project.AppleSafePackageName(project.Name)+".ipa", "to", r.RemoteAddr)
+		fmt.Println("Serving", served, "to", r.RemoteAddr)
 		http.ServeFile(w, r, filepath.Join(project.ReleasesDirectory, "ios", "arm64", project.AppleSafePackageName(project.Name)+".ipa"))
 	}))
 }
