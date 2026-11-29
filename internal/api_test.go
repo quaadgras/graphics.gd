@@ -95,6 +95,6 @@ func TestNativeStructSize(t *testing.T) {
 }
 
 func TestLog(t *testing.T) {
-	gdunsafe.Log(gdunsafe.LogError, "This is a test error message", "go", "gd_test.TestLog", "gd_test.go", int(42), true)
-	gdunsafe.Log(gdunsafe.LogWarning, "This is a test warning message", "go", "gd_test.TestLog", "gd_test.go", int(43), true)
+	gd.EngineLog(0, "This is a test error message", "go", "gd_test.TestLog", "gd_test.go", int(42), true)
+	gd.EngineLog(1, "This is a test warning message", "go", "gd_test.TestLog", "gd_test.go", int(43), true)
 }

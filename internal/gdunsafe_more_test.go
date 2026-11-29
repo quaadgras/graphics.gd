@@ -544,6 +544,6 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("Log", func(t *testing.T) {
-		gdunsafe.Log(gdunsafe.LogWarning, "a warning from TestUnsafeMore (expected)", "", "TestUnsafeMore", "gdunsafe_more_test.go", 1, false)
+		gd.EngineLog(1, "a warning from TestUnsafeMore (expected)", "", "TestUnsafeMore", "gdunsafe_more_test.go", 1, false)
 	})
 }

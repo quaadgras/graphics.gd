@@ -56,7 +56,7 @@ func RecoverCall(call_error gdextension.Returns[gdextension.CallError]) {
 
 func recovery(err any) {
 	if traceALL || traceSystem {
-		gdunsafe.Log(gdunsafe.LogError, fmt.Sprint(err, "\n", string(debug.Stack())), "", "gdextension.recovery", "err.go", 18, true)
+		EngineLog(0, fmt.Sprint(err, "\n", string(debug.Stack())), "", "gdextension.recovery", "err.go", 18, true)
 	} else {
 		name, file, line := "", "", 0
 		var buf [10]uintptr
@@ -73,6 +73,6 @@ func recovery(err any) {
 			file, line = fn.FileLine(pc)
 			break
 		}
-		gdunsafe.Log(gdunsafe.LogError, fmt.Sprint(err), "", name, file, line, true)
+		EngineLog(0, fmt.Sprint(err), "", name, file, line, true)
 	}
 }

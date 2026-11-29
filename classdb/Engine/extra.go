@@ -38,6 +38,12 @@ func Version() string {
 //go:linkname version graphics%2egd.version
 func version() gdunsafe.String
 
+// engineLog reports an error (level 0) or a warning (1) to the engine, by
+// way of graphics.gd.
+//
+//go:linkname engineLog graphics%2egd.engineLog
+func engineLog(level uint32, text, code, fn, file string, line int, notifyEditor bool)
+
 var (
 	print_fn,
 	print_rich_fn,
@@ -128,7 +134,7 @@ func Raise(err error) { //gd:push_error
 	pc, file, line, ok := runtime.Caller(1)
 	if ok {
 		name := runtime.FuncForPC(pc).Name()
-		gdunsafe.Log(gdunsafe.LogError, err.Error(), "", name, file, int(int32(line)), false)
+		engineLog(0, err.Error(), "", name, file, int(int32(line)), false)
 	} else {
 		print_setup()
 		var variants []gdextension.Variant

@@ -1,1 +1,1 @@
-// The function that extra.go links to has no body here.
+// The functions that extra.go links to have no body here.

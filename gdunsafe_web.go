@@ -115,7 +115,7 @@ func gd_library_location() word { return word(gdextension.Host.Library.Location(
 func gd_thread_is_main() bool   { return gdextension.Host.Threads.Main() }
 
 func gd_log(level uint32, text, code, fn, file string, line int32, notify_editor bool) {
-	if LogLevel(level) == LogWarning {
+	if level == 1 { // a warning
 		gdextension.Host.Log.Warning(text, code, fn, file, line, notify_editor)
 		return
 	}

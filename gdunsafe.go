@@ -669,19 +669,13 @@ func LibraryLocation() String { return String{raw: gd_library_location()} }
 // OnTheMainThread reports whether the caller is on the engine's main thread.
 func OnTheMainThread() bool { return gd_thread_is_main() }
 
-// LogLevel is how serious a logged message is.
-type LogLevel uint32
-
-const (
-	LogError       LogLevel = 0 // an error
-	LogWarning     LogLevel = 1 // a warning
-	LogScriptError LogLevel = 2 // an error in a script
-)
-
-// Log reports a message the way the engine reports its own. text is the
+// engineLog reports a message the way the engine reports its own, as an
+// error (level 0), a warning (1) or an error in a script (2). text is the
 // message and code the condition that failed; fn, file and line say where.
-func Log(level LogLevel, text, code, fn, file string, line int, notifyEditor bool) {
-	gd_log(uint32(level), text, code, fn, file, int32(line), notifyEditor)
+// graphics.gd/classdb/Engine, which exports reporting to the engine, and
+// graphics.gd/internal link to it.
+func engineLog(level uint32, text, code, fn, file string, line int, notifyEditor bool) {
+	gd_log(level, text, code, fn, file, int32(line), notifyEditor)
 }
 
 // Engine memory.
