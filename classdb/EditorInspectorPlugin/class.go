@@ -26,36 +26,41 @@ To use [EditorInspectorPlugin], register it using the [EditorPlugin.AddInspector
 */
 package EditorInspectorPlugin
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/ClassDB"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/ClassDB"
+	"graphics.gd/classdb/Control"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -132,7 +137,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("EditorInspectorPlugin")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
+		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -224,7 +229,7 @@ func (Instance) _parse_category(impl func(ptr gdclass.Receiver, obj Object.Insta
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(category))
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj, category.String())
@@ -238,7 +243,7 @@ func (Instance) _parse_group(impl func(ptr gdclass.Receiver, obj Object.Instance
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(group))
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj, group.String())
@@ -255,10 +260,10 @@ func (Instance) _parse_property(impl func(ptr gdclass.Receiver, obj Object.Insta
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var atype = gd.UnsafeGet[variant.Type](p_args, 1)
-		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(name))
 		var hint_type = gd.UnsafeGet[ClassDB.PropertyHint](p_args, 3)
-		var hint_string = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 4)))))
+		var hint_string = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 4)))))
 		defer pointers.End(gd.InternalString(hint_string))
 		var usage_flags = gd.UnsafeGet[ClassDB.PropertyUsageFlags](p_args, 5)
 		var wide = gd.UnsafeGet[bool](p_args, 6)
@@ -388,7 +393,7 @@ func (class) _parse_category(impl func(ptr gdclass.Receiver, obj [1]gdreference.
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(category))
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj, category)
@@ -398,7 +403,7 @@ func (class) _parse_group(impl func(ptr gdclass.Receiver, obj [1]gdreference.Obj
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(group))
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj, group)
@@ -409,10 +414,10 @@ func (class) _parse_property(impl func(ptr gdclass.Receiver, obj [1]gdreference.
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var atype = gd.UnsafeGet[variant.Type](p_args, 1)
-		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(name))
 		var hint_type = gd.UnsafeGet[ClassDB.PropertyHint](p_args, 3)
-		var hint_string = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 4)))))
+		var hint_string = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 4)))))
 		defer pointers.End(gd.InternalString(hint_string))
 		var usage_flags = gd.UnsafeGet[ClassDB.PropertyUsageFlags](p_args, 5)
 		var wide = gd.UnsafeGet[bool](p_args, 6)
@@ -438,10 +443,10 @@ func (self class) AddCustomControl(control [1]gdclass.Control) { //gd:EditorInsp
 }
 func (self class) AddPropertyEditor(property String.Readable, editor [1]gdclass.Control, add_to_end bool, label String.Readable) { //gd:EditorInspectorPlugin.add_property_editor
 	r_args := struct {
-		property   gdextension.String
+		property   gdunsafe.String
 		editor     gdextension.Object
 		add_to_end bool
-		label      gdextension.String
+		label      gdunsafe.String
 	}{pointers.Get(gd.InternalString(property)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0])), add_to_end, pointers.Get(gd.InternalString(label))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property_editor), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -451,7 +456,7 @@ func (self class) AddPropertyEditor(property String.Readable, editor [1]gdclass.
 }
 func (self class) AddPropertyEditorForMultipleProperties(label String.Readable, properties Packed.Strings, editor [1]gdclass.Control) { //gd:EditorInspectorPlugin.add_property_editor_for_multiple_properties
 	r_args := struct {
-		label      gdextension.String
+		label      gdunsafe.String
 		properties gdextension.PackedArray[gdextension.String]
 		editor     gdextension.Object
 	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalPackedStrings(properties)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]))}

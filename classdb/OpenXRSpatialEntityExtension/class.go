@@ -7,41 +7,46 @@ OpenXR extension that handles spatial entities and, when enabled, allows queryin
 */
 package OpenXRSpatialEntityExtension
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/OpenXRExtensionWrapper"
-import "graphics.gd/classdb/OpenXRFutureResult"
-import "graphics.gd/classdb/OpenXRSpatialCapabilityConfigurationBaseHeader"
-import "graphics.gd/classdb/OpenXRSpatialComponentData"
-import "graphics.gd/classdb/OpenXRStructureBase"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector3"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/OpenXRExtensionWrapper"
+	"graphics.gd/classdb/OpenXRFutureResult"
+	"graphics.gd/classdb/OpenXRSpatialCapabilityConfigurationBaseHeader"
+	"graphics.gd/classdb/OpenXRSpatialComponentData"
+	"graphics.gd/classdb/OpenXRStructureBase"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector3"
+)
 
 var _ Object.ID
 
@@ -139,7 +144,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("OpenXRSpatialEntityExtension")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -501,7 +506,7 @@ func (self class) CreateSpatialContext(capability_configurations Array.Contains[
 	r_args := struct {
 		capability_configurations gdunsafe.Array
 		next                      gdextension.Object
-		user_callback             gdextension.Callable
+		user_callback             gdunsafe.Callable
 	}{pointers.Get(gd.InternalArray(capability_configurations)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_spatial_context), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeArray<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -535,7 +540,7 @@ func (self class) DiscoverSpatialEntitiesWithComponentData(spatial_context RID.A
 		spatial_context RID.Any
 		component_data  gdunsafe.Array
 		next            gdextension.Object
-		user_callback   gdextension.Callable
+		user_callback   gdunsafe.Callable
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.discover_spatial_entities_with_component_data), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -550,7 +555,7 @@ func (self class) DiscoverSpatialEntities(spatial_context RID.Any, component_typ
 		spatial_context RID.Any
 		component_types gdextension.PackedArray[int64]
 		next            gdextension.Object
-		user_callback   gdextension.Callable
+		user_callback   gdunsafe.Callable
 	}{spatial_context, pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.discover_spatial_entities), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -612,7 +617,7 @@ func (self class) GetString(spatial_snapshot RID.Any, buffer_id int64) String.Re
 		spatial_snapshot RID.Any
 		buffer_id        int64
 	}{spatial_snapshot, buffer_id}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

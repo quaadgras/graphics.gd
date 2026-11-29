@@ -10,35 +10,40 @@ To use [EditorSceneFormatImporter], register it using the [EditorPlugin.AddScene
 */
 package EditorSceneFormatImporter
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/ClassDB"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/ClassDB"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -114,7 +119,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("EditorSceneFormatImporter")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
+		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -201,10 +206,10 @@ Perform the bulk of the scene import logic here, for example using [GLTFDocument
 */
 func (Instance) _import_scene(impl func(ptr gdclass.Receiver, path string, flags Flags, options map[string]any) Object.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var flags = gd.UnsafeGet[int64](p_args, 1)
-		var options = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 2)))))
+		var options = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(options))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String(), Flags(flags), gd.DictionaryAs[map[string]any](options))
@@ -231,7 +236,7 @@ When the user is editing project settings, 'path' will be empty. It is recommend
 */
 func (Instance) _get_import_options(impl func(ptr gdclass.Receiver, path string)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		impl(self, path.String())
@@ -243,10 +248,10 @@ Should return true to show the given option, false to hide the given option, or 
 */
 func (Instance) _get_option_visibility(impl func(ptr gdclass.Receiver, path string, for_animation bool, option string) any) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
-		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(option))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String(), for_animation, option.String())
@@ -341,10 +346,10 @@ func (class) _get_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb
 }
 func (class) _import_scene(impl func(ptr gdclass.Receiver, path String.Readable, flags int64, options Dictionary.Any) [1]gdreference.Object) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var flags = gd.UnsafeGet[int64](p_args, 1)
-		var options = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 2)))))
+		var options = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(options))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path, flags, options)
@@ -358,7 +363,7 @@ func (class) _import_scene(impl func(ptr gdclass.Receiver, path String.Readable,
 }
 func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		impl(self, path)
@@ -366,10 +371,10 @@ func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Rea
 }
 func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.Readable, for_animation bool, option String.Readable) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
-		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(option))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path, for_animation, option)
@@ -384,7 +389,7 @@ func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.
 
 func (self class) AddImportOption(name String.Readable, value variant.Any) { //gd:EditorSceneFormatImporter.add_import_option
 	r_args := struct {
-		name  gdextension.String
+		name  gdunsafe.String
 		value gdextension.Variant
 	}{pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
@@ -395,10 +400,10 @@ func (self class) AddImportOption(name String.Readable, value variant.Any) { //g
 func (self class) AddImportOptionAdvanced(atype variant.Type, name String.Readable, default_value variant.Any, hint ClassDB.PropertyHint, hint_string String.Readable, usage_flags int64) { //gd:EditorSceneFormatImporter.add_import_option_advanced
 	r_args := struct {
 		atype         variant.Type
-		name          gdextension.String
+		name          gdunsafe.String
 		default_value gdextension.Variant
 		hint          ClassDB.PropertyHint
-		hint_string   gdextension.String
+		hint_string   gdunsafe.String
 		usage_flags   int64
 	}{atype, pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(default_value))), hint, pointers.Get(gd.InternalString(hint_string)), usage_flags}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option_advanced), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))

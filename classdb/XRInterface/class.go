@@ -9,38 +9,43 @@ Interfaces should be written in such a way that simply enabling them will give u
 */
 package XRInterface
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/Projection"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform3D"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector3"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/Projection"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform3D"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector3"
+)
 
 var _ Object.ID
 
@@ -140,7 +145,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("XRInterface")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -398,7 +403,7 @@ func (self Instance) SetArIsAnchorDetectionEnabled(value bool) Instance { //gd:X
 
 func (self class) GetName() String.Name { //gd:XRInterface.get_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
@@ -443,7 +448,7 @@ func (self class) Uninitialize() { //gd:XRInterface.uninitialize
 }
 func (self class) GetSystemInfo() Dictionary.Any { //gd:XRInterface.get_system_info
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_system_info), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_system_info), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -471,8 +476,8 @@ func (self class) GetViewCount() int64 { //gd:XRInterface.get_view_count
 }
 func (self class) TriggerHapticPulse(action_name String.Readable, tracker_name String.Name, frequency float64, amplitude float64, duration_sec float64, delay_sec float64) { //gd:XRInterface.trigger_haptic_pulse
 	r_args := struct {
-		action_name  gdextension.String
-		tracker_name gdextension.StringName
+		action_name  gdunsafe.String
+		tracker_name gdunsafe.StringName
 		frequency    float64
 		amplitude    float64
 		duration_sec float64

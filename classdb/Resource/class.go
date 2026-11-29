@@ -20,35 +20,40 @@ Note: In C#, resources will not be freed instantly after they are no longer in u
 */
 package Resource
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -137,7 +142,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Resource")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -280,7 +285,7 @@ Override this method to execute additional logic after [SetPathCache] is called 
 */
 func (Instance) _set_path_cache(impl func(ptr gdclass.Receiver, path string)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		impl(self, path.String())
@@ -616,7 +621,7 @@ func (class) _reset_state(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClass
 }
 func (class) _set_path_cache(impl func(ptr gdclass.Receiver, path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		impl(self, path)
@@ -624,39 +629,39 @@ func (class) _set_path_cache(impl func(ptr gdclass.Receiver, path String.Readabl
 }
 
 func (self class) SetPath(path String.Readable) { //gd:Resource.set_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) TakeOverPath(path String.Readable) { //gd:Resource.take_over_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.take_over_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetPath() String.Readable { //gd:Resource.get_path
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetPathCache(path String.Readable) { //gd:Resource.set_path_cache
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_cache), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) SetName(name String.Readable) { //gd:Resource.set_name
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetName() String.Readable { //gd:Resource.get_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -694,8 +699,8 @@ func (self class) ResetState() { //gd:Resource.reset_state
 }
 func (self class) SetIdForPath(path String.Readable, id String.Readable) { //gd:Resource.set_id_for_path
 	r_args := struct {
-		path gdextension.String
-		id   gdextension.String
+		path gdunsafe.String
+		id   gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(id))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_id_for_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -703,8 +708,8 @@ func (self class) SetIdForPath(path String.Readable, id String.Readable) { //gd:
 	runtime.KeepAlive(id)
 }
 func (self class) GetIdForPath(path String.Readable) String.Readable { //gd:Resource.get_id_for_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_id_for_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_id_for_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -719,19 +724,19 @@ func (self class) IsBuiltIn() bool { //gd:Resource.is_built_in
 }
 func (self class) GenerateSceneUniqueId() String.Readable { //gd:Resource.generate_scene_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.generate_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.generate_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSceneUniqueId(id String.Readable) { //gd:Resource.set_scene_unique_id
-	r_args := struct{ id gdextension.String }{pointers.Get(gd.InternalString(id))}
+	r_args := struct{ id gdunsafe.String }{pointers.Get(gd.InternalString(id))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_scene_unique_id), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(id)
 }
 func (self class) GetSceneUniqueId() String.Readable { //gd:Resource.get_scene_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

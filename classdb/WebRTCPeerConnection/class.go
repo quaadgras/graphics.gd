@@ -15,35 +15,40 @@ After these steps, the connection should be established. Refer to the linked tut
 */
 package WebRTCPeerConnection
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/WebRTCDataChannel"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/WebRTCDataChannel"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -127,7 +132,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("WebRTCPeerConnection")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -391,12 +396,12 @@ func New() Instance {
 }
 
 func (self class) SetDefaultExtension(extension_class String.Name) { //gd:WebRTCPeerConnection.set_default_extension
-	r_args := struct{ extension_class gdextension.StringName }{pointers.Get(gd.InternalStringName(extension_class))}
+	r_args := struct{ extension_class gdunsafe.StringName }{pointers.Get(gd.InternalStringName(extension_class))}
 	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.set_default_extension), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(extension_class)
 }
 func (self class) Initialize(configuration Dictionary.Any) Error.Code { //gd:WebRTCPeerConnection.initialize
-	r_args := struct{ configuration gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(configuration))}
+	r_args := struct{ configuration gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(configuration))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.initialize), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(configuration)
@@ -405,8 +410,8 @@ func (self class) Initialize(configuration Dictionary.Any) Error.Code { //gd:Web
 }
 func (self class) CreateDataChannel(label String.Readable, options Dictionary.Any) [1]gdclass.WebRTCDataChannel { //gd:WebRTCPeerConnection.create_data_channel
 	r_args := struct {
-		label   gdextension.String
-		options gdextension.Dictionary
+		label   gdunsafe.String
+		options gdunsafe.Dictionary
 	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalDictionary(options))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_data_channel), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -424,8 +429,8 @@ func (self class) CreateOffer() Error.Code { //gd:WebRTCPeerConnection.create_of
 }
 func (self class) SetLocalDescription(atype String.Readable, sdp String.Readable) Error.Code { //gd:WebRTCPeerConnection.set_local_description
 	r_args := struct {
-		atype gdextension.String
-		sdp   gdextension.String
+		atype gdunsafe.String
+		sdp   gdunsafe.String
 	}{pointers.Get(gd.InternalString(atype)), pointers.Get(gd.InternalString(sdp))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.set_local_description), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -436,8 +441,8 @@ func (self class) SetLocalDescription(atype String.Readable, sdp String.Readable
 }
 func (self class) SetRemoteDescription(atype String.Readable, sdp String.Readable) Error.Code { //gd:WebRTCPeerConnection.set_remote_description
 	r_args := struct {
-		atype gdextension.String
-		sdp   gdextension.String
+		atype gdunsafe.String
+		sdp   gdunsafe.String
 	}{pointers.Get(gd.InternalString(atype)), pointers.Get(gd.InternalString(sdp))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.set_remote_description), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -448,9 +453,9 @@ func (self class) SetRemoteDescription(atype String.Readable, sdp String.Readabl
 }
 func (self class) AddIceCandidate(media String.Readable, index int64, name String.Readable) Error.Code { //gd:WebRTCPeerConnection.add_ice_candidate
 	r_args := struct {
-		media gdextension.String
+		media gdunsafe.String
 		index int64
-		name  gdextension.String
+		name  gdunsafe.String
 	}{pointers.Get(gd.InternalString(media)), index, pointers.Get(gd.InternalString(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_ice_candidate), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

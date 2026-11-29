@@ -15,35 +15,40 @@ Important: The _from_system methods use the system clock that the user can manua
 */
 package Time
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -136,7 +141,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Time")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -375,21 +380,21 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) GetDatetimeDictFromUnixTime(unix_time_val int64) Dictionary.Any { //gd:Time.get_datetime_dict_from_unix_time
 	once.Do(singleton)
 	r_args := struct{ unix_time_val int64 }{unix_time_val}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetDateDictFromUnixTime(unix_time_val int64) Dictionary.Any { //gd:Time.get_date_dict_from_unix_time
 	once.Do(singleton)
 	r_args := struct{ unix_time_val int64 }{unix_time_val}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_date_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_date_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetTimeDictFromUnixTime(unix_time_val int64) Dictionary.Any { //gd:Time.get_time_dict_from_unix_time
 	once.Do(singleton)
 	r_args := struct{ unix_time_val int64 }{unix_time_val}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_dict_from_unix_time), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -399,31 +404,31 @@ func (self class) GetDatetimeStringFromUnixTime(unix_time_val int64, use_space b
 		unix_time_val int64
 		use_space     bool
 	}{unix_time_val, use_space}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDateStringFromUnixTime(unix_time_val int64) String.Readable { //gd:Time.get_date_string_from_unix_time
 	once.Do(singleton)
 	r_args := struct{ unix_time_val int64 }{unix_time_val}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_date_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_date_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTimeStringFromUnixTime(unix_time_val int64) String.Readable { //gd:Time.get_time_string_from_unix_time
 	once.Do(singleton)
 	r_args := struct{ unix_time_val int64 }{unix_time_val}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_time_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_time_string_from_unix_time), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDatetimeDictFromDatetimeString(datetime String.Readable, weekday bool) Dictionary.Any { //gd:Time.get_datetime_dict_from_datetime_string
 	once.Do(singleton)
 	r_args := struct {
-		datetime gdextension.String
+		datetime gdunsafe.String
 		weekday  bool
 	}{pointers.Get(gd.InternalString(datetime)), weekday}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_datetime_string), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_datetime_string), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(datetime)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -431,17 +436,17 @@ func (self class) GetDatetimeDictFromDatetimeString(datetime String.Readable, we
 func (self class) GetDatetimeStringFromDatetimeDict(datetime Dictionary.Any, use_space bool) String.Readable { //gd:Time.get_datetime_string_from_datetime_dict
 	once.Do(singleton)
 	r_args := struct {
-		datetime  gdextension.Dictionary
+		datetime  gdunsafe.Dictionary
 		use_space bool
 	}{pointers.Get(gd.InternalDictionary(datetime)), use_space}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_datetime_dict), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeDictionary<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_datetime_dict), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeDictionary<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(datetime)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetUnixTimeFromDatetimeDict(datetime Dictionary.Any) int64 { //gd:Time.get_unix_time_from_datetime_dict
 	once.Do(singleton)
-	r_args := struct{ datetime gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(datetime))}
+	r_args := struct{ datetime gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(datetime))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_unix_time_from_datetime_dict), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(datetime)
 	var ret = r_ret
@@ -449,7 +454,7 @@ func (self class) GetUnixTimeFromDatetimeDict(datetime Dictionary.Any) int64 { /
 }
 func (self class) GetUnixTimeFromDatetimeString(datetime String.Readable) int64 { //gd:Time.get_unix_time_from_datetime_string
 	once.Do(singleton)
-	r_args := struct{ datetime gdextension.String }{pointers.Get(gd.InternalString(datetime))}
+	r_args := struct{ datetime gdunsafe.String }{pointers.Get(gd.InternalString(datetime))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_unix_time_from_datetime_string), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(datetime)
 	var ret = r_ret
@@ -458,28 +463,28 @@ func (self class) GetUnixTimeFromDatetimeString(datetime String.Readable) int64 
 func (self class) GetOffsetStringFromOffsetMinutes(offset_minutes int64) String.Readable { //gd:Time.get_offset_string_from_offset_minutes
 	once.Do(singleton)
 	r_args := struct{ offset_minutes int64 }{offset_minutes}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_offset_string_from_offset_minutes), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_offset_string_from_offset_minutes), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDatetimeDictFromSystem(utc bool) Dictionary.Any { //gd:Time.get_datetime_dict_from_system
 	once.Do(singleton)
 	r_args := struct{ utc bool }{utc}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_datetime_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetDateDictFromSystem(utc bool) Dictionary.Any { //gd:Time.get_date_dict_from_system
 	once.Do(singleton)
 	r_args := struct{ utc bool }{utc}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_date_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_date_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetTimeDictFromSystem(utc bool) Dictionary.Any { //gd:Time.get_time_dict_from_system
 	once.Do(singleton)
 	r_args := struct{ utc bool }{utc}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_dict_from_system), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -489,28 +494,28 @@ func (self class) GetDatetimeStringFromSystem(utc bool, use_space bool) String.R
 		utc       bool
 		use_space bool
 	}{utc, use_space}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_datetime_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDateStringFromSystem(utc bool) String.Readable { //gd:Time.get_date_string_from_system
 	once.Do(singleton)
 	r_args := struct{ utc bool }{utc}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_date_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_date_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTimeStringFromSystem(utc bool) String.Readable { //gd:Time.get_time_string_from_system
 	once.Do(singleton)
 	r_args := struct{ utc bool }{utc}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_time_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_time_string_from_system), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTimeZoneFromSystem() Dictionary.Any { //gd:Time.get_time_zone_from_system
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_zone_from_system), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_time_zone_from_system), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }

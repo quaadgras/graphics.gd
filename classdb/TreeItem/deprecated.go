@@ -4,17 +4,22 @@
 
 package TreeItem
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/String"
+)
 
 /*
 Sets the given column's custom draw callback to the 'callback' method on 'object'.
@@ -41,7 +46,7 @@ func (self class) SetCustomDraw(column int64, obj [1]gdreference.Object, callbac
 	r_args := struct {
 		column   int64
 		obj      gdextension.Object
-		callback gdextension.StringName
+		callback gdunsafe.StringName
 	}{column, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(callback))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_draw), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

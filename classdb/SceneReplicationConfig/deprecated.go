@@ -4,15 +4,20 @@
 
 package SceneReplicationConfig
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/String"
+)
 
 /*
 Returns true if the property identified by the given 'path' is configured to be synchronized on process.
@@ -62,7 +67,7 @@ func (self Instance) PropertySetWatch(path string, enabled bool) { //gd:SceneRep
 //
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetSync(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_sync
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_sync), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -75,7 +80,7 @@ func (self class) PropertyGetSync(path Path.ToNode) bool { //gd:SceneReplication
 // [PropertySetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertySetReplicationMode
 func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneReplicationConfig.property_set_sync
 	r_args := struct {
-		path    gdextension.NodePath
+		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_sync), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -87,7 +92,7 @@ func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneRe
 //
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetWatch(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_watch
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_watch), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -100,7 +105,7 @@ func (self class) PropertyGetWatch(path Path.ToNode) bool { //gd:SceneReplicatio
 // [PropertySetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertySetReplicationMode
 func (self class) PropertySetWatch(path Path.ToNode, enabled bool) { //gd:SceneReplicationConfig.property_set_watch
 	r_args := struct {
-		path    gdextension.NodePath
+		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_watch), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))

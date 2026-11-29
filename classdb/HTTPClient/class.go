@@ -31,36 +31,41 @@ Warning: TLS certificate revocation and certificate pinning are currently not su
 */
 package HTTPClient
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/StreamPeer"
-import "graphics.gd/classdb/TLSOptions"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/StreamPeer"
+	"graphics.gd/classdb/TLSOptions"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -154,7 +159,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("HTTPClient")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -480,7 +485,7 @@ func (self Instance) SetReadChunkSize(value int) Instance { //gd:HTTPClient.read
 
 func (self class) ConnectToHost(host String.Readable, port int64, tls_options [1]gdclass.TLSOptions) Error.Code { //gd:HTTPClient.connect_to_host
 	r_args := struct {
-		host        gdextension.String
+		host        gdunsafe.String
 		port        int64
 		tls_options gdextension.Object
 	}{pointers.Get(gd.InternalString(host)), port, gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(tls_options[0])[0]))}
@@ -507,7 +512,7 @@ func (self class) GetConnection() [1]gdclass.StreamPeer { //gd:HTTPClient.get_co
 func (self class) RequestRaw(method Method, url String.Readable, headers Packed.Strings, body Packed.Bytes) Error.Code { //gd:HTTPClient.request_raw
 	r_args := struct {
 		method  Method
-		url     gdextension.String
+		url     gdunsafe.String
 		headers gdextension.PackedArray[gdextension.String]
 		body    gdextension.PackedArray[byte]
 	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](body.Array)))}
@@ -522,9 +527,9 @@ func (self class) RequestRaw(method Method, url String.Readable, headers Packed.
 func (self class) Request(method Method, url String.Readable, headers Packed.Strings, body String.Readable) Error.Code { //gd:HTTPClient.request
 	r_args := struct {
 		method  Method
-		url     gdextension.String
+		url     gdunsafe.String
 		headers gdextension.PackedArray[gdextension.String]
-		body    gdextension.String
+		body    gdunsafe.String
 	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalString(body))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.request), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -569,7 +574,7 @@ func (self class) GetResponseHeaders() Packed.Strings { //gd:HTTPClient.get_resp
 }
 func (self class) GetResponseHeadersAsDictionary() Dictionary.Any { //gd:HTTPClient.get_response_headers_as_dictionary
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_response_headers_as_dictionary), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_response_headers_as_dictionary), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -628,7 +633,7 @@ func (self class) Poll() Error.Code { //gd:HTTPClient.poll
 }
 func (self class) SetHttpProxy(host String.Readable, port int64) { //gd:HTTPClient.set_http_proxy
 	r_args := struct {
-		host gdextension.String
+		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_http_proxy), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -637,7 +642,7 @@ func (self class) SetHttpProxy(host String.Readable, port int64) { //gd:HTTPClie
 }
 func (self class) SetHttpsProxy(host String.Readable, port int64) { //gd:HTTPClient.set_https_proxy
 	r_args := struct {
-		host gdextension.String
+		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_https_proxy), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -645,8 +650,8 @@ func (self class) SetHttpsProxy(host String.Readable, port int64) { //gd:HTTPCli
 	runtime.KeepAlive(host)
 }
 func (self class) QueryStringFromDict(fields Dictionary.Any) String.Readable { //gd:HTTPClient.query_string_from_dict
-	r_args := struct{ fields gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(fields))}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.query_string_from_dict), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ fields gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(fields))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.query_string_from_dict), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fields)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))

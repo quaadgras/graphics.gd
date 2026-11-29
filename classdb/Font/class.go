@@ -5,40 +5,45 @@ Abstract base class for different font types. It has methods for drawing text an
 */
 package Font
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/classdb/TextServer"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Vector2"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/GUI"
+	"graphics.gd/classdb/Resource"
+	"graphics.gd/classdb/TextServer"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Vector2"
+)
 
 var _ Object.ID
 
@@ -147,7 +152,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Font")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -755,7 +760,7 @@ func (self class) GetFallbacks() Array.Contains[[1]gdclass.Font] { //gd:Font.get
 }
 func (self class) FindVariation(variation_coordinates Dictionary.Any, face_index int64, strength float64, transform Transform2D.OriginXY, spacing_top int64, spacing_bottom int64, spacing_space int64, spacing_glyph int64, baseline_offset float64, palette_index int64, custom_colors Packed.Array[Color.RGBA]) RID.Any { //gd:Font.find_variation
 	r_args := struct {
-		variation_coordinates gdextension.Dictionary
+		variation_coordinates gdunsafe.Dictionary
 		face_index            int64
 		strength              float64
 		transform             Transform2D.OriginXY
@@ -818,21 +823,21 @@ func (self class) GetUnderlineThickness(font_size int64) float64 { //gd:Font.get
 }
 func (self class) GetFontName() String.Readable { //gd:Font.get_font_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_font_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_font_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetFontStyleName() String.Readable { //gd:Font.get_font_style_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_font_style_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_font_style_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetOtNameStrings() Dictionary.Any { //gd:Font.get_ot_name_strings
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_ot_name_strings), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_ot_name_strings), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -867,7 +872,7 @@ func (self class) GetPaletteCount() int64 { //gd:Font.get_palette_count
 }
 func (self class) GetPaletteName(index int64) String.Readable { //gd:Font.get_palette_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_palette_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_palette_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -888,7 +893,7 @@ func (self class) GetSpacing(spacing TextServer.SpacingType) int64 { //gd:Font.g
 }
 func (self class) GetOpentypeFeatures() Dictionary.Any { //gd:Font.get_opentype_features
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_opentype_features), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_opentype_features), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -903,7 +908,7 @@ func (self class) SetCacheCapacity(single_line int64, multi_line int64) { //gd:F
 }
 func (self class) GetStringSize(text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation) Vector2.XY { //gd:Font.get_string_size
 	r_args := struct {
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -919,7 +924,7 @@ func (self class) GetStringSize(text String.Readable, alignment GUI.HorizontalAl
 }
 func (self class) GetMultilineStringSize(text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, max_lines int64, brk_flags TextServer.LineBreakFlag, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation) Vector2.XY { //gd:Font.get_multiline_string_size
 	r_args := struct {
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -939,7 +944,7 @@ func (self class) DrawString(canvas_item RID.Any, pos Vector2.XY, text String.Re
 	r_args := struct {
 		canvas_item         RID.Any
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -957,7 +962,7 @@ func (self class) DrawMultilineString(canvas_item RID.Any, pos Vector2.XY, text 
 	r_args := struct {
 		canvas_item         RID.Any
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -977,7 +982,7 @@ func (self class) DrawStringOutline(canvas_item RID.Any, pos Vector2.XY, text St
 	r_args := struct {
 		canvas_item         RID.Any
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -996,7 +1001,7 @@ func (self class) DrawMultilineStringOutline(canvas_item RID.Any, pos Vector2.XY
 	r_args := struct {
 		canvas_item         RID.Any
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -1061,13 +1066,13 @@ func (self class) HasChar(char int64) bool { //gd:Font.has_char
 }
 func (self class) GetSupportedChars() String.Readable { //gd:Font.get_supported_chars
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_supported_chars), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_supported_chars), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsLanguageSupported(language String.Readable) bool { //gd:Font.is_language_supported
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_language_supported), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
@@ -1075,7 +1080,7 @@ func (self class) IsLanguageSupported(language String.Readable) bool { //gd:Font
 	return ret
 }
 func (self class) IsScriptSupported(script String.Readable) bool { //gd:Font.is_script_supported
-	r_args := struct{ script gdextension.String }{pointers.Get(gd.InternalString(script))}
+	r_args := struct{ script gdunsafe.String }{pointers.Get(gd.InternalString(script))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_script_supported), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script)
@@ -1084,14 +1089,14 @@ func (self class) IsScriptSupported(script String.Readable) bool { //gd:Font.is_
 }
 func (self class) GetSupportedFeatureList() Dictionary.Any { //gd:Font.get_supported_feature_list
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_supported_feature_list), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_supported_feature_list), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetSupportedVariationList() Dictionary.Any { //gd:Font.get_supported_variation_list
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_supported_variation_list), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_supported_variation_list), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret

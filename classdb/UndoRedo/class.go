@@ -61,35 +61,40 @@ If you are registering multiple properties/method which depend on one another, b
 */
 package UndoRedo
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -185,7 +190,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("UndoRedo")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -511,7 +516,7 @@ func (self Instance) SetMaxSteps(value int) Instance { //gd:UndoRedo.max_steps
 
 func (self class) CreateAction(name String.Readable, merge_mode MergeMode, backward_undo_ops bool) { //gd:UndoRedo.create_action
 	r_args := struct {
-		name              gdextension.String
+		name              gdunsafe.String
 		merge_mode        MergeMode
 		backward_undo_ops bool
 	}{pointers.Get(gd.InternalString(name)), merge_mode, backward_undo_ops}
@@ -532,13 +537,13 @@ func (self class) IsCommittingAction() bool { //gd:UndoRedo.is_committing_action
 	return ret
 }
 func (self class) AddDoMethod(callable Callable.Function) { //gd:UndoRedo.add_do_method
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_do_method), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
 }
 func (self class) AddUndoMethod(callable Callable.Function) { //gd:UndoRedo.add_undo_method
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_undo_method), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
@@ -546,7 +551,7 @@ func (self class) AddUndoMethod(callable Callable.Function) { //gd:UndoRedo.add_
 func (self class) AddDoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:UndoRedo.add_do_property
 	r_args := struct {
 		obj      gdextension.Object
-		property gdextension.StringName
+		property gdunsafe.StringName
 		value    gdextension.Variant
 	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_do_property), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -558,7 +563,7 @@ func (self class) AddDoProperty(obj [1]gdreference.Object, property String.Name,
 func (self class) AddUndoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:UndoRedo.add_undo_property
 	r_args := struct {
 		obj      gdextension.Object
-		property gdextension.StringName
+		property gdunsafe.StringName
 		value    gdextension.Variant
 	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_undo_property), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -605,7 +610,7 @@ func (self class) GetCurrentAction() int64 { //gd:UndoRedo.get_current_action
 }
 func (self class) GetActionName(id int64) String.Readable { //gd:UndoRedo.get_action_name
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_action_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_action_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -617,7 +622,7 @@ func (self class) ClearHistory(increase_version bool) { //gd:UndoRedo.clear_hist
 }
 func (self class) GetCurrentActionName() String.Readable { //gd:UndoRedo.get_current_action_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_current_action_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_current_action_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

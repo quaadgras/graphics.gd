@@ -9,41 +9,46 @@ Intended for use with GDExtension to create custom implementations of [PhysicsSe
 */
 package PhysicsServer2DExtension
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Engine"
-import "graphics.gd/classdb/PhysicsDirectBodyState2D"
-import "graphics.gd/classdb/PhysicsDirectSpaceState2D"
-import "graphics.gd/classdb/PhysicsServer2D"
-import "graphics.gd/internal/gdmemory"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Vector2"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/PhysicsDirectBodyState2D"
+	"graphics.gd/classdb/PhysicsDirectSpaceState2D"
+	"graphics.gd/classdb/PhysicsServer2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/gdmemory"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Vector2"
+)
 
 var _ Object.ID
 
@@ -119,7 +124,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("PhysicsServer2DExtension")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1854,7 +1859,7 @@ Overridable version of [PhysicsServer2D.AreaSetMonitorCallback].
 func (Instance) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Area2D, callback func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int))) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Area2D(area), gd.CallableAs[func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int)](gd.InternalCallable(callback)))
@@ -1869,7 +1874,7 @@ Overridable version of [PhysicsServer2D.AreaSetAreaMonitorCallback].
 func (Instance) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Area2D, callback func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int))) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Area2D(area), gd.CallableAs[func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int)](gd.InternalCallable(callback)))
@@ -2699,7 +2704,7 @@ Overridable version of [PhysicsServer2D.BodySetStateSyncCallback].
 func (Instance) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body RID.Body2D, callable func(state PhysicsDirectBodyState2D.Instance))) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body2D(body), gd.CallableAs[func(state PhysicsDirectBodyState2D.Instance)](gd.InternalCallable(callable)))
@@ -2714,7 +2719,7 @@ Overridable version of [PhysicsServer2D.BodySetForceIntegrationCallback].
 func (Instance) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver, body RID.Body2D, callable func(state PhysicsDirectBodyState2D.Instance, userdata any), userdata any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
 		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(userdata))
@@ -3684,7 +3689,7 @@ func (class) _area_set_pickable(impl func(ptr gdclass.Receiver, area RID.Any, pi
 func (class) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Any, callback Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
 		self := gdclass.ReceiverOf(class)
 		impl(self, area, callback)
@@ -3693,7 +3698,7 @@ func (class) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID
 func (class) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Any, callback Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
 		self := gdclass.ReceiverOf(class)
 		impl(self, area, callback)
@@ -4173,7 +4178,7 @@ func (class) _body_is_omitting_force_integration(impl func(ptr gdclass.Receiver,
 func (class) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body RID.Any, callable Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
 		self := gdclass.ReceiverOf(class)
 		impl(self, body, callable)
@@ -4182,7 +4187,7 @@ func (class) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body 
 func (class) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver, body RID.Any, callable Callable.Function, userdata variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
-		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdextension.Callable](p_args, 1)))))
+		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
 		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(userdata))

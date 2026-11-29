@@ -11,47 +11,52 @@ At runtime, [Window]s will not close automatically when requested. You need to h
 */
 package Window
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/DisplayServer"
-import "graphics.gd/classdb/Font"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/StyleBox"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/classdb/Theme"
-import "graphics.gd/classdb/Viewport"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2i"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector2i"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/DisplayServer"
+	"graphics.gd/classdb/Font"
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/StyleBox"
+	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/Theme"
+	"graphics.gd/classdb/Viewport"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2i"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
+)
 
 var _ Object.ID
 
@@ -259,7 +264,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Window")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -2167,14 +2172,14 @@ func (class) _get_contents_minimum_size(impl func(ptr gdclass.Receiver) Vector2.
 }
 
 func (self class) SetTitle(title String.Readable) { //gd:Window.set_title
-	r_args := struct{ title gdextension.String }{pointers.Get(gd.InternalString(title))}
+	r_args := struct{ title gdunsafe.String }{pointers.Get(gd.InternalString(title))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_title), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 }
 func (self class) GetTitle() String.Readable { //gd:Window.get_title
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_title), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_title), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2603,14 +2608,14 @@ func (self class) GetTheme() [1]gdclass.Theme { //gd:Window.get_theme
 	return ret
 }
 func (self class) SetThemeTypeVariation(theme_type String.Name) { //gd:Window.set_theme_type_variation
-	r_args := struct{ theme_type gdextension.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
+	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_theme_type_variation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetThemeTypeVariation() String.Name { //gd:Window.get_theme_type_variation
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_theme_type_variation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_theme_type_variation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
@@ -2627,7 +2632,7 @@ func (self class) EndBulkThemeOverride() { //gd:Window.end_bulk_theme_override
 }
 func (self class) AddThemeIconOverride(name String.Name, texture [1]gdclass.Texture2D) { //gd:Window.add_theme_icon_override
 	r_args := struct {
-		name    gdextension.StringName
+		name    gdunsafe.StringName
 		texture gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_icon_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
@@ -2637,7 +2642,7 @@ func (self class) AddThemeIconOverride(name String.Name, texture [1]gdclass.Text
 }
 func (self class) AddThemeStyleboxOverride(name String.Name, stylebox [1]gdclass.StyleBox) { //gd:Window.add_theme_stylebox_override
 	r_args := struct {
-		name     gdextension.StringName
+		name     gdunsafe.StringName
 		stylebox gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetStyleBox(stylebox[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_stylebox_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
@@ -2647,7 +2652,7 @@ func (self class) AddThemeStyleboxOverride(name String.Name, stylebox [1]gdclass
 }
 func (self class) AddThemeFontOverride(name String.Name, font [1]gdclass.Font) { //gd:Window.add_theme_font_override
 	r_args := struct {
-		name gdextension.StringName
+		name gdunsafe.StringName
 		font gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_font_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
@@ -2657,7 +2662,7 @@ func (self class) AddThemeFontOverride(name String.Name, font [1]gdclass.Font) {
 }
 func (self class) AddThemeFontSizeOverride(name String.Name, font_size int64) { //gd:Window.add_theme_font_size_override
 	r_args := struct {
-		name      gdextension.StringName
+		name      gdunsafe.StringName
 		font_size int64
 	}{pointers.Get(gd.InternalStringName(name)), font_size}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_font_size_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2666,7 +2671,7 @@ func (self class) AddThemeFontSizeOverride(name String.Name, font_size int64) { 
 }
 func (self class) AddThemeColorOverride(name String.Name, color Color.RGBA) { //gd:Window.add_theme_color_override
 	r_args := struct {
-		name  gdextension.StringName
+		name  gdunsafe.StringName
 		color Color.RGBA
 	}{pointers.Get(gd.InternalStringName(name)), color}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_color_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
@@ -2675,7 +2680,7 @@ func (self class) AddThemeColorOverride(name String.Name, color Color.RGBA) { //
 }
 func (self class) AddThemeConstantOverride(name String.Name, constant int64) { //gd:Window.add_theme_constant_override
 	r_args := struct {
-		name     gdextension.StringName
+		name     gdunsafe.StringName
 		constant int64
 	}{pointers.Get(gd.InternalStringName(name)), constant}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_constant_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2683,45 +2688,45 @@ func (self class) AddThemeConstantOverride(name String.Name, constant int64) { /
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeIconOverride(name String.Name) { //gd:Window.remove_theme_icon_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_icon_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeStyleboxOverride(name String.Name) { //gd:Window.remove_theme_stylebox_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_stylebox_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeFontOverride(name String.Name) { //gd:Window.remove_theme_font_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_font_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeFontSizeOverride(name String.Name) { //gd:Window.remove_theme_font_size_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_font_size_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeColorOverride(name String.Name) { //gd:Window.remove_theme_color_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_color_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeConstantOverride(name String.Name) { //gd:Window.remove_theme_constant_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_constant_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetThemeIcon(name String.Name, theme_type String.Name) [1]gdclass.Texture2D { //gd:Window.get_theme_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2732,8 +2737,8 @@ func (self class) GetThemeIcon(name String.Name, theme_type String.Name) [1]gdcl
 }
 func (self class) GetThemeStylebox(name String.Name, theme_type String.Name) [1]gdclass.StyleBox { //gd:Window.get_theme_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_stylebox), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2744,8 +2749,8 @@ func (self class) GetThemeStylebox(name String.Name, theme_type String.Name) [1]
 }
 func (self class) GetThemeFont(name String.Name, theme_type String.Name) [1]gdclass.Font { //gd:Window.get_theme_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_font), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2756,8 +2761,8 @@ func (self class) GetThemeFont(name String.Name, theme_type String.Name) [1]gdcl
 }
 func (self class) GetThemeFontSize(name String.Name, theme_type String.Name) int64 { //gd:Window.get_theme_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_theme_font_size), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2768,8 +2773,8 @@ func (self class) GetThemeFontSize(name String.Name, theme_type String.Name) int
 }
 func (self class) GetThemeColor(name String.Name, theme_type String.Name) Color.RGBA { //gd:Window.get_theme_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_theme_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2780,8 +2785,8 @@ func (self class) GetThemeColor(name String.Name, theme_type String.Name) Color.
 }
 func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int64 { //gd:Window.get_theme_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_theme_constant), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2791,7 +2796,7 @@ func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int
 	return ret
 }
 func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Window.has_theme_icon_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_icon_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2799,7 +2804,7 @@ func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Window.has_
 	return ret
 }
 func (self class) HasThemeStyleboxOverride(name String.Name) bool { //gd:Window.has_theme_stylebox_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_stylebox_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2807,7 +2812,7 @@ func (self class) HasThemeStyleboxOverride(name String.Name) bool { //gd:Window.
 	return ret
 }
 func (self class) HasThemeFontOverride(name String.Name) bool { //gd:Window.has_theme_font_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2815,7 +2820,7 @@ func (self class) HasThemeFontOverride(name String.Name) bool { //gd:Window.has_
 	return ret
 }
 func (self class) HasThemeFontSizeOverride(name String.Name) bool { //gd:Window.has_theme_font_size_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_size_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2823,7 +2828,7 @@ func (self class) HasThemeFontSizeOverride(name String.Name) bool { //gd:Window.
 	return ret
 }
 func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Window.has_theme_color_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_color_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2831,7 +2836,7 @@ func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Window.has
 	return ret
 }
 func (self class) HasThemeConstantOverride(name String.Name) bool { //gd:Window.has_theme_constant_override
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_constant_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2840,8 +2845,8 @@ func (self class) HasThemeConstantOverride(name String.Name) bool { //gd:Window.
 }
 func (self class) HasThemeIcon(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_icon), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2852,8 +2857,8 @@ func (self class) HasThemeIcon(name String.Name, theme_type String.Name) bool { 
 }
 func (self class) HasThemeStylebox(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_stylebox), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2864,8 +2869,8 @@ func (self class) HasThemeStylebox(name String.Name, theme_type String.Name) boo
 }
 func (self class) HasThemeFont(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2876,8 +2881,8 @@ func (self class) HasThemeFont(name String.Name, theme_type String.Name) bool { 
 }
 func (self class) HasThemeFontSize(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_size), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2888,8 +2893,8 @@ func (self class) HasThemeFontSize(name String.Name, theme_type String.Name) boo
 }
 func (self class) HasThemeColor(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_color), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2900,8 +2905,8 @@ func (self class) HasThemeColor(name String.Name, theme_type String.Name) bool {
 }
 func (self class) HasThemeConstant(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_constant), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2939,27 +2944,27 @@ func (self class) GetWindowId() int64 { //gd:Window.get_window_id
 	return ret
 }
 func (self class) SetAccessibilityName(name String.Readable) { //gd:Window.set_accessibility_name
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetAccessibilityName() String.Readable { //gd:Window.get_accessibility_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetAccessibilityDescription(description String.Readable) { //gd:Window.set_accessibility_description
-	r_args := struct{ description gdextension.String }{pointers.Get(gd.InternalString(description))}
+	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_description), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }
 func (self class) GetAccessibilityDescription() String.Readable { //gd:Window.get_accessibility_description
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_description), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_description), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

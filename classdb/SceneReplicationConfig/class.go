@@ -2,35 +2,40 @@
 
 package SceneReplicationConfig
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Resource"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -115,7 +120,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("SceneReplicationConfig")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -267,7 +272,7 @@ func (self class) GetProperties() Array.Contains[Path.ToNode] { //gd:SceneReplic
 }
 func (self class) AddProperty(path Path.ToNode, index int64) { //gd:SceneReplicationConfig.add_property
 	r_args := struct {
-		path  gdextension.NodePath
+		path  gdunsafe.NodePath
 		index int64
 	}{pointers.Get(gd.InternalNodePath(path)), index}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -275,7 +280,7 @@ func (self class) AddProperty(path Path.ToNode, index int64) { //gd:SceneReplica
 	runtime.KeepAlive(path)
 }
 func (self class) HasProperty(path Path.ToNode) bool { //gd:SceneReplicationConfig.has_property
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_property), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -283,13 +288,13 @@ func (self class) HasProperty(path Path.ToNode) bool { //gd:SceneReplicationConf
 	return ret
 }
 func (self class) RemoveProperty(path Path.ToNode) { //gd:SceneReplicationConfig.remove_property
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_property), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) PropertyGetIndex(path Path.ToNode) int64 { //gd:SceneReplicationConfig.property_get_index
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.property_get_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -297,7 +302,7 @@ func (self class) PropertyGetIndex(path Path.ToNode) int64 { //gd:SceneReplicati
 	return ret
 }
 func (self class) PropertyGetSpawn(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_spawn
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_spawn), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -306,7 +311,7 @@ func (self class) PropertyGetSpawn(path Path.ToNode) bool { //gd:SceneReplicatio
 }
 func (self class) PropertySetSpawn(path Path.ToNode, enabled bool) { //gd:SceneReplicationConfig.property_set_spawn
 	r_args := struct {
-		path    gdextension.NodePath
+		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_spawn), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -314,7 +319,7 @@ func (self class) PropertySetSpawn(path Path.ToNode, enabled bool) { //gd:SceneR
 	runtime.KeepAlive(path)
 }
 func (self class) PropertyGetReplicationMode(path Path.ToNode) ReplicationMode { //gd:SceneReplicationConfig.property_get_replication_mode
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	var r_ret = gdcast.To[ReplicationMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.property_get_replication_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -323,7 +328,7 @@ func (self class) PropertyGetReplicationMode(path Path.ToNode) ReplicationMode {
 }
 func (self class) PropertySetReplicationMode(path Path.ToNode, mode ReplicationMode) { //gd:SceneReplicationConfig.property_set_replication_mode
 	r_args := struct {
-		path gdextension.NodePath
+		path gdunsafe.NodePath
 		mode ReplicationMode
 	}{pointers.Get(gd.InternalNodePath(path)), mode}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_replication_mode), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))

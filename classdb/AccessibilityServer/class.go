@@ -2,39 +2,44 @@
 
 package AccessibilityServer
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/GUI"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+)
 
 var _ Object.ID
 
@@ -181,7 +186,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("AccessibilityServer")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -905,7 +910,7 @@ func (self class) UpdateSetName(id RID.Any, name String.Readable) { //gd:Accessi
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -914,7 +919,7 @@ func (self class) UpdateSetBrailleLabel(id RID.Any, name String.Readable) { //gd
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_braille_label), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -923,7 +928,7 @@ func (self class) UpdateSetBrailleRoleDescription(id RID.Any, description String
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_braille_role_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
@@ -932,7 +937,7 @@ func (self class) UpdateSetExtraInfo(id RID.Any, name String.Readable) { //gd:Ac
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_extra_info), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -941,7 +946,7 @@ func (self class) UpdateSetDescription(id RID.Any, description String.Readable) 
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
@@ -950,7 +955,7 @@ func (self class) UpdateSetValue(id RID.Any, value String.Readable) { //gd:Acces
 	once.Do(singleton)
 	r_args := struct {
 		id    RID.Any
-		value gdextension.String
+		value gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(value))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
@@ -959,7 +964,7 @@ func (self class) UpdateSetTooltip(id RID.Any, tooltip String.Readable) { //gd:A
 	once.Do(singleton)
 	r_args := struct {
 		id      RID.Any
-		tooltip gdextension.String
+		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_tooltip), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
@@ -1097,7 +1102,7 @@ func (self class) UpdateAddAction(id RID.Any, action AccessibilityAction, callab
 	r_args := struct {
 		id       RID.Any
 		action   AccessibilityAction
-		callable gdextension.Callable
+		callable gdunsafe.Callable
 	}{id, action, pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_add_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
@@ -1107,7 +1112,7 @@ func (self class) UpdateAddCustomAction(id RID.Any, action_id int64, action_desc
 	r_args := struct {
 		id                 RID.Any
 		action_id          int64
-		action_description gdextension.String
+		action_description gdunsafe.String
 	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_add_custom_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
@@ -1328,7 +1333,7 @@ func (self class) UpdateSetClassname(id RID.Any, classname String.Readable) { //
 	once.Do(singleton)
 	r_args := struct {
 		id        RID.Any
-		classname gdextension.String
+		classname gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(classname))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_classname), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
@@ -1337,7 +1342,7 @@ func (self class) UpdateSetPlaceholder(id RID.Any, placeholder String.Readable) 
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		placeholder gdextension.String
+		placeholder gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(placeholder))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_placeholder), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
@@ -1346,7 +1351,7 @@ func (self class) UpdateSetLanguage(id RID.Any, language String.Readable) { //gd
 	once.Do(singleton)
 	r_args := struct {
 		id       RID.Any
-		language gdextension.String
+		language gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_language), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
@@ -1371,7 +1376,7 @@ func (self class) UpdateSetShortcut(id RID.Any, shortcut String.Readable) { //gd
 	once.Do(singleton)
 	r_args := struct {
 		id       RID.Any
-		shortcut gdextension.String
+		shortcut gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(shortcut))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_shortcut), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
@@ -1380,7 +1385,7 @@ func (self class) UpdateSetUrl(id RID.Any, url String.Readable) { //gd:Accessibi
 	once.Do(singleton)
 	r_args := struct {
 		id  RID.Any
-		url gdextension.String
+		url gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(url))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_url), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
@@ -1389,7 +1394,7 @@ func (self class) UpdateSetRoleDescription(id RID.Any, description String.Readab
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_role_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
@@ -1398,7 +1403,7 @@ func (self class) UpdateSetStateDescription(id RID.Any, description String.Reada
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.update_set_state_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)

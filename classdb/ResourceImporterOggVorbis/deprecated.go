@@ -4,17 +4,22 @@
 
 package ResourceImporterOggVorbis
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/AudioStreamOggVorbis"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/AudioStreamOggVorbis"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/String"
+)
 
 /*
 Creates a new [AudioStreamOggVorbis] instance from the given buffer. The buffer must contain Ogg Vorbis data.
@@ -57,7 +62,7 @@ func (self class) LoadFromBuffer(stream_data Packed.Bytes) [1]gdclass.AudioStrea
 //
 // [AudioStreamOggVorbis.LoadFromFile]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamOggVorbis#Instance.LoadFromFile
 func (self class) LoadFromFile(path String.Readable) [1]gdclass.AudioStreamOggVorbis { //gd:ResourceImporterOggVorbis.load_from_file
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.load_from_file), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.AudioStreamOggVorbis{gdclass.NewAudioStreamOggVorbis(gd.PointerWithOwnershipTransferredToGo(r_ret))}

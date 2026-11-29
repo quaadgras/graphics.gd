@@ -4,15 +4,20 @@
 
 package AnimationPlayer
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/String"
+)
 
 /*
 Sets the process notification in which to update animations.
@@ -133,7 +138,7 @@ func (self class) GetMethodCallMode() AnimationMethodCallMode { //gd:AnimationPl
 //
 // [AnimationMixer.RootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.RootNode
 func (self class) SetRoot(path Path.ToNode) { //gd:AnimationPlayer.set_root
-	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_root), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -144,7 +149,7 @@ func (self class) SetRoot(path Path.ToNode) { //gd:AnimationPlayer.set_root
 // [AnimationMixer.RootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.RootNode
 func (self class) GetRoot() Path.ToNode { //gd:AnimationPlayer.get_root
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.NodePath](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_root), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_root), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret

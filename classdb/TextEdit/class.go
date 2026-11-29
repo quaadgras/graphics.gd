@@ -20,48 +20,53 @@ Note: When holding down Alt, the vertical scroll wheel will scroll 5 times as fa
 */
 package TextEdit
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/CanvasItem"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/classdb/HScrollBar"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/PopupMenu"
-import "graphics.gd/classdb/TextServer"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/classdb/VScrollBar"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/Rect2i"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector2i"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/CanvasItem"
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/HScrollBar"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/PopupMenu"
+	"graphics.gd/classdb/TextServer"
+	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/VScrollBar"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
+)
 
 var _ Object.ID
 
@@ -385,7 +390,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("TextEdit")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -3099,14 +3104,14 @@ func (self class) GetTextDirection() Control.TextDirection { //gd:TextEdit.get_t
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:TextEdit.set_language
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_language), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:TextEdit.get_language
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3288,14 +3293,14 @@ func (self class) Clear() { //gd:TextEdit.clear
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetText(text String.Readable) { //gd:TextEdit.set_text
-	r_args := struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))}
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetText() String.Readable { //gd:TextEdit.get_text
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3308,14 +3313,14 @@ func (self class) GetLineCount() int64 { //gd:TextEdit.get_line_count
 	return ret
 }
 func (self class) SetPlaceholder(text String.Readable) { //gd:TextEdit.set_placeholder
-	r_args := struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))}
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_placeholder), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetPlaceholder() String.Readable { //gd:TextEdit.get_placeholder
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_placeholder), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_placeholder), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3323,7 +3328,7 @@ func (self class) GetPlaceholder() String.Readable { //gd:TextEdit.get_placehold
 func (self class) SetLine(line int64, new_text String.Readable) { //gd:TextEdit.set_line
 	r_args := struct {
 		line     int64
-		new_text gdextension.String
+		new_text gdunsafe.String
 	}{line, pointers.Get(gd.InternalString(new_text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_line), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3331,14 +3336,14 @@ func (self class) SetLine(line int64, new_text String.Readable) { //gd:TextEdit.
 }
 func (self class) GetLine(line int64) String.Readable { //gd:TextEdit.get_line
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLineWithIme(line int64) String.Readable { //gd:TextEdit.get_line_with_ime
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line_with_ime), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line_with_ime), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3385,7 +3390,7 @@ func (self class) SwapLines(from_line int64, to_line int64) { //gd:TextEdit.swap
 func (self class) InsertLineAt(line int64, text String.Readable) { //gd:TextEdit.insert_line_at
 	r_args := struct {
 		line int64
-		text gdextension.String
+		text gdunsafe.String
 	}{line, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.insert_line_at), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3401,7 +3406,7 @@ func (self class) RemoveLineAt(line int64, move_carets_down bool) { //gd:TextEdi
 }
 func (self class) InsertTextAtCaret(text String.Readable, caret_index int64) { //gd:TextEdit.insert_text_at_caret
 	r_args := struct {
-		text        gdextension.String
+		text        gdunsafe.String
 		caret_index int64
 	}{pointers.Get(gd.InternalString(text)), caret_index}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.insert_text_at_caret), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -3410,7 +3415,7 @@ func (self class) InsertTextAtCaret(text String.Readable, caret_index int64) { /
 }
 func (self class) InsertText(text String.Readable, line int64, column int64, before_selection_begin bool, before_selection_end bool) { //gd:TextEdit.insert_text
 	r_args := struct {
-		text                   gdextension.String
+		text                   gdunsafe.String
 		line                   int64
 		column                 int64
 		before_selection_begin bool
@@ -3552,7 +3557,7 @@ func (self class) GetSavedVersion() int64 { //gd:TextEdit.get_saved_version
 	return ret
 }
 func (self class) SetSearchText(search_text String.Readable) { //gd:TextEdit.set_search_text
-	r_args := struct{ search_text gdextension.String }{pointers.Get(gd.InternalString(search_text))}
+	r_args := struct{ search_text gdunsafe.String }{pointers.Get(gd.InternalString(search_text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_search_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(search_text)
@@ -3564,7 +3569,7 @@ func (self class) SetSearchFlags(flags int64) { //gd:TextEdit.set_search_flags
 }
 func (self class) Search(text String.Readable, flags int64, from_line int64, from_column int64) Vector2i.XY { //gd:TextEdit.search
 	r_args := struct {
-		text        gdextension.String
+		text        gdunsafe.String
 		flags       int64
 		from_line   int64
 		from_column int64
@@ -3576,7 +3581,7 @@ func (self class) Search(text String.Readable, flags int64, from_line int64, fro
 	return ret
 }
 func (self class) SetTooltipRequestFunc(callback Callable.Function) { //gd:TextEdit.set_tooltip_request_func
-	r_args := struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tooltip_request_func), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callback)
@@ -3590,7 +3595,7 @@ func (self class) GetLocalMousePos() Vector2.XY { //gd:TextEdit.get_local_mouse_
 }
 func (self class) GetWordAtPos(position Vector2.XY) String.Readable { //gd:TextEdit.get_word_at_pos
 	r_args := struct{ position Vector2.XY }{position}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_word_at_pos), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_word_at_pos), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3890,7 +3895,7 @@ func (self class) GetCaretWrapIndex(caret_index int64) int64 { //gd:TextEdit.get
 }
 func (self class) GetWordUnderCaret(caret_index int64) String.Readable { //gd:TextEdit.get_word_under_caret
 	r_args := struct{ caret_index int64 }{caret_index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_word_under_caret), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_word_under_caret), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3920,14 +3925,14 @@ func (self class) IsCustomWordSeparatorsEnabled() bool { //gd:TextEdit.is_custom
 	return ret
 }
 func (self class) SetCustomWordSeparators(custom_word_separators String.Readable) { //gd:TextEdit.set_custom_word_separators
-	r_args := struct{ custom_word_separators gdextension.String }{pointers.Get(gd.InternalString(custom_word_separators))}
+	r_args := struct{ custom_word_separators gdunsafe.String }{pointers.Get(gd.InternalString(custom_word_separators))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_word_separators), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_word_separators)
 }
 func (self class) GetCustomWordSeparators() String.Readable { //gd:TextEdit.get_custom_word_separators
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_custom_word_separators), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_custom_word_separators), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -4020,7 +4025,7 @@ func (self class) HasSelection(caret_index int64) bool { //gd:TextEdit.has_selec
 }
 func (self class) GetSelectedText(caret_index int64) String.Readable { //gd:TextEdit.get_selected_text
 	r_args := struct{ caret_index int64 }{caret_index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_selected_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_selected_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -4424,7 +4429,7 @@ func (self class) GetGutterCount() int64 { //gd:TextEdit.get_gutter_count
 func (self class) SetGutterName(gutter int64, name String.Readable) { //gd:TextEdit.set_gutter_name
 	r_args := struct {
 		gutter int64
-		name   gdextension.String
+		name   gdunsafe.String
 	}{gutter, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_gutter_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -4432,7 +4437,7 @@ func (self class) SetGutterName(gutter int64, name String.Readable) { //gd:TextE
 }
 func (self class) GetGutterName(gutter int64) String.Readable { //gd:TextEdit.get_gutter_name
 	r_args := struct{ gutter int64 }{gutter}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_gutter_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_gutter_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -4523,7 +4528,7 @@ func (self class) MergeGutters(from_line int64, to_line int64) { //gd:TextEdit.m
 func (self class) SetGutterCustomDraw(column int64, draw_callback Callable.Function) { //gd:TextEdit.set_gutter_custom_draw
 	r_args := struct {
 		column        int64
-		draw_callback gdextension.Callable
+		draw_callback gdunsafe.Callable
 	}{column, pointers.Get(gd.InternalCallable(draw_callback))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_gutter_custom_draw), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -4560,7 +4565,7 @@ func (self class) SetLineGutterText(line int64, gutter int64, text String.Readab
 	r_args := struct {
 		line   int64
 		gutter int64
-		text   gdextension.String
+		text   gdunsafe.String
 	}{line, gutter, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_line_gutter_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -4571,7 +4576,7 @@ func (self class) GetLineGutterText(line int64, gutter int64) String.Readable { 
 		line   int64
 		gutter int64
 	}{line, gutter}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line_gutter_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line_gutter_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

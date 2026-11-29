@@ -4,17 +4,22 @@
 
 package GDScriptTextDocument
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/String"
+)
 
 /*
 Deprecated: Use [ScriptEditor.GotoHelp] instead.
@@ -169,7 +174,7 @@ func (self Instance) Signaturehelp(params map[string]any) any { //gd:GDScriptTex
 //
 // [ScriptEditor.GotoHelp]: https://pkg.go.dev/graphics.gd/classdb/ScriptEditor#Instance.GotoHelp
 func (self class) ShowNativeSymbolInEditor(symbol_id String.Readable) { //gd:GDScriptTextDocument.show_native_symbol_in_editor
-	r_args := struct{ symbol_id gdextension.String }{pointers.Get(gd.InternalString(symbol_id))}
+	r_args := struct{ symbol_id gdunsafe.String }{pointers.Get(gd.InternalString(symbol_id))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.show_native_symbol_in_editor), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(symbol_id)
@@ -217,7 +222,7 @@ func (self class) Didsave(params variant.Any) { //gd:GDScriptTextDocument.didSav
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Nativesymbol(params Dictionary.Any) variant.Any { //gd:GDScriptTextDocument.nativeSymbol
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.nativeSymbol), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -227,7 +232,7 @@ func (self class) Nativesymbol(params Dictionary.Any) variant.Any { //gd:GDScrip
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Documentsymbol(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.documentSymbol
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.documentSymbol), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -237,7 +242,7 @@ func (self class) Documentsymbol(params Dictionary.Any) Array.Any { //gd:GDScrip
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Completion(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.completion
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.completion), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -247,8 +252,8 @@ func (self class) Completion(params Dictionary.Any) Array.Any { //gd:GDScriptTex
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Resolve(params Dictionary.Any) Dictionary.Any { //gd:GDScriptTextDocument.resolve
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.resolve), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.resolve), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -257,8 +262,8 @@ func (self class) Resolve(params Dictionary.Any) Dictionary.Any { //gd:GDScriptT
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Rename(params Dictionary.Any) Dictionary.Any { //gd:GDScriptTextDocument.rename
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.rename), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.rename), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -267,7 +272,7 @@ func (self class) Rename(params Dictionary.Any) Dictionary.Any { //gd:GDScriptTe
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Preparerename(params Dictionary.Any) variant.Any { //gd:GDScriptTextDocument.prepareRename
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.prepareRename), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -277,7 +282,7 @@ func (self class) Preparerename(params Dictionary.Any) variant.Any { //gd:GDScri
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) References(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.references
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.references), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -287,7 +292,7 @@ func (self class) References(params Dictionary.Any) Array.Any { //gd:GDScriptTex
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Foldingrange(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.foldingRange
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.foldingRange), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -297,7 +302,7 @@ func (self class) Foldingrange(params Dictionary.Any) Array.Any { //gd:GDScriptT
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Codelens(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.codeLens
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.codeLens), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -307,7 +312,7 @@ func (self class) Codelens(params Dictionary.Any) Array.Any { //gd:GDScriptTextD
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Documentlink(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.documentLink
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.documentLink), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -317,7 +322,7 @@ func (self class) Documentlink(params Dictionary.Any) Array.Any { //gd:GDScriptT
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Colorpresentation(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.colorPresentation
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.colorPresentation), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -327,7 +332,7 @@ func (self class) Colorpresentation(params Dictionary.Any) Array.Any { //gd:GDSc
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Hover(params Dictionary.Any) variant.Any { //gd:GDScriptTextDocument.hover
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.hover), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -337,7 +342,7 @@ func (self class) Hover(params Dictionary.Any) variant.Any { //gd:GDScriptTextDo
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Definition(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.definition
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.definition), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -347,7 +352,7 @@ func (self class) Definition(params Dictionary.Any) Array.Any { //gd:GDScriptTex
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Declaration(params Dictionary.Any) variant.Any { //gd:GDScriptTextDocument.declaration
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.declaration), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -357,7 +362,7 @@ func (self class) Declaration(params Dictionary.Any) variant.Any { //gd:GDScript
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Signaturehelp(params Dictionary.Any) variant.Any { //gd:GDScriptTextDocument.signatureHelp
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.signatureHelp), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)

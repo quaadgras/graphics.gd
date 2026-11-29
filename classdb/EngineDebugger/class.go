@@ -7,37 +7,42 @@
 */
 package EngineDebugger
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/EngineProfiler"
-import "graphics.gd/classdb/ScriptLanguage"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/EngineProfiler"
+	"graphics.gd/classdb/ScriptLanguage"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -132,7 +137,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("EngineDebugger")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -364,7 +369,7 @@ func (self class) IsActive() bool { //gd:EngineDebugger.is_active
 func (self class) RegisterProfiler(name String.Name, profiler [1]gdclass.EngineProfiler) { //gd:EngineDebugger.register_profiler
 	once.Do(singleton)
 	r_args := struct {
-		name     gdextension.StringName
+		name     gdunsafe.StringName
 		profiler gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetEngineProfiler(profiler[0])[0]))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.register_profiler), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
@@ -373,13 +378,13 @@ func (self class) RegisterProfiler(name String.Name, profiler [1]gdclass.EngineP
 }
 func (self class) UnregisterProfiler(name String.Name) { //gd:EngineDebugger.unregister_profiler
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.unregister_profiler), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) IsProfiling(name String.Name) bool { //gd:EngineDebugger.is_profiling
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_profiling), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -387,7 +392,7 @@ func (self class) IsProfiling(name String.Name) bool { //gd:EngineDebugger.is_pr
 }
 func (self class) HasProfiler(name String.Name) bool { //gd:EngineDebugger.has_profiler
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_profiler), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -396,7 +401,7 @@ func (self class) HasProfiler(name String.Name) bool { //gd:EngineDebugger.has_p
 func (self class) ProfilerAddFrameData(name String.Name, data Array.Any) { //gd:EngineDebugger.profiler_add_frame_data
 	once.Do(singleton)
 	r_args := struct {
-		name gdextension.StringName
+		name gdunsafe.StringName
 		data gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.profiler_add_frame_data), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
@@ -406,7 +411,7 @@ func (self class) ProfilerAddFrameData(name String.Name, data Array.Any) { //gd:
 func (self class) ProfilerEnable(name String.Name, enable bool, arguments Array.Any) { //gd:EngineDebugger.profiler_enable
 	once.Do(singleton)
 	r_args := struct {
-		name      gdextension.StringName
+		name      gdunsafe.StringName
 		enable    bool
 		arguments gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), enable, pointers.Get(gd.InternalArray(arguments))}
@@ -417,8 +422,8 @@ func (self class) ProfilerEnable(name String.Name, enable bool, arguments Array.
 func (self class) RegisterMessageCapture(name String.Name, callable Callable.Function) { //gd:EngineDebugger.register_message_capture
 	once.Do(singleton)
 	r_args := struct {
-		name     gdextension.StringName
-		callable gdextension.Callable
+		name     gdunsafe.StringName
+		callable gdunsafe.Callable
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.register_message_capture), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -426,13 +431,13 @@ func (self class) RegisterMessageCapture(name String.Name, callable Callable.Fun
 }
 func (self class) UnregisterMessageCapture(name String.Name) { //gd:EngineDebugger.unregister_message_capture
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.unregister_message_capture), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) HasCapture(name String.Name) bool { //gd:EngineDebugger.has_capture
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_capture), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -446,7 +451,7 @@ func (self class) LinePoll() { //gd:EngineDebugger.line_poll
 func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:EngineDebugger.send_message
 	once.Do(singleton)
 	r_args := struct {
-		message gdextension.String
+		message gdunsafe.String
 		data    gdunsafe.Array
 	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.send_message), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
@@ -499,7 +504,7 @@ func (self class) IsBreakpoint(line int64, source String.Name) bool { //gd:Engin
 	once.Do(singleton)
 	r_args := struct {
 		line   int64
-		source gdextension.StringName
+		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_breakpoint), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
@@ -517,7 +522,7 @@ func (self class) InsertBreakpoint(line int64, source String.Name) { //gd:Engine
 	once.Do(singleton)
 	r_args := struct {
 		line   int64
-		source gdextension.StringName
+		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.insert_breakpoint), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
@@ -526,7 +531,7 @@ func (self class) RemoveBreakpoint(line int64, source String.Name) { //gd:Engine
 	once.Do(singleton)
 	r_args := struct {
 		line   int64
-		source gdextension.StringName
+		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.remove_breakpoint), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)

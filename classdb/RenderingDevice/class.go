@@ -20,58 +20,63 @@ Note: [RenderingDevice] is not available when running in headless mode or when u
 */
 package RenderingDevice
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/RDAccelerationStructureGeometry"
-import "graphics.gd/classdb/RDAccelerationStructureInstance"
-import "graphics.gd/classdb/RDAttachmentFormat"
-import "graphics.gd/classdb/RDFramebufferPass"
-import "graphics.gd/classdb/RDHitGroup"
-import "graphics.gd/classdb/RDPipelineColorBlendState"
-import "graphics.gd/classdb/RDPipelineDepthStencilState"
-import "graphics.gd/classdb/RDPipelineMultisampleState"
-import "graphics.gd/classdb/RDPipelineRasterizationState"
-import "graphics.gd/classdb/RDPipelineShader"
-import "graphics.gd/classdb/RDPipelineSpecializationConstant"
-import "graphics.gd/classdb/RDSamplerState"
-import "graphics.gd/classdb/RDShaderSPIRV"
-import "graphics.gd/classdb/RDShaderSource"
-import "graphics.gd/classdb/RDTextureFormat"
-import "graphics.gd/classdb/RDTextureView"
-import "graphics.gd/classdb/RDUniform"
-import "graphics.gd/classdb/RDVertexAttribute"
-import "graphics.gd/classdb/Rendering"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2i"
-import "graphics.gd/variant/Vector3"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/RDAccelerationStructureGeometry"
+	"graphics.gd/classdb/RDAccelerationStructureInstance"
+	"graphics.gd/classdb/RDAttachmentFormat"
+	"graphics.gd/classdb/RDFramebufferPass"
+	"graphics.gd/classdb/RDHitGroup"
+	"graphics.gd/classdb/RDPipelineColorBlendState"
+	"graphics.gd/classdb/RDPipelineDepthStencilState"
+	"graphics.gd/classdb/RDPipelineMultisampleState"
+	"graphics.gd/classdb/RDPipelineRasterizationState"
+	"graphics.gd/classdb/RDPipelineShader"
+	"graphics.gd/classdb/RDPipelineSpecializationConstant"
+	"graphics.gd/classdb/RDSamplerState"
+	"graphics.gd/classdb/RDShaderSPIRV"
+	"graphics.gd/classdb/RDShaderSource"
+	"graphics.gd/classdb/RDTextureFormat"
+	"graphics.gd/classdb/RDTextureView"
+	"graphics.gd/classdb/RDUniform"
+	"graphics.gd/classdb/RDVertexAttribute"
+	"graphics.gd/classdb/Rendering"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2i"
+	"graphics.gd/variant/Vector3"
+)
 
 var _ Object.ID
 
@@ -279,7 +284,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("RenderingDevice")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -2380,7 +2385,7 @@ func (self class) TextureGetDataAsync(texture RID.Any, layer int64, callback Cal
 	r_args := struct {
 		texture  RID.Any
 		layer    int64
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{texture, layer, pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_get_data_async), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2658,7 +2663,7 @@ func (self class) ShaderCompileSpirvFromSource(shader_source [1]gdclass.RDShader
 func (self class) ShaderCompileBinaryFromSpirv(spirv_data [1]gdclass.RDShaderSPIRV, name String.Readable) Packed.Bytes { //gd:RenderingDevice.shader_compile_binary_from_spirv
 	r_args := struct {
 		spirv_data gdextension.Object
-		name       gdextension.String
+		name       gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(spirv_data[0])[0])), pointers.Get(gd.InternalString(name))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.shader_compile_binary_from_spirv), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2670,7 +2675,7 @@ func (self class) ShaderCompileBinaryFromSpirv(spirv_data [1]gdclass.RDShaderSPI
 func (self class) ShaderCreateFromSpirv(spirv_data [1]gdclass.RDShaderSPIRV, name String.Readable) RID.Any { //gd:RenderingDevice.shader_create_from_spirv
 	r_args := struct {
 		spirv_data gdextension.Object
-		name       gdextension.String
+		name       gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(spirv_data[0])[0])), pointers.Get(gd.InternalString(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.shader_create_from_spirv), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2811,7 +2816,7 @@ func (self class) BufferGetData(buffer RID.Any, offset_bytes int64, size_bytes i
 func (self class) BufferGetDataAsync(buffer RID.Any, callback Callable.Function, offset_bytes int64, size_bytes int64) Error.Code { //gd:RenderingDevice.buffer_get_data_async
 	r_args := struct {
 		buffer       RID.Any
-		callback     gdextension.Callable
+		callback     gdunsafe.Callable
 		offset_bytes int64
 		size_bytes   int64
 	}{buffer, pointers.Get(gd.InternalCallable(callback)), offset_bytes, size_bytes}
@@ -3269,7 +3274,7 @@ func (self class) FreeRid(rid RID.Any) { //gd:RenderingDevice.free_rid
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CaptureTimestamp(name String.Readable) { //gd:RenderingDevice.capture_timestamp
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.capture_timestamp), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -3304,7 +3309,7 @@ func (self class) GetCapturedTimestampCpuTime(index int64) int64 { //gd:Renderin
 }
 func (self class) GetCapturedTimestampName(index int64) String.Readable { //gd:RenderingDevice.get_captured_timestamp_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_captured_timestamp_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_captured_timestamp_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3350,7 +3355,7 @@ func (self class) CreateLocalDevice() [1]gdclass.RenderingDevice { //gd:Renderin
 func (self class) SetResourceName(id RID.Any, name String.Readable) { //gd:RenderingDevice.set_resource_name
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_resource_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3358,7 +3363,7 @@ func (self class) SetResourceName(id RID.Any, name String.Readable) { //gd:Rende
 }
 func (self class) DrawCommandBeginLabel(name String.Readable, color Color.RGBA) { //gd:RenderingDevice.draw_command_begin_label
 	r_args := struct {
-		name  gdextension.String
+		name  gdunsafe.String
 		color Color.RGBA
 	}{pointers.Get(gd.InternalString(name)), color}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_command_begin_label), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
@@ -3372,21 +3377,21 @@ func (self class) DrawCommandEndLabel() { //gd:RenderingDevice.draw_command_end_
 }
 func (self class) GetDeviceVendorName() String.Readable { //gd:RenderingDevice.get_device_vendor_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_vendor_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_vendor_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDeviceName() String.Readable { //gd:RenderingDevice.get_device_name
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDevicePipelineCacheUuid() String.Readable { //gd:RenderingDevice.get_device_pipeline_cache_uuid
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_pipeline_cache_uuid), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_pipeline_cache_uuid), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -3411,21 +3416,21 @@ func (self class) GetDriverResource(resource Rendering.DriverResource, rid RID.A
 }
 func (self class) GetPerfReport() String.Readable { //gd:RenderingDevice.get_perf_report
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_perf_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_perf_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDriverAndDeviceMemoryReport() String.Readable { //gd:RenderingDevice.get_driver_and_device_memory_report
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_driver_and_device_memory_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_driver_and_device_memory_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTrackedObjectName(type_index int64) String.Readable { //gd:RenderingDevice.get_tracked_object_name
 	r_args := struct{ type_index int64 }{type_index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tracked_object_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tracked_object_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

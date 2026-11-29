@@ -11,39 +11,44 @@ Note: All the methods in this class take an index parameter. This parameter spec
 */
 package TwoBoneIK3D
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/IKModifier3D"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/Node3D"
-import "graphics.gd/classdb/SkeletonModifier3D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector3"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/IKModifier3D"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/Node3D"
+	"graphics.gd/classdb/SkeletonModifier3D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector3"
+)
 
 var _ Object.ID
 
@@ -143,7 +148,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("TwoBoneIK3D")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -468,7 +473,7 @@ func New() Instance {
 func (self class) SetTargetNode(index int64, target_node Path.ToNode) { //gd:TwoBoneIK3D.set_target_node
 	r_args := struct {
 		index       int64
-		target_node gdextension.NodePath
+		target_node gdunsafe.NodePath
 	}{index, pointers.Get(gd.InternalNodePath(target_node))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -476,7 +481,7 @@ func (self class) SetTargetNode(index int64, target_node Path.ToNode) { //gd:Two
 }
 func (self class) GetTargetNode(index int64) Path.ToNode { //gd:TwoBoneIK3D.get_target_node
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.NodePath](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_target_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_target_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
@@ -484,7 +489,7 @@ func (self class) GetTargetNode(index int64) Path.ToNode { //gd:TwoBoneIK3D.get_
 func (self class) SetPoleNode(index int64, pole_node Path.ToNode) { //gd:TwoBoneIK3D.set_pole_node
 	r_args := struct {
 		index     int64
-		pole_node gdextension.NodePath
+		pole_node gdunsafe.NodePath
 	}{index, pointers.Get(gd.InternalNodePath(pole_node))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pole_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -492,7 +497,7 @@ func (self class) SetPoleNode(index int64, pole_node Path.ToNode) { //gd:TwoBone
 }
 func (self class) GetPoleNode(index int64) Path.ToNode { //gd:TwoBoneIK3D.get_pole_node
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.NodePath](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_pole_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_pole_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
@@ -500,7 +505,7 @@ func (self class) GetPoleNode(index int64) Path.ToNode { //gd:TwoBoneIK3D.get_po
 func (self class) SetRootBoneName(index int64, bone_name String.Readable) { //gd:TwoBoneIK3D.set_root_bone_name
 	r_args := struct {
 		index     int64
-		bone_name gdextension.String
+		bone_name gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(bone_name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_root_bone_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -508,7 +513,7 @@ func (self class) SetRootBoneName(index int64, bone_name String.Readable) { //gd
 }
 func (self class) GetRootBoneName(index int64) String.Readable { //gd:TwoBoneIK3D.get_root_bone_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_root_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_root_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -531,7 +536,7 @@ func (self class) GetRootBone(index int64) int64 { //gd:TwoBoneIK3D.get_root_bon
 func (self class) SetMiddleBoneName(index int64, bone_name String.Readable) { //gd:TwoBoneIK3D.set_middle_bone_name
 	r_args := struct {
 		index     int64
-		bone_name gdextension.String
+		bone_name gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(bone_name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_middle_bone_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -539,7 +544,7 @@ func (self class) SetMiddleBoneName(index int64, bone_name String.Readable) { //
 }
 func (self class) GetMiddleBoneName(index int64) String.Readable { //gd:TwoBoneIK3D.get_middle_bone_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_middle_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_middle_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -592,7 +597,7 @@ func (self class) GetPoleDirectionVector(index int64) Vector3.XYZ { //gd:TwoBone
 func (self class) SetEndBoneName(index int64, bone_name String.Readable) { //gd:TwoBoneIK3D.set_end_bone_name
 	r_args := struct {
 		index     int64
-		bone_name gdextension.String
+		bone_name gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(bone_name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_end_bone_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -600,7 +605,7 @@ func (self class) SetEndBoneName(index int64, bone_name String.Readable) { //gd:
 }
 func (self class) GetEndBoneName(index int64) String.Readable { //gd:TwoBoneIK3D.get_end_bone_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_end_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_end_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

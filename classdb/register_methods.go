@@ -197,7 +197,7 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			case gdextension.TypeFloat:
 				value = gd.UnsafeGet[float64](p_args, i-offset)
 			case gdextension.TypeString:
-				ptr := gd.UnsafeGet[gdextension.String](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.String](p_args, i-offset)
 				val := pointers.Let[gd.String](ptr)
 				value = val
 			case gdextension.TypeVector2:
@@ -233,11 +233,11 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			case gdextension.TypeColor:
 				value = gd.UnsafeGet[gd.Color](p_args, i-offset)
 			case gdextension.TypeStringName:
-				ptr := gd.UnsafeGet[gdextension.StringName](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.StringName](p_args, i-offset)
 				val := pointers.Let[gd.StringName](ptr)
 				value = val
 			case gdextension.TypeNodePath:
-				ptr := gd.UnsafeGet[gdextension.NodePath](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.NodePath](p_args, i-offset)
 				val := pointers.Let[gd.NodePath](ptr)
 				value = val
 			case gdextension.TypeRID:
@@ -247,16 +247,16 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 				val := [1]gdreference.Object{gdreference.LetObject(gdextension.Object(ptr))}
 				value = val
 			case gdextension.TypeCallable:
-				ptr := gd.UnsafeGet[[2]uint64](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.Callable](p_args, i-offset)
 				val := pointers.Let[gd.Callable](ptr)
 				defer val.Free()
 				value = val
 			case gdextension.TypeSignal:
-				ptr := gd.UnsafeGet[[2]uint64](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.Signal](p_args, i-offset)
 				val := pointers.Let[gd.Signal](ptr)
 				value = val
 			case gdextension.TypeDictionary:
-				ptr := gd.UnsafeGet[gdextension.Dictionary](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.Dictionary](p_args, i-offset)
 				val := pointers.Let[gd.Dictionary](ptr)
 				value = val
 			case gdextension.TypeArray:
@@ -333,7 +333,7 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 		case gd.Float:
 			gd.UnsafeSet[gd.Float](p_ret, val)
 		case gd.String:
-			gd.UnsafeSet[gdextension.String](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.String](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Vector2:
 			gd.UnsafeSet[gd.Vector2](p_ret, val)
@@ -368,20 +368,20 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 		case gd.Color:
 			gd.UnsafeSet[gd.Color](p_ret, val)
 		case gd.StringName:
-			gd.UnsafeSet[gdextension.StringName](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.StringName](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.NodePath:
-			gd.UnsafeSet[gdextension.NodePath](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.NodePath](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gdreference.Object:
 			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val))
 		case [1]gdreference.Object:
 			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val[0]))
 		case gd.Callable:
-			gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Signal:
-			gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Dictionary:
 			gd.UnsafeReplaceDictionary(p_ret, pointers.Get(val))
@@ -411,33 +411,33 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			in := gd.InternalString(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.String](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.String](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.String](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.String](p_ret, pointers.Get(in))
 			}
 		case String.Name:
 			in := gd.InternalStringName(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.StringName](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.StringName](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.StringName](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.StringName](p_ret, pointers.Get(in))
 			}
 		case Path.ToNode:
 			in := gd.InternalNodePath(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.NodePath](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.NodePath](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.NodePath](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.NodePath](p_ret, pointers.Get(in))
 			}
 		case Callable.Function:
 			in := gd.InternalCallable(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[[2]uint64](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Dictionary.Any:
 			in := gd.InternalDictionary(val)

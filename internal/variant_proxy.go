@@ -6,7 +6,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
@@ -269,10 +268,10 @@ func (VariantProxy) String(raw complex128) string {
 	// Untracked temporary conversion String, freed explicitly — a tracked
 	// temp here races the main-thread Cycle when called off-thread (same
 	// rationale as StringName.String).
-	tmp := pointers.Raw[String](gdcast.StringWord(gdunsafe.Variant(pointers.Get(pointers.Load[Variant](raw))).UnsafeString()))
+	tmp := pointers.Raw[String](gdunsafe.Variant(pointers.Get(pointers.Load[Variant](raw))).UnsafeString())
 	out := tmp.String()
 	ptr := pointers.Get(tmp)
-	freeValue(gdextension.TypeString, &ptr)
+	free(ptr)
 	return out
 }
 

@@ -24,46 +24,51 @@ Note: The ID values used for items are limited to 32 bits, not full 64 bits of i
 */
 package PopupMenu
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/classdb/Input"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/NativeMenu"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/Popup"
-import "graphics.gd/classdb/Shortcut"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/classdb/Viewport"
-import "graphics.gd/classdb/Window"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/Input"
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/NativeMenu"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/Popup"
+	"graphics.gd/classdb/Shortcut"
+	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/Viewport"
+	"graphics.gd/classdb/Window"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -238,7 +243,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("PopupMenu")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1538,7 +1543,7 @@ func (self class) IsNativeMenu() bool { //gd:PopupMenu.is_native_menu
 }
 func (self class) AddItem(label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_item
 	r_args := struct {
-		label gdextension.String
+		label gdunsafe.String
 		id    int64
 		accel Input.Key
 	}{pointers.Get(gd.InternalString(label)), id, accel}
@@ -1549,7 +1554,7 @@ func (self class) AddItem(label String.Readable, id int64, accel Input.Key) { //
 func (self class) AddIconItem(texture [1]gdclass.Texture2D, label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_icon_item
 	r_args := struct {
 		texture gdextension.Object
-		label   gdextension.String
+		label   gdunsafe.String
 		id      int64
 		accel   Input.Key
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), pointers.Get(gd.InternalString(label)), id, accel}
@@ -1560,7 +1565,7 @@ func (self class) AddIconItem(texture [1]gdclass.Texture2D, label String.Readabl
 }
 func (self class) AddCheckItem(label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_check_item
 	r_args := struct {
-		label gdextension.String
+		label gdunsafe.String
 		id    int64
 		accel Input.Key
 	}{pointers.Get(gd.InternalString(label)), id, accel}
@@ -1571,7 +1576,7 @@ func (self class) AddCheckItem(label String.Readable, id int64, accel Input.Key)
 func (self class) AddIconCheckItem(texture [1]gdclass.Texture2D, label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_icon_check_item
 	r_args := struct {
 		texture gdextension.Object
-		label   gdextension.String
+		label   gdunsafe.String
 		id      int64
 		accel   Input.Key
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), pointers.Get(gd.InternalString(label)), id, accel}
@@ -1582,7 +1587,7 @@ func (self class) AddIconCheckItem(texture [1]gdclass.Texture2D, label String.Re
 }
 func (self class) AddRadioCheckItem(label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_radio_check_item
 	r_args := struct {
-		label gdextension.String
+		label gdunsafe.String
 		id    int64
 		accel Input.Key
 	}{pointers.Get(gd.InternalString(label)), id, accel}
@@ -1593,7 +1598,7 @@ func (self class) AddRadioCheckItem(label String.Readable, id int64, accel Input
 func (self class) AddIconRadioCheckItem(texture [1]gdclass.Texture2D, label String.Readable, id int64, accel Input.Key) { //gd:PopupMenu.add_icon_radio_check_item
 	r_args := struct {
 		texture gdextension.Object
-		label   gdextension.String
+		label   gdunsafe.String
 		id      int64
 		accel   Input.Key
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), pointers.Get(gd.InternalString(label)), id, accel}
@@ -1604,7 +1609,7 @@ func (self class) AddIconRadioCheckItem(texture [1]gdclass.Texture2D, label Stri
 }
 func (self class) AddMultistateItem(label String.Readable, max_states int64, default_state int64, id int64, accel Input.Key) { //gd:PopupMenu.add_multistate_item
 	r_args := struct {
-		label         gdextension.String
+		label         gdunsafe.String
 		max_states    int64
 		default_state int64
 		id            int64
@@ -1684,7 +1689,7 @@ func (self class) AddIconRadioCheckShortcut(texture [1]gdclass.Texture2D, shortc
 }
 func (self class) AddSubmenuNodeItem(label String.Readable, submenu [1]gdclass.PopupMenu, id int64) { //gd:PopupMenu.add_submenu_node_item
 	r_args := struct {
-		label   gdextension.String
+		label   gdunsafe.String
 		submenu gdextension.Object
 		id      int64
 	}{pointers.Get(gd.InternalString(label)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetPopupMenu(submenu[0])[0])), id}
@@ -1696,7 +1701,7 @@ func (self class) AddSubmenuNodeItem(label String.Readable, submenu [1]gdclass.P
 func (self class) SetItemText(index int64, text String.Readable) { //gd:PopupMenu.set_item_text
 	r_args := struct {
 		index int64
-		text  gdextension.String
+		text  gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1713,7 +1718,7 @@ func (self class) SetItemTextDirection(index int64, direction Control.TextDirect
 func (self class) SetItemLanguage(index int64, language String.Readable) { //gd:PopupMenu.set_item_language
 	r_args := struct {
 		index    int64
-		language gdextension.String
+		language gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_language), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1829,7 +1834,7 @@ func (self class) SetItemAsRadioCheckable(index int64, enable bool) { //gd:Popup
 func (self class) SetItemTooltip(index int64, tooltip String.Readable) { //gd:PopupMenu.set_item_tooltip
 	r_args := struct {
 		index   int64
-		tooltip gdextension.String
+		tooltip gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_tooltip), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1897,7 +1902,7 @@ func (self class) ToggleItemMultistate(index int64) { //gd:PopupMenu.toggle_item
 }
 func (self class) GetItemText(index int64) String.Readable { //gd:PopupMenu.get_item_text
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1911,7 +1916,7 @@ func (self class) GetItemTextDirection(index int64) Control.TextDirection { //gd
 }
 func (self class) GetItemLanguage(index int64) String.Readable { //gd:PopupMenu.get_item_language
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2023,7 +2028,7 @@ func (self class) IsItemShortcutDisabled(index int64) bool { //gd:PopupMenu.is_i
 }
 func (self class) GetItemTooltip(index int64) String.Readable { //gd:PopupMenu.get_item_tooltip
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2092,7 +2097,7 @@ func (self class) RemoveItem(index int64) { //gd:PopupMenu.remove_item
 }
 func (self class) AddSeparator(label String.Readable, id int64) { //gd:PopupMenu.add_separator
 	r_args := struct {
-		label gdextension.String
+		label gdunsafe.String
 		id    int64
 	}{pointers.Get(gd.InternalString(label)), id}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_separator), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))

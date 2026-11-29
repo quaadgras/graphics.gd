@@ -27,7 +27,7 @@ func variantValue[T any](vtype gdextension.VariantType, v gdextension.Variant) (
 
 // makeValue constructs a T with a builtin constructor from the arguments at
 // ptr, packed as size says.
-func makeValue[T gdextension.AnyVariant](constructor gdextension.FunctionID, size gdextension.Shape, ptr unsafe.Pointer) (value T) {
+func makeValue[T any](constructor gdextension.FunctionID, size gdextension.Shape, ptr unsafe.Pointer) (value T) {
 	gdcast.To[gdunsafe.DynamicConstructor](constructor).CallShaped(gdunsafe.Shape(gdextension.SizeOf[T]()|size), ptr, unsafe.Pointer(&value))
 	return value
 }
@@ -59,19 +59,19 @@ func freeAs(vtype gdextension.VariantType, p unsafe.Pointer) {
 	packed := func() gdextension.PackedArray[byte] { return *(*gdextension.PackedArray[byte])(p) }
 	switch vtype {
 	case gdextension.TypeString:
-		gdunsafe.Free(gdcast.String(*(*gdextension.String)(p)))
+		gdunsafe.Free(*(*gdunsafe.String)(p))
 	case gdextension.TypeStringName:
-		gdunsafe.Free(gdcast.StringName(*(*gdextension.StringName)(p)))
+		gdunsafe.Free(*(*gdunsafe.StringName)(p))
 	case gdextension.TypeNodePath:
-		gdunsafe.Free(gdcast.To[gdunsafe.NodePath](*(*gdextension.NodePath)(p)))
+		gdunsafe.Free(gdcast.To[gdunsafe.NodePath](*(*gdunsafe.NodePath)(p)))
 	case gdextension.TypeArray:
-		gdunsafe.Free(gdcast.Array(*(*gdextension.Array)(p)))
+		gdunsafe.Free(*(*gdunsafe.Array)(p))
 	case gdextension.TypeDictionary:
-		gdunsafe.Free(gdcast.Dictionary(*(*gdextension.Dictionary)(p)))
+		gdunsafe.Free(*(*gdunsafe.Dictionary)(p))
 	case gdextension.TypeCallable:
-		gdunsafe.Free(gdcast.Callable(*(*gdextension.Callable)(p)))
+		gdunsafe.Free(*(*gdunsafe.Callable)(p))
 	case gdextension.TypeSignal:
-		gdunsafe.Free(gdcast.To[gdunsafe.Signal](*(*gdextension.Signal)(p)))
+		gdunsafe.Free(gdcast.To[gdunsafe.Signal](*(*gdunsafe.Signal)(p)))
 	case gdextension.TypePackedByteArray:
 		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[byte]](packed()))
 	case gdextension.TypePackedInt32Array:

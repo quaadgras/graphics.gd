@@ -4,27 +4,32 @@
 
 package DisplayServer
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/variant"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/classdb/Input"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/GUI"
+	"graphics.gd/classdb/Input"
+	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+)
 
 /*
 Registers callables to emit when the menu is respectively about to show or closed. Callback methods should have zero arguments.
@@ -1846,9 +1851,9 @@ func AccessibilityUpdateSetForegroundColor(id RID.AccessibilityElement, color Co
 func (self class) GlobalMenuSetPopupCallbacks(menu_root String.Readable, open_callback Callable.Function, close_callback Callable.Function) { //gd:DisplayServer.global_menu_set_popup_callbacks
 	once.Do(singleton)
 	r_args := struct {
-		menu_root      gdextension.String
-		open_callback  gdextension.Callable
-		close_callback gdextension.Callable
+		menu_root      gdunsafe.String
+		open_callback  gdunsafe.Callable
+		close_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalCallable(open_callback)), pointers.Get(gd.InternalCallable(close_callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_popup_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -1863,9 +1868,9 @@ func (self class) GlobalMenuSetPopupCallbacks(menu_root String.Readable, open_ca
 func (self class) GlobalMenuAddSubmenuItem(menu_root String.Readable, label String.Readable, submenu String.Readable, index int64) int64 { //gd:DisplayServer.global_menu_add_submenu_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
-		label     gdextension.String
-		submenu   gdextension.String
+		menu_root gdunsafe.String
+		label     gdunsafe.String
+		submenu   gdunsafe.String
 		index     int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalString(submenu)), index}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_submenu_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
@@ -1883,10 +1888,10 @@ func (self class) GlobalMenuAddSubmenuItem(menu_root String.Readable, label Stri
 func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		menu_root    gdunsafe.String
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -1908,10 +1913,10 @@ func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Read
 func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_check_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		menu_root    gdunsafe.String
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -1933,11 +1938,11 @@ func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String
 func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
+		menu_root    gdunsafe.String
 		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -1960,11 +1965,11 @@ func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdcla
 func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_check_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
+		menu_root    gdunsafe.String
 		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -1987,10 +1992,10 @@ func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]
 func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_radio_check_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		menu_root    gdunsafe.String
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -2012,11 +2017,11 @@ func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label S
 func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_radio_check_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
+		menu_root    gdunsafe.String
 		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
@@ -2039,12 +2044,12 @@ func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, ico
 func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label String.Readable, max_states int64, default_state int64, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_multistate_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root     gdextension.String
-		label         gdextension.String
+		menu_root     gdunsafe.String
+		label         gdunsafe.String
 		max_states    int64
 		default_state int64
-		callback      gdextension.Callable
-		key_callback  gdextension.Callable
+		callback      gdunsafe.Callable
+		key_callback  gdunsafe.Callable
 		tag           gdextension.Variant
 		accelerator   Input.Key
 		index         int64
@@ -2066,7 +2071,7 @@ func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label S
 func (self class) GlobalMenuAddSeparator(menu_root String.Readable, index int64) int64 { //gd:DisplayServer.global_menu_add_separator
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		index     int64
 	}{pointers.Get(gd.InternalString(menu_root)), index}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_separator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2082,8 +2087,8 @@ func (self class) GlobalMenuAddSeparator(menu_root String.Readable, index int64)
 func (self class) GlobalMenuGetItemIndexFromText(menu_root String.Readable, text String.Readable) int64 { //gd:DisplayServer.global_menu_get_item_index_from_text
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
-		text      gdextension.String
+		menu_root gdunsafe.String
+		text      gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(text))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_text), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2099,7 +2104,7 @@ func (self class) GlobalMenuGetItemIndexFromText(menu_root String.Readable, text
 func (self class) GlobalMenuGetItemIndexFromTag(menu_root String.Readable, tag variant.Any) int64 { //gd:DisplayServer.global_menu_get_item_index_from_tag
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		tag       gdextension.Variant
 	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_tag), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
@@ -2116,7 +2121,7 @@ func (self class) GlobalMenuGetItemIndexFromTag(menu_root String.Readable, tag v
 func (self class) GlobalMenuIsItemChecked(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_checked
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checked), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2132,7 +2137,7 @@ func (self class) GlobalMenuIsItemChecked(menu_root String.Readable, idx int64) 
 func (self class) GlobalMenuIsItemCheckable(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_checkable
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2148,7 +2153,7 @@ func (self class) GlobalMenuIsItemCheckable(menu_root String.Readable, idx int64
 func (self class) GlobalMenuIsItemRadioCheckable(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_radio_checkable
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_radio_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2164,10 +2169,10 @@ func (self class) GlobalMenuIsItemRadioCheckable(menu_root String.Readable, idx 
 func (self class) GlobalMenuGetItemCallback(menu_root String.Readable, idx int64) Callable.Function { //gd:DisplayServer.global_menu_get_item_callback
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.Callable](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2180,10 +2185,10 @@ func (self class) GlobalMenuGetItemCallback(menu_root String.Readable, idx int64
 func (self class) GlobalMenuGetItemKeyCallback(menu_root String.Readable, idx int64) Callable.Function { //gd:DisplayServer.global_menu_get_item_key_callback
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.Callable](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_key_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_key_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2196,7 +2201,7 @@ func (self class) GlobalMenuGetItemKeyCallback(menu_root String.Readable, idx in
 func (self class) GlobalMenuGetItemTag(menu_root String.Readable, idx int64) variant.Any { //gd:DisplayServer.global_menu_get_item_tag
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.global_menu_get_item_tag), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
@@ -2212,10 +2217,10 @@ func (self class) GlobalMenuGetItemTag(menu_root String.Readable, idx int64) var
 func (self class) GlobalMenuGetItemText(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_text
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2228,10 +2233,10 @@ func (self class) GlobalMenuGetItemText(menu_root String.Readable, idx int64) St
 func (self class) GlobalMenuGetItemSubmenu(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_submenu
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2244,7 +2249,7 @@ func (self class) GlobalMenuGetItemSubmenu(menu_root String.Readable, idx int64)
 func (self class) GlobalMenuGetItemAccelerator(menu_root String.Readable, idx int64) Input.Key { //gd:DisplayServer.global_menu_get_item_accelerator
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_accelerator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
@@ -2260,7 +2265,7 @@ func (self class) GlobalMenuGetItemAccelerator(menu_root String.Readable, idx in
 func (self class) GlobalMenuIsItemDisabled(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_disabled
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2276,7 +2281,7 @@ func (self class) GlobalMenuIsItemDisabled(menu_root String.Readable, idx int64)
 func (self class) GlobalMenuIsItemHidden(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_hidden
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_hidden), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2292,10 +2297,10 @@ func (self class) GlobalMenuIsItemHidden(menu_root String.Readable, idx int64) b
 func (self class) GlobalMenuGetItemTooltip(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_tooltip
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2308,7 +2313,7 @@ func (self class) GlobalMenuGetItemTooltip(menu_root String.Readable, idx int64)
 func (self class) GlobalMenuGetItemState(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_state
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_state), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2324,7 +2329,7 @@ func (self class) GlobalMenuGetItemState(menu_root String.Readable, idx int64) i
 func (self class) GlobalMenuGetItemMaxStates(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_max_states
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_max_states), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2340,7 +2345,7 @@ func (self class) GlobalMenuGetItemMaxStates(menu_root String.Readable, idx int6
 func (self class) GlobalMenuGetItemIcon(menu_root String.Readable, idx int64) [1]gdclass.Texture2D { //gd:DisplayServer.global_menu_get_item_icon
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.global_menu_get_item_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
@@ -2356,7 +2361,7 @@ func (self class) GlobalMenuGetItemIcon(menu_root String.Readable, idx int64) [1
 func (self class) GlobalMenuGetItemIndentationLevel(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_indentation_level
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_indentation_level), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2372,7 +2377,7 @@ func (self class) GlobalMenuGetItemIndentationLevel(menu_root String.Readable, i
 func (self class) GlobalMenuSetItemChecked(menu_root String.Readable, idx int64, checked bool) { //gd:DisplayServer.global_menu_set_item_checked
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		checked   bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checked}
@@ -2387,7 +2392,7 @@ func (self class) GlobalMenuSetItemChecked(menu_root String.Readable, idx int64,
 func (self class) GlobalMenuSetItemCheckable(menu_root String.Readable, idx int64, checkable bool) { //gd:DisplayServer.global_menu_set_item_checkable
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		checkable bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
@@ -2402,7 +2407,7 @@ func (self class) GlobalMenuSetItemCheckable(menu_root String.Readable, idx int6
 func (self class) GlobalMenuSetItemRadioCheckable(menu_root String.Readable, idx int64, checkable bool) { //gd:DisplayServer.global_menu_set_item_radio_checkable
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		checkable bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
@@ -2417,9 +2422,9 @@ func (self class) GlobalMenuSetItemRadioCheckable(menu_root String.Readable, idx
 func (self class) GlobalMenuSetItemCallback(menu_root String.Readable, idx int64, callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_callback
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2433,9 +2438,9 @@ func (self class) GlobalMenuSetItemCallback(menu_root String.Readable, idx int64
 func (self class) GlobalMenuSetItemHoverCallbacks(menu_root String.Readable, idx int64, callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_hover_callbacks
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_hover_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2449,9 +2454,9 @@ func (self class) GlobalMenuSetItemHoverCallbacks(menu_root String.Readable, idx
 func (self class) GlobalMenuSetItemKeyCallback(menu_root String.Readable, idx int64, key_callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_key_callback
 	once.Do(singleton)
 	r_args := struct {
-		menu_root    gdextension.String
+		menu_root    gdunsafe.String
 		idx          int64
-		key_callback gdextension.Callable
+		key_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(key_callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_key_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2465,7 +2470,7 @@ func (self class) GlobalMenuSetItemKeyCallback(menu_root String.Readable, idx in
 func (self class) GlobalMenuSetItemTag(menu_root String.Readable, idx int64, tag variant.Any) { //gd:DisplayServer.global_menu_set_item_tag
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		tag       gdextension.Variant
 	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))}
@@ -2481,9 +2486,9 @@ func (self class) GlobalMenuSetItemTag(menu_root String.Readable, idx int64, tag
 func (self class) GlobalMenuSetItemText(menu_root String.Readable, idx int64, text String.Readable) { //gd:DisplayServer.global_menu_set_item_text
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
-		text      gdextension.String
+		text      gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2497,9 +2502,9 @@ func (self class) GlobalMenuSetItemText(menu_root String.Readable, idx int64, te
 func (self class) GlobalMenuSetItemSubmenu(menu_root String.Readable, idx int64, submenu String.Readable) { //gd:DisplayServer.global_menu_set_item_submenu
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
-		submenu   gdextension.String
+		submenu   gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(submenu))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_submenu), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2513,7 +2518,7 @@ func (self class) GlobalMenuSetItemSubmenu(menu_root String.Readable, idx int64,
 func (self class) GlobalMenuSetItemAccelerator(menu_root String.Readable, idx int64, keycode Input.Key) { //gd:DisplayServer.global_menu_set_item_accelerator
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		keycode   Input.Key
 	}{pointers.Get(gd.InternalString(menu_root)), idx, keycode}
@@ -2528,7 +2533,7 @@ func (self class) GlobalMenuSetItemAccelerator(menu_root String.Readable, idx in
 func (self class) GlobalMenuSetItemDisabled(menu_root String.Readable, idx int64, disabled bool) { //gd:DisplayServer.global_menu_set_item_disabled
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		disabled  bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, disabled}
@@ -2543,7 +2548,7 @@ func (self class) GlobalMenuSetItemDisabled(menu_root String.Readable, idx int64
 func (self class) GlobalMenuSetItemHidden(menu_root String.Readable, idx int64, hidden bool) { //gd:DisplayServer.global_menu_set_item_hidden
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		hidden    bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, hidden}
@@ -2558,9 +2563,9 @@ func (self class) GlobalMenuSetItemHidden(menu_root String.Readable, idx int64, 
 func (self class) GlobalMenuSetItemTooltip(menu_root String.Readable, idx int64, tooltip String.Readable) { //gd:DisplayServer.global_menu_set_item_tooltip
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
-		tooltip   gdextension.String
+		tooltip   gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_tooltip), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
@@ -2574,7 +2579,7 @@ func (self class) GlobalMenuSetItemTooltip(menu_root String.Readable, idx int64,
 func (self class) GlobalMenuSetItemState(menu_root String.Readable, idx int64, state int64) { //gd:DisplayServer.global_menu_set_item_state
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		state     int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, state}
@@ -2589,7 +2594,7 @@ func (self class) GlobalMenuSetItemState(menu_root String.Readable, idx int64, s
 func (self class) GlobalMenuSetItemMaxStates(menu_root String.Readable, idx int64, max_states int64) { //gd:DisplayServer.global_menu_set_item_max_states
 	once.Do(singleton)
 	r_args := struct {
-		menu_root  gdextension.String
+		menu_root  gdunsafe.String
 		idx        int64
 		max_states int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, max_states}
@@ -2604,7 +2609,7 @@ func (self class) GlobalMenuSetItemMaxStates(menu_root String.Readable, idx int6
 func (self class) GlobalMenuSetItemIcon(menu_root String.Readable, idx int64, icon [1]gdclass.Texture2D) { //gd:DisplayServer.global_menu_set_item_icon
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		icon      gdextension.Object
 	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
@@ -2620,7 +2625,7 @@ func (self class) GlobalMenuSetItemIcon(menu_root String.Readable, idx int64, ic
 func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, idx int64, level int64) { //gd:DisplayServer.global_menu_set_item_indentation_level
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 		level     int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, level}
@@ -2634,7 +2639,7 @@ func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, i
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemCount(menu_root String.Readable) int64 { //gd:DisplayServer.global_menu_get_item_count
 	once.Do(singleton)
-	r_args := struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))}
+	r_args := struct{ menu_root gdunsafe.String }{pointers.Get(gd.InternalString(menu_root))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
@@ -2648,7 +2653,7 @@ func (self class) GlobalMenuGetItemCount(menu_root String.Readable) int64 { //gd
 func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { //gd:DisplayServer.global_menu_remove_item
 	once.Do(singleton)
 	r_args := struct {
-		menu_root gdextension.String
+		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_remove_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2661,7 +2666,7 @@ func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { /
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServer.global_menu_clear
 	once.Do(singleton)
-	r_args := struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))}
+	r_args := struct{ menu_root gdunsafe.String }{pointers.Get(gd.InternalString(menu_root))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_clear), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
@@ -2673,7 +2678,7 @@ func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServe
 func (self class) GlobalMenuGetSystemMenuRoots() Dictionary.Any { //gd:DisplayServer.global_menu_get_system_menu_roots
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.global_menu_get_system_menu_roots), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.global_menu_get_system_menu_roots), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -2832,7 +2837,7 @@ func (self class) AccessibilityUpdateSetName(id RID.Any, name String.Readable) {
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -2845,7 +2850,7 @@ func (self class) AccessibilityUpdateSetExtraInfo(id RID.Any, name String.Readab
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		name gdextension.String
+		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_extra_info), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -2858,7 +2863,7 @@ func (self class) AccessibilityUpdateSetDescription(id RID.Any, description Stri
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
@@ -2871,7 +2876,7 @@ func (self class) AccessibilityUpdateSetValue(id RID.Any, value String.Readable)
 	once.Do(singleton)
 	r_args := struct {
 		id    RID.Any
-		value gdextension.String
+		value gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(value))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
@@ -2884,7 +2889,7 @@ func (self class) AccessibilityUpdateSetTooltip(id RID.Any, tooltip String.Reada
 	once.Do(singleton)
 	r_args := struct {
 		id      RID.Any
-		tooltip gdextension.String
+		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_tooltip), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
@@ -3090,7 +3095,7 @@ func (self class) AccessibilityUpdateAddAction(id RID.Any, action AccessibilityA
 	r_args := struct {
 		id       RID.Any
 		action   AccessibilityAction
-		callable gdextension.Callable
+		callable gdunsafe.Callable
 	}{id, action, pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
@@ -3104,7 +3109,7 @@ func (self class) AccessibilityUpdateAddCustomAction(id RID.Any, action_id int64
 	r_args := struct {
 		id                 RID.Any
 		action_id          int64
-		action_description gdextension.String
+		action_description gdunsafe.String
 	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_custom_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
@@ -3428,7 +3433,7 @@ func (self class) AccessibilityUpdateSetClassname(id RID.Any, classname String.R
 	once.Do(singleton)
 	r_args := struct {
 		id        RID.Any
-		classname gdextension.String
+		classname gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(classname))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_classname), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
@@ -3441,7 +3446,7 @@ func (self class) AccessibilityUpdateSetPlaceholder(id RID.Any, placeholder Stri
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		placeholder gdextension.String
+		placeholder gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(placeholder))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_placeholder), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
@@ -3454,7 +3459,7 @@ func (self class) AccessibilityUpdateSetLanguage(id RID.Any, language String.Rea
 	once.Do(singleton)
 	r_args := struct {
 		id       RID.Any
-		language gdextension.String
+		language gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_language), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
@@ -3491,7 +3496,7 @@ func (self class) AccessibilityUpdateSetShortcut(id RID.Any, shortcut String.Rea
 	once.Do(singleton)
 	r_args := struct {
 		id       RID.Any
-		shortcut gdextension.String
+		shortcut gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(shortcut))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_shortcut), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
@@ -3504,7 +3509,7 @@ func (self class) AccessibilityUpdateSetUrl(id RID.Any, url String.Readable) { /
 	once.Do(singleton)
 	r_args := struct {
 		id  RID.Any
-		url gdextension.String
+		url gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(url))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_url), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
@@ -3517,7 +3522,7 @@ func (self class) AccessibilityUpdateSetRoleDescription(id RID.Any, description 
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_role_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
@@ -3530,7 +3535,7 @@ func (self class) AccessibilityUpdateSetStateDescription(id RID.Any, description
 	once.Do(singleton)
 	r_args := struct {
 		id          RID.Any
-		description gdextension.String
+		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_state_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)

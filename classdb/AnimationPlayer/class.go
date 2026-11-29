@@ -15,38 +15,43 @@ Updating the target properties of animations occurs at the process frame.
 */
 package AnimationPlayer
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/AnimationMixer"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/Tween"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/AnimationMixer"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/Tween"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -173,7 +178,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("AnimationPlayer")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -841,8 +846,8 @@ func (self Instance) SetMovieQuitOnFinish(value bool) Instance { //gd:AnimationP
 
 func (self class) AnimationSetNext(animation_from String.Name, animation_to String.Name) { //gd:AnimationPlayer.animation_set_next
 	r_args := struct {
-		animation_from gdextension.StringName
-		animation_to   gdextension.StringName
+		animation_from gdunsafe.StringName
+		animation_to   gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(animation_from)), pointers.Get(gd.InternalStringName(animation_to))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.animation_set_next), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -850,8 +855,8 @@ func (self class) AnimationSetNext(animation_from String.Name, animation_to Stri
 	runtime.KeepAlive(animation_to)
 }
 func (self class) AnimationGetNext(animation_from String.Name) String.Name { //gd:AnimationPlayer.animation_get_next
-	r_args := struct{ animation_from gdextension.StringName }{pointers.Get(gd.InternalStringName(animation_from))}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.animation_get_next), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ animation_from gdunsafe.StringName }{pointers.Get(gd.InternalStringName(animation_from))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.animation_get_next), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation_from)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
@@ -859,8 +864,8 @@ func (self class) AnimationGetNext(animation_from String.Name) String.Name { //g
 }
 func (self class) SetBlendTime(animation_from String.Name, animation_to String.Name, sec float64) { //gd:AnimationPlayer.set_blend_time
 	r_args := struct {
-		animation_from gdextension.StringName
-		animation_to   gdextension.StringName
+		animation_from gdunsafe.StringName
+		animation_to   gdunsafe.StringName
 		sec            float64
 	}{pointers.Get(gd.InternalStringName(animation_from)), pointers.Get(gd.InternalStringName(animation_to)), sec}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_blend_time), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
@@ -870,8 +875,8 @@ func (self class) SetBlendTime(animation_from String.Name, animation_to String.N
 }
 func (self class) GetBlendTime(animation_from String.Name, animation_to String.Name) float64 { //gd:AnimationPlayer.get_blend_time
 	r_args := struct {
-		animation_from gdextension.StringName
-		animation_to   gdextension.StringName
+		animation_from gdunsafe.StringName
+		animation_to   gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(animation_from)), pointers.Get(gd.InternalStringName(animation_to))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_blend_time), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -942,7 +947,7 @@ func (self class) GetAutoCaptureEaseType() Tween.EaseType { //gd:AnimationPlayer
 }
 func (self class) Play(name String.Name, custom_blend float64, custom_speed float64, from_end bool) { //gd:AnimationPlayer.play
 	r_args := struct {
-		name         gdextension.StringName
+		name         gdunsafe.StringName
 		custom_blend float64
 		custom_speed float64
 		from_end     bool
@@ -953,9 +958,9 @@ func (self class) Play(name String.Name, custom_blend float64, custom_speed floa
 }
 func (self class) PlaySectionWithMarkers(name String.Name, start_marker String.Name, end_marker String.Name, custom_blend float64, custom_speed float64, from_end bool) { //gd:AnimationPlayer.play_section_with_markers
 	r_args := struct {
-		name         gdextension.StringName
-		start_marker gdextension.StringName
-		end_marker   gdextension.StringName
+		name         gdunsafe.StringName
+		start_marker gdunsafe.StringName
+		end_marker   gdunsafe.StringName
 		custom_blend float64
 		custom_speed float64
 		from_end     bool
@@ -968,7 +973,7 @@ func (self class) PlaySectionWithMarkers(name String.Name, start_marker String.N
 }
 func (self class) PlaySection(name String.Name, start_time float64, end_time float64, custom_blend float64, custom_speed float64, from_end bool) { //gd:AnimationPlayer.play_section
 	r_args := struct {
-		name         gdextension.StringName
+		name         gdunsafe.StringName
 		start_time   float64
 		end_time     float64
 		custom_blend float64
@@ -981,7 +986,7 @@ func (self class) PlaySection(name String.Name, start_time float64, end_time flo
 }
 func (self class) PlayBackwards(name String.Name, custom_blend float64) { //gd:AnimationPlayer.play_backwards
 	r_args := struct {
-		name         gdextension.StringName
+		name         gdunsafe.StringName
 		custom_blend float64
 	}{pointers.Get(gd.InternalStringName(name)), custom_blend}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.play_backwards), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
@@ -990,9 +995,9 @@ func (self class) PlayBackwards(name String.Name, custom_blend float64) { //gd:A
 }
 func (self class) PlaySectionWithMarkersBackwards(name String.Name, start_marker String.Name, end_marker String.Name, custom_blend float64) { //gd:AnimationPlayer.play_section_with_markers_backwards
 	r_args := struct {
-		name         gdextension.StringName
-		start_marker gdextension.StringName
-		end_marker   gdextension.StringName
+		name         gdunsafe.StringName
+		start_marker gdunsafe.StringName
+		end_marker   gdunsafe.StringName
 		custom_blend float64
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(start_marker)), pointers.Get(gd.InternalStringName(end_marker)), custom_blend}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.play_section_with_markers_backwards), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
@@ -1003,7 +1008,7 @@ func (self class) PlaySectionWithMarkersBackwards(name String.Name, start_marker
 }
 func (self class) PlaySectionBackwards(name String.Name, start_time float64, end_time float64, custom_blend float64) { //gd:AnimationPlayer.play_section_backwards
 	r_args := struct {
-		name         gdextension.StringName
+		name         gdunsafe.StringName
 		start_time   float64
 		end_time     float64
 		custom_blend float64
@@ -1014,7 +1019,7 @@ func (self class) PlaySectionBackwards(name String.Name, start_time float64, end
 }
 func (self class) PlayWithCapture(name String.Name, duration float64, custom_blend float64, custom_speed float64, from_end bool, trans_type Tween.TransitionType, ease_type Tween.EaseType) { //gd:AnimationPlayer.play_with_capture
 	r_args := struct {
-		name         gdextension.StringName
+		name         gdunsafe.StringName
 		duration     float64
 		custom_blend float64
 		custom_speed float64
@@ -1051,33 +1056,33 @@ func (self class) IsAnimationActive() bool { //gd:AnimationPlayer.is_animation_a
 	return ret
 }
 func (self class) SetCurrentAnimation(animation String.Name) { //gd:AnimationPlayer.set_current_animation
-	r_args := struct{ animation gdextension.StringName }{pointers.Get(gd.InternalStringName(animation))}
+	r_args := struct{ animation gdunsafe.StringName }{pointers.Get(gd.InternalStringName(animation))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_current_animation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation)
 }
 func (self class) GetCurrentAnimation() String.Name { //gd:AnimationPlayer.get_current_animation
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_current_animation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_current_animation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetAssignedAnimation(animation String.Name) { //gd:AnimationPlayer.set_assigned_animation
-	r_args := struct{ animation gdextension.StringName }{pointers.Get(gd.InternalStringName(animation))}
+	r_args := struct{ animation gdunsafe.StringName }{pointers.Get(gd.InternalStringName(animation))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_assigned_animation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation)
 }
 func (self class) GetAssignedAnimation() String.Name { //gd:AnimationPlayer.get_assigned_animation
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_assigned_animation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_assigned_animation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) Queue(name String.Name) { //gd:AnimationPlayer.queue
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.queue), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -1114,14 +1119,14 @@ func (self class) GetPlayingSpeed() float64 { //gd:AnimationPlayer.get_playing_s
 	return ret
 }
 func (self class) SetAutoplay(name String.Name) { //gd:AnimationPlayer.set_autoplay
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_autoplay), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetAutoplay() String.Name { //gd:AnimationPlayer.get_autoplay
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_autoplay), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_autoplay), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
@@ -1154,8 +1159,8 @@ func (self class) GetCurrentAnimationLength() float64 { //gd:AnimationPlayer.get
 }
 func (self class) SetSectionWithMarkers(start_marker String.Name, end_marker String.Name) { //gd:AnimationPlayer.set_section_with_markers
 	r_args := struct {
-		start_marker gdextension.StringName
-		end_marker   gdextension.StringName
+		start_marker gdunsafe.StringName
+		end_marker   gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(start_marker)), pointers.Get(gd.InternalStringName(end_marker))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_section_with_markers), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

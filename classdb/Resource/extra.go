@@ -109,7 +109,7 @@ var loader_methods struct {
 func init() {
 	gd.Links = append(gd.Links, func() {
 		loader_sname = gdunsafe.UTF8.DecodeName("ResourceLoader")
-		gd.LinkMethods(gdcast.StringNameWord(loader_sname), &loader_methods, false)
+		gd.LinkMethods(loader_sname, &loader_methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(loader_sname)
@@ -126,8 +126,8 @@ func singleton() {
 func load(path String.Unicode, type_hint String.Unicode, cache_mode int) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdextension.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0])))).CallShaped[gdunsafe.Object](gdcast.Method(loader_methods.load), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&struct {
-		path       gdextension.String
-		type_hint  gdextension.String
+		path       gdunsafe.String
+		type_hint  gdunsafe.String
 		cache_mode int64
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), int64(cache_mode)})))
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}

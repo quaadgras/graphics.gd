@@ -4,16 +4,21 @@
 
 package TranslationDomain
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/Translation"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Translation"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/String"
+)
 
 /*
 Returns the [Translation] instance that best matches 'locale'. Returns null if there are no matches.
@@ -31,7 +36,7 @@ func (self Instance) GetTranslationObject(locale string) Translation.Instance { 
 //
 // [FindTranslations]: https://pkg.go.dev/graphics.gd/classdb/TranslationDomain#Instance.FindTranslations
 func (self class) GetTranslationObject(locale String.Readable) [1]gdclass.Translation { //gd:TranslationDomain.get_translation_object
-	r_args := struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))}
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_translation_object), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(locale)

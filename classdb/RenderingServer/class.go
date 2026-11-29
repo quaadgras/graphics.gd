@@ -30,51 +30,56 @@ Headless mode: Starting the engine with the --headless [command line argument] d
 */
 package RenderingServer
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Image"
-import "graphics.gd/classdb/Rendering"
-import "graphics.gd/classdb/RenderingDevice"
-import "graphics.gd/variant/AABB"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Basis"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/Plane"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/Rect2i"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Transform3D"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector2i"
-import "graphics.gd/variant/Vector3"
-import "graphics.gd/variant/Vector3i"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/Image"
+	"graphics.gd/classdb/Rendering"
+	"graphics.gd/classdb/RenderingDevice"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/AABB"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Basis"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/Plane"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Transform3D"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
+	"graphics.gd/variant/Vector3"
+	"graphics.gd/variant/Vector3i"
+)
 
 var _ Object.ID
 
@@ -682,7 +687,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("RenderingServer")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -5983,7 +5988,7 @@ func (self class) TextureSetPath(texture RID.Any, path String.Readable) { //gd:R
 	once.Do(singleton)
 	r_args := struct {
 		texture RID.Any
-		path    gdextension.String
+		path    gdunsafe.String
 	}{texture, pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_set_path), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
@@ -5991,7 +5996,7 @@ func (self class) TextureSetPath(texture RID.Any, path String.Readable) { //gd:R
 func (self class) TextureGetPath(texture RID.Any) String.Readable { //gd:RenderingServer.texture_get_path
 	once.Do(singleton)
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.texture_get_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.texture_get_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -6051,7 +6056,7 @@ func (self class) ShaderSetCode(shader RID.Any, code String.Readable) { //gd:Ren
 	once.Do(singleton)
 	r_args := struct {
 		shader RID.Any
-		code   gdextension.String
+		code   gdunsafe.String
 	}{shader, pointers.Get(gd.InternalString(code))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shader_set_code), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(code)
@@ -6060,7 +6065,7 @@ func (self class) ShaderSetPathHint(shader RID.Any, path String.Readable) { //gd
 	once.Do(singleton)
 	r_args := struct {
 		shader RID.Any
-		path   gdextension.String
+		path   gdunsafe.String
 	}{shader, pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shader_set_path_hint), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
@@ -6068,7 +6073,7 @@ func (self class) ShaderSetPathHint(shader RID.Any, path String.Readable) { //gd
 func (self class) ShaderGetCode(shader RID.Any) String.Readable { //gd:RenderingServer.shader_get_code
 	once.Do(singleton)
 	r_args := struct{ shader RID.Any }{shader}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.shader_get_code), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.shader_get_code), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -6083,7 +6088,7 @@ func (self class) ShaderGetParameterDefault(shader RID.Any, name String.Name) va
 	once.Do(singleton)
 	r_args := struct {
 		shader RID.Any
-		name   gdextension.StringName
+		name   gdunsafe.StringName
 	}{shader, pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.shader_get_parameter_default), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
@@ -6094,7 +6099,7 @@ func (self class) ShaderSetDefaultTextureParameter(shader RID.Any, name String.N
 	once.Do(singleton)
 	r_args := struct {
 		shader  RID.Any
-		name    gdextension.StringName
+		name    gdunsafe.StringName
 		texture RID.Any
 		index   int64
 	}{shader, pointers.Get(gd.InternalStringName(name)), texture, index}
@@ -6105,7 +6110,7 @@ func (self class) ShaderGetDefaultTextureParameter(shader RID.Any, name String.N
 	once.Do(singleton)
 	r_args := struct {
 		shader RID.Any
-		name   gdextension.StringName
+		name   gdunsafe.StringName
 		index  int64
 	}{shader, pointers.Get(gd.InternalStringName(name)), index}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.shader_get_default_texture_parameter), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -6132,7 +6137,7 @@ func (self class) MaterialSetParam(material RID.Any, parameter String.Name, valu
 	once.Do(singleton)
 	r_args := struct {
 		material  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 		value     gdextension.Variant
 	}{material, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -6143,7 +6148,7 @@ func (self class) MaterialGetParam(material RID.Any, parameter String.Name) vari
 	once.Do(singleton)
 	r_args := struct {
 		material  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 	}{material, pointers.Get(gd.InternalStringName(parameter))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.material_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
@@ -6254,7 +6259,7 @@ func (self class) MeshAddSurface(mesh RID.Any, surface Dictionary.Any) { //gd:Re
 	once.Do(singleton)
 	r_args := struct {
 		mesh    RID.Any
-		surface gdextension.Dictionary
+		surface gdunsafe.Dictionary
 	}{mesh, pointers.Get(gd.InternalDictionary(surface))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_add_surface), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(surface)
@@ -6266,7 +6271,7 @@ func (self class) MeshAddSurfaceFromArrays(mesh RID.Any, primitive PrimitiveType
 		primitive       PrimitiveType
 		arrays          gdunsafe.Array
 		blend_shapes    gdunsafe.Array
-		lods            gdextension.Dictionary
+		lods            gdunsafe.Dictionary
 		compress_format ArrayFormat
 	}{mesh, primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), compress_format}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_add_surface_from_arrays), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeArray<<16)|(gdextension.SizeDictionary<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
@@ -6321,7 +6326,7 @@ func (self class) MeshGetSurface(mesh RID.Any, surface int64) Dictionary.Any { /
 		mesh    RID.Any
 		surface int64
 	}{mesh, surface}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Dictionary](gdcast.Method(methods.mesh_get_surface), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Dictionary](gdcast.Method(methods.mesh_get_surface), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -7801,8 +7806,8 @@ func (self class) VisibilityNotifierSetCallbacks(notifier RID.Any, enter_callabl
 	once.Do(singleton)
 	r_args := struct {
 		notifier       RID.Any
-		enter_callable gdextension.Callable
-		exit_callable  gdextension.Callable
+		enter_callable gdunsafe.Callable
+		exit_callable  gdunsafe.Callable
 	}{notifier, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.visibility_notifier_set_callbacks), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(enter_callable)
@@ -8401,7 +8406,7 @@ func (self class) CompositorEffectSetCallback(effect RID.Any, callback_type Comp
 	r_args := struct {
 		effect        RID.Any
 		callback_type CompositorEffectCallbackType
-		callback      gdextension.Callable
+		callback      gdunsafe.Callable
 	}{effect, callback_type, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_effect_set_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
@@ -9063,7 +9068,7 @@ func (self class) InstanceGeometrySetShaderParameter(instance RID.Any, parameter
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 		value     gdextension.Variant
 	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_shader_parameter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -9074,7 +9079,7 @@ func (self class) InstanceGeometryGetShaderParameter(instance RID.Any, parameter
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 	}{instance, pointers.Get(gd.InternalStringName(parameter))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.instance_geometry_get_shader_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
@@ -9085,7 +9090,7 @@ func (self class) InstanceGeometryGetShaderParameterDefaultValue(instance RID.An
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 	}{instance, pointers.Get(gd.InternalStringName(parameter))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.instance_geometry_get_shader_parameter_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
@@ -9671,7 +9676,7 @@ func (self class) CanvasItemSetInstanceShaderParameter(instance RID.Any, paramet
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 		value     gdextension.Variant
 	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_instance_shader_parameter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -9682,7 +9687,7 @@ func (self class) CanvasItemGetInstanceShaderParameter(instance RID.Any, paramet
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 	}{instance, pointers.Get(gd.InternalStringName(parameter))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.canvas_item_get_instance_shader_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
@@ -9693,7 +9698,7 @@ func (self class) CanvasItemGetInstanceShaderParameterDefaultValue(instance RID.
 	once.Do(singleton)
 	r_args := struct {
 		instance  RID.Any
-		parameter gdextension.StringName
+		parameter gdunsafe.StringName
 	}{instance, pointers.Get(gd.InternalStringName(parameter))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.canvas_item_get_instance_shader_parameter_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
@@ -9713,8 +9718,8 @@ func (self class) CanvasItemSetVisibilityNotifier(item RID.Any, enable bool, are
 		item           RID.Any
 		enable         bool
 		area           Rect2.PositionSize
-		enter_callable gdextension.Callable
-		exit_callable  gdextension.Callable
+		enter_callable gdunsafe.Callable
+		exit_callable  gdunsafe.Callable
 	}{item, enable, area, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_visibility_notifier), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(enter_callable)
@@ -10030,7 +10035,7 @@ func (self class) CanvasSetShadowTextureSize(size int64) { //gd:RenderingServer.
 func (self class) GlobalShaderParameterAdd(name String.Name, atype GlobalShaderParameterType, default_value variant.Any) { //gd:RenderingServer.global_shader_parameter_add
 	once.Do(singleton)
 	r_args := struct {
-		name          gdextension.StringName
+		name          gdunsafe.StringName
 		atype         GlobalShaderParameterType
 		default_value gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(name)), atype, gdextension.Variant(pointers.Get(gd.InternalVariant(default_value)))}
@@ -10040,7 +10045,7 @@ func (self class) GlobalShaderParameterAdd(name String.Name, atype GlobalShaderP
 }
 func (self class) GlobalShaderParameterRemove(name String.Name) { //gd:RenderingServer.global_shader_parameter_remove
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_remove), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
@@ -10054,7 +10059,7 @@ func (self class) GlobalShaderParameterGetList() Array.Contains[String.Name] { /
 func (self class) GlobalShaderParameterSet(name String.Name, value variant.Any) { //gd:RenderingServer.global_shader_parameter_set
 	once.Do(singleton)
 	r_args := struct {
-		name  gdextension.StringName
+		name  gdunsafe.StringName
 		value gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_set), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
@@ -10064,7 +10069,7 @@ func (self class) GlobalShaderParameterSet(name String.Name, value variant.Any) 
 func (self class) GlobalShaderParameterSetOverride(name String.Name, value variant.Any) { //gd:RenderingServer.global_shader_parameter_set_override
 	once.Do(singleton)
 	r_args := struct {
-		name  gdextension.StringName
+		name  gdunsafe.StringName
 		value gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_set_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
@@ -10073,7 +10078,7 @@ func (self class) GlobalShaderParameterSetOverride(name String.Name, value varia
 }
 func (self class) GlobalShaderParameterGet(name String.Name) variant.Any { //gd:RenderingServer.global_shader_parameter_get
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.global_shader_parameter_get), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -10081,7 +10086,7 @@ func (self class) GlobalShaderParameterGet(name String.Name) variant.Any { //gd:
 }
 func (self class) GlobalShaderParameterGetType(name String.Name) GlobalShaderParameterType { //gd:RenderingServer.global_shader_parameter_get_type
 	once.Do(singleton)
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.To[GlobalShaderParameterType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.global_shader_parameter_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -10094,7 +10099,7 @@ func (self class) FreeRid(rid RID.Any) { //gd:RenderingServer.free_rid
 }
 func (self class) RequestFrameDrawnCallback(callable Callable.Function) { //gd:RenderingServer.request_frame_drawn_callback
 	once.Do(singleton)
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.request_frame_drawn_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
@@ -10115,14 +10120,14 @@ func (self class) GetRenderingInfo(info RenderingInfo) int64 { //gd:RenderingSer
 func (self class) GetVideoAdapterName() String.Readable { //gd:RenderingServer.get_video_adapter_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetVideoAdapterVendor() String.Readable { //gd:RenderingServer.get_video_adapter_vendor
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_vendor), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_vendor), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -10136,21 +10141,21 @@ func (self class) GetVideoAdapterType() Rendering.DeviceType { //gd:RenderingSer
 func (self class) GetVideoAdapterApiVersion() String.Readable { //gd:RenderingServer.get_video_adapter_api_version
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_api_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_api_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentRenderingDriverName() String.Readable { //gd:RenderingServer.get_current_rendering_driver_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_driver_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_driver_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentRenderingMethod() String.Readable { //gd:RenderingServer.get_current_rendering_method
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_method), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_method), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -10211,7 +10216,7 @@ func (self class) SetDefaultClearColor(color Color.RGBA) { //gd:RenderingServer.
 }
 func (self class) HasOsFeature(feature String.Readable) bool { //gd:RenderingServer.has_os_feature
 	once.Do(singleton)
-	r_args := struct{ feature gdextension.String }{pointers.Get(gd.InternalString(feature))}
+	r_args := struct{ feature gdunsafe.String }{pointers.Get(gd.InternalString(feature))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_os_feature), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(feature)
 	var ret = r_ret
@@ -10277,7 +10282,7 @@ func (self class) IsOnRenderThread() bool { //gd:RenderingServer.is_on_render_th
 }
 func (self class) CallOnRenderThread(callable Callable.Function) { //gd:RenderingServer.call_on_render_thread
 	once.Do(singleton)
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.call_on_render_thread), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }

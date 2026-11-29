@@ -26,50 +26,55 @@ Note that properties like transform, modulation, and visibility are only propaga
 */
 package CanvasItem
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/CanvasLayer"
-import "graphics.gd/classdb/Font"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/Material"
-import "graphics.gd/classdb/Mesh"
-import "graphics.gd/classdb/MultiMesh"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/TextServer"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/classdb/World2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Vector2"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/CanvasLayer"
+	"graphics.gd/classdb/Font"
+	"graphics.gd/classdb/GUI"
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/Material"
+	"graphics.gd/classdb/Mesh"
+	"graphics.gd/classdb/MultiMesh"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/TextServer"
+	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/World2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Vector2"
+)
 
 var _ Object.ID
 
@@ -237,7 +242,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("CanvasItem")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -2110,7 +2115,7 @@ func (self class) DrawString(font [1]gdclass.Font, pos Vector2.XY, text String.R
 	r_args := struct {
 		font                gdextension.Object
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -2129,7 +2134,7 @@ func (self class) DrawMultilineString(font [1]gdclass.Font, pos Vector2.XY, text
 	r_args := struct {
 		font                gdextension.Object
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -2150,7 +2155,7 @@ func (self class) DrawStringOutline(font [1]gdclass.Font, pos Vector2.XY, text S
 	r_args := struct {
 		font                gdextension.Object
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -2170,7 +2175,7 @@ func (self class) DrawMultilineStringOutline(font [1]gdclass.Font, pos Vector2.X
 	r_args := struct {
 		font                gdextension.Object
 		pos                 Vector2.XY
-		text                gdextension.String
+		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
 		width               float64
 		font_size           int64
@@ -2192,7 +2197,7 @@ func (self class) DrawChar(font [1]gdclass.Font, pos Vector2.XY, char String.Rea
 	r_args := struct {
 		font         gdextension.Object
 		pos          Vector2.XY
-		char         gdextension.String
+		char         gdunsafe.String
 		font_size    int64
 		modulate     Color.RGBA
 		oversampling float64
@@ -2206,7 +2211,7 @@ func (self class) DrawCharOutline(font [1]gdclass.Font, pos Vector2.XY, char Str
 	r_args := struct {
 		font         gdextension.Object
 		pos          Vector2.XY
-		char         gdextension.String
+		char         gdunsafe.String
 		font_size    int64
 		size         int64
 		modulate     Color.RGBA
@@ -2367,7 +2372,7 @@ func (self class) GetMaterial() [1]gdclass.Material { //gd:CanvasItem.get_materi
 }
 func (self class) SetInstanceShaderParameter(name String.Name, value variant.Any) { //gd:CanvasItem.set_instance_shader_parameter
 	r_args := struct {
-		name  gdextension.StringName
+		name  gdunsafe.StringName
 		value gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_instance_shader_parameter), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
@@ -2376,7 +2381,7 @@ func (self class) SetInstanceShaderParameter(name String.Name, value variant.Any
 	runtime.KeepAlive(value)
 }
 func (self class) GetInstanceShaderParameter(name String.Name) variant.Any { //gd:CanvasItem.get_instance_shader_parameter
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_instance_shader_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)

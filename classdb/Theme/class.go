@@ -16,40 +16,45 @@ Use [Control.Theme] of any control node to set up a theme that will be available
 */
 package Theme
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Font"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/classdb/StyleBox"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/Font"
+	"graphics.gd/classdb/Resource"
+	"graphics.gd/classdb/StyleBox"
+	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -191,7 +196,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Theme")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1013,8 +1018,8 @@ func (self Instance) SetDefaultFontSize(value int) Instance { //gd:Theme.default
 
 func (self class) SetIcon(name String.Name, theme_type String.Name, texture [1]gdclass.Texture2D) { //gd:Theme.set_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		texture    gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_icon), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
@@ -1025,8 +1030,8 @@ func (self class) SetIcon(name String.Name, theme_type String.Name, texture [1]g
 }
 func (self class) GetIcon(name String.Name, theme_type String.Name) [1]gdclass.Texture2D { //gd:Theme.get_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1037,8 +1042,8 @@ func (self class) GetIcon(name String.Name, theme_type String.Name) [1]gdclass.T
 }
 func (self class) HasIcon(name String.Name, theme_type String.Name) bool { //gd:Theme.has_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_icon), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1049,9 +1054,9 @@ func (self class) HasIcon(name String.Name, theme_type String.Name) bool { //gd:
 }
 func (self class) RenameIcon(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_icon
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_icon), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1061,8 +1066,8 @@ func (self class) RenameIcon(old_name String.Name, name String.Name, theme_type 
 }
 func (self class) ClearIcon(name String.Name, theme_type String.Name) { //gd:Theme.clear_icon
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_icon), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1070,7 +1075,7 @@ func (self class) ClearIcon(name String.Name, theme_type String.Name) { //gd:The
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetIconList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_icon_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_icon_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1086,8 +1091,8 @@ func (self class) GetIconTypeList() Packed.Strings { //gd:Theme.get_icon_type_li
 }
 func (self class) SetStylebox(name String.Name, theme_type String.Name, texture [1]gdclass.StyleBox) { //gd:Theme.set_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		texture    gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), gdextension.Object(gdreference.GetObject(gdclass.GetStyleBox(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stylebox), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
@@ -1098,8 +1103,8 @@ func (self class) SetStylebox(name String.Name, theme_type String.Name, texture 
 }
 func (self class) GetStylebox(name String.Name, theme_type String.Name) [1]gdclass.StyleBox { //gd:Theme.get_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_stylebox), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1110,8 +1115,8 @@ func (self class) GetStylebox(name String.Name, theme_type String.Name) [1]gdcla
 }
 func (self class) HasStylebox(name String.Name, theme_type String.Name) bool { //gd:Theme.has_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_stylebox), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1122,9 +1127,9 @@ func (self class) HasStylebox(name String.Name, theme_type String.Name) bool { /
 }
 func (self class) RenameStylebox(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_stylebox
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_stylebox), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1134,8 +1139,8 @@ func (self class) RenameStylebox(old_name String.Name, name String.Name, theme_t
 }
 func (self class) ClearStylebox(name String.Name, theme_type String.Name) { //gd:Theme.clear_stylebox
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_stylebox), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1143,7 +1148,7 @@ func (self class) ClearStylebox(name String.Name, theme_type String.Name) { //gd
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetStyleboxList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_stylebox_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_stylebox_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1159,8 +1164,8 @@ func (self class) GetStyleboxTypeList() Packed.Strings { //gd:Theme.get_stylebox
 }
 func (self class) SetFont(name String.Name, theme_type String.Name, font [1]gdclass.Font) { //gd:Theme.set_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		font       gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
@@ -1171,8 +1176,8 @@ func (self class) SetFont(name String.Name, theme_type String.Name, font [1]gdcl
 }
 func (self class) GetFont(name String.Name, theme_type String.Name) [1]gdclass.Font { //gd:Theme.get_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_font), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1183,8 +1188,8 @@ func (self class) GetFont(name String.Name, theme_type String.Name) [1]gdclass.F
 }
 func (self class) HasFont(name String.Name, theme_type String.Name) bool { //gd:Theme.has_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_font), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1195,9 +1200,9 @@ func (self class) HasFont(name String.Name, theme_type String.Name) bool { //gd:
 }
 func (self class) RenameFont(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_font
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_font), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1207,8 +1212,8 @@ func (self class) RenameFont(old_name String.Name, name String.Name, theme_type 
 }
 func (self class) ClearFont(name String.Name, theme_type String.Name) { //gd:Theme.clear_font
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_font), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1216,7 +1221,7 @@ func (self class) ClearFont(name String.Name, theme_type String.Name) { //gd:The
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetFontList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_font_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_font_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1232,8 +1237,8 @@ func (self class) GetFontTypeList() Packed.Strings { //gd:Theme.get_font_type_li
 }
 func (self class) SetFontSize(name String.Name, theme_type String.Name, font_size int64) { //gd:Theme.set_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		font_size  int64
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), font_size}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_size), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -1243,8 +1248,8 @@ func (self class) SetFontSize(name String.Name, theme_type String.Name, font_siz
 }
 func (self class) GetFontSize(name String.Name, theme_type String.Name) int64 { //gd:Theme.get_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_font_size), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1255,8 +1260,8 @@ func (self class) GetFontSize(name String.Name, theme_type String.Name) int64 { 
 }
 func (self class) HasFontSize(name String.Name, theme_type String.Name) bool { //gd:Theme.has_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_font_size), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1267,9 +1272,9 @@ func (self class) HasFontSize(name String.Name, theme_type String.Name) bool { /
 }
 func (self class) RenameFontSize(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_font_size
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_font_size), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1279,8 +1284,8 @@ func (self class) RenameFontSize(old_name String.Name, name String.Name, theme_t
 }
 func (self class) ClearFontSize(name String.Name, theme_type String.Name) { //gd:Theme.clear_font_size
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_font_size), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1288,7 +1293,7 @@ func (self class) ClearFontSize(name String.Name, theme_type String.Name) { //gd
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetFontSizeList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_font_size_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_font_size_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1304,8 +1309,8 @@ func (self class) GetFontSizeTypeList() Packed.Strings { //gd:Theme.get_font_siz
 }
 func (self class) SetColor(name String.Name, theme_type String.Name, color Color.RGBA) { //gd:Theme.set_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		color      Color.RGBA
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), color}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_color), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeColor<<12)), unsafe.Pointer(&r_args))
@@ -1315,8 +1320,8 @@ func (self class) SetColor(name String.Name, theme_type String.Name, color Color
 }
 func (self class) GetColor(name String.Name, theme_type String.Name) Color.RGBA { //gd:Theme.get_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1327,8 +1332,8 @@ func (self class) GetColor(name String.Name, theme_type String.Name) Color.RGBA 
 }
 func (self class) HasColor(name String.Name, theme_type String.Name) bool { //gd:Theme.has_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_color), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1339,9 +1344,9 @@ func (self class) HasColor(name String.Name, theme_type String.Name) bool { //gd
 }
 func (self class) RenameColor(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_color
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_color), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1351,8 +1356,8 @@ func (self class) RenameColor(old_name String.Name, name String.Name, theme_type
 }
 func (self class) ClearColor(name String.Name, theme_type String.Name) { //gd:Theme.clear_color
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_color), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1360,7 +1365,7 @@ func (self class) ClearColor(name String.Name, theme_type String.Name) { //gd:Th
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetColorList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_color_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_color_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1376,8 +1381,8 @@ func (self class) GetColorTypeList() Packed.Strings { //gd:Theme.get_color_type_
 }
 func (self class) SetConstant(name String.Name, theme_type String.Name, constant int64) { //gd:Theme.set_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		constant   int64
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), constant}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_constant), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -1387,8 +1392,8 @@ func (self class) SetConstant(name String.Name, theme_type String.Name, constant
 }
 func (self class) GetConstant(name String.Name, theme_type String.Name) int64 { //gd:Theme.get_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_constant), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1399,8 +1404,8 @@ func (self class) GetConstant(name String.Name, theme_type String.Name) int64 { 
 }
 func (self class) HasConstant(name String.Name, theme_type String.Name) bool { //gd:Theme.has_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_constant), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1411,9 +1416,9 @@ func (self class) HasConstant(name String.Name, theme_type String.Name) bool { /
 }
 func (self class) RenameConstant(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_constant
 	r_args := struct {
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_constant), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1423,8 +1428,8 @@ func (self class) RenameConstant(old_name String.Name, name String.Name, theme_t
 }
 func (self class) ClearConstant(name String.Name, theme_type String.Name) { //gd:Theme.clear_constant
 	r_args := struct {
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_constant), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1432,7 +1437,7 @@ func (self class) ClearConstant(name String.Name, theme_type String.Name) { //gd
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetConstantList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_constant_list
-	r_args := struct{ theme_type gdextension.String }{pointers.Get(gd.InternalString(theme_type))}
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_constant_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
@@ -1507,8 +1512,8 @@ func (self class) HasDefaultFontSize() bool { //gd:Theme.has_default_font_size
 func (self class) SetThemeItem(data_type DataType, name String.Name, theme_type String.Name, value variant.Any) { //gd:Theme.set_theme_item
 	r_args := struct {
 		data_type  DataType
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 		value      gdextension.Variant
 	}{data_type, pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_theme_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
@@ -1520,8 +1525,8 @@ func (self class) SetThemeItem(data_type DataType, name String.Name, theme_type 
 func (self class) GetThemeItem(data_type DataType, name String.Name, theme_type String.Name) variant.Any { //gd:Theme.get_theme_item
 	r_args := struct {
 		data_type  DataType
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{data_type, pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_theme_item), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1533,8 +1538,8 @@ func (self class) GetThemeItem(data_type DataType, name String.Name, theme_type 
 func (self class) HasThemeItem(data_type DataType, name String.Name, theme_type String.Name) bool { //gd:Theme.has_theme_item
 	r_args := struct {
 		data_type  DataType
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{data_type, pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_item), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1546,9 +1551,9 @@ func (self class) HasThemeItem(data_type DataType, name String.Name, theme_type 
 func (self class) RenameThemeItem(data_type DataType, old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_theme_item
 	r_args := struct {
 		data_type  DataType
-		old_name   gdextension.StringName
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{data_type, pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_theme_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeStringName<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1559,8 +1564,8 @@ func (self class) RenameThemeItem(data_type DataType, old_name String.Name, name
 func (self class) ClearThemeItem(data_type DataType, name String.Name, theme_type String.Name) { //gd:Theme.clear_theme_item
 	r_args := struct {
 		data_type  DataType
-		name       gdextension.StringName
-		theme_type gdextension.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
 	}{data_type, pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_theme_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1570,7 +1575,7 @@ func (self class) ClearThemeItem(data_type DataType, name String.Name, theme_typ
 func (self class) GetThemeItemList(data_type DataType, theme_type String.Readable) Packed.Strings { //gd:Theme.get_theme_item_list
 	r_args := struct {
 		data_type  DataType
-		theme_type gdextension.String
+		theme_type gdunsafe.String
 	}{data_type, pointers.Get(gd.InternalString(theme_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_theme_item_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1587,8 +1592,8 @@ func (self class) GetThemeItemTypeList(data_type DataType) Packed.Strings { //gd
 }
 func (self class) SetTypeVariation(theme_type String.Name, base_type String.Name) { //gd:Theme.set_type_variation
 	r_args := struct {
-		theme_type gdextension.StringName
-		base_type  gdextension.StringName
+		theme_type gdunsafe.StringName
+		base_type  gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(theme_type)), pointers.Get(gd.InternalStringName(base_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_type_variation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1597,8 +1602,8 @@ func (self class) SetTypeVariation(theme_type String.Name, base_type String.Name
 }
 func (self class) IsTypeVariation(theme_type String.Name, base_type String.Name) bool { //gd:Theme.is_type_variation
 	r_args := struct {
-		theme_type gdextension.StringName
-		base_type  gdextension.StringName
+		theme_type gdunsafe.StringName
+		base_type  gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(theme_type)), pointers.Get(gd.InternalStringName(base_type))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_type_variation), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1608,21 +1613,21 @@ func (self class) IsTypeVariation(theme_type String.Name, base_type String.Name)
 	return ret
 }
 func (self class) ClearTypeVariation(theme_type String.Name) { //gd:Theme.clear_type_variation
-	r_args := struct{ theme_type gdextension.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
+	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_type_variation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetTypeVariationBase(theme_type String.Name) String.Name { //gd:Theme.get_type_variation_base
-	r_args := struct{ theme_type gdextension.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_type_variation_base), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_type_variation_base), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetTypeVariationList(base_type String.Name) Packed.Strings { //gd:Theme.get_type_variation_list
-	r_args := struct{ base_type gdextension.StringName }{pointers.Get(gd.InternalStringName(base_type))}
+	r_args := struct{ base_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(base_type))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_type_variation_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(base_type)
@@ -1630,21 +1635,21 @@ func (self class) GetTypeVariationList(base_type String.Name) Packed.Strings { /
 	return ret
 }
 func (self class) AddType(theme_type String.Name) { //gd:Theme.add_type
-	r_args := struct{ theme_type gdextension.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
+	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_type), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 }
 func (self class) RemoveType(theme_type String.Name) { //gd:Theme.remove_type
-	r_args := struct{ theme_type gdextension.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
+	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_type), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 }
 func (self class) RenameType(old_theme_type String.Name, theme_type String.Name) { //gd:Theme.rename_type
 	r_args := struct {
-		old_theme_type gdextension.StringName
-		theme_type     gdextension.StringName
+		old_theme_type gdunsafe.StringName
+		theme_type     gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(old_theme_type)), pointers.Get(gd.InternalStringName(theme_type))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_type), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

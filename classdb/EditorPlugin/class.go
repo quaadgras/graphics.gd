@@ -9,57 +9,62 @@ Note: Some names in this class contain "left" or "right" (e.g. [DockSlotLeftUl])
 */
 package EditorPlugin
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Camera3D"
-import "graphics.gd/classdb/ConfigFile"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/classdb/EditorContextMenuPlugin"
-import "graphics.gd/classdb/EditorDebuggerPlugin"
-import "graphics.gd/classdb/EditorDock"
-import "graphics.gd/classdb/EditorExportPlatform"
-import "graphics.gd/classdb/EditorExportPlugin"
-import "graphics.gd/classdb/EditorImportPlugin"
-import "graphics.gd/classdb/EditorInspectorPlugin"
-import "graphics.gd/classdb/EditorNode3DGizmoPlugin"
-import "graphics.gd/classdb/EditorResourceConversionPlugin"
-import "graphics.gd/classdb/EditorSceneFormatImporter"
-import "graphics.gd/classdb/EditorScenePostImportPlugin"
-import "graphics.gd/classdb/EditorTranslationParserPlugin"
-import "graphics.gd/classdb/EditorUndoRedoManager"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/PopupMenu"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/classdb/Script"
-import "graphics.gd/classdb/ScriptCreateDialog"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Camera3D"
+	"graphics.gd/classdb/ConfigFile"
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/EditorContextMenuPlugin"
+	"graphics.gd/classdb/EditorDebuggerPlugin"
+	"graphics.gd/classdb/EditorDock"
+	"graphics.gd/classdb/EditorExportPlatform"
+	"graphics.gd/classdb/EditorExportPlugin"
+	"graphics.gd/classdb/EditorImportPlugin"
+	"graphics.gd/classdb/EditorInspectorPlugin"
+	"graphics.gd/classdb/EditorNode3DGizmoPlugin"
+	"graphics.gd/classdb/EditorResourceConversionPlugin"
+	"graphics.gd/classdb/EditorSceneFormatImporter"
+	"graphics.gd/classdb/EditorScenePostImportPlugin"
+	"graphics.gd/classdb/EditorTranslationParserPlugin"
+	"graphics.gd/classdb/EditorUndoRedoManager"
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/PopupMenu"
+	"graphics.gd/classdb/Resource"
+	"graphics.gd/classdb/Script"
+	"graphics.gd/classdb/ScriptCreateDialog"
+	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -184,7 +189,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("EditorPlugin")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
+		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1220,7 +1225,7 @@ Note: Your plugin must implement [GetPluginName], otherwise it will not be recog
 */
 func (Instance) _set_state(impl func(ptr gdclass.Receiver, state map[any]any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var state = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 0)))))
+		var state = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 0)))))
 		defer pointers.End(gd.InternalDictionary(state))
 		self := gdclass.ReceiverOf(class)
 		impl(self, gd.DictionaryAs[map[any]any](state))
@@ -1279,7 +1284,7 @@ If the plugin has no scene-specific changes, you can ignore the calls when closi
 */
 func (Instance) _get_unsaved_status(impl func(ptr gdclass.Receiver, for_scene string) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var for_scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var for_scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(for_scene))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_scene.String())
@@ -1404,7 +1409,7 @@ Note: Text that is printed in this method will not be visible in the editor's Ou
 */
 func (Instance) _run_scene(impl func(ptr gdclass.Receiver, scene string, args []string) []string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(scene))
 		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(args))
@@ -2117,7 +2122,7 @@ func (class) _get_state(impl func(ptr gdclass.Receiver) Dictionary.Any) (cb gd.E
 }
 func (class) _set_state(impl func(ptr gdclass.Receiver, state Dictionary.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var state = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 0)))))
+		var state = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 0)))))
 		defer pointers.End(gd.InternalDictionary(state))
 		self := gdclass.ReceiverOf(class)
 		impl(self, state)
@@ -2131,7 +2136,7 @@ func (class) _clear(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVi
 }
 func (class) _get_unsaved_status(impl func(ptr gdclass.Receiver, for_scene String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var for_scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var for_scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(for_scene))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_scene)
@@ -2194,7 +2199,7 @@ func (class) _build(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassC
 }
 func (class) _run_scene(impl func(ptr gdclass.Receiver, scene String.Readable, args Packed.Strings) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(scene))
 		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(args))
@@ -2253,8 +2258,8 @@ func (self class) RemoveControlFromContainer(container CustomControlContainer, c
 }
 func (self class) AddToolMenuItem(name String.Readable, callable Callable.Function) { //gd:EditorPlugin.add_tool_menu_item
 	r_args := struct {
-		name     gdextension.String
-		callable gdextension.Callable
+		name     gdunsafe.String
+		callable gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_tool_menu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2263,7 +2268,7 @@ func (self class) AddToolMenuItem(name String.Readable, callable Callable.Functi
 }
 func (self class) AddToolSubmenuItem(name String.Readable, submenu [1]gdclass.PopupMenu) { //gd:EditorPlugin.add_tool_submenu_item
 	r_args := struct {
-		name    gdextension.String
+		name    gdunsafe.String
 		submenu gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetPopupMenu(submenu[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_tool_submenu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
@@ -2272,7 +2277,7 @@ func (self class) AddToolSubmenuItem(name String.Readable, submenu [1]gdclass.Po
 	runtime.KeepAlive(submenu[0].Anchor())
 }
 func (self class) RemoveToolMenuItem(name String.Readable) { //gd:EditorPlugin.remove_tool_menu_item
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_tool_menu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2286,8 +2291,8 @@ func (self class) GetExportAsMenu() [1]gdclass.PopupMenu { //gd:EditorPlugin.get
 }
 func (self class) AddCustomType(atype String.Readable, base String.Readable, script [1]gdclass.Script, icon [1]gdclass.Texture2D) { //gd:EditorPlugin.add_custom_type
 	r_args := struct {
-		atype  gdextension.String
-		base   gdextension.String
+		atype  gdunsafe.String
+		base   gdunsafe.String
 		script gdextension.Object
 		icon   gdextension.Object
 	}{pointers.Get(gd.InternalString(atype)), pointers.Get(gd.InternalString(base)), gdextension.Object(gdreference.GetObject(gdclass.GetScript(script[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
@@ -2299,15 +2304,15 @@ func (self class) AddCustomType(atype String.Readable, base String.Readable, scr
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) RemoveCustomType(atype String.Readable) { //gd:EditorPlugin.remove_custom_type
-	r_args := struct{ atype gdextension.String }{pointers.Get(gd.InternalString(atype))}
+	r_args := struct{ atype gdunsafe.String }{pointers.Get(gd.InternalString(atype))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_custom_type), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(atype)
 }
 func (self class) AddAutoloadSingleton(name String.Readable, path String.Readable) { //gd:EditorPlugin.add_autoload_singleton
 	r_args := struct {
-		name gdextension.String
-		path gdextension.String
+		name gdunsafe.String
+		path gdunsafe.String
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_autoload_singleton), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2315,7 +2320,7 @@ func (self class) AddAutoloadSingleton(name String.Readable, path String.Readabl
 	runtime.KeepAlive(path)
 }
 func (self class) RemoveAutoloadSingleton(name String.Readable) { //gd:EditorPlugin.remove_autoload_singleton
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_autoload_singleton), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2346,13 +2351,13 @@ func (self class) GetUndoRedo() [1]gdclass.EditorUndoRedoManager { //gd:EditorPl
 	return ret
 }
 func (self class) AddUndoRedoInspectorHookCallback(callable Callable.Function) { //gd:EditorPlugin.add_undo_redo_inspector_hook_callback
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_undo_redo_inspector_hook_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
 }
 func (self class) RemoveUndoRedoInspectorHookCallback(callable Callable.Function) { //gd:EditorPlugin.remove_undo_redo_inspector_hook_callback
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_undo_redo_inspector_hook_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
@@ -2525,7 +2530,7 @@ func (self class) RemoveDebuggerPlugin(script [1]gdclass.EditorDebuggerPlugin) {
 }
 func (self class) GetPluginVersion() String.Readable { //gd:EditorPlugin.get_plugin_version
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_plugin_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_plugin_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

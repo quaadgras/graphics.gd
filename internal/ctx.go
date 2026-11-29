@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/pointers"
@@ -18,12 +17,12 @@ import (
 
 // String returns a [String] from a standard UTF8 Go string.
 func NewString(s string) String {
-	return pointers.New[String](gdcast.StringWord(gdunsafe.UTF8.Decode(s)))
+	return pointers.New[String](gdunsafe.UTF8.Decode(s))
 }
 
 // StringName returns a [StringName] from a standard UTF8 Go string.
 func NewStringName(s string) StringName {
-	return pointers.New[StringName](gdcast.StringNameWord(gdunsafe.UTF8.DecodeName(s)))
+	return pointers.New[StringName](gdunsafe.UTF8.DecodeName(s))
 }
 
 var traceALL = os.Getenv("GOTRACEBACK") == "all" || os.Getenv("GOTRACEBACK") == "1"

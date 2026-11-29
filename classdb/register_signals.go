@@ -55,10 +55,10 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 					}
 					args.Push(gdunsafe.Property{
 						Type:       variant.Type(vtype),
-						Name:       gdcast.StringName(pointers.Get(gd.NewStringName(name))),
-						ClassName:  gdcast.StringName(pointers.Get(gd.NewStringName(nameOf(ftype.In(i))))),
+						Name:       pointers.Get(gd.NewStringName(name)),
+						ClassName:  pointers.Get(gd.NewStringName(nameOf(ftype.In(i)))),
 						Hint:       0,
-						HintString: gdcast.String(pointers.Get(gd.NewString(""))),
+						HintString: pointers.Get(gd.NewString("")),
 						Usage:      0,
 						Meta:       0,
 					})
@@ -81,10 +81,10 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 						}
 						args.Push(gdunsafe.Property{
 							Type:       variant.Type(vtype),
-							Name:       gdcast.StringName(pointers.Get(gd.NewStringName(name))),
-							ClassName:  gdcast.StringName(pointers.Get(gd.NewStringName(nameOf(arg)))),
+							Name:       pointers.Get(gd.NewStringName(name)),
+							ClassName:  pointers.Get(gd.NewStringName(nameOf(arg))),
 							Hint:       0,
-							HintString: gdcast.String(pointers.Get(gd.NewString(""))),
+							HintString: pointers.Get(gd.NewString("")),
 							Usage:      0,
 							Meta:       0,
 						})
@@ -102,10 +102,10 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 					}
 					args.Push(gdunsafe.Property{
 						Type:       variant.Type(vtype),
-						Name:       gdcast.StringName(pointers.Get(gd.NewStringName(name))),
-						ClassName:  gdcast.StringName(pointers.Get(gd.NewStringName(nameOf(etype)))),
+						Name:       pointers.Get(gd.NewStringName(name)),
+						ClassName:  pointers.Get(gd.NewStringName(nameOf(etype))),
 						Hint:       0,
-						HintString: gdcast.String(pointers.Get(gd.NewString(""))),
+						HintString: pointers.Get(gd.NewString("")),
 						Usage:      0,
 						Meta:       0,
 					})

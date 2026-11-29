@@ -4,20 +4,25 @@
 
 package GDScriptLanguageProtocol
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/variant"
-import "graphics.gd/classdb/GDScriptTextDocument"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/GDScriptTextDocument"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/String"
+)
 
 /*
 Returns the language server's [GDScriptTextDocument] instance.
@@ -86,7 +91,7 @@ func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScr
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptLanguageProtocol.initialize
 	once.Do(singleton)
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.initialize), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(params)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -121,7 +126,7 @@ func (self class) OnClientDisconnected(client_id int64) { //gd:GDScriptLanguageP
 func (self class) NotifyClient(method String.Readable, params variant.Any, client_id int64) { //gd:GDScriptLanguageProtocol.notify_client
 	once.Do(singleton)
 	r_args := struct {
-		method    gdextension.String
+		method    gdunsafe.String
 		params    gdextension.Variant
 		client_id int64
 	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params))), client_id}

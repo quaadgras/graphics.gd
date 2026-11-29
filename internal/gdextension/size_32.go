@@ -7,7 +7,7 @@ import (
 	"unsafe"
 )
 
-func SizeOf[T AnyVariant]() Shape {
+func SizeOf[T any]() Shape {
 	type (
 		bytes1 = uint8
 		bytes2 = uint16

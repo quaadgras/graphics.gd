@@ -47,21 +47,21 @@ func UnsafeResult(result string) string {
 		return result
 	case "gdextension.Object":
 		return "gdunsafe.Object"
-	case "gdextension.String":
+	case "gdextension.String", "gdunsafe.String":
 		return "gdunsafe.String"
-	case "gdextension.StringName":
+	case "gdextension.StringName", "gdunsafe.StringName":
 		return "gdunsafe.StringName"
-	case "gdextension.NodePath":
+	case "gdextension.NodePath", "gdunsafe.NodePath":
 		return "gdunsafe.NodePath"
 	case "gdextension.Array", "gdunsafe.Array":
 		return "gdunsafe.Array"
-	case "gdextension.Dictionary":
+	case "gdextension.Dictionary", "gdunsafe.Dictionary":
 		return "gdunsafe.Dictionary"
 	case "gdextension.Variant":
 		return "gdunsafe.Variant"
-	case "gdextension.Callable":
+	case "gdextension.Callable", "gdunsafe.Callable":
 		return "gdunsafe.Callable"
-	case "gdextension.Signal":
+	case "gdextension.Signal", "gdunsafe.Signal":
 		return "gdunsafe.Signal"
 	case "gd.PackedPointers", "PackedPointers":
 		return "gdunsafe.PackedArray[byte]"
@@ -84,6 +84,10 @@ var allocatingResults = map[string]bool{
 	"gdextension.NodePath":           true,
 	"gdextension.Array":              true,
 	"gdunsafe.Array":                 true,
+	"gdunsafe.String":                true,
+	"gdunsafe.StringName":            true,
+	"gdunsafe.NodePath":              true,
+	"gdunsafe.Dictionary":            true,
 	"gdextension.Dictionary":         true,
 	"gdextension.Variant":            true,
 	"gdextension.PackedByteArray":    true,

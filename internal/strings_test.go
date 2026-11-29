@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/pointers"
@@ -18,11 +17,11 @@ func TestStrings(t *testing.T) {
 	if str.String() != "Hello, World!" {
 		t.Fail()
 	}
-	pointers.Set(str, gdcast.StringWord(func() gdunsafe.String {
-		s := gdcast.String(pointers.Get(str))
-		s.Append(gdcast.String(pointers.Get(gd.NewString(" from Go!"))))
+	pointers.Set(str, func() gdunsafe.String {
+		s := pointers.Get(str)
+		s.Append(pointers.Get(gd.NewString(" from Go!")))
 		return s
-	}()))
+	}())
 	if str.String() != "Hello, World! from Go!" {
 		t.Fail()
 	}

@@ -253,7 +253,7 @@ func Register[T Class](exports ...any) {
 			Constructor: func() reflect.Value {
 				return reflect.New(classType)
 			},
-			virtuals: new(threadsafe.Map[gdextension.StringName, resolvedVirtual]),
+			virtuals: new(threadsafe.Map[gdunsafe.StringName, resolvedVirtual]),
 		}
 		for _, field := range reflect.VisibleFields(classType) {
 			if field.Type.Kind() == reflect.Pointer && field.Type.Elem().Kind() == reflect.Struct && field.Type.Elem().NumField() > 0 {
@@ -272,7 +272,7 @@ func Register[T Class](exports ...any) {
 		gdunsafe.RegisterClass(className.String(), classByID{
 			id:     uintptr(classes.New(impl)) << 1,
 			parent: gdcast.Class(pointers.Get(superName)),
-			icon:   gdcast.String(pointers.Get(iconString)),
+			icon:   pointers.Get(iconString),
 		})
 
 		gd.RegisterCleanup(func() {
@@ -651,7 +651,7 @@ type classImplementation struct {
 	// every node entering the tree pays a name conversion and a String
 	// round-trip per virtual method queried. The result is boxed so a
 	// cached "no such virtual" is distinguishable from a missing entry.
-	virtuals *threadsafe.Map[gdextension.StringName, resolvedVirtual]
+	virtuals *threadsafe.Map[gdunsafe.StringName, resolvedVirtual]
 }
 
 // findEngineClass walks up the inheritance chain and returns the name of the
@@ -843,7 +843,7 @@ func (instance *instanceImplementation) carrySignals() {
 type resolvedVirtual struct{ value any }
 
 func (class classImplementation) GetVirtual(name gd.StringName) any {
-	key := gdextension.StringName(pointers.Get(name))
+	key := pointers.Get(name)
 	if cached, ok := class.virtuals.Lookup(key); ok {
 		return cached.value
 	}

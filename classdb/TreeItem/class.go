@@ -16,44 +16,49 @@ Note: The ID values used for buttons are 32-bit, unlike int which is always 64-b
 */
 package TreeItem
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/classdb/Font"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/StyleBox"
-import "graphics.gd/classdb/TextServer"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/Font"
+	"graphics.gd/classdb/GUI"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/StyleBox"
+	"graphics.gd/classdb/TextServer"
+	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -251,7 +256,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("TreeItem")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1623,7 +1628,7 @@ func (self class) PropagateCheck(column int64, emit_signal bool) { //gd:TreeItem
 func (self class) SetText(column int64, text String.Readable) { //gd:TreeItem.set_text
 	r_args := struct {
 		column int64
-		text   gdextension.String
+		text   gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1631,7 +1636,7 @@ func (self class) SetText(column int64, text String.Readable) { //gd:TreeItem.se
 }
 func (self class) GetText(column int64) String.Readable { //gd:TreeItem.get_text
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1639,7 +1644,7 @@ func (self class) GetText(column int64) String.Readable { //gd:TreeItem.get_text
 func (self class) SetDescription(column int64, description String.Readable) { //gd:TreeItem.set_description
 	r_args := struct {
 		column      int64
-		description gdextension.String
+		description gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_description), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1647,7 +1652,7 @@ func (self class) SetDescription(column int64, description String.Readable) { //
 }
 func (self class) GetDescription(column int64) String.Readable { //gd:TreeItem.get_description
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_description), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_description), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1746,7 +1751,7 @@ func (self class) GetStructuredTextBidiOverrideOptions(column int64) Array.Any {
 func (self class) SetLanguage(column int64, language String.Readable) { //gd:TreeItem.set_language
 	r_args := struct {
 		column   int64
-		language gdextension.String
+		language gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_language), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1754,7 +1759,7 @@ func (self class) SetLanguage(column int64, language String.Readable) { //gd:Tre
 }
 func (self class) GetLanguage(column int64) String.Readable { //gd:TreeItem.get_language
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1762,7 +1767,7 @@ func (self class) GetLanguage(column int64) String.Readable { //gd:TreeItem.get_
 func (self class) SetSuffix(column int64, text String.Readable) { //gd:TreeItem.set_suffix
 	r_args := struct {
 		column int64
-		text   gdextension.String
+		text   gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_suffix), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1770,7 +1775,7 @@ func (self class) SetSuffix(column int64, text String.Readable) { //gd:TreeItem.
 }
 func (self class) GetSuffix(column int64) String.Readable { //gd:TreeItem.get_suffix
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_suffix), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_suffix), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1880,7 +1885,7 @@ func (self class) SetRangeConfig(column int64, min float64, max float64, step fl
 }
 func (self class) GetRangeConfig(column int64) Dictionary.Any { //gd:TreeItem.get_range_config
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_range_config), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_range_config), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -1904,7 +1909,7 @@ func (self class) GetMetadata(column int64) variant.Any { //gd:TreeItem.get_meta
 func (self class) SetCustomDrawCallback(column int64, callback Callable.Function) { //gd:TreeItem.set_custom_draw_callback
 	r_args := struct {
 		column   int64
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{column, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_draw_callback), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1912,7 +1917,7 @@ func (self class) SetCustomDrawCallback(column int64, callback Callable.Function
 }
 func (self class) GetCustomDrawCallback(column int64) Callable.Function { //gd:TreeItem.get_custom_draw_callback
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.Callable](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Callable](gdcast.Method(methods.get_custom_draw_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Callable](gdcast.Method(methods.get_custom_draw_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2141,8 +2146,8 @@ func (self class) AddButton(column int64, button [1]gdclass.Texture2D, id int64,
 		button       gdextension.Object
 		id           int64
 		disabled     bool
-		tooltip_text gdextension.String
-		description  gdextension.String
+		tooltip_text gdunsafe.String
+		description  gdunsafe.String
 	}{column, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(button[0])[0])), id, disabled, pointers.Get(gd.InternalString(tooltip_text)), pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_button), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeString<<20)|(gdextension.SizeString<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2162,7 +2167,7 @@ func (self class) GetButtonTooltipText(column int64, button_index int64) String.
 		column       int64
 		button_index int64
 	}{column, button_index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_button_tooltip_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_button_tooltip_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2211,7 +2216,7 @@ func (self class) SetButtonTooltipText(column int64, button_index int64, tooltip
 	r_args := struct {
 		column       int64
 		button_index int64
-		tooltip      gdextension.String
+		tooltip      gdunsafe.String
 	}{column, button_index, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_button_tooltip_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2239,7 +2244,7 @@ func (self class) SetButtonDescription(column int64, button_index int64, descrip
 	r_args := struct {
 		column       int64
 		button_index int64
-		description  gdextension.String
+		description  gdunsafe.String
 	}{column, button_index, pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_button_description), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2276,7 +2281,7 @@ func (self class) IsButtonDisabled(column int64, button_index int64) bool { //gd
 func (self class) SetTooltipText(column int64, tooltip String.Readable) { //gd:TreeItem.set_tooltip_text
 	r_args := struct {
 		column  int64
-		tooltip gdextension.String
+		tooltip gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tooltip_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2284,7 +2289,7 @@ func (self class) SetTooltipText(column int64, tooltip String.Readable) { //gd:T
 }
 func (self class) GetTooltipText(column int64) String.Readable { //gd:TreeItem.get_tooltip_text
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tooltip_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tooltip_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

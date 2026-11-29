@@ -4,14 +4,19 @@
 
 package PopupMenu
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/String"
+)
 
 /*
 Adds an item that will act as a submenu of the parent [PopupMenu] node when clicked. The 'submenu' argument must be the name of an existing [PopupMenu] that has been added as a child to this node. This submenu will be shown when the item is clicked, hovered for long enough, or activated using the ui_select or ui_right input actions.
@@ -73,8 +78,8 @@ func (self Instance) GetItemSubmenu(index int) string { //gd:PopupMenu.get_item_
 // [AddSubmenuNodeItem]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu#Instance.AddSubmenuNodeItem
 func (self class) AddSubmenuItem(label String.Readable, submenu String.Readable, id int64) { //gd:PopupMenu.add_submenu_item
 	r_args := struct {
-		label   gdextension.String
-		submenu gdextension.String
+		label   gdunsafe.String
+		submenu gdunsafe.String
 		id      int64
 	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalString(submenu)), id}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_submenu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -89,7 +94,7 @@ func (self class) AddSubmenuItem(label String.Readable, submenu String.Readable,
 func (self class) SetItemSubmenu(index int64, submenu String.Readable) { //gd:PopupMenu.set_item_submenu
 	r_args := struct {
 		index   int64
-		submenu gdextension.String
+		submenu gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(submenu))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_submenu), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -101,7 +106,7 @@ func (self class) SetItemSubmenu(index int64, submenu String.Readable) { //gd:Po
 // [GetItemSubmenuNode]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu#Instance.GetItemSubmenuNode
 func (self class) GetItemSubmenu(index int64) String.Readable { //gd:PopupMenu.get_item_submenu
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

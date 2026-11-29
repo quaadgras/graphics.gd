@@ -21,41 +21,46 @@ Note: All the 2D physics nodes use the physics server internally. Adding a physi
 */
 package PhysicsServer2D
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/PhysicsDirectBodyState2D"
-import "graphics.gd/classdb/PhysicsDirectSpaceState2D"
-import "graphics.gd/classdb/PhysicsTestMotionParameters2D"
-import "graphics.gd/classdb/PhysicsTestMotionResult2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Vector2"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/PhysicsDirectBodyState2D"
+	"graphics.gd/classdb/PhysicsDirectSpaceState2D"
+	"graphics.gd/classdb/PhysicsTestMotionParameters2D"
+	"graphics.gd/classdb/PhysicsTestMotionResult2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Vector2"
+)
 
 var _ Object.ID
 
@@ -246,7 +251,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("PhysicsServer2D")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1869,7 +1874,7 @@ func (self class) AreaSetMonitorCallback(area RID.Any, callback Callable.Functio
 	once.Do(singleton)
 	r_args := struct {
 		area     RID.Any
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{area, pointers.Get(gd.InternalCallable(callback))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
@@ -1882,7 +1887,7 @@ func (self class) AreaSetAreaMonitorCallback(area RID.Any, callback Callable.Fun
 	once.Do(singleton)
 	r_args := struct {
 		area     RID.Any
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{area, pointers.Get(gd.InternalCallable(callback))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_area_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
@@ -2570,7 +2575,7 @@ func (self class) BodySetStateSyncCallback(body RID.Any, callable Callable.Funct
 	once.Do(singleton)
 	r_args := struct {
 		body     RID.Any
-		callable gdextension.Callable
+		callable gdunsafe.Callable
 	}{body, pointers.Get(gd.InternalCallable(callable))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_state_sync_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
@@ -2583,7 +2588,7 @@ func (self class) BodySetForceIntegrationCallback(body RID.Any, callable Callabl
 	once.Do(singleton)
 	r_args := struct {
 		body     RID.Any
-		callable gdextension.Callable
+		callable gdunsafe.Callable
 		userdata gdextension.Variant
 	}{body, pointers.Get(gd.InternalCallable(callable)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))}
 	if gd.PhysicsServer2DThreadSafe.Load() {

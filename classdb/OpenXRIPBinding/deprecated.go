@@ -4,15 +4,20 @@
 
 package OpenXRIPBinding
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/String"
+)
 
 /*
 Get the number of input/output paths in this binding.
@@ -78,7 +83,7 @@ func (self class) GetPathCount() int64 { //gd:OpenXRIPBinding.get_path_count
 
 // Deprecated: Binding is for a single path.
 func (self class) HasPath(path String.Readable) bool { //gd:OpenXRIPBinding.has_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_path), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -88,7 +93,7 @@ func (self class) HasPath(path String.Readable) bool { //gd:OpenXRIPBinding.has_
 
 // Deprecated: Binding is for a single path.
 func (self class) AddPath(path String.Readable) { //gd:OpenXRIPBinding.add_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -96,7 +101,7 @@ func (self class) AddPath(path String.Readable) { //gd:OpenXRIPBinding.add_path
 
 // Deprecated: Binding is for a single path.
 func (self class) RemovePath(path String.Readable) { //gd:OpenXRIPBinding.remove_path
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)

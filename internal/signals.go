@@ -6,6 +6,8 @@ import (
 	"iter"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -20,14 +22,14 @@ import (
 
 func (s Signal) Free() {
 	if ptr, ok := pointers.End(s); ok {
-		freeValue(gdextension.TypeSignal, &ptr)
+		free(ptr)
 	}
 }
 
 func NewSignalOf(object [1]gdreference.Object, signal StringName) Signal {
-	return pointers.New[Signal](makeValue[gdextension.Signal](builtin.creation.Signal[2], gdextension.SizeObject<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
+	return pointers.New[Signal](makeValue[gdunsafe.Signal](builtin.creation.Signal[2], gdextension.SizeObject<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
 		object gdextension.Object
-		signal gdextension.StringName
+		signal gdunsafe.StringName
 	}{
 		object: gdreference.GetObject(gdreference.Object(object[0])),
 		signal: pointers.Get(signal),

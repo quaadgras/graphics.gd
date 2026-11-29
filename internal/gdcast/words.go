@@ -13,8 +13,8 @@ func String(s gdextension.String) gdunsafe.String   { return To[gdunsafe.String]
 func StringName(s gdextension.StringName) gdunsafe.StringName {
 	return To[gdunsafe.StringName](s)
 }
-func Class(s gdextension.StringName) gdunsafe.Class { return To[gdunsafe.Class](s) }
-func Array(a gdextension.Array) gdunsafe.Array      { return To[gdunsafe.Array](a) }
+func Class(s gdunsafe.StringName) gdunsafe.Class { return To[gdunsafe.Class](s) }
+func Array(a gdextension.Array) gdunsafe.Array   { return To[gdunsafe.Array](a) }
 func Dictionary(d gdextension.Dictionary) gdunsafe.Dictionary {
 	return To[gdunsafe.Dictionary](d)
 }

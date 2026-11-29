@@ -9,7 +9,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -166,7 +165,7 @@ func CutVariant(v any, cut bool) Variant {
 		if value.IsNil() {
 			return Variant{}
 		}
-		var arg = gdextension.Callable(pointers.Get(NewCallable(value)))
+		var arg = pointers.Get(NewCallable(value))
 		loadVariant(&ret, gdextension.TypeCallable, unsafe.Pointer(&arg))
 	case reflect.Map:
 		if value.IsNil() {
@@ -250,10 +249,10 @@ func CutVariant(v any, cut bool) Variant {
 			var arg = pointers.Cut(InternalStringName(val), cut)
 			loadVariant(&ret, gdextension.TypeStringName, unsafe.Pointer(&arg))
 		case CallableType.Function:
-			var arg = gdextension.Callable(pointers.Cut(InternalCallable(val), cut))
+			var arg = pointers.Cut(InternalCallable(val), cut)
 			loadVariant(&ret, gdextension.TypeCallable, unsafe.Pointer(&arg))
 		case SignalType.Any:
-			var arg = gdextension.Signal(pointers.Cut(InternalSignal(val), cut))
+			var arg = pointers.Cut(InternalSignal(val), cut)
 			loadVariant(&ret, gdextension.TypeSignal, unsafe.Pointer(&arg))
 		case Variant:
 			return val
@@ -333,19 +332,19 @@ func CutVariant(v any, cut bool) Variant {
 			}
 			loadVariant(&ret, gdextension.TypeObject, unsafe.Pointer(&arg))
 		case Callable:
-			if pointers.Get(val) == ([2]uint64{}) {
+			if pointers.Get(val) == (gdunsafe.Callable{}) {
 				return Variant{}
 			}
-			var arg = gdextension.Callable(pointers.Cut(val, cut))
+			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypeCallable, unsafe.Pointer(&arg))
 		case Signal:
-			if pointers.Get(val) == ([2]uint64{}) {
+			if pointers.Get(val) == (gdunsafe.Signal{}) {
 				return Variant{}
 			}
-			var arg = gdextension.Signal(pointers.Cut(val, cut))
+			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypeSignal, unsafe.Pointer(&arg))
 		case Dictionary:
-			if pointers.Get(val) == (gdextension.Dictionary{}) {
+			if pointers.Get(val) == (gdunsafe.Dictionary{}) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
@@ -612,7 +611,7 @@ func (variant Variant) ConvenientInterface() any {
 			if index != nil && !reflect.TypeOf(index).Comparable() {
 				index = key.Interface()
 			}
-			valRaw, _ := gdcast.Dictionary(pointers.Get(dictionary)).Lookup(keyRaw)
+			valRaw, _ := pointers.Get(dictionary).Lookup(keyRaw)
 			converted[index] = pointers.Raw[Variant]([3]uint64(valRaw)).ConvenientInterface()
 			valRaw.Free()
 			keyRaw.Free()

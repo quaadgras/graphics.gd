@@ -24,50 +24,55 @@ Note: While [BbcodeEnabled] is enabled, alignment tags such as [center] will tak
 */
 package RichTextLabel
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/CanvasItem"
-import "graphics.gd/classdb/Control"
-import "graphics.gd/classdb/Font"
-import "graphics.gd/classdb/GUI"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/PopupMenu"
-import "graphics.gd/classdb/RichTextEffect"
-import "graphics.gd/classdb/TextServer"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/classdb/VScrollBar"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/Rect2i"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector2i"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/CanvasItem"
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/Font"
+	"graphics.gd/classdb/GUI"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/PopupMenu"
+	"graphics.gd/classdb/RichTextEffect"
+	"graphics.gd/classdb/TextServer"
+	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/VScrollBar"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
+)
 
 var _ Object.ID
 
@@ -278,7 +283,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("RichTextLabel")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1742,19 +1747,19 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 
 func (self class) GetParsedText() String.Readable { //gd:RichTextLabel.get_parsed_text
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_parsed_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_parsed_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) AddText(text String.Readable) { //gd:RichTextLabel.add_text
-	r_args := struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))}
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) SetText(text String.Readable) { //gd:RichTextLabel.set_text
-	r_args := struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))}
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
@@ -1781,10 +1786,10 @@ func (self class) AddImage(image [1]gdclass.Texture2D, width float64, height flo
 		region       Rect2.PositionSize
 		key          gdextension.Variant
 		pad          bool
-		tooltip      gdextension.String
+		tooltip      gdunsafe.String
 		width_unit   ImageUnit
 		height_unit  ImageUnit
-		alt_text     gdextension.String
+		alt_text     gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit, pointers.Get(gd.InternalString(alt_text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_image), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeRect2<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeBool<<32)|(gdextension.SizeString<<36)|(gdextension.SizeInt<<40)|(gdextension.SizeInt<<44)|(gdextension.SizeString<<48)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1804,7 +1809,7 @@ func (self class) UpdateImage(key variant.Any, mask ImageUpdateMask, image [1]gd
 		inline_align GUI.InlineAlignment
 		region       Rect2.PositionSize
 		pad          bool
-		tooltip      gdextension.String
+		tooltip      gdunsafe.String
 		width_unit   ImageUnit
 		height_unit  ImageUnit
 	}{gdextension.Variant(pointers.Get(gd.InternalVariant(key))), mask, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit}
@@ -1894,7 +1899,7 @@ func (self class) PushParagraph(alignment GUI.HorizontalAlignment, base_directio
 	r_args := struct {
 		alignment           GUI.HorizontalAlignment
 		base_direction      Control.TextDirection
-		language            gdextension.String
+		language            gdunsafe.String
 		st_parser           TextServer.StructuredTextParser
 		justification_flags TextServer.JustificationFlag
 		tab_stops           gdextension.PackedArray[float32]
@@ -1914,7 +1919,7 @@ func (self class) PushList(level int64, atype ListType, capitalize bool, bullet 
 		level      int64
 		atype      ListType
 		capitalize bool
-		bullet     gdextension.String
+		bullet     gdunsafe.String
 	}{level, atype, capitalize, pointers.Get(gd.InternalString(bullet))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_list), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1924,7 +1929,7 @@ func (self class) PushMeta(data variant.Any, underline_mode MetaUnderline, toolt
 	r_args := struct {
 		data           gdextension.Variant
 		underline_mode MetaUnderline
-		tooltip        gdextension.String
+		tooltip        gdunsafe.String
 	}{gdextension.Variant(pointers.Get(gd.InternalVariant(data))), underline_mode, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_meta), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1932,13 +1937,13 @@ func (self class) PushMeta(data variant.Any, underline_mode MetaUnderline, toolt
 	runtime.KeepAlive(tooltip)
 }
 func (self class) PushHint(description String.Readable) { //gd:RichTextLabel.push_hint
-	r_args := struct{ description gdextension.String }{pointers.Get(gd.InternalString(description))}
+	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_hint), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }
 func (self class) PushLanguage(language String.Readable) { //gd:RichTextLabel.push_language
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_language), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
@@ -1958,7 +1963,7 @@ func (self class) PushTable(columns int64, inline_align GUI.InlineAlignment, ali
 		columns      int64
 		inline_align GUI.InlineAlignment
 		align_to_row int64
-		name         gdextension.String
+		name         gdunsafe.String
 	}{columns, inline_align, align_to_row, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_table), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1966,7 +1971,7 @@ func (self class) PushTable(columns int64, inline_align GUI.InlineAlignment, ali
 }
 func (self class) PushDropcap(s String.Readable, font [1]gdclass.Font, size int64, dropcap_margins Rect2.PositionSize, color Color.RGBA, outline_size int64, outline_color Color.RGBA) { //gd:RichTextLabel.push_dropcap
 	r_args := struct {
-		s               gdextension.String
+		s               gdunsafe.String
 		font            gdextension.Object
 		size            int64
 		dropcap_margins Rect2.PositionSize
@@ -1992,7 +1997,7 @@ func (self class) SetTableColumnExpand(column int64, expand bool, ratio int64, s
 func (self class) SetTableColumnName(column int64, name String.Readable) { //gd:RichTextLabel.set_table_column_name
 	r_args := struct {
 		column int64
-		name   gdextension.String
+		name   gdunsafe.String
 	}{column, pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_table_column_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2042,7 +2047,7 @@ func (self class) PushBgcolor(bgcolor Color.RGBA) { //gd:RichTextLabel.push_bgco
 func (self class) PushCustomfx(effect [1]gdclass.RichTextEffect, env Dictionary.Any) { //gd:RichTextLabel.push_customfx
 	r_args := struct {
 		effect gdextension.Object
-		env    gdextension.Dictionary
+		env    gdunsafe.Dictionary
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRichTextEffect(effect[0])[0])), pointers.Get(gd.InternalDictionary(env))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_customfx), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2114,14 +2119,14 @@ func (self class) GetTextDirection() Control.TextDirection { //gd:RichTextLabel.
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:RichTextLabel.set_language
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_language), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:RichTextLabel.get_language
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_language), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2395,7 +2400,7 @@ func (self class) SelectAll() { //gd:RichTextLabel.select_all
 }
 func (self class) GetSelectedText() String.Readable { //gd:RichTextLabel.get_selected_text
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_selected_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_selected_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2406,20 +2411,20 @@ func (self class) Deselect() { //gd:RichTextLabel.deselect
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ParseBbcode(bbcode String.Readable) { //gd:RichTextLabel.parse_bbcode
-	r_args := struct{ bbcode gdextension.String }{pointers.Get(gd.InternalString(bbcode))}
+	r_args := struct{ bbcode gdunsafe.String }{pointers.Get(gd.InternalString(bbcode))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.parse_bbcode), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bbcode)
 }
 func (self class) AppendText(bbcode String.Readable) { //gd:RichTextLabel.append_text
-	r_args := struct{ bbcode gdextension.String }{pointers.Get(gd.InternalString(bbcode))}
+	r_args := struct{ bbcode gdunsafe.String }{pointers.Get(gd.InternalString(bbcode))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.append_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bbcode)
 }
 func (self class) GetText() String.Readable { //gd:RichTextLabel.get_text
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2614,7 +2619,7 @@ func (self class) ParseExpressionsForValues(expressions Packed.Strings) Dictiona
 	r_args := struct {
 		expressions gdextension.PackedArray[gdextension.String]
 	}{pointers.Get(gd.InternalPackedStrings(expressions))}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.parse_expressions_for_values), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.parse_expressions_for_values), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(expressions)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))

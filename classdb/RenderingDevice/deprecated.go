@@ -4,22 +4,27 @@
 
 package RenderingDevice
 
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/classdb/Rendering"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Rendering"
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/String"
+)
 
 /*
 Returns the internal graphics handle for this texture object. For use when communicating with third-party APIs mostly with GDExtension.
@@ -160,7 +165,7 @@ func (self class) FullBarrier() { //gd:RenderingDevice.full_barrier
 // Deprecated: Inserting labels no longer applies due to command reordering.
 func (self class) DrawCommandInsertLabel(name String.Readable, color Color.RGBA) { //gd:RenderingDevice.draw_command_insert_label
 	r_args := struct {
-		name  gdextension.String
+		name  gdunsafe.String
 		color Color.RGBA
 	}{pointers.Get(gd.InternalString(name)), color}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_command_insert_label), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))

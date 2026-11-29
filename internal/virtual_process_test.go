@@ -5,10 +5,11 @@ package gd_test
 import (
 	"unsafe"
 
-	gdunsafe "graphics.gd"
 	"structs"
 	"sync"
 	"testing"
+
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/internal/gdcast"
 

@@ -20,14 +20,14 @@ type packedPointers = PackedPointers
 type VariantPointers = [3]uint64
 
 type Variant pointers.Type[Variant, gdextension.Variant]
-type Signal pointers.Type[Signal, gdextension.Signal]
-type Callable pointers.Type[Callable, gdextension.Callable]
+type Signal pointers.Type[Signal, gdunsafe.Signal]
+type Callable pointers.Type[Callable, gdunsafe.Callable]
 
-type Dictionary pointers.Type[Dictionary, gdextension.Dictionary]
+type Dictionary pointers.Type[Dictionary, gdunsafe.Dictionary]
 type Array pointers.Type[Array, gdunsafe.Array]
-type String pointers.Type[String, gdextension.String]
-type StringName pointers.Type[StringName, gdextension.StringName]
-type NodePath pointers.Type[NodePath, gdextension.NodePath]
+type String pointers.Type[String, gdunsafe.String]
+type StringName pointers.Type[StringName, gdunsafe.StringName]
+type NodePath pointers.Type[NodePath, gdunsafe.NodePath]
 
 type PackedByteArray pointers.Type[PackedByteArray, gdextension.PackedArray[byte]]
 type PackedInt32Array pointers.Type[PackedInt32Array, gdextension.PackedArray[int32]]

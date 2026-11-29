@@ -174,12 +174,12 @@ func handover(v gd.Variant) gdunsafe.Variant {
 
 func (extension) InstanceSet(instance uintptr, field gdunsafe.StringName, value gdunsafe.Variant) bool {
 	defer gd.Recover()
-	return instanceOf(instance).Set(pointers.Let[gd.StringName](gdcast.StringNameWord(field)), pointers.Let[gd.Variant]([3]uint64(value)).Copy())
+	return instanceOf(instance).Set(pointers.Let[gd.StringName](field), pointers.Let[gd.Variant]([3]uint64(value)).Copy())
 }
 
 func (extension) InstanceGet(instance uintptr, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
 	defer gd.Recover()
-	v, ok := instanceOf(instance).Get(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
+	v, ok := instanceOf(instance).Get(pointers.Let[gd.StringName](field))
 	if !ok {
 		return result, false
 	}
@@ -198,12 +198,12 @@ func (extension) InstanceValidateProperty(instance uintptr, property *gdunsafe.P
 
 func (extension) InstanceHasDefault(instance uintptr, field gdunsafe.StringName) (ok bool) {
 	defer gd.Recover()
-	return instanceOf(instance).PropertyCanRevert(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
+	return instanceOf(instance).PropertyCanRevert(pointers.Let[gd.StringName](field))
 }
 
 func (extension) InstanceGetDefault(instance uintptr, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
 	defer gd.Recover()
-	v, ok := instanceOf(instance).PropertyGetRevert(pointers.Let[gd.StringName](gdcast.StringNameWord(field)))
+	v, ok := instanceOf(instance).PropertyGetRevert(pointers.Let[gd.StringName](field))
 	if !ok {
 		return result, false
 	}
@@ -217,9 +217,9 @@ func (extension) InstanceString(instance uintptr) (result gdunsafe.String) {
 		return result
 	}
 	if raw, ok := pointers.End(s); ok {
-		return gdcast.String(raw)
+		return raw
 	}
-	return gdcast.String(pointers.Get(s))
+	return pointers.Get(s)
 }
 
 func (extension) InstanceReference(instance uintptr, increment bool) {
@@ -316,8 +316,8 @@ func (extension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {
 }
 
 func (extension) ClassVirtual(class uintptr, method gdunsafe.StringName, hash uint32) uintptr {
-	name := gdcast.StringNameWord(method)
-	key := [2]uintptr{uintptr(class), uintptr(name[0])}
+	name := method
+	key := [2]uintptr{uintptr(class), uintptr(gdcast.StringNameWord(name)[0])}
 	if cached, ok := pinnedVirtualCache.Lookup(key); ok {
 		return cached
 	}

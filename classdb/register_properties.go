@@ -106,10 +106,10 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 	}
 	push_into.Push(gdunsafe.Property{
 		Type:       variant.Type(vtype),
-		Name:       gdcast.StringName(pointers.Get(gd.NewStringName(name))),
-		ClassName:  gdcast.StringName(pointers.Get(gd.NewStringName(className))),
+		Name:       pointers.Get(gd.NewStringName(name)),
+		ClassName:  pointers.Get(gd.NewStringName(className)),
 		Hint:       uint32(hint),
-		HintString: gdcast.String(pointers.Get(gd.NewString(hintString))),
+		HintString: pointers.Get(gd.NewString(hintString)),
 		Usage:      uint32(usage),
 		Meta:       0,
 	})
@@ -297,10 +297,10 @@ func (instance *instanceImplementation) GetPropertyList() gdunsafe.PropertyList 
 			vtype, _ := gd.VariantTypeOf(info.Type)
 			results.Push(gdunsafe.Property{
 				Type:       variant.Type(vtype),
-				Name:       gdcast.StringName(pointers.Get(gd.NewStringName(info.Name))),
-				ClassName:  gdcast.StringName(pointers.Get(gd.NewStringName(info.ClassName))),
+				Name:       pointers.Get(gd.NewStringName(info.Name)),
+				ClassName:  pointers.Get(gd.NewStringName(info.ClassName)),
 				Hint:       uint32(info.Hint),
-				HintString: gdcast.String(pointers.Get(gd.NewString(info.HintString))),
+				HintString: pointers.Get(gd.NewString(info.HintString)),
 				Usage:      uint32(info.Usage),
 				Meta:       0,
 			})
@@ -394,12 +394,12 @@ func (instance *instanceImplementation) ValidateProperty(property *gdunsafe.Prop
 		ValidateProperty(Object.PropertyInfo) bool
 	}:
 		return bool(validate.ValidateProperty(Object.PropertyInfo{
-			ClassName:  pointers.Raw[gd.StringName](gdcast.StringNameWord(property.ClassName)).String(),
+			ClassName:  pointers.Raw[gd.StringName](property.ClassName).String(),
 			Usage:      int(property.Usage),
 			Type:       gd.ConvieniantGoTypeOf(gdextension.VariantType(property.Type)),
-			HintString: pointers.Raw[gd.String](gdcast.StringWord(property.HintString)).String(),
+			HintString: pointers.Raw[gd.String](property.HintString).String(),
 			Hint:       int(property.Hint),
-			Name:       pointers.Raw[gd.StringName](gdcast.StringNameWord(property.Name)).String(),
+			Name:       pointers.Raw[gd.StringName](property.Name).String(),
 		}))
 	}
 	return true

@@ -11,46 +11,51 @@ Headless mode: Starting the engine with the --headless [command line argument] d
 */
 package DisplayServer
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/Image"
-import "graphics.gd/classdb/Input"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/classdb/Texture2D"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/Rect2i"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector2i"
-import "graphics.gd/variant/Vector3i"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Image"
+	"graphics.gd/classdb/Input"
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/Resource"
+	"graphics.gd/classdb/Texture2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
+	"graphics.gd/variant/Vector3i"
+)
 
 var _ Object.ID
 
@@ -409,7 +414,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("DisplayServer")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -2329,15 +2334,15 @@ func (self class) HasFeature(feature Feature) bool { //gd:DisplayServer.has_feat
 func (self class) GetName() String.Readable { //gd:DisplayServer.get_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) HelpSetSearchCallbacks(search_callback Callable.Function, action_callback Callable.Function) { //gd:DisplayServer.help_set_search_callbacks
 	once.Do(singleton)
 	r_args := struct {
-		search_callback gdextension.Callable
-		action_callback gdextension.Callable
+		search_callback gdunsafe.Callable
+		action_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalCallable(search_callback)), pointers.Get(gd.InternalCallable(action_callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.help_set_search_callbacks), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(search_callback)
@@ -2366,7 +2371,7 @@ func (self class) TtsGetVoices() Array.Contains[Dictionary.Any] { //gd:DisplaySe
 }
 func (self class) TtsGetVoicesForLanguage(language String.Readable) Packed.Strings { //gd:DisplayServer.tts_get_voices_for_language
 	once.Do(singleton)
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.tts_get_voices_for_language), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(language)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
@@ -2375,8 +2380,8 @@ func (self class) TtsGetVoicesForLanguage(language String.Readable) Packed.Strin
 func (self class) TtsSpeak(text String.Readable, voice String.Readable, volume int64, pitch float64, rate float64, utterance_id int64, interrupt bool) { //gd:DisplayServer.tts_speak
 	once.Do(singleton)
 	r_args := struct {
-		text         gdextension.String
-		voice        gdextension.String
+		text         gdunsafe.String
+		voice        gdunsafe.String
 		volume       int64
 		pitch        float64
 		rate         float64
@@ -2406,7 +2411,7 @@ func (self class) TtsSetUtteranceCallback(event TTSUtteranceEvent, callable Call
 	once.Do(singleton)
 	r_args := struct {
 		event    TTSUtteranceEvent
-		callable gdextension.Callable
+		callable gdunsafe.Callable
 	}{event, pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.tts_set_utterance_callback), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
@@ -2441,7 +2446,7 @@ func (self class) GetBaseColor() Color.RGBA { //gd:DisplayServer.get_base_color
 }
 func (self class) SetSystemThemeChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_system_theme_change_callback
 	once.Do(singleton)
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_system_theme_change_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
@@ -2478,14 +2483,14 @@ func (self class) MouseGetButtonState() Input.MouseButtonMask { //gd:DisplayServ
 }
 func (self class) ClipboardSet(clipboard String.Readable) { //gd:DisplayServer.clipboard_set
 	once.Do(singleton)
-	r_args := struct{ clipboard gdextension.String }{pointers.Get(gd.InternalString(clipboard))}
+	r_args := struct{ clipboard gdunsafe.String }{pointers.Get(gd.InternalString(clipboard))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.clipboard_set), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard)
 }
 func (self class) ClipboardGet() String.Readable { //gd:DisplayServer.clipboard_get
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.clipboard_get), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.clipboard_get), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -2512,14 +2517,14 @@ func (self class) ClipboardHasImage() bool { //gd:DisplayServer.clipboard_has_im
 }
 func (self class) ClipboardSetPrimary(clipboard_primary String.Readable) { //gd:DisplayServer.clipboard_set_primary
 	once.Do(singleton)
-	r_args := struct{ clipboard_primary gdextension.String }{pointers.Get(gd.InternalString(clipboard_primary))}
+	r_args := struct{ clipboard_primary gdunsafe.String }{pointers.Get(gd.InternalString(clipboard_primary))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.clipboard_set_primary), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard_primary)
 }
 func (self class) ClipboardGetPrimary() String.Readable { //gd:DisplayServer.clipboard_get_primary
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.clipboard_get_primary), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.clipboard_get_primary), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -2718,7 +2723,7 @@ func (self class) WindowGetPopupSafeRect(window int64) Rect2i.PositionSize { //g
 func (self class) WindowSetTitle(title String.Readable, window_id int64) { //gd:DisplayServer.window_set_title
 	once.Do(singleton)
 	r_args := struct {
-		title     gdextension.String
+		title     gdunsafe.String
 		window_id int64
 	}{pointers.Get(gd.InternalString(title)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_title), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2727,7 +2732,7 @@ func (self class) WindowSetTitle(title String.Readable, window_id int64) { //gd:
 func (self class) WindowGetTitleSize(title String.Readable, window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_title_size
 	once.Do(singleton)
 	r_args := struct {
-		title     gdextension.String
+		title     gdunsafe.String
 		window_id int64
 	}{pointers.Get(gd.InternalString(title)), window_id}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](gdcast.Method(methods.window_get_title_size), gdunsafe.Shape(gdextension.SizeVector2i|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2799,7 +2804,7 @@ func (self class) WindowSetSize(size Vector2i.XY, window_id int64) { //gd:Displa
 func (self class) WindowSetRectChangedCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_rect_changed_callback
 	once.Do(singleton)
 	r_args := struct {
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_rect_changed_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2808,7 +2813,7 @@ func (self class) WindowSetRectChangedCallback(callback Callable.Function, windo
 func (self class) WindowSetWindowEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_window_event_callback
 	once.Do(singleton)
 	r_args := struct {
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_window_event_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2817,7 +2822,7 @@ func (self class) WindowSetWindowEventCallback(callback Callable.Function, windo
 func (self class) WindowSetInputEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_event_callback
 	once.Do(singleton)
 	r_args := struct {
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_input_event_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2826,7 +2831,7 @@ func (self class) WindowSetInputEventCallback(callback Callable.Function, window
 func (self class) WindowSetInputTextCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_text_callback
 	once.Do(singleton)
 	r_args := struct {
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_input_text_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2835,7 +2840,7 @@ func (self class) WindowSetInputTextCallback(callback Callable.Function, window_
 func (self class) WindowSetDropFilesCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_drop_files_callback
 	once.Do(singleton)
 	r_args := struct {
-		callback  gdextension.Callable
+		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_drop_files_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -3187,14 +3192,14 @@ func (self class) ImeGetSelection() Vector2i.XY { //gd:DisplayServer.ime_get_sel
 func (self class) ImeGetText() String.Readable { //gd:DisplayServer.ime_get_text
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.ime_get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.ime_get_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) VirtualKeyboardShow(existing_text String.Readable, position Rect2.PositionSize, atype VirtualKeyboardType, max_length int64, cursor_start int64, cursor_end int64) { //gd:DisplayServer.virtual_keyboard_show
 	once.Do(singleton)
 	r_args := struct {
-		existing_text gdextension.String
+		existing_text gdunsafe.String
 		position      Rect2.PositionSize
 		atype         VirtualKeyboardType
 		max_length    int64
@@ -3225,7 +3230,7 @@ func (self class) HasHardwareKeyboard() bool { //gd:DisplayServer.has_hardware_k
 }
 func (self class) SetHardwareKeyboardConnectionChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_hardware_keyboard_connection_change_callback
 	once.Do(singleton)
-	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_hardware_keyboard_connection_change_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
@@ -3266,10 +3271,10 @@ func (self class) EnableForStealingFocus(process_id int64) { //gd:DisplayServer.
 func (self class) DialogShow(title String.Readable, description String.Readable, buttons Packed.Strings, callback Callable.Function) Error.Code { //gd:DisplayServer.dialog_show
 	once.Do(singleton)
 	r_args := struct {
-		title       gdextension.String
-		description gdextension.String
+		title       gdunsafe.String
+		description gdunsafe.String
 		buttons     gdextension.PackedArray[gdextension.String]
-		callback    gdextension.Callable
+		callback    gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalPackedStrings(buttons)), pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.dialog_show), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
@@ -3282,10 +3287,10 @@ func (self class) DialogShow(title String.Readable, description String.Readable,
 func (self class) DialogInputText(title String.Readable, description String.Readable, existing_text String.Readable, callback Callable.Function) Error.Code { //gd:DisplayServer.dialog_input_text
 	once.Do(singleton)
 	r_args := struct {
-		title         gdextension.String
-		description   gdextension.String
-		existing_text gdextension.String
-		callback      gdextension.Callable
+		title         gdunsafe.String
+		description   gdunsafe.String
+		existing_text gdunsafe.String
+		callback      gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(existing_text)), pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.dialog_input_text), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
@@ -3298,13 +3303,13 @@ func (self class) DialogInputText(title String.Readable, description String.Read
 func (self class) FileDialogShow(title String.Readable, current_directory String.Readable, filename String.Readable, show_hidden bool, mode FileDialogMode, filters Packed.Strings, callback Callable.Function, parent_window_id int64) Error.Code { //gd:DisplayServer.file_dialog_show
 	once.Do(singleton)
 	r_args := struct {
-		title             gdextension.String
-		current_directory gdextension.String
-		filename          gdextension.String
+		title             gdunsafe.String
+		current_directory gdunsafe.String
+		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
 		filters           gdextension.PackedArray[gdextension.String]
-		callback          gdextension.Callable
+		callback          gdunsafe.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.file_dialog_show), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizeCallable<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
@@ -3319,15 +3324,15 @@ func (self class) FileDialogShow(title String.Readable, current_directory String
 func (self class) FileDialogWithOptionsShow(title String.Readable, current_directory String.Readable, root String.Readable, filename String.Readable, show_hidden bool, mode FileDialogMode, filters Packed.Strings, options Array.Contains[Dictionary.Any], callback Callable.Function, parent_window_id int64) Error.Code { //gd:DisplayServer.file_dialog_with_options_show
 	once.Do(singleton)
 	r_args := struct {
-		title             gdextension.String
-		current_directory gdextension.String
-		root              gdextension.String
-		filename          gdextension.String
+		title             gdunsafe.String
+		current_directory gdunsafe.String
+		root              gdunsafe.String
+		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
 		filters           gdextension.PackedArray[gdextension.String]
 		options           gdunsafe.Array
-		callback          gdextension.Callable
+		callback          gdunsafe.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(root)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalArray(options)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.file_dialog_with_options_show), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeInt<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeArray<<32)|(gdextension.SizeCallable<<36)|(gdextension.SizeInt<<40)), unsafe.Pointer(&r_args))
@@ -3368,14 +3373,14 @@ func (self class) KeyboardSetCurrentLayout(index int64) { //gd:DisplayServer.key
 func (self class) KeyboardGetLayoutLanguage(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_language
 	once.Do(singleton)
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.keyboard_get_layout_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.keyboard_get_layout_language), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) KeyboardGetLayoutName(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_name
 	once.Do(singleton)
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.keyboard_get_layout_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.keyboard_get_layout_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -3400,7 +3405,7 @@ func (self class) ShowEmojiAndSymbolPicker() { //gd:DisplayServer.show_emoji_and
 }
 func (self class) ColorPicker(callback Callable.Function) bool { //gd:DisplayServer.color_picker
 	once.Do(singleton)
-	r_args := struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.color_picker), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 	var ret = r_ret
@@ -3418,7 +3423,7 @@ func (self class) ForceProcessAndDropEvents() { //gd:DisplayServer.force_process
 }
 func (self class) SetNativeIcon(filename String.Readable) { //gd:DisplayServer.set_native_icon
 	once.Do(singleton)
-	r_args := struct{ filename gdextension.String }{pointers.Get(gd.InternalString(filename))}
+	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_native_icon), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filename)
 }
@@ -3432,8 +3437,8 @@ func (self class) CreateStatusIndicator(icon [1]gdclass.Texture2D, tooltip Strin
 	once.Do(singleton)
 	r_args := struct {
 		icon     gdextension.Object
-		tooltip  gdextension.String
-		callback gdextension.Callable
+		tooltip  gdunsafe.String
+		callback gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(tooltip)), pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.create_status_indicator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
@@ -3455,7 +3460,7 @@ func (self class) StatusIndicatorSetTooltip(id int64, tooltip String.Readable) {
 	once.Do(singleton)
 	r_args := struct {
 		id      int64
-		tooltip gdextension.String
+		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.status_indicator_set_tooltip), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
@@ -3472,7 +3477,7 @@ func (self class) StatusIndicatorSetCallback(id int64, callback Callable.Functio
 	once.Do(singleton)
 	r_args := struct {
 		id       int64
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{id, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.status_indicator_set_callback), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
@@ -3499,20 +3504,20 @@ func (self class) TabletGetDriverCount() int64 { //gd:DisplayServer.tablet_get_d
 func (self class) TabletGetDriverName(idx int64) String.Readable { //gd:DisplayServer.tablet_get_driver_name
 	once.Do(singleton)
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.tablet_get_driver_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.tablet_get_driver_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletGetCurrentDriver() String.Readable { //gd:DisplayServer.tablet_get_current_driver
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.tablet_get_current_driver), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.tablet_get_current_driver), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletSetCurrentDriver(name String.Readable) { //gd:DisplayServer.tablet_set_current_driver
 	once.Do(singleton)
-	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.tablet_set_current_driver), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }

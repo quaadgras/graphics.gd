@@ -6,8 +6,6 @@ import (
 	"reflect"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	DictionaryType "graphics.gd/variant/Dictionary"
@@ -16,23 +14,23 @@ import (
 func (d Dictionary) Index(key Variant) Variant {
 	// the value comes back as a copy, which the result owns (Nil if the key
 	// is missing).
-	value, _ := gdcast.Dictionary(pointers.Get(d)).Lookup(gdunsafe.Variant(pointers.Get(key)))
+	value, _ := pointers.Get(d).Lookup(gdunsafe.Variant(pointers.Get(key)))
 	return pointers.New[Variant]([3]uint64(value))
 }
 
 func (d Dictionary) SetIndex(key Variant, value Variant) {
 	// the dictionary takes a copy of the value.
-	gdcast.Dictionary(pointers.Get(d)).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(value)))
+	pointers.Get(d).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(value)))
 }
 
 func (d Dictionary) Free() {
 	if ptr, ok := pointers.End(d); ok {
-		freeValue(gdextension.TypeDictionary, &ptr)
+		free(ptr)
 	}
 }
 
 func NewDictionary() Dictionary {
-	return pointers.New[Dictionary](makeValue[gdextension.Dictionary](builtin.creation.Dictionary[0], 0, nil))
+	return pointers.New[Dictionary](makeValue[gdunsafe.Dictionary](builtin.creation.Dictionary[0], 0, nil))
 }
 
 func InternalDictionary[K comparable, V any](dict DictionaryType.Map[K, V]) Dictionary {
@@ -55,7 +53,7 @@ func NewDictionaryProxy[K comparable, V any]() (DictionaryProxy[K, V], complex12
 func DictionaryAs[T any](dictionary DictionaryType.Any) T {
 	_, state := DictionaryType.As(dictionary, NewDictionaryProxy[VariantPkg.Any, VariantPkg.Any])
 	dict := pointers.Load[Dictionary](state)
-	if pointers.Get(dict) == (gdextension.Dictionary{}) {
+	if pointers.Get(dict) == (gdunsafe.Dictionary{}) {
 		return [1]T{}[0]
 	}
 	if dict.Size() == 0 {

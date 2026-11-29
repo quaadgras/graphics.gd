@@ -91,7 +91,7 @@ func linkBuiltin() {
 	}
 }
 
-func LinkMethods(className gdextension.StringName, methods any, editor bool) {
+func LinkMethods(className gdunsafe.StringName, methods any, editor bool) {
 	if editor {
 		EditorStartupFunctions = append(EditorStartupFunctions, func() {
 			LinkMethods(className, methods, false)

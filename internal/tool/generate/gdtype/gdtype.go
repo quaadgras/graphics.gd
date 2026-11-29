@@ -441,27 +441,27 @@ func (name Name) IsPointer() (string, bool) {
 	}
 	switch t {
 	case "String":
-		return "gdextension.String", true
+		return "gdunsafe.String", true
 	case "StringName":
-		return "gdextension.StringName", true
+		return "gdunsafe.StringName", true
 	case "NodePath":
-		return "gdextension.NodePath", true
+		return "gdunsafe.NodePath", true
 	case "Array.Any":
 		return "gdunsafe.Array", true
 	case "String.Readable":
-		return "gdextension.String", true
+		return "gdunsafe.String", true
 	case "Path.ToNode":
-		return "gdextension.NodePath", true
+		return "gdunsafe.NodePath", true
 	case "String.Name":
-		return "gdextension.StringName", true
+		return "gdunsafe.StringName", true
 	case "Dictionary.Any":
-		return "gdextension.Dictionary", true
+		return "gdunsafe.Dictionary", true
 	case "Signal", "Signal.Any":
-		return "gdextension.Signal", true
+		return "gdunsafe.Signal", true
 	case "Callable":
-		return "gdextension.Callable", true
+		return "gdunsafe.Callable", true
 	case "Callable.Function":
-		return "gdextension.Callable", true
+		return "gdunsafe.Callable", true
 	case "Packed.Bytes", "Packed.Array[int32]",
 		"Packed.Array[int64]", "Packed.Array[float32]",
 		"Packed.Array[float64]", "Packed.Strings",
@@ -503,19 +503,19 @@ func (name Name) CallframeType() string {
 	case "Transform3D.BasisOrigin":
 		return "Transform3D.BasisOrigin"
 	case "Signal.Any":
-		return "[2]uint64"
+		return "gdunsafe.Signal"
 	case "Array.Any":
 		return "gdunsafe.Array"
 	case "String.Readable":
-		return "gdextension.String"
+		return "gdunsafe.String"
 	case "Dictionary.Any":
-		return "gdextension.Dictionary"
+		return "gdunsafe.Dictionary"
 	case "Callable.Function":
-		return "gdextension.Callable"
+		return "gdunsafe.Callable"
 	case "Path.ToNode":
-		return "gdextension.NodePath"
+		return "gdunsafe.NodePath"
 	case "String.Name":
-		return "gdextension.StringName"
+		return "gdunsafe.StringName"
 	case "Packed.Bytes":
 		return "gdextension.PackedArray[byte]"
 	case "Packed.Strings":

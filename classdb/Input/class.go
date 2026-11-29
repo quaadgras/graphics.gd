@@ -13,41 +13,46 @@ Note: [Input]'s methods reflect the global input state and are not affected by [
 */
 package Input
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/InputEvent"
-import "graphics.gd/classdb/Resource"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Color"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Vector2"
-import "graphics.gd/variant/Vector3"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/Resource"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector3"
+)
 
 var _ Object.ID
 
@@ -197,7 +202,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("Input")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1400,7 +1405,7 @@ func (self class) IsJoyButtonPressed(device int64, button JoyButton) bool { //gd
 func (self class) IsActionPressed(action String.Name, exact_match bool) bool { //gd:Input.is_action_pressed
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), exact_match}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_action_pressed), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1411,7 +1416,7 @@ func (self class) IsActionPressed(action String.Name, exact_match bool) bool { /
 func (self class) IsActionJustPressed(action String.Name, exact_match bool) bool { //gd:Input.is_action_just_pressed
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), exact_match}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_action_just_pressed), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1422,7 +1427,7 @@ func (self class) IsActionJustPressed(action String.Name, exact_match bool) bool
 func (self class) IsActionJustReleased(action String.Name, exact_match bool) bool { //gd:Input.is_action_just_released
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), exact_match}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_action_just_released), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1433,7 +1438,7 @@ func (self class) IsActionJustReleased(action String.Name, exact_match bool) boo
 func (self class) IsActionJustPressedByEvent(action String.Name, event [1]gdclass.InputEvent, exact_match bool) bool { //gd:Input.is_action_just_pressed_by_event
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		event       gdextension.Object
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), exact_match}
@@ -1446,7 +1451,7 @@ func (self class) IsActionJustPressedByEvent(action String.Name, event [1]gdclas
 func (self class) IsActionJustReleasedByEvent(action String.Name, event [1]gdclass.InputEvent, exact_match bool) bool { //gd:Input.is_action_just_released_by_event
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		event       gdextension.Object
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), exact_match}
@@ -1459,7 +1464,7 @@ func (self class) IsActionJustReleasedByEvent(action String.Name, event [1]gdcla
 func (self class) GetActionStrength(action String.Name, exact_match bool) float64 { //gd:Input.get_action_strength
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), exact_match}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.get_action_strength), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1470,7 +1475,7 @@ func (self class) GetActionStrength(action String.Name, exact_match bool) float6
 func (self class) GetActionRawStrength(action String.Name, exact_match bool) float64 { //gd:Input.get_action_raw_strength
 	once.Do(singleton)
 	r_args := struct {
-		action      gdextension.StringName
+		action      gdunsafe.StringName
 		exact_match bool
 	}{pointers.Get(gd.InternalStringName(action)), exact_match}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.get_action_raw_strength), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1481,8 +1486,8 @@ func (self class) GetActionRawStrength(action String.Name, exact_match bool) flo
 func (self class) GetAxis(negative_action String.Name, positive_action String.Name) float64 { //gd:Input.get_axis
 	once.Do(singleton)
 	r_args := struct {
-		negative_action gdextension.StringName
-		positive_action gdextension.StringName
+		negative_action gdunsafe.StringName
+		positive_action gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(negative_action)), pointers.Get(gd.InternalStringName(positive_action))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.get_axis), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(negative_action)
@@ -1493,10 +1498,10 @@ func (self class) GetAxis(negative_action String.Name, positive_action String.Na
 func (self class) GetVector(negative_x String.Name, positive_x String.Name, negative_y String.Name, positive_y String.Name, deadzone float64) Vector2.XY { //gd:Input.get_vector
 	once.Do(singleton)
 	r_args := struct {
-		negative_x gdextension.StringName
-		positive_x gdextension.StringName
-		negative_y gdextension.StringName
-		positive_y gdextension.StringName
+		negative_x gdunsafe.StringName
+		positive_x gdunsafe.StringName
+		negative_y gdunsafe.StringName
+		positive_y gdunsafe.StringName
 		deadzone   float64
 	}{pointers.Get(gd.InternalStringName(negative_x)), pointers.Get(gd.InternalStringName(positive_x)), pointers.Get(gd.InternalStringName(negative_y)), pointers.Get(gd.InternalStringName(positive_y)), deadzone}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](gdcast.Method(methods.get_vector), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeStringName<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
@@ -1510,7 +1515,7 @@ func (self class) GetVector(negative_x String.Name, positive_x String.Name, nega
 func (self class) AddJoyMapping(mapping String.Readable, update_existing bool) { //gd:Input.add_joy_mapping
 	once.Do(singleton)
 	r_args := struct {
-		mapping         gdextension.String
+		mapping         gdunsafe.String
 		update_existing bool
 	}{pointers.Get(gd.InternalString(mapping)), update_existing}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.add_joy_mapping), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -1518,7 +1523,7 @@ func (self class) AddJoyMapping(mapping String.Readable, update_existing bool) {
 }
 func (self class) RemoveJoyMapping(guid String.Readable) { //gd:Input.remove_joy_mapping
 	once.Do(singleton)
-	r_args := struct{ guid gdextension.String }{pointers.Get(gd.InternalString(guid))}
+	r_args := struct{ guid gdunsafe.String }{pointers.Get(gd.InternalString(guid))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.remove_joy_mapping), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(guid)
 }
@@ -1542,21 +1547,21 @@ func (self class) GetJoyAxis(device int64, axis JoyAxis) float64 { //gd:Input.ge
 func (self class) GetJoyName(device int64) String.Readable { //gd:Input.get_joy_name
 	once.Do(singleton)
 	r_args := struct{ device int64 }{device}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_joy_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_joy_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJoyGuid(device int64) String.Readable { //gd:Input.get_joy_guid
 	once.Do(singleton)
 	r_args := struct{ device int64 }{device}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_joy_guid), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_joy_guid), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJoyInfo(device int64) Dictionary.Any { //gd:Input.get_joy_info
 	once.Do(singleton)
 	r_args := struct{ device int64 }{device}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_joy_info), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_joy_info), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -1743,7 +1748,7 @@ func (self class) ClearJoyMotionSensorsCalibration(device int64) { //gd:Input.cl
 func (self class) GetJoyMotionSensorsCalibration(device int64) Dictionary.Any { //gd:Input.get_joy_motion_sensors_calibration
 	once.Do(singleton)
 	r_args := struct{ device int64 }{device}
-	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_joy_motion_sensors_calibration), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_joy_motion_sensors_calibration), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -1751,7 +1756,7 @@ func (self class) SetJoyMotionSensorsCalibration(device int64, calibration_info 
 	once.Do(singleton)
 	r_args := struct {
 		device           int64
-		calibration_info gdextension.Dictionary
+		calibration_info gdunsafe.Dictionary
 	}{device, pointers.Get(gd.InternalDictionary(calibration_info))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_joy_motion_sensors_calibration), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(calibration_info)
@@ -1846,7 +1851,7 @@ func (self class) WarpMouse(position Vector2.XY) { //gd:Input.warp_mouse
 func (self class) ActionPress(action String.Name, strength float64) { //gd:Input.action_press
 	once.Do(singleton)
 	r_args := struct {
-		action   gdextension.StringName
+		action   gdunsafe.StringName
 		strength float64
 	}{pointers.Get(gd.InternalStringName(action)), strength}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.action_press), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
@@ -1854,7 +1859,7 @@ func (self class) ActionPress(action String.Name, strength float64) { //gd:Input
 }
 func (self class) ActionRelease(action String.Name) { //gd:Input.action_release
 	once.Do(singleton)
-	r_args := struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))}
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.action_release), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 }

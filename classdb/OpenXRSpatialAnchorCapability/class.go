@@ -5,41 +5,46 @@ This is an internal class that handles the OpenXR anchor spatial entity extensio
 */
 package OpenXRSpatialAnchorCapability
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/OpenXRAnchorTracker"
-import "graphics.gd/classdb/OpenXRExtensionWrapper"
-import "graphics.gd/classdb/OpenXRFutureResult"
-import "graphics.gd/classdb/OpenXRSpatialComponentData"
-import "graphics.gd/classdb/OpenXRStructureBase"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform3D"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/OpenXRAnchorTracker"
+	"graphics.gd/classdb/OpenXRExtensionWrapper"
+	"graphics.gd/classdb/OpenXRFutureResult"
+	"graphics.gd/classdb/OpenXRSpatialComponentData"
+	"graphics.gd/classdb/OpenXRStructureBase"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform3D"
+)
 
 var _ Object.ID
 
@@ -125,7 +130,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("OpenXRSpatialAnchorCapability")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -461,7 +466,7 @@ func (self class) IsPersistenceScopeSupported(scope PersistenceScope) bool { //g
 	return ret
 }
 func (self class) CreateDefaultPersistenceContext(user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialAnchorCapability.create_default_persistence_context
-	r_args := struct{ user_callback gdextension.Callable }{pointers.Get(gd.InternalCallable(user_callback))}
+	r_args := struct{ user_callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_default_persistence_context), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(user_callback)
@@ -471,7 +476,7 @@ func (self class) CreateDefaultPersistenceContext(user_callback Callable.Functio
 func (self class) CreatePersistenceContext(scope PersistenceScope, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialAnchorCapability.create_persistence_context
 	r_args := struct {
 		scope         PersistenceScope
-		user_callback gdextension.Callable
+		user_callback gdunsafe.Callable
 	}{scope, pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_persistence_context), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -513,7 +518,7 @@ func (self class) PersistAnchor(anchor_tracker [1]gdclass.OpenXRAnchorTracker, p
 	r_args := struct {
 		anchor_tracker      gdextension.Object
 		persistence_context RID.Any
-		user_callback       gdextension.Callable
+		user_callback       gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRAnchorTracker(anchor_tracker[0])[0])), persistence_context, pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.persist_anchor), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -526,7 +531,7 @@ func (self class) UnpersistAnchor(anchor_tracker [1]gdclass.OpenXRAnchorTracker,
 	r_args := struct {
 		anchor_tracker      gdextension.Object
 		persistence_context RID.Any
-		user_callback       gdextension.Callable
+		user_callback       gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRAnchorTracker(anchor_tracker[0])[0])), persistence_context, pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.unpersist_anchor), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -541,7 +546,7 @@ func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data A
 		component_data       gdunsafe.Array
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
-		user_callback        gdextension.Callable
+		user_callback        gdunsafe.Callable
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.start_entity_discovery), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())

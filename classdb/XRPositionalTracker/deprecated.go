@@ -4,15 +4,20 @@
 
 package XRPositionalTracker
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant"
+	"graphics.gd/variant/String"
+)
 
 /*
 Returns an input for this tracker. It can return a boolean, float or [Vector2.XY] value depending on whether the input is a button, trigger or thumbstick/thumbpad.
@@ -45,7 +50,7 @@ func (self Instance) SetInput(name string, value any) Instance { //gd:XRPosition
 //
 // [XRControllerTracker]: https://pkg.go.dev/graphics.gd/classdb/XRControllerTracker
 func (self class) GetInput(name String.Name) variant.Any { //gd:XRPositionalTracker.get_input
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -58,7 +63,7 @@ func (self class) GetInput(name String.Name) variant.Any { //gd:XRPositionalTrac
 // [XRControllerTracker]: https://pkg.go.dev/graphics.gd/classdb/XRControllerTracker
 func (self class) SetInput(name String.Name, value variant.Any) { //gd:XRPositionalTracker.set_input
 	r_args := struct {
-		name  gdextension.StringName
+		name  gdunsafe.StringName
 		value gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_input), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))

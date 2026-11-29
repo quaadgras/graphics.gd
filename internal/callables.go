@@ -107,7 +107,7 @@ func (callable *comparableCallable) Compare(other gdunsafe.CallableImplementatio
 func (callable *comparableCallable) UnsafeString() gdunsafe.String {
 	// the engine takes the string over.
 	raw, _ := pointers.End(NewString(reflect.ValueOf(callable.fn).String()))
-	return gdcast.String(raw)
+	return raw
 }
 
 func (callable *comparableCallable) ArgumentCount() int {
@@ -120,13 +120,13 @@ func (callable *comparableCallable) ArgumentCount() int {
 // NewCallable creates a new callable out of the given function which must only accept
 // godot-compatible types and return up to one godot-compatible type.
 func NewCallable(fn any) Callable {
-	return pointers.New[Callable](gdcast.CallableWord(gdunsafe.NewCallable(&comparableCallable{fn: fn}, 0)))
+	return pointers.New[Callable](gdunsafe.NewCallable(&comparableCallable{fn: fn}, 0))
 }
 
 // NewComparableCallable creates a new comparable callable from the given function which must only accept
 // godot-compatible types and return up to one godot-compatible type.
 func NewComparableCallable[T comparable](fn any, id T) Callable {
-	return pointers.New[Callable](gdcast.CallableWord(gdunsafe.NewCallable(&comparableCallable{fn: fn, id: id}, 0)))
+	return pointers.New[Callable](gdunsafe.NewCallable(&comparableCallable{fn: fn, id: id}, 0))
 }
 
 func InternalCallable(fn CallableType.Function) Callable {

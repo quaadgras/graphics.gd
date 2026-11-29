@@ -61,7 +61,7 @@ func (c Callable) Free() {
 	if !ok {
 		return
 	}
-	freeValue(gdextension.TypeCallable, &ptr)
+	free(ptr)
 }
 
 func (s Variant) Free() {

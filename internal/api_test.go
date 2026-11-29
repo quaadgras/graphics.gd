@@ -11,8 +11,6 @@ import (
 	"graphics.gd/classdb/AudioEffectInstance"
 	"graphics.gd/classdb/Resource"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/threadcheck"
 
 	_ "graphics.gd/startup"
@@ -58,7 +56,7 @@ func TestGetGodotVersion(t *testing.T) {
 	if gd.VersionMajor() < 3 {
 		t.Fail()
 	}
-	if gdcast.StringWord(gd.Version()) == (gdextension.String{}) {
+	if gd.Version() == (gdunsafe.String{}) {
 		t.Fail()
 	}
 }

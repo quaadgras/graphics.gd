@@ -6,9 +6,10 @@ import (
 	"unsafe"
 
 	"fmt"
-	gdunsafe "graphics.gd"
 	"sync"
 	"testing"
+
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/internal/gdcast"
 

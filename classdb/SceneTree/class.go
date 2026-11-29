@@ -12,42 +12,47 @@ You can also use the [SceneTree] to organize your nodes into groups: every node 
 */
 package SceneTree
 
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/MainLoop"
-import "graphics.gd/classdb/MultiplayerAPI"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/PackedScene"
-import "graphics.gd/classdb/SceneTreeTimer"
-import "graphics.gd/classdb/Tween"
-import "graphics.gd/classdb/Window"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/MainLoop"
+	"graphics.gd/classdb/MultiplayerAPI"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/PackedScene"
+	"graphics.gd/classdb/SceneTreeTimer"
+	"graphics.gd/classdb/Tween"
+	"graphics.gd/classdb/Window"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+)
 
 var _ Object.ID
 
@@ -167,7 +172,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("SceneTree")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -847,7 +852,7 @@ func (self class) GetRoot() [1]gdclass.Window { //gd:SceneTree.get_root
 	return ret
 }
 func (self class) HasGroup(name String.Name) bool { //gd:SceneTree.has_group
-	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_group), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -1045,7 +1050,7 @@ func (self class) CallGroupFlags(flags int64, group String.Name, method String.N
 func (self class) NotifyGroupFlags(call_flags int64, group String.Name, notification int64) { //gd:SceneTree.notify_group_flags
 	r_args := struct {
 		call_flags   int64
-		group        gdextension.StringName
+		group        gdunsafe.StringName
 		notification int64
 	}{call_flags, pointers.Get(gd.InternalStringName(group)), notification}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.notify_group_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -1055,8 +1060,8 @@ func (self class) NotifyGroupFlags(call_flags int64, group String.Name, notifica
 func (self class) SetGroupFlags(call_flags int64, group String.Name, property String.Readable, value variant.Any) { //gd:SceneTree.set_group_flags
 	r_args := struct {
 		call_flags int64
-		group      gdextension.StringName
-		property   gdextension.String
+		group      gdunsafe.StringName
+		property   gdunsafe.String
 		value      gdextension.Variant
 	}{call_flags, pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_group_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
@@ -1093,7 +1098,7 @@ func (self class) CallGroup(group String.Name, method String.Name, args ...gd.Va
 
 func (self class) NotifyGroup(group String.Name, notification int64) { //gd:SceneTree.notify_group
 	r_args := struct {
-		group        gdextension.StringName
+		group        gdunsafe.StringName
 		notification int64
 	}{pointers.Get(gd.InternalStringName(group)), notification}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.notify_group), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -1102,8 +1107,8 @@ func (self class) NotifyGroup(group String.Name, notification int64) { //gd:Scen
 }
 func (self class) SetGroup(group String.Name, property String.Readable, value variant.Any) { //gd:SceneTree.set_group
 	r_args := struct {
-		group    gdextension.StringName
-		property gdextension.String
+		group    gdunsafe.StringName
+		property gdunsafe.String
 		value    gdextension.Variant
 	}{pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_group), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
@@ -1113,7 +1118,7 @@ func (self class) SetGroup(group String.Name, property String.Readable, value va
 	runtime.KeepAlive(value)
 }
 func (self class) GetNodesInGroup(group String.Name) Array.Contains[[1]gdclass.Node] { //gd:SceneTree.get_nodes_in_group
-	r_args := struct{ group gdextension.StringName }{pointers.Get(gd.InternalStringName(group))}
+	r_args := struct{ group gdunsafe.StringName }{pointers.Get(gd.InternalStringName(group))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_nodes_in_group), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1121,7 +1126,7 @@ func (self class) GetNodesInGroup(group String.Name) Array.Contains[[1]gdclass.N
 	return ret
 }
 func (self class) GetFirstNodeInGroup(group String.Name) [1]gdclass.Node { //gd:SceneTree.get_first_node_in_group
-	r_args := struct{ group gdextension.StringName }{pointers.Get(gd.InternalStringName(group))}
+	r_args := struct{ group gdunsafe.StringName }{pointers.Get(gd.InternalStringName(group))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_first_node_in_group), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1129,7 +1134,7 @@ func (self class) GetFirstNodeInGroup(group String.Name) [1]gdclass.Node { //gd:
 	return ret
 }
 func (self class) GetNodeCountInGroup(group String.Name) int64 { //gd:SceneTree.get_node_count_in_group
-	r_args := struct{ group gdextension.StringName }{pointers.Get(gd.InternalStringName(group))}
+	r_args := struct{ group gdunsafe.StringName }{pointers.Get(gd.InternalStringName(group))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_node_count_in_group), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1150,7 +1155,7 @@ func (self class) GetCurrentScene() [1]gdclass.Node { //gd:SceneTree.get_current
 	return ret
 }
 func (self class) ChangeSceneToFile(path String.Readable) Error.Code { //gd:SceneTree.change_scene_to_file
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.change_scene_to_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -1188,7 +1193,7 @@ func (self class) UnloadCurrentScene() { //gd:SceneTree.unload_current_scene
 func (self class) SetMultiplayer(multiplayer [1]gdclass.MultiplayerAPI, root_path Path.ToNode) { //gd:SceneTree.set_multiplayer
 	r_args := struct {
 		multiplayer gdextension.Object
-		root_path   gdextension.NodePath
+		root_path   gdunsafe.NodePath
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetMultiplayerAPI(multiplayer[0])[0])), pointers.Get(gd.InternalNodePath(root_path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_multiplayer), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1196,7 +1201,7 @@ func (self class) SetMultiplayer(multiplayer [1]gdclass.MultiplayerAPI, root_pat
 	runtime.KeepAlive(root_path)
 }
 func (self class) GetMultiplayer(for_path Path.ToNode) [1]gdclass.MultiplayerAPI { //gd:SceneTree.get_multiplayer
-	r_args := struct{ for_path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(for_path))}
+	r_args := struct{ for_path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(for_path))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_multiplayer), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(for_path)

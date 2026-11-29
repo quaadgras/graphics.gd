@@ -227,14 +227,14 @@ func (p PackedStringArray) SetIndex(idx Int, value String) {
 		return // the engine takes its own share of the string
 	}
 	raw, _ := pointers.End(value.Copy())
-	gdmemory.Set[gdextension.String](packedStringData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(gdextension.String{})), raw)
+	gdmemory.Set[gdextension.String](packedStringData(pointers.Get(p))+gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(gdunsafe.String{})), gdcast.StringWord(raw))
 }
 
 func (p PackedStringArray) AsSlice() []String {
 	var ptr = packedStringData(pointers.Get(p))
 	var slice = make([]String, p.Size())
 	for i := range slice {
-		slice[i] = pointers.Raw[String](gdmemory.Get[gdextension.String](ptr + gdextension.Pointer(i)*gdextension.Pointer(unsafe.Sizeof([1]gdextension.String{}[0])))).Copy()
+		slice[i] = pointers.Raw[String](gdcast.String(gdmemory.Get[gdextension.String](ptr + gdextension.Pointer(i)*gdextension.Pointer(unsafe.Sizeof([1]gdunsafe.String{}[0]))))).Copy()
 	}
 	return slice
 }
@@ -541,6 +541,6 @@ func packedStringData(p gdextension.PackedArray[gdextension.String]) gdextension
 
 // packedStringIndex returns the string at an index of a packed array, which
 // still belongs to the array.
-func packedStringIndex(p gdextension.PackedArray[gdextension.String], index int) gdextension.String {
-	return gdcast.StringWord(gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](p).Index(index))
+func packedStringIndex(p gdextension.PackedArray[gdextension.String], index int) gdunsafe.String {
+	return gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](p).Index(index)
 }

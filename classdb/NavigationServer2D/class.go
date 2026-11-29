@@ -25,44 +25,49 @@ This server keeps tracks of any call and executes them during the sync phase. Th
 */
 package NavigationServer2D
 
-import "sync"
-import "reflect"
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/internal/ie"
-import "graphics.gd/variant"
-import "graphics.gd/variant/Angle"
-import "graphics.gd/variant/Euler"
-import "graphics.gd/variant/Signal"
-import "graphics.gd/classdb/NavigationMeshSourceGeometryData2D"
-import "graphics.gd/classdb/NavigationPathQueryParameters2D"
-import "graphics.gd/classdb/NavigationPathQueryResult2D"
-import "graphics.gd/classdb/NavigationPolygon"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Callable"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/Path"
-import "graphics.gd/variant/RID"
-import "graphics.gd/variant/Rect2"
-import "graphics.gd/variant/RefCounted"
-import "graphics.gd/variant/String"
-import "graphics.gd/variant/Transform2D"
-import "graphics.gd/variant/Vector2"
+import (
+	"reflect"
+	"runtime"
+	"slices"
+	"sync"
+	"unsafe"
+
+	"graphics.gd/internal/callframe"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/jumponly"
+
+	"graphics.gd/classdb/NavigationMeshSourceGeometryData2D"
+	"graphics.gd/classdb/NavigationPathQueryParameters2D"
+	"graphics.gd/classdb/NavigationPathQueryResult2D"
+	"graphics.gd/classdb/NavigationPolygon"
+	"graphics.gd/classdb/Node"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/internal/ie"
+	"graphics.gd/variant"
+	"graphics.gd/variant/Angle"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Callable"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Euler"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/Path"
+	"graphics.gd/variant/RID"
+	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/RefCounted"
+	"graphics.gd/variant/Signal"
+	"graphics.gd/variant/String"
+	"graphics.gd/variant/Transform2D"
+	"graphics.gd/variant/Vector2"
+)
 
 var _ Object.ID
 
@@ -272,7 +277,7 @@ func init() {
 	gd.Links = append(gd.Links, func() {
 		sname = gdunsafe.UTF8.DecodeName("NavigationServer2D")
 		otype = gdunsafe.Class(sname).Tag()
-		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
+		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
 		gdunsafe.Free(sname)
@@ -1543,7 +1548,7 @@ func (self class) QueryPath(parameters [1]gdclass.NavigationPathQueryParameters2
 	r_args := struct {
 		parameters gdextension.Object
 		result     gdextension.Object
-		callback   gdextension.Callable
+		callback   gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPathQueryParameters2D(parameters[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPathQueryResult2D(result[0])[0])), pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.query_path), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(parameters[0].Anchor())
@@ -2113,7 +2118,7 @@ func (self class) AgentSetAvoidanceCallback(agent RID.Any, callback Callable.Fun
 	once.Do(singleton)
 	r_args := struct {
 		agent    RID.Any
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{agent, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.agent_set_avoidance_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
@@ -2304,7 +2309,7 @@ func (self class) ParseSourceGeometryData(navigation_polygon [1]gdclass.Navigati
 		navigation_polygon   gdextension.Object
 		source_geometry_data gdextension.Object
 		root_node            gdextension.Object
-		callback             gdextension.Callable
+		callback             gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0])), pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.parse_source_geometry_data), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
@@ -2317,7 +2322,7 @@ func (self class) BakeFromSourceGeometryData(navigation_polygon [1]gdclass.Navig
 	r_args := struct {
 		navigation_polygon   gdextension.Object
 		source_geometry_data gdextension.Object
-		callback             gdextension.Callable
+		callback             gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.bake_from_source_geometry_data), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
@@ -2329,7 +2334,7 @@ func (self class) BakeFromSourceGeometryDataAsync(navigation_polygon [1]gdclass.
 	r_args := struct {
 		navigation_polygon   gdextension.Object
 		source_geometry_data gdextension.Object
-		callback             gdextension.Callable
+		callback             gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.bake_from_source_geometry_data_async), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
@@ -2355,7 +2360,7 @@ func (self class) SourceGeometryParserSetCallback(parser RID.Any, callback Calla
 	once.Do(singleton)
 	r_args := struct {
 		parser   RID.Any
-		callback gdextension.Callable
+		callback gdunsafe.Callable
 	}{parser, pointers.Get(gd.InternalCallable(callback))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.source_geometry_parser_set_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)

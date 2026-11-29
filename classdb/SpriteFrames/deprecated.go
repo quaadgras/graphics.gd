@@ -4,14 +4,19 @@
 
 package SpriteFrames
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/String"
+)
 
 /*
 If 'loop' is false equivalent to set_animation_loop_mode(LOOP_NONE).
@@ -45,7 +50,7 @@ func (self Instance) GetAnimationLoop(anim string) bool { //gd:SpriteFrames.get_
 // [SetAnimationLoopMode]: https://pkg.go.dev/graphics.gd/classdb/SpriteFrames#Instance.SetAnimationLoopMode
 func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFrames.set_animation_loop
 	r_args := struct {
-		anim gdextension.StringName
+		anim gdunsafe.StringName
 		loop bool
 	}{pointers.Get(gd.InternalStringName(anim)), loop}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_animation_loop), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
@@ -57,7 +62,7 @@ func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFra
 //
 // [GetAnimationLoopMode]: https://pkg.go.dev/graphics.gd/classdb/SpriteFrames#Instance.GetAnimationLoopMode
 func (self class) GetAnimationLoop(anim String.Name) bool { //gd:SpriteFrames.get_animation_loop
-	r_args := struct{ anim gdextension.StringName }{pointers.Get(gd.InternalStringName(anim))}
+	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_animation_loop), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)

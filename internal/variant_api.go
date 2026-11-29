@@ -43,7 +43,7 @@ func (variant Variant) Call(method StringName, args ...Variant) (Variant, error)
 	for i := range args {
 		converted = append(converted, gdunsafe.Variant(pointers.Get(args[i])))
 	}
-	raw, err := gdunsafe.Variant(pointers.Get(variant)).Call(gdcast.StringName(pointers.Get(method)), converted...)
+	raw, err := gdunsafe.Variant(pointers.Get(variant)).Call(pointers.Get(method), converted...)
 	return pointers.New[Variant]([3]uint64(raw)), gdcast.ErrorWord(err).Err()
 }
 

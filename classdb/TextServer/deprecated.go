@@ -4,15 +4,20 @@
 
 package TextServer
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/String"
+)
 
 /*
 This method does nothing and always returns 1.0.
@@ -139,10 +144,10 @@ func (self class) FontSetGlobalOversampling(oversampling float64) { //gd:TextSer
 // [TranslationServer.FormatNumber]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#FormatNumber
 func (self class) FormatNumber(number String.Readable, language String.Readable) String.Readable { //gd:TextServer.format_number
 	r_args := struct {
-		number   gdextension.String
-		language gdextension.String
+		number   gdunsafe.String
+		language gdunsafe.String
 	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.format_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.format_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -155,10 +160,10 @@ func (self class) FormatNumber(number String.Readable, language String.Readable)
 // [TranslationServer.ParseNumber]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#ParseNumber
 func (self class) ParseNumber(number String.Readable, language String.Readable) String.Readable { //gd:TextServer.parse_number
 	r_args := struct {
-		number   gdextension.String
-		language gdextension.String
+		number   gdunsafe.String
+		language gdunsafe.String
 	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.parse_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.parse_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -170,8 +175,8 @@ func (self class) ParseNumber(number String.Readable, language String.Readable) 
 //
 // [TranslationServer.GetPercentSign]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#GetPercentSign
 func (self class) PercentSign(language String.Readable) String.Readable { //gd:TextServer.percent_sign
-	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.percent_sign), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.percent_sign), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))

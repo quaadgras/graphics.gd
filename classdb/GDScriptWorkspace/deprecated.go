@@ -4,20 +4,25 @@
 
 package GDScriptWorkspace
 
-import "runtime"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/variant/Dictionary"
-import "graphics.gd/variant/Error"
-import "graphics.gd/variant/Object"
-import "graphics.gd/variant/Packed"
-import "graphics.gd/variant/String"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/Dictionary"
+	"graphics.gd/variant/Error"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Packed"
+	"graphics.gd/variant/String"
+)
 
 /*
 Deprecated: Might result in unwanted side effects for connected clients.
@@ -58,7 +63,7 @@ func (self Instance) PublishDiagnostics(path string) { //gd:GDScriptWorkspace.pu
 func (self class) ApplyNewSignal(obj [1]gdreference.Object, function String.Readable, args Packed.Strings) { //gd:GDScriptWorkspace.apply_new_signal
 	r_args := struct {
 		obj      gdextension.Object
-		function gdextension.String
+		function gdunsafe.String
 		args     gdextension.PackedArray[gdextension.String]
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalString(function)), pointers.Get(gd.InternalPackedStrings(args))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.apply_new_signal), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
@@ -70,7 +75,7 @@ func (self class) ApplyNewSignal(obj [1]gdreference.Object, function String.Read
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Diddeletefiles(params Dictionary.Any) { //gd:GDScriptWorkspace.didDeleteFiles
-	r_args := struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.didDeleteFiles), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
@@ -79,8 +84,8 @@ func (self class) Diddeletefiles(params Dictionary.Any) { //gd:GDScriptWorkspace
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) ParseScript(path String.Readable, content String.Readable) Error.Code { //gd:GDScriptWorkspace.parse_script
 	r_args := struct {
-		path    gdextension.String
-		content gdextension.String
+		path    gdunsafe.String
+		content gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(content))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.parse_script), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -92,7 +97,7 @@ func (self class) ParseScript(path String.Readable, content String.Readable) Err
 
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) ParseLocalScript(path String.Readable) Error.Code { //gd:GDScriptWorkspace.parse_local_script
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.parse_local_script), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -102,7 +107,7 @@ func (self class) ParseLocalScript(path String.Readable) Error.Code { //gd:GDScr
 
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) PublishDiagnostics(path String.Readable) { //gd:GDScriptWorkspace.publish_diagnostics
-	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.publish_diagnostics), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)

@@ -7,8 +7,6 @@ import (
 	"runtime"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	ArrayVariant "graphics.gd/variant/Array"
@@ -52,7 +50,7 @@ func (a Array) Iter() iter.Seq2[int64, Variant] {
 }
 
 func NewArray() Array {
-	return pointers.New[Array](gdcast.Array(makeValue[gdextension.Array](builtin.creation.Array[0], 0, nil)))
+	return pointers.New[Array](makeValue[gdunsafe.Array](builtin.creation.Array[0], 0, nil))
 }
 
 func ArrayAs[S []T, T any](array Array) []T {
