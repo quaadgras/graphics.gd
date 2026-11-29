@@ -773,14 +773,15 @@ func Free[T Freeable](value T) {
 	gd_builtin_free(uint32(TypeOf[T]()), unsafe.Pointer(&value))
 }
 
-// FreeUnsafe releases the value of the given type that value points to,
-// for a caller that only knows the type at run time.
-func FreeUnsafe(vtype variant.Type, value unsafe.Pointer) { gd_builtin_free(uint32(vtype), value) }
+// FreeUnsafe is [Free] for a caller that only knows the type at run time:
+// it releases the value of the type that value points to.
+func (t Type) FreeUnsafe(value unsafe.Pointer) { gd_builtin_free(uint32(t.vtype), value) }
 
-// VariantFromUnsafe returns a variant holding the value of the given type
-// that value points to, with its own reference to it.
-func VariantFromUnsafe(vtype variant.Type, value unsafe.Pointer) (v Variant) {
-	gd_variant_from(uint32(vtype), value, &v)
+// VariantFromUnsafe is [VariantFrom] for a caller that only knows the type
+// at run time: it returns a variant holding the value of the type that
+// value points to, with its own reference to it.
+func (t Type) VariantFromUnsafe(value unsafe.Pointer) (v Variant) {
+	gd_variant_from(uint32(t.vtype), value, &v)
 	return v
 }
 
@@ -793,8 +794,8 @@ func (v Variant) To[T Any]() (value T) {
 // ToUnsafe is [Variant.To] for a caller that only knows the type at run
 // time: the value, which the caller then owns, is stored where result
 // points.
-func (v Variant) ToUnsafe(vtype variant.Type, result unsafe.Pointer) {
-	gd_variant_into(uint32(vtype), v, result)
+func (v Variant) ToUnsafe(t Type, result unsafe.Pointer) {
+	gd_variant_into(uint32(t.vtype), v, result)
 }
 
 // Nil returns the nil variant, which needs no freeing.

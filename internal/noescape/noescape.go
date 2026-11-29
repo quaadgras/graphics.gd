@@ -25,7 +25,7 @@ func variant_from_native_noescape(vtype gdextension.VariantType, result *gdexten
 
 //go:linkname variant_from_native graphics.gd/internal/noescape.variant_from_native_noescape
 func variant_from_native(vtype gdextension.VariantType, result *gdextension.Variant, size gdextension.Shape, ptr unsafe.Pointer) {
-	*result = gdextension.Variant(gdunsafe.VariantFromUnsafe(variant.Type(vtype), ptr))
+	*result = gdextension.Variant(gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr))
 }
 
 func LoadNative[T gdextension.AnyVariant](vtype gdextension.VariantType, variant gdextension.Variant) T {
@@ -39,7 +39,7 @@ func variant_into_native_noescape(vtype gdextension.VariantType, variant gdexten
 
 //go:linkname variant_into_native graphics.gd/internal/noescape.variant_into_native_noescape
 func variant_into_native(vtype gdextension.VariantType, v gdextension.Variant, ptr unsafe.Pointer, size gdextension.Shape) {
-	gdunsafe.Variant(v).ToUnsafe(variant.Type(vtype), ptr)
+	gdunsafe.Variant(v).ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), ptr)
 }
 
 func Free[T gdextension.AnyVariant](vtype gdextension.VariantType, val *T) {
@@ -60,7 +60,7 @@ func free_noescape(vtype gdextension.VariantType, size gdextension.Shape, ptr un
 
 //go:linkname free graphics.gd/internal/noescape.free_noescape
 func free(vtype gdextension.VariantType, size gdextension.Shape, ptr unsafe.Pointer) {
-	gdunsafe.FreeUnsafe(variant.Type(vtype), ptr)
+	gdunsafe.TypeFrom(variant.Type(vtype)).FreeUnsafe(ptr)
 }
 
 func Make[T gdextension.AnyVariant](constructor gdextension.FunctionID, size gdextension.Shape, ptr unsafe.Pointer) T {
