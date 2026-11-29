@@ -10,9 +10,20 @@ package gdunsafe
 // the frame (see graphics.gd/internal/threadcheck).
 
 import (
+	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 	"graphics.gd/variant"
 )
+
+// leave ends a callback: the calls it buffered are made before it returns
+// to the engine, as the engine's side does where it shares this program's
+// memory.
+func leave(frame uintptr) {
+	if ring.Main.Pending() {
+		ring.Main.Flush()
+	}
+	threadcheck.LeaveFrame(frame)
+}
 
 func webName(name uint32) StringName { return StringName{raw: name} }
 func webObject(obj uint32) Object    { return Object{raw: obj} }
@@ -38,7 +49,7 @@ func webVariantResult(result uint32, v Variant, ok bool) uint32 {
 
 //go:wasmexport gd_on_engine_init
 func web_on_engine_init(level uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension != nil {
 		extension.EngineInit(InitializationLevel(level))
 	}
@@ -46,7 +57,7 @@ func web_on_engine_init(level uint32) {
 
 //go:wasmexport gd_on_engine_exit
 func web_on_engine_exit(level uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension != nil {
 		extension.EngineExit(InitializationLevel(level))
 	}
@@ -54,7 +65,7 @@ func web_on_engine_exit(level uint32) {
 
 //go:wasmexport gd_on_first_frame
 func web_on_first_frame() {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension != nil {
 		extension.FirstFrame()
 	}
@@ -62,7 +73,7 @@ func web_on_first_frame() {
 
 //go:wasmexport gd_on_every_frame
 func web_on_every_frame() {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension != nil {
 		extension.EveryFrame()
 	}
@@ -70,7 +81,7 @@ func web_on_every_frame() {
 
 //go:wasmexport gd_on_final_frame
 func web_on_final_frame() {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension != nil {
 		extension.FinalFrame()
 	}
@@ -80,7 +91,7 @@ func web_on_final_frame() {
 
 //go:wasmexport gd_on_class_create
 func web_on_class_create(id uint32, notify uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(id) {
 		return ids.ClassCreate(uintptr(id), notify != 0).raw
 	}
@@ -89,7 +100,7 @@ func web_on_class_create(id uint32, notify uint32) uint32 {
 
 //go:wasmexport gd_on_class_recreate
 func web_on_class_recreate(id uint32, object uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(id) {
 		return uint32(ids.ClassRecreate(uintptr(id), webObject(object)))
 	}
@@ -102,7 +113,7 @@ func web_on_class_recreate(id uint32, object uint32) uint32 {
 
 //go:wasmexport gd_on_class_virtual
 func web_on_class_virtual(id uint32, method uint32, hash uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(id) {
 		return uint32(ids.ClassVirtual(uintptr(id), webName(method), hash))
 	}
@@ -122,7 +133,7 @@ func web_on_class_virtual(id uint32, method uint32, hash uint32) uint32 {
 
 //go:wasmexport gd_on_instance_set
 func web_on_instance_set(instance uint32, property uint32, v0, v1, v2 uint64) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	value := Variant{v0, v1, v2}
 	if byID(instance) {
 		return webBool(ids.InstanceSet(uintptr(instance), webName(property), value))
@@ -132,7 +143,7 @@ func web_on_instance_set(instance uint32, property uint32, v0, v1, v2 uint64) ui
 
 //go:wasmexport gd_on_instance_get
 func web_on_instance_get(instance uint32, property uint32, result uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		v, ok := ids.InstanceGet(uintptr(instance), webName(property))
 		return webVariantResult(result, v, ok)
@@ -143,7 +154,7 @@ func web_on_instance_get(instance uint32, property uint32, result uint32) uint32
 
 //go:wasmexport gd_on_instance_property_list
 func web_on_instance_property_list(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		return ids.InstancePropertyList(uintptr(instance)).raw
 	}
@@ -152,7 +163,7 @@ func web_on_instance_property_list(instance uint32) uint32 {
 
 //go:wasmexport gd_on_instance_property_has_default
 func web_on_instance_property_has_default(instance uint32, property uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		return webBool(ids.InstanceHasDefault(uintptr(instance), webName(property)))
 	}
@@ -161,7 +172,7 @@ func web_on_instance_property_has_default(instance uint32, property uint32) uint
 
 //go:wasmexport gd_on_instance_property_get_default
 func web_on_instance_property_get_default(instance uint32, property uint32, result uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		v, ok := ids.InstanceGetDefault(uintptr(instance), webName(property))
 		return webVariantResult(result, v, ok)
@@ -172,7 +183,7 @@ func web_on_instance_property_get_default(instance uint32, property uint32, resu
 
 //go:wasmexport gd_on_instance_property_validation
 func web_on_instance_property_validation(instance uint32, info uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	property := propertyInfo(info)
 	before := property
 	if byID(instance) {
@@ -190,7 +201,7 @@ func web_on_instance_property_validation(instance uint32, info uint32) uint32 {
 
 //go:wasmexport gd_on_instance_notification
 func web_on_instance_notification(instance uint32, what int32, reversed uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		ids.InstanceNotification(uintptr(instance), what, reversed != 0)
 		return
@@ -200,7 +211,7 @@ func web_on_instance_notification(instance uint32, what int32, reversed uint32) 
 
 //go:wasmexport gd_on_instance_to_string
 func web_on_instance_to_string(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		return ids.InstanceString(uintptr(instance)).raw
 	}
@@ -209,7 +220,7 @@ func web_on_instance_to_string(instance uint32) uint32 {
 
 //go:wasmexport gd_on_instance_reference
 func web_on_instance_reference(instance uint32, increment uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		ids.InstanceReference(uintptr(instance), increment != 0)
 		return
@@ -219,7 +230,7 @@ func web_on_instance_reference(instance uint32, increment uint32) {
 
 //go:wasmexport gd_on_instance_free
 func web_on_instance_free(instance uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		ids.InstanceFree(uintptr(instance))
 		return
@@ -232,7 +243,7 @@ func web_on_instance_free(instance uint32) {
 
 //go:wasmexport gd_on_instance_virtual_call
 func web_on_instance_virtual_call(instance uint32, method uint32, function uint32, args uint32, result uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(function) {
 		ids.VirtualCall(uintptr(instance), uintptr(function), PointerTo[Pointer](args), MutablePointer(result))
 		return
@@ -242,7 +253,7 @@ func web_on_instance_virtual_call(instance uint32, method uint32, function uint3
 
 //go:wasmexport gd_on_instance_checked_call
 func web_on_instance_checked_call(instance uint32, function uint32, args uint32, result uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(function) {
 		ids.PointerCall(uintptr(instance), uintptr(function), PointerTo[Pointer](args), MutablePointer(result))
 		return
@@ -252,7 +263,7 @@ func web_on_instance_checked_call(instance uint32, function uint32, args uint32,
 
 //go:wasmexport gd_on_instance_dynamic_call
 func web_on_instance_dynamic_call(instance uint32, function uint32, count int64, args uint32, result uint32, err uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if byID(function) {
 		v, e := ids.DynamicCall(uintptr(instance), uintptr(function), webVariants(args, count))
 		webResult(result, v, err, e)
@@ -266,7 +277,7 @@ func web_on_instance_dynamic_call(instance uint32, function uint32, count int64,
 
 //go:wasmexport gd_on_association_created
 func web_on_association_created(object uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension == nil {
 		return 0
 	}
@@ -279,7 +290,7 @@ func web_on_association_created(object uint32) uint32 {
 
 //go:wasmexport gd_on_association_removed
 func web_on_association_removed(object uint32, association uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if association == 0 {
 		return
 	}
@@ -289,7 +300,7 @@ func web_on_association_removed(object uint32, association uint32) {
 
 //go:wasmexport gd_on_association_reference
 func web_on_association_reference(association uint32, reference uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if association == 0 {
 		return 1
 	}
@@ -300,20 +311,20 @@ func web_on_association_reference(association uint32, reference uint32) uint32 {
 
 //go:wasmexport gd_on_callable_call
 func web_on_callable_call(id uint32, count int64, args uint32, result uint32, err uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	v, e := callables.Get(id).Call(webVariants(args, count))
 	webResult(result, v, err, e)
 }
 
 //go:wasmexport gd_on_callable_is_valid
 func web_on_callable_is_valid(id uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return webBool(callables.Get(id).IsValid())
 }
 
 //go:wasmexport gd_on_callable_free
 func web_on_callable_free(id uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if freed, ok := callables.Get(id).(interface{ Free() }); ok {
 		freed.Free()
 	}
@@ -322,31 +333,31 @@ func web_on_callable_free(id uint32) {
 
 //go:wasmexport gd_on_callable_hash
 func web_on_callable_hash(id uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return callables.Get(id).Hash()
 }
 
 //go:wasmexport gd_on_callable_equal
 func web_on_callable_equal(a, b uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return webBool(callables.Get(a).Compare(callables.Get(b)) == 0)
 }
 
 //go:wasmexport gd_on_callable_less_than
 func web_on_callable_less_than(a, b uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return webBool(callables.Get(a).Compare(callables.Get(b)) < 0)
 }
 
 //go:wasmexport gd_on_callable_to_string
 func web_on_callable_to_string(id uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return callables.Get(id).UnsafeString().raw
 }
 
 //go:wasmexport gd_on_callable_argument_count
 func web_on_callable_argument_count(id uint32) int64 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	return int64(callables.Get(id).ArgumentCount())
 }
 
@@ -359,7 +370,7 @@ func webScript(instance uint32) ExtensionScript {
 
 //go:wasmexport gd_on_script_is_category
 func web_on_script_is_category(instance uint32, info uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	if impl == nil {
 		return 0
@@ -374,7 +385,7 @@ func web_on_script_is_category(instance uint32, info uint32) uint32 {
 
 //go:wasmexport gd_on_script_get_owner
 func web_on_script_get_owner(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if impl := webScript(instance); impl != nil {
 		return impl.Owner().raw
 	}
@@ -383,7 +394,7 @@ func web_on_script_get_owner(instance uint32) uint32 {
 
 //go:wasmexport gd_on_script_get_property_state
 func web_on_script_get_property_state(instance uint32, add uint32, userdata uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	if impl == nil {
 		return
@@ -396,7 +407,7 @@ func web_on_script_get_property_state(instance uint32, add uint32, userdata uint
 
 //go:wasmexport gd_on_script_get_property_type
 func web_on_script_get_property_type(instance uint32, property uint32, valid uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	if impl == nil {
 		MutablePointerTo[byte](valid).Set(0)
@@ -409,14 +420,14 @@ func web_on_script_get_property_type(instance uint32, property uint32, valid uin
 
 //go:wasmexport gd_on_script_set_fallback
 func web_on_script_set_fallback(instance uint32, property uint32, v0, v1, v2 uint64) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	return webBool(impl != nil && impl.SetFallback(webName(property), Variant{v0, v1, v2}))
 }
 
 //go:wasmexport gd_on_script_get_fallback
 func web_on_script_get_fallback(instance uint32, property uint32, result uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	if impl == nil {
 		return 0
@@ -427,7 +438,7 @@ func web_on_script_get_fallback(instance uint32, property uint32, result uint32)
 
 //go:wasmexport gd_on_script_get_method_list
 func web_on_script_get_method_list(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if impl := webScript(instance); impl != nil {
 		return impl.MethodList().raw
 	}
@@ -436,21 +447,21 @@ func web_on_script_get_method_list(instance uint32) uint32 {
 
 //go:wasmexport gd_on_script_reference
 func web_on_script_reference(instance uint32, increment uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	return webBool(impl == nil || impl.ReferenceCount(increment != 0))
 }
 
 //go:wasmexport gd_on_script_has_method
 func web_on_script_has_method(instance uint32, method uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	return webBool(impl != nil && impl.HasMethod(webName(method)))
 }
 
 //go:wasmexport gd_on_script_method_argument_count
 func web_on_script_method_argument_count(instance uint32, method uint32) int64 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if impl := webScript(instance); impl != nil {
 		return int64(impl.MethodArgumentCount(webName(method)))
 	}
@@ -459,7 +470,7 @@ func web_on_script_method_argument_count(instance uint32, method uint32) int64 {
 
 //go:wasmexport gd_on_script_call
 func web_on_script_call(instance uint32, method uint32, count int64, args uint32, result uint32, err uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	if impl == nil {
 		webResult(result, Nil(), err, ErrInstanceIsNull())
@@ -471,7 +482,7 @@ func web_on_script_call(instance uint32, method uint32, count int64, args uint32
 
 //go:wasmexport gd_on_script_get
 func web_on_script_get(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if impl := webScript(instance); impl != nil {
 		return impl.Script().raw
 	}
@@ -480,14 +491,14 @@ func web_on_script_get(instance uint32) uint32 {
 
 //go:wasmexport gd_on_script_is_placeholder
 func web_on_script_is_placeholder(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
 	return webBool(impl != nil && impl.IsPlaceholder())
 }
 
 //go:wasmexport gd_on_script_get_language
 func web_on_script_get_language(instance uint32) uint32 {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if impl := webScript(instance); impl != nil {
 		return impl.Language().raw
 	}
@@ -498,7 +509,7 @@ func web_on_script_get_language(instance uint32) uint32 {
 
 //go:wasmexport gd_on_editor_classes_used
 func web_on_editor_classes_used(classes uint32) {
-	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	defer leave(threadcheck.EnterFrame())
 	if extension == nil {
 		return
 	}

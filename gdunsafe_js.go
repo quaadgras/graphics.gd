@@ -16,6 +16,7 @@ package gdunsafe
 import (
 	"unsafe"
 
+	"graphics.gd/internal/callerpc"
 	"graphics.gd/internal/ring"
 )
 
@@ -172,14 +173,10 @@ const (
 	sizeWord    = unsafe.Sizeof(word(0))
 )
 
-// The calls of methods that return nothing are held back and made together
-// (see graphics.gd/internal/ring), in the order they were made in.
-
-func init() {
-	ring.Call = func(object, method uintptr, result unsafe.Pointer, shape uint64, args unsafe.Pointer) {
-		gd_method_call(word(method), word(object), Shape(shape), args, result)
-	}
-}
+// The calls of methods that return nothing are held back in a ring (see
+// graphics.gd/internal/ring) and made together, in the order they were made
+// in: before the next call with a result, and when a callback returns to
+// the engine (see gdunsafe_js_callbacks.go).
 
 // ShapedCall calls a method with the arguments at args, packed as shape
 // says, and returns its result, which the caller knows to be a T: see the
@@ -472,6 +469,9 @@ func gd_variant_hash(v Variant, recursion_count int64) int64 {
 func web_variant_call(v0, v1, v2 uint64, method uint32, arg_count int64, args uint32, result uint32, err uint32)
 
 func gd_variant_call(v Variant, method word, args []Variant, result *Variant, err *Error) {
+	if ring.Main.Pending() {
+		ring.Main.Flush() // what is called can see what the buffered calls do
+	}
 	m := mark()
 	a, n := inVariants(args)
 	r := out(unsafe.Pointer(result), sizeVariant)
@@ -676,6 +676,9 @@ func gd_type_constant(vtype uint32, constant word, result *Variant) {
 // variantsCall makes a call that takes variant arguments and writes a
 // variant result and an error.
 func variantsCall(args []Variant, result *Variant, err *Error, call func(n int64, a, r, e uint32)) {
+	if ring.Main.Pending() {
+		ring.Main.Flush() // what is called can see what the buffered calls do
+	}
 	m := mark()
 	a, n := inVariants(args)
 	r := out(unsafe.Pointer(result), sizeVariant)
@@ -1026,6 +1029,9 @@ func gd_object_singleton(name word) word { return web_object_singleton(name) }
 func web_method_call(method uint32, object uint32, shape uint64, args uint32, result uint32)
 
 func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
+	if ring.Main.Pending() {
+		ring.Main.Flush()
+	}
 	m := mark()
 	a := in(args, sizeAfter(shape, 1))
 	size := uintptr(shape.Size())
@@ -1035,15 +1041,22 @@ func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, 
 	release(m)
 }
 
-// gd_method_send makes a call that has no result. The engine is reached by
-// a call of its own either way here.
+// gd_method_send makes a call that has no result, which is buffered in the
+// ring. The call is recorded against whoever called the function this one
+// was inlined into.
 func gd_method_send(method word, object word, shape Shape, args unsafe.Pointer) {
-	gd_method_call(method, object, shape, args, nil)
+	ring.Main.Buffer(uintptr(object), uintptr(method), uint64(shape), args, callerpc.Callerpc())
 }
 
-// gd_method_call_now makes a call at once, which every call here is.
+// gd_method_call_now makes a call at once, whatever calls are buffered.
 func gd_method_call_now(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
-	gd_method_call(method, object, shape, args, result)
+	m := mark()
+	a := in(args, sizeAfter(shape, 1))
+	size := uintptr(shape.Size())
+	r := out(result, size)
+	web_method_call(method, object, uint64(shape), a, r)
+	back(result, r, size)
+	release(m)
 }
 
 //go:wasmimport gd gd_object_call
