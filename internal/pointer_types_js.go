@@ -23,5 +23,5 @@ func UnsafeGet[T any](frame gdunsafe.Pointer, index int) (value T) {
 }
 
 func UnsafeSet[T any](addr gdunsafe.Pointer, value T) {
-	gdunsafe.MutablePointer(addr).Write(unsafe.Pointer(&value), unsafe.Sizeof(value))
+	gdunsafe.MutablePointer(addr).Write(unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof(value)))
 }

@@ -89,8 +89,8 @@ func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) {
 	copy(unsafe.Slice((*byte)(dst), size), unsafe.Slice((*byte)(addr(ptr)), size))
 }
 
-// Write copies size bytes from src to the engine's memory.
-func (ptr MutablePointer) Write(src unsafe.Pointer, size uintptr) {
+// write copies size bytes from src to the engine's memory.
+func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) {
 	copy(unsafe.Slice((*byte)(addr(Pointer(ptr))), size), unsafe.Slice((*byte)(src), size))
 }
 

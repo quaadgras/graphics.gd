@@ -136,6 +136,15 @@ type Pointer word
 // MutablePointer is an address in the engine's memory, for writing.
 type MutablePointer word
 
+// Write copies p to the engine's memory at the address, as an [io.Writer]:
+// it writes all of p, and each Write starts at the same address.
+func (ptr MutablePointer) Write(p []byte) (int, error) {
+	if len(p) > 0 {
+		ptr.write(unsafe.Pointer(unsafe.SliceData(p)), uintptr(len(p)))
+	}
+	return len(p), nil
+}
+
 // PointerTo is a [Pointer] to a T in the engine's memory.
 type PointerTo[T Addressable] Pointer
 
@@ -1906,7 +1915,7 @@ func (list MethodList) push(name StringName, function word, flags MethodFlags, r
 	if len(values) > 0 {
 		size := unsafe.Sizeof(Variant{}) * uintptr(len(values))
 		memory = Alloc(size)
-		memory.Write(unsafe.Pointer(unsafe.SliceData(values)), size)
+		memory.write(unsafe.Pointer(unsafe.SliceData(values)), size)
 		kept, _ := defaults.Lookup(list.raw)
 		defaults.Insert(list.raw, append(kept, memory))
 	}

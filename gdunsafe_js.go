@@ -94,8 +94,8 @@ func copyOut(dst unsafe.Pointer, src uint32, size uintptr) {
 // Read copies size bytes from the engine's memory to dst.
 func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) { copyOut(dst, uint32(ptr), size) }
 
-// Write copies size bytes from src to the engine's memory.
-func (ptr MutablePointer) Write(src unsafe.Pointer, size uintptr) { copyIn(uint32(ptr), src, size) }
+// write copies size bytes from src to the engine's memory.
+func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) { copyIn(uint32(ptr), src, size) }
 
 // Get returns the T that ptr points to.
 func (ptr PointerTo[T]) Get() (v T) {
@@ -105,7 +105,7 @@ func (ptr PointerTo[T]) Get() (v T) {
 
 // Set stores v where ptr points.
 func (ptr MutablePointerTo[T]) Set(v T) {
-	MutablePointer(ptr).Write(unsafe.Pointer(&v), unsafe.Sizeof(v))
+	MutablePointer(ptr).write(unsafe.Pointer(&v), unsafe.Sizeof(v))
 }
 
 // The scratch area: a stack in the engine's memory that each call stages

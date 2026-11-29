@@ -63,8 +63,8 @@ func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) {
 	}
 }
 
-// Write copies size bytes from src to the engine's memory.
-func (ptr MutablePointer) Write(src unsafe.Pointer, size uintptr) {
+// write copies size bytes from src to the engine's memory.
+func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) {
 	at, done := uint64(ptr), uintptr(0)
 	for ; size-done >= 8; done += 8 {
 		wire_memory_store_u64(at+uint64(done), *(*uint64)(unsafe.Add(src, done)))
@@ -82,7 +82,7 @@ func (ptr PointerTo[T]) Get() (v T) {
 
 // Set stores v where ptr points.
 func (ptr MutablePointerTo[T]) Set(v T) {
-	MutablePointer(ptr).Write(unsafe.Pointer(&v), unsafe.Sizeof(v))
+	MutablePointer(ptr).write(unsafe.Pointer(&v), unsafe.Sizeof(v))
 }
 
 // The calls of methods that return nothing are held back and made together

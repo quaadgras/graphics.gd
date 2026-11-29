@@ -23,7 +23,7 @@ func Set[T gdunsafe.Addressable](frame gdunsafe.Pointer, value T) {
 	if frame == 0 {
 		panic("nil pointer dereference")
 	}
-	gdunsafe.MutablePointer(frame).Write(unsafe.Pointer(&value), unsafe.Sizeof(value))
+	gdunsafe.MutablePointerTo[T](frame).Set(value)
 }
 
 func IntoSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, len int) []T {
@@ -45,7 +45,7 @@ func LoadSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, slice []T) {
 	if ptr == 0 {
 		panic("nil pointer dereference")
 	}
-	gdunsafe.MutablePointer(ptr).Write(unsafe.Pointer(&slice[0]), uintptr(len(slice))*unsafe.Sizeof(slice[0]))
+	gdunsafe.MutablePointer(ptr).Write(unsafe.Slice((*byte)(unsafe.Pointer(&slice[0])), uintptr(len(slice))*unsafe.Sizeof(slice[0])))
 }
 
 func (ptr *Pointer[T]) UnsafePointer() (unsafe.Pointer, bool) {

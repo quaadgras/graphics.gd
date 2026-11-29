@@ -3,6 +3,7 @@
 package gd_test
 
 import (
+	"io"
 	"testing"
 	"unicode/utf16"
 	"unsafe"
@@ -62,7 +63,10 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("after Clear: %v", got)
 		}
 		want := [16]byte{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
-		ptr.Write(unsafe.Pointer(&want), 16)
+		var w io.Writer = ptr
+		if n, err := w.Write(want[:]); n != len(want) || err != nil {
+			t.Fatalf("Write: %d, %v", n, err)
+		}
 		ptr = ptr.Resize(64)
 		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&got), 16)
 		if got != want {
