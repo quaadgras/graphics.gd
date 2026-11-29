@@ -63,7 +63,10 @@ func TestUnsafe(t *testing.T) {
 		if v.Type() != variant.TypeInt || v.To[int64]() != 42 || !v.Bool() {
 			t.Fatal("int round trip")
 		}
-		if got := text(v.UnsafeString()); got != "42" {
+		if got := text(v.EngineString()); got != "42" {
+			t.Fatalf("EngineString: %q", got)
+		}
+		if got := v.String(); got != "42" {
 			t.Fatalf("text %q", got)
 		}
 		sum, ok := gdunsafe.Evaluate(variant.OpAdd, v, gdunsafe.NewVariant(int64(8)))

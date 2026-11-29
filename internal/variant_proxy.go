@@ -264,14 +264,9 @@ func (VariantProxy) Type(raw complex128) VariantPkg.Type {
 	return VariantPkg.Type(pointers.Load[Variant](raw).Type())
 }
 func (VariantProxy) String(raw complex128) string {
-	// Untracked temporary conversion String, freed explicitly — a tracked
-	// temp here races the main-thread Cycle when called off-thread (same
-	// rationale as StringName.String).
-	tmp := pointers.Raw[String](pointers.Get(pointers.Load[Variant](raw)).UnsafeString())
-	out := tmp.String()
-	ptr := pointers.Get(tmp)
-	free(ptr)
-	return out
+	// the text is freed at once, untracked: a tracked temporary here races
+	// the main thread's Cycle when called off it (as in StringName.String).
+	return pointers.Get(pointers.Load[Variant](raw)).String()
 }
 
 func (VariantProxy) KeepAlive(val complex128) bool {

@@ -188,7 +188,7 @@ func TestUnsafeMore(t *testing.T) {
 		if a.Type() != variant.TypeInt || !a.Bool() || gdunsafe.NewVariant(int64(0)).Bool() {
 			t.Fatal("type or truth of an integer")
 		}
-		if got := text(a.UnsafeString()); got != "42" {
+		if got := text(a.EngineString()); got != "42" {
 			t.Fatalf("42 as text: %q", got)
 		}
 		if got := integer(a.Copy(false)); got != 42 {

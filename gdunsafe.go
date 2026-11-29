@@ -885,8 +885,16 @@ func (v Variant) ObjectID() ObjectID { return ObjectID(gd_variant_object_id(v)) 
 // Bool reports whether the value counts as true.
 func (v Variant) Bool() bool { return gd_variant_bool(v) }
 
-// UnsafeString returns the value as text, which the caller owns.
-func (v Variant) UnsafeString() String { return String{raw: gd_variant_text(v)} }
+// EngineString returns the value as the engine's text, which the caller
+// owns.
+func (v Variant) EngineString() String { return String{raw: gd_variant_text(v)} }
+
+// String returns the value as text, as the engine writes it.
+func (v Variant) String() string {
+	text := v.EngineString()
+	defer Free(text)
+	return UTF8.EncodeToString(text)
+}
 
 // Hash returns a hash of the value, with recursion the depth already
 // reached in arrays and dictionaries (0).
