@@ -84,8 +84,8 @@ func (ptr PointerTo[T]) Get() T { return *(*T)(addr(Pointer(ptr))) }
 // Set stores v where ptr points.
 func (ptr MutablePointerTo[T]) Set(v T) { *(*T)(addr(Pointer(ptr))) = v }
 
-// Read copies size bytes from the engine's memory to dst.
-func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) {
+// read copies size bytes from the engine's memory to dst.
+func (ptr Pointer) read(dst unsafe.Pointer, size uintptr) {
 	copy(unsafe.Slice((*byte)(dst), size), unsafe.Slice((*byte)(addr(ptr)), size))
 }
 

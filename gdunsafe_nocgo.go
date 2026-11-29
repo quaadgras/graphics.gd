@@ -19,8 +19,8 @@ func Init(impl ExtensionImplementation, getProcAddress, library, initialization 
 	return false
 }
 
-// Read copies size bytes from the engine's memory to dst.
-func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) { noEngine() }
+// read copies size bytes from the engine's memory to dst.
+func (ptr Pointer) read(dst unsafe.Pointer, size uintptr) { noEngine() }
 
 // write copies size bytes from src to the engine's memory.
 func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) { noEngine() }

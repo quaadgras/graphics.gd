@@ -29,8 +29,7 @@ func CopyBufferToGo(ptr gdunsafe.Pointer, buf []byte) {
 	if ptr == 0 {
 		panic("nil pointer dereference")
 	}
-	if len(buf) > 0 {
-		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&buf[0]), uintptr(len(buf)))
-	}
+	r := ptr
+	r.Read(buf)
 	gdunsafe.MutablePointer(ptr).Free()
 }

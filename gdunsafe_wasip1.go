@@ -52,8 +52,8 @@ func wire_memory_store_u8(addr uint64, value uint32)
 //go:wasmimport gd gd_memory_store_u64
 func wire_memory_store_u64(addr uint64, value uint64)
 
-// Read copies size bytes from the engine's memory to dst.
-func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) {
+// read copies size bytes from the engine's memory to dst.
+func (ptr Pointer) read(dst unsafe.Pointer, size uintptr) {
 	at, done := uint64(ptr), uintptr(0)
 	for ; size-done >= 8; done += 8 {
 		*(*uint64)(unsafe.Add(dst, done)) = wire_memory_load_u64(at + uint64(done))
@@ -76,7 +76,7 @@ func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) {
 
 // Get returns the T that ptr points to.
 func (ptr PointerTo[T]) Get() (v T) {
-	Pointer(ptr).Read(unsafe.Pointer(&v), unsafe.Sizeof(v))
+	Pointer(ptr).read(unsafe.Pointer(&v), unsafe.Sizeof(v))
 	return v
 }
 

@@ -58,7 +58,16 @@ func TestUnsafeMore(t *testing.T) {
 		ptr.Clear(16)
 		var zero [16]byte
 		var got [16]byte
-		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&got), 16)
+		r := gdunsafe.Pointer(ptr)
+		var reader io.Reader = &r
+		for _, half := range [][]byte{got[:8], got[8:]} {
+			if n, err := reader.Read(half); n != len(half) || err != nil {
+				t.Fatalf("Read: %d, %v", n, err)
+			}
+		}
+		if r != gdunsafe.Pointer(ptr)+16 {
+			t.Fatalf("Read advanced to %d past the start, want 16", r-gdunsafe.Pointer(ptr))
+		}
 		if got != zero {
 			t.Fatalf("after Clear: %v", got)
 		}
@@ -74,7 +83,8 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("Write advanced to %d past the start, want 16", cursor-ptr)
 		}
 		ptr = ptr.Resize(64)
-		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&got), 16)
+		r = gdunsafe.Pointer(ptr)
+		r.Read(got[:])
 		if got != want {
 			t.Fatalf("after Resize: %v", got)
 		}

@@ -91,15 +91,15 @@ func copyOut(dst unsafe.Pointer, src uint32, size uintptr) {
 	}
 }
 
-// Read copies size bytes from the engine's memory to dst.
-func (ptr Pointer) Read(dst unsafe.Pointer, size uintptr) { copyOut(dst, uint32(ptr), size) }
+// read copies size bytes from the engine's memory to dst.
+func (ptr Pointer) read(dst unsafe.Pointer, size uintptr) { copyOut(dst, uint32(ptr), size) }
 
 // write copies size bytes from src to the engine's memory.
 func (ptr MutablePointer) write(src unsafe.Pointer, size uintptr) { copyIn(uint32(ptr), src, size) }
 
 // Get returns the T that ptr points to.
 func (ptr PointerTo[T]) Get() (v T) {
-	Pointer(ptr).Read(unsafe.Pointer(&v), unsafe.Sizeof(v))
+	Pointer(ptr).read(unsafe.Pointer(&v), unsafe.Sizeof(v))
 	return v
 }
 

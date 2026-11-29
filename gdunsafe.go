@@ -133,6 +133,17 @@ type (
 // pointer: where the engine has its own address space, Go cannot follow it.
 type Pointer word
 
+// Read copies from the engine's memory at the address into p, as an
+// [io.Reader], and advances the address past it, so that the next Read
+// follows on. It fills all of p.
+func (ptr *Pointer) Read(p []byte) (int, error) {
+	if len(p) > 0 {
+		ptr.read(unsafe.Pointer(unsafe.SliceData(p)), uintptr(len(p)))
+		*ptr += Pointer(len(p))
+	}
+	return len(p), nil
+}
+
 // MutablePointer is an address in the engine's memory, for writing.
 type MutablePointer word
 

@@ -25,8 +25,10 @@ type EnginePointer = uint64
 func UnsafeGet[T any](frame gdunsafe.Pointer, index int) (value T) {
 	// frame is a list of native pointers, one per argument.
 	var addr uint64
-	gdunsafe.Pointer(frame+gdunsafe.Pointer(index)*gdunsafe.Pointer(unsafe.Sizeof(addr))).Read(unsafe.Pointer(&addr), unsafe.Sizeof(addr))
-	gdunsafe.Pointer(addr).Read(unsafe.Pointer(&value), unsafe.Sizeof(value))
+	at := gdunsafe.Pointer(frame + gdunsafe.Pointer(index)*gdunsafe.Pointer(unsafe.Sizeof(addr)))
+	at.Read(unsafe.Slice((*byte)(unsafe.Pointer(&addr)), unsafe.Sizeof(addr)))
+	r := gdunsafe.Pointer(addr)
+	r.Read(unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof(value)))
 	return value
 }
 
