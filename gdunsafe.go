@@ -1522,21 +1522,34 @@ func NewMethodList(capacity int) MethodList {
 
 // Push adds a method to the list. result describes what it returns (the
 // zero PropertyList for nothing) and args its arguments, the last of which
-// default to the values given. The list keeps name, result and args
-// without copying them: they must stay valid until the list is freed.
-func (list MethodList) Push(name StringName, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
+// default to the values given. The list keeps result and args without
+// copying them: they must stay valid until the list is freed.
+func (list MethodList) Push(name string, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
 	var handle word
 	if id, ok := idOf(fn); ok {
 		handle = id
 	} else if fn != nil {
 		handle = tagged(functions.New(fn))
 	}
-	list.push(name, handle, flags, result, args, values)
+	sname := UTF8.DecodeName(name)
+	kept, _ := names.Lookup(list.raw)
+	names.Insert(list.raw, append(kept, sname))
+	list.push(sname, handle, flags, result, args, values)
 }
+
+// names has the names of the methods of each list, which the list keeps
+// until it is freed.
+var names threadsafe.Map[word, []StringName]
 
 // Free frees the list.
 func (list MethodList) Free() {
 	gd_method_list_free(list.raw)
+	if kept, ok := names.Lookup(list.raw); ok {
+		for _, name := range kept {
+			Free(name)
+		}
+		names.Remove(list.raw)
+	}
 	if kept, ok := defaults.Lookup(list.raw); ok {
 		for _, memory := range kept {
 			memory.Free()
@@ -1545,16 +1558,17 @@ func (list MethodList) Free() {
 	}
 }
 
-// RegisterClass registers an extension class under a name, which is the
-// Class it returns.
-func RegisterClass(name StringName, class ClassImplementation) Class {
+// RegisterClass registers an extension class under a name, and returns
+// the Class, which keeps a reference to the name.
+func RegisterClass(name string, class ClassImplementation) Class {
+	sname := UTF8.DecodeName(name)
 	id, ok := idOf(class)
 	if !ok {
 		id = tagged(classes.New(class))
 	}
-	gd_class_register(name.raw, StringName(class.Parent()).raw, id,
+	gd_class_register(sname.raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
-	return Class(name)
+	return Class(sname)
 }
 
 // Unregister removes an extension class. Classes that inherit it must be
@@ -1568,49 +1582,68 @@ func (class Class) RegisterMethods(methods MethodList) {
 
 // RegisterVirtual declares a virtual method that scripts and classes
 // inheriting this one may override.
-func (class Class) RegisterVirtual(method StringName, flags MethodFlags, result, args PropertyList) {
-	gd_class_register_virtual(StringName(class).raw, method.raw, uint32(flags), result.raw, args.raw)
+func (class Class) RegisterVirtual(method string, flags MethodFlags, result, args PropertyList) {
+	m := UTF8.DecodeName(method)
+	gd_class_register_virtual(StringName(class).raw, m.raw, uint32(flags), result.raw, args.raw)
+	Free(m)
 }
 
 // RegisterConstant registers an integer constant, which belongs to the
 // named enum unless enum is empty. bitfield marks the enum as a set of
 // flags.
-func (class Class) RegisterConstant(enum, name StringName, value int64, bitfield bool) {
-	gd_class_register_constant(StringName(class).raw, enum.raw, name.raw, value, bitfield)
+func (class Class) RegisterConstant(enum, name string, value int64, bitfield bool) {
+	e, n := UTF8.DecodeName(enum), UTF8.DecodeName(name)
+	gd_class_register_constant(StringName(class).raw, e.raw, n.raw, value, bitfield)
+	Free(e)
+	Free(n)
 }
 
 // RegisterProperty registers a property. setter and getter name
 // registered methods (empty for none).
-func (class Class) RegisterProperty(property Property, setter, getter StringName) {
+func (class Class) RegisterProperty(property Property, setter, getter string) {
 	list := NewPropertyList(1)
 	list.Push(property)
-	gd_class_register_property(StringName(class).raw, list.raw, setter.raw, getter.raw)
+	s, g := UTF8.DecodeName(setter), UTF8.DecodeName(getter)
+	gd_class_register_property(StringName(class).raw, list.raw, s.raw, g.raw)
+	Free(s)
+	Free(g)
 	list.Free()
 }
 
 // RegisterPropertyIndexed is RegisterProperty for a setter and getter
 // shared by several properties, which take index as their first argument.
-func (class Class) RegisterPropertyIndexed(property Property, setter, getter StringName, index int) {
+func (class Class) RegisterPropertyIndexed(property Property, setter, getter string, index int) {
 	list := NewPropertyList(1)
 	list.Push(property)
-	gd_class_register_property_indexed(StringName(class).raw, list.raw, setter.raw, getter.raw, int64(index))
+	s, g := UTF8.DecodeName(setter), UTF8.DecodeName(getter)
+	gd_class_register_property_indexed(StringName(class).raw, list.raw, s.raw, g.raw, int64(index))
+	Free(s)
+	Free(g)
 	list.Free()
 }
 
 // RegisterPropertyGroup starts a group in the inspector. The properties
 // registered after it whose names begin with prefix are in it.
-func (class Class) RegisterPropertyGroup(group, prefix String) {
-	gd_class_register_property_group(StringName(class).raw, group.raw, prefix.raw)
+func (class Class) RegisterPropertyGroup(group, prefix string) {
+	g, p := UTF8.DecodeString(group), UTF8.DecodeString(prefix)
+	gd_class_register_property_group(StringName(class).raw, g.raw, p.raw)
+	Free(g)
+	Free(p)
 }
 
 // RegisterPropertySubgroup starts a subgroup of the current group.
-func (class Class) RegisterPropertySubgroup(subgroup, prefix String) {
-	gd_class_register_property_subgroup(StringName(class).raw, subgroup.raw, prefix.raw)
+func (class Class) RegisterPropertySubgroup(subgroup, prefix string) {
+	g, p := UTF8.DecodeString(subgroup), UTF8.DecodeString(prefix)
+	gd_class_register_property_subgroup(StringName(class).raw, g.raw, p.raw)
+	Free(g)
+	Free(p)
 }
 
 // RegisterSignal registers a signal with one argument per entry of args.
-func (class Class) RegisterSignal(signal StringName, args PropertyList) {
-	gd_class_register_signal(StringName(class).raw, signal.raw, args.raw)
+func (class Class) RegisterSignal(signal string, args PropertyList) {
+	s := UTF8.DecodeName(signal)
+	gd_class_register_signal(StringName(class).raw, s.raw, args.raw)
+	Free(s)
 }
 
 // SetInstance makes the object an instance of an extension class: the

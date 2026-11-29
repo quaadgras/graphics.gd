@@ -268,7 +268,7 @@ func Register[T Class](exports ...any) {
 		if icon, ok := tags.Lookup("icon"); ok {
 			iconString = gd.NewString(icon)
 		}
-		gdunsafe.RegisterClass(gdcast.StringName(pointers.Get(className)), classByID{
+		gdunsafe.RegisterClass(className.String(), classByID{
 			id:     uintptr(classes.New(impl)) << 1,
 			parent: gdcast.Class(pointers.Get(superName)),
 			icon:   gdcast.String(pointers.Get(iconString)),
@@ -293,7 +293,7 @@ func Register[T Class](exports ...any) {
 				maps.Copy(documentation, export)
 			case map[string]int:
 				for name, value := range export {
-					gdcast.Class(pointers.Get(className)).RegisterConstant(gdcast.StringName(pointers.Get(gd.NewStringName(""))), gdcast.StringName(pointers.Get(gd.NewStringName(name))), int64(value), false)
+					gdcast.Class(pointers.Get(className)).RegisterConstant("", name, int64(value), false)
 				}
 			case map[string]any:
 				for name, fn := range export {
@@ -573,7 +573,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			if !exists {
 				class.Members = append(class.Members, *member)
 			}
-			gdcast.Class(pointers.Get(className)).RegisterProperty(ptype.Info(), gdcast.StringName(pointers.Get(gd.NewStringName(""))), gdcast.StringName(pointers.Get(gd.NewStringName(""))))
+			gdcast.Class(pointers.Get(className)).RegisterProperty(ptype.Info(), "", "")
 		}
 		ptype.Free()
 	}
@@ -581,7 +581,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 		registerField(field)
 	}
 	for groupName, fields := range groupedFields {
-		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(gdcast.String(pointers.Get(gd.NewString(groupName))), gdcast.String(pointers.Get(gd.NewString(""))))
+		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(groupName, "")
 		for _, field := range fields {
 			registerField(field)
 		}

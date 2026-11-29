@@ -507,18 +507,18 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("ClassMembers", func(t *testing.T) {
-		name := gdunsafe.RegisterClass(intern("GdunsafeMembersTest"), &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
+		name := gdunsafe.RegisterClass("GdunsafeMembersTest", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
 		defer name.Unregister()
 		// The engine takes a class's members on its main thread, which the
 		// tests are not on.
 		ring.Threads.Run(func() {
-			name.RegisterConstant(intern(""), intern("ANSWER"), 42, false)
+			name.RegisterConstant("", "ANSWER", 42, false)
 			arguments := gdunsafe.NewPropertyList(1)
 			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.DecodeString("")})
 			if info := arguments.Info(); info.Type != variant.TypeInt || info.Name != intern("amount") {
 				t.Errorf("the property that was pushed reads back as %v", info)
 			}
-			name.RegisterSignal(intern("changed_by"), arguments)
+			name.RegisterSignal("changed_by", arguments)
 			arguments.Free()
 
 		})
