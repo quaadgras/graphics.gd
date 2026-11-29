@@ -638,10 +638,12 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gde
 		runtime.KeepAlive(args)
 		return gdextension.Variant(result), gdcast.ErrorWord(err).Err()
 	}
-	// FIXME is this ok?
+	// the call goes through a variant of the object, which is freed as soon
+	// as the call returns: it holds a reference to a RefCounted object, which
+	// a frame temporary would keep for a frame or two after the call.
 	vo := NewVariant(o)
 	result, err := gdunsafe.Variant(pointers.Get(vo)).Call(gdcast.StringName(name), gdcast.Variants(converted)...)
-	runtime.KeepAlive(vo)
+	vo.Free()
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(args)

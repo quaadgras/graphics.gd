@@ -334,9 +334,8 @@ const nurseryAge = time.Second
 // true: the [Cycle] scan skips expiry and condemnation of entries younger
 // than [nurseryAge]. A single wait-free atomic store per off-main birth —
 // no lists, no locks, no per-frame sweep (the scan already walks the whole
-// table). A slot reused by a main-thread allocation keeps its stale
-// timestamp; the only consequence is that such a temporary is freed up to
-// nurseryAge late, so the main allocation path does not pay for a clear.
+// table). A slot reused by a main-thread allocation has its timestamp
+// cleared (see [nurseryClear]).
 var born [shapesMax]atomicSlice[[pageSize]atomic.Int64]
 
 // work flags each page of [tables] that holds an entry [Cycle] has yet to
@@ -357,6 +356,27 @@ func needsCycle(shape int, slot uint64) {
 // visible but unprotected.
 func nurseryKeep(shape int, slot uint64, now int64) {
 	born[shape].Index(slot / pageSize)[slot%pageSize].Store(now)
+}
+
+// nurseryClear takes the birth time off a slot that a main-thread
+// allocation is reusing, so that the slot's new tenant is not kept in the
+// nursery as if it were the off-main one before it. Called, like
+// [nurseryKeep], while the slot is still revisionLocked. A slot that was
+// last stamped up to [nurseryAge] ago otherwise kept every main-thread
+// temporary made in it for the rest of that time, and whatever it holds a
+// reference to (Object.Call's variant of a RefCounted object, say): a
+// goroutine that frees its values hands their freshly stamped slots straight
+// to the main thread's next allocations. The page's timestamps are only
+// loaded where an off-main allocation ever reached the page, and written
+// only when there is a stamp to clear.
+func nurseryClear(shape int, slot uint64) {
+	births := born[shape].Peek(slot / pageSize)
+	if births == nil {
+		return
+	}
+	if birth := &births[slot%pageSize]; birth.Load() != 0 {
+		birth.Store(0)
+	}
 }
 
 // Peek returns the element at i, or nil if the slice has not grown that far
@@ -407,6 +427,8 @@ func malloc[T Generic[T, P], P Size](ptr P, free func(T)) T {
 				// is still revisionLocked here, which the Cycle scan skips,
 				// so the newborn is never visible unprotected.
 				nurseryKeep(len(ptr), idx, time.Now().UnixNano())
+			} else {
+				nurseryClear(len(ptr), idx)
 			}
 			arr[addr+offsetRevision].Store(uint64(rev))
 			needsCycle(len(ptr), idx)
