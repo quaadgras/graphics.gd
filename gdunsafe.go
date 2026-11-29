@@ -42,51 +42,57 @@ import (
 	"graphics.gd/variant/Vector4i"
 )
 
+// distinct keeps each handle a type of its own, so that none converts to
+// another, without changing its layout from that of the word it holds,
+// which is the engine's (a pointer here would align a handle to eight bytes
+// on the web, where the engine's are four).
+type distinct[T any] struct{}
+
 type (
 	// String is a reference to a copy-on-write UTF-32 string.
 	String struct {
-		_   [0]*String
+		_   [0]distinct[String]
 		raw word
 	}
 	// StringName is a reference to an interned string.
 	StringName struct {
-		_   [0]*StringName
+		_   [0]distinct[StringName]
 		raw word
 	}
 	// NodePath is a reference to a parsed path to a node.
 	NodePath struct {
-		_   [0]*NodePath
+		_   [0]distinct[NodePath]
 		raw word
 	}
 	// Array is a reference to a shared array of variants.
 	Array struct {
-		_   [0]*Array
+		_   [0]distinct[Array]
 		raw word
 	}
 	// Dictionary is a reference to a shared map of variants to variants.
 	Dictionary struct {
-		_   [0]*Dictionary
+		_   [0]distinct[Dictionary]
 		raw word
 	}
 	// Callable is a reference to something that can be called.
 	Callable struct {
-		_   [0]*Callable
+		_   [0]distinct[Callable]
 		raw [2]uint64
 	}
 	// Signal identifies a signal of an object.
 	Signal struct {
-		_   [0]*Signal
+		_   [0]distinct[Signal]
 		raw [2]uint64
 	}
 	// Object points to an instance of an engine class. The zero Object is
 	// null. Nothing here counts references to it.
 	Object struct {
-		_   [0]*Object
+		_   [0]distinct[Object]
 		raw word
 	}
 	// PackedArray is a reference to a copy-on-write array of T.
 	PackedArray[T Packable] struct {
-		_   [0]*T
+		_   [0]distinct[T]
 		raw packed
 	}
 
@@ -94,27 +100,27 @@ type (
 	Class StringName
 	// ClassTag identifies an engine class, for [Object.Cast].
 	ClassTag struct {
-		_   [0]*ClassTag
+		_   [0]distinct[ClassTag]
 		raw word
 	}
 	// Method is a method of an engine class, found with [Class.Method].
 	Method struct {
-		_   [0]*Method
+		_   [0]distinct[Method]
 		raw word
 	}
 	// ScriptInstance is the engine's handle on a script instance.
 	ScriptInstance struct {
-		_   [0]*ScriptInstance
+		_   [0]distinct[ScriptInstance]
 		raw word
 	}
 	// PropertyList is a list of property descriptions under construction.
 	PropertyList struct {
-		_   [0]*PropertyList
+		_   [0]distinct[PropertyList]
 		raw word
 	}
 	// MethodList is a list of method descriptions under construction.
 	MethodList struct {
-		_   [0]*MethodList
+		_   [0]distinct[MethodList]
 		raw word
 	}
 
