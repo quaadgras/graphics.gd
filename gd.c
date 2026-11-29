@@ -823,7 +823,9 @@ GD_API GD_PURE GD_OWNED gd_string gd_type_name(gd_type type) {
     return name;
 }
 GD_API GD_PURE gd_type gd_type_find(gd_string name) {
-    return (gd_type)gde_variant_get_type_by_name((GDExtensionConstStringPtr)&name);
+    // The engine answers VARIANT_MAX for a name that is no type's.
+    GDExtensionVariantType type = gde_variant_get_type_by_name((GDExtensionConstStringPtr)&name);
+    return type >= GDEXTENSION_VARIANT_TYPE_VARIANT_MAX ? GD_TYPE_NIL : (gd_type)type;
 }
 GD_API GD_PURE bool gd_type_convertible(gd_type from, gd_type to, bool strict) {
     if (strict) return gde_variant_can_convert_strict((GDExtensionVariantType)from, (GDExtensionVariantType)to);

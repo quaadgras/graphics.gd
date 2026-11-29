@@ -339,10 +339,17 @@ func TestUnsafeMore(t *testing.T) {
 		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("name of Vector2: %q", got)
 		}
-		vector2 := gdunsafe.UTF8.String("Vector2")
-		defer gdunsafe.Free(vector2)
-		if got := gdunsafe.TypeByName(vector2).Variant(); got != variant.TypeVector2 {
+		if got := gdunsafe.TypeByName("Vector2").Variant(); got != variant.TypeVector2 {
 			t.Fatalf("Vector2 by name: %v", got)
+		}
+		if got := gdunsafe.TypeByName("Vector9").Variant(); got != variant.TypeNil {
+			t.Fatalf("a type that does not exist, by name: %v", got)
+		}
+		if got := gdunsafe.ClassByName("Node"); got != gdunsafe.Class(intern("Node")) {
+			t.Fatal("Node by name is not Node")
+		}
+		if got := gdunsafe.ClassByName("NoSuchClassAnywhere"); got != (gdunsafe.Class{}) {
+			t.Fatal("a class that does not exist was found by name")
 		}
 		if !gdunsafe.TypeFrom(variant.TypeInt).ConvertibleTo(gdunsafe.TypeFrom(variant.TypeFloat), false) {
 			t.Fatal("an integer does not convert to a float")

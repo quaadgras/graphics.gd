@@ -97,11 +97,9 @@ func TestUnsafe(t *testing.T) {
 		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("TypeName %q", got)
 		}
-		name := gdunsafe.UTF8.String("Vector2")
-		if gdunsafe.TypeByName(name).Variant() != variant.TypeVector2 {
-			t.Fatal("TypeFind")
+		if gdunsafe.TypeByName("Vector2").Variant() != variant.TypeVector2 {
+			t.Fatal("TypeByName")
 		}
-		gdunsafe.Free(name)
 		one := gdunsafe.TypeFrom(variant.TypeVector2).Constant(intern("ONE"))
 		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)

@@ -999,7 +999,22 @@ func TypeFor[T Any]() Type { return Type{vtype: variantTypeOf[T]()} }
 
 // TypeByName returns the variant type of that name, such as "Vector2":
 // nil's if there is none.
-func TypeByName(name String) Type { return Type{vtype: variant.Type(gd_type_find(name.raw))} }
+func TypeByName(name string) Type {
+	text := UTF8.String(name)
+	defer Free(text)
+	return Type{vtype: variant.Type(gd_type_find(text.raw))}
+}
+
+// ClassByName returns the class of that name, such as "Node", the zero
+// Class if the engine has none (yet: an extension's own classes are there
+// once they are registered).
+func ClassByName(name string) Class {
+	class := Class(UTF8.Intern(name))
+	if class.Tag() == (ClassTag{}) {
+		return Class{}
+	}
+	return class
+}
 
 // Type returns the type of the objects of the class.
 func (class Class) Type() Type { return Type{vtype: variant.TypeObject, class: class} }
