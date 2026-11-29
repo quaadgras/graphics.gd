@@ -1730,8 +1730,9 @@ func setExtension(impl Extension) {
 	ids, _ = impl.(extensionByID)
 }
 
-// CurrentExtension returns what [Init] was given.
-func CurrentExtension() Extension { return extension }
+// currentExtension returns what [Init] was given. graphics.gd/internal
+// links to it.
+func currentExtension() Extension { return extension }
 
 // byID reports whether id is one of the extension's own.
 func byID(id word) bool { return id&1 == 0 && ids != nil }

@@ -29,7 +29,7 @@ func init() {
 		var guest virtualCaller // the extension, which is set after this runs
 		forward := func(instance, userdata, result, args uintptr) {
 			if guest == nil {
-				guest, _ = gdunsafe.CurrentExtension().(virtualCaller)
+				guest, _ = gd.CurrentExtension().(virtualCaller)
 			}
 			guest.VirtualCall(instance, userdata,
 				gdunsafe.PointerTo[gdunsafe.Pointer](args), gdunsafe.MutablePointer(result))
