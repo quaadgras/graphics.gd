@@ -10,7 +10,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -69,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -154,14 +153,14 @@ type class [1]gdclass.GLTFSkeleton
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFSkeleton(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFSkeleton(obj[0])
 		return true
 	}
@@ -177,15 +176,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFSkeleton(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFSkeleton{gdclass.NewGLTFSkeleton(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.GLTFSkeleton{gdclass.NewGLTFSkeleton(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -232,73 +231,73 @@ func (self Instance) SetGodotBoneNode(value map[int]int) Instance { //gd:GLTFSke
 
 func (self class) GetJoints() Packed.Array[int32] { //gd:GLTFSkeleton.get_joints
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_joints, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_joints, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetJoints(joints Packed.Array[int32]) { //gd:GLTFSkeleton.set_joints
 	r_args := struct{ joints gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](joints))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_joints, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joints, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(joints)
 }
 func (self class) GetRoots() Packed.Array[int32] { //gd:GLTFSkeleton.get_roots
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_roots, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_roots, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetRoots(roots Packed.Array[int32]) { //gd:GLTFSkeleton.set_roots
 	r_args := struct{ roots gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](roots))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_roots, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_roots, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(roots)
 }
 func (self class) GetGodotSkeleton() [1]gdclass.Skeleton3D { //gd:GLTFSkeleton.get_godot_skeleton
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_godot_skeleton, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_skeleton, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Skeleton3D{gdclass.NewSkeleton3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetUniqueNames() Array.Contains[String.Readable] { //gd:GLTFSkeleton.get_unique_names
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_unique_names, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_unique_names, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Readable](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetUniqueNames(unique_names Array.Contains[String.Readable]) { //gd:GLTFSkeleton.set_unique_names
 	r_args := struct{ unique_names gdunsafe.Array }{pointers.Get(gd.InternalArray(unique_names))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_unique_names, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unique_names, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(unique_names)
 }
 func (self class) GetGodotBoneNode() Dictionary.Any { //gd:GLTFSkeleton.get_godot_bone_node
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_godot_bone_node, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_godot_bone_node, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetGodotBoneNode(godot_bone_node Dictionary.Any) { //gd:GLTFSkeleton.set_godot_bone_node
 	r_args := struct{ godot_bone_node gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(godot_bone_node))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_godot_bone_node, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_godot_bone_node, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(godot_bone_node)
 }
 func (self class) GetBoneAttachmentCount() int64 { //gd:GLTFSkeleton.get_bone_attachment_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_bone_attachment_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_bone_attachment_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBoneAttachment(idx int64) [1]gdclass.BoneAttachment3D { //gd:GLTFSkeleton.get_bone_attachment
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_bone_attachment, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_bone_attachment, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.BoneAttachment3D{gdclass.NewBoneAttachment3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

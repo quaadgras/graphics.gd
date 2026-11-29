@@ -28,7 +28,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -89,7 +88,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -323,14 +322,14 @@ type class [1]gdclass.RayCast2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRayCast2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRayCast2D(obj[0])
 		return true
 	}
@@ -346,15 +345,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRayCast2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RayCast2D{gdclass.NewRayCast2D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.RayCast2D{gdclass.NewRayCast2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -464,110 +463,110 @@ func (self Instance) SetCollideWithBodies(value bool) Instance { //gd:RayCast2D.
 
 func (self class) SetEnabled(enabled bool) { //gd:RayCast2D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:RayCast2D.is_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetPosition(local_point Vector2.XY) { //gd:RayCast2D.set_target_position
 	r_args := struct{ local_point Vector2.XY }{local_point}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_target_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetPosition() Vector2.XY { //gd:RayCast2D.get_target_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_target_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_target_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsColliding() bool { //gd:RayCast2D.is_colliding
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_colliding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_colliding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceRaycastUpdate() { //gd:RayCast2D.force_raycast_update
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.force_raycast_update, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_raycast_update, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollider() [1]gdreference.Object { //gd:RayCast2D.get_collider
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_collider, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_collider, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdreference.Object{gdreference.LetObject(r_ret)}
 	return ret
 }
 func (self class) GetColliderRid() RID.Any { //gd:RayCast2D.get_collider_rid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_collider_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_collider_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetColliderShape() int64 { //gd:RayCast2D.get_collider_shape
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_collider_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collider_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCollisionPoint() Vector2.XY { //gd:RayCast2D.get_collision_point
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_collision_point, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_collision_point, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCollisionNormal() Vector2.XY { //gd:RayCast2D.get_collision_normal
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_collision_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_collision_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddExceptionRid(rid RID.Any) { //gd:RayCast2D.add_exception_rid
 	r_args := struct{ rid RID.Any }{rid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_exception_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_exception_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddException(node [1]gdclass.CollisionObject2D) { //gd:RayCast2D.add_exception
-	r_args := struct{ node gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetCollisionObject2D(node[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_exception, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ node gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetCollisionObject2D(node[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_exception, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }
 func (self class) RemoveExceptionRid(rid RID.Any) { //gd:RayCast2D.remove_exception_rid
 	r_args := struct{ rid RID.Any }{rid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_exception_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_exception_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveException(node [1]gdclass.CollisionObject2D) { //gd:RayCast2D.remove_exception
-	r_args := struct{ node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCollisionObject2D(node[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_exception, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ node gdunsafe.Object }{gdreference.GetObject(gdclass.GetCollisionObject2D(node[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_exception, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }
 func (self class) ClearExceptions() { //gd:RayCast2D.clear_exceptions
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_exceptions, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_exceptions, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollisionMask(mask int64) { //gd:RayCast2D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:RayCast2D.get_collision_mask
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -577,60 +576,60 @@ func (self class) SetCollisionMaskValue(layer_number int64, value bool) { //gd:R
 		layer_number int64
 		value        bool
 	}{layer_number, value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:RayCast2D.get_collision_mask_value
 	r_args := struct{ layer_number int64 }{layer_number}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetExcludeParentBody(mask bool) { //gd:RayCast2D.set_exclude_parent_body
 	r_args := struct{ mask bool }{mask}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeParentBody() bool { //gd:RayCast2D.get_exclude_parent_body
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_exclude_parent_body, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_exclude_parent_body, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollideWithAreas(enable bool) { //gd:RayCast2D.set_collide_with_areas
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_collide_with_areas, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collide_with_areas, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollideWithAreasEnabled() bool { //gd:RayCast2D.is_collide_with_areas_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_collide_with_areas_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_collide_with_areas_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollideWithBodies(enable bool) { //gd:RayCast2D.set_collide_with_bodies
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_collide_with_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collide_with_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollideWithBodiesEnabled() bool { //gd:RayCast2D.is_collide_with_bodies_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_collide_with_bodies_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_collide_with_bodies_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHitFromInside(enable bool) { //gd:RayCast2D.set_hit_from_inside
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_hit_from_inside, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hit_from_inside, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHitFromInsideEnabled() bool { //gd:RayCast2D.is_hit_from_inside_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_hit_from_inside_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_hit_from_inside_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

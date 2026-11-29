@@ -15,7 +15,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -75,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -157,14 +156,14 @@ type class [1]gdclass.InputEventScreenDrag
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventScreenDrag(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventScreenDrag(obj[0])
 		return true
 	}
@@ -180,15 +179,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetInputEventScreenDrag(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.InputEventScreenDrag{gdclass.NewInputEventScreenDrag(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.InputEventScreenDrag{gdclass.NewInputEventScreenDrag(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -328,108 +327,108 @@ func (self Instance) SetScreenVelocity(value Vector2.XY) Instance { //gd:InputEv
 
 func (self class) SetIndex(index int64) { //gd:InputEventScreenDrag.set_index
 	r_args := struct{ index int64 }{index}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndex() int64 { //gd:InputEventScreenDrag.get_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTilt(tilt Vector2.XY) { //gd:InputEventScreenDrag.set_tilt
 	r_args := struct{ tilt Vector2.XY }{tilt}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tilt, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tilt, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTilt() Vector2.XY { //gd:InputEventScreenDrag.get_tilt
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_tilt, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_tilt, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPressure(pressure float64) { //gd:InputEventScreenDrag.set_pressure
 	r_args := struct{ pressure float64 }{pressure}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_pressure, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pressure, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPressure() float64 { //gd:InputEventScreenDrag.get_pressure
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_pressure, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_pressure, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPenInverted(pen_inverted bool) { //gd:InputEventScreenDrag.set_pen_inverted
 	r_args := struct{ pen_inverted bool }{pen_inverted}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_pen_inverted, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pen_inverted, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPenInverted() bool { //gd:InputEventScreenDrag.get_pen_inverted
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_pen_inverted, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_pen_inverted, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPosition(position Vector2.XY) { //gd:InputEventScreenDrag.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:InputEventScreenDrag.get_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRelative(relative Vector2.XY) { //gd:InputEventScreenDrag.set_relative
 	r_args := struct{ relative Vector2.XY }{relative}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRelative() Vector2.XY { //gd:InputEventScreenDrag.get_relative
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_relative, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_relative, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScreenRelative(relative Vector2.XY) { //gd:InputEventScreenDrag.set_screen_relative
 	r_args := struct{ relative Vector2.XY }{relative}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_screen_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenRelative() Vector2.XY { //gd:InputEventScreenDrag.get_screen_relative
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_screen_relative, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_screen_relative, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVelocity(velocity Vector2.XY) { //gd:InputEventScreenDrag.set_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() Vector2.XY { //gd:InputEventScreenDrag.get_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScreenVelocity(velocity Vector2.XY) { //gd:InputEventScreenDrag.set_screen_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_screen_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenVelocity() Vector2.XY { //gd:InputEventScreenDrag.get_screen_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_screen_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_screen_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

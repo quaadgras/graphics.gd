@@ -30,7 +30,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -86,7 +85,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -204,14 +203,14 @@ type class [1]gdclass.TileSetSource
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetSource(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetSource(obj[0])
 		return true
 	}
@@ -227,43 +226,43 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTileSetSource(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TileSetSource{gdclass.NewTileSetSource(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.TileSetSource{gdclass.NewTileSetSource(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GetTilesCount() int64 { //gd:TileSetSource.get_tiles_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTileId(index int64) Vector2i.XY { //gd:TileSetSource.get_tile_id
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](methods.get_tile_id, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_tile_id, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasTile(atlas_coords Vector2i.XY) bool { //gd:TileSetSource.has_tile
 	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAlternativeTilesCount(atlas_coords Vector2i.XY) int64 { //gd:TileSetSource.get_alternative_tiles_count
 	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_alternative_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_alternative_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -273,7 +272,7 @@ func (self class) GetAlternativeTileId(atlas_coords Vector2i.XY, index int64) in
 		atlas_coords Vector2i.XY
 		index        int64
 	}{atlas_coords, index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_alternative_tile_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_alternative_tile_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -283,7 +282,7 @@ func (self class) HasAlternativeTile(atlas_coords Vector2i.XY, alternative_tile 
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
 	}{atlas_coords, alternative_tile}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_alternative_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_alternative_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

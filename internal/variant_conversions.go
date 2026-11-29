@@ -64,7 +64,7 @@ func CutVariant(v any, cut bool) Variant {
 				return Variant{}
 			}
 			obj := result[0].Interface().(IsClass).AsObject()
-			if gdreference.GetObject(gdreference.Object(obj[0])) == 0 {
+			if gdreference.GetObject(gdreference.Object(obj[0])) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.CutObject(gdreference.Object(obj[0]), cut)
@@ -91,7 +91,7 @@ func CutVariant(v any, cut bool) Variant {
 		}
 		if rtype.Implements(reflect.TypeFor[[0]IsClass]().Elem()) {
 			obj := value.Interface().(IsClass).AsObject()
-			if gdreference.GetObject(obj[0]) == 0 {
+			if gdreference.GetObject(obj[0]) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.GetObject(obj[0])
@@ -110,7 +110,7 @@ func CutVariant(v any, cut bool) Variant {
 		if rtype.Implements(reflect.TypeFor[ObjectAny]()) {
 			anyobj, _ := reflect.TypeAssert[ObjectAny](value)
 			obj := anyobj.AsObject()
-			if gdreference.GetObject(obj[0]) == 0 {
+			if gdreference.GetObject(obj[0]) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.CutObject(obj[0], cut)
@@ -691,7 +691,7 @@ func variantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](varia
 }
 
 func VariantAsObject(variant Variant) gdreference.Object {
-	return gdreference.LetObject(variantValue[gdextension.Object](gdextension.TypeObject, pointers.Get(variant)))
+	return gdreference.LetObject(variantValue[gdunsafe.Object](gdextension.TypeObject, pointers.Get(variant)))
 }
 
 func LetVariantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype gdextension.VariantType) T {

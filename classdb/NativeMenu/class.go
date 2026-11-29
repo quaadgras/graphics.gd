@@ -58,7 +58,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -116,7 +115,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -239,7 +238,7 @@ var self [1]gdclass.NativeMenu
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewNativeMenu(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewNativeMenu(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -1117,14 +1116,14 @@ type class [1]gdclass.NativeMenu
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNativeMenu(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNativeMenu(obj[0])
 		return true
 	}
@@ -1136,35 +1135,35 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) HasFeature(feature Feature) bool { //gd:NativeMenu.has_feature
 	once.Do(singleton)
 	r_args := struct{ feature Feature }{feature}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSystemMenu(menu_id SystemMenus) bool { //gd:NativeMenu.has_system_menu
 	once.Do(singleton)
 	r_args := struct{ menu_id SystemMenus }{menu_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSystemMenu(menu_id SystemMenus) RID.Any { //gd:NativeMenu.get_system_menu
 	once.Do(singleton)
 	r_args := struct{ menu_id SystemMenus }{menu_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.get_system_menu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_system_menu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSystemMenuName(menu_id SystemMenus) String.Readable { //gd:NativeMenu.get_system_menu_name
 	once.Do(singleton)
 	r_args := struct{ menu_id SystemMenus }{menu_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_system_menu_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_system_menu_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSystemMenuText(menu_id SystemMenus) String.Readable { //gd:NativeMenu.get_system_menu_text
 	once.Do(singleton)
 	r_args := struct{ menu_id SystemMenus }{menu_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_system_menu_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_system_menu_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -1174,32 +1173,32 @@ func (self class) SetSystemMenuText(menu_id SystemMenus, name String.Readable) {
 		menu_id SystemMenus
 		name    gdunsafe.String
 	}{menu_id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_system_menu_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_system_menu_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) CreateMenu() RID.Any { //gd:NativeMenu.create_menu
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.create_menu, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_menu, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasMenu(rid RID.Any) bool { //gd:NativeMenu.has_menu
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeMenu(rid RID.Any) { //gd:NativeMenu.free_menu
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.free_menu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.free_menu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetSize(rid RID.Any) Vector2.XY { //gd:NativeMenu.get_size
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1209,7 +1208,7 @@ func (self class) Popup(rid RID.Any, position Vector2i.XY) { //gd:NativeMenu.pop
 		rid      RID.Any
 		position Vector2i.XY
 	}{rid, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.popup, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.popup, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetInterfaceDirection(rid RID.Any, is_rtl bool) { //gd:NativeMenu.set_interface_direction
 	once.Do(singleton)
@@ -1217,7 +1216,7 @@ func (self class) SetInterfaceDirection(rid RID.Any, is_rtl bool) { //gd:NativeM
 		rid    RID.Any
 		is_rtl bool
 	}{rid, is_rtl}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_interface_direction, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_interface_direction, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetPopupOpenCallback(rid RID.Any, callback Callable.Function) { //gd:NativeMenu.set_popup_open_callback
 	once.Do(singleton)
@@ -1225,13 +1224,13 @@ func (self class) SetPopupOpenCallback(rid RID.Any, callback Callable.Function) 
 		rid      RID.Any
 		callback gdunsafe.Callable
 	}{rid, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_popup_open_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_popup_open_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) GetPopupOpenCallback(rid RID.Any) Callable.Function { //gd:NativeMenu.get_popup_open_callback
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.get_popup_open_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_popup_open_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
@@ -1241,13 +1240,13 @@ func (self class) SetPopupCloseCallback(rid RID.Any, callback Callable.Function)
 		rid      RID.Any
 		callback gdunsafe.Callable
 	}{rid, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_popup_close_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_popup_close_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) GetPopupCloseCallback(rid RID.Any) Callable.Function { //gd:NativeMenu.get_popup_close_callback
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.get_popup_close_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_popup_close_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
@@ -1257,19 +1256,19 @@ func (self class) SetMinimumWidth(rid RID.Any, width float64) { //gd:NativeMenu.
 		rid   RID.Any
 		width float64
 	}{rid, width}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_minimum_width, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_minimum_width, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetMinimumWidth(rid RID.Any) float64 { //gd:NativeMenu.get_minimum_width
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.get_minimum_width, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_minimum_width, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOpened(rid RID.Any) bool { //gd:NativeMenu.is_opened
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_opened, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_opened, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1282,7 +1281,7 @@ func (self class) AddSubmenuItem(rid RID.Any, label String.Readable, submenu_rid
 		tag         gdunsafe.Variant
 		index       int64
 	}{rid, pointers.Get(gd.InternalString(label)), submenu_rid, pointers.Get(gd.InternalVariant(tag)), index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_submenu_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeVariant<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_submenu_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeVariant<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(tag)
 	var ret = r_ret
@@ -1299,7 +1298,7 @@ func (self class) AddItem(rid RID.Any, label String.Readable, callback Callable.
 		accelerator  Input.Key
 		index        int64
 	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1318,7 +1317,7 @@ func (self class) AddCheckItem(rid RID.Any, label String.Readable, callback Call
 		accelerator  Input.Key
 		index        int64
 	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1330,15 +1329,15 @@ func (self class) AddIconItem(rid RID.Any, icon [1]gdclass.Texture2D, label Stri
 	once.Do(singleton)
 	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
+		icon         gdunsafe.Object
 		label        gdunsafe.String
 		callback     gdunsafe.Callable
 		key_callback gdunsafe.Callable
 		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_icon_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1351,15 +1350,15 @@ func (self class) AddIconCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, label
 	once.Do(singleton)
 	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
+		icon         gdunsafe.Object
 		label        gdunsafe.String
 		callback     gdunsafe.Callable
 		key_callback gdunsafe.Callable
 		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_icon_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1379,7 +1378,7 @@ func (self class) AddRadioCheckItem(rid RID.Any, label String.Readable, callback
 		accelerator  Input.Key
 		index        int64
 	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1391,15 +1390,15 @@ func (self class) AddIconRadioCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, 
 	once.Do(singleton)
 	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
+		icon         gdunsafe.Object
 		label        gdunsafe.String
 		callback     gdunsafe.Callable
 		key_callback gdunsafe.Callable
 		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_icon_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1421,7 +1420,7 @@ func (self class) AddMultistateItem(rid RID.Any, label String.Readable, max_stat
 		accelerator   Input.Key
 		index         int64
 	}{rid, pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_multistate_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeCallable<<24)|(gdunsafe.ShapeVariant<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_multistate_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeCallable<<24)|(gdunsafe.ShapeVariant<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1435,7 +1434,7 @@ func (self class) AddSeparator(rid RID.Any, index int64) int64 { //gd:NativeMenu
 		rid   RID.Any
 		index int64
 	}{rid, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.add_separator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_separator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1445,7 +1444,7 @@ func (self class) FindItemIndexWithText(rid RID.Any, text String.Readable) int64
 		rid  RID.Any
 		text gdunsafe.String
 	}{rid, pointers.Get(gd.InternalString(text))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.find_item_index_with_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 	var ret = r_ret
 	return ret
@@ -1456,7 +1455,7 @@ func (self class) FindItemIndexWithTag(rid RID.Any, tag variant.Any) int64 { //g
 		rid RID.Any
 		tag gdunsafe.Variant
 	}{rid, pointers.Get(gd.InternalVariant(tag))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.find_item_index_with_tag, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_tag, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tag)
 	var ret = r_ret
 	return ret
@@ -1467,7 +1466,7 @@ func (self class) FindItemIndexWithSubmenu(rid RID.Any, submenu_rid RID.Any) int
 		rid         RID.Any
 		submenu_rid RID.Any
 	}{rid, submenu_rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.find_item_index_with_submenu, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_submenu, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1477,7 +1476,7 @@ func (self class) IsItemChecked(rid RID.Any, idx int64) bool { //gd:NativeMenu.i
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_item_checked, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_checked, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1487,7 +1486,7 @@ func (self class) IsItemCheckable(rid RID.Any, idx int64) bool { //gd:NativeMenu
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_item_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1497,7 +1496,7 @@ func (self class) IsItemRadioCheckable(rid RID.Any, idx int64) bool { //gd:Nativ
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_item_radio_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_radio_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1507,7 +1506,7 @@ func (self class) GetItemCallback(rid RID.Any, idx int64) Callable.Function { //
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.get_item_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_item_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
@@ -1517,7 +1516,7 @@ func (self class) GetItemKeyCallback(rid RID.Any, idx int64) Callable.Function {
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.get_item_key_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_item_key_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
@@ -1527,7 +1526,7 @@ func (self class) GetItemTag(rid RID.Any, idx int64) variant.Any { //gd:NativeMe
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.get_item_tag, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.get_item_tag, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -1537,7 +1536,7 @@ func (self class) GetItemText(rid RID.Any, idx int64) String.Readable { //gd:Nat
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -1547,7 +1546,7 @@ func (self class) GetItemSubmenu(rid RID.Any, idx int64) RID.Any { //gd:NativeMe
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.get_item_submenu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_item_submenu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1557,7 +1556,7 @@ func (self class) GetItemAccelerator(rid RID.Any, idx int64) Input.Key { //gd:Na
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_item_accelerator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_accelerator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
@@ -1567,7 +1566,7 @@ func (self class) IsItemDisabled(rid RID.Any, idx int64) bool { //gd:NativeMenu.
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1577,7 +1576,7 @@ func (self class) IsItemHidden(rid RID.Any, idx int64) bool { //gd:NativeMenu.is
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_item_hidden, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_hidden, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1587,7 +1586,7 @@ func (self class) GetItemTooltip(rid RID.Any, idx int64) String.Readable { //gd:
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -1597,7 +1596,7 @@ func (self class) GetItemState(rid RID.Any, idx int64) int64 { //gd:NativeMenu.g
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_item_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1607,7 +1606,7 @@ func (self class) GetItemMaxStates(rid RID.Any, idx int64) int64 { //gd:NativeMe
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_item_max_states, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_max_states, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1617,7 +1616,7 @@ func (self class) GetItemIcon(rid RID.Any, idx int64) [1]gdclass.Texture2D { //g
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
@@ -1627,7 +1626,7 @@ func (self class) GetItemIndentationLevel(rid RID.Any, idx int64) int64 { //gd:N
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_item_indentation_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_indentation_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1638,7 +1637,7 @@ func (self class) SetItemChecked(rid RID.Any, idx int64, checked bool) { //gd:Na
 		idx     int64
 		checked bool
 	}{rid, idx, checked}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemCheckable(rid RID.Any, idx int64, checkable bool) { //gd:NativeMenu.set_item_checkable
 	once.Do(singleton)
@@ -1647,7 +1646,7 @@ func (self class) SetItemCheckable(rid RID.Any, idx int64, checkable bool) { //g
 		idx       int64
 		checkable bool
 	}{rid, idx, checkable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemRadioCheckable(rid RID.Any, idx int64, checkable bool) { //gd:NativeMenu.set_item_radio_checkable
 	once.Do(singleton)
@@ -1656,7 +1655,7 @@ func (self class) SetItemRadioCheckable(rid RID.Any, idx int64, checkable bool) 
 		idx       int64
 		checkable bool
 	}{rid, idx, checkable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_radio_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_radio_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemCallback(rid RID.Any, idx int64, callback Callable.Function) { //gd:NativeMenu.set_item_callback
 	once.Do(singleton)
@@ -1665,7 +1664,7 @@ func (self class) SetItemCallback(rid RID.Any, idx int64, callback Callable.Func
 		idx      int64
 		callback gdunsafe.Callable
 	}{rid, idx, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SetItemHoverCallbacks(rid RID.Any, idx int64, callback Callable.Function) { //gd:NativeMenu.set_item_hover_callbacks
@@ -1675,7 +1674,7 @@ func (self class) SetItemHoverCallbacks(rid RID.Any, idx int64, callback Callabl
 		idx      int64
 		callback gdunsafe.Callable
 	}{rid, idx, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_hover_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_hover_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SetItemKeyCallback(rid RID.Any, idx int64, key_callback Callable.Function) { //gd:NativeMenu.set_item_key_callback
@@ -1685,7 +1684,7 @@ func (self class) SetItemKeyCallback(rid RID.Any, idx int64, key_callback Callab
 		idx          int64
 		key_callback gdunsafe.Callable
 	}{rid, idx, pointers.Get(gd.InternalCallable(key_callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_key_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_key_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(key_callback)
 }
 func (self class) SetItemTag(rid RID.Any, idx int64, tag variant.Any) { //gd:NativeMenu.set_item_tag
@@ -1695,7 +1694,7 @@ func (self class) SetItemTag(rid RID.Any, idx int64, tag variant.Any) { //gd:Nat
 		idx int64
 		tag gdunsafe.Variant
 	}{rid, idx, pointers.Get(gd.InternalVariant(tag))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_tag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_tag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tag)
 }
 func (self class) SetItemText(rid RID.Any, idx int64, text String.Readable) { //gd:NativeMenu.set_item_text
@@ -1705,7 +1704,7 @@ func (self class) SetItemText(rid RID.Any, idx int64, text String.Readable) { //
 		idx  int64
 		text gdunsafe.String
 	}{rid, idx, pointers.Get(gd.InternalString(text))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 }
 func (self class) SetItemSubmenu(rid RID.Any, idx int64, submenu_rid RID.Any) { //gd:NativeMenu.set_item_submenu
@@ -1715,7 +1714,7 @@ func (self class) SetItemSubmenu(rid RID.Any, idx int64, submenu_rid RID.Any) { 
 		idx         int64
 		submenu_rid RID.Any
 	}{rid, idx, submenu_rid}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_submenu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_submenu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemAccelerator(rid RID.Any, idx int64, keycode Input.Key) { //gd:NativeMenu.set_item_accelerator
 	once.Do(singleton)
@@ -1724,7 +1723,7 @@ func (self class) SetItemAccelerator(rid RID.Any, idx int64, keycode Input.Key) 
 		idx     int64
 		keycode Input.Key
 	}{rid, idx, keycode}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_accelerator, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_accelerator, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemDisabled(rid RID.Any, idx int64, disabled bool) { //gd:NativeMenu.set_item_disabled
 	once.Do(singleton)
@@ -1733,7 +1732,7 @@ func (self class) SetItemDisabled(rid RID.Any, idx int64, disabled bool) { //gd:
 		idx      int64
 		disabled bool
 	}{rid, idx, disabled}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemHidden(rid RID.Any, idx int64, hidden bool) { //gd:NativeMenu.set_item_hidden
 	once.Do(singleton)
@@ -1742,7 +1741,7 @@ func (self class) SetItemHidden(rid RID.Any, idx int64, hidden bool) { //gd:Nati
 		idx    int64
 		hidden bool
 	}{rid, idx, hidden}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemTooltip(rid RID.Any, idx int64, tooltip String.Readable) { //gd:NativeMenu.set_item_tooltip
 	once.Do(singleton)
@@ -1751,7 +1750,7 @@ func (self class) SetItemTooltip(rid RID.Any, idx int64, tooltip String.Readable
 		idx     int64
 		tooltip gdunsafe.String
 	}{rid, idx, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) SetItemState(rid RID.Any, idx int64, state int64) { //gd:NativeMenu.set_item_state
@@ -1761,7 +1760,7 @@ func (self class) SetItemState(rid RID.Any, idx int64, state int64) { //gd:Nativ
 		idx   int64
 		state int64
 	}{rid, idx, state}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_state, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_state, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemMaxStates(rid RID.Any, idx int64, max_states int64) { //gd:NativeMenu.set_item_max_states
 	once.Do(singleton)
@@ -1770,16 +1769,16 @@ func (self class) SetItemMaxStates(rid RID.Any, idx int64, max_states int64) { /
 		idx        int64
 		max_states int64
 	}{rid, idx, max_states}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_max_states, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_max_states, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemIcon(rid RID.Any, idx int64, icon [1]gdclass.Texture2D) { //gd:NativeMenu.set_item_icon
 	once.Do(singleton)
 	r_args := struct {
 		rid  RID.Any
 		idx  int64
-		icon gdextension.Object
-	}{rid, idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
+		icon gdunsafe.Object
+	}{rid, idx, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) SetItemIndentationLevel(rid RID.Any, idx int64, level int64) { //gd:NativeMenu.set_item_indentation_level
@@ -1789,7 +1788,7 @@ func (self class) SetItemIndentationLevel(rid RID.Any, idx int64, level int64) {
 		idx   int64
 		level int64
 	}{rid, idx, level}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_item_indentation_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_indentation_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemIndex(rid RID.Any, idx int64, target_idx int64) int64 { //gd:NativeMenu.set_item_index
 	once.Do(singleton)
@@ -1798,21 +1797,21 @@ func (self class) SetItemIndex(rid RID.Any, idx int64, target_idx int64) int64 {
 		idx        int64
 		target_idx int64
 	}{rid, idx, target_idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.set_item_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.set_item_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemCount(rid RID.Any) int64 { //gd:NativeMenu.get_item_count
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsSystemMenu(rid RID.Any) bool { //gd:NativeMenu.is_system_menu
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -1822,12 +1821,12 @@ func (self class) RemoveItem(rid RID.Any, idx int64) { //gd:NativeMenu.remove_it
 		rid RID.Any
 		idx int64
 	}{rid, idx}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) Clear(rid RID.Any) { //gd:NativeMenu.clear
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

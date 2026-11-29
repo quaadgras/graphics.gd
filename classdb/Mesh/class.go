@@ -15,7 +15,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -79,7 +78,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -400,7 +399,7 @@ Virtual method to override the setting of a 'material' at the given 'index' for 
 func (Instance) _surface_set_material(impl func(ptr gdclass.Receiver, index int, material Material.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
-		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetMaterial(material[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -625,14 +624,14 @@ type class [1]gdclass.Mesh
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMesh(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMesh(obj[0])
 		return true
 	}
@@ -648,15 +647,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetMesh(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Mesh{gdclass.NewMesh(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.Mesh{gdclass.NewMesh(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -754,7 +753,7 @@ func (class) _surface_get_primitive_type(impl func(ptr gdclass.Receiver, index i
 func (class) _surface_set_material(impl func(ptr gdclass.Receiver, index int64, material [1]gdclass.Material)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
-		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetMaterial(material[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -808,47 +807,47 @@ func (class) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd
 
 func (self class) SetLightmapSizeHint(size Vector2i.XY) { //gd:Mesh.set_lightmap_size_hint
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_lightmap_size_hint, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lightmap_size_hint, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLightmapSizeHint() Vector2i.XY { //gd:Mesh.get_lightmap_size_hint
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_lightmap_size_hint, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_lightmap_size_hint, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAabb() AABB.PositionSize { //gd:Mesh.get_aabb
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[AABB.PositionSize](methods.get_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[AABB.PositionSize](methods.get_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFaces() Packed.Array[Vector3.XYZ] { //gd:Mesh.get_faces
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_faces, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_faces, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) GetSurfaceCount() int64 { //gd:Mesh.get_surface_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_surface_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_surface_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceGetArrays(surf_idx int64) Array.Any { //gd:Mesh.surface_get_arrays
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.surface_get_arrays, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.surface_get_arrays, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SurfaceGetBlendShapeArrays(surf_idx int64) Array.Contains[Array.Any] { //gd:Mesh.surface_get_blend_shape_arrays
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.surface_get_blend_shape_arrays, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.surface_get_blend_shape_arrays, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Array.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -856,29 +855,29 @@ func (self class) SurfaceGetBlendShapeArrays(surf_idx int64) Array.Contains[Arra
 func (self class) SurfaceSetMaterial(surf_idx int64, material [1]gdclass.Material) { //gd:Mesh.surface_set_material
 	r_args := struct {
 		surf_idx int64
-		material gdextension.Object
-	}{surf_idx, gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.surface_set_material, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		material gdunsafe.Object
+	}{surf_idx, gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_material, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) SurfaceGetMaterial(surf_idx int64) [1]gdclass.Material { //gd:Mesh.surface_get_material
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.surface_get_material, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.surface_get_material, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Material{gdclass.NewMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CreatePlaceholder() [1]gdclass.Resource { //gd:Mesh.create_placeholder
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_placeholder, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_placeholder, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CreateTrimeshShape() [1]gdclass.ConcavePolygonShape3D { //gd:Mesh.create_trimesh_shape
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_trimesh_shape, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_trimesh_shape, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ConcavePolygonShape3D{gdclass.NewConcavePolygonShape3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -888,21 +887,21 @@ func (self class) CreateConvexShape(clean bool, simplify bool) [1]gdclass.Convex
 		clean    bool
 		simplify bool
 	}{clean, simplify}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_convex_shape, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_convex_shape, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ConvexPolygonShape3D{gdclass.NewConvexPolygonShape3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CreateOutline(margin float64) [1]gdclass.Mesh { //gd:Mesh.create_outline
 	r_args := struct{ margin float64 }{margin}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_outline, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_outline, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GenerateTriangleMesh() [1]gdclass.TriangleMesh { //gd:Mesh.generate_triangle_mesh
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.generate_triangle_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_triangle_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TriangleMesh{gdclass.NewTriangleMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -20,7 +20,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -83,7 +82,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -423,14 +422,14 @@ type class [1]gdclass.CharacterBody2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCharacterBody2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCharacterBody2D(obj[0])
 		return true
 	}
@@ -446,15 +445,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCharacterBody2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CharacterBody2D{gdclass.NewCharacterBody2D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.CharacterBody2D{gdclass.NewCharacterBody2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -698,304 +697,304 @@ func (self Instance) SetSafeMargin(value Float.X) Instance { //gd:CharacterBody2
 
 func (self class) MoveAndSlide() bool { //gd:CharacterBody2D.move_and_slide
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.move_and_slide, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.move_and_slide, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ApplyFloorSnap() { //gd:CharacterBody2D.apply_floor_snap
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.apply_floor_snap, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_floor_snap, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVelocity(velocity Vector2.XY) { //gd:CharacterBody2D.set_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() Vector2.XY { //gd:CharacterBody2D.get_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSafeMargin(margin float64) { //gd:CharacterBody2D.set_safe_margin
 	r_args := struct{ margin float64 }{margin}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_safe_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_safe_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSafeMargin() float64 { //gd:CharacterBody2D.get_safe_margin
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_safe_margin, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_safe_margin, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsFloorStopOnSlopeEnabled() bool { //gd:CharacterBody2D.is_floor_stop_on_slope_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_floor_stop_on_slope_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_stop_on_slope_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorStopOnSlopeEnabled(enabled bool) { //gd:CharacterBody2D.set_floor_stop_on_slope_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_floor_stop_on_slope_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_stop_on_slope_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFloorConstantSpeedEnabled(enabled bool) { //gd:CharacterBody2D.set_floor_constant_speed_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_floor_constant_speed_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_constant_speed_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFloorConstantSpeedEnabled() bool { //gd:CharacterBody2D.is_floor_constant_speed_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_floor_constant_speed_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_constant_speed_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorBlockOnWallEnabled(enabled bool) { //gd:CharacterBody2D.set_floor_block_on_wall_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_floor_block_on_wall_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_block_on_wall_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFloorBlockOnWallEnabled() bool { //gd:CharacterBody2D.is_floor_block_on_wall_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_floor_block_on_wall_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_block_on_wall_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlideOnCeilingEnabled(enabled bool) { //gd:CharacterBody2D.set_slide_on_ceiling_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_slide_on_ceiling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slide_on_ceiling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSlideOnCeilingEnabled() bool { //gd:CharacterBody2D.is_slide_on_ceiling_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_slide_on_ceiling_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slide_on_ceiling_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformFloorLayers(exclude_layer int64) { //gd:CharacterBody2D.set_platform_floor_layers
 	r_args := struct{ exclude_layer int64 }{exclude_layer}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_platform_floor_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_floor_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformFloorLayers() int64 { //gd:CharacterBody2D.get_platform_floor_layers
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_platform_floor_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_floor_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformWallLayers(exclude_layer int64) { //gd:CharacterBody2D.set_platform_wall_layers
 	r_args := struct{ exclude_layer int64 }{exclude_layer}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_platform_wall_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_wall_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformWallLayers() int64 { //gd:CharacterBody2D.get_platform_wall_layers
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_platform_wall_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_wall_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMaxSlides() int64 { //gd:CharacterBody2D.get_max_slides
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_slides, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_slides, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxSlides(max_slides int64) { //gd:CharacterBody2D.set_max_slides
 	r_args := struct{ max_slides int64 }{max_slides}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_max_slides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_slides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFloorMaxAngle() float64 { //gd:CharacterBody2D.get_floor_max_angle
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_floor_max_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_max_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorMaxAngle(radians float64) { //gd:CharacterBody2D.set_floor_max_angle
 	r_args := struct{ radians float64 }{radians}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_floor_max_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_max_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFloorSnapLength() float64 { //gd:CharacterBody2D.get_floor_snap_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_floor_snap_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_snap_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorSnapLength(floor_snap_length float64) { //gd:CharacterBody2D.set_floor_snap_length
 	r_args := struct{ floor_snap_length float64 }{floor_snap_length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_floor_snap_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_floor_snap_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWallMinSlideAngle() float64 { //gd:CharacterBody2D.get_wall_min_slide_angle
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_wall_min_slide_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_wall_min_slide_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWallMinSlideAngle(radians float64) { //gd:CharacterBody2D.set_wall_min_slide_angle
 	r_args := struct{ radians float64 }{radians}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_wall_min_slide_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wall_min_slide_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpDirection() Vector2.XY { //gd:CharacterBody2D.get_up_direction
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_up_direction, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_up_direction, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpDirection(up_direction Vector2.XY) { //gd:CharacterBody2D.set_up_direction
 	r_args := struct{ up_direction Vector2.XY }{up_direction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_up_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_up_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMotionMode(mode MotionMode) { //gd:CharacterBody2D.set_motion_mode
 	r_args := struct{ mode MotionMode }{mode}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_motion_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_motion_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionMode() MotionMode { //gd:CharacterBody2D.get_motion_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MotionMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_motion_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MotionMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_motion_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformOnLeave(on_leave_apply_velocity PlatformOnLeave) { //gd:CharacterBody2D.set_platform_on_leave
 	r_args := struct{ on_leave_apply_velocity PlatformOnLeave }{on_leave_apply_velocity}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_platform_on_leave, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_on_leave, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformOnLeave() PlatformOnLeave { //gd:CharacterBody2D.get_platform_on_leave
 	r_args := struct{}{}
-	var r_ret = gdcast.To[PlatformOnLeave](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_platform_on_leave, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PlatformOnLeave](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_on_leave, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnFloor() bool { //gd:CharacterBody2D.is_on_floor
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_floor, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnFloorOnly() bool { //gd:CharacterBody2D.is_on_floor_only
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_floor_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnCeiling() bool { //gd:CharacterBody2D.is_on_ceiling
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_ceiling, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnCeilingOnly() bool { //gd:CharacterBody2D.is_on_ceiling_only
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_ceiling_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnWall() bool { //gd:CharacterBody2D.is_on_wall
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_wall, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnWallOnly() bool { //gd:CharacterBody2D.is_on_wall_only
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_wall_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFloorNormal() Vector2.XY { //gd:CharacterBody2D.get_floor_normal
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_floor_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_floor_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWallNormal() Vector2.XY { //gd:CharacterBody2D.get_wall_normal
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_wall_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_wall_normal, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastMotion() Vector2.XY { //gd:CharacterBody2D.get_last_motion
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_last_motion, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_last_motion, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPositionDelta() Vector2.XY { //gd:CharacterBody2D.get_position_delta
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_position_delta, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_position_delta, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRealVelocity() Vector2.XY { //gd:CharacterBody2D.get_real_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_real_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_real_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFloorAngle(up_direction Vector2.XY) float64 { //gd:CharacterBody2D.get_floor_angle
 	r_args := struct{ up_direction Vector2.XY }{up_direction}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_floor_angle, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_floor_angle, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlatformVelocity() Vector2.XY { //gd:CharacterBody2D.get_platform_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_platform_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_platform_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSlideCollisionCount() int64 { //gd:CharacterBody2D.get_slide_collision_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_slide_collision_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_slide_collision_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSlideCollision(slide_idx int64) [1]gdclass.KinematicCollision2D { //gd:CharacterBody2D.get_slide_collision
 	r_args := struct{ slide_idx int64 }{slide_idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.KinematicCollision2D{gdclass.NewKinematicCollision2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetLastSlideCollision() [1]gdclass.KinematicCollision2D { //gd:CharacterBody2D.get_last_slide_collision
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_last_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_last_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.KinematicCollision2D{gdclass.NewKinematicCollision2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

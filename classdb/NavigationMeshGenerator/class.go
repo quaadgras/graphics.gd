@@ -37,7 +37,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -94,7 +93,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -152,7 +151,7 @@ var self [1]gdclass.NavigationMeshGenerator
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewNavigationMeshGenerator(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewNavigationMeshGenerator(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -191,14 +190,14 @@ type class [1]gdclass.NavigationMeshGenerator
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMeshGenerator(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMeshGenerator(obj[0])
 		return true
 	}
@@ -209,19 +208,19 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) Clear(navigation_mesh [1]gdclass.NavigationMesh) { //gd:NavigationMeshGenerator.clear
 	once.Do(singleton)
-	r_args := struct{ navigation_mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ navigation_mesh gdunsafe.Object }{gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 }
 func (self class) ParseSourceGeometryData(navigation_mesh [1]gdclass.NavigationMesh, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData3D, root_node [1]gdclass.Node, callback Callable.Function) { //gd:NavigationMeshGenerator.parse_source_geometry_data
 	once.Do(singleton)
 	r_args := struct {
-		navigation_mesh      gdextension.Object
-		source_geometry_data gdextension.Object
-		root_node            gdextension.Object
+		navigation_mesh      gdunsafe.Object
+		source_geometry_data gdunsafe.Object
+		root_node            gdunsafe.Object
 		callback             gdunsafe.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0])), pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.parse_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]), gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0]), gdreference.GetObject(gdclass.GetNode(root_node[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.parse_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
@@ -230,11 +229,11 @@ func (self class) ParseSourceGeometryData(navigation_mesh [1]gdclass.NavigationM
 func (self class) BakeFromSourceGeometryData(navigation_mesh [1]gdclass.NavigationMesh, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData3D, callback Callable.Function) { //gd:NavigationMeshGenerator.bake_from_source_geometry_data
 	once.Do(singleton)
 	r_args := struct {
-		navigation_mesh      gdextension.Object
-		source_geometry_data gdextension.Object
+		navigation_mesh      gdunsafe.Object
+		source_geometry_data gdunsafe.Object
 		callback             gdunsafe.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.bake_from_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]), gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.bake_from_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(callback)

@@ -8,7 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -123,7 +122,7 @@ func (self MoreArgs) PercentSign(language string) string { //gd:TextServer.perce
 // [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 func (self class) FontGetGlobalOversampling() float64 { //gd:TextServer.font_get_global_oversampling
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.font_get_global_oversampling, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.font_get_global_oversampling, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -134,7 +133,7 @@ func (self class) FontGetGlobalOversampling() float64 { //gd:TextServer.font_get
 // [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 func (self class) FontSetGlobalOversampling(oversampling float64) { //gd:TextServer.font_set_global_oversampling
 	r_args := struct{ oversampling float64 }{oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.font_set_global_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.font_set_global_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -146,7 +145,7 @@ func (self class) FormatNumber(number String.Readable, language String.Readable)
 		number   gdunsafe.String
 		language gdunsafe.String
 	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.format_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.format_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -162,7 +161,7 @@ func (self class) ParseNumber(number String.Readable, language String.Readable) 
 		number   gdunsafe.String
 		language gdunsafe.String
 	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.parse_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.parse_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -175,7 +174,7 @@ func (self class) ParseNumber(number String.Readable, language String.Readable) 
 // [TranslationServer.GetPercentSign]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#GetPercentSign
 func (self class) PercentSign(language String.Readable) String.Readable { //gd:TextServer.percent_sign
 	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.percent_sign, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.percent_sign, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))

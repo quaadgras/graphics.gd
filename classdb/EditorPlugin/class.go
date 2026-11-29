@@ -17,7 +17,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -94,7 +93,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -880,7 +879,7 @@ This method must return false in order to forward the [InputEvent] to other Edit
 */
 func (Instance) _forward_canvas_gui_input(impl func(ptr gdclass.Receiver, event InputEvent.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -911,7 +910,7 @@ Called by the engine when the 2D editor's viewport is updated. 'viewport_control
 */
 func (Instance) _forward_canvas_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control Control.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -929,7 +928,7 @@ You need to enable calling of this method by using [SetForceDrawOverForwardingEn
 */
 func (Instance) _forward_canvas_force_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control Control.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -974,10 +973,10 @@ This method must return [AfterGuiInputPass] in order to forward the [InputEvent]
 */
 func (Instance) _forward_3d_gui_input(impl func(ptr gdclass.Receiver, viewport_camera Camera3D.Instance, event InputEvent.Instance) AfterGUIInput) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(viewport_camera[0])[0])
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1006,7 +1005,7 @@ Called by the engine when the 3D editor's viewport is updated. 'viewport_control
 */
 func (Instance) _forward_3d_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control Control.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1024,7 +1023,7 @@ You need to enable calling of this method by using [SetForceDrawOverForwardingEn
 */
 func (Instance) _forward_3d_force_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control Control.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1151,7 +1150,7 @@ This function is used for plugins that edit specific object types (nodes or reso
 */
 func (Instance) _edit(impl func(ptr gdclass.Receiver, obj Object.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -1170,7 +1169,7 @@ Note: Each plugin should handle only one type of objects at a time. If a plugin 
 */
 func (Instance) _handles(impl func(ptr gdclass.Receiver, obj Object.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj)
@@ -1347,7 +1346,7 @@ Restore the plugin GUI layout and data saved by [GetWindowLayout]. This method i
 */
 func (Instance) _set_window_layout(impl func(ptr gdclass.Receiver, configuration ConfigFile.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(configuration[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1370,7 +1369,7 @@ Use [SetWindowLayout] to restore your saved layout.
 */
 func (Instance) _get_window_layout(impl func(ptr gdclass.Receiver, configuration ConfigFile.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(configuration[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1964,14 +1963,14 @@ type class [1]gdclass.EditorPlugin
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorPlugin(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorPlugin(obj[0])
 		return true
 	}
@@ -1987,21 +1986,21 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorPlugin(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorPlugin{gdclass.NewEditorPlugin(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.EditorPlugin{gdclass.NewEditorPlugin(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _forward_canvas_gui_input(impl func(ptr gdclass.Receiver, event [1]gdclass.InputEvent) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2011,7 +2010,7 @@ func (class) _forward_canvas_gui_input(impl func(ptr gdclass.Receiver, event [1]
 }
 func (class) _forward_canvas_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control [1]gdclass.Control)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2020,7 +2019,7 @@ func (class) _forward_canvas_draw_over_viewport(impl func(ptr gdclass.Receiver, 
 }
 func (class) _forward_canvas_force_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control [1]gdclass.Control)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2029,10 +2028,10 @@ func (class) _forward_canvas_force_draw_over_viewport(impl func(ptr gdclass.Rece
 }
 func (class) _forward_3d_gui_input(impl func(ptr gdclass.Receiver, viewport_camera [1]gdclass.Camera3D, event [1]gdclass.InputEvent) int64) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(viewport_camera[0])[0])
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2042,7 +2041,7 @@ func (class) _forward_3d_gui_input(impl func(ptr gdclass.Receiver, viewport_came
 }
 func (class) _forward_3d_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control [1]gdclass.Control)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2051,7 +2050,7 @@ func (class) _forward_3d_draw_over_viewport(impl func(ptr gdclass.Receiver, view
 }
 func (class) _forward_3d_force_draw_over_viewport(impl func(ptr gdclass.Receiver, viewport_control [1]gdclass.Control)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var viewport_control = [1]gdclass.Control{gdclass.NewControl(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetControl(viewport_control[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2093,7 +2092,7 @@ func (class) _make_visible(impl func(ptr gdclass.Receiver, visible bool)) (cb gd
 }
 func (class) _edit(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -2101,7 +2100,7 @@ func (class) _edit(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object)) (
 }
 func (class) _handles(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj)
@@ -2174,7 +2173,7 @@ func (class) _get_breakpoints(impl func(ptr gdclass.Receiver) Packed.Strings) (c
 }
 func (class) _set_window_layout(impl func(ptr gdclass.Receiver, configuration [1]gdclass.ConfigFile)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(configuration[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2183,7 +2182,7 @@ func (class) _set_window_layout(impl func(ptr gdclass.Receiver, configuration [1
 }
 func (class) _get_window_layout(impl func(ptr gdclass.Receiver, configuration [1]gdclass.ConfigFile)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var configuration = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(configuration[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -2227,32 +2226,32 @@ func (class) _disable_plugin(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionCl
 }
 
 func (self class) AddDock(dock [1]gdclass.EditorDock) { //gd:EditorPlugin.add_dock
-	r_args := struct{ dock gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetEditorDock(dock[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_dock, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ dock gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetEditorDock(dock[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_dock, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dock[0].Anchor())
 }
 func (self class) RemoveDock(dock [1]gdclass.EditorDock) { //gd:EditorPlugin.remove_dock
-	r_args := struct{ dock gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorDock(dock[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_dock, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ dock gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorDock(dock[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_dock, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dock[0].Anchor())
 }
 func (self class) AddControlToContainer(container CustomControlContainer, control [1]gdclass.Control) { //gd:EditorPlugin.add_control_to_container
 	r_args := struct {
 		container CustomControlContainer
-		control   gdextension.Object
-	}{container, gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_control_to_container, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		control   gdunsafe.Object
+	}{container, gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_control_to_container, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) RemoveControlFromContainer(container CustomControlContainer, control [1]gdclass.Control) { //gd:EditorPlugin.remove_control_from_container
 	r_args := struct {
 		container CustomControlContainer
-		control   gdextension.Object
-	}{container, gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_control_from_container, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		control   gdunsafe.Object
+	}{container, gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_control_from_container, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
@@ -2261,7 +2260,7 @@ func (self class) AddToolMenuItem(name String.Readable, callable Callable.Functi
 		name     gdunsafe.String
 		callable gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_tool_menu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_tool_menu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(callable)
@@ -2269,22 +2268,22 @@ func (self class) AddToolMenuItem(name String.Readable, callable Callable.Functi
 func (self class) AddToolSubmenuItem(name String.Readable, submenu [1]gdclass.PopupMenu) { //gd:EditorPlugin.add_tool_submenu_item
 	r_args := struct {
 		name    gdunsafe.String
-		submenu gdextension.Object
-	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetPopupMenu(submenu[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_tool_submenu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		submenu gdunsafe.Object
+	}{pointers.Get(gd.InternalString(name)), gd.PointerWithOwnershipTransferredToGodot(gdclass.GetPopupMenu(submenu[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_tool_submenu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(submenu[0].Anchor())
 }
 func (self class) RemoveToolMenuItem(name String.Readable) { //gd:EditorPlugin.remove_tool_menu_item
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_tool_menu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_tool_menu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetExportAsMenu() [1]gdclass.PopupMenu { //gd:EditorPlugin.get_export_as_menu
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_export_as_menu, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_export_as_menu, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PopupMenu{gdclass.NewPopupMenu(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
@@ -2293,10 +2292,10 @@ func (self class) AddCustomType(atype String.Readable, base String.Readable, scr
 	r_args := struct {
 		atype  gdunsafe.String
 		base   gdunsafe.String
-		script gdextension.Object
-		icon   gdextension.Object
-	}{pointers.Get(gd.InternalString(atype)), pointers.Get(gd.InternalString(base)), gdextension.Object(gdreference.GetObject(gdclass.GetScript(script[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_custom_type, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
+		script gdunsafe.Object
+		icon   gdunsafe.Object
+	}{pointers.Get(gd.InternalString(atype)), pointers.Get(gd.InternalString(base)), gdreference.GetObject(gdclass.GetScript(script[0])[0]), gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_custom_type, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(atype)
 	runtime.KeepAlive(base)
@@ -2305,7 +2304,7 @@ func (self class) AddCustomType(atype String.Readable, base String.Readable, scr
 }
 func (self class) RemoveCustomType(atype String.Readable) { //gd:EditorPlugin.remove_custom_type
 	r_args := struct{ atype gdunsafe.String }{pointers.Get(gd.InternalString(atype))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_custom_type, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_custom_type, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(atype)
 }
@@ -2314,223 +2313,223 @@ func (self class) AddAutoloadSingleton(name String.Readable, path String.Readabl
 		name gdunsafe.String
 		path gdunsafe.String
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_autoload_singleton, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_autoload_singleton, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(path)
 }
 func (self class) RemoveAutoloadSingleton(name String.Readable) { //gd:EditorPlugin.remove_autoload_singleton
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_autoload_singleton, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_autoload_singleton, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateOverlays() int64 { //gd:EditorPlugin.update_overlays
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.update_overlays, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.update_overlays, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MakeBottomPanelItemVisible(item [1]gdclass.Control) { //gd:EditorPlugin.make_bottom_panel_item_visible
-	r_args := struct{ item gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(item[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.make_bottom_panel_item_visible, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ item gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(item[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_bottom_panel_item_visible, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(item[0].Anchor())
 }
 func (self class) HideBottomPanel() { //gd:EditorPlugin.hide_bottom_panel
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.hide_bottom_panel, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.hide_bottom_panel, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUndoRedo() [1]gdclass.EditorUndoRedoManager { //gd:EditorPlugin.get_undo_redo
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_undo_redo, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_undo_redo, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.EditorUndoRedoManager{gdclass.NewEditorUndoRedoManager(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) AddUndoRedoInspectorHookCallback(callable Callable.Function) { //gd:EditorPlugin.add_undo_redo_inspector_hook_callback
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_undo_redo_inspector_hook_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_undo_redo_inspector_hook_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
 }
 func (self class) RemoveUndoRedoInspectorHookCallback(callable Callable.Function) { //gd:EditorPlugin.remove_undo_redo_inspector_hook_callback
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_undo_redo_inspector_hook_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_undo_redo_inspector_hook_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
 }
 func (self class) QueueSaveLayout() { //gd:EditorPlugin.queue_save_layout
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.queue_save_layout, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.queue_save_layout, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddTranslationParserPlugin(parser [1]gdclass.EditorTranslationParserPlugin) { //gd:EditorPlugin.add_translation_parser_plugin
-	r_args := struct{ parser gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorTranslationParserPlugin(parser[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_translation_parser_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ parser gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorTranslationParserPlugin(parser[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_translation_parser_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parser[0].Anchor())
 }
 func (self class) RemoveTranslationParserPlugin(parser [1]gdclass.EditorTranslationParserPlugin) { //gd:EditorPlugin.remove_translation_parser_plugin
-	r_args := struct{ parser gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorTranslationParserPlugin(parser[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_translation_parser_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ parser gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorTranslationParserPlugin(parser[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_translation_parser_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parser[0].Anchor())
 }
 func (self class) AddImportPlugin(importer [1]gdclass.EditorImportPlugin, first_priority bool) { //gd:EditorPlugin.add_import_plugin
 	r_args := struct {
-		importer       gdextension.Object
+		importer       gdunsafe.Object
 		first_priority bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetEditorImportPlugin(importer[0])[0])), first_priority}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetEditorImportPlugin(importer[0])[0]), first_priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(importer[0].Anchor())
 }
 func (self class) RemoveImportPlugin(importer [1]gdclass.EditorImportPlugin) { //gd:EditorPlugin.remove_import_plugin
-	r_args := struct{ importer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorImportPlugin(importer[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ importer gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorImportPlugin(importer[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(importer[0].Anchor())
 }
 func (self class) AddSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter, first_priority bool) { //gd:EditorPlugin.add_scene_format_importer_plugin
 	r_args := struct {
-		scene_format_importer gdextension.Object
+		scene_format_importer gdunsafe.Object
 		first_priority        bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0])), first_priority}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0]), first_priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_format_importer[0].Anchor())
 }
 func (self class) RemoveSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter) { //gd:EditorPlugin.remove_scene_format_importer_plugin
-	r_args := struct{ scene_format_importer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ scene_format_importer gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_format_importer[0].Anchor())
 }
 func (self class) AddScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin, first_priority bool) { //gd:EditorPlugin.add_scene_post_import_plugin
 	r_args := struct {
-		scene_import_plugin gdextension.Object
+		scene_import_plugin gdunsafe.Object
 		first_priority      bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0])), first_priority}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0]), first_priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_import_plugin[0].Anchor())
 }
 func (self class) RemoveScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin) { //gd:EditorPlugin.remove_scene_post_import_plugin
-	r_args := struct{ scene_import_plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ scene_import_plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_import_plugin[0].Anchor())
 }
 func (self class) AddExportPlugin(plugin [1]gdclass.EditorExportPlugin) { //gd:EditorPlugin.add_export_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_export_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorExportPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_export_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveExportPlugin(plugin [1]gdclass.EditorExportPlugin) { //gd:EditorPlugin.remove_export_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_export_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorExportPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_export_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) AddExportPlatform(platform [1]gdclass.EditorExportPlatform) { //gd:EditorPlugin.add_export_platform
-	r_args := struct{ platform gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPlatform(platform[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_export_platform, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ platform gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorExportPlatform(platform[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_export_platform, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(platform[0].Anchor())
 }
 func (self class) RemoveExportPlatform(platform [1]gdclass.EditorExportPlatform) { //gd:EditorPlugin.remove_export_platform
-	r_args := struct{ platform gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPlatform(platform[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_export_platform, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ platform gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorExportPlatform(platform[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_export_platform, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(platform[0].Anchor())
 }
 func (self class) AddNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.add_node_3d_gizmo_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.remove_node_3d_gizmo_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) AddInspectorPlugin(plugin [1]gdclass.EditorInspectorPlugin) { //gd:EditorPlugin.add_inspector_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorInspectorPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_inspector_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorInspectorPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_inspector_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveInspectorPlugin(plugin [1]gdclass.EditorInspectorPlugin) { //gd:EditorPlugin.remove_inspector_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorInspectorPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_inspector_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorInspectorPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_inspector_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) AddResourceConversionPlugin(plugin [1]gdclass.EditorResourceConversionPlugin) { //gd:EditorPlugin.add_resource_conversion_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourceConversionPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_resource_conversion_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorResourceConversionPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_resource_conversion_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveResourceConversionPlugin(plugin [1]gdclass.EditorResourceConversionPlugin) { //gd:EditorPlugin.remove_resource_conversion_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourceConversionPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_resource_conversion_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorResourceConversionPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_resource_conversion_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) SetInputEventForwardingAlwaysEnabled() { //gd:EditorPlugin.set_input_event_forwarding_always_enabled
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_input_event_forwarding_always_enabled, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_event_forwarding_always_enabled, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetForceDrawOverForwardingEnabled() { //gd:EditorPlugin.set_force_draw_over_forwarding_enabled
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_force_draw_over_forwarding_enabled, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_draw_over_forwarding_enabled, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddContextMenuPlugin(slot EditorContextMenuPlugin.ContextMenuSlot, plugin [1]gdclass.EditorContextMenuPlugin) { //gd:EditorPlugin.add_context_menu_plugin
 	r_args := struct {
 		slot   EditorContextMenuPlugin.ContextMenuSlot
-		plugin gdextension.Object
-	}{slot, gdextension.Object(gdreference.GetObject(gdclass.GetEditorContextMenuPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_context_menu_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		plugin gdunsafe.Object
+	}{slot, gdreference.GetObject(gdclass.GetEditorContextMenuPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_context_menu_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveContextMenuPlugin(plugin [1]gdclass.EditorContextMenuPlugin) { //gd:EditorPlugin.remove_context_menu_plugin
-	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorContextMenuPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_context_menu_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorContextMenuPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_context_menu_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) GetScriptCreateDialog() [1]gdclass.ScriptCreateDialog { //gd:EditorPlugin.get_script_create_dialog
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_script_create_dialog, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_script_create_dialog, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ScriptCreateDialog{gdclass.NewScriptCreateDialog(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) AddDebuggerPlugin(script [1]gdclass.EditorDebuggerPlugin) { //gd:EditorPlugin.add_debugger_plugin
-	r_args := struct{ script gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorDebuggerPlugin(script[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_debugger_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ script gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorDebuggerPlugin(script[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_debugger_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script[0].Anchor())
 }
 func (self class) RemoveDebuggerPlugin(script [1]gdclass.EditorDebuggerPlugin) { //gd:EditorPlugin.remove_debugger_plugin
-	r_args := struct{ script gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorDebuggerPlugin(script[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_debugger_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ script gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorDebuggerPlugin(script[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_debugger_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script[0].Anchor())
 }
 func (self class) GetPluginVersion() String.Readable { //gd:EditorPlugin.get_plugin_version
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_plugin_version, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_plugin_version, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

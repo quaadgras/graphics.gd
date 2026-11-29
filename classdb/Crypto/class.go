@@ -55,7 +55,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -112,7 +111,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -313,14 +312,14 @@ type class [1]gdclass.Crypto
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCrypto(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCrypto(obj[0])
 		return true
 	}
@@ -336,41 +335,41 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCrypto(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Crypto{gdclass.NewCrypto(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.Crypto{gdclass.NewCrypto(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GenerateRandomBytes(size int64) Packed.Bytes { //gd:Crypto.generate_random_bytes
 	r_args := struct{ size int64 }{size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.generate_random_bytes, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.generate_random_bytes, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GenerateRsa(size int64) [1]gdclass.CryptoKey { //gd:Crypto.generate_rsa
 	r_args := struct{ size int64 }{size}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.generate_rsa, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_rsa, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CryptoKey{gdclass.NewCryptoKey(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GenerateSelfSignedCertificate(key [1]gdclass.CryptoKey, issuer_name String.Readable, not_before String.Readable, not_after String.Readable) [1]gdclass.X509Certificate { //gd:Crypto.generate_self_signed_certificate
 	r_args := struct {
-		key         gdextension.Object
+		key         gdunsafe.Object
 		issuer_name gdunsafe.String
 		not_before  gdunsafe.String
 		not_after   gdunsafe.String
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])), pointers.Get(gd.InternalString(issuer_name)), pointers.Get(gd.InternalString(not_before)), pointers.Get(gd.InternalString(not_after))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.generate_self_signed_certificate, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args)))
+	}{gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0]), pointers.Get(gd.InternalString(issuer_name)), pointers.Get(gd.InternalString(not_before)), pointers.Get(gd.InternalString(not_after))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_self_signed_certificate, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key[0].Anchor())
 	runtime.KeepAlive(issuer_name)
@@ -383,9 +382,9 @@ func (self class) Sign(hash_type HashingContext.HashType, hash Packed.Bytes, key
 	r_args := struct {
 		hash_type HashingContext.HashType
 		hash      gdunsafe.PackedArray[byte]
-		key       gdextension.Object
-	}{hash_type, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](hash.Array))), gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.sign, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
+		key       gdunsafe.Object
+	}{hash_type, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](hash.Array))), gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.sign, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hash)
 	runtime.KeepAlive(key[0].Anchor())
@@ -397,9 +396,9 @@ func (self class) Verify(hash_type HashingContext.HashType, hash Packed.Bytes, s
 		hash_type HashingContext.HashType
 		hash      gdunsafe.PackedArray[byte]
 		signature gdunsafe.PackedArray[byte]
-		key       gdextension.Object
-	}{hash_type, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](hash.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](signature.Array))), gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.verify, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
+		key       gdunsafe.Object
+	}{hash_type, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](hash.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](signature.Array))), gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.verify, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hash)
 	runtime.KeepAlive(signature)
@@ -409,10 +408,10 @@ func (self class) Verify(hash_type HashingContext.HashType, hash Packed.Bytes, s
 }
 func (self class) Encrypt(key [1]gdclass.CryptoKey, plaintext Packed.Bytes) Packed.Bytes { //gd:Crypto.encrypt
 	r_args := struct {
-		key       gdextension.Object
+		key       gdunsafe.Object
 		plaintext gdunsafe.PackedArray[byte]
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](plaintext.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.encrypt, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0]), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](plaintext.Array)))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.encrypt, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key[0].Anchor())
 	runtime.KeepAlive(plaintext)
@@ -421,10 +420,10 @@ func (self class) Encrypt(key [1]gdclass.CryptoKey, plaintext Packed.Bytes) Pack
 }
 func (self class) Decrypt(key [1]gdclass.CryptoKey, ciphertext Packed.Bytes) Packed.Bytes { //gd:Crypto.decrypt
 	r_args := struct {
-		key        gdextension.Object
+		key        gdunsafe.Object
 		ciphertext gdunsafe.PackedArray[byte]
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](ciphertext.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.decrypt, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0]), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](ciphertext.Array)))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.decrypt, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key[0].Anchor())
 	runtime.KeepAlive(ciphertext)
@@ -437,7 +436,7 @@ func (self class) HmacDigest(hash_type HashingContext.HashType, key Packed.Bytes
 		key       gdunsafe.PackedArray[byte]
 		msg       gdunsafe.PackedArray[byte]
 	}{hash_type, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](key.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](msg.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.hmac_digest, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.hmac_digest, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	runtime.KeepAlive(msg)
@@ -449,7 +448,7 @@ func (self class) ConstantTimeCompare(trusted Packed.Bytes, received Packed.Byte
 		trusted  gdunsafe.PackedArray[byte]
 		received gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](trusted.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](received.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.constant_time_compare, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.constant_time_compare, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(trusted)
 	runtime.KeepAlive(received)

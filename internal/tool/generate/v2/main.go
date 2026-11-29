@@ -432,7 +432,7 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, "var _ Signal.Any")
 	fmt.Fprintln(file, "var _ Angle.Radians")
 	fmt.Fprintln(file, "var _ Euler.Radians")
-	fmt.Fprintln(file, "var _ gdextension.Object")
+	fmt.Fprintln(file, "var _ gdunsafe.Object")
 	fmt.Fprintln(file, "var _ = slices.Delete[[]struct{}, struct{}]")
 }
 
@@ -507,7 +507,7 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 		fmt.Fprintf(file, "var self [1]gdclass.%s\n", class.Name)
 		fmt.Fprintf(file, "var once sync.Once\n")
 		fmt.Fprintf(file, "func singleton() {\n")
-		fmt.Fprintf(file, "\tself[0] = gdclass.New%[1]v(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))\n", class.Name)
+		fmt.Fprintf(file, "\tself[0] = gdclass.New%[1]v(gdreference.RawObject(gdunsafe.Singleton(sname)))\n", class.Name)
 		fmt.Fprintf(file, "}\n")
 	} else {
 		var hasDefaults bool
@@ -667,14 +667,14 @@ func generateAdvanced(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintf(file, "type class [1]gdclass.%s\n", class.Name)
 	fmt.Fprintf(file, "func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }\n")
 	fmt.Fprintln(file, "func (self *class) SetObject(obj [1]gdreference.Object) bool {")
-	fmt.Fprintln(file, "\tif gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {")
+	fmt.Fprintln(file, "\tif gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {")
 	fmt.Fprintf(file, "\t\tself[0] = gdclass.New%[1]s(obj[0])\n", class.Name)
 	fmt.Fprintln(file, "\t\treturn true")
 	fmt.Fprintln(file, "\t}")
 	fmt.Fprintln(file, "\treturn false")
 	fmt.Fprintln(file, "}")
 	fmt.Fprintln(file, "func (self *Instance) SetObject(obj [1]gdreference.Object) bool {")
-	fmt.Fprintln(file, "\tif gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {")
+	fmt.Fprintln(file, "\tif gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {")
 	fmt.Fprintf(file, "\t\tself[0] = gdclass.New%[1]s(obj[0])\n", class.Name)
 	fmt.Fprintln(file, "\t\treturn true")
 	fmt.Fprintln(file, "\t}")

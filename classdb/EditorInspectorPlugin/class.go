@@ -34,7 +34,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -90,7 +89,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -202,7 +201,7 @@ Returns true if this object can be handled by this plugin.
 */
 func (Instance) _can_handle(impl func(ptr gdclass.Receiver, obj Object.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj)
@@ -215,7 +214,7 @@ Called to allow adding controls at the beginning of the property list for 'objec
 */
 func (Instance) _parse_begin(impl func(ptr gdclass.Receiver, obj Object.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -227,7 +226,7 @@ Called to allow adding controls at the beginning of a category in the property l
 */
 func (Instance) _parse_category(impl func(ptr gdclass.Receiver, obj Object.Instance, category string)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(category))
@@ -241,7 +240,7 @@ Called to allow adding controls at the beginning of a group or a sub-group in th
 */
 func (Instance) _parse_group(impl func(ptr gdclass.Receiver, obj Object.Instance, group string)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(group))
@@ -257,7 +256,7 @@ Called to allow adding property-specific editors to the property list for 'objec
 */
 func (Instance) _parse_property(impl func(ptr gdclass.Receiver, obj Object.Instance, atype variant.Type, name string, hint_type ClassDB.PropertyHint, hint_string string, usage_flags ClassDB.PropertyUsageFlags, wide bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var atype = gd.UnsafeGet[variant.Type](p_args, 1)
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -278,7 +277,7 @@ Called to allow adding controls at the end of the property list for 'object'.
 */
 func (Instance) _parse_end(impl func(ptr gdclass.Receiver, obj Object.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -337,14 +336,14 @@ type class [1]gdclass.EditorInspectorPlugin
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorInspectorPlugin(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorInspectorPlugin(obj[0])
 		return true
 	}
@@ -360,21 +359,21 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorInspectorPlugin(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorInspectorPlugin{gdclass.NewEditorInspectorPlugin(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.EditorInspectorPlugin{gdclass.NewEditorInspectorPlugin(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _can_handle(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj)
@@ -383,7 +382,7 @@ func (class) _can_handle(impl func(ptr gdclass.Receiver, obj [1]gdreference.Obje
 }
 func (class) _parse_begin(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -391,7 +390,7 @@ func (class) _parse_begin(impl func(ptr gdclass.Receiver, obj [1]gdreference.Obj
 }
 func (class) _parse_category(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object, category String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var category = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(category))
@@ -401,7 +400,7 @@ func (class) _parse_category(impl func(ptr gdclass.Receiver, obj [1]gdreference.
 }
 func (class) _parse_group(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object, group String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var group = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(group))
@@ -411,7 +410,7 @@ func (class) _parse_group(impl func(ptr gdclass.Receiver, obj [1]gdreference.Obj
 }
 func (class) _parse_property(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object, atype variant.Type, name String.Readable, hint_type ClassDB.PropertyHint, hint_string String.Readable, usage_flags ClassDB.PropertyUsageFlags, wide bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		var atype = gd.UnsafeGet[variant.Type](p_args, 1)
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -428,7 +427,7 @@ func (class) _parse_property(impl func(ptr gdclass.Receiver, obj [1]gdreference.
 }
 func (class) _parse_end(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
 		impl(self, obj)
@@ -436,19 +435,19 @@ func (class) _parse_end(impl func(ptr gdclass.Receiver, obj [1]gdreference.Objec
 }
 
 func (self class) AddCustomControl(control [1]gdclass.Control) { //gd:EditorInspectorPlugin.add_custom_control
-	r_args := struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_custom_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ control gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_custom_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) AddPropertyEditor(property String.Readable, editor [1]gdclass.Control, add_to_end bool, label String.Readable) { //gd:EditorInspectorPlugin.add_property_editor
 	r_args := struct {
 		property   gdunsafe.String
-		editor     gdextension.Object
+		editor     gdunsafe.Object
 		add_to_end bool
 		label      gdunsafe.String
-	}{pointers.Get(gd.InternalString(property)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0])), add_to_end, pointers.Get(gd.InternalString(label))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_property_editor, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
+	}{pointers.Get(gd.InternalString(property)), gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]), add_to_end, pointers.Get(gd.InternalString(label))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_property_editor, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(editor[0].Anchor())
@@ -458,9 +457,9 @@ func (self class) AddPropertyEditorForMultipleProperties(label String.Readable, 
 	r_args := struct {
 		label      gdunsafe.String
 		properties gdunsafe.PackedArray[gdunsafe.String]
-		editor     gdextension.Object
-	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalPackedStrings(properties)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_property_editor_for_multiple_properties, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
+		editor     gdunsafe.Object
+	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalPackedStrings(properties)), gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_property_editor_for_multiple_properties, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(properties)

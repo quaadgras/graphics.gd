@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -37,10 +35,10 @@ func Bake(navigation_mesh NavigationMesh.Instance, root_node Node.Instance) { //
 func (self class) Bake(navigation_mesh [1]gdclass.NavigationMesh, root_node [1]gdclass.Node) { //gd:NavigationMeshGenerator.bake
 	once.Do(singleton)
 	r_args := struct {
-		navigation_mesh gdextension.Object
-		root_node       gdextension.Object
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.bake, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		navigation_mesh gdunsafe.Object
+		root_node       gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]), gdreference.GetObject(gdclass.GetNode(root_node[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.bake, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
 }

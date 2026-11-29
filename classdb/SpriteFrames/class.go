@@ -16,7 +16,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -72,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -330,14 +329,14 @@ type class [1]gdclass.SpriteFrames
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSpriteFrames(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSpriteFrames(obj[0])
 		return true
 	}
@@ -353,28 +352,28 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSpriteFrames(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.SpriteFrames{gdclass.NewSpriteFrames(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.SpriteFrames{gdclass.NewSpriteFrames(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) AddAnimation(anim String.Name) { //gd:SpriteFrames.add_animation
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
 func (self class) HasAnimation(anim String.Name) bool { //gd:SpriteFrames.has_animation
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_animation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_animation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret
@@ -385,14 +384,14 @@ func (self class) DuplicateAnimation(anim_from String.Name, anim_to String.Name)
 		anim_from gdunsafe.StringName
 		anim_to   gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(anim_from)), pointers.Get(gd.InternalStringName(anim_to))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.duplicate_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.duplicate_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim_from)
 	runtime.KeepAlive(anim_to)
 }
 func (self class) RemoveAnimation(anim String.Name) { //gd:SpriteFrames.remove_animation
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
@@ -401,14 +400,14 @@ func (self class) RenameAnimation(anim String.Name, newname String.Name) { //gd:
 		anim    gdunsafe.StringName
 		newname gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(anim)), pointers.Get(gd.InternalStringName(newname))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.rename_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rename_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	runtime.KeepAlive(newname)
 }
 func (self class) GetAnimationNames() Packed.Strings { //gd:SpriteFrames.get_animation_names
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_animation_names, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_animation_names, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -418,13 +417,13 @@ func (self class) SetAnimationSpeed(anim String.Name, fps float64) { //gd:Sprite
 		anim gdunsafe.StringName
 		fps  float64
 	}{pointers.Get(gd.InternalStringName(anim)), fps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_animation_speed, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_animation_speed, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
 func (self class) GetAnimationSpeed(anim String.Name) float64 { //gd:SpriteFrames.get_animation_speed
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_animation_speed, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_animation_speed, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret
@@ -435,13 +434,13 @@ func (self class) SetAnimationLoopMode(anim String.Name, loop_mode LoopMode) { /
 		anim      gdunsafe.StringName
 		loop_mode LoopMode
 	}{pointers.Get(gd.InternalStringName(anim)), loop_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_animation_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_animation_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
 func (self class) GetAnimationLoopMode(anim String.Name) LoopMode { //gd:SpriteFrames.get_animation_loop_mode
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	var r_ret = gdcast.To[LoopMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_animation_loop_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[LoopMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_animation_loop_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret
@@ -450,11 +449,11 @@ func (self class) GetAnimationLoopMode(anim String.Name) LoopMode { //gd:SpriteF
 func (self class) AddFrame(anim String.Name, texture [1]gdclass.Texture2D, duration float64, at_position int64) { //gd:SpriteFrames.add_frame
 	r_args := struct {
 		anim        gdunsafe.StringName
-		texture     gdextension.Object
+		texture     gdunsafe.Object
 		duration    float64
 		at_position int64
-	}{pointers.Get(gd.InternalStringName(anim)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), duration, at_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
+	}{pointers.Get(gd.InternalStringName(anim)), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), duration, at_position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -463,10 +462,10 @@ func (self class) SetFrame(anim String.Name, idx int64, texture [1]gdclass.Textu
 	r_args := struct {
 		anim     gdunsafe.StringName
 		idx      int64
-		texture  gdextension.Object
+		texture  gdunsafe.Object
 		duration float64
-	}{pointers.Get(gd.InternalStringName(anim)), idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), duration}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	}{pointers.Get(gd.InternalStringName(anim)), idx, gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), duration}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -476,13 +475,13 @@ func (self class) RemoveFrame(anim String.Name, idx int64) { //gd:SpriteFrames.r
 		anim gdunsafe.StringName
 		idx  int64
 	}{pointers.Get(gd.InternalStringName(anim)), idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
 func (self class) GetFrameCount(anim String.Name) int64 { //gd:SpriteFrames.get_frame_count
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_frame_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_frame_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret
@@ -493,7 +492,7 @@ func (self class) GetFrameTexture(anim String.Name, idx int64) [1]gdclass.Textur
 		anim gdunsafe.StringName
 		idx  int64
 	}{pointers.Get(gd.InternalStringName(anim)), idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_frame_texture, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_frame_texture, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -504,7 +503,7 @@ func (self class) GetFrameDuration(anim String.Name, idx int64) float64 { //gd:S
 		anim gdunsafe.StringName
 		idx  int64
 	}{pointers.Get(gd.InternalStringName(anim)), idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_frame_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_frame_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret
@@ -512,13 +511,13 @@ func (self class) GetFrameDuration(anim String.Name, idx int64) float64 { //gd:S
 }
 func (self class) Clear(anim String.Name) { //gd:SpriteFrames.clear
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
 func (self class) ClearAll() { //gd:SpriteFrames.clear_all
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsSpriteFrames() Advanced              { return Advanced(o) }

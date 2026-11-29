@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -58,8 +56,8 @@ func (self Instance) GetEditorInterface() EditorInterface.Instance { //gd:Editor
 //
 // [EditorInterface.AddRootNode]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#AddRootNode
 func (self class) AddRootNode(node [1]gdclass.Node) { //gd:EditorScript.add_root_node
-	r_args := struct{ node gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetNode(node[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_root_node, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ node gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetNode(node[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_root_node, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }
@@ -69,7 +67,7 @@ func (self class) AddRootNode(node [1]gdclass.Node) { //gd:EditorScript.add_root
 // [EditorInterface.GetEditedSceneRoot]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditedSceneRoot
 func (self class) GetScene() [1]gdclass.Node { //gd:EditorScript.get_scene
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_scene, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_scene, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret
@@ -80,7 +78,7 @@ func (self class) GetScene() [1]gdclass.Node { //gd:EditorScript.get_scene
 // [EditorInterface]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface
 func (self class) GetEditorInterface() [1]gdclass.EditorInterface { //gd:EditorScript.get_editor_interface
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_editor_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_editor_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.EditorInterface{gdclass.NewEditorInterface(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret

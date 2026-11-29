@@ -8,7 +8,6 @@ import (
 
 	gdunsafe "graphics.gd"
 
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadcheck"
@@ -28,7 +27,7 @@ func (s Signal) Free() {
 
 func NewSignalOf(object [1]gdreference.Object, signal StringName) Signal {
 	return pointers.New[Signal](makeValue[gdunsafe.Signal](builtin.creation.Signal[2], gdunsafe.ShapeSignal|gdunsafe.ShapeObject<<4|gdunsafe.ShapeStringName<<8, unsafe.Pointer(&struct {
-		object gdextension.Object
+		object gdunsafe.Object
 		signal gdunsafe.StringName
 	}{
 		object: gdreference.GetObject(gdreference.Object(object[0])),

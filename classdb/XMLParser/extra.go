@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/variant/Error"
 )
 
@@ -17,7 +18,7 @@ func (self Instance) OpenUnsafe(buf unsafe.Pointer, size int) error {
 	if runtime.GOOS == "js" {
 		return self.OpenBuffer(unsafe.Slice((*byte)(buf), size))
 	}
-	return error(gd.ToError(Error.Code(xmlParserLoad(uintptr(gd.ObjectChecked(self.AsObject())), buf, size))))
+	return error(gd.ToError(Error.Code(xmlParserLoad(gdcast.To[uintptr](gd.ObjectChecked(self.AsObject())), buf, size))))
 }
 
 // These are the engine's, by way of graphics.gd, which has no reason to

@@ -23,6 +23,7 @@ import (
 	EngineClass "graphics.gd/classdb/Engine"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -40,7 +41,7 @@ import (
 //go:wasmexport reloads_adopt
 func reloads_adopt(class uint64, obj uint64) uint64 {
 	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
-	return uint64(gd.ExtensionInstanceAdopt(gdextension.ExtensionClassID(class), gdextension.Object(obj)))
+	return uint64(gd.ExtensionInstanceAdopt(gdextension.ExtensionClassID(class), gdcast.To[gdunsafe.Object](obj)))
 }
 
 // reloads_ready signals that the guest's registrations are queued: the

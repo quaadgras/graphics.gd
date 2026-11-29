@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -34,8 +32,8 @@ func (self Instance) InstanceHas(base_object Object.Instance) bool { //gd:Script
 //
 // [Object.GetScript]: https://pkg.go.dev/graphics.gd/variant/Object#GetScript
 func (self class) InstanceHas(base_object [1]gdreference.Object) bool { //gd:Script.instance_has
-	r_args := struct{ base_object gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(base_object[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.instance_has, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ base_object gdunsafe.Object }{gdreference.GetObject(gdclass.GetObject(base_object[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.instance_has, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(base_object[0].Anchor())
 	var ret = r_ret

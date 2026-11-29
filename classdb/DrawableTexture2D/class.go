@@ -16,7 +16,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -76,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -230,14 +229,14 @@ type class [1]gdclass.DrawableTexture2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDrawableTexture2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDrawableTexture2D(obj[0])
 		return true
 	}
@@ -253,32 +252,32 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetDrawableTexture2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.DrawableTexture2D{gdclass.NewDrawableTexture2D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.DrawableTexture2D{gdclass.NewDrawableTexture2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetFormat(format DrawableFormat) { //gd:DrawableTexture2D.set_format
 	r_args := struct{ format DrawableFormat }{format}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseMipmaps(mipmaps bool) { //gd:DrawableTexture2D.set_use_mipmaps
 	r_args := struct{ mipmaps bool }{mipmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseMipmaps() bool { //gd:DrawableTexture2D.get_use_mipmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_use_mipmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_use_mipmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -291,18 +290,18 @@ func (self class) Setup(width int64, height int64, format DrawableFormat, color 
 		color       Color.RGBA
 		use_mipmaps bool
 	}{width, height, format, color, use_mipmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.setup, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BlitRect(rect Rect2i.PositionSize, source [1]gdclass.Texture2D, modulate Color.RGBA, mipmap int64, material [1]gdclass.Material) { //gd:DrawableTexture2D.blit_rect
 	r_args := struct {
 		rect     Rect2i.PositionSize
-		source   gdextension.Object
+		source   gdunsafe.Object
 		modulate Color.RGBA
 		mipmap   int64
-		material gdextension.Object
-	}{rect, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(source[0])[0])), modulate, mipmap, gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.blit_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeObject<<20)), unsafe.Pointer(&r_args))
+		material gdunsafe.Object
+	}{rect, gdreference.GetObject(gdclass.GetTexture2D(source[0])[0]), modulate, mipmap, gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.blit_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeObject<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(source[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
@@ -314,9 +313,9 @@ func (self class) BlitRectMulti(rect Rect2i.PositionSize, sources Array.Contains
 		extra_targets gdunsafe.Array
 		modulate      Color.RGBA
 		mipmap        int64
-		material      gdextension.Object
-	}{rect, pointers.Get(gd.InternalArray(sources)), pointers.Get(gd.InternalArray(extra_targets)), modulate, mipmap, gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.blit_rect_multi, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeObject<<24)), unsafe.Pointer(&r_args))
+		material      gdunsafe.Object
+	}{rect, pointers.Get(gd.InternalArray(sources)), pointers.Get(gd.InternalArray(extra_targets)), modulate, mipmap, gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.blit_rect_multi, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeObject<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(sources)
 	runtime.KeepAlive(extra_targets)
@@ -324,7 +323,7 @@ func (self class) BlitRectMulti(rect Rect2i.PositionSize, sources Array.Contains
 }
 func (self class) GenerateMipmaps() { //gd:DrawableTexture2D.generate_mipmaps
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.generate_mipmaps, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.generate_mipmaps, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsDrawableTexture2D() Advanced           { return Advanced(o) }

@@ -18,7 +18,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -77,7 +76,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -365,7 +364,7 @@ Returns array of platform specific features for the specified 'preset'.
 */
 func (Instance) _get_preset_features(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance) []string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -446,7 +445,7 @@ Validates 'option' and returns visibility for the specified 'preset'. Default im
 */
 func (Instance) _get_export_option_visibility(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, option string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -462,7 +461,7 @@ Validates 'option' and returns warning message for the specified 'preset'. Defau
 */
 func (Instance) _get_export_option_warning(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, option string) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var option = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -643,7 +642,7 @@ Implementation should export project to a temporary location, upload and run it 
 */
 func (Instance) _run(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, device int, debug_flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var device = gd.UnsafeGet[int64](p_args, 1)
@@ -684,7 +683,7 @@ Usual implementations call [HasValidExportConfiguration] and [HasValidProjectCon
 */
 func (Instance) _can_export(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -699,7 +698,7 @@ Returns true if export configuration is valid.
 */
 func (Instance) _has_valid_export_configuration(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -714,7 +713,7 @@ Returns true if project configuration is valid.
 */
 func (Instance) _has_valid_project_configuration(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -728,7 +727,7 @@ Returns array of supported binary extensions for the full project export.
 */
 func (Instance) _get_binary_extensions(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance) []string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -755,7 +754,7 @@ This method implementation can call [EditorExportPlatform.SavePack] or [EditorEx
 */
 func (Instance) _export_project(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool, path string, flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -780,7 +779,7 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 */
 func (Instance) _export_pack(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool, path string, flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -805,7 +804,7 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 */
 func (Instance) _export_zip(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool, path string, flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -832,7 +831,7 @@ Note: The patches provided in 'patches' have already been loaded when this metho
 */
 func (Instance) _export_pack_patch(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool, path string, patches []string, flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -861,7 +860,7 @@ Note: The patches provided in 'patches' have already been loaded when this metho
 */
 func (Instance) _export_zip_patch(impl func(ptr gdclass.Receiver, preset EditorExportPreset.Instance, debug bool, path string, patches []string, flags EditorExportPlatform.DebugFlags) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -979,14 +978,14 @@ type class [1]gdclass.EditorExportPlatformExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorExportPlatformExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorExportPlatformExtension(obj[0])
 		return true
 	}
@@ -1002,21 +1001,21 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorExportPlatformExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorExportPlatformExtension{gdclass.NewEditorExportPlatformExtension(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.EditorExportPlatformExtension{gdclass.NewEditorExportPlatformExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _get_preset_features(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1059,7 +1058,7 @@ func (class) _should_update_export_options(impl func(ptr gdclass.Receiver) bool)
 }
 func (class) _get_export_option_visibility(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, option String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -1071,7 +1070,7 @@ func (class) _get_export_option_visibility(impl func(ptr gdclass.Receiver, prese
 }
 func (class) _get_export_option_warning(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, option String.Name) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var option = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -1198,7 +1197,7 @@ func (class) _cleanup(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCall
 }
 func (class) _run(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, device int64, debug_flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var device = gd.UnsafeGet[int64](p_args, 1)
@@ -1222,7 +1221,7 @@ func (class) _get_run_icon(impl func(ptr gdclass.Receiver) [1]gdclass.Texture2D)
 }
 func (class) _can_export(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1233,7 +1232,7 @@ func (class) _can_export(impl func(ptr gdclass.Receiver, preset [1]gdclass.Edito
 }
 func (class) _has_valid_export_configuration(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1244,7 +1243,7 @@ func (class) _has_valid_export_configuration(impl func(ptr gdclass.Receiver, pre
 }
 func (class) _has_valid_project_configuration(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1254,7 +1253,7 @@ func (class) _has_valid_project_configuration(impl func(ptr gdclass.Receiver, pr
 }
 func (class) _get_binary_extensions(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1269,7 +1268,7 @@ func (class) _get_binary_extensions(impl func(ptr gdclass.Receiver, preset [1]gd
 }
 func (class) _export_project(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool, path String.Readable, flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1288,7 +1287,7 @@ func (class) _export_project(impl func(ptr gdclass.Receiver, preset [1]gdclass.E
 }
 func (class) _export_pack(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool, path String.Readable, flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1307,7 +1306,7 @@ func (class) _export_pack(impl func(ptr gdclass.Receiver, preset [1]gdclass.Edit
 }
 func (class) _export_zip(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool, path String.Readable, flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1326,7 +1325,7 @@ func (class) _export_zip(impl func(ptr gdclass.Receiver, preset [1]gdclass.Edito
 }
 func (class) _export_pack_patch(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool, path String.Readable, patches Packed.Strings, flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1347,7 +1346,7 @@ func (class) _export_pack_patch(impl func(ptr gdclass.Receiver, preset [1]gdclas
 }
 func (class) _export_zip_patch(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool, path String.Readable, patches Packed.Strings, flags EditorExportPlatform.DebugFlags) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var preset = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetEditorExportPreset(preset[0])[0])
 		var debug = gd.UnsafeGet[bool](p_args, 1)
@@ -1399,25 +1398,25 @@ func (class) _initialize(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassC
 
 func (self class) SetConfigError(error_text String.Readable) { //gd:EditorExportPlatformExtension.set_config_error
 	r_args := struct{ error_text gdunsafe.String }{pointers.Get(gd.InternalString(error_text))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_config_error, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_config_error, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(error_text)
 }
 func (self class) GetConfigError() String.Readable { //gd:EditorExportPlatformExtension.get_config_error
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_config_error, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_config_error, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetConfigMissingTemplates(missing_templates bool) { //gd:EditorExportPlatformExtension.set_config_missing_templates
 	r_args := struct{ missing_templates bool }{missing_templates}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_config_missing_templates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_config_missing_templates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConfigMissingTemplates() bool { //gd:EditorExportPlatformExtension.get_config_missing_templates
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_config_missing_templates, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_config_missing_templates, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

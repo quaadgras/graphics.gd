@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -45,10 +43,10 @@ func (self Instance) SetCustomDraw(column int, obj Object.Instance, callback str
 func (self class) SetCustomDraw(column int64, obj [1]gdreference.Object, callback String.Name) { //gd:TreeItem.set_custom_draw
 	r_args := struct {
 		column   int64
-		obj      gdextension.Object
+		obj      gdunsafe.Object
 		callback gdunsafe.StringName
-	}{column, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(callback))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
+	}{column, gdreference.GetObject(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalStringName(callback))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(callback)

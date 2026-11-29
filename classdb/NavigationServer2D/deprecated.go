@@ -7,7 +7,6 @@ package NavigationServer2D
 import (
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -35,5 +34,5 @@ func MapForceUpdate(map_ RID.NavigationMap2D) { //gd:NavigationServer2D.map_forc
 func (self class) MapForceUpdate(mapping RID.Any) { //gd:NavigationServer2D.map_force_update
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.map_force_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_force_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }

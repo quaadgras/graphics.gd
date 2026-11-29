@@ -20,7 +20,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -85,7 +84,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -426,7 +425,7 @@ var self [1]gdclass.DisplayServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewDisplayServer(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewDisplayServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -2308,14 +2307,14 @@ type class [1]gdclass.DisplayServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDisplayServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDisplayServer(obj[0])
 		return true
 	}
@@ -2327,14 +2326,14 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) HasFeature(feature Feature) bool { //gd:DisplayServer.has_feature
 	once.Do(singleton)
 	r_args := struct{ feature Feature }{feature}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetName() String.Readable { //gd:DisplayServer.get_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -2344,35 +2343,35 @@ func (self class) HelpSetSearchCallbacks(search_callback Callable.Function, acti
 		search_callback gdunsafe.Callable
 		action_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalCallable(search_callback)), pointers.Get(gd.InternalCallable(action_callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.help_set_search_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.help_set_search_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(search_callback)
 	runtime.KeepAlive(action_callback)
 }
 func (self class) TtsIsSpeaking() bool { //gd:DisplayServer.tts_is_speaking
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.tts_is_speaking, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.tts_is_speaking, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TtsIsPaused() bool { //gd:DisplayServer.tts_is_paused
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.tts_is_paused, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.tts_is_paused, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TtsGetVoices() Array.Contains[Dictionary.Any] { //gd:DisplayServer.tts_get_voices
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.tts_get_voices, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.tts_get_voices, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) TtsGetVoicesForLanguage(language String.Readable) Packed.Strings { //gd:DisplayServer.tts_get_voices_for_language
 	once.Do(singleton)
 	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.tts_get_voices_for_language, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.tts_get_voices_for_language, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -2388,24 +2387,24 @@ func (self class) TtsSpeak(text String.Readable, voice String.Readable, volume i
 		utterance_id int64
 		interrupt    bool
 	}{pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalString(voice)), volume, pitch, rate, utterance_id, interrupt}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tts_speak, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_speak, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(voice)
 }
 func (self class) TtsPause() { //gd:DisplayServer.tts_pause
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tts_pause, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_pause, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsResume() { //gd:DisplayServer.tts_resume
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tts_resume, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_resume, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsStop() { //gd:DisplayServer.tts_stop
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tts_stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsSetUtteranceCallback(event TTSUtteranceEvent, callable Callable.Function) { //gd:DisplayServer.tts_set_utterance_callback
 	once.Do(singleton)
@@ -2413,237 +2412,237 @@ func (self class) TtsSetUtteranceCallback(event TTSUtteranceEvent, callable Call
 		event    TTSUtteranceEvent
 		callable gdunsafe.Callable
 	}{event, pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tts_set_utterance_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_set_utterance_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) IsDarkModeSupported() bool { //gd:DisplayServer.is_dark_mode_supported
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_dark_mode_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_dark_mode_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDarkMode() bool { //gd:DisplayServer.is_dark_mode
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_dark_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_dark_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAccentColor() Color.RGBA { //gd:DisplayServer.get_accent_color
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Color.RGBA](methods.get_accent_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.get_accent_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBaseColor() Color.RGBA { //gd:DisplayServer.get_base_color
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Color.RGBA](methods.get_base_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.get_base_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSystemThemeChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_system_theme_change_callback
 	once.Do(singleton)
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_system_theme_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_system_theme_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) MouseSetMode(mouse_mode MouseModeValue) { //gd:DisplayServer.mouse_set_mode
 	once.Do(singleton)
 	r_args := struct{ mouse_mode MouseModeValue }{mouse_mode}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.mouse_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.mouse_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MouseGetMode() MouseModeValue { //gd:DisplayServer.mouse_get_mode
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MouseModeValue](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.mouse_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MouseModeValue](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.mouse_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WarpMouse(position Vector2i.XY) { //gd:DisplayServer.warp_mouse
 	once.Do(singleton)
 	r_args := struct{ position Vector2i.XY }{position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MouseGetPosition() Vector2i.XY { //gd:DisplayServer.mouse_get_position
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.mouse_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.mouse_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MouseGetButtonState() Input.MouseButtonMask { //gd:DisplayServer.mouse_get_button_state
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Input.MouseButtonMask](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.mouse_get_button_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.MouseButtonMask](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.mouse_get_button_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardSet(clipboard String.Readable) { //gd:DisplayServer.clipboard_set
 	once.Do(singleton)
 	r_args := struct{ clipboard gdunsafe.String }{pointers.Get(gd.InternalString(clipboard))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clipboard_set, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clipboard_set, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard)
 }
 func (self class) ClipboardGet() String.Readable { //gd:DisplayServer.clipboard_get
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.clipboard_get, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.clipboard_get, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ClipboardGetImage() [1]gdclass.Image { //gd:DisplayServer.clipboard_get_image
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.clipboard_get_image, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.clipboard_get_image, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ClipboardHas() bool { //gd:DisplayServer.clipboard_has
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.clipboard_has, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.clipboard_has, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardHasImage() bool { //gd:DisplayServer.clipboard_has_image
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.clipboard_has_image, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.clipboard_has_image, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardSetPrimary(clipboard_primary String.Readable) { //gd:DisplayServer.clipboard_set_primary
 	once.Do(singleton)
 	r_args := struct{ clipboard_primary gdunsafe.String }{pointers.Get(gd.InternalString(clipboard_primary))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clipboard_set_primary, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clipboard_set_primary, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard_primary)
 }
 func (self class) ClipboardGetPrimary() String.Readable { //gd:DisplayServer.clipboard_get_primary
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.clipboard_get_primary, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.clipboard_get_primary, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDisplayCutouts() Array.Contains[Rect2.PositionSize] { //gd:DisplayServer.get_display_cutouts
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.get_display_cutouts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_display_cutouts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Rect2.PositionSize](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetDisplaySafeArea() Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Rect2i.PositionSize](methods.get_display_safe_area, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.get_display_safe_area, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenCount() int64 { //gd:DisplayServer.get_screen_count
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_screen_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_screen_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPrimaryScreen() int64 { //gd:DisplayServer.get_primary_screen
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_primary_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_primary_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetKeyboardFocusScreen() int64 { //gd:DisplayServer.get_keyboard_focus_screen
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_keyboard_focus_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_keyboard_focus_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenFromRect(rect Rect2.PositionSize) int64 { //gd:DisplayServer.get_screen_from_rect
 	once.Do(singleton)
 	r_args := struct{ rect Rect2.PositionSize }{rect}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_screen_from_rect, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_screen_from_rect, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetPosition(screen int64) Vector2i.XY { //gd:DisplayServer.screen_get_position
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.screen_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.screen_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetSize(screen int64) Vector2i.XY { //gd:DisplayServer.screen_get_size
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.screen_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.screen_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetUsableRect(screen int64) Rect2i.PositionSize { //gd:DisplayServer.screen_get_usable_rect
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Rect2i.PositionSize](methods.screen_get_usable_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.screen_get_usable_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetDpi(screen int64) int64 { //gd:DisplayServer.screen_get_dpi
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.screen_get_dpi, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.screen_get_dpi, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetScale(screen int64) float64 { //gd:DisplayServer.screen_get_scale
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.screen_get_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTouchscreenAvailable() bool { //gd:DisplayServer.is_touchscreen_available
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_touchscreen_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_touchscreen_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetMaxScale() float64 { //gd:DisplayServer.screen_get_max_scale
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.screen_get_max_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_max_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetRefreshRate(screen int64) float64 { //gd:DisplayServer.screen_get_refresh_rate
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.screen_get_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetPixel(position Vector2i.XY) Color.RGBA { //gd:DisplayServer.screen_get_pixel
 	once.Do(singleton)
 	r_args := struct{ position Vector2i.XY }{position}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Color.RGBA](methods.screen_get_pixel, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.screen_get_pixel, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetImage(screen int64) [1]gdclass.Image { //gd:DisplayServer.screen_get_image
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.screen_get_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.screen_get_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ScreenGetImageRect(rect Rect2i.PositionSize) [1]gdclass.Image { //gd:DisplayServer.screen_get_image_rect
 	once.Do(singleton)
 	r_args := struct{ rect Rect2i.PositionSize }{rect}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.screen_get_image_rect, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.screen_get_image_rect, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
@@ -2653,38 +2652,38 @@ func (self class) ScreenSetOrientation(orientation ScreenOrientation, screen int
 		orientation ScreenOrientation
 		screen      int64
 	}{orientation, screen}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.screen_set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.screen_set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScreenGetOrientation(screen int64) ScreenOrientation { //gd:DisplayServer.screen_get_orientation
 	once.Do(singleton)
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.To[ScreenOrientation](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.screen_get_orientation, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ScreenOrientation](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.screen_get_orientation, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenSetKeepOn(enable bool) { //gd:DisplayServer.screen_set_keep_on
 	once.Do(singleton)
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.screen_set_keep_on, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.screen_set_keep_on, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ScreenIsKeptOn() bool { //gd:DisplayServer.screen_is_kept_on
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.screen_is_kept_on, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.screen_is_kept_on, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWindowList() Packed.Array[int32] { //gd:DisplayServer.get_window_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](methods.get_window_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[int32]](methods.get_window_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetWindowAtScreenPosition(position Vector2i.XY) int64 { //gd:DisplayServer.get_window_at_screen_position
 	once.Do(singleton)
 	r_args := struct{ position Vector2i.XY }{position}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_window_at_screen_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_window_at_screen_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2694,14 +2693,14 @@ func (self class) WindowGetNativeHandle(handle_type HandleType, window_id int64)
 		handle_type HandleType
 		window_id   int64
 	}{handle_type, window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_native_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_native_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetActivePopup() int64 { //gd:DisplayServer.window_get_active_popup
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_active_popup, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_active_popup, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2711,12 +2710,12 @@ func (self class) WindowSetPopupSafeRect(window int64, rect Rect2i.PositionSize)
 		window int64
 		rect   Rect2i.PositionSize
 	}{window, rect}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_popup_safe_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2i<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_popup_safe_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2i<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetPopupSafeRect(window int64) Rect2i.PositionSize { //gd:DisplayServer.window_get_popup_safe_rect
 	once.Do(singleton)
 	r_args := struct{ window int64 }{window}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Rect2i.PositionSize](methods.window_get_popup_safe_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.window_get_popup_safe_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2726,7 +2725,7 @@ func (self class) WindowSetTitle(title String.Readable, window_id int64) { //gd:
 		title     gdunsafe.String
 		window_id int64
 	}{pointers.Get(gd.InternalString(title)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_title, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_title, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 }
 func (self class) WindowGetTitleSize(title String.Readable, window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_title_size
@@ -2735,7 +2734,7 @@ func (self class) WindowGetTitleSize(title String.Readable, window_id int64) Vec
 		title     gdunsafe.String
 		window_id int64
 	}{pointers.Get(gd.InternalString(title)), window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_title_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_title_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	var ret = r_ret
 	return ret
@@ -2746,13 +2745,13 @@ func (self class) WindowSetMousePassthrough(region Packed.Array[Vector2.XY], win
 		region    gdunsafe.PackedArray[Vector2.XY]
 		window_id int64
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](region)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_mouse_passthrough, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_mouse_passthrough, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(region)
 }
 func (self class) WindowGetCurrentScreen(window_id int64) int64 { //gd:DisplayServer.window_get_current_screen
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_current_screen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_current_screen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2762,19 +2761,19 @@ func (self class) WindowSetCurrentScreen(screen int64, window_id int64) { //gd:D
 		screen    int64
 		window_id int64
 	}{screen, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_current_screen, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_current_screen, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetPosition(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_position
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetPositionWithDecorations(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_position_with_decorations
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_position_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_position_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2784,12 +2783,12 @@ func (self class) WindowSetPosition(position Vector2i.XY, window_id int64) { //g
 		position  Vector2i.XY
 		window_id int64
 	}{position, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_size
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2799,7 +2798,7 @@ func (self class) WindowSetSize(size Vector2i.XY, window_id int64) { //gd:Displa
 		size      Vector2i.XY
 		window_id int64
 	}{size, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetRectChangedCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_rect_changed_callback
 	once.Do(singleton)
@@ -2807,7 +2806,7 @@ func (self class) WindowSetRectChangedCallback(callback Callable.Function, windo
 		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_rect_changed_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_rect_changed_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetWindowEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_window_event_callback
@@ -2816,7 +2815,7 @@ func (self class) WindowSetWindowEventCallback(callback Callable.Function, windo
 		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_window_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_window_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetInputEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_event_callback
@@ -2825,7 +2824,7 @@ func (self class) WindowSetInputEventCallback(callback Callable.Function, window
 		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_input_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_input_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetInputTextCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_text_callback
@@ -2834,7 +2833,7 @@ func (self class) WindowSetInputTextCallback(callback Callable.Function, window_
 		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_input_text_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_input_text_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetDropFilesCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_drop_files_callback
@@ -2843,20 +2842,20 @@ func (self class) WindowSetDropFilesCallback(callback Callable.Function, window_
 		callback  gdunsafe.Callable
 		window_id int64
 	}{pointers.Get(gd.InternalCallable(callback)), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_drop_files_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_drop_files_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowGetAttachedInstanceId(window_id int64) int64 { //gd:DisplayServer.window_get_attached_instance_id
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_attached_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_attached_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetMaxSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_max_size
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_max_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_max_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2866,12 +2865,12 @@ func (self class) WindowSetMaxSize(max_size Vector2i.XY, window_id int64) { //gd
 		max_size  Vector2i.XY
 		window_id int64
 	}{max_size, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetMinSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_min_size
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_min_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_min_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2881,19 +2880,19 @@ func (self class) WindowSetMinSize(min_size Vector2i.XY, window_id int64) { //gd
 		min_size  Vector2i.XY
 		window_id int64
 	}{min_size, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSizeWithDecorations(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_size_with_decorations
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.window_get_size_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_size_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetMode(window_id int64) WindowMode { //gd:DisplayServer.window_get_mode
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.To[WindowMode](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[WindowMode](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
@@ -2903,7 +2902,7 @@ func (self class) WindowSetMode(mode WindowMode, window_id int64) { //gd:Display
 		mode      WindowMode
 		window_id int64
 	}{mode, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetFlag(flag WindowFlags, enabled bool, window_id int64) { //gd:DisplayServer.window_set_flag
 	once.Do(singleton)
@@ -2912,7 +2911,7 @@ func (self class) WindowSetFlag(flag WindowFlags, enabled bool, window_id int64)
 		enabled   bool
 		window_id int64
 	}{flag, enabled, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetFlag(flag WindowFlags, window_id int64) bool { //gd:DisplayServer.window_get_flag
 	once.Do(singleton)
@@ -2920,17 +2919,17 @@ func (self class) WindowGetFlag(flag WindowFlags, window_id int64) bool { //gd:D
 		flag      WindowFlags
 		window_id int64
 	}{flag, window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetIcon(icon [1]gdclass.Image, window_id int64) { //gd:DisplayServer.window_set_icon
 	once.Do(singleton)
 	r_args := struct {
-		icon      gdextension.Object
+		icon      gdunsafe.Object
 		window_id int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(icon[0])[0])), window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetImage(icon[0])[0]), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) WindowSetWindowButtonsOffset(offset Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_window_buttons_offset
@@ -2939,19 +2938,19 @@ func (self class) WindowSetWindowButtonsOffset(offset Vector2i.XY, window_id int
 		offset    Vector2i.XY
 		window_id int64
 	}{offset, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_window_buttons_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_window_buttons_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSafeTitleMargins(window_id int64) Vector3i.XYZ { //gd:DisplayServer.window_get_safe_title_margins
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector3i.XYZ](methods.window_get_safe_title_margins, gdunsafe.Shape(gdunsafe.ShapeVector3i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3i.XYZ](methods.window_get_safe_title_margins, gdunsafe.Shape(gdunsafe.ShapeVector3i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowRequestAttention(window_id int64) { //gd:DisplayServer.window_request_attention
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_request_attention, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_request_attention, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetTaskbarProgressValue(value float64, window_id int64) { //gd:DisplayServer.window_set_taskbar_progress_value
 	once.Do(singleton)
@@ -2959,7 +2958,7 @@ func (self class) WindowSetTaskbarProgressValue(value float64, window_id int64) 
 		value     float64
 		window_id int64
 	}{value, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_taskbar_progress_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_taskbar_progress_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetTaskbarProgressState(state ProgressState, window_id int64) { //gd:DisplayServer.window_set_taskbar_progress_state
 	once.Do(singleton)
@@ -2967,24 +2966,24 @@ func (self class) WindowSetTaskbarProgressState(state ProgressState, window_id i
 		state     ProgressState
 		window_id int64
 	}{state, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_taskbar_progress_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_taskbar_progress_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowMoveToForeground(window_id int64) { //gd:DisplayServer.window_move_to_foreground
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_move_to_foreground, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_move_to_foreground, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowIsFocused(window_id int64) bool { //gd:DisplayServer.window_is_focused
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_is_focused, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_focused, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowCanDraw(window_id int64) bool { //gd:DisplayServer.window_can_draw
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_can_draw, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_can_draw, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2994,7 +2993,7 @@ func (self class) WindowSetTransient(window_id int64, parent_window_id int64) { 
 		window_id        int64
 		parent_window_id int64
 	}{window_id, parent_window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetExclusive(window_id int64, exclusive bool) { //gd:DisplayServer.window_set_exclusive
 	once.Do(singleton)
@@ -3002,7 +3001,7 @@ func (self class) WindowSetExclusive(window_id int64, exclusive bool) { //gd:Dis
 		window_id int64
 		exclusive bool
 	}{window_id, exclusive}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_exclusive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_exclusive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetImeActive(active bool, window_id int64) { //gd:DisplayServer.window_set_ime_active
 	once.Do(singleton)
@@ -3010,7 +3009,7 @@ func (self class) WindowSetImeActive(active bool, window_id int64) { //gd:Displa
 		active    bool
 		window_id int64
 	}{active, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_ime_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetImePosition(position Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_ime_position
 	once.Do(singleton)
@@ -3018,7 +3017,7 @@ func (self class) WindowSetImePosition(position Vector2i.XY, window_id int64) { 
 		position  Vector2i.XY
 		window_id int64
 	}{position, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_ime_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetVsyncMode(vsync_mode VSyncMode, window_id int64) { //gd:DisplayServer.window_set_vsync_mode
 	once.Do(singleton)
@@ -3026,19 +3025,19 @@ func (self class) WindowSetVsyncMode(vsync_mode VSyncMode, window_id int64) { //
 		vsync_mode VSyncMode
 		window_id  int64
 	}{vsync_mode, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_vsync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_vsync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetVsyncMode(window_id int64) VSyncMode { //gd:DisplayServer.window_get_vsync_mode
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.To[VSyncMode](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.window_get_vsync_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[VSyncMode](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_vsync_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsHdrOutputSupported(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_supported
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_is_hdr_output_supported, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_supported, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -3048,19 +3047,19 @@ func (self class) WindowRequestHdrOutput(enable bool, window_id int64) { //gd:Di
 		enable    bool
 		window_id int64
 	}{enable, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_request_hdr_output, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_request_hdr_output, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowIsHdrOutputRequested(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_requested
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_is_hdr_output_requested, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_requested, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsHdrOutputEnabled(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_enabled
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_is_hdr_output_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -3070,19 +3069,19 @@ func (self class) WindowSetHdrOutputReferenceLuminance(reference_luminance float
 		reference_luminance float64
 		window_id           int64
 	}{reference_luminance, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_hdr_output_reference_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_hdr_output_reference_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetHdrOutputReferenceLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_reference_luminance
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.window_get_hdr_output_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetHdrOutputCurrentReferenceLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_current_reference_luminance
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.window_get_hdr_output_current_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_current_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -3092,54 +3091,54 @@ func (self class) WindowSetHdrOutputMaxLuminance(max_luminance float64, window_i
 		max_luminance float64
 		window_id     int64
 	}{max_luminance, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_hdr_output_max_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_hdr_output_max_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetHdrOutputMaxLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_max_luminance
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.window_get_hdr_output_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetHdrOutputCurrentMaxLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_current_max_luminance
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.window_get_hdr_output_current_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_current_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetOutputMaxLinearValue(window_id int64) float64 { //gd:DisplayServer.window_get_output_max_linear_value
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.window_get_output_max_linear_value, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_output_max_linear_value, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsMaximizeAllowed(window_id int64) bool { //gd:DisplayServer.window_is_maximize_allowed
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_is_maximize_allowed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_maximize_allowed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowMaximizeOnTitleDblClick() bool { //gd:DisplayServer.window_maximize_on_title_dbl_click
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_maximize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_maximize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowMinimizeOnTitleDblClick() bool { //gd:DisplayServer.window_minimize_on_title_dbl_click
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.window_minimize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_minimize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowStartDrag(window_id int64) { //gd:DisplayServer.window_start_drag
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_start_drag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_start_drag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowStartResize(edge WindowResizeEdge, window_id int64) { //gd:DisplayServer.window_start_resize
 	once.Do(singleton)
@@ -3147,52 +3146,52 @@ func (self class) WindowStartResize(edge WindowResizeEdge, window_id int64) { //
 		edge      WindowResizeEdge
 		window_id int64
 	}{edge, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_start_resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_start_resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetColor(color Color.RGBA) { //gd:DisplayServer.window_set_color
 	once.Do(singleton)
 	r_args := struct{ color Color.RGBA }{color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.window_set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) AccessibilityShouldIncreaseContrast() int64 { //gd:DisplayServer.accessibility_should_increase_contrast
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.accessibility_should_increase_contrast, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_increase_contrast, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityShouldReduceAnimation() int64 { //gd:DisplayServer.accessibility_should_reduce_animation
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.accessibility_should_reduce_animation, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_reduce_animation, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityShouldReduceTransparency() int64 { //gd:DisplayServer.accessibility_should_reduce_transparency
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.accessibility_should_reduce_transparency, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_reduce_transparency, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityScreenReaderActive() int64 { //gd:DisplayServer.accessibility_screen_reader_active
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.accessibility_screen_reader_active, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_screen_reader_active, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ImeGetSelection() Vector2i.XY { //gd:DisplayServer.ime_get_selection
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2i.XY](methods.ime_get_selection, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.ime_get_selection, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ImeGetText() String.Readable { //gd:DisplayServer.ime_get_text
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.ime_get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.ime_get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -3206,67 +3205,67 @@ func (self class) VirtualKeyboardShow(existing_text String.Readable, position Re
 		cursor_start  int64
 		cursor_end    int64
 	}{pointers.Get(gd.InternalString(existing_text)), position, atype, max_length, cursor_start, cursor_end}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.virtual_keyboard_show, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.virtual_keyboard_show, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(existing_text)
 }
 func (self class) VirtualKeyboardHide() { //gd:DisplayServer.virtual_keyboard_hide
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.virtual_keyboard_hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.virtual_keyboard_hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) VirtualKeyboardGetHeight() int64 { //gd:DisplayServer.virtual_keyboard_get_height
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.virtual_keyboard_get_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.virtual_keyboard_get_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasHardwareKeyboard() bool { //gd:DisplayServer.has_hardware_keyboard
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_hardware_keyboard, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_hardware_keyboard, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHardwareKeyboardConnectionChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_hardware_keyboard_connection_change_callback
 	once.Do(singleton)
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_hardware_keyboard_connection_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_hardware_keyboard_connection_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) CursorSetShape(shape CursorShape) { //gd:DisplayServer.cursor_set_shape
 	once.Do(singleton)
 	r_args := struct{ shape CursorShape }{shape}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.cursor_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.cursor_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CursorGetShape() CursorShape { //gd:DisplayServer.cursor_get_shape
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[CursorShape](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.cursor_get_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CursorShape](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.cursor_get_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) CursorSetCustomImage(cursor [1]gdclass.Resource, shape CursorShape, hotspot Vector2.XY) { //gd:DisplayServer.cursor_set_custom_image
 	once.Do(singleton)
 	r_args := struct {
-		cursor  gdextension.Object
+		cursor  gdunsafe.Object
 		shape   CursorShape
 		hotspot Vector2.XY
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(cursor[0])[0])), shape, hotspot}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.cursor_set_custom_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetResource(cursor[0])[0]), shape, hotspot}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.cursor_set_custom_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(cursor[0].Anchor())
 }
 func (self class) GetSwapCancelOk() bool { //gd:DisplayServer.get_swap_cancel_ok
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.get_swap_cancel_ok, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.get_swap_cancel_ok, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) EnableForStealingFocus(process_id int64) { //gd:DisplayServer.enable_for_stealing_focus
 	once.Do(singleton)
 	r_args := struct{ process_id int64 }{process_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.enable_for_stealing_focus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.enable_for_stealing_focus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) DialogShow(title String.Readable, description String.Readable, buttons Packed.Strings, callback Callable.Function) Error.Code { //gd:DisplayServer.dialog_show
 	once.Do(singleton)
@@ -3276,7 +3275,7 @@ func (self class) DialogShow(title String.Readable, description String.Readable,
 		buttons     gdunsafe.PackedArray[gdunsafe.String]
 		callback    gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalPackedStrings(buttons)), pointers.Get(gd.InternalCallable(callback))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(description)
 	runtime.KeepAlive(buttons)
@@ -3292,7 +3291,7 @@ func (self class) DialogInputText(title String.Readable, description String.Read
 		existing_text gdunsafe.String
 		callback      gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(existing_text)), pointers.Get(gd.InternalCallable(callback))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.dialog_input_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.dialog_input_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(description)
 	runtime.KeepAlive(existing_text)
@@ -3312,7 +3311,7 @@ func (self class) FileDialogShow(title String.Readable, current_directory String
 		callback          gdunsafe.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.file_dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapePackedArray<<24)|(gdunsafe.ShapeCallable<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.file_dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapePackedArray<<24)|(gdunsafe.ShapeCallable<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(current_directory)
 	runtime.KeepAlive(filename)
@@ -3335,7 +3334,7 @@ func (self class) FileDialogWithOptionsShow(title String.Readable, current_direc
 		callback          gdunsafe.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(root)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalArray(options)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.file_dialog_with_options_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapePackedArray<<28)|(gdunsafe.ShapeArray<<32)|(gdunsafe.ShapeCallable<<36)|(gdunsafe.ShapeInt<<40)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.file_dialog_with_options_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapePackedArray<<28)|(gdunsafe.ShapeArray<<32)|(gdunsafe.ShapeCallable<<36)|(gdunsafe.ShapeInt<<40)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(current_directory)
 	runtime.KeepAlive(root)
@@ -3349,64 +3348,64 @@ func (self class) FileDialogWithOptionsShow(title String.Readable, current_direc
 func (self class) Beep() { //gd:DisplayServer.beep
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.beep, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.beep, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) KeyboardGetLayoutCount() int64 { //gd:DisplayServer.keyboard_get_layout_count
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.keyboard_get_layout_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_layout_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardGetCurrentLayout() int64 { //gd:DisplayServer.keyboard_get_current_layout
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.keyboard_get_current_layout, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_current_layout, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardSetCurrentLayout(index int64) { //gd:DisplayServer.keyboard_set_current_layout
 	once.Do(singleton)
 	r_args := struct{ index int64 }{index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.keyboard_set_current_layout, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.keyboard_set_current_layout, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) KeyboardGetLayoutLanguage(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_language
 	once.Do(singleton)
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.keyboard_get_layout_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.keyboard_get_layout_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) KeyboardGetLayoutName(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_name
 	once.Do(singleton)
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.keyboard_get_layout_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.keyboard_get_layout_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) KeyboardGetKeycodeFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_keycode_from_physical
 	once.Do(singleton)
 	r_args := struct{ keycode Input.Key }{keycode}
-	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.keyboard_get_keycode_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_keycode_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardGetLabelFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_label_from_physical
 	once.Do(singleton)
 	r_args := struct{ keycode Input.Key }{keycode}
-	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.keyboard_get_label_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_label_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ShowEmojiAndSymbolPicker() { //gd:DisplayServer.show_emoji_and_symbol_picker
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.show_emoji_and_symbol_picker, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.show_emoji_and_symbol_picker, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) ColorPicker(callback Callable.Function) bool { //gd:DisplayServer.color_picker
 	once.Do(singleton)
 	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.color_picker, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.color_picker, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 	var ret = r_ret
 	return ret
@@ -3414,33 +3413,33 @@ func (self class) ColorPicker(callback Callable.Function) bool { //gd:DisplaySer
 func (self class) ProcessEvents() { //gd:DisplayServer.process_events
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.process_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.process_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) ForceProcessAndDropEvents() { //gd:DisplayServer.force_process_and_drop_events
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.force_process_and_drop_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.force_process_and_drop_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) SetNativeIcon(filename String.Readable) { //gd:DisplayServer.set_native_icon
 	once.Do(singleton)
 	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_native_icon, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_native_icon, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filename)
 }
 func (self class) SetIcon(image [1]gdclass.Image) { //gd:DisplayServer.set_icon
 	once.Do(singleton)
-	r_args := struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ image gdunsafe.Object }{gdreference.GetObject(gdclass.GetImage(image[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) CreateStatusIndicator(icon [1]gdclass.Texture2D, tooltip String.Readable, callback Callable.Function) int64 { //gd:DisplayServer.create_status_indicator
 	once.Do(singleton)
 	r_args := struct {
-		icon     gdextension.Object
+		icon     gdunsafe.Object
 		tooltip  gdunsafe.String
 		callback gdunsafe.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(tooltip)), pointers.Get(gd.InternalCallable(callback))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.create_status_indicator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(tooltip)), pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.create_status_indicator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(tooltip)
 	runtime.KeepAlive(callback)
@@ -3451,9 +3450,9 @@ func (self class) StatusIndicatorSetIcon(id int64, icon [1]gdclass.Texture2D) { 
 	once.Do(singleton)
 	r_args := struct {
 		id   int64
-		icon gdextension.Object
-	}{id, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.status_indicator_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		icon gdunsafe.Object
+	}{id, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) StatusIndicatorSetTooltip(id int64, tooltip String.Readable) { //gd:DisplayServer.status_indicator_set_tooltip
@@ -3462,7 +3461,7 @@ func (self class) StatusIndicatorSetTooltip(id int64, tooltip String.Readable) {
 		id      int64
 		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.status_indicator_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) StatusIndicatorSetMenu(id int64, menu_rid RID.Any) { //gd:DisplayServer.status_indicator_set_menu
@@ -3471,7 +3470,7 @@ func (self class) StatusIndicatorSetMenu(id int64, menu_rid RID.Any) { //gd:Disp
 		id       int64
 		menu_rid RID.Any
 	}{id, menu_rid}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.status_indicator_set_menu, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_menu, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) StatusIndicatorSetCallback(id int64, callback Callable.Function) { //gd:DisplayServer.status_indicator_set_callback
 	once.Do(singleton)
@@ -3479,85 +3478,85 @@ func (self class) StatusIndicatorSetCallback(id int64, callback Callable.Functio
 		id       int64
 		callback gdunsafe.Callable
 	}{id, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.status_indicator_set_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) StatusIndicatorGetRect(id int64) Rect2.PositionSize { //gd:DisplayServer.status_indicator_get_rect
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Rect2.PositionSize](methods.status_indicator_get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2.PositionSize](methods.status_indicator_get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) DeleteStatusIndicator(id int64) { //gd:DisplayServer.delete_status_indicator
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.delete_status_indicator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.delete_status_indicator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) TabletGetDriverCount() int64 { //gd:DisplayServer.tablet_get_driver_count
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.tablet_get_driver_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.tablet_get_driver_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TabletGetDriverName(idx int64) String.Readable { //gd:DisplayServer.tablet_get_driver_name
 	once.Do(singleton)
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.tablet_get_driver_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.tablet_get_driver_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletGetCurrentDriver() String.Readable { //gd:DisplayServer.tablet_get_current_driver
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.tablet_get_current_driver, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.tablet_get_current_driver, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletSetCurrentDriver(name String.Readable) { //gd:DisplayServer.tablet_set_current_driver
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.tablet_set_current_driver, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tablet_set_current_driver, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) IsWindowTransparencyAvailable() bool { //gd:DisplayServer.is_window_transparency_available
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_window_transparency_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_window_transparency_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegisterAdditionalOutput(obj [1]gdreference.Object) { //gd:DisplayServer.register_additional_output
 	once.Do(singleton)
-	r_args := struct{ obj gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.register_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ obj gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) UnregisterAdditionalOutput(obj [1]gdreference.Object) { //gd:DisplayServer.unregister_additional_output
 	once.Do(singleton)
-	r_args := struct{ obj gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.unregister_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ obj gdunsafe.Object }{gdreference.GetObject(gdclass.GetObject(obj[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) HasAdditionalOutputs() bool { //gd:DisplayServer.has_additional_outputs
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_additional_outputs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_additional_outputs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInPipMode(window_id int64) bool { //gd:DisplayServer.is_in_pip_mode
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_in_pip_mode, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_in_pip_mode, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) PipModeEnter(window_id int64) { //gd:DisplayServer.pip_mode_enter
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.pip_mode_enter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_enter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) PipModeSetAspectRatio(numerator int64, denominator int64, window_id int64) { //gd:DisplayServer.pip_mode_set_aspect_ratio
 	once.Do(singleton)
@@ -3566,7 +3565,7 @@ func (self class) PipModeSetAspectRatio(numerator int64, denominator int64, wind
 		denominator int64
 		window_id   int64
 	}{numerator, denominator, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.pip_mode_set_aspect_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_set_aspect_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) PipModeSetAutoEnterOnBackground(auto_enter_on_background bool, window_id int64) { //gd:DisplayServer.pip_mode_set_auto_enter_on_background
 	once.Do(singleton)
@@ -3574,7 +3573,7 @@ func (self class) PipModeSetAutoEnterOnBackground(auto_enter_on_background bool,
 		auto_enter_on_background bool
 		window_id                int64
 	}{auto_enter_on_background, window_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.pip_mode_set_auto_enter_on_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_set_auto_enter_on_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 /*

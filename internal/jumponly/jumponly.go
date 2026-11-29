@@ -51,7 +51,7 @@ func Call[T gdunsafe.Returnable](object gdunsafe.Object, method gdunsafe.Method,
 		ptrs[i-1] = unsafe.Add(argptr, offset)
 		offset += uintptr(code.Size())
 	}
-	call(gdcast.To[uintptr](method), uintptr(gdcast.ObjectWord(object)), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
+	call(gdcast.To[uintptr](method), gdcast.To[uintptr](object), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
 	return result
 }
 

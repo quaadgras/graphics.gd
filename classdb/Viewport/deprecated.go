@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -96,10 +94,10 @@ func (self MoreArgs) PushUnhandledInput(event InputEvent.Instance, in_local_coor
 // [PushInput]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PushInput
 func (self class) PushUnhandledInput(event [1]gdclass.InputEvent, in_local_coords bool) { //gd:Viewport.push_unhandled_input
 	r_args := struct {
-		event           gdextension.Object
+		event           gdunsafe.Object
 		in_local_coords bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), in_local_coords}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.push_unhandled_input, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]), in_local_coords}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_unhandled_input, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(event[0].Anchor())
 }

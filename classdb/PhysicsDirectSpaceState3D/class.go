@@ -18,7 +18,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -76,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -338,14 +337,14 @@ type class [1]gdclass.PhysicsDirectSpaceState3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsDirectSpaceState3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsDirectSpaceState3D(obj[0])
 		return true
 	}
@@ -361,33 +360,33 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPhysicsDirectSpaceState3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.PhysicsDirectSpaceState3D{gdclass.NewPhysicsDirectSpaceState3D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.PhysicsDirectSpaceState3D{gdclass.NewPhysicsDirectSpaceState3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) IntersectPoint(parameters [1]gdclass.PhysicsPointQueryParameters3D, max_results int64) Array.Contains[Dictionary.Any] { //gd:PhysicsDirectSpaceState3D.intersect_point
 	r_args := struct {
-		parameters  gdextension.Object
+		parameters  gdunsafe.Object
 		max_results int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsPointQueryParameters3D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.intersect_point, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetPhysicsPointQueryParameters3D(parameters[0])[0]), max_results}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.intersect_point, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) IntersectRay(parameters [1]gdclass.PhysicsRayQueryParameters3D) Dictionary.Any { //gd:PhysicsDirectSpaceState3D.intersect_ray
-	r_args := struct{ parameters gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsRayQueryParameters3D(parameters[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.intersect_ray, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ parameters gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsRayQueryParameters3D(parameters[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.intersect_ray, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -395,18 +394,18 @@ func (self class) IntersectRay(parameters [1]gdclass.PhysicsRayQueryParameters3D
 }
 func (self class) IntersectShape(parameters [1]gdclass.PhysicsShapeQueryParameters3D, max_results int64) Array.Contains[Dictionary.Any] { //gd:PhysicsDirectSpaceState3D.intersect_shape
 	r_args := struct {
-		parameters  gdextension.Object
+		parameters  gdunsafe.Object
 		max_results int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.intersect_shape, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0]), max_results}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.intersect_shape, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) CastMotion(parameters [1]gdclass.PhysicsShapeQueryParameters3D) Packed.Array[float32] { //gd:PhysicsDirectSpaceState3D.cast_motion
-	r_args := struct{ parameters gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[float32]](methods.cast_motion, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ parameters gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[float32]](methods.cast_motion, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
@@ -414,18 +413,18 @@ func (self class) CastMotion(parameters [1]gdclass.PhysicsShapeQueryParameters3D
 }
 func (self class) CollideShape(parameters [1]gdclass.PhysicsShapeQueryParameters3D, max_results int64) Array.Contains[Vector3.XYZ] { //gd:PhysicsDirectSpaceState3D.collide_shape
 	r_args := struct {
-		parameters  gdextension.Object
+		parameters  gdunsafe.Object
 		max_results int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.collide_shape, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0]), max_results}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.collide_shape, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetRestInfo(parameters [1]gdclass.PhysicsShapeQueryParameters3D) Dictionary.Any { //gd:PhysicsDirectSpaceState3D.get_rest_info
-	r_args := struct{ parameters gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_rest_info, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ parameters gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters3D(parameters[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_rest_info, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))

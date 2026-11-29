@@ -22,7 +22,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -84,7 +83,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -422,7 +421,7 @@ The return value is used to determine if this [GLTFDocumentExtension] instance s
 */
 func (Instance) _import_preflight(impl func(ptr gdclass.Receiver, state GLTFState.Instance, extensions []string) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -470,10 +469,10 @@ Runs when parsing the node extensions of a GLTFNode. This method can be used to 
 */
 func (Instance) _parse_node_extensions(impl func(ptr gdclass.Receiver, state GLTFState.Instance, gltf_node GLTFNode.Instance, extensions map[string]any) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var extensions = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
@@ -499,14 +498,14 @@ Runs when parsing image data from a glTF file. The data could be sourced from a 
 */
 func (Instance) _parse_image_data(impl func(ptr gdclass.Receiver, state GLTFState.Instance, image_data []byte, mime_type string, ret_image Image.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](image_data.Array)))
 		var mime_type = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(mime_type))
-		var ret_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var ret_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(ret_image[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -548,12 +547,12 @@ Runs when parsing the texture JSON from the glTF textures array. This can be use
 */
 func (Instance) _parse_texture_json(impl func(ptr gdclass.Receiver, state GLTFState.Instance, texture_json map[string]any, ret_gltf_texture GLTFTexture.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var texture_json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(texture_json))
-		var ret_gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var ret_gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFTexture(ret_gltf_texture[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -581,7 +580,7 @@ In many cases, 'partial_paths' will contain the start of a path, allowing the ex
 */
 func (Instance) _import_object_model_property(impl func(ptr gdclass.Receiver, state GLTFState.Instance, split_json_pointer []string, partial_paths []string) GLTFObjectModelProperty.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -604,7 +603,7 @@ This method can be used to modify any of the data imported so far after parsing 
 */
 func (Instance) _import_post_parse(impl func(ptr gdclass.Receiver, state GLTFState.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -628,7 +627,7 @@ This method can be used to modify or read from any of the processed data structu
 */
 func (Instance) _import_pre_generate(impl func(ptr gdclass.Receiver, state GLTFState.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -654,13 +653,13 @@ Note: The 'scene_parent' parameter may be null if this is the single root node.
 */
 func (Instance) _generate_scene_node(impl func(ptr gdclass.Receiver, state GLTFState.Instance, gltf_node GLTFNode.Instance, scene_parent Node.Instance) Node3D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
-		var scene_parent = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var scene_parent = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene_parent[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -684,15 +683,15 @@ This method can be used to make modifications to each of the generated Godot sce
 */
 func (Instance) _import_node(impl func(ptr gdclass.Receiver, state GLTFState.Instance, gltf_node GLTFNode.Instance, json map[string]any, node Node.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(json))
-		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -713,10 +712,10 @@ This method can be used to modify the final Godot scene generated by the import 
 */
 func (Instance) _import_post(impl func(ptr gdclass.Receiver, state GLTFState.Instance, root Node.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -741,7 +740,7 @@ Unlike the rest of the export methods, this does not run when calling a [GLTFDoc
 */
 func (Instance) _export_get_property_list(impl func(ptr gdclass.Receiver, root_node Node.Instance) [][]struct{}) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var root_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var root_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root_node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -764,10 +763,10 @@ The return value is used to determine if this [GLTFDocumentExtension] instance s
 */
 func (Instance) _export_preflight(impl func(ptr gdclass.Receiver, state GLTFState.Instance, root Node.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -792,13 +791,13 @@ Runs when converting the data from a Godot scene node. This method can be used t
 */
 func (Instance) _convert_scene_node(impl func(ptr gdclass.Receiver, state GLTFState.Instance, gltf_node GLTFNode.Instance, scene_node Node.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
-		var scene_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var scene_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene_node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -816,10 +815,10 @@ This method can be used to modify the converted node data structures before seri
 */
 func (Instance) _export_post_convert(impl func(ptr gdclass.Receiver, state GLTFState.Instance, root Node.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -845,7 +844,7 @@ This method can be used to alter the state before performing serialization. It r
 */
 func (Instance) _export_preserialize(impl func(ptr gdclass.Receiver, state GLTFState.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -874,16 +873,16 @@ The parameters provide context for the property, including the NodePath, the God
 */
 func (Instance) _export_object_model_property(impl func(ptr gdclass.Receiver, state GLTFState.Instance, node_path string, godot_node Node.Instance, gltf_node_index int, target_object Object.Instance, target_depth int) GLTFObjectModelProperty.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var node_path = Path.ToNode(String.Via(gd.WrapNodePath(pointers.Pin(pointers.New[gd.NodePath](gd.UnsafeGet[gdunsafe.NodePath](p_args, 1))))))
 		defer pointers.End(gd.InternalNodePath(node_path))
-		var godot_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var godot_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(godot_node[0])[0])
 		var gltf_node_index = gd.UnsafeGet[int64](p_args, 3)
-		var target_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 4), gd.Free)}
+		var target_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 4), gd.Free)}
 		defer gdreference.EndObject(target_object[0])
 		var target_depth = gd.UnsafeGet[int64](p_args, 5)
 		self := gdclass.ReceiverOf(class)
@@ -932,10 +931,10 @@ This method must set the image MIME type in the 'image_dict' with the "mimeType"
 */
 func (Instance) _serialize_image_to_bytes(impl func(ptr gdclass.Receiver, state GLTFState.Instance, image Image.Instance, image_dict map[string][]uint8, image_format string, lossy_quality Float.X) []byte) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(image[0])[0])
 		var image_dict = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
@@ -966,10 +965,10 @@ This method is run when saving images separately from the glTF file. When images
 */
 func (Instance) _save_image_at_path(impl func(ptr gdclass.Receiver, state GLTFState.Instance, image Image.Instance, file_path string, image_format string, lossy_quality Float.X) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(image[0])[0])
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -1001,12 +1000,12 @@ This method can be used to set up the extensions for the texture JSON by editing
 */
 func (Instance) _serialize_texture_json(impl func(ptr gdclass.Receiver, state GLTFState.Instance, texture_json map[string]any, gltf_texture GLTFTexture.Instance, image_format string) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var texture_json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(texture_json))
-		var gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFTexture(gltf_texture[0])[0])
 		var image_format = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 3)))))
@@ -1035,15 +1034,15 @@ This method can be used to modify the final JSON of each node. Data should be pr
 */
 func (Instance) _export_node(impl func(ptr gdclass.Receiver, state GLTFState.Instance, gltf_node GLTFNode.Instance, json map[string]any, node Node.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(json))
-		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1064,7 +1063,7 @@ This method can be used to modify the final JSON of the generated glTF file.
 */
 func (Instance) _export_post(impl func(ptr gdclass.Receiver, state GLTFState.Instance) error) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1084,14 +1083,14 @@ type class [1]gdclass.GLTFDocumentExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFDocumentExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFDocumentExtension(obj[0])
 		return true
 	}
@@ -1107,21 +1106,21 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFDocumentExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFDocumentExtension{gdclass.NewGLTFDocumentExtension(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.GLTFDocumentExtension{gdclass.NewGLTFDocumentExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _import_preflight(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, extensions Packed.Strings) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -1150,10 +1149,10 @@ func (class) _get_supported_extensions(impl func(ptr gdclass.Receiver) Packed.St
 }
 func (class) _parse_node_extensions(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, gltf_node [1]gdclass.GLTFNode, extensions Dictionary.Any) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var extensions = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
@@ -1170,14 +1169,14 @@ func (class) _parse_node_extensions(impl func(ptr gdclass.Receiver, state [1]gdc
 }
 func (class) _parse_image_data(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, image_data Packed.Bytes, mime_type String.Readable, ret_image [1]gdclass.Image) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](image_data.Array)))
 		var mime_type = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(mime_type))
-		var ret_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var ret_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(ret_image[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1204,12 +1203,12 @@ func (class) _get_image_file_extension(impl func(ptr gdclass.Receiver) String.Re
 }
 func (class) _parse_texture_json(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, texture_json Dictionary.Any, ret_gltf_texture [1]gdclass.GLTFTexture) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var texture_json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(texture_json))
-		var ret_gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var ret_gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFTexture(ret_gltf_texture[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1224,7 +1223,7 @@ func (class) _parse_texture_json(impl func(ptr gdclass.Receiver, state [1]gdclas
 }
 func (class) _import_object_model_property(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, split_json_pointer Packed.Strings, partial_paths Array.Contains[Path.ToNode]) [1]gdclass.GLTFObjectModelProperty) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -1238,7 +1237,7 @@ func (class) _import_object_model_property(impl func(ptr gdclass.Receiver, state
 }
 func (class) _import_post_parse(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1253,7 +1252,7 @@ func (class) _import_post_parse(impl func(ptr gdclass.Receiver, state [1]gdclass
 }
 func (class) _import_pre_generate(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1268,13 +1267,13 @@ func (class) _import_pre_generate(impl func(ptr gdclass.Receiver, state [1]gdcla
 }
 func (class) _generate_scene_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, gltf_node [1]gdclass.GLTFNode, scene_parent [1]gdclass.Node) [1]gdclass.Node3D) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
-		var scene_parent = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var scene_parent = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene_parent[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1289,15 +1288,15 @@ func (class) _generate_scene_node(impl func(ptr gdclass.Receiver, state [1]gdcla
 }
 func (class) _import_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, gltf_node [1]gdclass.GLTFNode, json Dictionary.Any, node [1]gdclass.Node) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(json))
-		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1312,10 +1311,10 @@ func (class) _import_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFS
 }
 func (class) _import_post(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, root [1]gdclass.Node) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1330,7 +1329,7 @@ func (class) _import_post(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFS
 }
 func (class) _export_get_property_list(impl func(ptr gdclass.Receiver, root_node [1]gdclass.Node) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var root_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var root_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root_node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1345,10 +1344,10 @@ func (class) _export_get_property_list(impl func(ptr gdclass.Receiver, root_node
 }
 func (class) _export_preflight(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, root [1]gdclass.Node) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1363,13 +1362,13 @@ func (class) _export_preflight(impl func(ptr gdclass.Receiver, state [1]gdclass.
 }
 func (class) _convert_scene_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, gltf_node [1]gdclass.GLTFNode, scene_node [1]gdclass.Node)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
-		var scene_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var scene_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene_node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1378,10 +1377,10 @@ func (class) _convert_scene_node(impl func(ptr gdclass.Receiver, state [1]gdclas
 }
 func (class) _export_post_convert(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, root [1]gdclass.Node) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var root = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(root[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1396,7 +1395,7 @@ func (class) _export_post_convert(impl func(ptr gdclass.Receiver, state [1]gdcla
 }
 func (class) _export_preserialize(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1411,16 +1410,16 @@ func (class) _export_preserialize(impl func(ptr gdclass.Receiver, state [1]gdcla
 }
 func (class) _export_object_model_property(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, node_path Path.ToNode, godot_node [1]gdclass.Node, gltf_node_index int64, target_object [1]gdreference.Object, target_depth int64) [1]gdclass.GLTFObjectModelProperty) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var node_path = Path.ToNode(String.Via(gd.WrapNodePath(pointers.Pin(pointers.New[gd.NodePath](gd.UnsafeGet[gdunsafe.NodePath](p_args, 1))))))
 		defer pointers.End(gd.InternalNodePath(node_path))
-		var godot_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var godot_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(godot_node[0])[0])
 		var gltf_node_index = gd.UnsafeGet[int64](p_args, 3)
-		var target_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 4), gd.Free)}
+		var target_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 4), gd.Free)}
 		defer gdreference.EndObject(target_object[0])
 		var target_depth = gd.UnsafeGet[int64](p_args, 5)
 		self := gdclass.ReceiverOf(class)
@@ -1442,10 +1441,10 @@ func (class) _get_saveable_image_formats(impl func(ptr gdclass.Receiver) Packed.
 }
 func (class) _serialize_image_to_bytes(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, image [1]gdclass.Image, image_dict Dictionary.Any, image_format String.Readable, lossy_quality float64) Packed.Bytes) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(image[0])[0])
 		var image_dict = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
@@ -1465,10 +1464,10 @@ func (class) _serialize_image_to_bytes(impl func(ptr gdclass.Receiver, state [1]
 }
 func (class) _save_image_at_path(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, image [1]gdclass.Image, file_path String.Readable, image_format String.Readable, lossy_quality float64) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(image[0])[0])
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -1488,12 +1487,12 @@ func (class) _save_image_at_path(impl func(ptr gdclass.Receiver, state [1]gdclas
 }
 func (class) _serialize_texture_json(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, texture_json Dictionary.Any, gltf_texture [1]gdclass.GLTFTexture, image_format String.Readable) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		var texture_json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(texture_json))
-		var gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
+		var gltf_texture = [1]gdclass.GLTFTexture{gdclass.NewGLTFTexture(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 2), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFTexture(gltf_texture[0])[0])
 		var image_format = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 3)))))
@@ -1510,15 +1509,15 @@ func (class) _serialize_texture_json(impl func(ptr gdclass.Receiver, state [1]gd
 }
 func (class) _export_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState, gltf_node [1]gdclass.GLTFNode, json Dictionary.Any, node [1]gdclass.Node) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var gltf_node = [1]gdclass.GLTFNode{gdclass.NewGLTFNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFNode(gltf_node[0])[0])
 		var json = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 2)))))
 		defer pointers.End(gd.InternalDictionary(json))
-		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 3), gd.Free))}
+		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 3), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -1533,7 +1532,7 @@ func (class) _export_node(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFS
 }
 func (class) _export_post(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
 		self := gdclass.ReceiverOf(class)

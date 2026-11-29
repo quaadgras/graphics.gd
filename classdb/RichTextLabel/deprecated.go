@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-
 	gdunsafe "graphics.gd"
 
 	gd "graphics.gd/internal"
@@ -32,7 +30,7 @@ func (self Instance) IsReady() bool { //gd:RichTextLabel.is_ready
 // [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 func (self class) IsReady() bool { //gd:RichTextLabel.is_ready
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_ready, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_ready, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

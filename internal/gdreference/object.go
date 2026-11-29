@@ -1,12 +1,11 @@
 package gdreference
 
 import (
-	gdunsafe "graphics.gd"
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/threadcheck"
 )
 
@@ -36,24 +35,24 @@ type Object struct {
 }
 
 // RawObject returns an unsafe [Object] reference from a raw
-// [gdextension.Object] pointer, no memory safety protections
+// [gdunsafe.Object] pointer, no memory safety protections
 // will apply to the result.
-func RawObject(obj gdextension.Object) Object {
-	if obj == 0 {
+func RawObject(obj gdunsafe.Object) Object {
+	if obj == (gdunsafe.Object{}) {
 		return Object{}
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(obj).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(obj.ID())
 	return Object{assigned: object{inEngine: obj, objectID: id}}
 }
 
 // LetObject creates an engine-owned [Object] reference.
-func LetObject(obj gdextension.Object) Object {
-	if obj == 0 {
+func LetObject(obj gdunsafe.Object) Object {
+	if obj == (gdunsafe.Object{}) {
 		return Object{}
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(obj).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(obj.ID())
 	var revision uint64
 	if threadcheck.Main() {
 		revision = now
@@ -65,10 +64,10 @@ func LetObject(obj gdextension.Object) Object {
 	}
 }
 
-// PinObject writes a [gdextension.Object] into an existing [Object] pointer on the heap.
+// PinObject writes a [gdunsafe.Object] into an existing [Object] pointer on the heap.
 // Useful for extension classes, object is not automatically freed.
-func PinObject(obj *Object, raw gdextension.Object) {
-	if raw == 0 {
+func PinObject(obj *Object, raw gdunsafe.Object) {
+	if raw == (gdunsafe.Object{}) {
 		*obj = Object{}
 		return
 	}
@@ -76,8 +75,8 @@ func PinObject(obj *Object, raw gdextension.Object) {
 		obj.revision = 0
 		return
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(raw).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(raw.ID())
 	obj.sentinel = &obj.assigned
 	obj.assigned = object{objectID: id, inEngine: raw}
 }
@@ -93,12 +92,12 @@ func PinObject(obj *Object, raw gdextension.Object) {
 // threadcheck_wasm.go. Without this, a goroutine on web that held an object
 // across a frame had it freed underneath it; this is the object-side match of
 // the same gate on gd.Wrap*, which anchors reference types.
-func OwnObject(obj gdextension.Object, free func(gdextension.Object)) Object {
-	if obj == 0 {
+func OwnObject(obj gdunsafe.Object, free func(gdunsafe.Object)) Object {
+	if obj == (gdunsafe.Object{}) {
 		return Object{}
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(obj).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(obj.ID())
 	var sentinel *object
 	var revision uint64
 	var result Object
@@ -138,10 +137,10 @@ func NewObject() Object {
 }
 
 // PinnedObjectID returns the instance ID that [PinObject] recorded for obj.
-func PinnedObjectID(obj *Object) gdextension.ObjectID { return obj.assigned.objectID }
+func PinnedObjectID(obj *Object) gdunsafe.ObjectID { return obj.assigned.objectID }
 
 // GetObject returns the underlying engine pointer for an [Object].
-func GetObject(obj Object) gdextension.Object {
+func GetObject(obj Object) gdunsafe.Object {
 	if obj.sentinel == nil {
 		return obj.assigned.inEngine
 	}
@@ -183,16 +182,16 @@ func (obj Object) Anchor() unsafe.Pointer { return unsafe.Pointer(obj.sentinel) 
 
 // SetObject sets the underlying engine pointer for a [TypeStatic]
 // [Object] created with [NewObject].
-func SetObject(obj Object, val gdextension.Object) {
+func SetObject(obj Object, val gdunsafe.Object) {
 	if obj.assigned != (object{}) {
 		panic("SetObject can only be used with objects created by NewObject")
 	}
-	if val == 0 {
+	if val == (gdunsafe.Object{}) {
 		*obj.sentinel = object{}
 		return
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(val).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(val.ID())
 	obj.sentinel.inEngine = val
 	obj.sentinel.objectID = id
 }
@@ -200,7 +199,7 @@ func SetObject(obj Object, val gdextension.Object) {
 var borrowSentinel object
 
 // AskObject returns lifetime information for the object.
-func AskObject(obj Object) (gdextension.Object, Type) {
+func AskObject(obj Object) (gdunsafe.Object, Type) {
 	if obj.revision&deferredBit != 0 {
 		return resolveDeferred(obj), TypeBorrow
 	}
@@ -218,23 +217,23 @@ func AskObject(obj Object) (gdextension.Object, Type) {
 		if threadcheck.Main() && obj.revision == now {
 			return obj.assigned.inEngine, TypeBorrow
 		}
-		return gdcast.ObjectWord(gdunsafe.ObjectID(obj.assigned.objectID).Object()), TypeBorrow
+		return gdunsafe.ObjectID(obj.assigned.objectID).Object(), TypeBorrow
 	}
 	if obj.assigned.objectID == 0 {
-		if obj.assigned.inEngine == 0 {
-			if obj.sentinel.inEngine == 0 {
-				return gdcast.ObjectWord(gdunsafe.ObjectID(obj.sentinel.objectID).Object()), TypeStatic
+		if obj.assigned.inEngine == (gdunsafe.Object{}) {
+			if obj.sentinel.inEngine == (gdunsafe.Object{}) {
+				return gdunsafe.ObjectID(obj.sentinel.objectID).Object(), TypeStatic
 			}
 			return obj.sentinel.inEngine, TypeStatic
 		}
 		if *obj.sentinel == obj.assigned {
-			return 0, TypeThread
+			return gdunsafe.Object{}, TypeThread
 		}
-		if obj.sentinel.inEngine == 0 && obj.sentinel.objectID != 0 {
+		if obj.sentinel.inEngine == (gdunsafe.Object{}) && obj.sentinel.objectID != 0 {
 			// Ownership was transferred to the engine (see EndObject):
 			// borrow the object back through the object database, which
 			// returns 0 if the engine has since freed it.
-			return gdcast.ObjectWord(gdunsafe.ObjectID(obj.sentinel.objectID).Object()), TypeBorrow
+			return gdunsafe.ObjectID(obj.sentinel.objectID).Object(), TypeBorrow
 		}
 		return obj.assigned.inEngine, TypeThread
 	}
@@ -244,11 +243,11 @@ func AskObject(obj Object) (gdextension.Object, Type) {
 		}
 		return obj.assigned.inEngine, TypePooled
 	}
-	return gdcast.ObjectWord(gdunsafe.ObjectID(obj.assigned.objectID).Object()), TypeBorrow
+	return gdunsafe.ObjectID(obj.assigned.objectID).Object(), TypeBorrow
 }
 
 // EndObject leaks the object, releasing ownership to the engine.
-func EndObject(obj Object) (gdextension.Object, bool) {
+func EndObject(obj Object) (gdunsafe.Object, bool) {
 	raw, t := AskObject(obj)
 	switch t {
 	case TypePooled:
@@ -262,12 +261,12 @@ func EndObject(obj Object) (gdextension.Object, bool) {
 		// e.g. after adding it to the scene tree. The zero inEngine field
 		// distinguishes this state from live cleanup bits, whose first word
 		// is a non-zero cleanup id.
-		var id gdextension.ObjectID
-		id = gdextension.ObjectID(gdcast.Object(raw).ID())
-		*obj.sentinel = object{inEngine: 0, objectID: id}
+		var id gdunsafe.ObjectID
+		id = gdunsafe.ObjectID(raw.ID())
+		*obj.sentinel = object{inEngine: gdunsafe.Object{}, objectID: id}
 	case TypeUnsafe, TypePinned:
 	case TypeStatic:
-		obj.sentinel.inEngine = 0
+		obj.sentinel.inEngine = gdunsafe.Object{}
 	case TypeBorrow:
 		return raw, false
 	}
@@ -275,7 +274,7 @@ func EndObject(obj Object) (gdextension.Object, bool) {
 }
 
 // CutObject either ends the object (true) or gets it (false)
-func CutObject(obj Object, end bool) gdextension.Object {
+func CutObject(obj Object, end bool) gdunsafe.Object {
 	if end {
 		raw, _ := EndObject(obj)
 		return raw
@@ -300,12 +299,12 @@ func UseObject(obj *Object) {
 
 // BadObject returns true if the reference has been invalidated.
 func BadObject(obj Object) bool {
-	return obj == Object{} || obj == Object{revision: 1} || GetObject(obj) == 0
+	return obj == Object{} || obj == Object{revision: 1} || GetObject(obj) == (gdunsafe.Object{})
 }
 
 type object struct {
-	objectID gdextension.ObjectID
-	inEngine gdextension.Object
+	objectID gdunsafe.ObjectID
+	inEngine gdunsafe.Object
 }
 
 var tail int

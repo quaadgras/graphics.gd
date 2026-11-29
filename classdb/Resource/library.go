@@ -4,8 +4,9 @@ import (
 	"reflect"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/String"
@@ -35,7 +36,7 @@ func Library[T any]() *T {
 			panic("Resource.Library field " + field.Name + " is " + field.Type.String() + ", expected a class instance type")
 		}
 		fieldType := field.Type
-		resolver := gdreference.NewResolver(func(gdextension.ObjectID) gdextension.Object {
+		resolver := gdreference.NewResolver(func(gdunsafe.ObjectID) gdunsafe.Object {
 			return loadLibraryResource(path, fieldType)
 		})
 		*(*gdreference.Object)(unsafe.Pointer(rvalue.Field(i).Addr().Pointer())) = gdreference.DeferObject(0, resolver)
@@ -43,16 +44,16 @@ func Library[T any]() *T {
 	return library
 }
 
-func loadLibraryResource(path string, rtype reflect.Type) gdextension.Object {
+func loadLibraryResource(path string, rtype reflect.Type) gdunsafe.Object {
 	resource := Instance(load(String.Unicode(Path.ToResource(String.New(path))), String.New(""), 1))
 	if resource == (Instance{}) {
-		return 0
+		return gdunsafe.Object{}
 	}
 	if castable, ok := reflect.New(rtype).Interface().(gd.IsClassCastable); ok && !castable.SetObject(resource.AsObject()) {
 		panic("Resource \"" + path + "\" is " + gd.ObjectGetClass(resource.AsObject()[0]).String() + " not " + rtype.String())
 	}
 	raw, owned := gdreference.EndObject(resource.AsObject()[0])
-	if owned && raw != 0 {
+	if owned && raw != (gdunsafe.Object{}) {
 		preloaded_resources = append(preloaded_resources, gd.RefCounted(gdreference.RawObject(raw)))
 	}
 	return raw

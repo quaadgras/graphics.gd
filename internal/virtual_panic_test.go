@@ -66,9 +66,9 @@ func TestVirtualPanic(t *testing.T) {
 			var got string
 			func() {
 				defer func() { reached = recover() }()
-				gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
-				marker.SetName(want)                                                                                         // queued behind it
-				got = marker.Name()                                                                                          // runs the batch
+				object.CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
+				marker.SetName(want)                                                                          // queued behind it
+				got = marker.Name()                                                                           // runs the batch
 			}()
 			if reached != nil {
 				t.Fatalf("round %d: the panic unwound through the engine: %v", round, reached)

@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-
 	gdunsafe "graphics.gd"
 
 	gd "graphics.gd/internal"
@@ -33,6 +31,6 @@ func (self Instance) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_po
 // [NavigationServer2D.ParseSourceGeometryData]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer2D#ParseSourceGeometryData
 func (self class) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_polygons_from_outlines
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.make_polygons_from_outlines, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_polygons_from_outlines, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

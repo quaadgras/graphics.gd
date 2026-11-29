@@ -9,6 +9,7 @@ import (
 	"time"
 
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/variant/Error"
 )
 
@@ -80,7 +81,7 @@ func (self Instance) Stat() (fs.FileInfo, error) {
 // Read reads up to len(dst) bytes from the file into dst, without a copy
 // of them being made on the way.
 func (self Instance) Read(dst []byte) (int, error) {
-	n := fileAccessRead(uintptr(gd.ObjectChecked(self.AsObject())), dst)
+	n := fileAccessRead(gdcast.To[uintptr](gd.ObjectChecked(self.AsObject())), dst)
 	if err := self.GetError(); err != nil {
 		return n, tryConvertToFS(err)
 	}
@@ -101,7 +102,7 @@ func (self Instance) Seek(offset int64, whence int) (int64, error) {
 
 // Write writes src to the file, without a copy of it being made on the way.
 func (self Instance) Write(src []byte) (int, error) {
-	fileAccessWrite(uintptr(gd.ObjectChecked(self.AsObject())), src)
+	fileAccessWrite(gdcast.To[uintptr](gd.ObjectChecked(self.AsObject())), src)
 	if err := self.GetError(); err != nil {
 		return 0, tryConvertToFS(err)
 	}

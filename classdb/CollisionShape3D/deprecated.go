@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -35,8 +33,8 @@ func (self Instance) ResourceChanged(resource Resource.Instance) { //gd:Collisio
 //
 // [OnResource.Changed]: https://pkg.go.dev/graphics.gd/classdb/CollisionShape3D#Instance.OnResource.Changed
 func (self class) ResourceChanged(resource [1]gdclass.Resource) { //gd:CollisionShape3D.resource_changed
-	r_args := struct{ resource gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0]))}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.resource_changed, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ resource gdunsafe.Object }{gdreference.GetObject(gdclass.GetResource(resource[0])[0])}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.resource_changed, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(resource[0].Anchor())
 }

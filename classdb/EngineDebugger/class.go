@@ -16,7 +16,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -72,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -149,7 +148,7 @@ var self [1]gdclass.EngineDebugger
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewEngineDebugger(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewEngineDebugger(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -343,14 +342,14 @@ type class [1]gdclass.EngineDebugger
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEngineDebugger(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEngineDebugger(obj[0])
 		return true
 	}
@@ -362,7 +361,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) IsActive() bool { //gd:EngineDebugger.is_active
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -370,22 +369,22 @@ func (self class) RegisterProfiler(name String.Name, profiler [1]gdclass.EngineP
 	once.Do(singleton)
 	r_args := struct {
 		name     gdunsafe.StringName
-		profiler gdextension.Object
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetEngineProfiler(profiler[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.register_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		profiler gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetEngineProfiler(profiler[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(profiler[0].Anchor())
 }
 func (self class) UnregisterProfiler(name String.Name) { //gd:EngineDebugger.unregister_profiler
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.unregister_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) IsProfiling(name String.Name) bool { //gd:EngineDebugger.is_profiling
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_profiling, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_profiling, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -393,7 +392,7 @@ func (self class) IsProfiling(name String.Name) bool { //gd:EngineDebugger.is_pr
 func (self class) HasProfiler(name String.Name) bool { //gd:EngineDebugger.has_profiler
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_profiler, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_profiler, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -404,7 +403,7 @@ func (self class) ProfilerAddFrameData(name String.Name, data Array.Any) { //gd:
 		name gdunsafe.StringName
 		data gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalArray(data))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.profiler_add_frame_data, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.profiler_add_frame_data, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(data)
 }
@@ -415,7 +414,7 @@ func (self class) ProfilerEnable(name String.Name, enable bool, arguments Array.
 		enable    bool
 		arguments gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), enable, pointers.Get(gd.InternalArray(arguments))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.profiler_enable, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.profiler_enable, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(arguments)
 }
@@ -425,20 +424,20 @@ func (self class) RegisterMessageCapture(name String.Name, callable Callable.Fun
 		name     gdunsafe.StringName
 		callable gdunsafe.Callable
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.register_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(callable)
 }
 func (self class) UnregisterMessageCapture(name String.Name) { //gd:EngineDebugger.unregister_message_capture
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.unregister_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) HasCapture(name String.Name) bool { //gd:EngineDebugger.has_capture
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_capture, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_capture, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -446,7 +445,7 @@ func (self class) HasCapture(name String.Name) bool { //gd:EngineDebugger.has_ca
 func (self class) LinePoll() { //gd:EngineDebugger.line_poll
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.line_poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.line_poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:EngineDebugger.send_message
 	once.Do(singleton)
@@ -454,7 +453,7 @@ func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:En
 		message gdunsafe.String
 		data    gdunsafe.Array
 	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.send_message, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.send_message, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(data)
 }
@@ -464,39 +463,39 @@ func (self class) Debug(can_continue bool, is_error_breakpoint bool) { //gd:Engi
 		can_continue        bool
 		is_error_breakpoint bool
 	}{can_continue, is_error_breakpoint}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.debug, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.debug, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScriptDebug(language [1]gdclass.ScriptLanguage, can_continue bool, is_error_breakpoint bool) { //gd:EngineDebugger.script_debug
 	once.Do(singleton)
 	r_args := struct {
-		language            gdextension.Object
+		language            gdunsafe.Object
 		can_continue        bool
 		is_error_breakpoint bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetScriptLanguage(language[0])[0])), can_continue, is_error_breakpoint}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.script_debug, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetScriptLanguage(language[0])[0]), can_continue, is_error_breakpoint}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.script_debug, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language[0].Anchor())
 }
 func (self class) SetLinesLeft(lines int64) { //gd:EngineDebugger.set_lines_left
 	once.Do(singleton)
 	r_args := struct{ lines int64 }{lines}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_lines_left, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_lines_left, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetLinesLeft() int64 { //gd:EngineDebugger.get_lines_left
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_lines_left, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_lines_left, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepth(depth int64) { //gd:EngineDebugger.set_depth
 	once.Do(singleton)
 	r_args := struct{ depth int64 }{depth}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetDepth() int64 { //gd:EngineDebugger.get_depth
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -506,7 +505,7 @@ func (self class) IsBreakpoint(line int64, source String.Name) bool { //gd:Engin
 		line   int64
 		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_breakpoint, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_breakpoint, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 	var ret = r_ret
 	return ret
@@ -514,7 +513,7 @@ func (self class) IsBreakpoint(line int64, source String.Name) bool { //gd:Engin
 func (self class) IsSkippingBreakpoints() bool { //gd:EngineDebugger.is_skipping_breakpoints
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_skipping_breakpoints, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_skipping_breakpoints, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -524,7 +523,7 @@ func (self class) InsertBreakpoint(line int64, source String.Name) { //gd:Engine
 		line   int64
 		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.insert_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.insert_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 }
 func (self class) RemoveBreakpoint(line int64, source String.Name) { //gd:EngineDebugger.remove_breakpoint
@@ -533,13 +532,13 @@ func (self class) RemoveBreakpoint(line int64, source String.Name) { //gd:Engine
 		line   int64
 		source gdunsafe.StringName
 	}{line, pointers.Get(gd.InternalStringName(source))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.remove_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 }
 func (self class) ClearBreakpoints() { //gd:EngineDebugger.clear_breakpoints
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear_breakpoints, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear_breakpoints, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

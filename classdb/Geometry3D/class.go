@@ -14,7 +14,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -70,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -139,7 +138,7 @@ var self [1]gdclass.Geometry3D
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewGeometry3D(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewGeometry3D(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -296,14 +295,14 @@ type class [1]gdclass.Geometry3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGeometry3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGeometry3D(obj[0])
 		return true
 	}
@@ -315,7 +314,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) ComputeConvexMeshPoints(planes Array.Contains[Plane.NormalD]) Packed.Array[Vector3.XYZ] { //gd:Geometry3D.compute_convex_mesh_points
 	once.Do(singleton)
 	r_args := struct{ planes gdunsafe.Array }{pointers.Get(gd.InternalArray(planes))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.compute_convex_mesh_points, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.compute_convex_mesh_points, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(planes)
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
@@ -323,7 +322,7 @@ func (self class) ComputeConvexMeshPoints(planes Array.Contains[Plane.NormalD]) 
 func (self class) BuildBoxPlanes(extents Vector3.XYZ) Array.Contains[Plane.NormalD] { //gd:Geometry3D.build_box_planes
 	once.Do(singleton)
 	r_args := struct{ extents Vector3.XYZ }{extents}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.build_box_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.build_box_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -335,7 +334,7 @@ func (self class) BuildCylinderPlanes(radius float64, height float64, sides int6
 		sides  int64
 		axis   Vector3.Axis
 	}{radius, height, sides, axis}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.build_cylinder_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.build_cylinder_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -348,7 +347,7 @@ func (self class) BuildCapsulePlanes(radius float64, height float64, sides int64
 		lats   int64
 		axis   Vector3.Axis
 	}{radius, height, sides, lats, axis}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.build_capsule_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.build_capsule_planes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -360,7 +359,7 @@ func (self class) GetClosestPointsBetweenSegments(p1 Vector3.XYZ, p2 Vector3.XYZ
 		q1 Vector3.XYZ
 		q2 Vector3.XYZ
 	}{p1, p2, q1, q2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_closest_points_between_segments, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_closest_points_between_segments, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
@@ -371,7 +370,7 @@ func (self class) GetClosestPointToSegment(point Vector3.XYZ, s1 Vector3.XYZ, s2
 		s1    Vector3.XYZ
 		s2    Vector3.XYZ
 	}{point, s1, s2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector3.XYZ](methods.get_closest_point_to_segment, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_closest_point_to_segment, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -382,7 +381,7 @@ func (self class) GetClosestPointToSegmentUncapped(point Vector3.XYZ, s1 Vector3
 		s1    Vector3.XYZ
 		s2    Vector3.XYZ
 	}{point, s1, s2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector3.XYZ](methods.get_closest_point_to_segment_uncapped, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_closest_point_to_segment_uncapped, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -394,7 +393,7 @@ func (self class) GetTriangleBarycentricCoords(point Vector3.XYZ, a Vector3.XYZ,
 		b     Vector3.XYZ
 		c     Vector3.XYZ
 	}{point, a, b, c}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector3.XYZ](methods.get_triangle_barycentric_coords, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_triangle_barycentric_coords, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -407,7 +406,7 @@ func (self class) RayIntersectsTriangle(from Vector3.XYZ, dir Vector3.XYZ, a Vec
 		b    Vector3.XYZ
 		c    Vector3.XYZ
 	}{from, dir, a, b, c}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.ray_intersects_triangle, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeVector3<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.ray_intersects_triangle, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeVector3<<20)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -420,7 +419,7 @@ func (self class) SegmentIntersectsTriangle(from Vector3.XYZ, to Vector3.XYZ, a 
 		b    Vector3.XYZ
 		c    Vector3.XYZ
 	}{from, to, a, b, c}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.segment_intersects_triangle, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeVector3<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.segment_intersects_triangle, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeVector3<<20)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -432,7 +431,7 @@ func (self class) SegmentIntersectsSphere(from Vector3.XYZ, to Vector3.XYZ, sphe
 		sphere_position Vector3.XYZ
 		sphere_radius   float64
 	}{from, to, sphere_position, sphere_radius}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_sphere, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_sphere, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
@@ -444,7 +443,7 @@ func (self class) SegmentIntersectsCylinder(from Vector3.XYZ, to Vector3.XYZ, he
 		height float64
 		radius float64
 	}{from, to, height, radius}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_cylinder, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_cylinder, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
@@ -455,7 +454,7 @@ func (self class) SegmentIntersectsConvex(from Vector3.XYZ, to Vector3.XYZ, plan
 		to     Vector3.XYZ
 		planes gdunsafe.Array
 	}{from, to, pointers.Get(gd.InternalArray(planes))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_convex, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.segment_intersects_convex, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(planes)
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
@@ -466,7 +465,7 @@ func (self class) ClipPolygon(points Packed.Array[Vector3.XYZ], plane Plane.Norm
 		points gdunsafe.PackedArray[Vector3.XYZ]
 		plane  Plane.NormalD
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points)), plane}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.clip_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePlane<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.clip_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePlane<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
@@ -476,7 +475,7 @@ func (self class) TetrahedralizeDelaunay(points Packed.Array[Vector3.XYZ]) Packe
 	r_args := struct {
 		points gdunsafe.PackedArray[Vector3.XYZ]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](methods.tetrahedralize_delaunay, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[int32]](methods.tetrahedralize_delaunay, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

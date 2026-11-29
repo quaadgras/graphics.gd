@@ -8,7 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -67,7 +66,7 @@ func (self Instance) PropertySetWatch(path string, enabled bool) { //gd:SceneRep
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetSync(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_sync
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.property_get_sync, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.property_get_sync, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -82,7 +81,7 @@ func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneRe
 		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.property_set_sync, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.property_set_sync, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -92,7 +91,7 @@ func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneRe
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetWatch(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_watch
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.property_get_watch, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.property_get_watch, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -107,7 +106,7 @@ func (self class) PropertySetWatch(path Path.ToNode, enabled bool) { //gd:SceneR
 		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.property_set_watch, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.property_set_watch, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }

@@ -5,7 +5,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/pointers"
@@ -227,14 +226,14 @@ func (p PackedStringArray) SetIndex(idx Int, value String) {
 		return // the engine takes its own share of the string
 	}
 	raw, _ := pointers.End(value.Copy())
-	gdmemory.Set[gdextension.String](packedStringData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(gdunsafe.String{})), gdcast.StringWord(raw))
+	gdmemory.Set(packedStringData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(gdunsafe.String{})), raw)
 }
 
 func (p PackedStringArray) AsSlice() []String {
 	var ptr = packedStringData(pointers.Get(p))
 	var slice = make([]String, p.Size())
 	for i := range slice {
-		slice[i] = pointers.Raw[String](gdcast.String(gdmemory.Get[gdextension.String](ptr + gdunsafe.Pointer(i)*gdunsafe.Pointer(unsafe.Sizeof([1]gdunsafe.String{}[0]))))).Copy()
+		slice[i] = pointers.Raw[String](gdmemory.Get[gdunsafe.String](ptr + gdunsafe.Pointer(i)*gdunsafe.Pointer(unsafe.Sizeof([1]gdunsafe.String{}[0])))).Copy()
 	}
 	return slice
 }

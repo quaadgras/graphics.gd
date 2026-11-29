@@ -70,7 +70,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -127,7 +126,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -363,14 +362,14 @@ type class [1]gdclass.JSON
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJSON(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJSON(obj[0])
 		return true
 	}
@@ -386,15 +385,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetJSON(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.JSON{gdclass.NewJSON(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.JSON{gdclass.NewJSON(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -419,7 +418,7 @@ func (self class) Stringify(data variant.Any, indent String.Readable, sort_keys 
 		sort_keys      bool
 		full_precision bool
 	}{pointers.Get(gd.InternalVariant(data)), pointers.Get(gd.InternalString(indent)), sort_keys, full_precision}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.stringify, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.String](methods.stringify, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 	runtime.KeepAlive(indent)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -427,7 +426,7 @@ func (self class) Stringify(data variant.Any, indent String.Readable, sort_keys 
 }
 func (self class) ParseString(json_string String.Readable) variant.Any { //gd:JSON.parse_string
 	r_args := struct{ json_string gdunsafe.String }{pointers.Get(gd.InternalString(json_string))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](methods.parse_string, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Variant](methods.parse_string, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(json_string)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -437,7 +436,7 @@ func (self class) Parse(json_text String.Readable, keep_text bool) Error.Code { 
 		json_text gdunsafe.String
 		keep_text bool
 	}{pointers.Get(gd.InternalString(json_text)), keep_text}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.parse, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.parse, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(json_text)
 	var ret = Error.Code(r_ret)
@@ -445,34 +444,34 @@ func (self class) Parse(json_text String.Readable, keep_text bool) Error.Code { 
 }
 func (self class) GetData() variant.Any { //gd:JSON.get_data
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_data, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_data, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetData(data variant.Any) { //gd:JSON.set_data
 	r_args := struct{ data gdunsafe.Variant }{pointers.Get(gd.InternalVariant(data))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_data, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_data, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) GetParsedText() String.Readable { //gd:JSON.get_parsed_text
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_parsed_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_parsed_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetErrorLine() int64 { //gd:JSON.get_error_line
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_error_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_error_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetErrorMessage() String.Readable { //gd:JSON.get_error_message
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_error_message, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_error_message, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -482,7 +481,7 @@ func (self class) FromNative(v variant.Any, full_objects bool) variant.Any { //g
 		v            gdunsafe.Variant
 		full_objects bool
 	}{pointers.Get(gd.InternalVariant(v)), full_objects}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](methods.from_native, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Variant](methods.from_native, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(v)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -492,7 +491,7 @@ func (self class) ToNative(json variant.Any, allow_objects bool) variant.Any { /
 		json          gdunsafe.Variant
 		allow_objects bool
 	}{pointers.Get(gd.InternalVariant(json)), allow_objects}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](methods.to_native, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Variant](methods.to_native, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(json)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

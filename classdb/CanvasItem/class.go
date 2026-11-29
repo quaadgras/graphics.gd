@@ -34,7 +34,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -105,7 +104,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -1404,14 +1403,14 @@ type class [1]gdclass.CanvasItem
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCanvasItem(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCanvasItem(obj[0])
 		return true
 	}
@@ -1427,15 +1426,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCanvasItem(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CanvasItem{gdclass.NewCanvasItem(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.CanvasItem{gdclass.NewCanvasItem(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1726,142 +1725,142 @@ func (class) _draw(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVir
 
 func (self class) GetCanvasItem() RID.Any { //gd:CanvasItem.get_canvas_item
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_canvas_item, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_canvas_item, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVisible(visible bool) { //gd:CanvasItem.set_visible
 	r_args := struct{ visible bool }{visible}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:CanvasItem.is_visible
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsVisibleInTree() bool { //gd:CanvasItem.is_visible_in_tree
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_visible_in_tree, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_visible_in_tree, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Show() { //gd:CanvasItem.show
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.show, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.show, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Hide() { //gd:CanvasItem.hide
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) QueueRedraw() { //gd:CanvasItem.queue_redraw
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.queue_redraw, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.queue_redraw, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveToFront() { //gd:CanvasItem.move_to_front
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.move_to_front, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_to_front, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAsTopLevel(enable bool) { //gd:CanvasItem.set_as_top_level
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsTopLevel() bool { //gd:CanvasItem.is_set_as_top_level
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_set_as_top_level, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_set_as_top_level, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLightMask(light_mask int64) { //gd:CanvasItem.set_light_mask
 	r_args := struct{ light_mask int64 }{light_mask}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_light_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_light_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLightMask() int64 { //gd:CanvasItem.get_light_mask
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_light_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_light_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModulate(modulate Color.RGBA) { //gd:CanvasItem.set_modulate
 	r_args := struct{ modulate Color.RGBA }{modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModulate() Color.RGBA { //gd:CanvasItem.get_modulate
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](methods.get_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelfModulate(self_modulate Color.RGBA) { //gd:CanvasItem.set_self_modulate
 	r_args := struct{ self_modulate Color.RGBA }{self_modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_self_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_self_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelfModulate() Color.RGBA { //gd:CanvasItem.get_self_modulate
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](methods.get_self_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_self_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZIndex(z_index int64) { //gd:CanvasItem.set_z_index
 	r_args := struct{ z_index int64 }{z_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZIndex() int64 { //gd:CanvasItem.get_z_index
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_z_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_z_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZAsRelative(enable bool) { //gd:CanvasItem.set_z_as_relative
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_z_as_relative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_as_relative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsZRelative() bool { //gd:CanvasItem.is_z_relative
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_z_relative, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_z_relative, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetYSortEnabled(enabled bool) { //gd:CanvasItem.set_y_sort_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_y_sort_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_y_sort_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsYSortEnabled() bool { //gd:CanvasItem.is_y_sort_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_y_sort_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_y_sort_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawBehindParent(enable bool) { //gd:CanvasItem.set_draw_behind_parent
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_draw_behind_parent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_behind_parent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawBehindParentEnabled() bool { //gd:CanvasItem.is_draw_behind_parent_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_draw_behind_parent_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_draw_behind_parent_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1874,7 +1873,7 @@ func (self class) DrawLine(from Vector2.XY, to Vector2.XY, color Color.RGBA, wid
 		width       float64
 		antialiased bool
 	}{from, to, color, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_line, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_line, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawDashedLine(from Vector2.XY, to Vector2.XY, color Color.RGBA, width float64, dash float64, aligned bool, antialiased bool) { //gd:CanvasItem.draw_dashed_line
@@ -1887,7 +1886,7 @@ func (self class) DrawDashedLine(from Vector2.XY, to Vector2.XY, color Color.RGB
 		aligned     bool
 		antialiased bool
 	}{from, to, color, width, dash, aligned, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_dashed_line, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_dashed_line, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawPolyline(points Packed.Array[Vector2.XY], color Color.RGBA, width float64, antialiased bool) { //gd:CanvasItem.draw_polyline
@@ -1897,7 +1896,7 @@ func (self class) DrawPolyline(points Packed.Array[Vector2.XY], color Color.RGBA
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), color, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_polyline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_polyline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 }
@@ -1908,7 +1907,7 @@ func (self class) DrawPolylineColors(points Packed.Array[Vector2.XY], colors Pac
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_polyline_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_polyline_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
@@ -1925,7 +1924,7 @@ func (self class) DrawEllipseArc(center Vector2.XY, major float64, minor float64
 		width       float64
 		antialiased bool
 	}{center, major, minor, start_angle, end_angle, point_count, color, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_ellipse_arc, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeColor<<28)|(gdunsafe.ShapeFloat<<32)|(gdunsafe.ShapeBool<<36)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_ellipse_arc, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeColor<<28)|(gdunsafe.ShapeFloat<<32)|(gdunsafe.ShapeBool<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawArc(center Vector2.XY, radius float64, start_angle float64, end_angle float64, point_count int64, color Color.RGBA, width float64, antialiased bool) { //gd:CanvasItem.draw_arc
@@ -1939,7 +1938,7 @@ func (self class) DrawArc(center Vector2.XY, radius float64, start_angle float64
 		width       float64
 		antialiased bool
 	}{center, radius, start_angle, end_angle, point_count, color, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_arc, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeColor<<24)|(gdunsafe.ShapeFloat<<28)|(gdunsafe.ShapeBool<<32)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_arc, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeColor<<24)|(gdunsafe.ShapeFloat<<28)|(gdunsafe.ShapeBool<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawMultiline(points Packed.Array[Vector2.XY], color Color.RGBA, width float64, antialiased bool) { //gd:CanvasItem.draw_multiline
@@ -1949,7 +1948,7 @@ func (self class) DrawMultiline(points Packed.Array[Vector2.XY], color Color.RGB
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), color, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_multiline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_multiline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 }
@@ -1960,7 +1959,7 @@ func (self class) DrawMultilineColors(points Packed.Array[Vector2.XY], colors Pa
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_multiline_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_multiline_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
@@ -1973,7 +1972,7 @@ func (self class) DrawRect(rect Rect2.PositionSize, color Color.RGBA, filled boo
 		width       float64
 		antialiased bool
 	}{rect, color, filled, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawCircle(position Vector2.XY, radius float64, color Color.RGBA, filled bool, width float64, antialiased bool) { //gd:CanvasItem.draw_circle
@@ -1985,7 +1984,7 @@ func (self class) DrawCircle(position Vector2.XY, radius float64, color Color.RG
 		width       float64
 		antialiased bool
 	}{position, radius, color, filled, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_circle, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_circle, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawEllipse(position Vector2.XY, major float64, minor float64, color Color.RGBA, filled bool, width float64, antialiased bool) { //gd:CanvasItem.draw_ellipse
@@ -1998,75 +1997,75 @@ func (self class) DrawEllipse(position Vector2.XY, major float64, minor float64,
 		width       float64
 		antialiased bool
 	}{position, major, minor, color, filled, width, antialiased}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_ellipse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_ellipse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawTexture(texture [1]gdclass.Texture2D, position Vector2.XY, modulate Color.RGBA) { //gd:CanvasItem.draw_texture
 	r_args := struct {
-		texture  gdextension.Object
+		texture  gdunsafe.Object
 		position Vector2.XY
 		modulate Color.RGBA
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), position, modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), position, modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawTextureRect(texture [1]gdclass.Texture2D, rect Rect2.PositionSize, tile bool, modulate Color.RGBA, transpose bool) { //gd:CanvasItem.draw_texture_rect
 	r_args := struct {
-		texture   gdextension.Object
+		texture   gdunsafe.Object
 		rect      Rect2.PositionSize
 		tile      bool
 		modulate  Color.RGBA
 		transpose bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), rect, tile, modulate, transpose}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_texture_rect, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), rect, tile, modulate, transpose}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_texture_rect, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawTextureRectRegion(texture [1]gdclass.Texture2D, rect Rect2.PositionSize, src_rect Rect2.PositionSize, modulate Color.RGBA, transpose bool, clip_uv bool) { //gd:CanvasItem.draw_texture_rect_region
 	r_args := struct {
-		texture   gdextension.Object
+		texture   gdunsafe.Object
 		rect      Rect2.PositionSize
 		src_rect  Rect2.PositionSize
 		modulate  Color.RGBA
 		transpose bool
 		clip_uv   bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), rect, src_rect, modulate, transpose, clip_uv}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), rect, src_rect, modulate, transpose, clip_uv}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawMsdfTextureRectRegion(texture [1]gdclass.Texture2D, rect Rect2.PositionSize, src_rect Rect2.PositionSize, modulate Color.RGBA, outline float64, pixel_range float64, scale float64) { //gd:CanvasItem.draw_msdf_texture_rect_region
 	r_args := struct {
-		texture     gdextension.Object
+		texture     gdunsafe.Object
 		rect        Rect2.PositionSize
 		src_rect    Rect2.PositionSize
 		modulate    Color.RGBA
 		outline     float64
 		pixel_range float64
 		scale       float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), rect, src_rect, modulate, outline, pixel_range, scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_msdf_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeFloat<<28)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), rect, src_rect, modulate, outline, pixel_range, scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_msdf_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeFloat<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawLcdTextureRectRegion(texture [1]gdclass.Texture2D, rect Rect2.PositionSize, src_rect Rect2.PositionSize, modulate Color.RGBA) { //gd:CanvasItem.draw_lcd_texture_rect_region
 	r_args := struct {
-		texture  gdextension.Object
+		texture  gdunsafe.Object
 		rect     Rect2.PositionSize
 		src_rect Rect2.PositionSize
 		modulate Color.RGBA
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), rect, src_rect, modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_lcd_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), rect, src_rect, modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_lcd_texture_rect_region, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)|(gdunsafe.ShapeColor<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawStyleBox(style_box [1]gdclass.StyleBox, rect Rect2.PositionSize) { //gd:CanvasItem.draw_style_box
 	r_args := struct {
-		style_box gdextension.Object
+		style_box gdunsafe.Object
 		rect      Rect2.PositionSize
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetStyleBox(style_box[0])[0])), rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_style_box, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetStyleBox(style_box[0])[0]), rect}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_style_box, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(style_box[0].Anchor())
 }
@@ -2075,9 +2074,9 @@ func (self class) DrawPrimitive(points Packed.Array[Vector2.XY], colors Packed.A
 		points  gdunsafe.PackedArray[Vector2.XY]
 		colors  gdunsafe.PackedArray[Color.RGBA]
 		uvs     gdunsafe.PackedArray[Vector2.XY]
-		texture gdextension.Object
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_primitive, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
+		texture gdunsafe.Object
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_primitive, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
@@ -2089,9 +2088,9 @@ func (self class) DrawPolygon(points Packed.Array[Vector2.XY], colors Packed.Arr
 		points  gdunsafe.PackedArray[Vector2.XY]
 		colors  gdunsafe.PackedArray[Color.RGBA]
 		uvs     gdunsafe.PackedArray[Vector2.XY]
-		texture gdextension.Object
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
+		texture gdunsafe.Object
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
@@ -2103,9 +2102,9 @@ func (self class) DrawColoredPolygon(points Packed.Array[Vector2.XY], color Colo
 		points  gdunsafe.PackedArray[Vector2.XY]
 		color   Color.RGBA
 		uvs     gdunsafe.PackedArray[Vector2.XY]
-		texture gdextension.Object
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), color, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_colored_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
+		texture gdunsafe.Object
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), color, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_colored_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(uvs)
@@ -2113,7 +2112,7 @@ func (self class) DrawColoredPolygon(points Packed.Array[Vector2.XY], color Colo
 }
 func (self class) DrawString(font [1]gdclass.Font, pos Vector2.XY, text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, modulate Color.RGBA, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation, oversampling float64) { //gd:CanvasItem.draw_string
 	r_args := struct {
-		font                gdextension.Object
+		font                gdunsafe.Object
 		pos                 Vector2.XY
 		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
@@ -2124,15 +2123,15 @@ func (self class) DrawString(font [1]gdclass.Font, pos Vector2.XY, text String.R
 		direction           TextServer.Direction
 		orientation         TextServer.Orientation
 		oversampling        float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, modulate, justification_flags, direction, orientation, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_string, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeColor<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeFloat<<44)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, modulate, justification_flags, direction, orientation, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_string, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeColor<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeFloat<<44)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) DrawMultilineString(font [1]gdclass.Font, pos Vector2.XY, text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, max_lines int64, modulate Color.RGBA, brk_flags TextServer.LineBreakFlag, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation, oversampling float64) { //gd:CanvasItem.draw_multiline_string
 	r_args := struct {
-		font                gdextension.Object
+		font                gdunsafe.Object
 		pos                 Vector2.XY
 		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
@@ -2145,15 +2144,15 @@ func (self class) DrawMultilineString(font [1]gdclass.Font, pos Vector2.XY, text
 		direction           TextServer.Direction
 		orientation         TextServer.Orientation
 		oversampling        float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, max_lines, modulate, brk_flags, justification_flags, direction, orientation, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_multiline_string, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeColor<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeInt<<48)|(gdunsafe.ShapeFloat<<52)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, max_lines, modulate, brk_flags, justification_flags, direction, orientation, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_multiline_string, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeColor<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeInt<<48)|(gdunsafe.ShapeFloat<<52)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) DrawStringOutline(font [1]gdclass.Font, pos Vector2.XY, text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, size int64, modulate Color.RGBA, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation, oversampling float64) { //gd:CanvasItem.draw_string_outline
 	r_args := struct {
-		font                gdextension.Object
+		font                gdunsafe.Object
 		pos                 Vector2.XY
 		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
@@ -2165,15 +2164,15 @@ func (self class) DrawStringOutline(font [1]gdclass.Font, pos Vector2.XY, text S
 		direction           TextServer.Direction
 		orientation         TextServer.Orientation
 		oversampling        float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, size, modulate, justification_flags, direction, orientation, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_string_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeColor<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeFloat<<48)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, size, modulate, justification_flags, direction, orientation, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_string_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeColor<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeFloat<<48)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) DrawMultilineStringOutline(font [1]gdclass.Font, pos Vector2.XY, text String.Readable, alignment GUI.HorizontalAlignment, width float64, font_size int64, max_lines int64, size int64, modulate Color.RGBA, brk_flags TextServer.LineBreakFlag, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation, oversampling float64) { //gd:CanvasItem.draw_multiline_string_outline
 	r_args := struct {
-		font                gdextension.Object
+		font                gdunsafe.Object
 		pos                 Vector2.XY
 		text                gdunsafe.String
 		alignment           GUI.HorizontalAlignment
@@ -2187,59 +2186,59 @@ func (self class) DrawMultilineStringOutline(font [1]gdclass.Font, pos Vector2.X
 		direction           TextServer.Direction
 		orientation         TextServer.Orientation
 		oversampling        float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, max_lines, size, modulate, brk_flags, justification_flags, direction, orientation, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_multiline_string_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeColor<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeInt<<48)|(gdunsafe.ShapeInt<<52)|(gdunsafe.ShapeFloat<<56)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(text)), alignment, width, font_size, max_lines, size, modulate, brk_flags, justification_flags, direction, orientation, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_multiline_string_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeColor<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeInt<<44)|(gdunsafe.ShapeInt<<48)|(gdunsafe.ShapeInt<<52)|(gdunsafe.ShapeFloat<<56)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) DrawChar(font [1]gdclass.Font, pos Vector2.XY, char String.Readable, font_size int64, modulate Color.RGBA, oversampling float64) { //gd:CanvasItem.draw_char
 	r_args := struct {
-		font         gdextension.Object
+		font         gdunsafe.Object
 		pos          Vector2.XY
 		char         gdunsafe.String
 		font_size    int64
 		modulate     Color.RGBA
 		oversampling float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(char)), font_size, modulate, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_char, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeColor<<20)|(gdunsafe.ShapeFloat<<24)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(char)), font_size, modulate, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_char, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeColor<<20)|(gdunsafe.ShapeFloat<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(char)
 }
 func (self class) DrawCharOutline(font [1]gdclass.Font, pos Vector2.XY, char String.Readable, font_size int64, size int64, modulate Color.RGBA, oversampling float64) { //gd:CanvasItem.draw_char_outline
 	r_args := struct {
-		font         gdextension.Object
+		font         gdunsafe.Object
 		pos          Vector2.XY
 		char         gdunsafe.String
 		font_size    int64
 		size         int64
 		modulate     Color.RGBA
 		oversampling float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), pos, pointers.Get(gd.InternalString(char)), font_size, size, modulate, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_char_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeColor<<24)|(gdunsafe.ShapeFloat<<28)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetFont(font[0])[0]), pos, pointers.Get(gd.InternalString(char)), font_size, size, modulate, oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_char_outline, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeColor<<24)|(gdunsafe.ShapeFloat<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 	runtime.KeepAlive(char)
 }
 func (self class) DrawMesh(mesh [1]gdclass.Mesh, texture [1]gdclass.Texture2D, transform Transform2D.OriginXY, modulate Color.RGBA) { //gd:CanvasItem.draw_mesh
 	r_args := struct {
-		mesh      gdextension.Object
-		texture   gdextension.Object
+		mesh      gdunsafe.Object
+		texture   gdunsafe.Object
 		transform Transform2D.OriginXY
 		modulate  Color.RGBA
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetMesh(mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), transform, modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeColor<<16)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetMesh(mesh[0])[0]), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), transform, modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeColor<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) DrawMultimesh(multimesh [1]gdclass.MultiMesh, texture [1]gdclass.Texture2D) { //gd:CanvasItem.draw_multimesh
 	r_args := struct {
-		multimesh gdextension.Object
-		texture   gdextension.Object
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetMultiMesh(multimesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_multimesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+		multimesh gdunsafe.Object
+		texture   gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetMultiMesh(multimesh[0])[0]), gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_multimesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(multimesh[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
@@ -2250,12 +2249,12 @@ func (self class) DrawSetTransform(position Vector2.XY, rotation float64, scale 
 		rotation float64
 		scale    Vector2.XY
 	}{position, rotation, scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawSetTransformMatrix(xform Transform2D.OriginXY) { //gd:CanvasItem.draw_set_transform_matrix
 	r_args := struct{ xform Transform2D.OriginXY }{xform}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_set_transform_matrix, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_set_transform_matrix, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawAnimationSlice(animation_length float64, slice_begin float64, slice_end float64, offset float64) { //gd:CanvasItem.draw_animation_slice
@@ -2265,107 +2264,107 @@ func (self class) DrawAnimationSlice(animation_length float64, slice_begin float
 		slice_end        float64
 		offset           float64
 	}{animation_length, slice_begin, slice_end, offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_animation_slice, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_animation_slice, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawEndAnimation() { //gd:CanvasItem.draw_end_animation
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_end_animation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_end_animation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform() Transform2D.OriginXY { //gd:CanvasItem.get_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGlobalTransform() Transform2D.OriginXY { //gd:CanvasItem.get_global_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_global_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_global_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGlobalTransformWithCanvas() Transform2D.OriginXY { //gd:CanvasItem.get_global_transform_with_canvas
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_global_transform_with_canvas, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_global_transform_with_canvas, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewportTransform() Transform2D.OriginXY { //gd:CanvasItem.get_viewport_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_viewport_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_viewport_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewportRect() Rect2.PositionSize { //gd:CanvasItem.get_viewport_rect
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_viewport_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_viewport_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCanvasTransform() Transform2D.OriginXY { //gd:CanvasItem.get_canvas_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_canvas_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_canvas_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenTransform() Transform2D.OriginXY { //gd:CanvasItem.get_screen_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_screen_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_screen_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalMousePosition() Vector2.XY { //gd:CanvasItem.get_local_mouse_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_local_mouse_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_local_mouse_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGlobalMousePosition() Vector2.XY { //gd:CanvasItem.get_global_mouse_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_global_mouse_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_global_mouse_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCanvas() RID.Any { //gd:CanvasItem.get_canvas
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_canvas, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_canvas, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCanvasLayerNode() [1]gdclass.CanvasLayer { //gd:CanvasItem.get_canvas_layer_node
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_canvas_layer_node, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_canvas_layer_node, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CanvasLayer{gdclass.NewCanvasLayer(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetWorld2d() [1]gdclass.World2D { //gd:CanvasItem.get_world_2d
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_world_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_world_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World2D{gdclass.NewWorld2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetMaterial(material [1]gdclass.Material) { //gd:CanvasItem.set_material
-	r_args := struct{ material gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ material gdunsafe.Object }{gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) GetMaterial() [1]gdclass.Material { //gd:CanvasItem.get_material
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Material{gdclass.NewMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -2375,14 +2374,14 @@ func (self class) SetInstanceShaderParameter(name String.Name, value variant.Any
 		name  gdunsafe.StringName
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_instance_shader_parameter, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_shader_parameter, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) GetInstanceShaderParameter(name String.Name) variant.Any { //gd:CanvasItem.get_instance_shader_parameter
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_instance_shader_parameter, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_instance_shader_parameter, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -2390,55 +2389,55 @@ func (self class) GetInstanceShaderParameter(name String.Name) variant.Any { //g
 }
 func (self class) SetUseParentMaterial(enable bool) { //gd:CanvasItem.set_use_parent_material
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_parent_material, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_parent_material, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseParentMaterial() bool { //gd:CanvasItem.get_use_parent_material
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_use_parent_material, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_use_parent_material, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNotifyLocalTransform(enable bool) { //gd:CanvasItem.set_notify_local_transform
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalTransformNotificationEnabled() bool { //gd:CanvasItem.is_local_transform_notification_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_local_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_local_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNotifyTransform(enable bool) { //gd:CanvasItem.set_notify_transform
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransformNotificationEnabled() bool { //gd:CanvasItem.is_transform_notification_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceUpdateTransform() { //gd:CanvasItem.force_update_transform
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.force_update_transform, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update_transform, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MakeCanvasPositionLocal(viewport_point Vector2.XY) Vector2.XY { //gd:CanvasItem.make_canvas_position_local
 	r_args := struct{ viewport_point Vector2.XY }{viewport_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.make_canvas_position_local, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.make_canvas_position_local, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MakeInputLocal(event [1]gdclass.InputEvent) [1]gdclass.InputEvent { //gd:CanvasItem.make_input_local
-	r_args := struct{ event gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.make_input_local, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
+	r_args := struct{ event gdunsafe.Object }{gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.make_input_local, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(event[0].Anchor())
 	var ret = [1]gdclass.InputEvent{gdclass.NewInputEvent(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -2446,12 +2445,12 @@ func (self class) MakeInputLocal(event [1]gdclass.InputEvent) [1]gdclass.InputEv
 }
 func (self class) SetVisibilityLayer(layer int64) { //gd:CanvasItem.set_visibility_layer
 	r_args := struct{ layer int64 }{layer}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_visibility_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityLayer() int64 { //gd:CanvasItem.get_visibility_layer
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_visibility_layer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_visibility_layer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2461,60 +2460,60 @@ func (self class) SetVisibilityLayerBit(layer int64, enabled bool) { //gd:Canvas
 		layer   int64
 		enabled bool
 	}{layer, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_visibility_layer_bit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_layer_bit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityLayerBit(layer int64) bool { //gd:CanvasItem.get_visibility_layer_bit
 	r_args := struct{ layer int64 }{layer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_visibility_layer_bit, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_visibility_layer_bit, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureFilter(mode TextureFilter) { //gd:CanvasItem.set_texture_filter
 	r_args := struct{ mode TextureFilter }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() TextureFilter { //gd:CanvasItem.get_texture_filter
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextureFilter](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_texture_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextureFilter](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_texture_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureRepeat(mode TextureRepeat) { //gd:CanvasItem.set_texture_repeat
 	r_args := struct{ mode TextureRepeat }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRepeat() TextureRepeat { //gd:CanvasItem.get_texture_repeat
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextureRepeat](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_texture_repeat, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextureRepeat](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_texture_repeat, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClipChildrenMode(mode ClipChildrenMode) { //gd:CanvasItem.set_clip_children_mode
 	r_args := struct{ mode ClipChildrenMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_clip_children_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_children_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipChildrenMode() ClipChildrenMode { //gd:CanvasItem.get_clip_children_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ClipChildrenMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_clip_children_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ClipChildrenMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_clip_children_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOversamplingWithScale(enabled OversamplingWithScale) { //gd:CanvasItem.set_oversampling_with_scale
 	r_args := struct{ enabled OversamplingWithScale }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_oversampling_with_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling_with_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversamplingWithScale() OversamplingWithScale { //gd:CanvasItem.get_oversampling_with_scale
 	r_args := struct{}{}
-	var r_ret = gdcast.To[OversamplingWithScale](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_oversampling_with_scale, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OversamplingWithScale](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_oversampling_with_scale, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

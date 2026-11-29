@@ -17,7 +17,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -80,7 +79,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -281,14 +280,14 @@ type class [1]gdclass.PhysicsBody3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsBody3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsBody3D(obj[0])
 		return true
 	}
@@ -304,15 +303,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPhysicsBody3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.PhysicsBody3D{gdclass.NewPhysicsBody3D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.PhysicsBody3D{gdclass.NewPhysicsBody3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -403,7 +402,7 @@ func (self class) MoveAndCollide(motion Vector3.XYZ, test_only bool, safe_margin
 		recovery_as_collision bool
 		max_collisions        int64
 	}{motion, test_only, safe_margin, recovery_as_collision, max_collisions}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.move_and_collide, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.move_and_collide, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.KinematicCollision3D{gdclass.NewKinematicCollision3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -412,12 +411,12 @@ func (self class) TestMove(from Transform3D.BasisOrigin, motion Vector3.XYZ, col
 	r_args := struct {
 		from                  Transform3D.BasisOrigin
 		motion                Vector3.XYZ
-		collision             gdextension.Object
+		collision             gdunsafe.Object
 		safe_margin           float64
 		recovery_as_collision bool
 		max_collisions        int64
-	}{gd.Transposed(from), motion, gdextension.Object(gdreference.GetObject(gdclass.GetKinematicCollision3D(collision[0])[0])), safe_margin, recovery_as_collision, max_collisions}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.test_move, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform3D<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
+	}{gd.Transposed(from), motion, gdreference.GetObject(gdclass.GetKinematicCollision3D(collision[0])[0]), safe_margin, recovery_as_collision, max_collisions}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.test_move, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform3D<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(collision[0].Anchor())
 	var ret = r_ret
@@ -425,7 +424,7 @@ func (self class) TestMove(from Transform3D.BasisOrigin, motion Vector3.XYZ, col
 }
 func (self class) GetGravity() Vector3.XYZ { //gd:PhysicsBody3D.get_gravity
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_gravity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_gravity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -435,32 +434,32 @@ func (self class) SetAxisLock(axis PhysicsServer3D.BodyAxis, lock bool) { //gd:P
 		axis PhysicsServer3D.BodyAxis
 		lock bool
 	}{axis, lock}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_axis_lock, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_axis_lock, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxisLock(axis PhysicsServer3D.BodyAxis) bool { //gd:PhysicsBody3D.get_axis_lock
 	r_args := struct{ axis PhysicsServer3D.BodyAxis }{axis}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_axis_lock, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_axis_lock, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCollisionExceptions() Array.Contains[[1]gdclass.PhysicsBody3D] { //gd:PhysicsBody3D.get_collision_exceptions
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_collision_exceptions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_collision_exceptions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.PhysicsBody3D](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) AddCollisionExceptionWith(body [1]gdclass.Node) { //gd:PhysicsBody3D.add_collision_exception_with
-	r_args := struct{ body gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(body[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_collision_exception_with, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ body gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(body[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_collision_exception_with, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(body[0].Anchor())
 }
 func (self class) RemoveCollisionExceptionWith(body [1]gdclass.Node) { //gd:PhysicsBody3D.remove_collision_exception_with
-	r_args := struct{ body gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(body[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_collision_exception_with, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ body gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(body[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_collision_exception_with, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(body[0].Anchor())
 }

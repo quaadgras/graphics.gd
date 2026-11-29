@@ -21,7 +21,6 @@ import (
 	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 )
 
@@ -128,7 +127,7 @@ var reloadsGuest atomic.Pointer[reloadsGuestExports]
 func reloadsCall(fn api.Function, stack []uint64) { reloadsCallPooled(fn, stack) }
 
 func reloadsNameOf(name uint64) string {
-	return pointers.Raw[gd.StringName](gdextension.StringName{gdunsafe.Pointer(name)}).String()
+	return pointers.Raw[gd.StringName](gdcast.To[gdunsafe.StringName](uintptr(name))).String()
 }
 
 // What the guest registers. Godot's unregister_extension_class frees method
@@ -397,7 +396,7 @@ func (c *reloadsCallable) UnsafeString() gdunsafe.String {
 	}
 	stack := []uint64{c.id}
 	reloadsCall(g.on_callable_to_string, stack)
-	return gdcast.String(gdextension.String{gdunsafe.Pointer(stack[0])})
+	return gdcast.To[gdunsafe.String](uintptr(stack[0]))
 }
 
 func (c *reloadsCallable) ArgumentCount() int {
@@ -430,7 +429,7 @@ func init() { extension = reloadsExtension{} }
 //go:linkname reloadsInstanceID graphics%2egd.instanceID
 func reloadsInstanceID(object uintptr) uintptr
 
-func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.Object(gdextension.Object(raw)) }
+func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.To[gdunsafe.Object](uintptr(raw)) }
 
 func reloadsNameWord(name gdunsafe.StringName) uint64 {
 	return uint64(gdcast.StringNameWord(name)[0])
@@ -569,7 +568,7 @@ func (reloadsExtension) InstanceString(instance uintptr) gdunsafe.String {
 	}
 	stack := []uint64{uint64(instance)}
 	reloadsCall(g.on_instance_to_string, stack)
-	return gdcast.String(gdextension.String{gdunsafe.Pointer(stack[0])})
+	return gdcast.To[gdunsafe.String](uintptr(stack[0]))
 }
 
 func (reloadsExtension) InstanceReference(instance uintptr, increment bool) {

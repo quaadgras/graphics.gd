@@ -18,7 +18,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -75,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -139,7 +138,7 @@ var self [1]gdclass.JavaScriptBridge
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewJavaScriptBridge(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewJavaScriptBridge(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -271,14 +270,14 @@ type class [1]gdclass.JavaScriptBridge
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJavaScriptBridge(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJavaScriptBridge(obj[0])
 		return true
 	}
@@ -293,7 +292,7 @@ func (self class) Eval(code String.Readable, use_global_execution_context bool) 
 		code                         gdunsafe.String
 		use_global_execution_context bool
 	}{pointers.Get(gd.InternalString(code)), use_global_execution_context}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.eval, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.eval, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(code)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -301,7 +300,7 @@ func (self class) Eval(code String.Readable, use_global_execution_context bool) 
 func (self class) GetInterface(intf String.Readable) [1]gdclass.JavaScriptObject { //gd:JavaScriptBridge.get_interface
 	once.Do(singleton)
 	r_args := struct{ intf gdunsafe.String }{pointers.Get(gd.InternalString(intf))}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.get_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(intf)
 	var ret = [1]gdclass.JavaScriptObject{gdclass.NewJavaScriptObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -309,23 +308,23 @@ func (self class) GetInterface(intf String.Readable) [1]gdclass.JavaScriptObject
 func (self class) CreateCallback(callable Callable.Function) [1]gdclass.JavaScriptObject { //gd:JavaScriptBridge.create_callback
 	once.Do(singleton)
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.create_callback, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.create_callback, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 	var ret = [1]gdclass.JavaScriptObject{gdclass.NewJavaScriptObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsJsBuffer(javascript_object [1]gdclass.JavaScriptObject) bool { //gd:JavaScriptBridge.is_js_buffer
 	once.Do(singleton)
-	r_args := struct{ javascript_object gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_object[0])[0]))}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.is_js_buffer, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ javascript_object gdunsafe.Object }{gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_object[0])[0])}
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_js_buffer, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(javascript_object[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) JsBufferToPackedByteArray(javascript_buffer [1]gdclass.JavaScriptObject) Packed.Bytes { //gd:JavaScriptBridge.js_buffer_to_packed_byte_array
 	once.Do(singleton)
-	r_args := struct{ javascript_buffer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_buffer[0])[0]))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](methods.js_buffer_to_packed_byte_array, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	r_args := struct{ javascript_buffer gdunsafe.Object }{gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_buffer[0])[0])}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[byte]](methods.js_buffer_to_packed_byte_array, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(javascript_buffer[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -344,7 +343,7 @@ func (self class) CreateObject(obj String.Readable, args ...gd.Variant) variant.
 	for _, arg := range dynamic {
 		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(methods.create_object, packed...)
+	ret, failure := gdreference.GetObject(self.AsObject()[0]).Call(methods.create_object, packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(obj)
 	runtime.KeepAlive(fixed)
@@ -362,7 +361,7 @@ func (self class) DownloadBuffer(buffer Packed.Bytes, name String.Readable, mime
 		name   gdunsafe.String
 		mime   gdunsafe.String
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalString(mime))}
-	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.download_buffer, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.download_buffer, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(mime)
@@ -370,21 +369,21 @@ func (self class) DownloadBuffer(buffer Packed.Bytes, name String.Readable, mime
 func (self class) PwaNeedsUpdate() bool { //gd:JavaScriptBridge.pwa_needs_update
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.pwa_needs_update, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.pwa_needs_update, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) PwaUpdate() Error.Code { //gd:JavaScriptBridge.pwa_update
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.pwa_update, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.pwa_update, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) ForceFsSync() { //gd:JavaScriptBridge.force_fs_sync
 	once.Do(singleton)
 	r_args := struct{}{}
-	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.force_fs_sync, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.force_fs_sync, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 
 /*

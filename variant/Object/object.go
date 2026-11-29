@@ -2,9 +2,10 @@
 package Object
 
 import (
-	gdunsafe "graphics.gd"
 	"reflect"
 	"unsafe"
+
+	gdunsafe "graphics.gd"
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
@@ -24,8 +25,8 @@ func (id ID) Instance() Instance { //gd:instance_from_id is_instance_id_valid
 	if id == 0 {
 		return Nil
 	}
-	instance := gdcast.ObjectWord(gdunsafe.ObjectID(gdextension.ObjectID(id)).Object())
-	if instance == 0 {
+	instance := gdunsafe.ObjectID(gdunsafe.ObjectID(id)).Object()
+	if instance == (gdunsafe.Object{}) {
 		return Nil
 	}
 	return Instance([1]gdreference.Object{gdreference.LetObject(instance)})
@@ -86,7 +87,7 @@ func init() {
 }
 
 func (self *Instance) SetObject(obj [1]gdclass.Object) bool {
-	if gdcast.ObjectWord(gdcast.Object(gdreference.GetObject(obj[0])).Cast(gdcast.ClassTag(otype))) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(gdcast.ClassTag(otype)) != (gdunsafe.Object{}) {
 		self[0] = *(*gdclass.Object)(unsafe.Pointer(&obj))
 		return true
 	}
@@ -128,13 +129,13 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(*(*gdreference.Object)(unsafe.Pointer(&placeholder)), raw)
 				gd.RegisterCleanup(func() {
-					gdcast.Object(raw).Free()
+					raw.Free()
 				})
 			}
 		})
 		return placeholder
 	}
-	return Instance{gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName("Object"))))), gd.Free)}
+	return Instance{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName("Object")))), gd.Free)}
 }
 
 func (obj Instance) AsObject() [1]gdreference.Object { return obj }
@@ -157,8 +158,8 @@ func (obj Instance) CanTranslateMessages() bool { //gd:Object.can_translate_mess
 // ID returns the object's unique instance ID. This ID can be saved in EncodedObjectAsID, and can be used
 // to retrieve this object instance with [ID.Instance].
 func (obj Instance) ID() ID { //gd:Object.get_instance_id
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(gdreference.GetObject(obj[0])).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(gdreference.GetObject(obj[0]).ID())
 	return ID(id)
 }
 

@@ -244,7 +244,7 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdunsafe.Poin
 				value = gd.UnsafeGet[gd.RID](p_args, i-offset)
 			case gdextension.TypeObject:
 				ptr := gd.UnsafeGet[gd.EnginePointer](p_args, i-offset)
-				val := [1]gdreference.Object{gdreference.LetObject(gdextension.Object(ptr))}
+				val := [1]gdreference.Object{gdreference.LetObject(gdcast.To[gdunsafe.Object](ptr))}
 				value = val
 			case gdextension.TypeCallable:
 				ptr := gd.UnsafeGet[gdunsafe.Callable](p_args, i-offset)
@@ -374,9 +374,9 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdunsafe.Poin
 			gd.UnsafeSet[gdunsafe.NodePath](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gdreference.Object:
-			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val))
+			gd.UnsafeSet(p_ret, gd.PointerWithOwnershipTransferredToGodot(val))
 		case [1]gdreference.Object:
-			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val[0]))
+			gd.UnsafeSet(p_ret, gd.PointerWithOwnershipTransferredToGodot(val[0]))
 		case gd.Callable:
 			gd.UnsafeSet(p_ret, pointers.Get(val))
 			pointers.End(val)

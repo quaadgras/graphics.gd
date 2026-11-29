@@ -27,9 +27,11 @@ import (
 	"os"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/classdb/Startup"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 )
 
@@ -56,7 +58,7 @@ func (engine *engineAsSharedLibrary) Start() {
 	if ptr == nil {
 		return
 	}
-	engine.Library = Startup.Instance([1]gdclass.Startup{gdclass.NewStartup(gdreference.RawObject(gdextension.Object(uintptr(ptr))))})
+	engine.Library = Startup.Instance([1]gdclass.Startup{gdclass.NewStartup(gdreference.RawObject(gdcast.To[gdunsafe.Object](uintptr(ptr))))})
 	engine.destroy = func() {
 		C.call_libgodot_destroy_godot_instance(unsafe.Pointer(libgodot_destroy_godot_instance), ptr)
 	}

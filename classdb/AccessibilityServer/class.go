@@ -11,7 +11,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -69,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -198,7 +197,7 @@ var self [1]gdclass.AccessibilityServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewAccessibilityServer(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(sname))))
+	self[0] = gdclass.NewAccessibilityServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -784,14 +783,14 @@ type class [1]gdclass.AccessibilityServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAccessibilityServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAccessibilityServer(obj[0])
 		return true
 	}
@@ -803,7 +802,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) IsSupported() bool { //gd:AccessibilityServer.is_supported
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -813,7 +812,7 @@ func (self class) CreateElement(window_id int64, role AccessibilityRole) RID.Any
 		window_id int64
 		role      AccessibilityRole
 	}{window_id, role}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.create_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -824,7 +823,7 @@ func (self class) CreateSubElement(parent_rid RID.Any, role AccessibilityRole, i
 		role       AccessibilityRole
 		insert_pos int64
 	}{parent_rid, role, insert_pos}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.create_sub_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_sub_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -837,21 +836,21 @@ func (self class) CreateSubTextEditElements(parent_rid RID.Any, shaped_text RID.
 		insert_pos   int64
 		is_last_line bool
 	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.create_sub_text_edit_elements, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_sub_text_edit_elements, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasElement(id RID.Any) bool { //gd:AccessibilityServer.has_element
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_element, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_element, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeElement(id RID.Any) { //gd:AccessibilityServer.free_element
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.free_element, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.free_element, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ElementSetMeta(id RID.Any, meta variant.Any) { //gd:AccessibilityServer.element_set_meta
 	once.Do(singleton)
@@ -859,13 +858,13 @@ func (self class) ElementSetMeta(id RID.Any, meta variant.Any) { //gd:Accessibil
 		id   RID.Any
 		meta gdunsafe.Variant
 	}{id, pointers.Get(gd.InternalVariant(meta))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.element_set_meta, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.element_set_meta, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meta)
 }
 func (self class) ElementGetMeta(id RID.Any) variant.Any { //gd:AccessibilityServer.element_get_meta
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.element_get_meta, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.element_get_meta, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -876,7 +875,7 @@ func (self class) SetWindowRect(window_id int64, rect_out Rect2.PositionSize, re
 		rect_out  Rect2.PositionSize
 		rect_in   Rect2.PositionSize
 	}{window_id, rect_out, rect_in}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_window_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_window_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetWindowFocused(window_id int64, focused bool) { //gd:AccessibilityServer.set_window_focused
 	once.Do(singleton)
@@ -884,17 +883,17 @@ func (self class) SetWindowFocused(window_id int64, focused bool) { //gd:Accessi
 		window_id int64
 		focused   bool
 	}{window_id, focused}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_window_focused, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_window_focused, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetFocus(id RID.Any) { //gd:AccessibilityServer.update_set_focus
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_focus, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_focus, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetWindowRoot(window_id int64) RID.Any { //gd:AccessibilityServer.get_window_root
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.get_window_root, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_window_root, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -904,7 +903,7 @@ func (self class) UpdateSetRole(id RID.Any, role AccessibilityRole) { //gd:Acces
 		id   RID.Any
 		role AccessibilityRole
 	}{id, role}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_role, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_role, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetName(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_name
 	once.Do(singleton)
@@ -912,7 +911,7 @@ func (self class) UpdateSetName(id RID.Any, name String.Readable) { //gd:Accessi
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_name, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_name, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetBrailleLabel(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_braille_label
@@ -921,7 +920,7 @@ func (self class) UpdateSetBrailleLabel(id RID.Any, name String.Readable) { //gd
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_braille_label, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_braille_label, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetBrailleRoleDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_braille_role_description
@@ -930,7 +929,7 @@ func (self class) UpdateSetBrailleRoleDescription(id RID.Any, description String
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_braille_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_braille_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetExtraInfo(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_extra_info
@@ -939,7 +938,7 @@ func (self class) UpdateSetExtraInfo(id RID.Any, name String.Readable) { //gd:Ac
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_extra_info, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_extra_info, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_description
@@ -948,7 +947,7 @@ func (self class) UpdateSetDescription(id RID.Any, description String.Readable) 
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetValue(id RID.Any, value String.Readable) { //gd:AccessibilityServer.update_set_value
@@ -957,7 +956,7 @@ func (self class) UpdateSetValue(id RID.Any, value String.Readable) { //gd:Acces
 		id    RID.Any
 		value gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(value))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
 }
 func (self class) UpdateSetTooltip(id RID.Any, tooltip String.Readable) { //gd:AccessibilityServer.update_set_tooltip
@@ -966,7 +965,7 @@ func (self class) UpdateSetTooltip(id RID.Any, tooltip String.Readable) { //gd:A
 		id      RID.Any
 		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) UpdateSetBounds(id RID.Any, rect Rect2.PositionSize) { //gd:AccessibilityServer.update_set_bounds
@@ -975,7 +974,7 @@ func (self class) UpdateSetBounds(id RID.Any, rect Rect2.PositionSize) { //gd:Ac
 		id   RID.Any
 		rect Rect2.PositionSize
 	}{id, rect}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_bounds, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_bounds, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTransform(id RID.Any, transform Transform2D.OriginXY) { //gd:AccessibilityServer.update_set_transform
 	once.Do(singleton)
@@ -983,7 +982,7 @@ func (self class) UpdateSetTransform(id RID.Any, transform Transform2D.OriginXY)
 		id        RID.Any
 		transform Transform2D.OriginXY
 	}{id, transform}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddChild(id RID.Any, child_id RID.Any) { //gd:AccessibilityServer.update_add_child
 	once.Do(singleton)
@@ -991,7 +990,7 @@ func (self class) UpdateAddChild(id RID.Any, child_id RID.Any) { //gd:Accessibil
 		id       RID.Any
 		child_id RID.Any
 	}{id, child_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_child, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_child, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedControls(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_controls
 	once.Do(singleton)
@@ -999,7 +998,7 @@ func (self class) UpdateAddRelatedControls(id RID.Any, related_id RID.Any) { //g
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_controls, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_controls, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedDetails(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_details
 	once.Do(singleton)
@@ -1007,7 +1006,7 @@ func (self class) UpdateAddRelatedDetails(id RID.Any, related_id RID.Any) { //gd
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_details, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_details, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedDescribedBy(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_described_by
 	once.Do(singleton)
@@ -1015,7 +1014,7 @@ func (self class) UpdateAddRelatedDescribedBy(id RID.Any, related_id RID.Any) { 
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_described_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_described_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedFlowTo(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_flow_to
 	once.Do(singleton)
@@ -1023,7 +1022,7 @@ func (self class) UpdateAddRelatedFlowTo(id RID.Any, related_id RID.Any) { //gd:
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_flow_to, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_flow_to, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedLabeledBy(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_labeled_by
 	once.Do(singleton)
@@ -1031,7 +1030,7 @@ func (self class) UpdateAddRelatedLabeledBy(id RID.Any, related_id RID.Any) { //
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_labeled_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_labeled_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedRadioGroup(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_radio_group
 	once.Do(singleton)
@@ -1039,7 +1038,7 @@ func (self class) UpdateAddRelatedRadioGroup(id RID.Any, related_id RID.Any) { /
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_related_radio_group, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_radio_group, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetActiveDescendant(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_active_descendant
 	once.Do(singleton)
@@ -1047,7 +1046,7 @@ func (self class) UpdateSetActiveDescendant(id RID.Any, other_id RID.Any) { //gd
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_active_descendant, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_active_descendant, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNextOnLine(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_next_on_line
 	once.Do(singleton)
@@ -1055,7 +1054,7 @@ func (self class) UpdateSetNextOnLine(id RID.Any, other_id RID.Any) { //gd:Acces
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_next_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_next_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetPreviousOnLine(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_previous_on_line
 	once.Do(singleton)
@@ -1063,7 +1062,7 @@ func (self class) UpdateSetPreviousOnLine(id RID.Any, other_id RID.Any) { //gd:A
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_previous_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_previous_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetMemberOf(id RID.Any, group_id RID.Any) { //gd:AccessibilityServer.update_set_member_of
 	once.Do(singleton)
@@ -1071,7 +1070,7 @@ func (self class) UpdateSetMemberOf(id RID.Any, group_id RID.Any) { //gd:Accessi
 		id       RID.Any
 		group_id RID.Any
 	}{id, group_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_member_of, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_member_of, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetInPageLinkTarget(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_in_page_link_target
 	once.Do(singleton)
@@ -1079,7 +1078,7 @@ func (self class) UpdateSetInPageLinkTarget(id RID.Any, other_id RID.Any) { //gd
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_in_page_link_target, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_in_page_link_target, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetErrorMessage(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_error_message
 	once.Do(singleton)
@@ -1087,7 +1086,7 @@ func (self class) UpdateSetErrorMessage(id RID.Any, other_id RID.Any) { //gd:Acc
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_error_message, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_error_message, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetLive(id RID.Any, live AccessibilityLiveMode) { //gd:AccessibilityServer.update_set_live
 	once.Do(singleton)
@@ -1095,7 +1094,7 @@ func (self class) UpdateSetLive(id RID.Any, live AccessibilityLiveMode) { //gd:A
 		id   RID.Any
 		live AccessibilityLiveMode
 	}{id, live}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_live, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_live, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddAction(id RID.Any, action AccessibilityAction, callable Callable.Function) { //gd:AccessibilityServer.update_add_action
 	once.Do(singleton)
@@ -1104,7 +1103,7 @@ func (self class) UpdateAddAction(id RID.Any, action AccessibilityAction, callab
 		action   AccessibilityAction
 		callable gdunsafe.Callable
 	}{id, action, pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) UpdateAddCustomAction(id RID.Any, action_id int64, action_description String.Readable) { //gd:AccessibilityServer.update_add_custom_action
@@ -1114,7 +1113,7 @@ func (self class) UpdateAddCustomAction(id RID.Any, action_id int64, action_desc
 		action_id          int64
 		action_description gdunsafe.String
 	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_add_custom_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_custom_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
 }
 func (self class) UpdateSetTableRowCount(id RID.Any, count int64) { //gd:AccessibilityServer.update_set_table_row_count
@@ -1123,7 +1122,7 @@ func (self class) UpdateSetTableRowCount(id RID.Any, count int64) { //gd:Accessi
 		id    RID.Any
 		count int64
 	}{id, count}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_row_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_row_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableColumnCount(id RID.Any, count int64) { //gd:AccessibilityServer.update_set_table_column_count
 	once.Do(singleton)
@@ -1131,7 +1130,7 @@ func (self class) UpdateSetTableColumnCount(id RID.Any, count int64) { //gd:Acce
 		id    RID.Any
 		count int64
 	}{id, count}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_column_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_column_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableRowIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_table_row_index
 	once.Do(singleton)
@@ -1139,7 +1138,7 @@ func (self class) UpdateSetTableRowIndex(id RID.Any, index int64) { //gd:Accessi
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_row_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_row_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableColumnIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_table_column_index
 	once.Do(singleton)
@@ -1147,7 +1146,7 @@ func (self class) UpdateSetTableColumnIndex(id RID.Any, index int64) { //gd:Acce
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_column_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_column_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableCellPosition(id RID.Any, row_index int64, column_index int64) { //gd:AccessibilityServer.update_set_table_cell_position
 	once.Do(singleton)
@@ -1156,7 +1155,7 @@ func (self class) UpdateSetTableCellPosition(id RID.Any, row_index int64, column
 		row_index    int64
 		column_index int64
 	}{id, row_index, column_index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_cell_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_cell_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableCellSpan(id RID.Any, row_span int64, column_span int64) { //gd:AccessibilityServer.update_set_table_cell_span
 	once.Do(singleton)
@@ -1165,7 +1164,7 @@ func (self class) UpdateSetTableCellSpan(id RID.Any, row_span int64, column_span
 		row_span    int64
 		column_span int64
 	}{id, row_span, column_span}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_table_cell_span, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_cell_span, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemCount(id RID.Any, size int64) { //gd:AccessibilityServer.update_set_list_item_count
 	once.Do(singleton)
@@ -1173,7 +1172,7 @@ func (self class) UpdateSetListItemCount(id RID.Any, size int64) { //gd:Accessib
 		id   RID.Any
 		size int64
 	}{id, size}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_list_item_index
 	once.Do(singleton)
@@ -1181,7 +1180,7 @@ func (self class) UpdateSetListItemIndex(id RID.Any, index int64) { //gd:Accessi
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_item_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemLevel(id RID.Any, level int64) { //gd:AccessibilityServer.update_set_list_item_level
 	once.Do(singleton)
@@ -1189,7 +1188,7 @@ func (self class) UpdateSetListItemLevel(id RID.Any, level int64) { //gd:Accessi
 		id    RID.Any
 		level int64
 	}{id, level}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_item_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemSelected(id RID.Any, selected bool) { //gd:AccessibilityServer.update_set_list_item_selected
 	once.Do(singleton)
@@ -1197,7 +1196,7 @@ func (self class) UpdateSetListItemSelected(id RID.Any, selected bool) { //gd:Ac
 		id       RID.Any
 		selected bool
 	}{id, selected}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_item_selected, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_selected, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemExpanded(id RID.Any, expanded bool) { //gd:AccessibilityServer.update_set_list_item_expanded
 	once.Do(singleton)
@@ -1205,7 +1204,7 @@ func (self class) UpdateSetListItemExpanded(id RID.Any, expanded bool) { //gd:Ac
 		id       RID.Any
 		expanded bool
 	}{id, expanded}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_item_expanded, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_expanded, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetPopupType(id RID.Any, popup AccessibilityPopupType) { //gd:AccessibilityServer.update_set_popup_type
 	once.Do(singleton)
@@ -1213,7 +1212,7 @@ func (self class) UpdateSetPopupType(id RID.Any, popup AccessibilityPopupType) {
 		id    RID.Any
 		popup AccessibilityPopupType
 	}{id, popup}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_popup_type, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_popup_type, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetChecked(id RID.Any, checekd bool) { //gd:AccessibilityServer.update_set_checked
 	once.Do(singleton)
@@ -1221,7 +1220,7 @@ func (self class) UpdateSetChecked(id RID.Any, checekd bool) { //gd:Accessibilit
 		id      RID.Any
 		checekd bool
 	}{id, checekd}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumValue(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_num_value
 	once.Do(singleton)
@@ -1229,7 +1228,7 @@ func (self class) UpdateSetNumValue(id RID.Any, position float64) { //gd:Accessi
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_num_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_num_range
 	once.Do(singleton)
@@ -1238,7 +1237,7 @@ func (self class) UpdateSetNumRange(id RID.Any, min float64, max float64) { //gd
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_num_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumStep(id RID.Any, step float64) { //gd:AccessibilityServer.update_set_num_step
 	once.Do(singleton)
@@ -1246,7 +1245,7 @@ func (self class) UpdateSetNumStep(id RID.Any, step float64) { //gd:Accessibilit
 		id   RID.Any
 		step float64
 	}{id, step}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_num_step, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_step, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumJump(id RID.Any, jump float64) { //gd:AccessibilityServer.update_set_num_jump
 	once.Do(singleton)
@@ -1254,7 +1253,7 @@ func (self class) UpdateSetNumJump(id RID.Any, jump float64) { //gd:Accessibilit
 		id   RID.Any
 		jump float64
 	}{id, jump}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_num_jump, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_jump, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollX(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_scroll_x
 	once.Do(singleton)
@@ -1262,7 +1261,7 @@ func (self class) UpdateSetScrollX(id RID.Any, position float64) { //gd:Accessib
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_scroll_x, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_x, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollXRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_scroll_x_range
 	once.Do(singleton)
@@ -1271,7 +1270,7 @@ func (self class) UpdateSetScrollXRange(id RID.Any, min float64, max float64) { 
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_scroll_x_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_x_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollY(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_scroll_y
 	once.Do(singleton)
@@ -1279,7 +1278,7 @@ func (self class) UpdateSetScrollY(id RID.Any, position float64) { //gd:Accessib
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_scroll_y, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_y, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollYRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_scroll_y_range
 	once.Do(singleton)
@@ -1288,7 +1287,7 @@ func (self class) UpdateSetScrollYRange(id RID.Any, min float64, max float64) { 
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_scroll_y_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_y_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextDecorations(id RID.Any, underline bool, strikethrough bool, overline bool, color Color.RGBA) { //gd:AccessibilityServer.update_set_text_decorations
 	once.Do(singleton)
@@ -1299,7 +1298,7 @@ func (self class) UpdateSetTextDecorations(id RID.Any, underline bool, strikethr
 		overline      bool
 		color         Color.RGBA
 	}{id, underline, strikethrough, overline, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_text_decorations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeColor<<20)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_decorations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeColor<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextAlign(id RID.Any, align GUI.HorizontalAlignment) { //gd:AccessibilityServer.update_set_text_align
 	once.Do(singleton)
@@ -1307,7 +1306,7 @@ func (self class) UpdateSetTextAlign(id RID.Any, align GUI.HorizontalAlignment) 
 		id    RID.Any
 		align GUI.HorizontalAlignment
 	}{id, align}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_text_align, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_align, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextSelection(id RID.Any, text_start_id RID.Any, start_char int64, text_end_id RID.Any, end_char int64) { //gd:AccessibilityServer.update_set_text_selection
 	once.Do(singleton)
@@ -1318,7 +1317,7 @@ func (self class) UpdateSetTextSelection(id RID.Any, text_start_id RID.Any, star
 		text_end_id   RID.Any
 		end_char      int64
 	}{id, text_start_id, start_char, text_end_id, end_char}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_text_selection, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_selection, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetFlag(id RID.Any, flag AccessibilityFlags, value bool) { //gd:AccessibilityServer.update_set_flag
 	once.Do(singleton)
@@ -1327,7 +1326,7 @@ func (self class) UpdateSetFlag(id RID.Any, flag AccessibilityFlags, value bool)
 		flag  AccessibilityFlags
 		value bool
 	}{id, flag, value}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetClassname(id RID.Any, classname String.Readable) { //gd:AccessibilityServer.update_set_classname
 	once.Do(singleton)
@@ -1335,7 +1334,7 @@ func (self class) UpdateSetClassname(id RID.Any, classname String.Readable) { //
 		id        RID.Any
 		classname gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(classname))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_classname, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_classname, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
 }
 func (self class) UpdateSetPlaceholder(id RID.Any, placeholder String.Readable) { //gd:AccessibilityServer.update_set_placeholder
@@ -1344,7 +1343,7 @@ func (self class) UpdateSetPlaceholder(id RID.Any, placeholder String.Readable) 
 		id          RID.Any
 		placeholder gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(placeholder))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_placeholder, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_placeholder, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
 }
 func (self class) UpdateSetLanguage(id RID.Any, language String.Readable) { //gd:AccessibilityServer.update_set_language
@@ -1353,7 +1352,7 @@ func (self class) UpdateSetLanguage(id RID.Any, language String.Readable) { //gd
 		id       RID.Any
 		language gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(language))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_language, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_language, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 }
 func (self class) UpdateSetTextOrientation(id RID.Any, vertical bool) { //gd:AccessibilityServer.update_set_text_orientation
@@ -1362,7 +1361,7 @@ func (self class) UpdateSetTextOrientation(id RID.Any, vertical bool) { //gd:Acc
 		id       RID.Any
 		vertical bool
 	}{id, vertical}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_text_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListOrientation(id RID.Any, vertical bool) { //gd:AccessibilityServer.update_set_list_orientation
 	once.Do(singleton)
@@ -1370,7 +1369,7 @@ func (self class) UpdateSetListOrientation(id RID.Any, vertical bool) { //gd:Acc
 		id       RID.Any
 		vertical bool
 	}{id, vertical}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_list_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetShortcut(id RID.Any, shortcut String.Readable) { //gd:AccessibilityServer.update_set_shortcut
 	once.Do(singleton)
@@ -1378,7 +1377,7 @@ func (self class) UpdateSetShortcut(id RID.Any, shortcut String.Readable) { //gd
 		id       RID.Any
 		shortcut gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(shortcut))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
 }
 func (self class) UpdateSetUrl(id RID.Any, url String.Readable) { //gd:AccessibilityServer.update_set_url
@@ -1387,7 +1386,7 @@ func (self class) UpdateSetUrl(id RID.Any, url String.Readable) { //gd:Accessibi
 		id  RID.Any
 		url gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(url))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_url, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_url, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
 }
 func (self class) UpdateSetRoleDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_role_description
@@ -1396,7 +1395,7 @@ func (self class) UpdateSetRoleDescription(id RID.Any, description String.Readab
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetStateDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_state_description
@@ -1405,7 +1404,7 @@ func (self class) UpdateSetStateDescription(id RID.Any, description String.Reada
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_state_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_state_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetColorValue(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_color_value
@@ -1414,7 +1413,7 @@ func (self class) UpdateSetColorValue(id RID.Any, color Color.RGBA) { //gd:Acces
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_color_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_color_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetBackgroundColor(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_background_color
 	once.Do(singleton)
@@ -1422,7 +1421,7 @@ func (self class) UpdateSetBackgroundColor(id RID.Any, color Color.RGBA) { //gd:
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_background_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_background_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetForegroundColor(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_foreground_color
 	once.Do(singleton)
@@ -1430,7 +1429,7 @@ func (self class) UpdateSetForegroundColor(id RID.Any, color Color.RGBA) { //gd:
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.update_set_foreground_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_foreground_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

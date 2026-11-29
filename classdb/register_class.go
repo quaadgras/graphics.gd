@@ -703,8 +703,8 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// pinned — leaking the pin (a fatal runtime.Pinner finalizer panic once
 	// the orphan is collected) and an engine object — so hand back the
 	// existing instance instead.
-	if raw := gdreference.GetObject(*super); raw != 0 {
-		if id := gdextension.ExtensionInstanceID(objectInstanceID(uintptr(raw))); id != 0 {
+	if raw := gdreference.GetObject(*super); raw != (gdunsafe.Object{}) {
+		if id := gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](raw))); id != 0 {
 			if existing := instances.Get(id); existing != nil {
 				if add_root {
 					s, _ := reflect.TypeAssert[gdclass.Pointer](value)
@@ -718,10 +718,10 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// initial reference (refcount=1) for RefCounted built-in ancestors. This also
 	// satisfies the create_instance3 contract (Godot expects the creation func to
 	// return RefCounted with refcount=1), so we must NOT InitRef again here.
-	gdreference.PinObject(super, gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass)))))
+	gdreference.PinObject(super, gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass))))
 	instance := class.reloadInstance(value, super)
 	instances.New(instance, value)
-	gdcast.Object(gdreference.GetObject(*super)).SetInstance(gdcast.Class(pointers.Get(class.Name)), (*instanceByID)(instance))
+	gdreference.GetObject(*super).SetInstance(gdcast.Class(pointers.Get(class.Name)), (*instanceByID)(instance))
 	instance.carrySignals()
 	if keepalive := compile_keepalive_for_class(reflect.PointerTo(class.Type)); keepalive != nil {
 		roots.Insert(value, keepalive)
@@ -738,12 +738,12 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// too late, so the deferred free looks the object up by its instance ID
 	// and leaves it alone when it is already gone.
 	type owned struct {
-		raw gdextension.Object
-		id  gdextension.ObjectID
+		raw gdunsafe.Object
+		id  gdunsafe.ObjectID
 	}
 	instance.cleanup = runtime.AddCleanup(super, func(obj owned) {
 		Callable.Defer(Callable.New(func() {
-			if gdcast.ObjectWord(gdunsafe.ObjectID(obj.id).Object()) != obj.raw {
+			if gdunsafe.ObjectID(obj.id).Object() != obj.raw {
 				return
 			}
 			gd.Free(obj.raw)
@@ -942,7 +942,7 @@ func (class classImplementation) getVirtual(name gd.StringName) any {
 
 type instanceImplementation struct {
 	id     uintptr // what the engine knows the instance by (see instanceID)
-	object gdextension.Object
+	object gdunsafe.Object
 	Type   reflect.Type
 	// strong roots the wrapper against Go's GC while the engine owns
 	// references. Accessed via strongInterface/setStrong: ownership
@@ -1219,7 +1219,7 @@ func (instance *instanceImplementation) Free() {
 			ref := rvalue.FieldByIndex(field.Index).Interface().(RefCounted.Any).AsRefCounted()[0]
 			if ref.Unreference() {
 				gdreference.EndObject(gdreference.Object(ref))
-				gdcast.Object(gdreference.GetObject(gdreference.Object(ref))).Free()
+				gdreference.GetObject(gdreference.Object(ref)).Free()
 			}
 		}
 	}
@@ -1494,7 +1494,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	path := Path.ToNode(String.New(name))
 	if !Node.Advanced(parent).HasNode(path) {
 		if not_initialised {
-			child := [1]gdreference.Object{gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type)))))), gd.Free)}
+			child := [1]gdreference.Object{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type))))), gd.Free)}
 			gd.ObjectNotification(child[0], 0, false)
 			defer gdreference.EndObject(child[0])
 			native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))
@@ -1535,7 +1535,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	Engine.RaiseWarning("graphics.gd DeclarativeChildren[" + nameOf(instance.Type) + "]: converting " + string(Node.Advanced(parent).GetPath().String()) + "/" + field.Name +
 		" into " + nameOf(field.Type) + " (previously " + Object.Instance(node.AsObject()).ClassName() + ")")
 	if not_initialised {
-		child := [1]gdreference.Object{gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type)))))), gd.Free)}
+		child := [1]gdreference.Object{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type))))), gd.Free)}
 		gd.ObjectNotification(child[0], 0, false)
 		defer gdreference.EndObject(child[0])
 		native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))

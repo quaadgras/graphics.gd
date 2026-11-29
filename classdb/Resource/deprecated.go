@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-
 	gdunsafe "graphics.gd"
 
 	gd "graphics.gd/internal"
@@ -31,6 +29,6 @@ func (self Instance) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
 // Deprecated: This method should only be called internally.
 func (self class) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup_local_to_scene, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.setup_local_to_scene, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

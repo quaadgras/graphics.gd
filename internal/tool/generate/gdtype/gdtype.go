@@ -473,12 +473,12 @@ func (name Name) IsPointer() (string, bool) {
 	case "Variant", "variant.Any":
 		return "gdunsafe.Variant", true
 	case "gdreference.Object":
-		return "gdextension.Object", true
+		return "gdunsafe.Object", true
 	case "Error.Code":
 		return "int64", true
 	default:
 		if entry, ok := ClassDB[t]; ok && !entry.IsEnum {
-			return "gdextension.Object", true
+			return "gdunsafe.Object", true
 		}
 		return "", false
 	}
@@ -540,7 +540,7 @@ func (name Name) CallframeType() string {
 	}
 	_, argIsPtr := name.IsPointer()
 	if argIsPtr {
-		return "gdextension.Object"
+		return "gdunsafe.Object"
 	} else {
 		if entry, ok := ClassDB[string(name)]; ok && entry.IsEnum {
 			return "int64"

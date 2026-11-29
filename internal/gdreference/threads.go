@@ -6,7 +6,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/ring"
 )
 
@@ -22,8 +23,8 @@ var threads struct {
 
 type threadObject struct {
 	id   uint64
-	obj  gdextension.Object
-	free func(gdextension.Object)
+	obj  gdunsafe.Object
+	free func(gdunsafe.Object)
 }
 
 func init() {
@@ -37,7 +38,7 @@ func cleanupID(cleanup *runtime.Cleanup) uint64 { return *(*uint64)(unsafe.Point
 
 // ownThreadObject has the object freed when the sentinel is garbage collected,
 // returning the cleanup to store in the sentinel.
-func ownThreadObject(sentinel *object, obj gdextension.Object, free func(gdextension.Object)) runtime.Cleanup {
+func ownThreadObject(sentinel *object, obj gdunsafe.Object, free func(gdunsafe.Object)) runtime.Cleanup {
 	owned := &threadObject{obj: obj, free: free}
 	cleanup := runtime.AddCleanup(sentinel, func(owned *threadObject) {
 		// Queue the free behind any still-buffered cross-thread calls

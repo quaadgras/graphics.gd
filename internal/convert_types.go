@@ -10,7 +10,8 @@ import (
 	"time"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -136,13 +137,13 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 			return reflect.ValueOf(value).Convert(rtype), nil
 		case gdreference.Object:
 			if rtype.Name() == "ID" {
-				id := gdextension.ObjectID(gdcast.Object(gdreference.GetObject(value)).ID())
+				id := gdunsafe.ObjectID(gdreference.GetObject(value).ID())
 				return reflect.ValueOf(id).Convert(rtype), nil
 			}
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
 		case IsClass:
 			if rtype.Name() == "ID" {
-				id := gdextension.ObjectID(gdcast.Object(gdreference.GetObject(value.AsObject()[0])).ID())
+				id := gdunsafe.ObjectID(gdreference.GetObject(value.AsObject()[0]).ID())
 				return reflect.ValueOf(id).Convert(rtype), nil
 			}
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
@@ -150,7 +151,7 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 			rvalue := reflect.ValueOf(value)
 			if rvalue.Kind() == reflect.Array && rvalue.Type().Implements(reflect.TypeFor[IsClass]()) {
 				if rtype.Name() == "ID" {
-					id := gdextension.ObjectID(gdcast.Object(gdreference.GetObject(rvalue.Interface().(IsClass).AsObject()[0])).ID())
+					id := gdunsafe.ObjectID(gdreference.GetObject(rvalue.Interface().(IsClass).AsObject()[0]).ID())
 					return reflect.ValueOf(id).Convert(rtype), nil
 				}
 			}

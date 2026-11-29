@@ -45,7 +45,7 @@ func UnsafeResult(result string) string {
 		"Plane.NormalD", "Quaternion.IJKX", "AABB.PositionSize", "Basis.XYZ",
 		"Transform3D.BasisOrigin", "Projection.XYZW":
 		return result
-	case "gdextension.Object":
+	case "gdunsafe.Object":
 		return "gdunsafe.Object"
 	case "gdextension.String", "gdunsafe.String":
 		return "gdunsafe.String"
@@ -368,9 +368,9 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintln(w, "}")
 		callSelf := strings.TrimSuffix(strings.TrimSpace(self), ",")
 		if callSelf == "" {
-			callSelf = "0"
+			callSelf = "(gdunsafe.Object{})"
 		}
-		fmt.Fprintf(w, "\tret, failure := gdcast.Object(%s).Call(methods.%v, packed...)\n", callSelf, method.Name)
+		fmt.Fprintf(w, "\tret, failure := %s.Call(methods.%v, packed...)\n", callSelf, method.Name)
 		fmt.Fprintf(w, "\terr := gdcast.ErrorWord(failure).Err()\n")
 		keepalives(w, classDB, method, singleton)
 		fmt.Fprintln(w, "\truntime.KeepAlive(fixed)")
@@ -394,7 +394,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 	unsafeResult := UnsafeResult(callResult)
 	callSelf := strings.TrimSuffix(strings.TrimSpace(self), ",")
 	if callSelf == "" {
-		callSelf = "0"
+		callSelf = "(gdunsafe.Object{})"
 	}
 	var args strings.Builder
 	args.WriteString("struct{")
@@ -414,11 +414,11 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		if ok {
 			switch semantics := gdjson.ClassMethodOwnership[class.Name][method.Name][arg.Name]; semantics {
 			case gdjson.OwnershipTransferred, gdjson.LifetimeBoundToClass:
-				fmt.Fprintf(&args, "\tgdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgd.PointerWithOwnershipTransferredToGodot(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			case gdjson.IsTemporaryReference, gdjson.MustAssertInstanceID, gdjson.ReversesTheOwnership:
-				fmt.Fprintf(&args, "\tgdextension.Object(gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgdreference.GetObject(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			case gdjson.RefCountedManagement:
-				fmt.Fprintf(&args, "\tgdextension.Object(gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgdreference.GetObject(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			default:
 				panic("unknown ownership: " + fmt.Sprint(semantics))
 			}
@@ -437,22 +437,22 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		// thread-safe singleton: cross into the engine directly from any
 		// thread instead of routing through the cross-thread dispatch ring.
 		if flag == "" {
-			made = "gdcast.Object(" + callSelf + ")." + call("CallShapedAnywhere")
+			made = callSelf + "." + call("CallShapedAnywhere")
 		} else {
 			if result == "" {
-				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\tgdcast.Object(%s).%s\n\t} else {\n\t\tgdcast.Object(%s).%s\n\t}\n",
+				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\t%s.%s\n\t} else {\n\t\t%s.%s\n\t}\n",
 					prefix, flag, callSelf, call("CallShapedAnywhere"), callSelf, call("CallShaped"))
 			} else {
 				fmt.Fprintf(w, "\tvar r_made %s\n", unsafeResult)
-				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\tr_made = gdcast.Object(%s).%s\n\t} else {\n\t\tr_made = gdcast.Object(%s).%s\n\t}\n",
+				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\tr_made = %s.%s\n\t} else {\n\t\tr_made = %s.%s\n\t}\n",
 					prefix, flag, callSelf, call("CallShapedAnywhere"), callSelf, call("CallShaped"))
 			}
 			made = "r_made"
 		}
 	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") {
-		made = fmt.Sprintf("jumponly.Call[%s](gdcast.Object(%s), methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
+		made = fmt.Sprintf("jumponly.Call[%s](%s, methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
 	} else {
-		made = "gdcast.Object(" + callSelf + ")." + call("CallShaped")
+		made = callSelf + "." + call("CallShaped")
 	}
 	if result == "" {
 		if made != "r_made" {

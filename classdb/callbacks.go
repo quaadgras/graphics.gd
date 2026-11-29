@@ -65,16 +65,16 @@ var debugOwnership = strings.Contains(os.Getenv("GDDEBUG"), "ownership")
 var tickDisabled = strings.Contains(os.Getenv("GDDEBUG"), "notick")
 
 func init() {
-	gd.ExtensionInstanceLookup = func(obj gdextension.Object) any {
-		val := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(uintptr(obj))))
+	gd.ExtensionInstanceLookup = func(obj gdunsafe.Object) any {
+		val := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](obj))))
 		if val == nil {
 			return nil
 		}
 		ptr, _ := val.Interface()
 		return ptr
 	}
-	gd.ExtensionInstanceGoOnly = func(obj gdextension.Object, goOnly bool) (gdreference.Object, bool) {
-		impl := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(uintptr(obj))))
+	gd.ExtensionInstanceGoOnly = func(obj gdunsafe.Object, goOnly bool) (gdreference.Object, bool) {
+		impl := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](obj))))
 		if impl == nil {
 			return gdreference.Object{}, false
 		}
@@ -116,7 +116,7 @@ func init() {
 		// Go holds a reference to RefCounted values until it collects them,
 		// which no longer happens at exit: release it, after the loop, as it
 		// may free the object and so remove instances.
-		var release []gdextension.Object
+		var release []gdunsafe.Object
 		for instance := range instances.All {
 			if instance != nil {
 				if instance.goOwnsRef.Load() && !instance.freed {
@@ -308,7 +308,7 @@ func (extension) ClassCreate(class uintptr, notify_postinitialize bool) gdunsafe
 	if threadcheck.Main() && ring.Main.Pending() {
 		ring.Main.Flush()
 	}
-	return gdcast.Object(obj)
+	return obj
 }
 
 func (extension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {

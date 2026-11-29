@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -59,10 +57,10 @@ func (self Instance) SetDisableOverwriteWarning(value bool) Instance { //gd:Edit
 // Deprecated: This feature is no longer supported.
 func (self class) AddSideMenu(menu [1]gdclass.Control, title String.Readable) { //gd:EditorFileDialog.add_side_menu
 	r_args := struct {
-		menu  gdextension.Object
+		menu  gdunsafe.Object
 		title gdunsafe.String
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(menu[0])[0])), pointers.Get(gd.InternalString(title))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_side_menu, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(menu[0])[0]), pointers.Get(gd.InternalString(title))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_side_menu, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(menu[0].Anchor())
 	runtime.KeepAlive(title)

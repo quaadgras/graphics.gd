@@ -21,8 +21,8 @@ import (
 
 type ExtensionClassCallVirtualFunc func(any, gdunsafe.Pointer, gdunsafe.Pointer)
 
-var ExtensionInstanceLookup func(gdextension.Object) any
-var ExtensionInstanceGoOnly func(gdextension.Object, bool) (gdreference.Object, bool)
+var ExtensionInstanceLookup func(gdunsafe.Object) any
+var ExtensionInstanceGoOnly func(gdunsafe.Object, bool) (gdreference.Object, bool)
 
 // ExtensionWithClasses returns the program's extension with what the engine
 // calls for the classes that classdb registers, which sets it, added to it.
@@ -35,12 +35,12 @@ var ExtensionWithClasses func(gdunsafe.ExtensionImplementation) gdunsafe.Extensi
 // the hot-reload runtime (graphics.gd/startup with -tags reloads) to
 // hand objects that outlived a swapped-out wasm module over to its
 // replacement.
-var ExtensionInstanceAdopt func(class gdextension.ExtensionClassID, obj gdextension.Object) gdextension.ExtensionInstanceID
+var ExtensionInstanceAdopt func(class gdextension.ExtensionClassID, obj gdunsafe.Object) gdextension.ExtensionInstanceID
 
 type NotificationType int32
 
-func PointerWithOwnershipTransferredToGo(ptr gdextension.Object) gdreference.Object {
-	if ptr == 0 {
+func PointerWithOwnershipTransferredToGo(ptr gdunsafe.Object) gdreference.Object {
+	if ptr == (gdunsafe.Object{}) {
 		return gdreference.Object{}
 	}
 	if obj, ok := ExtensionInstanceGoOnly(ptr, true); ok {
@@ -49,52 +49,52 @@ func PointerWithOwnershipTransferredToGo(ptr gdextension.Object) gdreference.Obj
 	return gdreference.OwnObject(ptr, Free)
 }
 
-func PointerBorrowedTemporarily(ptr gdextension.Object) gdreference.Object {
-	if ptr == 0 {
+func PointerBorrowedTemporarily(ptr gdunsafe.Object) gdreference.Object {
+	if ptr == (gdunsafe.Object{}) {
 		return gdreference.Object{}
 	}
 	return gdreference.LetObject(ptr)
 }
 
-func PointerWithOwnershipTransferredToGodot(obj gdreference.Object) EnginePointer {
+func PointerWithOwnershipTransferredToGodot(obj gdreference.Object) gdunsafe.Object {
 	raw, ok := gdreference.EndObject(obj)
 	if !ok {
 		panic("illegal transfer of ownership from Go -> Godot")
 	}
-	if raw == 0 {
-		return 0
+	if raw == (gdunsafe.Object{}) {
+		return raw
 	}
 	ExtensionInstanceGoOnly(raw, false)
-	return EnginePointer(raw)
+	return raw
 }
 
 func PointerQueueFree(ptr gdreference.Object) {
 	gdreference.EndObject(ptr)
 }
 
-func PointerMustAssertInstanceID[T pointers.Generic[T, [3]uint64]](ptr gdextension.Object) T {
-	if ptr == 0 {
+func PointerMustAssertInstanceID[T pointers.Generic[T, [3]uint64]](ptr gdunsafe.Object) T {
+	if ptr == (gdunsafe.Object{}) {
 		return T{}
 	}
-	id := gdcast.Object(ptr).ID()
-	return pointers.Let[T]([3]uint64{uint64(ptr), uint64(id)})
+	id := ptr.ID()
+	return pointers.Let[T]([3]uint64{gdcast.To[uint64](ptr), uint64(id)})
 }
 
-func PointerLifetimeBoundTo(obj [1]gdreference.Object, ptr gdextension.Object) gdreference.Object {
-	if ptr == 0 {
+func PointerLifetimeBoundTo(obj [1]gdreference.Object, ptr gdunsafe.Object) gdreference.Object {
+	if ptr == (gdunsafe.Object{}) {
 		return gdreference.Object{}
 	}
 	return gdreference.LetObject(ptr)
 }
 
-func CallerIncrements(obj [1]gdreference.Object) gdextension.Object {
+func CallerIncrements(obj [1]gdreference.Object) gdunsafe.Object {
 	RefCounted(obj[0]).Reference()
 	return ObjectChecked([1]gdreference.Object{gdreference.Object(obj[0])})
 }
 
-func ObjectChecked(obj [1]gdreference.Object) gdextension.Object {
+func ObjectChecked(obj [1]gdreference.Object) gdunsafe.Object {
 	raw := gdreference.GetObject(obj[0])
-	if raw == 0 {
+	if raw == (gdunsafe.Object{}) {
 		panic("use of an invalid reference (please read https://the.graphics.gd/guide/memory)")
 	}
 	return raw
@@ -114,7 +114,7 @@ func (self RefCounted) Free() {
 
 func (self *RefCounted) SetObject(obj [1]gdreference.Object) bool {
 	ref := objectCast(gdreference.GetObject(obj[0]), refCountedClassTag)
-	if ref != 0 {
+	if ref != (gdunsafe.Object{}) {
 		*self = RefCounted(obj[0])
 		return true
 	}
@@ -129,9 +129,9 @@ var debugFree = strings.Contains(os.Getenv("GDDEBUG"), "free")
 
 // ReferenceCount returns the reference count of a RefCounted object, -1 for
 // any other object.
-func ReferenceCount(raw gdextension.Object) int {
+func ReferenceCount(raw gdunsafe.Object) int {
 	ref := objectCast(raw, refCountedClassTag)
-	if ref == 0 {
+	if ref == (gdunsafe.Object{}) {
 		return -1
 	}
 	return RefCounted(gdreference.RawObject(ref)).GetReferenceCount()
@@ -140,24 +140,24 @@ func ReferenceCount(raw gdextension.Object) int {
 // UnsafeSetRefCounted writes the result of a pointer call whose type is a
 // Ref<T>, which is the engine's: it takes its own reference to obj (see
 // gdunsafe.MutablePointer.SetRef), and the caller keeps the one it has.
-func UnsafeSetRefCounted(result gdunsafe.Pointer, obj gdextension.Object) {
-	gdunsafe.MutablePointer(result).SetRef(gdcast.Object(obj))
+func UnsafeSetRefCounted(result gdunsafe.Pointer, obj gdunsafe.Object) {
+	gdunsafe.MutablePointer(result).SetRef(obj)
 }
 
 // Unreference drops one reference to a RefCounted object, which must not be
 // the last.
-func Unreference(raw gdextension.Object) {
-	if ref := objectCast(raw, refCountedClassTag); ref != 0 {
+func Unreference(raw gdunsafe.Object) {
+	if ref := objectCast(raw, refCountedClassTag); ref != (gdunsafe.Object{}) {
 		RefCounted(gdreference.RawObject(ref)).Unreference()
 	}
 }
 
-func Free(raw gdextension.Object) {
-	if raw == 0 {
+func Free(raw gdunsafe.Object) {
+	if raw == (gdunsafe.Object{}) {
 		return
 	}
 	ref := objectCast(raw, refCountedClassTag)
-	if ref != 0 {
+	if ref != (gdunsafe.Object{}) {
 		// Important that we don't destroy RefCounted objects, instead
 		// they should be unreferenced instead.
 		if last := RefCounted(gdreference.RawObject(ref)).Unreference(); !last {
@@ -177,11 +177,11 @@ func Free(raw gdextension.Object) {
 		// thread, in queue order behind this goroutine's buffered uses.
 		ring.Threads.Run(func() {
 			ring.Main.Flush()
-			gdcast.Object(raw).Free()
+			raw.Free()
 		})
 		return
 	}
-	gdcast.Object(raw).Free()
+	raw.Free()
 }
 
 func ObjectFree(self gdreference.Object) {
@@ -268,6 +268,6 @@ var BindStruct func(value any, root [1]gdreference.Object)
 
 // objectCast returns obj if it is of the class the tag is for (or of one
 // that extends it), 0 if it is not.
-func objectCast(obj gdextension.Object, to gdextension.ObjectType) gdextension.Object {
-	return gdcast.ObjectWord(gdcast.Object(obj).Cast(gdcast.ClassTag(to)))
+func objectCast(obj gdunsafe.Object, to gdextension.ObjectType) gdunsafe.Object {
+	return obj.Cast(gdcast.ClassTag(to))
 }

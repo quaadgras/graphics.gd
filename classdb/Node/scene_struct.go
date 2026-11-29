@@ -1,15 +1,14 @@
 package Node
 
 import (
-	gdunsafe "graphics.gd"
 	"reflect"
 	"sync"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/String"
@@ -61,11 +60,11 @@ func bindStruct(value any, root [1]gdreference.Object) {
 		return
 	}
 	raw := gdreference.GetObject(root[0])
-	if raw == 0 {
+	if raw == (gdunsafe.Object{}) {
 		return
 	}
-	var id gdextension.ObjectID
-	id = gdextension.ObjectID(gdcast.Object(raw).ID())
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(raw.ID())
 	base := reflect.ValueOf(value).UnsafePointer()
 	for _, field := range plan {
 		*(*gdreference.Object)(unsafe.Add(base, field.offset)) = gdreference.DeferObject(id, field.resolver)
@@ -141,19 +140,19 @@ func instanceEmbedOf(rtype reflect.Type) (reflect.StructField, bool) {
 }
 
 func resolverFor(path string, rtype reflect.Type) gdreference.Resolver {
-	return gdreference.NewResolver(func(context gdextension.ObjectID) gdextension.Object {
-		root := gdcast.ObjectWord(gdunsafe.ObjectID(context).Object())
-		if root == 0 {
-			return 0
+	return gdreference.NewResolver(func(context gdunsafe.ObjectID) gdunsafe.Object {
+		root := gdunsafe.ObjectID(context).Object()
+		if root == (gdunsafe.Object{}) {
+			return gdunsafe.Object{}
 		}
 		parent := Instance([1]gdclass.Node{gdclass.NewNode(gdreference.RawObject(root))})
 		node := class(parent).GetNodeOrNull(Path.ToNode(String.New(path)))
 		raw := gdreference.GetObject(gdclass.GetNode(node[0])[0])
-		if raw == 0 {
-			return 0
+		if raw == (gdunsafe.Object{}) {
+			return gdunsafe.Object{}
 		}
 		if castable, ok := reflect.New(rtype).Interface().(gd.IsClassCastable); ok && !castable.SetObject([1]gdreference.Object{gdreference.RawObject(raw)}) {
-			return 0 // the node is not of the field's class.
+			return gdunsafe.Object{} // the node is not of the field's class.
 		}
 		return raw
 	})

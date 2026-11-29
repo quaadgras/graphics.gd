@@ -8,7 +8,6 @@ import (
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Resource"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/variant/Object"
@@ -31,7 +30,7 @@ func (self Is[T]) AsRefCounted() [1]gd.RefCounted {
 	return *((*[1]gd.RefCounted)(unsafe.Pointer(&self)))
 }
 func (self *Is[T]) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = *(*gdclass.PackedScene)(unsafe.Pointer(&obj))
 		return true
 	}

@@ -83,7 +83,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 
 		// Prove the notification reaches Process before timing it: a trigger
 		// that silently did nothing would benchmark an empty loop.
-		gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
+		object.CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		gd.Flush()
 		if node.ticks != 1 {
 			B.Fatalf("notification did not reach Process: ticks = %d, want 1", node.ticks)
@@ -91,7 +91,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 
 		B.ResetTimer()
 		for B.Loop() {
-			gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
+			object.CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		}
 		B.StopTimer()
 		gd.Flush()

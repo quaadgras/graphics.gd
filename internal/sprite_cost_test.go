@@ -15,7 +15,6 @@ import (
 
 	"graphics.gd/classdb/Node2D"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Angle"
 	"graphics.gd/variant/Float"
@@ -100,7 +99,7 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 		B.Run(fmt.Sprintf("nodes=%d", nodes), func(B *testing.B) {
 			benchOnMain(B, func(B *channelB) {
 				held := newNode2Ds(B, nodes)
-				objects := make([]gdextension.Object, len(held))
+				objects := make([]gdunsafe.Object, len(held))
 				for i, node := range held {
 					objects[i] = gd.ObjectChecked(node.AsObject())
 				}
@@ -115,7 +114,7 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 				B.ReportAllocs()
 				B.ResetTimer()
 				for i := 0; B.Loop(); i++ {
-					gdcast.Object(objects[i%len(objects)]).CallShaped[struct{}](bind, gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
+					objects[i%len(objects)].CallShaped[struct{}](bind, gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
 				}
 				B.StopTimer()
 				gd.Flush()

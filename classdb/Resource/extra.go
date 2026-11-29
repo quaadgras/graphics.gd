@@ -58,7 +58,7 @@ func init() {
 		gd.RegisterCleanup(func() {
 			for _, resource := range preloaded_resources {
 				if resource.Unreference() {
-					gdcast.Object(gdreference.GetObject(resource.AsObject()[0])).Free()
+					gdreference.GetObject(resource.AsObject()[0]).Free()
 				}
 			}
 		})
@@ -120,12 +120,12 @@ var self [1]gdclass.ResourceLoader
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewResourceLoader(gdreference.RawObject(gdcast.ObjectWord(gdunsafe.Singleton(loader_sname))))
+	self[0] = gdclass.NewResourceLoader(gdreference.RawObject(gdunsafe.Singleton(loader_sname)))
 }
 
 func load(path String.Unicode, type_hint String.Unicode, cache_mode int) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdextension.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0])))).CallShaped[gdunsafe.Object](loader_methods.load, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&struct {
+	var r_ret = gdcast.To[gdunsafe.Object](gdunsafe.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0]))).CallShaped[gdunsafe.Object](loader_methods.load, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&struct {
 		path       gdunsafe.String
 		type_hint  gdunsafe.String
 		cache_mode int64

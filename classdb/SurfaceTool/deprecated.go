@@ -9,7 +9,6 @@ import (
 	"slices"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -50,7 +49,7 @@ func (self class) GenerateLod(nd_threshold float64, target_index_count int64) Pa
 		nd_threshold       float64
 		target_index_count int64
 	}{nd_threshold, target_index_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.generate_lod, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.generate_lod, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

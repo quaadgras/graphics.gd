@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"unsafe"
 
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 
 	gdunsafe "graphics.gd"
@@ -86,7 +84,7 @@ func HasFeature(feature Features) bool { //gd:RenderingServer.has_feature
 func (self class) TextureProxyCreate(base RID.Any) RID.Any { //gd:RenderingServer.texture_proxy_create
 	once.Do(singleton)
 	r_args := struct{ base RID.Any }{base}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.texture_proxy_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.texture_proxy_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -98,7 +96,7 @@ func (self class) TextureProxyUpdate(texture RID.Any, proxy_to RID.Any) { //gd:R
 		texture  RID.Any
 		proxy_to RID.Any
 	}{texture, proxy_to}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.texture_proxy_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.texture_proxy_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: This method has not done anything since Godot 3.
@@ -108,7 +106,7 @@ func (self class) ReflectionProbeSetResolution(probe RID.Any, resolution int64) 
 		probe      RID.Any
 		resolution int64
 	}{probe, resolution}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.reflection_probe_set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.reflection_probe_set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: This option no longer does anything.
@@ -117,19 +115,19 @@ func (self class) EnvironmentSetSsrRoughnessQuality(quality EnvironmentSSRRoughn
 	r_args := struct {
 		quality EnvironmentSSRRoughnessQuality
 	}{quality}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.environment_set_ssr_roughness_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.environment_set_ssr_roughness_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [SetBootImageWithStretch] instead.
 func (self class) SetBootImage(image [1]gdclass.Image, color Color.RGBA, scale bool, use_filter bool) { //gd:RenderingServer.set_boot_image
 	once.Do(singleton)
 	r_args := struct {
-		image      gdextension.Object
+		image      gdunsafe.Object
 		color      Color.RGBA
 		scale      bool
 		use_filter bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), color, scale, use_filter}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.set_boot_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
+	}{gdreference.GetObject(gdclass.GetImage(image[0])[0]), color, scale, use_filter}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.set_boot_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 
@@ -137,7 +135,7 @@ func (self class) SetBootImage(image [1]gdclass.Image, color Color.RGBA, scale b
 func (self class) HasFeature(feature Features) bool { //gd:RenderingServer.has_feature
 	once.Do(singleton)
 	r_args := struct{ feature Features }{feature}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

@@ -19,7 +19,6 @@ import (
 
 	"graphics.gd/internal/callframe"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 
@@ -78,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -213,14 +212,14 @@ type class [1]gdclass.Shape2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewShape2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdcast.Object(gdreference.GetObject(obj[0])).Cast(otype) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewShape2D(obj[0])
 		return true
 	}
@@ -236,15 +235,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetShape2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdcast.Object(raw).Free()
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Shape2D{gdclass.NewShape2D(gdreference.OwnObject(gdcast.ObjectWord(gdunsafe.New(gdunsafe.Class(sname))), gd.Free))})
+	casted := Instance([1]gdclass.Shape2D{gdclass.NewShape2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -268,12 +267,12 @@ func (self Instance) SetCustomSolverBias(value Float.X) Instance { //gd:Shape2D.
 
 func (self class) SetCustomSolverBias(bias float64) { //gd:Shape2D.set_custom_solver_bias
 	r_args := struct{ bias float64 }{bias}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_solver_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_solver_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomSolverBias() float64 { //gd:Shape2D.get_custom_solver_bias
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_custom_solver_bias, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_custom_solver_bias, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -281,10 +280,10 @@ func (self class) GetCustomSolverBias() float64 { //gd:Shape2D.get_custom_solver
 func (self class) Collide(local_xform Transform2D.OriginXY, with_shape [1]gdclass.Shape2D, shape_xform Transform2D.OriginXY) bool { //gd:Shape2D.collide
 	r_args := struct {
 		local_xform Transform2D.OriginXY
-		with_shape  gdextension.Object
+		with_shape  gdunsafe.Object
 		shape_xform Transform2D.OriginXY
-	}{local_xform, gdextension.Object(gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0])), shape_xform}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.collide, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
+	}{local_xform, gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0]), shape_xform}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.collide, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(with_shape[0].Anchor())
 	var ret = r_ret
@@ -294,11 +293,11 @@ func (self class) CollideWithMotion(local_xform Transform2D.OriginXY, local_moti
 	r_args := struct {
 		local_xform  Transform2D.OriginXY
 		local_motion Vector2.XY
-		with_shape   gdextension.Object
+		with_shape   gdunsafe.Object
 		shape_xform  Transform2D.OriginXY
 		shape_motion Vector2.XY
-	}{local_xform, local_motion, gdextension.Object(gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0])), shape_xform, shape_motion}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.collide_with_motion, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeTransform2D<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
+	}{local_xform, local_motion, gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0]), shape_xform, shape_motion}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.collide_with_motion, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeTransform2D<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(with_shape[0].Anchor())
 	var ret = r_ret
@@ -307,10 +306,10 @@ func (self class) CollideWithMotion(local_xform Transform2D.OriginXY, local_moti
 func (self class) CollideAndGetContacts(local_xform Transform2D.OriginXY, with_shape [1]gdclass.Shape2D, shape_xform Transform2D.OriginXY) Packed.Array[Vector2.XY] { //gd:Shape2D.collide_and_get_contacts
 	r_args := struct {
 		local_xform Transform2D.OriginXY
-		with_shape  gdextension.Object
+		with_shape  gdunsafe.Object
 		shape_xform Transform2D.OriginXY
-	}{local_xform, gdextension.Object(gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0])), shape_xform}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.collide_and_get_contacts, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
+	}{local_xform, gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0]), shape_xform}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.collide_and_get_contacts, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(with_shape[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
@@ -320,11 +319,11 @@ func (self class) CollideWithMotionAndGetContacts(local_xform Transform2D.Origin
 	r_args := struct {
 		local_xform  Transform2D.OriginXY
 		local_motion Vector2.XY
-		with_shape   gdextension.Object
+		with_shape   gdunsafe.Object
 		shape_xform  Transform2D.OriginXY
 		shape_motion Vector2.XY
-	}{local_xform, local_motion, gdextension.Object(gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0])), shape_xform, shape_motion}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.collide_with_motion_and_get_contacts, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeTransform2D<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
+	}{local_xform, local_motion, gdreference.GetObject(gdclass.GetShape2D(with_shape[0])[0]), shape_xform, shape_motion}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.collide_with_motion_and_get_contacts, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeTransform2D<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(with_shape[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
@@ -335,12 +334,12 @@ func (self class) Draw(canvas_item RID.Any, color Color.RGBA) { //gd:Shape2D.dra
 		canvas_item RID.Any
 		color       Color.RGBA
 	}{canvas_item, color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRect() Rect2.PositionSize { //gd:Shape2D.get_rect
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

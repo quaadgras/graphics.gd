@@ -16,5 +16,5 @@ import (
 // transition. Main thread only; the caller must have enabled residency.
 func (self Instance) IterationResident() bool {
 	adv := Advanced(self)
-	return gd.IterationHoldingP(uintptr(gd.ObjectChecked(adv.AsObject())), gdcast.To[uintptr](methods.iteration), uintptr(gdunsafe.ShapeBool))
+	return gd.IterationHoldingP(gdcast.To[uintptr](gd.ObjectChecked(adv.AsObject())), gdcast.To[uintptr](methods.iteration), uintptr(gdunsafe.ShapeBool))
 }
