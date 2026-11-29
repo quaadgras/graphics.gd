@@ -160,6 +160,18 @@ type Addressable interface {
 	Any | Variant | Pointer | PointerTo[Variant] | byte | uint16 | uint32 | uint64 | int32 | float32 | Error | struct{}
 }
 
+// Indexable is the types whose elements can be got and set by index (see
+// [Index]): the vectors, by component, the matrices, by row or column, a
+// String, by character, and the arrays.
+type Indexable interface {
+	String | Vector2.XY | Vector2i.XY | Vector3.XYZ | Vector3i.XYZ |
+		Transform2D.OriginXY | Vector4.XYZW | Vector4i.XYZW | Quaternion.IJKX |
+		Basis.XYZ | Projection.XYZW | Color.RGBA | Array |
+		PackedArray[byte] | PackedArray[int32] | PackedArray[int64] | PackedArray[float32] |
+		PackedArray[float64] | PackedArray[String] | PackedArray[Vector2.XY] |
+		PackedArray[Vector3.XYZ] | PackedArray[Color.RGBA] | PackedArray[Vector4.XYZW]
+}
+
 // Returnable is any type an engine function can return: an [Any], a
 // [Variant], or struct{} for nothing.
 type Returnable interface {
@@ -1138,15 +1150,17 @@ func (fn Setter[T, E]) Call(self *T, value E) {
 	gd_builtin_set(fn.raw, unsafe.Pointer(self), empty.With(ShapeOf[T]()).With(ShapeOf[E]()), unsafe.Pointer(&value))
 }
 
-// Index gets the element at index of self, which must be of an indexable
-// type and long enough.
-func Index[T, E Any](self T, index int) (result E) {
+// Index gets the element at index of self, which must be long enough. E is
+// the type of T's elements: float64 for a Vector2.XY, int64 for a
+// Vector2i.XY or a PackedArray[byte], the vector for a row of a matrix,
+// a String for a String, and Variant for an Array.
+func Index[T Indexable, E Any | Variant](self T, index int) (result E) {
 	gd_builtin_get_indexed(uint32(TypeOf[T]()), unsafe.Pointer(&self), int64(index), ShapeOf[E]().With(ShapeOf[T]()), unsafe.Pointer(&result))
 	return result
 }
 
 // SetIndex sets the element at index of self, in place.
-func SetIndex[T, E Any](self *T, index int, value E) {
+func SetIndex[T Indexable, E Any | Variant](self *T, index int, value E) {
 	gd_builtin_set_indexed(uint32(TypeOf[T]()), unsafe.Pointer(self), int64(index), empty.With(ShapeOf[T]()).With(ShapeOf[E]()), unsafe.Pointer(&value))
 }
 

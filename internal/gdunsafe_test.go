@@ -127,6 +127,10 @@ func TestUnsafe(t *testing.T) {
 		if got := gdunsafe.Index[Vector2.XY, float64](v, 1); got != 4 {
 			t.Fatalf("v[1] = %v", got)
 		}
+		gdunsafe.SetIndex(&v, 0, float64(7))
+		if v.X != 7 {
+			t.Fatalf("v[0] = %v", v.X)
+		}
 		// Vector2.length() takes no arguments and returns a float.
 		var length float64
 		method := gdunsafe.BuiltinMethodOf[Vector2.XY](intern("length"), 466405837)
@@ -150,6 +154,12 @@ func TestUnsafe(t *testing.T) {
 		if got := array.Index(0).To[int64](); got != 7 {
 			t.Fatalf("array[0] = %d", got)
 		}
+		// An array's elements are variants, by the engine's own indexing too.
+		element := gdunsafe.Index[gdunsafe.Array, gdunsafe.Variant](array, 0)
+		if got := element.To[int64](); got != 7 {
+			t.Fatalf("Index(array, 0) = %d", got)
+		}
+		element.Free()
 		gdunsafe.Free(array)
 		av.Free()
 
