@@ -4,6 +4,7 @@ package gd_test
 
 import (
 	"io"
+	"slices"
 	"testing"
 	"unicode/utf16"
 	"unsafe"
@@ -264,6 +265,30 @@ func TestUnsafeMore(t *testing.T) {
 		if sum != 10+2+3+4 {
 			t.Fatalf("sum of the array: %d", sum)
 		}
+		sum = 0
+		for value := range array.Values() {
+			sum += integer(value)
+		}
+		if sum != 10+2+3+4 {
+			t.Fatalf("sum of the array's Values: %d", sum)
+		}
+		var first int64
+		for value := range array.Values() {
+			first = integer(value)
+			break
+		}
+		if first != 10 {
+			t.Fatalf("first of the array's Values: %d", first)
+		}
+		typedArray := array.To[gdunsafe.Array]()
+		sum = 0
+		for value := range typedArray.Values() {
+			sum += integer(value)
+		}
+		gdunsafe.Free(typedArray)
+		if sum != 10+2+3+4 {
+			t.Fatalf("sum of the Array's Values: %d", sum)
+		}
 		if _, ok := gdunsafe.NewVariant(int64(1)).Field(intern("x")); ok {
 			t.Fatal("an integer has a field")
 		}
@@ -282,6 +307,16 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		if has, _ := dict.Has(gdunsafe.NewVariant(int64(8))); has {
 			t.Fatal("has a key that was never set")
+		}
+		typedDict := dict.To[gdunsafe.Dictionary]()
+		typedDict.Insert(gdunsafe.NewVariant(int64(8)), gdunsafe.NewVariant(int64(64)))
+		var keys, values []int64
+		for k, v := range typedDict.KeyValues() {
+			keys, values = append(keys, integer(k)), append(values, integer(v))
+		}
+		gdunsafe.Free(typedDict)
+		if !slices.Equal(keys, []int64{7, 8}) || !slices.Equal(values, []int64{49, 64}) {
+			t.Fatalf("the Dictionary's KeyValues: %v, %v", keys, values)
 		}
 		typed := dict.To[gdunsafe.Dictionary]()
 		entries := gdunsafe.KeyerFor[gdunsafe.Dictionary]()

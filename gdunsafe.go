@@ -14,6 +14,7 @@
 package gdunsafe
 
 import (
+	"iter"
 	"reflect"
 	"structs"
 	"sync"
@@ -1001,6 +1002,21 @@ func (iter Iterator) Free() {
 	gd_variant_free(iter.over)
 }
 
+// Values iterates over the variant's elements, as `for x in v` does. Each
+// element belongs to the loop body.
+func (v Variant) Values() iter.Seq[Variant] {
+	return func(yield func(Variant) bool) {
+		it, ok := v.Iterator()
+		defer it.Free()
+		for ; ok; ok = it.Next() {
+			value, ok := it.Value()
+			if !ok || !yield(value) {
+				return
+			}
+		}
+	}
+}
+
 // Variant types.
 
 // Type is a type that the engine's values have: one of the variant types,
@@ -1395,6 +1411,20 @@ func (array Array) SetType(t Type) {
 	gd_array_set_typed(array.raw, uint32(t.vtype), StringName(t.class).raw, t.script)
 }
 
+// Values iterates over the array's elements. Each element belongs to the
+// loop body.
+func (array Array) Values() iter.Seq[Variant] {
+	return func(yield func(Variant) bool) {
+		v := NewVariant(array)
+		defer v.Free()
+		for value := range v.Values() {
+			if !yield(value) {
+				return
+			}
+		}
+	}
+}
+
 // Lookup returns a new reference to the value under key.
 func (dict Dictionary) Lookup(key Variant) (result Variant, ok bool) {
 	ok = gd_dictionary_get(dict.raw, key, &result)
@@ -1410,6 +1440,21 @@ func (dict Dictionary) Insert(key, value Variant) { gd_dictionary_set(dict.raw, 
 func (dict Dictionary) SetType(key, value Type) {
 	gd_dictionary_set_typed(dict.raw, uint32(key.vtype), StringName(key.class).raw, key.script,
 		uint32(value.vtype), StringName(value.class).raw, value.script)
+}
+
+// KeyValues iterates over the dictionary's keys and their values, in the
+// order they were inserted. Each key and value belongs to the loop body.
+func (dict Dictionary) KeyValues() iter.Seq2[Variant, Variant] {
+	return func(yield func(key, value Variant) bool) {
+		v := NewVariant(dict)
+		defer v.Free()
+		for key := range v.Values() {
+			value, _ := dict.Lookup(key)
+			if !yield(key, value) {
+				return
+			}
+		}
+	}
 }
 
 // Pointer returns the address of the element at index: the elements from
