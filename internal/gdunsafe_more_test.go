@@ -77,7 +77,7 @@ func TestUnsafeMore(t *testing.T) {
 		ptr.Free(false)
 
 		// AudioFrame is two 32-bit floats.
-		if size := gdunsafe.Sizeof(intern("AudioFrame")); size != 8 {
+		if size := gdunsafe.TypeByName("AudioFrame").Size(); size != 8 {
 			t.Fatalf("sizeof(AudioFrame) = %d", size)
 		}
 		// The builtin types are as this module lays them out.
@@ -91,7 +91,7 @@ func TestUnsafeMore(t *testing.T) {
 			"Object":           unsafe.Sizeof(uintptr(0)),
 			"Variant":          unsafe.Sizeof(gdunsafe.Variant{}),
 		} {
-			if size := gdunsafe.Sizeof(intern(name)); size != int(want) {
+			if size := gdunsafe.TypeByName(name).Size(); size != int(want) {
 				t.Fatalf("sizeof(%s) = %d, not %d", name, size, want)
 			}
 		}

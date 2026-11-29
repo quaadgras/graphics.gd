@@ -16,7 +16,6 @@ package gdunsafe
 import (
 	"reflect"
 	"structs"
-	"sync"
 	"sync/atomic"
 	"unsafe"
 
@@ -697,35 +696,6 @@ func (ptr MutablePointer) Free(padded bool) { gd_memory_free(ptr, padded) }
 // Clear zeroes size bytes.
 func (ptr MutablePointer) Clear(size uintptr) { gd_memory_clear(ptr, int64(size)) }
 
-// Sizeof returns the size of a value of the named type: one of the engine's
-// builtin types (such as "Vector2", "Variant" or "Object", which is the size
-// of a pointer to one) or of its native structs (such as "AudioFrame"). It
-// is 0 if there is no type of that name.
-func Sizeof(name StringName) int {
-	if size, ok := builtinSizes()[name.raw]; ok {
-		return size
-	}
-	return int(gd_memory_sizeof(name.raw))
-}
-
-// builtinSizes has the size of each builtin type, by its name: as this
-// module's types for them are laid out, which is how the engine lays out
-// its own, for the precision it was built with.
-var builtinSizes = sync.OnceValue(func() map[word]int {
-	sizes := make(map[word]int, len(typeInfos)+1)
-	name := func(text string) word { return UTF8.Intern(text).raw }
-	for rtype, info := range typeInfos {
-		if info.vtype == variant.TypeNil {
-			continue
-		}
-		typeName := TypeFrom(info.vtype).Name()
-		sizes[name(UTF8.Text(typeName))] = int(rtype.Size())
-		Free(typeName)
-	}
-	sizes[name("Variant")] = int(unsafe.Sizeof(Variant{}))
-	return sizes
-})
-
 // Add returns the pointer offset bytes further on.
 func (ptr PointerTo[T]) Add(offset uintptr) PointerTo[T] { return ptr + PointerTo[T](offset) }
 
@@ -983,12 +953,14 @@ func (iter Iterator) Free() { gd_variant_free(Variant(iter)) }
 // Variant types.
 
 // Type is a type that the engine's values have: one of the variant types,
-// and for objects the class and the script that narrow it, if any. The
-// zero Type is nil's.
+// and for objects the class and the script that narrow it, if any, or one
+// of the engine's native structs (such as AudioFrame), which are not
+// variant types. The zero Type is nil's.
 type Type struct {
 	vtype  variant.Type
 	class  Class
 	script Variant
+	native StringName
 }
 
 // TypeFrom returns a variant type as a [Type].
@@ -997,12 +969,39 @@ func TypeFrom(vtype variant.Type) Type { return Type{vtype: vtype} }
 // TypeFor returns the [Type] of T.
 func TypeFor[T Any]() Type { return Type{vtype: variantTypeOf[T]()} }
 
-// TypeByName returns the variant type of that name, such as "Vector2":
-// nil's if there is none.
+// TypeByName returns the type of that name: a variant type (such as
+// "Vector2", or "Variant" for nil's, which a variant holds any value of), the
+// type of the objects of a class (such as "Node"), or a native struct (such
+// as "AudioFrame"). It is nil's if there is none of that name.
 func TypeByName(name string) Type {
+	if name == "Variant" {
+		return Type{}
+	}
 	text := UTF8.String(name)
-	defer Free(text)
-	return Type{vtype: variant.Type(gd_type_find(text.raw))}
+	vtype := variant.Type(gd_type_find(text.raw))
+	Free(text)
+	if vtype != variant.TypeNil {
+		return Type{vtype: vtype}
+	}
+	if class := ClassByName(name); class != (Class{}) {
+		return class.Type()
+	}
+	if nativeStructs[name] {
+		return Type{native: UTF8.Intern(name)}
+	}
+	return Type{}
+}
+
+// nativeStructs are the engine's native structs, which its API description
+// lists. The engine has no list of them to ask for, and reports an error
+// for a name that is none of them.
+var nativeStructs = map[string]bool{
+	"AudioFrame": true, "CaretInfo": true, "Glyph": true, "ObjectID": true,
+	"PhysicsServer2DExtensionMotionResult": true, "PhysicsServer2DExtensionRayResult": true,
+	"PhysicsServer2DExtensionShapeRestInfo": true, "PhysicsServer2DExtensionShapeResult": true,
+	"PhysicsServer3DExtensionMotionCollision": true, "PhysicsServer3DExtensionMotionResult": true,
+	"PhysicsServer3DExtensionRayResult": true, "PhysicsServer3DExtensionShapeRestInfo": true,
+	"PhysicsServer3DExtensionShapeResult": true, "ScriptLanguageExtensionProfilingInfo": true,
 }
 
 // ClassByName returns the class of that name, such as "Node", the zero
@@ -1035,13 +1034,31 @@ func (t Type) Class() Class { return t.class }
 // Script returns the script that objects of the type have, nil for any.
 func (t Type) Script() Variant { return t.script }
 
-// Shape returns how a value of the type is packed for a call.
+// Shape returns how a value of the type is packed for a call, which is
+// nothing for a native struct.
 func (t Type) Shape() Shape {
-	if int(t.vtype) >= len(shapes) {
+	if t.native != (StringName{}) || int(t.vtype) >= len(shapes) {
 		return 0
 	}
 	return shapes[t.vtype]
 }
+
+// Size returns the size of a value of the type, as the engine lays it out:
+// a variant for nil's type, which a variant holds any value of, a pointer
+// for an object's, and for a native struct the size the engine says.
+func (t Type) Size() int {
+	switch {
+	case t.native != (StringName{}):
+		return int(gd_memory_sizeof(t.native.raw))
+	case t.vtype == variant.TypeNil:
+		return int(unsafe.Sizeof(Variant{}))
+	}
+	return t.Shape().Size()
+}
+
+// NativeStruct returns the name of the native struct the type is, empty if
+// it is not one.
+func (t Type) NativeStruct() StringName { return t.native }
 
 // Name returns the name of the variant type, such as "Vector2".
 func (t Type) Name() String { return String{raw: gd_type_name(uint32(t.vtype))} }

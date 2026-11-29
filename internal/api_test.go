@@ -13,7 +13,6 @@ import (
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadcheck"
 
 	_ "graphics.gd/startup"
@@ -88,7 +87,7 @@ func TestNativeStructSize(t *testing.T) {
 		"PhysicsServer3DExtensionMotionCollision": unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionCollision{}),
 		"PhysicsServer3DExtensionMotionResult":    unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionResult{}),
 	} {
-		if size := gdunsafe.Sizeof(gdcast.StringName(pointers.Get(gd.NewStringName(name)))); uintptr(size) != expectation {
+		if size := gdunsafe.TypeByName(name).Size(); uintptr(size) != expectation {
 			t.Fatalf("Our size of %v is %v, but Godot's is %v", name, expectation, size)
 		}
 	}

@@ -4,6 +4,7 @@ package gd_test
 
 import (
 	"testing"
+	"unsafe"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/variant"
@@ -21,6 +22,15 @@ func TestTypeByName(t *testing.T) {
 		if got := gdunsafe.TypeByName(name).Variant(); got != want {
 			t.Fatalf("TypeByName(%q) = %v, not %v", name, got, want)
 		}
+	}
+	if node := gdunsafe.TypeByName("Node"); node.Variant() != variant.TypeObject || node.Class() != gdunsafe.ClassByName("Node") {
+		t.Fatal("Node by name is not the type of a Node")
+	}
+	if frame := gdunsafe.TypeByName("AudioFrame"); frame.NativeStruct() == (gdunsafe.StringName{}) || frame.Size() != 8 {
+		t.Fatalf("AudioFrame by name is not the native struct: %d bytes", frame.Size())
+	}
+	if variantType := gdunsafe.TypeByName("Variant"); variantType.Variant() != variant.TypeNil || variantType.Size() != int(unsafe.Sizeof(gdunsafe.Variant{})) {
+		t.Fatal("Variant by name is not nil's type, the size of a variant")
 	}
 	if gdunsafe.ClassByName("Node") == (gdunsafe.Class{}) {
 		t.Fatal("no Node class")
