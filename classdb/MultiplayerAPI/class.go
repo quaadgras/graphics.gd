@@ -424,8 +424,8 @@ func (self class) Rpc(peer int64, obj [1]gdreference.Object, method String.Name,
 func (self class) ObjectConfigurationAdd(obj [1]gdreference.Object, configuration variant.Any) Error.Code { //gd:MultiplayerAPI.object_configuration_add
 	r_args := struct {
 		obj           gdextension.Object
-		configuration gdextension.Variant
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), gdextension.Variant(pointers.Get(gd.InternalVariant(configuration)))}
+		configuration gdunsafe.Variant
+	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalVariant(configuration))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.object_configuration_add), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
@@ -436,8 +436,8 @@ func (self class) ObjectConfigurationAdd(obj [1]gdreference.Object, configuratio
 func (self class) ObjectConfigurationRemove(obj [1]gdreference.Object, configuration variant.Any) Error.Code { //gd:MultiplayerAPI.object_configuration_remove
 	r_args := struct {
 		obj           gdextension.Object
-		configuration gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), gdextension.Variant(pointers.Get(gd.InternalVariant(configuration)))}
+		configuration gdunsafe.Variant
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalVariant(configuration))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.object_configuration_remove), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())

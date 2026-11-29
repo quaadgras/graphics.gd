@@ -444,7 +444,7 @@ func (self class) GetFileExportMode(path String.Readable, def FileExportMode) Fi
 }
 func (self class) GetProjectSetting(name String.Name) variant.Any { //gd:EditorExportPreset.get_project_setting
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_project_setting), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_project_setting), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -567,7 +567,7 @@ func (self class) GetOrEnv(name String.Name, env_var String.Readable) variant.An
 		name    gdunsafe.StringName
 		env_var gdunsafe.String
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalString(env_var))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_or_env), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_or_env), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(env_var)

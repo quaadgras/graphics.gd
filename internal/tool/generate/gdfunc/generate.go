@@ -57,7 +57,7 @@ func UnsafeResult(result string) string {
 		return "gdunsafe.Array"
 	case "gdextension.Dictionary", "gdunsafe.Dictionary":
 		return "gdunsafe.Dictionary"
-	case "gdextension.Variant":
+	case "gdextension.Variant", "gdunsafe.Variant":
 		return "gdunsafe.Variant"
 	case "gdextension.Callable", "gdunsafe.Callable":
 		return "gdunsafe.Callable"
@@ -88,6 +88,7 @@ var allocatingResults = map[string]bool{
 	"gdunsafe.StringName":            true,
 	"gdunsafe.NodePath":              true,
 	"gdunsafe.Dictionary":            true,
+	"gdunsafe.Variant":               true,
 	"gdextension.Dictionary":         true,
 	"gdextension.Variant":            true,
 	"gdextension.PackedByteArray":    true,
@@ -357,18 +358,18 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintln(w, "for _, arg := range args {")
 		fmt.Fprintf(w, "\tdynamic = append(dynamic, %sNewVariant(arg))\n", prefix)
 		fmt.Fprintln(w, "}")
-		fmt.Fprintln(w, "var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))")
+		fmt.Fprintln(w, "var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))")
 		fmt.Fprintln(w, "for _, arg := range fixed {")
-		fmt.Fprintln(w, "\tpacked = append(packed, gdextension.Variant(pointers.Get(arg)))")
+		fmt.Fprintln(w, "\tpacked = append(packed, pointers.Get(arg))")
 		fmt.Fprintln(w, "}")
 		fmt.Fprintln(w, "for _, arg := range dynamic {")
-		fmt.Fprintln(w, "\tpacked = append(packed, gdextension.Variant(pointers.Get(arg)))")
+		fmt.Fprintln(w, "\tpacked = append(packed, pointers.Get(arg))")
 		fmt.Fprintln(w, "}")
 		callSelf := strings.TrimSuffix(strings.TrimSpace(self), ",")
 		if callSelf == "" {
 			callSelf = "0"
 		}
-		fmt.Fprintf(w, "\tret, failure := gdcast.Object(%s).Call(gdcast.Method(methods.%v), gdcast.Variants(packed)...)\n", callSelf, method.Name)
+		fmt.Fprintf(w, "\tret, failure := gdcast.Object(%s).Call(gdcast.Method(methods.%v), packed...)\n", callSelf, method.Name)
 		fmt.Fprintf(w, "\terr := gdcast.ErrorWord(failure).Err()\n")
 		keepalives(w, classDB, method, singleton)
 		fmt.Fprintln(w, "\truntime.KeepAlive(fixed)")
@@ -377,7 +378,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, "\t\tpanic(err)\n")
 		fmt.Fprintf(w, "\t}\n")
 		if result != "" {
-			fmt.Fprintf(w, "\treturn gd.VariantAs[%s](pointers.New[gd.Variant]([3]uint64(ret)))\n", result)
+			fmt.Fprintf(w, "\treturn gd.VariantAs[%s](pointers.New[gd.Variant](ret))\n", result)
 		} else {
 			fmt.Fprintf(w, "\t_ = ret\n")
 		}

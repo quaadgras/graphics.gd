@@ -811,8 +811,8 @@ func (self class) AppendImportExternalResource(path String.Readable, custom_opti
 		path                 gdunsafe.String
 		custom_options       gdunsafe.Dictionary
 		custom_importer      gdunsafe.String
-		generator_parameters gdextension.Variant
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(custom_options)), pointers.Get(gd.InternalString(custom_importer)), gdextension.Variant(pointers.Get(gd.InternalVariant(generator_parameters)))}
+		generator_parameters gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(custom_options)), pointers.Get(gd.InternalString(custom_importer)), pointers.Get(gd.InternalVariant(generator_parameters))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.append_import_external_resource), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)

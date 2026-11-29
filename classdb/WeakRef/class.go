@@ -183,7 +183,7 @@ func New() Instance {
 
 func (self class) GetRef() variant.Any { //gd:WeakRef.get_ref
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_ref), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_ref), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

@@ -296,7 +296,7 @@ func (self class) Execute(inputs Array.Any, base_instance [1]gdreference.Object,
 		show_error       bool
 		const_calls_only bool
 	}{pointers.Get(gd.InternalArray(inputs)), gdextension.Object(gdreference.GetObject(gdclass.GetObject(base_instance[0])[0])), show_error, const_calls_only}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.execute), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeArray<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.execute), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeArray<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(inputs)
 	runtime.KeepAlive(base_instance[0].Anchor())

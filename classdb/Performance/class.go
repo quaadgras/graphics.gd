@@ -286,7 +286,7 @@ func (self class) HasCustomMonitor(id String.Name) bool { //gd:Performance.has_c
 func (self class) GetCustomMonitor(id String.Name) variant.Any { //gd:Performance.get_custom_monitor
 	once.Do(singleton)
 	r_args := struct{ id gdunsafe.StringName }{pointers.Get(gd.InternalStringName(id))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_monitor), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_monitor), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(id)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

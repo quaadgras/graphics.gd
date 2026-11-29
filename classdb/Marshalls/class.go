@@ -209,9 +209,9 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) VariantToBase64(v variant.Any, full_objects bool) String.Readable { //gd:Marshalls.variant_to_base64
 	once.Do(singleton)
 	r_args := struct {
-		v            gdextension.Variant
+		v            gdunsafe.Variant
 		full_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(v))), full_objects}
+	}{pointers.Get(gd.InternalVariant(v)), full_objects}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.variant_to_base64), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(v)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -223,7 +223,7 @@ func (self class) Base64ToVariant(base64_str String.Readable, allow_objects bool
 		base64_str    gdunsafe.String
 		allow_objects bool
 	}{pointers.Get(gd.InternalString(base64_str)), allow_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.base64_to_variant), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.base64_to_variant), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(base64_str)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

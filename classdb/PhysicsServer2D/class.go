@@ -1443,8 +1443,8 @@ func (self class) ShapeSetData(shape RID.Any, data variant.Any) { //gd:PhysicsSe
 	once.Do(singleton)
 	r_args := struct {
 		shape RID.Any
-		data  gdextension.Variant
-	}{shape, gdextension.Variant(pointers.Get(gd.InternalVariant(data)))}
+		data  gdunsafe.Variant
+	}{shape, pointers.Get(gd.InternalVariant(data))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shape_set_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	} else {
@@ -1474,7 +1474,7 @@ func (self class) ShapeGetData(shape RID.Any) variant.Any { //gd:PhysicsServer2D
 	} else {
 		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shape_get_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	}
-	var r_ret = gdcast.To[gdextension.Variant](r_made)
+	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -1770,8 +1770,8 @@ func (self class) AreaSetParam(area RID.Any, param AreaParameter, value variant.
 	r_args := struct {
 		area  RID.Any
 		param AreaParameter
-		value gdextension.Variant
-	}{area, param, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value gdunsafe.Variant
+	}{area, param, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
@@ -1803,7 +1803,7 @@ func (self class) AreaGetParam(area RID.Any, param AreaParameter) variant.Any { 
 	} else {
 		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.area_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	}
-	var r_ret = gdcast.To[gdextension.Variant](r_made)
+	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -2260,8 +2260,8 @@ func (self class) BodySetParam(body RID.Any, param BodyParameter, value variant.
 	r_args := struct {
 		body  RID.Any
 		param BodyParameter
-		value gdextension.Variant
-	}{body, param, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value gdunsafe.Variant
+	}{body, param, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
@@ -2281,7 +2281,7 @@ func (self class) BodyGetParam(body RID.Any, param BodyParameter) variant.Any { 
 	} else {
 		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.body_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	}
-	var r_ret = gdcast.To[gdextension.Variant](r_made)
+	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -2299,8 +2299,8 @@ func (self class) BodySetState(body RID.Any, state BodyState, value variant.Any)
 	r_args := struct {
 		body  RID.Any
 		state BodyState
-		value gdextension.Variant
-	}{body, state, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value gdunsafe.Variant
+	}{body, state, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_state), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
@@ -2320,7 +2320,7 @@ func (self class) BodyGetState(body RID.Any, state BodyState) variant.Any { //gd
 	} else {
 		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.body_get_state), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	}
-	var r_ret = gdcast.To[gdextension.Variant](r_made)
+	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -2589,8 +2589,8 @@ func (self class) BodySetForceIntegrationCallback(body RID.Any, callable Callabl
 	r_args := struct {
 		body     RID.Any
 		callable gdunsafe.Callable
-		userdata gdextension.Variant
-	}{body, pointers.Get(gd.InternalCallable(callable)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))}
+		userdata gdunsafe.Variant
+	}{body, pointers.Get(gd.InternalCallable(callable)), pointers.Get(gd.InternalVariant(userdata))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
 		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_force_integration_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {

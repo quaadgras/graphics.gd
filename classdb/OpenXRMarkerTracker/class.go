@@ -281,14 +281,14 @@ func (self class) GetMarkerId() int64 { //gd:OpenXRMarkerTracker.get_marker_id
 	return ret
 }
 func (self class) SetMarkerData(marker_data variant.Any) { //gd:OpenXRMarkerTracker.set_marker_data
-	r_args := struct{ marker_data gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(marker_data)))}
+	r_args := struct{ marker_data gdunsafe.Variant }{pointers.Get(gd.InternalVariant(marker_data))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_marker_data), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(marker_data)
 }
 func (self class) GetMarkerData() variant.Any { //gd:OpenXRMarkerTracker.get_marker_data
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_marker_data), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_marker_data), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

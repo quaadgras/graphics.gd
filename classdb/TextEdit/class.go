@@ -4545,8 +4545,8 @@ func (self class) SetLineGutterMetadata(line int64, gutter int64, metadata varia
 	r_args := struct {
 		line     int64
 		gutter   int64
-		metadata gdextension.Variant
-	}{line, gutter, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))}
+		metadata gdunsafe.Variant
+	}{line, gutter, pointers.Get(gd.InternalVariant(metadata))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_line_gutter_metadata), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
@@ -4556,7 +4556,7 @@ func (self class) GetLineGutterMetadata(line int64, gutter int64) variant.Any { 
 		line   int64
 		gutter int64
 	}{line, gutter}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_line_gutter_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_line_gutter_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

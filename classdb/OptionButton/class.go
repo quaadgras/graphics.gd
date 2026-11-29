@@ -695,8 +695,8 @@ func (self class) SetItemId(idx int64, id int64) { //gd:OptionButton.set_item_id
 func (self class) SetItemMetadata(idx int64, metadata variant.Any) { //gd:OptionButton.set_item_metadata
 	r_args := struct {
 		idx      int64
-		metadata gdextension.Variant
-	}{idx, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))}
+		metadata gdunsafe.Variant
+	}{idx, pointers.Get(gd.InternalVariant(metadata))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_metadata), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
@@ -789,7 +789,7 @@ func (self class) GetItemIndex(id int64) int64 { //gd:OptionButton.get_item_inde
 }
 func (self class) GetItemMetadata(idx int64) variant.Any { //gd:OptionButton.get_item_metadata
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_item_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_item_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -861,7 +861,7 @@ func (self class) GetSelectedId() int64 { //gd:OptionButton.get_selected_id
 }
 func (self class) GetSelectedMetadata() variant.Any { //gd:OptionButton.get_selected_metadata
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_selected_metadata), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_selected_metadata), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

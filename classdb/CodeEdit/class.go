@@ -2011,9 +2011,9 @@ func (self class) AddCodeCompletionOption(atype CodeCompletionKind, display_text
 		insert_text  gdunsafe.String
 		text_color   Color.RGBA
 		icon         gdextension.Object
-		value        gdextension.Variant
+		value        gdunsafe.Variant
 		location     int64
-	}{atype, pointers.Get(gd.InternalString(display_text)), pointers.Get(gd.InternalString(insert_text)), text_color, gdextension.Object(gdreference.GetObject(gdclass.GetResource(icon[0])[0])), gdextension.Variant(pointers.Get(gd.InternalVariant(value))), location}
+	}{atype, pointers.Get(gd.InternalString(display_text)), pointers.Get(gd.InternalString(insert_text)), text_color, gdextension.Object(gdreference.GetObject(gdclass.GetResource(icon[0])[0])), pointers.Get(gd.InternalVariant(value)), location}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_code_completion_option), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeObject<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(display_text)

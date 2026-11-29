@@ -51,7 +51,7 @@ func (self Instance) SetInput(name string, value any) Instance { //gd:XRPosition
 // [XRControllerTracker]: https://pkg.go.dev/graphics.gd/classdb/XRControllerTracker
 func (self class) GetInput(name String.Name) variant.Any { //gd:XRPositionalTracker.get_input
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -64,8 +64,8 @@ func (self class) GetInput(name String.Name) variant.Any { //gd:XRPositionalTrac
 func (self class) SetInput(name String.Name, value variant.Any) { //gd:XRPositionalTracker.set_input
 	r_args := struct {
 		name  gdunsafe.StringName
-		value gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_input), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)

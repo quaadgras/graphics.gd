@@ -285,16 +285,16 @@ func (self Instance) SetEncodeBufferMaxSize(value int) Instance { //gd:PacketPee
 
 func (self class) GetVar(allow_objects bool) variant.Any { //gd:PacketPeer.get_var
 	r_args := struct{ allow_objects bool }{allow_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) PutVar(v variant.Any, full_objects bool) Error.Code { //gd:PacketPeer.put_var
 	r_args := struct {
-		v            gdextension.Variant
+		v            gdunsafe.Variant
 		full_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(v))), full_objects}
+	}{pointers.Get(gd.InternalVariant(v)), full_objects}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.put_var), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(v)

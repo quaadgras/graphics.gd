@@ -801,15 +801,15 @@ func (self class) GetVertexWeights(idx int64) Packed.Array[float32] { //gd:MeshD
 func (self class) SetVertexMeta(idx int64, meta variant.Any) { //gd:MeshDataTool.set_vertex_meta
 	r_args := struct {
 		idx  int64
-		meta gdextension.Variant
-	}{idx, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta gdunsafe.Variant
+	}{idx, pointers.Get(gd.InternalVariant(meta))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vertex_meta), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(meta)
 }
 func (self class) GetVertexMeta(idx int64) variant.Any { //gd:MeshDataTool.get_vertex_meta
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_vertex_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_vertex_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -848,15 +848,15 @@ func (self class) GetEdgeFaces(idx int64) Packed.Array[int32] { //gd:MeshDataToo
 func (self class) SetEdgeMeta(idx int64, meta variant.Any) { //gd:MeshDataTool.set_edge_meta
 	r_args := struct {
 		idx  int64
-		meta gdextension.Variant
-	}{idx, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta gdunsafe.Variant
+	}{idx, pointers.Get(gd.InternalVariant(meta))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_edge_meta), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(meta)
 }
 func (self class) GetEdgeMeta(idx int64) variant.Any { //gd:MeshDataTool.get_edge_meta
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_edge_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_edge_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -884,15 +884,15 @@ func (self class) GetFaceEdge(idx int64, edge int64) int64 { //gd:MeshDataTool.g
 func (self class) SetFaceMeta(idx int64, meta variant.Any) { //gd:MeshDataTool.set_face_meta
 	r_args := struct {
 		idx  int64
-		meta gdextension.Variant
-	}{idx, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta gdunsafe.Variant
+	}{idx, pointers.Get(gd.InternalVariant(meta))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_face_meta), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(meta)
 }
 func (self class) GetFaceMeta(idx int64) variant.Any { //gd:MeshDataTool.get_face_meta
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_face_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_face_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

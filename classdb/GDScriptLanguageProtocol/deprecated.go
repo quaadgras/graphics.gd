@@ -92,7 +92,7 @@ func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScr
 func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptLanguageProtocol.initialize
 	once.Do(singleton)
 	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.initialize), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.initialize), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -101,7 +101,7 @@ func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptL
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Initialized(params variant.Any) { //gd:GDScriptLanguageProtocol.initialized
 	once.Do(singleton)
-	r_args := struct{ params gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(params)))}
+	r_args := struct{ params gdunsafe.Variant }{pointers.Get(gd.InternalVariant(params))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.initialized), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 }
@@ -127,9 +127,9 @@ func (self class) NotifyClient(method String.Readable, params variant.Any, clien
 	once.Do(singleton)
 	r_args := struct {
 		method    gdunsafe.String
-		params    gdextension.Variant
+		params    gdunsafe.Variant
 		client_id int64
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params))), client_id}
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params)), client_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.notify_client), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(params)

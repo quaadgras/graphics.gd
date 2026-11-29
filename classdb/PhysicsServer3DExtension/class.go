@@ -889,7 +889,7 @@ func (Instance) _custom_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D
 func (Instance) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Shape3D, data any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Shape3D(shape), data.Interface())
@@ -1152,7 +1152,7 @@ func (Instance) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Area3D(area), param, value.Interface())
@@ -1471,7 +1471,7 @@ func (Instance) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body3D(body), param, value.Interface())
@@ -1502,7 +1502,7 @@ func (Instance) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body3D(body), state, value.Interface())
@@ -1746,7 +1746,7 @@ func (Instance) _body_set_force_integration_callback(impl func(ptr gdclass.Recei
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
-		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(userdata))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body3D(body), gd.CallableAs[func(state PhysicsDirectBodyState3D.Instance, userdata any)](gd.InternalCallable(callable)), userdata.Interface())
@@ -1895,7 +1895,7 @@ func (Instance) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.So
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
-		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(v))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.SoftBody3D(body), state, v.Interface())
@@ -2599,7 +2599,7 @@ func (class) _custom_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb g
 func (class) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Any, data variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
 		self := gdclass.ReceiverOf(class)
 		impl(self, shape, data)
@@ -2862,7 +2862,7 @@ func (class) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Any, param
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, area, param, value)
@@ -3181,7 +3181,7 @@ func (class) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Any, param
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, body, param, value)
@@ -3212,7 +3212,7 @@ func (class) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, state
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, body, state, value)
@@ -3456,7 +3456,7 @@ func (class) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
-		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var userdata = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(userdata))
 		self := gdclass.ReceiverOf(class)
 		impl(self, body, callable, userdata)
@@ -3605,7 +3605,7 @@ func (class) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, 
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
-		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 2)))))
+		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
 		defer pointers.End(gd.InternalVariant(v))
 		self := gdclass.ReceiverOf(class)
 		impl(self, body, state, v)

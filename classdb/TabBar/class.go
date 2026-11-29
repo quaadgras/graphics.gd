@@ -894,15 +894,15 @@ func (self class) IsTabHidden(tab_idx int64) bool { //gd:TabBar.is_tab_hidden
 func (self class) SetTabMetadata(tab_idx int64, metadata variant.Any) { //gd:TabBar.set_tab_metadata
 	r_args := struct {
 		tab_idx  int64
-		metadata gdextension.Variant
-	}{tab_idx, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))}
+		metadata gdunsafe.Variant
+	}{tab_idx, pointers.Get(gd.InternalVariant(metadata))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tab_metadata), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
 }
 func (self class) GetTabMetadata(tab_idx int64) variant.Any { //gd:TabBar.get_tab_metadata
 	r_args := struct{ tab_idx int64 }{tab_idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_tab_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_tab_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

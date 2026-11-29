@@ -457,7 +457,7 @@ func (self class) CanInstantiate(class_ String.Name) bool { //gd:ClassDB.can_ins
 func (self class) Instantiate(class_ String.Name) variant.Any { //gd:ClassDB.instantiate
 	once.Do(singleton)
 	r_args := struct{ class_ gdunsafe.StringName }{pointers.Get(gd.InternalStringName(class_))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.instantiate), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.instantiate), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -546,7 +546,7 @@ func (self class) ClassGetProperty(obj [1]gdreference.Object, property String.Na
 		obj      gdextension.Object
 		property gdunsafe.StringName
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -557,8 +557,8 @@ func (self class) ClassSetProperty(obj [1]gdreference.Object, property String.Na
 	r_args := struct {
 		obj      gdextension.Object
 		property gdunsafe.StringName
-		value    gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value    gdunsafe.Variant
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.class_set_property), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
@@ -572,7 +572,7 @@ func (self class) ClassGetPropertyDefaultValue(class_ String.Name, property Stri
 		class_   gdunsafe.StringName
 		property gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(property)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -622,14 +622,14 @@ func (self class) ClassCallStatic(class_ String.Name, method String.Name, args .
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(gdcast.Method(methods.class_call_static), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(gdcast.Method(methods.class_call_static), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(method)
@@ -638,7 +638,7 @@ func (self class) ClassCallStatic(class_ String.Name, method String.Name, args .
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[variant.Any](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[variant.Any](pointers.New[gd.Variant](ret))
 }
 
 func (self class) ClassGetIntegerConstantList(class_ String.Name, no_inheritance bool) Packed.Strings { //gd:ClassDB.class_get_integer_constant_list

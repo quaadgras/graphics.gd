@@ -1893,15 +1893,15 @@ func (self class) GetRangeConfig(column int64) Dictionary.Any { //gd:TreeItem.ge
 func (self class) SetMetadata(column int64, meta variant.Any) { //gd:TreeItem.set_metadata
 	r_args := struct {
 		column int64
-		meta   gdextension.Variant
-	}{column, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta   gdunsafe.Variant
+	}{column, pointers.Get(gd.InternalVariant(meta))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_metadata), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(meta)
 }
 func (self class) GetMetadata(column int64) variant.Any { //gd:TreeItem.get_metadata
 	r_args := struct{ column int64 }{column}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -2476,14 +2476,14 @@ func (self class) CallRecursive(method String.Name, args ...gd.Variant) { //gd:T
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_recursive), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_recursive), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)

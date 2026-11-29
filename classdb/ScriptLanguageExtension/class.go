@@ -712,7 +712,7 @@ func (Instance) _add_global_constant(impl func(ptr gdclass.Receiver, name string
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, name.String(), value.Interface())
@@ -722,7 +722,7 @@ func (Instance) _add_named_global_constant(impl func(ptr gdclass.Receiver, name 
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, name.String(), value.Interface())
@@ -1424,7 +1424,7 @@ func (class) _add_global_constant(impl func(ptr gdclass.Receiver, name String.Na
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, name, value)
@@ -1434,7 +1434,7 @@ func (class) _add_named_global_constant(impl func(ptr gdclass.Receiver, name Str
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
-		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(value))
 		self := gdclass.ReceiverOf(class)
 		impl(self, name, value)

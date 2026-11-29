@@ -937,9 +937,9 @@ func (self class) TweenProperty(obj [1]gdreference.Object, property Path.ToNode,
 	r_args := struct {
 		obj       gdextension.Object
 		property  gdunsafe.NodePath
-		final_val gdextension.Variant
+		final_val gdunsafe.Variant
 		duration  float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalNodePath(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(final_val))), duration}
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalNodePath(property)), pointers.Get(gd.InternalVariant(final_val)), duration}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.tween_property), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeNodePath<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
@@ -966,10 +966,10 @@ func (self class) TweenCallback(callback Callable.Function) [1]gdclass.CallbackT
 func (self class) TweenMethod(method Callable.Function, from variant.Any, to variant.Any, duration float64) [1]gdclass.MethodTweener { //gd:Tween.tween_method
 	r_args := struct {
 		method   gdunsafe.Callable
-		from     gdextension.Variant
-		to       gdextension.Variant
+		from     gdunsafe.Variant
+		to       gdunsafe.Variant
 		duration float64
-	}{pointers.Get(gd.InternalCallable(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(from))), gdextension.Variant(pointers.Get(gd.InternalVariant(to))), duration}
+	}{pointers.Get(gd.InternalCallable(method)), pointers.Get(gd.InternalVariant(from)), pointers.Get(gd.InternalVariant(to)), duration}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.tween_method), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeCallable<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -1136,14 +1136,14 @@ func (self class) Chain() [1]gdclass.Tween { //gd:Tween.chain
 }
 func (self class) InterpolateValue(initial_value variant.Any, delta_value variant.Any, elapsed_time float64, duration float64, trans_type TransitionType, ease_type EaseType) variant.Any { //gd:Tween.interpolate_value
 	r_args := struct {
-		initial_value gdextension.Variant
-		delta_value   gdextension.Variant
+		initial_value gdunsafe.Variant
+		delta_value   gdunsafe.Variant
 		elapsed_time  float64
 		duration      float64
 		trans_type    TransitionType
 		ease_type     EaseType
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(initial_value))), gdextension.Variant(pointers.Get(gd.InternalVariant(delta_value))), elapsed_time, duration, trans_type, ease_type}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.interpolate_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args)))
+	}{pointers.Get(gd.InternalVariant(initial_value)), pointers.Get(gd.InternalVariant(delta_value)), elapsed_time, duration, trans_type, ease_type}
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.interpolate_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(initial_value)
 	runtime.KeepAlive(delta_value)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))

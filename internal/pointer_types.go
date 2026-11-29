@@ -19,7 +19,7 @@ type enginePointer = EnginePointer
 type packedPointers = PackedPointers
 type VariantPointers = [3]uint64
 
-type Variant pointers.Type[Variant, gdextension.Variant]
+type Variant pointers.Type[Variant, gdunsafe.Variant]
 type Signal pointers.Type[Signal, gdunsafe.Signal]
 type Callable pointers.Type[Callable, gdunsafe.Callable]
 

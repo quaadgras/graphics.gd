@@ -1244,9 +1244,9 @@ func (self class) TrackInsertKey(track_idx int64, time float64, key variant.Any,
 	r_args := struct {
 		track_idx  int64
 		time       float64
-		key        gdextension.Variant
+		key        gdunsafe.Variant
 		transition float64
-	}{track_idx, time, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), transition}
+	}{track_idx, time, pointers.Get(gd.InternalVariant(key)), transition}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.track_insert_key), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -1273,8 +1273,8 @@ func (self class) TrackSetKeyValue(track_idx int64, key int64, value variant.Any
 	r_args := struct {
 		track_idx int64
 		key       int64
-		value     gdextension.Variant
-	}{track_idx, key, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value     gdunsafe.Variant
+	}{track_idx, key, pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.track_set_key_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
@@ -1319,7 +1319,7 @@ func (self class) TrackGetKeyValue(track_idx int64, key_idx int64) variant.Any {
 		track_idx int64
 		key_idx   int64
 	}{track_idx, key_idx}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.track_get_key_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.track_get_key_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -1405,7 +1405,7 @@ func (self class) ValueTrackInterpolate(track_idx int64, time_sec float64, backw
 		time_sec  float64
 		backward  bool
 	}{track_idx, time_sec, backward}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.value_track_interpolate), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.value_track_interpolate), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

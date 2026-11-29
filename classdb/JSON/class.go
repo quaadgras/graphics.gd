@@ -414,11 +414,11 @@ func (self Instance) SetData(value any) Instance { //gd:JSON.data
 
 func (self class) Stringify(data variant.Any, indent String.Readable, sort_keys bool, full_precision bool) String.Readable { //gd:JSON.stringify
 	r_args := struct {
-		data           gdextension.Variant
+		data           gdunsafe.Variant
 		indent         gdunsafe.String
 		sort_keys      bool
 		full_precision bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(data))), pointers.Get(gd.InternalString(indent)), sort_keys, full_precision}
+	}{pointers.Get(gd.InternalVariant(data)), pointers.Get(gd.InternalString(indent)), sort_keys, full_precision}
 	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.stringify), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVariant<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 	runtime.KeepAlive(indent)
@@ -427,7 +427,7 @@ func (self class) Stringify(data variant.Any, indent String.Readable, sort_keys 
 }
 func (self class) ParseString(json_string String.Readable) variant.Any { //gd:JSON.parse_string
 	r_args := struct{ json_string gdunsafe.String }{pointers.Get(gd.InternalString(json_string))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.parse_string), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.parse_string), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(json_string)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -445,13 +445,13 @@ func (self class) Parse(json_text String.Readable, keep_text bool) Error.Code { 
 }
 func (self class) GetData() variant.Any { //gd:JSON.get_data
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_data), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_data), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetData(data variant.Any) { //gd:JSON.set_data
-	r_args := struct{ data gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(data)))}
+	r_args := struct{ data gdunsafe.Variant }{pointers.Get(gd.InternalVariant(data))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_data), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
@@ -479,20 +479,20 @@ func (self class) GetErrorMessage() String.Readable { //gd:JSON.get_error_messag
 }
 func (self class) FromNative(v variant.Any, full_objects bool) variant.Any { //gd:JSON.from_native
 	r_args := struct {
-		v            gdextension.Variant
+		v            gdunsafe.Variant
 		full_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(v))), full_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.from_native), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	}{pointers.Get(gd.InternalVariant(v)), full_objects}
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.from_native), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(v)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) ToNative(json variant.Any, allow_objects bool) variant.Any { //gd:JSON.to_native
 	r_args := struct {
-		json          gdextension.Variant
+		json          gdunsafe.Variant
 		allow_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(json))), allow_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.to_native), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	}{pointers.Get(gd.InternalVariant(json)), allow_objects}
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Variant](gdcast.Method(methods.to_native), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(json)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

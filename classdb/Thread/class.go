@@ -347,7 +347,7 @@ func (self class) IsAlive() bool { //gd:Thread.is_alive
 }
 func (self class) WaitToFinish() variant.Any { //gd:Thread.wait_to_finish
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.wait_to_finish), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.wait_to_finish), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

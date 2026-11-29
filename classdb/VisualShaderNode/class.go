@@ -294,9 +294,9 @@ func (self class) GetOutputPortForPreview() int64 { //gd:VisualShaderNode.get_ou
 func (self class) SetInputPortDefaultValue(port int64, value variant.Any, prev_value variant.Any) { //gd:VisualShaderNode.set_input_port_default_value
 	r_args := struct {
 		port       int64
-		value      gdextension.Variant
-		prev_value gdextension.Variant
-	}{port, gdextension.Variant(pointers.Get(gd.InternalVariant(value))), gdextension.Variant(pointers.Get(gd.InternalVariant(prev_value)))}
+		value      gdunsafe.Variant
+		prev_value gdunsafe.Variant
+	}{port, pointers.Get(gd.InternalVariant(value)), pointers.Get(gd.InternalVariant(prev_value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_input_port_default_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
@@ -304,7 +304,7 @@ func (self class) SetInputPortDefaultValue(port int64, value variant.Any, prev_v
 }
 func (self class) GetInputPortDefaultValue(port int64) variant.Any { //gd:VisualShaderNode.get_input_port_default_value
 	r_args := struct{ port int64 }{port}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input_port_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input_port_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

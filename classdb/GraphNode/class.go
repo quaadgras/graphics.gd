@@ -796,15 +796,15 @@ func (self class) GetSlotCustomIconLeft(slot_index int64) [1]gdclass.Texture2D {
 func (self class) SetSlotMetadataLeft(slot_index int64, value variant.Any) { //gd:GraphNode.set_slot_metadata_left
 	r_args := struct {
 		slot_index int64
-		value      gdextension.Variant
-	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value      gdunsafe.Variant
+	}{slot_index, pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_metadata_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetSlotMetadataLeft(slot_index int64) variant.Any { //gd:GraphNode.get_slot_metadata_left
 	r_args := struct{ slot_index int64 }{slot_index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_left), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_left), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -873,15 +873,15 @@ func (self class) GetSlotCustomIconRight(slot_index int64) [1]gdclass.Texture2D 
 func (self class) SetSlotMetadataRight(slot_index int64, value variant.Any) { //gd:GraphNode.set_slot_metadata_right
 	r_args := struct {
 		slot_index int64
-		value      gdextension.Variant
-	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value      gdunsafe.Variant
+	}{slot_index, pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_metadata_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetSlotMetadataRight(slot_index int64) variant.Any { //gd:GraphNode.get_slot_metadata_right
 	r_args := struct{ slot_index int64 }{slot_index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_right), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_right), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

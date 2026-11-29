@@ -240,7 +240,7 @@ func New() Instance {
 }
 
 func (self class) Pack(value variant.Any) Error.Code { //gd:PackedDataContainer.pack
-	r_args := struct{ value gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	r_args := struct{ value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(value))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.pack), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)

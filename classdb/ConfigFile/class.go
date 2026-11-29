@@ -414,8 +414,8 @@ func (self class) SetValue(section String.Readable, key String.Readable, value v
 	r_args := struct {
 		section gdunsafe.String
 		key     gdunsafe.String
-		value   gdextension.Variant
-	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value   gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_value), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(section)
@@ -426,9 +426,9 @@ func (self class) GetValue(section String.Readable, key String.Readable, def var
 	r_args := struct {
 		section gdunsafe.String
 		key     gdunsafe.String
-		def     gdextension.Variant
-	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(def)))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args)))
+		def     gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), pointers.Get(gd.InternalVariant(def))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(section)
 	runtime.KeepAlive(key)

@@ -293,7 +293,7 @@ func (self class) Eval(code String.Readable, use_global_execution_context bool) 
 		code                         gdunsafe.String
 		use_global_execution_context bool
 	}{pointers.Get(gd.InternalString(code)), use_global_execution_context}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.eval), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.eval), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(code)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -337,14 +337,14 @@ func (self class) CreateObject(obj String.Readable, args ...gd.Variant) variant.
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(gdcast.Method(methods.create_object), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(gdcast.Method(methods.create_object), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(obj)
 	runtime.KeepAlive(fixed)
@@ -352,7 +352,7 @@ func (self class) CreateObject(obj String.Readable, args ...gd.Variant) variant.
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[variant.Any](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[variant.Any](pointers.New[gd.Variant](ret))
 }
 
 func (self class) DownloadBuffer(buffer Packed.Bytes, name String.Readable, mime String.Readable) { //gd:JavaScriptBridge.download_buffer

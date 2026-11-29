@@ -1027,14 +1027,14 @@ func (self class) CallGroupFlags(flags int64, group String.Name, method String.N
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_group_flags), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_group_flags), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1062,8 +1062,8 @@ func (self class) SetGroupFlags(call_flags int64, group String.Name, property St
 		call_flags int64
 		group      gdunsafe.StringName
 		property   gdunsafe.String
-		value      gdextension.Variant
-	}{call_flags, pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value      gdunsafe.Variant
+	}{call_flags, pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_group_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1076,14 +1076,14 @@ func (self class) CallGroup(group String.Name, method String.Name, args ...gd.Va
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_group), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_group), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)
@@ -1109,8 +1109,8 @@ func (self class) SetGroup(group String.Name, property String.Readable, value va
 	r_args := struct {
 		group    gdunsafe.StringName
 		property gdunsafe.String
-		value    gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value    gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(group)), pointers.Get(gd.InternalString(property)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_group), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group)

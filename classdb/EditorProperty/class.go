@@ -747,10 +747,10 @@ func (self class) SetLabelReference(control [1]gdclass.Control) { //gd:EditorPro
 func (self class) EmitChanged(property String.Name, value variant.Any, field String.Name, changing bool) { //gd:EditorProperty.emit_changed
 	r_args := struct {
 		property gdunsafe.StringName
-		value    gdextension.Variant
+		value    gdunsafe.Variant
 		field    gdunsafe.StringName
 		changing bool
-	}{pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value))), pointers.Get(gd.InternalStringName(field)), changing}
+	}{pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value)), pointers.Get(gd.InternalStringName(field)), changing}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.emit_changed), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)

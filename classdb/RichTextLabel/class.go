@@ -1784,13 +1784,13 @@ func (self class) AddImage(image [1]gdclass.Texture2D, width float64, height flo
 		color        Color.RGBA
 		inline_align GUI.InlineAlignment
 		region       Rect2.PositionSize
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		pad          bool
 		tooltip      gdunsafe.String
 		width_unit   ImageUnit
 		height_unit  ImageUnit
 		alt_text     gdunsafe.String
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit, pointers.Get(gd.InternalString(alt_text))}
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, pointers.Get(gd.InternalVariant(key)), pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit, pointers.Get(gd.InternalString(alt_text))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_image), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeRect2<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeBool<<32)|(gdextension.SizeString<<36)|(gdextension.SizeInt<<40)|(gdextension.SizeInt<<44)|(gdextension.SizeString<<48)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
@@ -1800,7 +1800,7 @@ func (self class) AddImage(image [1]gdclass.Texture2D, width float64, height flo
 }
 func (self class) UpdateImage(key variant.Any, mask ImageUpdateMask, image [1]gdclass.Texture2D, width float64, height float64, color Color.RGBA, inline_align GUI.InlineAlignment, region Rect2.PositionSize, pad bool, tooltip String.Readable, width_unit ImageUnit, height_unit ImageUnit) { //gd:RichTextLabel.update_image
 	r_args := struct {
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		mask         ImageUpdateMask
 		image        gdextension.Object
 		width        float64
@@ -1812,7 +1812,7 @@ func (self class) UpdateImage(key variant.Any, mask ImageUpdateMask, image [1]gd
 		tooltip      gdunsafe.String
 		width_unit   ImageUnit
 		height_unit  ImageUnit
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(key))), mask, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit}
+	}{pointers.Get(gd.InternalVariant(key)), mask, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(image[0])[0])), width, height, color, inline_align, region, pad, pointers.Get(gd.InternalString(tooltip)), width_unit, height_unit}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update_image), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeColor<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeRect2<<32)|(gdextension.SizeBool<<36)|(gdextension.SizeString<<40)|(gdextension.SizeInt<<44)|(gdextension.SizeInt<<48)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -1927,10 +1927,10 @@ func (self class) PushList(level int64, atype ListType, capitalize bool, bullet 
 }
 func (self class) PushMeta(data variant.Any, underline_mode MetaUnderline, tooltip String.Readable) { //gd:RichTextLabel.push_meta
 	r_args := struct {
-		data           gdextension.Variant
+		data           gdunsafe.Variant
 		underline_mode MetaUnderline
 		tooltip        gdunsafe.String
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(data))), underline_mode, pointers.Get(gd.InternalString(tooltip))}
+	}{pointers.Get(gd.InternalVariant(data)), underline_mode, pointers.Get(gd.InternalString(tooltip))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_meta), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
@@ -2639,7 +2639,7 @@ func (self class) GetEffects() Array.Any { //gd:RichTextLabel.get_effects
 	return ret
 }
 func (self class) InstallEffect(effect variant.Any) { //gd:RichTextLabel.install_effect
-	r_args := struct{ effect gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(effect)))}
+	r_args := struct{ effect gdunsafe.Variant }{pointers.Get(gd.InternalVariant(effect))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.install_effect), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(effect)

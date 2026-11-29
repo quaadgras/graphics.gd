@@ -3666,7 +3666,7 @@ func (Instance) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped R
 		defer pointers.End(gd.InternalDictionary(opentype_features))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 5)))))
 		defer pointers.End(gd.InternalString(language))
-		var meta = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 6)))))
+		var meta = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 6)))))
 		defer pointers.End(gd.InternalVariant(meta))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), text.String(), gd.ArrayAs[[]RID.TextBuffer](gd.InternalArray(fonts)), int(size), gd.DictionaryAs[map[string]uint32](opentype_features), language.String(), meta.Interface())
@@ -3680,7 +3680,7 @@ Adds inline object to the text buffer, 'key' must be unique. In the text, object
 func (Instance) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any, size Vector2.XY, inline_align GUI.InlineAlignment, length int, baseline Float.X) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		var size = gd.UnsafeGet[Vector2.XY](p_args, 2)
 		var inline_align = gd.UnsafeGet[GUI.InlineAlignment](p_args, 3)
@@ -3698,7 +3698,7 @@ Sets new size and alignment of embedded object.
 func (Instance) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline Float.X) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		var size = gd.UnsafeGet[Vector2.XY](p_args, 2)
 		var inline_align = gd.UnsafeGet[GUI.InlineAlignment](p_args, 3)
@@ -3715,7 +3715,7 @@ Returns true if an object with 'key' is embedded in this shaped text buffer.
 func (Instance) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), key.Interface())
@@ -4270,7 +4270,7 @@ Returns bounding rectangle of the inline object.
 func (Instance) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), key.Interface())
@@ -4284,7 +4284,7 @@ Returns the character range of the inline object.
 func (Instance) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), key.Interface())
@@ -4298,7 +4298,7 @@ Returns the glyph index of the inline object.
 func (Instance) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) int) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), key.Interface())
@@ -6487,7 +6487,7 @@ func (class) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.
 		defer pointers.End(gd.InternalDictionary(opentype_features))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 5)))))
 		defer pointers.End(gd.InternalString(language))
-		var meta = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 6)))))
+		var meta = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 6)))))
 		defer pointers.End(gd.InternalVariant(meta))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, text, fonts, size, opentype_features, language, meta)
@@ -6497,7 +6497,7 @@ func (class) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.
 func (class) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, length int64, baseline float64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		var size = gd.UnsafeGet[Vector2.XY](p_args, 2)
 		var inline_align = gd.UnsafeGet[GUI.InlineAlignment](p_args, 3)
@@ -6511,7 +6511,7 @@ func (class) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.
 func (class) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline float64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		var size = gd.UnsafeGet[Vector2.XY](p_args, 2)
 		var inline_align = gd.UnsafeGet[GUI.InlineAlignment](p_args, 3)
@@ -6524,7 +6524,7 @@ func (class) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped R
 func (class) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, key)
@@ -6924,7 +6924,7 @@ func (class) _shaped_text_get_objects(impl func(ptr gdclass.Receiver, shaped RID
 func (class) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, key)
@@ -6934,7 +6934,7 @@ func (class) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped
 func (class) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, key)
@@ -6944,7 +6944,7 @@ func (class) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shape
 func (class) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, key)

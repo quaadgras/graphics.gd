@@ -857,15 +857,15 @@ func (self class) ElementSetMeta(id RID.Any, meta variant.Any) { //gd:Accessibil
 	once.Do(singleton)
 	r_args := struct {
 		id   RID.Any
-		meta gdextension.Variant
-	}{id, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta gdunsafe.Variant
+	}{id, pointers.Get(gd.InternalVariant(meta))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.element_set_meta), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meta)
 }
 func (self class) ElementGetMeta(id RID.Any) variant.Any { //gd:AccessibilityServer.element_get_meta
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.element_get_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.element_get_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }

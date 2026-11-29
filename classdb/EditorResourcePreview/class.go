@@ -227,8 +227,8 @@ func (self class) QueueResourcePreview(path String.Readable, receiver [1]gdrefer
 		path          gdunsafe.String
 		receiver      gdextension.Object
 		receiver_func gdunsafe.StringName
-		userdata      gdextension.Variant
-	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))}
+		userdata      gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), pointers.Get(gd.InternalVariant(userdata))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.queue_resource_preview), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
@@ -241,8 +241,8 @@ func (self class) QueueEditedResourcePreview(resource [1]gdclass.Resource, recei
 		resource      gdextension.Object
 		receiver      gdextension.Object
 		receiver_func gdunsafe.StringName
-		userdata      gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0])), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))}
+		userdata      gdunsafe.Variant
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0])), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), pointers.Get(gd.InternalVariant(userdata))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.queue_edited_resource_preview), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(resource[0].Anchor())

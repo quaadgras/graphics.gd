@@ -177,7 +177,7 @@ func (c Callable) Call(args ...Variant) Variant {
 }
 func (c Callable) CallDeferred() Variant {
 	var ptr = pointers.Get(c)
-	return pointers.New[Variant]([3]uint64(callBuiltinMethod[gdextension.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdextension.SizeVariant|gdextension.SizeCallable<<4, nil)))
+	return pointers.New[Variant]([3]uint64(callBuiltinMethod[gdunsafe.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdextension.SizeVariant|gdextension.SizeCallable<<4, nil)))
 }
 func (c Callable) Bind(args ...Variant) Callable {
 	var ptr = pointers.Get(c)
@@ -201,9 +201,9 @@ func (d Dictionary) Keys() Array {
 func (d Dictionary) Has(key Variant) bool {
 	var ptr = pointers.Get(d)
 	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.has, gdextension.SizeBool|gdextension.SizeDictionary<<4|gdextension.SizeVariant<<8, unsafe.Pointer(&struct {
-		gdextension.Variant
+		gdunsafe.Variant
 	}{
-		gdextension.Variant(pointers.Get(key)),
+		pointers.Get(key),
 	}))
 }
 func (d Dictionary) Clear() {
@@ -217,9 +217,9 @@ func (d Dictionary) Sort() {
 func (d Dictionary) Erase(key Variant) bool {
 	var ptr = pointers.Get(d)
 	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.erase, gdextension.SizeBool|gdextension.SizeDictionary<<4|gdextension.SizeVariant<<8, unsafe.Pointer(&struct {
-		gdextension.Variant
+		gdunsafe.Variant
 	}{
-		gdextension.Variant(pointers.Get(key)),
+		pointers.Get(key),
 	}))
 }
 func (d Dictionary) Hash() int64 {
@@ -376,9 +376,9 @@ func (a PackedInt64Array) Size() int64 {
 
 func (s Signal) Emit(args ...Variant) {
 	var ptr = pointers.Get(s)
-	var converted = make([]gdextension.Variant, len(args))
+	var converted = make([]gdunsafe.Variant, len(args))
 	for i, arg := range args {
-		converted[i] = gdextension.Variant(pointers.Get(arg))
+		converted[i] = pointers.Get(arg)
 	}
 	callBuiltinMethod[struct{}](unsafe.Pointer(&ptr), builtin.Signal.emit, gdextension.SizeSignal<<4|gdextension.ShapeVariants(len(args))<<4, unsafe.Pointer(unsafe.SliceData(converted)))
 }
@@ -523,7 +523,7 @@ var refcounted_methods struct {
 // call with [runtime.KeepAlive] — see [gdreference.Object.Anchor].
 
 func ObjectGet(o gdreference.Object, name StringName) Variant {
-	var ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4), unsafe.Pointer(&struct {
 		Name gdunsafe.StringName
 	}{
 		pointers.Get(name),
@@ -535,9 +535,9 @@ func ObjectGet(o gdreference.Object, name StringName) Variant {
 func ObjectSet(o gdreference.Object, name StringName, value Variant) {
 	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set), gdunsafe.Shape(0|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
 		Name  gdunsafe.StringName
-		Value gdextension.Variant
+		Value gdunsafe.Variant
 	}{
-		pointers.Get(name), gdextension.Variant(pointers.Get(value)),
+		pointers.Get(name), pointers.Get(value),
 	}))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(name)
@@ -548,11 +548,11 @@ func ObjectGetMeta(o gdreference.Object, name StringName) Variant {
 	// get_meta takes a default too, returned when there is no such entry:
 	// left out, the engine read whatever followed the name as a Variant
 	// and crashed on a name it did not have. A zero Variant is null.
-	var ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_meta), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_meta), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
 		Name    gdunsafe.StringName
-		Default gdextension.Variant
+		Default gdunsafe.Variant
 	}{
-		pointers.Get(name), gdextension.Variant{},
+		pointers.Get(name), gdunsafe.Variant{},
 	})))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(name)
@@ -561,9 +561,9 @@ func ObjectGetMeta(o gdreference.Object, name StringName) Variant {
 func ObjectSetMeta(o gdreference.Object, name StringName, value Variant) {
 	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_meta), gdunsafe.Shape(0|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
 		Name  gdunsafe.StringName
-		Value gdextension.Variant
+		Value gdunsafe.Variant
 	}{
-		pointers.Get(name), gdextension.Variant(pointers.Get(value)),
+		pointers.Get(name), pointers.Get(value),
 	}))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(name)
@@ -603,7 +603,7 @@ func ObjectCall(o gdreference.Object, method StringName, args ...Variant) (Varia
 		// tracked here on the calling goroutine: a variant tracked inside the
 		// drain would be a main-thread frame temporary, freed by the
 		// end-of-frame cycle while this goroutine still holds it.
-		var raw gdextension.Variant
+		var raw gdunsafe.Variant
 		var err error
 		ring.Threads.Run(func() {
 			ring.Main.Flush()
@@ -618,30 +618,30 @@ func ObjectCall(o gdreference.Object, method StringName, args ...Variant) (Varia
 // objectCallRaw performs the engine crossings of [ObjectCall] on the calling
 // thread, returning the result as an untracked raw variant so that a
 // cross-thread caller can track it on its own goroutine.
-func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdextension.Variant, error) {
+func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdunsafe.Variant, error) {
 	self := gdreference.GetObject(o)
 	name := pointers.Get(method)
-	var converted []gdextension.Variant
+	var converted []gdunsafe.Variant
 	for _, arg := range args {
-		converted = append(converted, gdextension.Variant(pointers.Get(arg)))
+		converted = append(converted, pointers.Get(arg))
 	}
 	if gdcast.Object(self).HasScriptMethod(name) {
-		result, err := gdcast.Object(self).CallScriptMethod(name, gdcast.Variants(converted)...)
+		result, err := gdcast.Object(self).CallScriptMethod(name, converted...)
 		runtime.KeepAlive(o.Anchor())
 		runtime.KeepAlive(method)
 		runtime.KeepAlive(args)
-		return gdextension.Variant(result), gdcast.ErrorWord(err).Err()
+		return result, gdcast.ErrorWord(err).Err()
 	}
 	// the call goes through a variant of the object, which is freed as soon
 	// as the call returns: it holds a reference to a RefCounted object, which
 	// a frame temporary would keep for a frame or two after the call.
 	vo := NewVariant(o)
-	result, err := gdunsafe.Variant(pointers.Get(vo)).Call(name, gdcast.Variants(converted)...)
+	result, err := gdunsafe.Variant(pointers.Get(vo)).Call(name, converted...)
 	vo.Free()
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(args)
-	return gdextension.Variant(result), gdcast.ErrorWord(err).Err()
+	return result, gdcast.ErrorWord(err).Err()
 }
 
 func ObjectCanTranslateMessages(o gdreference.Object) bool {
@@ -650,7 +650,7 @@ func ObjectCanTranslateMessages(o gdreference.Object) bool {
 	return ret
 }
 func ObjectGetScript(o gdreference.Object) Variant {
-	var ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_script), gdunsafe.Shape(gdextension.SizeVariant), nil))
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_script), gdunsafe.Shape(gdextension.SizeVariant), nil))
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[Variant]([3]uint64(ret))
 }
@@ -668,9 +668,9 @@ func ObjectSetBlockSignals(o gdreference.Object, blocking bool) {
 }
 func ObjectSetScript(o gdreference.Object, script Variant) {
 	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_script), gdunsafe.Shape(0|gdextension.SizeVariant<<4), unsafe.Pointer(&struct {
-		Script gdextension.Variant
+		Script gdunsafe.Variant
 	}{
-		gdextension.Variant(pointers.Get(script)),
+		pointers.Get(script),
 	}))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(script)
@@ -784,16 +784,16 @@ func ObjectGetPropertyList(o gdreference.Object) Array {
 func ObjectSetIndex(o gdreference.Object, i int, v Variant) {
 	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_indexed), gdunsafe.Shape(0|gdextension.SizeInt<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
 		Index   int64
-		Element gdextension.Variant
+		Element gdunsafe.Variant
 	}{
-		int64(i), gdextension.Variant(pointers.Get(v)),
+		int64(i), pointers.Get(v),
 	}))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(v)
 }
 
 func ObjectGetIndex(o gdreference.Object, i int) Variant {
-	var ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_indexed), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeInt<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_indexed), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeInt<<4), unsafe.Pointer(&struct {
 		Index int64
 	}{
 		int64(i),

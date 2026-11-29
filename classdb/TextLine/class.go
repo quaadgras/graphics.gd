@@ -610,8 +610,8 @@ func (self class) AddString(text String.Readable, font [1]gdclass.Font, font_siz
 		font      gdextension.Object
 		font_size int64
 		language  gdunsafe.String
-		meta      gdextension.Variant
-	}{pointers.Get(gd.InternalString(text)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), font_size, pointers.Get(gd.InternalString(language)), gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta      gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(text)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), font_size, pointers.Get(gd.InternalString(language)), pointers.Get(gd.InternalVariant(meta))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.add_string), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeString<<16)|(gdextension.SizeVariant<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
@@ -623,12 +623,12 @@ func (self class) AddString(text String.Readable, font [1]gdclass.Font, font_siz
 }
 func (self class) AddObject(key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, length int64, baseline float64) bool { //gd:TextLine.add_object
 	r_args := struct {
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		size         Vector2.XY
 		inline_align GUI.InlineAlignment
 		length       int64
 		baseline     float64
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(key))), size, inline_align, length, baseline}
+	}{pointers.Get(gd.InternalVariant(key)), size, inline_align, length, baseline}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.add_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -637,11 +637,11 @@ func (self class) AddObject(key variant.Any, size Vector2.XY, inline_align GUI.I
 }
 func (self class) ResizeObject(key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline float64) bool { //gd:TextLine.resize_object
 	r_args := struct {
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		size         Vector2.XY
 		inline_align GUI.InlineAlignment
 		baseline     float64
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(key))), size, inline_align, baseline}
+	}{pointers.Get(gd.InternalVariant(key)), size, inline_align, baseline}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.resize_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -649,7 +649,7 @@ func (self class) ResizeObject(key variant.Any, size Vector2.XY, inline_align GU
 	return ret
 }
 func (self class) HasObject(key variant.Any) bool { //gd:TextLine.has_object
-	r_args := struct{ key gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+	r_args := struct{ key gdunsafe.Variant }{pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -733,7 +733,7 @@ func (self class) GetObjects() Array.Any { //gd:TextLine.get_objects
 	return ret
 }
 func (self class) GetObjectRect(key variant.Any) Rect2.PositionSize { //gd:TextLine.get_object_rect
-	r_args := struct{ key gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+	r_args := struct{ key gdunsafe.Variant }{pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.get_object_rect), gdunsafe.Shape(gdextension.SizeRect2|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)

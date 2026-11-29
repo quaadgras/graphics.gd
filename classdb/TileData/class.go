@@ -1011,8 +1011,8 @@ func (self class) GetProbability() float64 { //gd:TileData.get_probability
 func (self class) SetCustomData(layer_name String.Readable, value variant.Any) { //gd:TileData.set_custom_data
 	r_args := struct {
 		layer_name gdunsafe.String
-		value      gdextension.Variant
-	}{pointers.Get(gd.InternalString(layer_name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value      gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(layer_name)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_data), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
@@ -1020,7 +1020,7 @@ func (self class) SetCustomData(layer_name String.Readable, value variant.Any) {
 }
 func (self class) GetCustomData(layer_name String.Readable) variant.Any { //gd:TileData.get_custom_data
 	r_args := struct{ layer_name gdunsafe.String }{pointers.Get(gd.InternalString(layer_name))}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -1037,15 +1037,15 @@ func (self class) HasCustomData(layer_name String.Readable) bool { //gd:TileData
 func (self class) SetCustomDataByLayerId(layer_id int64, value variant.Any) { //gd:TileData.set_custom_data_by_layer_id
 	r_args := struct {
 		layer_id int64
-		value    gdextension.Variant
-	}{layer_id, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value    gdunsafe.Variant
+	}{layer_id, pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_data_by_layer_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetCustomDataByLayerId(layer_id int64) variant.Any { //gd:TileData.get_custom_data_by_layer_id
 	r_args := struct{ layer_id int64 }{layer_id}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_data_by_layer_id), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_custom_data_by_layer_id), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

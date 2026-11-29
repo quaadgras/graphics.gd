@@ -41,7 +41,7 @@ func CutVariant(v any, cut bool) Variant {
 	if v == nil {
 		return Variant{}
 	}
-	var ret gdextension.Variant
+	var ret gdunsafe.Variant
 	if enum, ok := v.(Enum.Any); ok {
 		v = enum.Int()
 	}
@@ -683,11 +683,11 @@ func (variant Variant) ConvenientInterface() any {
 }
 
 func variantAsValueType[T gdextension.AnyVariant](variant Variant, vtype gdextension.VariantType) T {
-	return variantValue[T](vtype, gdextension.Variant(pointers.Get(variant)))
+	return variantValue[T](vtype, pointers.Get(variant))
 }
 
 func variantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype gdextension.VariantType) T {
-	return pointers.New[T](variantValue[Size](vtype, gdextension.Variant(pointers.Get(variant))))
+	return pointers.New[T](variantValue[Size](vtype, pointers.Get(variant)))
 }
 
 func VariantAsObject(variant Variant) gdreference.Object {
@@ -695,7 +695,7 @@ func VariantAsObject(variant Variant) gdreference.Object {
 }
 
 func LetVariantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype gdextension.VariantType) T {
-	return pointers.Let[T](variantValue[Size](vtype, gdextension.Variant(pointers.Get(variant))))
+	return pointers.Let[T](variantValue[Size](vtype, pointers.Get(variant)))
 }
 
 var ObjectAs = func(name string, ptr gdreference.Object) any {

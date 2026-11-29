@@ -1364,7 +1364,7 @@ func (self class) GetError() Error.Code { //gd:FileAccess.get_error
 }
 func (self class) GetVar(allow_objects bool) variant.Any { //gd:FileAccess.get_var
 	r_args := struct{ allow_objects bool }{allow_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -1463,9 +1463,9 @@ func (self class) StoreString(s String.Readable) bool { //gd:FileAccess.store_st
 }
 func (self class) StoreVar(value variant.Any, full_objects bool) bool { //gd:FileAccess.store_var
 	r_args := struct {
-		value        gdextension.Variant
+		value        gdunsafe.Variant
 		full_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(value))), full_objects}
+	}{pointers.Get(gd.InternalVariant(value)), full_objects}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_var), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)

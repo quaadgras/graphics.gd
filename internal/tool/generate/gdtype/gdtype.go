@@ -470,7 +470,7 @@ func (name Name) IsPointer() (string, bool) {
 		"Packed.Array[Color.RGBA]":
 		return "gd.PackedPointers", true
 	case "Variant", "variant.Any":
-		return "gdextension.Variant", true
+		return "gdunsafe.Variant", true
 	case "gdreference.Object":
 		return "gdextension.Object", true
 	case "Error.Code":
@@ -495,7 +495,7 @@ func (name Name) CallframeType() string {
 	}
 	switch name {
 	case "variant.Any":
-		return "gdextension.Variant"
+		return "gdunsafe.Variant"
 	case "Error.Code":
 		return "int64"
 	case "Basis.XYZ":
@@ -561,7 +561,7 @@ func (name Name) CallframeValue(val string) string {
 	}
 	switch name {
 	case "variant.Any":
-		return fmt.Sprintf("gdextension.Variant(pointers.Get(gd.InternalVariant(%v)))", val)
+		return fmt.Sprintf("pointers.Get(gd.InternalVariant(%v))", val)
 	case "Error.Code":
 		return fmt.Sprintf("int64(%v)", val)
 	case "Basis.XYZ":

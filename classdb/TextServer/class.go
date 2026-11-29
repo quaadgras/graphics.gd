@@ -3976,8 +3976,8 @@ func (self class) ShapedTextAddString(shaped RID.Any, text String.Readable, font
 		size              int64
 		opentype_features gdunsafe.Dictionary
 		language          gdunsafe.String
-		meta              gdextension.Variant
-	}{shaped, pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalArray(fonts)), size, pointers.Get(gd.InternalDictionary(opentype_features)), pointers.Get(gd.InternalString(language)), gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+		meta              gdunsafe.Variant
+	}{shaped, pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalArray(fonts)), size, pointers.Get(gd.InternalDictionary(opentype_features)), pointers.Get(gd.InternalString(language)), pointers.Get(gd.InternalVariant(meta))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.shaped_text_add_string), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeDictionary<<20)|(gdextension.SizeString<<24)|(gdextension.SizeVariant<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
@@ -3991,12 +3991,12 @@ func (self class) ShapedTextAddString(shaped RID.Any, text String.Readable, font
 func (self class) ShapedTextAddObject(shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, length int64, baseline float64) bool { //gd:TextServer.shaped_text_add_object
 	r_args := struct {
 		shaped       RID.Any
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		size         Vector2.XY
 		inline_align GUI.InlineAlignment
 		length       int64
 		baseline     float64
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), size, inline_align, length, baseline}
+	}{shaped, pointers.Get(gd.InternalVariant(key)), size, inline_align, length, baseline}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.shaped_text_add_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -4006,11 +4006,11 @@ func (self class) ShapedTextAddObject(shaped RID.Any, key variant.Any, size Vect
 func (self class) ShapedTextResizeObject(shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline float64) bool { //gd:TextServer.shaped_text_resize_object
 	r_args := struct {
 		shaped       RID.Any
-		key          gdextension.Variant
+		key          gdunsafe.Variant
 		size         Vector2.XY
 		inline_align GUI.InlineAlignment
 		baseline     float64
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), size, inline_align, baseline}
+	}{shaped, pointers.Get(gd.InternalVariant(key)), size, inline_align, baseline}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.shaped_text_resize_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -4020,8 +4020,8 @@ func (self class) ShapedTextResizeObject(shaped RID.Any, key variant.Any, size V
 func (self class) ShapedTextHasObject(shaped RID.Any, key variant.Any) bool { //gd:TextServer.shaped_text_has_object
 	r_args := struct {
 		shaped RID.Any
-		key    gdextension.Variant
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+		key    gdunsafe.Variant
+	}{shaped, pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.shaped_text_has_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -4047,7 +4047,7 @@ func (self class) ShapedGetSpanMeta(shaped RID.Any, index int64) variant.Any { /
 		shaped RID.Any
 		index  int64
 	}{shaped, index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -4057,7 +4057,7 @@ func (self class) ShapedGetSpanEmbeddedObject(shaped RID.Any, index int64) varia
 		shaped RID.Any
 		index  int64
 	}{shaped, index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_embedded_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_embedded_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -4077,7 +4077,7 @@ func (self class) ShapedGetSpanObject(shaped RID.Any, index int64) variant.Any {
 		shaped RID.Any
 		index  int64
 	}{shaped, index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_span_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -4177,7 +4177,7 @@ func (self class) ShapedGetRunObject(shaped RID.Any, index int64) variant.Any { 
 		shaped RID.Any
 		index  int64
 	}{shaped, index}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_run_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shaped_get_run_object), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -4355,8 +4355,8 @@ func (self class) ShapedTextGetObjects(shaped RID.Any) Array.Any { //gd:TextServ
 func (self class) ShapedTextGetObjectRect(shaped RID.Any, key variant.Any) Rect2.PositionSize { //gd:TextServer.shaped_text_get_object_rect
 	r_args := struct {
 		shaped RID.Any
-		key    gdextension.Variant
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+		key    gdunsafe.Variant
+	}{shaped, pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.shaped_text_get_object_rect), gdunsafe.Shape(gdextension.SizeRect2|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -4366,8 +4366,8 @@ func (self class) ShapedTextGetObjectRect(shaped RID.Any, key variant.Any) Rect2
 func (self class) ShapedTextGetObjectRange(shaped RID.Any, key variant.Any) Vector2i.XY { //gd:TextServer.shaped_text_get_object_range
 	r_args := struct {
 		shaped RID.Any
-		key    gdextension.Variant
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+		key    gdunsafe.Variant
+	}{shaped, pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](gdcast.Method(methods.shaped_text_get_object_range), gdunsafe.Shape(gdextension.SizeVector2i|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
@@ -4377,8 +4377,8 @@ func (self class) ShapedTextGetObjectRange(shaped RID.Any, key variant.Any) Vect
 func (self class) ShapedTextGetObjectGlyph(shaped RID.Any, key variant.Any) int64 { //gd:TextServer.shaped_text_get_object_glyph
 	r_args := struct {
 		shaped RID.Any
-		key    gdextension.Variant
-	}{shaped, gdextension.Variant(pointers.Get(gd.InternalVariant(key)))}
+		key    gdunsafe.Variant
+	}{shaped, pointers.Get(gd.InternalVariant(key))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.shaped_text_get_object_glyph), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)

@@ -390,8 +390,8 @@ func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.
 func (self class) AddImportOption(name String.Readable, value variant.Any) { //gd:EditorSceneFormatImporter.add_import_option
 	r_args := struct {
 		name  gdunsafe.String
-		value gdextension.Variant
-	}{pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
@@ -401,11 +401,11 @@ func (self class) AddImportOptionAdvanced(atype variant.Type, name String.Readab
 	r_args := struct {
 		atype         variant.Type
 		name          gdunsafe.String
-		default_value gdextension.Variant
+		default_value gdunsafe.Variant
 		hint          ClassDB.PropertyHint
 		hint_string   gdunsafe.String
 		usage_flags   int64
-	}{atype, pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(default_value))), hint, pointers.Get(gd.InternalString(hint_string)), usage_flags}
+	}{atype, pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(default_value)), hint, pointers.Get(gd.InternalString(hint_string)), usage_flags}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option_advanced), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)

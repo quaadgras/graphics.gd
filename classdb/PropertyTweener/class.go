@@ -299,7 +299,7 @@ func New() Instance {
 }
 
 func (self class) From(value variant.Any) [1]gdclass.PropertyTweener { //gd:PropertyTweener.from
-	r_args := struct{ value gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	r_args := struct{ value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(value))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.from), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)

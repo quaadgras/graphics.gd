@@ -3515,8 +3515,8 @@ func (self class) GetMultiplayer() [1]gdclass.MultiplayerAPI { //gd:Node.get_mul
 func (self class) RpcConfig(method String.Name, config variant.Any) { //gd:Node.rpc_config
 	r_args := struct {
 		method gdunsafe.StringName
-		config gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(config)))}
+		config gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(method)), pointers.Get(gd.InternalVariant(config))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rpc_config), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -3524,7 +3524,7 @@ func (self class) RpcConfig(method String.Name, config variant.Any) { //gd:Node.
 }
 func (self class) GetNodeRpcConfig() variant.Any { //gd:Node.get_node_rpc_config
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_node_rpc_config), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_node_rpc_config), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -3587,14 +3587,14 @@ func (self class) Rpc(method String.Name, args ...gd.Variant) Error.Code { //gd:
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.rpc), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.rpc), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -3603,7 +3603,7 @@ func (self class) Rpc(method String.Name, args ...gd.Variant) Error.Code { //gd:
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[Error.Code](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[Error.Code](pointers.New[gd.Variant](ret))
 }
 
 func (self class) RpcId(peer_id int64, method String.Name, args ...gd.Variant) Error.Code { //gd:Node.rpc_id
@@ -3612,14 +3612,14 @@ func (self class) RpcId(peer_id int64, method String.Name, args ...gd.Variant) E
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.rpc_id), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.rpc_id), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -3628,7 +3628,7 @@ func (self class) RpcId(peer_id int64, method String.Name, args ...gd.Variant) E
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[Error.Code](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[Error.Code](pointers.New[gd.Variant](ret))
 }
 
 func (self class) UpdateConfigurationWarnings() { //gd:Node.update_configuration_warnings
@@ -3642,14 +3642,14 @@ func (self class) CallDeferredThreadGroup(method String.Name, args ...gd.Variant
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_deferred_thread_group), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_deferred_thread_group), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -3658,14 +3658,14 @@ func (self class) CallDeferredThreadGroup(method String.Name, args ...gd.Variant
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[variant.Any](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[variant.Any](pointers.New[gd.Variant](ret))
 }
 
 func (self class) SetDeferredThreadGroup(property String.Name, value variant.Any) { //gd:Node.set_deferred_thread_group
 	r_args := struct {
 		property gdunsafe.StringName
-		value    gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value    gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_deferred_thread_group), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
@@ -3682,14 +3682,14 @@ func (self class) CallThreadSafe(method String.Name, args ...gd.Variant) variant
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_thread_safe), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.call_thread_safe), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -3698,14 +3698,14 @@ func (self class) CallThreadSafe(method String.Name, args ...gd.Variant) variant
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[variant.Any](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[variant.Any](pointers.New[gd.Variant](ret))
 }
 
 func (self class) SetThreadSafe(property String.Name, value variant.Any) { //gd:Node.set_thread_safe
 	r_args := struct {
 		property gdunsafe.StringName
-		value    gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+		value    gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_thread_safe), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)

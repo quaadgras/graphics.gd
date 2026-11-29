@@ -328,7 +328,7 @@ func (self class) ClearSpawnableScenes() { //gd:MultiplayerSpawner.clear_spawnab
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Spawn(data variant.Any) [1]gdclass.Node { //gd:MultiplayerSpawner.spawn
-	r_args := struct{ data gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(data)))}
+	r_args := struct{ data gdunsafe.Variant }{pointers.Get(gd.InternalVariant(data))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.spawn), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)

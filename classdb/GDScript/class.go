@@ -200,14 +200,14 @@ func (self class) New(args ...gd.Variant) variant.Any { //gd:GDScript.new
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.new), gdcast.Variants(packed)...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.new), packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fixed)
@@ -215,7 +215,7 @@ func (self class) New(args ...gd.Variant) variant.Any { //gd:GDScript.new
 	if err != nil {
 		panic(err)
 	}
-	return gd.VariantAs[variant.Any](pointers.New[gd.Variant]([3]uint64(ret)))
+	return gd.VariantAs[variant.Any](pointers.New[gd.Variant](ret))
 }
 
 func (o class) AsGDScript() Advanced                  { return Advanced(o) }

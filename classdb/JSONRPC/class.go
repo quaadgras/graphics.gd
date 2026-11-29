@@ -300,10 +300,10 @@ func (self class) SetMethod(name String.Readable, callback Callable.Function) { 
 }
 func (self class) ProcessAction(action variant.Any, recurse bool) variant.Any { //gd:JSONRPC.process_action
 	r_args := struct {
-		action  gdextension.Variant
+		action  gdunsafe.Variant
 		recurse bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(action))), recurse}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.process_action), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	}{pointers.Get(gd.InternalVariant(action)), recurse}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.process_action), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -320,9 +320,9 @@ func (self class) ProcessString(action String.Readable) String.Readable { //gd:J
 func (self class) MakeRequest(method String.Readable, params variant.Any, id variant.Any) Dictionary.Any { //gd:JSONRPC.make_request
 	r_args := struct {
 		method gdunsafe.String
-		params gdextension.Variant
-		id     gdextension.Variant
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params))), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))}
+		params gdunsafe.Variant
+		id     gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params)), pointers.Get(gd.InternalVariant(id))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.make_request), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -333,9 +333,9 @@ func (self class) MakeRequest(method String.Readable, params variant.Any, id var
 }
 func (self class) MakeResponse(result variant.Any, id variant.Any) Dictionary.Any { //gd:JSONRPC.make_response
 	r_args := struct {
-		result gdextension.Variant
-		id     gdextension.Variant
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(result))), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))}
+		result gdunsafe.Variant
+		id     gdunsafe.Variant
+	}{pointers.Get(gd.InternalVariant(result)), pointers.Get(gd.InternalVariant(id))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.make_response), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeVariant<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(result)
@@ -346,8 +346,8 @@ func (self class) MakeResponse(result variant.Any, id variant.Any) Dictionary.An
 func (self class) MakeNotification(method String.Readable, params variant.Any) Dictionary.Any { //gd:JSONRPC.make_notification
 	r_args := struct {
 		method gdunsafe.String
-		params gdextension.Variant
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params)))}
+		params gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.make_notification), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
@@ -359,8 +359,8 @@ func (self class) MakeResponseError(code int64, message String.Readable, id vari
 	r_args := struct {
 		code    int64
 		message gdunsafe.String
-		id      gdextension.Variant
-	}{code, pointers.Get(gd.InternalString(message)), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))}
+		id      gdunsafe.Variant
+	}{code, pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalVariant(id))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.make_response_error), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)

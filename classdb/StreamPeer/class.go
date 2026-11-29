@@ -650,9 +650,9 @@ func (self class) PutUtf8String(value String.Readable) { //gd:StreamPeer.put_utf
 }
 func (self class) PutVar(value variant.Any, full_objects bool) { //gd:StreamPeer.put_var
 	r_args := struct {
-		value        gdextension.Variant
+		value        gdunsafe.Variant
 		full_objects bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(value))), full_objects}
+	}{pointers.Get(gd.InternalVariant(value)), full_objects}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.put_var), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
@@ -750,7 +750,7 @@ func (self class) GetUtf8String(bytes int64) String.Readable { //gd:StreamPeer.g
 }
 func (self class) GetVar(allow_objects bool) variant.Any { //gd:StreamPeer.get_var
 	r_args := struct{ allow_objects bool }{allow_objects}
-	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

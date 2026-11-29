@@ -15,12 +15,12 @@ import (
 // graphics.gd, which keeps what they are given on the caller's stack.
 
 // loadVariant makes v hold the value of the type that ptr points to.
-func loadVariant(v *gdextension.Variant, vtype gdextension.VariantType, ptr unsafe.Pointer) {
-	*v = gdextension.Variant(gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr))
+func loadVariant(v *gdunsafe.Variant, vtype gdextension.VariantType, ptr unsafe.Pointer) {
+	*v = gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr)
 }
 
 // variantValue returns the value of the type that v holds.
-func variantValue[T any](vtype gdextension.VariantType, v gdextension.Variant) (value T) {
+func variantValue[T any](vtype gdextension.VariantType, v gdunsafe.Variant) (value T) {
 	gdunsafe.Variant(v).ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), unsafe.Pointer(&value))
 	return value
 }
