@@ -22,7 +22,6 @@ import (
 type gdptr uint64
 
 type EnginePointer = uint64
-type PackedPointers = [2]uint64
 
 func UnsafeGet[T any](frame gdextension.Pointer, index int) (value T) {
 	// frame is a list of native pointers, one per argument.

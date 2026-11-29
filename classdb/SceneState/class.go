@@ -476,7 +476,7 @@ func (self class) GetNodeInstance(idx int64) [1]gdclass.PackedScene { //gd:Scene
 }
 func (self class) GetNodeGroups(idx int64) Packed.Strings { //gd:SceneState.get_node_groups
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_node_groups), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_node_groups), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

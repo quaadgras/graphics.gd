@@ -325,7 +325,7 @@ func (self class) IsJsBuffer(javascript_object [1]gdclass.JavaScriptObject) bool
 func (self class) JsBufferToPackedByteArray(javascript_buffer [1]gdclass.JavaScriptObject) Packed.Bytes { //gd:JavaScriptBridge.js_buffer_to_packed_byte_array
 	once.Do(singleton)
 	r_args := struct{ javascript_buffer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_buffer[0])[0]))}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), gdcast.Method(methods.js_buffer_to_packed_byte_array), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.js_buffer_to_packed_byte_array), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(javascript_buffer[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -358,7 +358,7 @@ func (self class) CreateObject(obj String.Readable, args ...gd.Variant) variant.
 func (self class) DownloadBuffer(buffer Packed.Bytes, name String.Readable, mime String.Readable) { //gd:JavaScriptBridge.download_buffer
 	once.Do(singleton)
 	r_args := struct {
-		buffer gdextension.PackedArray[byte]
+		buffer gdunsafe.PackedArray[byte]
 		name   gdunsafe.String
 		mime   gdunsafe.String
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalString(mime))}

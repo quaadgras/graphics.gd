@@ -203,7 +203,7 @@ func (self Instance) SetPoints(value []Vector3.XYZ) Instance { //gd:ConvexPolygo
 
 func (self class) SetPoints(points Packed.Array[Vector3.XYZ]) { //gd:ConvexPolygonShape3D.set_points
 	r_args := struct {
-		points gdextension.PackedArray[Vector3.XYZ]
+		points gdunsafe.PackedArray[Vector3.XYZ]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_points), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -211,7 +211,7 @@ func (self class) SetPoints(points Packed.Array[Vector3.XYZ]) { //gd:ConvexPolyg
 }
 func (self class) GetPoints() Packed.Array[Vector3.XYZ] { //gd:ConvexPolygonShape3D.get_points
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_points), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.get_points), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret

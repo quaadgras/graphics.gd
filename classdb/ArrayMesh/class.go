@@ -603,7 +603,7 @@ func (self class) SurfaceUpdateVertexRegion(surf_idx int64, offset int64, data P
 	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
+		data     gdunsafe.PackedArray[byte]
 	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.surface_update_vertex_region), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -613,7 +613,7 @@ func (self class) SurfaceUpdateAttributeRegion(surf_idx int64, offset int64, dat
 	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
+		data     gdunsafe.PackedArray[byte]
 	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.surface_update_attribute_region), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -623,7 +623,7 @@ func (self class) SurfaceUpdateSkinRegion(surf_idx int64, offset int64, data Pac
 	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
+		data     gdunsafe.PackedArray[byte]
 	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.surface_update_skin_region), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

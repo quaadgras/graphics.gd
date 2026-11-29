@@ -976,7 +976,7 @@ func (self class) GetFilterBakingAabbOffset() Vector3.XYZ { //gd:NavigationMesh.
 }
 func (self class) SetVertices(vertices Packed.Array[Vector3.XYZ]) { //gd:NavigationMesh.set_vertices
 	r_args := struct {
-		vertices gdextension.PackedArray[Vector3.XYZ]
+		vertices gdunsafe.PackedArray[Vector3.XYZ]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vertices), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -984,15 +984,13 @@ func (self class) SetVertices(vertices Packed.Array[Vector3.XYZ]) { //gd:Navigat
 }
 func (self class) GetVertices() Packed.Array[Vector3.XYZ] { //gd:NavigationMesh.get_vertices
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_vertices), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.get_vertices), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) AddPolygon(polygon Packed.Array[int32]) { //gd:NavigationMesh.add_polygon
-	r_args := struct {
-		polygon gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))}
+	r_args := struct{ polygon gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_polygon), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
@@ -1006,7 +1004,7 @@ func (self class) GetPolygonCount() int64 { //gd:NavigationMesh.get_polygon_coun
 }
 func (self class) GetPolygon(idx int64) Packed.Array[int32] { //gd:NavigationMesh.get_polygon
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_polygon), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_polygon), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

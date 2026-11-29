@@ -47,12 +47,6 @@ import (
 	"sync/atomic"
 	"time"
 	"unsafe"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/variant/Color"
-	"graphics.gd/variant/Vector2"
-	"graphics.gd/variant/Vector3"
-	"graphics.gd/variant/Vector4"
 )
 
 const panicMessage = "use of an invalid reference (please read https://the.graphics.gd/guide/memory)"
@@ -772,22 +766,22 @@ func Load[T Generic[T, P], P Size](data complex128) T {
 	return T(result)
 }
 
-// Size is what a pointer can hold: up to three words, in an array of them or
-// as one of graphics.gd's (gdunsafe's) handles, which are laid out as the
-// array of as many words.
+// Size is what a pointer can hold: a value of up to three words, such as an
+// array of them or one of graphics.gd's (gdunsafe's) handles. The table it is
+// kept in is chosen by its size.
 type Size interface {
-	~[1]uint32 | ~[1]uintptr | ~[1]uint64 | ~[2]uint64 | ~[3]uint64 | ~[2]uint32 |
-		gdunsafe.String | gdunsafe.StringName | gdunsafe.NodePath | gdunsafe.Object |
-		gdunsafe.Array | gdunsafe.Dictionary | gdunsafe.Callable | gdunsafe.Signal |
-		gdunsafe.PackedArray[byte] | gdunsafe.PackedArray[int32] | gdunsafe.PackedArray[int64] |
-		gdunsafe.PackedArray[float32] | gdunsafe.PackedArray[float64] | gdunsafe.PackedArray[gdunsafe.String] |
-		gdunsafe.PackedArray[Vector2.XY] | gdunsafe.PackedArray[Vector3.XYZ] |
-		gdunsafe.PackedArray[Color.RGBA] | gdunsafe.PackedArray[Vector4.XYZW]
+	comparable
 }
 
 // shape returns the number of 64-bit words that a P is kept in, which is the
 // table it is kept in.
-func shape[P Size]() int { return int((unsafe.Sizeof([1]P{}[0]) + 7) / 8) }
+func shape[P Size]() int {
+	n := int((unsafe.Sizeof([1]P{}[0]) + 7) / 8)
+	if n < 1 || n > 3 {
+		panic("pointers: a pointer holds one to three words")
+	}
+	return n
+}
 
 // zero returns the zero P.
 func zero[P Size]() (p P) { return p }

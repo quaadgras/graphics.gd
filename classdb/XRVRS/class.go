@@ -265,7 +265,7 @@ func (self class) SetVrsRenderRegion(render_region Rect2i.PositionSize) { //gd:X
 func (self class) MakeVrsTexture(target_size Vector2.XY, eye_foci Packed.Array[Vector2.XY]) RID.Any { //gd:XRVRS.make_vrs_texture
 	r_args := struct {
 		target_size Vector2.XY
-		eye_foci    gdextension.PackedArray[Vector2.XY]
+		eye_foci    gdunsafe.PackedArray[Vector2.XY]
 	}{target_size, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](eye_foci))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.make_vrs_texture), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeVector2<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

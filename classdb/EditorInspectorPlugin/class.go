@@ -457,7 +457,7 @@ func (self class) AddPropertyEditor(property String.Readable, editor [1]gdclass.
 func (self class) AddPropertyEditorForMultipleProperties(label String.Readable, properties Packed.Strings, editor [1]gdclass.Control) { //gd:EditorInspectorPlugin.add_property_editor_for_multiple_properties
 	r_args := struct {
 		label      gdunsafe.String
-		properties gdextension.PackedArray[gdextension.String]
+		properties gdunsafe.PackedArray[gdunsafe.String]
 		editor     gdextension.Object
 	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalPackedStrings(properties)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property_editor_for_multiple_properties), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))

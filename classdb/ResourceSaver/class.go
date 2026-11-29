@@ -249,7 +249,7 @@ func (self class) SetUid(resource String.Readable, uid int64) Error.Code { //gd:
 func (self class) GetRecognizedExtensions(atype [1]gdclass.Resource) Packed.Strings { //gd:ResourceSaver.get_recognized_extensions
 	once.Do(singleton)
 	r_args := struct{ atype gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResource(atype[0])[0]))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_recognized_extensions), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_recognized_extensions), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(atype[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

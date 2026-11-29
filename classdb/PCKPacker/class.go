@@ -299,7 +299,7 @@ func (self class) AddFile(target_path String.Readable, source_path String.Readab
 func (self class) AddFileFromBuffer(target_path String.Readable, data Packed.Bytes, encrypt bool) Error.Code { //gd:PCKPacker.add_file_from_buffer
 	r_args := struct {
 		target_path gdunsafe.String
-		data        gdextension.PackedArray[byte]
+		data        gdunsafe.PackedArray[byte]
 		encrypt     bool
 	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), encrypt}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file_from_buffer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))

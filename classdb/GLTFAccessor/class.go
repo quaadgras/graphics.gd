@@ -503,30 +503,26 @@ func (self class) SetType(atype int64) { //gd:GLTFAccessor.set_type
 }
 func (self class) GetMin() Packed.Array[float64] { //gd:GLTFAccessor.get_min
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_min), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[float64]](gdcast.Method(methods.get_min), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](r_ret))))
 	return ret
 }
 func (self class) SetMin(min Packed.Array[float64]) { //gd:GLTFAccessor.set_min
-	r_args := struct {
-		min gdextension.PackedArray[float64]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat64Array, float64](min))}
+	r_args := struct{ min gdunsafe.PackedArray[float64] }{pointers.Get(gd.InternalPacked[gd.PackedFloat64Array, float64](min))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_min), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(min)
 }
 func (self class) GetMax() Packed.Array[float64] { //gd:GLTFAccessor.get_max
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[float64]](gdcast.Method(methods.get_max), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](r_ret))))
 	return ret
 }
 func (self class) SetMax(max Packed.Array[float64]) { //gd:GLTFAccessor.set_max
-	r_args := struct {
-		max gdextension.PackedArray[float64]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat64Array, float64](max))}
+	r_args := struct{ max gdunsafe.PackedArray[float64] }{pointers.Get(gd.InternalPacked[gd.PackedFloat64Array, float64](max))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_max), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(max)

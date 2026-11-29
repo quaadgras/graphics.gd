@@ -438,7 +438,7 @@ func (self class) Load(path String.Readable, type_hint String.Readable, cache_mo
 func (self class) GetRecognizedExtensionsForType(atype String.Readable) Packed.Strings { //gd:ResourceLoader.get_recognized_extensions_for_type
 	once.Do(singleton)
 	r_args := struct{ atype gdunsafe.String }{pointers.Get(gd.InternalString(atype))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_recognized_extensions_for_type), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_recognized_extensions_for_type), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(atype)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -466,7 +466,7 @@ func (self class) SetAbortOnMissingResources(abort bool) { //gd:ResourceLoader.s
 func (self class) GetDependencies(path String.Readable) Packed.Strings { //gd:ResourceLoader.get_dependencies
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_dependencies), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_dependencies), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -510,7 +510,7 @@ func (self class) GetResourceUid(path String.Readable) int64 { //gd:ResourceLoad
 func (self class) ListDirectory(directory_path String.Readable) Packed.Strings { //gd:ResourceLoader.list_directory
 	once.Do(singleton)
 	r_args := struct{ directory_path gdunsafe.String }{pointers.Get(gd.InternalString(directory_path))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.list_directory), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.list_directory), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(directory_path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

@@ -770,7 +770,7 @@ func (self class) FindVariation(variation_coordinates Dictionary.Any, face_index
 		spacing_glyph         int64
 		baseline_offset       float64
 		palette_index         int64
-		custom_colors         gdextension.PackedArray[Color.RGBA]
+		custom_colors         gdunsafe.PackedArray[Color.RGBA]
 	}{pointers.Get(gd.InternalDictionary(variation_coordinates)), face_index, strength, transform, spacing_top, spacing_bottom, spacing_space, spacing_glyph, baseline_offset, palette_index, pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](custom_colors))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.find_variation), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeDictionary<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeTransform2D<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeInt<<40)|(gdextension.SizePackedArray<<44)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -879,7 +879,7 @@ func (self class) GetPaletteName(index int64) String.Readable { //gd:Font.get_pa
 }
 func (self class) GetPaletteColors(index int64) Packed.Array[Color.RGBA] { //gd:Font.get_palette_colors
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_palette_colors), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Color.RGBA]](gdcast.Method(methods.get_palette_colors), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret

@@ -356,61 +356,61 @@ func CutVariant(v any, cut bool) Variant {
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypeArray, unsafe.Pointer(&arg))
 		case PackedByteArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedByteArray, unsafe.Pointer(&arg))
 		case PackedInt32Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedInt32Array, unsafe.Pointer(&arg))
 		case PackedInt64Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedInt64Array, unsafe.Pointer(&arg))
 		case PackedFloat32Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedFloat32Array, unsafe.Pointer(&arg))
 		case PackedFloat64Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedFloat64Array, unsafe.Pointer(&arg))
 		case PackedStringArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedStringArray, unsafe.Pointer(&arg))
 		case PackedVector2Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedVector2Array, unsafe.Pointer(&arg))
 		case PackedVector3Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedVector3Array, unsafe.Pointer(&arg))
 		case PackedVector4Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypePackedVector4Array, unsafe.Pointer(&arg))
 		case PackedColorArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)

@@ -265,7 +265,7 @@ func (self class) IsExtensionLoaded(path String.Readable) bool { //gd:GDExtensio
 func (self class) GetLoadedExtensions() Packed.Strings { //gd:GDExtensionManager.get_loaded_extensions
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_loaded_extensions), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_loaded_extensions), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }

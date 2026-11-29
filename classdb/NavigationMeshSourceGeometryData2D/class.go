@@ -340,7 +340,7 @@ func (self class) AppendObstructionOutlines(obstruction_outlines Array.Contains[
 }
 func (self class) AddTraversableOutline(shape_outline Packed.Array[Vector2.XY]) { //gd:NavigationMeshSourceGeometryData2D.add_traversable_outline
 	r_args := struct {
-		shape_outline gdextension.PackedArray[Vector2.XY]
+		shape_outline gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_traversable_outline), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -348,7 +348,7 @@ func (self class) AddTraversableOutline(shape_outline Packed.Array[Vector2.XY]) 
 }
 func (self class) AddObstructionOutline(shape_outline Packed.Array[Vector2.XY]) { //gd:NavigationMeshSourceGeometryData2D.add_obstruction_outline
 	r_args := struct {
-		shape_outline gdextension.PackedArray[Vector2.XY]
+		shape_outline gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_obstruction_outline), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -362,7 +362,7 @@ func (self class) Merge(other_geometry [1]gdclass.NavigationMeshSourceGeometryDa
 }
 func (self class) AddProjectedObstruction(vertices Packed.Array[Vector2.XY], carve bool) { //gd:NavigationMeshSourceGeometryData2D.add_projected_obstruction
 	r_args := struct {
-		vertices gdextension.PackedArray[Vector2.XY]
+		vertices gdunsafe.PackedArray[Vector2.XY]
 		carve    bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices)), carve}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_projected_obstruction), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))

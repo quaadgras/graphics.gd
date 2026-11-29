@@ -987,7 +987,7 @@ func (self class) GetDriverName() String.Readable { //gd:AudioServer.get_driver_
 func (self class) GetOutputDeviceList() Packed.Strings { //gd:AudioServer.get_output_device_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_output_device_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_output_device_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
@@ -1028,7 +1028,7 @@ func (self class) GetOutputLatency() float64 { //gd:AudioServer.get_output_laten
 func (self class) GetInputDeviceList() Packed.Strings { //gd:AudioServer.get_input_device_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_input_device_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_input_device_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
@@ -1069,7 +1069,7 @@ func (self class) GetInputBufferLengthFrames() int64 { //gd:AudioServer.get_inpu
 func (self class) GetInputFrames(frames int64) Packed.Array[Vector2.XY] { //gd:AudioServer.get_input_frames
 	once.Do(singleton)
 	r_args := struct{ frames int64 }{frames}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_input_frames), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_input_frames), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }

@@ -581,7 +581,7 @@ func (self class) SaveZipPatch(preset [1]gdclass.EditorExportPreset, debug bool,
 }
 func (self class) GenExportFlags(flags DebugFlags) Packed.Strings { //gd:EditorExportPlatform.gen_export_flags
 	r_args := struct{ flags DebugFlags }{flags}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.gen_export_flags), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.gen_export_flags), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -649,7 +649,7 @@ func (self class) ExportPackPatch(preset [1]gdclass.EditorExportPreset, debug bo
 		preset  gdextension.Object
 		debug   bool
 		path    gdunsafe.String
-		patches gdextension.PackedArray[gdextension.String]
+		patches gdunsafe.PackedArray[gdunsafe.String]
 		flags   DebugFlags
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPreset(preset[0])[0])), debug, pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(patches)), flags}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.export_pack_patch), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeString<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
@@ -665,7 +665,7 @@ func (self class) ExportZipPatch(preset [1]gdclass.EditorExportPreset, debug boo
 		preset  gdextension.Object
 		debug   bool
 		path    gdunsafe.String
-		patches gdextension.PackedArray[gdextension.String]
+		patches gdunsafe.PackedArray[gdunsafe.String]
 		flags   DebugFlags
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPreset(preset[0])[0])), debug, pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(patches)), flags}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.export_zip_patch), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeString<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
@@ -731,7 +731,7 @@ func (self class) SshRunOnRemote(host String.Readable, port String.Readable, ssh
 	r_args := struct {
 		host     gdunsafe.String
 		port     gdunsafe.String
-		ssh_arg  gdextension.PackedArray[gdextension.String]
+		ssh_arg  gdunsafe.PackedArray[gdunsafe.String]
 		cmd_args gdunsafe.String
 		output   gdunsafe.Array
 		port_fwd int64
@@ -750,7 +750,7 @@ func (self class) SshRunOnRemoteNoWait(host String.Readable, port String.Readabl
 	r_args := struct {
 		host     gdunsafe.String
 		port     gdunsafe.String
-		ssh_args gdextension.PackedArray[gdextension.String]
+		ssh_args gdunsafe.PackedArray[gdunsafe.String]
 		cmd_args gdunsafe.String
 		port_fwd int64
 	}{pointers.Get(gd.InternalString(host)), pointers.Get(gd.InternalString(port)), pointers.Get(gd.InternalPackedStrings(ssh_args)), pointers.Get(gd.InternalString(cmd_args)), port_fwd}
@@ -767,7 +767,7 @@ func (self class) SshPushToRemote(host String.Readable, port String.Readable, sc
 	r_args := struct {
 		host     gdunsafe.String
 		port     gdunsafe.String
-		scp_args gdextension.PackedArray[gdextension.String]
+		scp_args gdunsafe.PackedArray[gdunsafe.String]
 		src_file gdunsafe.String
 		dst_file gdunsafe.String
 	}{pointers.Get(gd.InternalString(host)), pointers.Get(gd.InternalString(port)), pointers.Get(gd.InternalPackedStrings(scp_args)), pointers.Get(gd.InternalString(src_file)), pointers.Get(gd.InternalString(dst_file))}
@@ -794,7 +794,7 @@ func (self class) GetInternalExportFiles(preset [1]gdclass.EditorExportPreset, d
 }
 func (self class) GetForcedExportFiles(preset [1]gdclass.EditorExportPreset) Packed.Strings { //gd:EditorExportPlatform.get_forced_export_files
 	r_args := struct{ preset gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorExportPreset(preset[0])[0]))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_forced_export_files), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_forced_export_files), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(preset[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

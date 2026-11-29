@@ -425,7 +425,7 @@ func (Instance) _import_preflight(impl func(ptr gdclass.Receiver, state GLTFStat
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(extensions))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, extensions.Strings())
@@ -502,7 +502,7 @@ func (Instance) _parse_image_data(impl func(ptr gdclass.Receiver, state GLTFStat
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))}
+		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](image_data.Array)))
 		var mime_type = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(mime_type))
@@ -584,7 +584,7 @@ func (Instance) _import_object_model_property(impl func(ptr gdclass.Receiver, st
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(split_json_pointer))
 		var partial_paths = Array.Through(gd.WrapArray[Path.ToNode](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(partial_paths))
@@ -1124,7 +1124,7 @@ func (class) _import_preflight(impl func(ptr gdclass.Receiver, state [1]gdclass.
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var extensions = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(extensions))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, extensions)
@@ -1173,7 +1173,7 @@ func (class) _parse_image_data(impl func(ptr gdclass.Receiver, state [1]gdclass.
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))}
+		var image_data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](image_data.Array)))
 		var mime_type = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(mime_type))
@@ -1227,7 +1227,7 @@ func (class) _import_object_model_property(impl func(ptr gdclass.Receiver, state
 		var state = [1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetGLTFState(state[0])[0])
-		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var split_json_pointer = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(split_json_pointer))
 		var partial_paths = Array.Through(gd.WrapArray[Path.ToNode](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(partial_paths))

@@ -27,7 +27,7 @@ func (a Array) Index(index int64) Variant {
 
 func (a Array) SetIndex(index int64, value Variant) {
 	// the array takes a copy of the value.
-	pointers.Get(a).SetIndex(int(index), gdunsafe.Variant(pointers.Get(value)))
+	pointers.Get(a).SetIndex(int(index), pointers.Get(value))
 }
 
 func (a Array) Free() {

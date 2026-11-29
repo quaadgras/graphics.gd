@@ -406,14 +406,14 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) GetClassList() Packed.Strings { //gd:ClassDB.get_class_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_class_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_class_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetInheritersFromClass(class_ String.Name) Packed.Strings { //gd:ClassDB.get_inheriters_from_class
 	once.Do(singleton)
 	r_args := struct{ class_ gdunsafe.StringName }{pointers.Get(gd.InternalStringName(class_))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_inheriters_from_class), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_inheriters_from_class), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -647,7 +647,7 @@ func (self class) ClassGetIntegerConstantList(class_ String.Name, no_inheritance
 		class_         gdunsafe.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_integer_constant_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.class_get_integer_constant_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -695,7 +695,7 @@ func (self class) ClassGetEnumList(class_ String.Name, no_inheritance bool) Pack
 		class_         gdunsafe.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_enum_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.class_get_enum_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -707,7 +707,7 @@ func (self class) ClassGetEnumConstants(class_ String.Name, enum String.Name, no
 		enum           gdunsafe.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(enum)), no_inheritance}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_enum_constants), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.class_get_enum_constants), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(enum)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))

@@ -875,7 +875,7 @@ func (self class) SetCollisionPolygonPoints(layer_id int64, polygon_index int64,
 	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-		polygon       gdextension.PackedArray[Vector2.XY]
+		polygon       gdunsafe.PackedArray[Vector2.XY]
 	}{layer_id, polygon_index, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_collision_polygon_points), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -886,7 +886,7 @@ func (self class) GetCollisionPolygonPoints(layer_id int64, polygon_index int64)
 		layer_id      int64
 		polygon_index int64
 	}{layer_id, polygon_index}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_collision_polygon_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_collision_polygon_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret

@@ -14,13 +14,13 @@ import (
 func (d Dictionary) Index(key Variant) Variant {
 	// the value comes back as a copy, which the result owns (Nil if the key
 	// is missing).
-	value, _ := pointers.Get(d).Lookup(gdunsafe.Variant(pointers.Get(key)))
+	value, _ := pointers.Get(d).Lookup(pointers.Get(key))
 	return pointers.New[Variant]([3]uint64(value))
 }
 
 func (d Dictionary) SetIndex(key Variant, value Variant) {
 	// the dictionary takes a copy of the value.
-	pointers.Get(d).Insert(gdunsafe.Variant(pointers.Get(key)), gdunsafe.Variant(pointers.Get(value)))
+	pointers.Get(d).Insert(pointers.Get(key), pointers.Get(value))
 }
 
 func (d Dictionary) Free() {

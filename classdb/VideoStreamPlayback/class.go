@@ -556,7 +556,7 @@ func (class) _get_mix_rate(impl func(ptr gdclass.Receiver) int64) (cb gd.Extensi
 func (self class) MixAudio(num_frames int64, buffer Packed.Array[float32], offset int64) int64 { //gd:VideoStreamPlayback.mix_audio
 	r_args := struct {
 		num_frames int64
-		buffer     gdextension.PackedArray[float32]
+		buffer     gdunsafe.PackedArray[float32]
 		offset     int64
 	}{num_frames, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), offset}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.mix_audio), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))

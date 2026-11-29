@@ -2372,7 +2372,7 @@ func (self class) TtsGetVoices() Array.Contains[Dictionary.Any] { //gd:DisplaySe
 func (self class) TtsGetVoicesForLanguage(language String.Readable) Packed.Strings { //gd:DisplayServer.tts_get_voices_for_language
 	once.Do(singleton)
 	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.tts_get_voices_for_language), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.tts_get_voices_for_language), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -2677,7 +2677,7 @@ func (self class) ScreenIsKeptOn() bool { //gd:DisplayServer.screen_is_kept_on
 func (self class) GetWindowList() Packed.Array[int32] { //gd:DisplayServer.get_window_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_window_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_window_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
@@ -2743,7 +2743,7 @@ func (self class) WindowGetTitleSize(title String.Readable, window_id int64) Vec
 func (self class) WindowSetMousePassthrough(region Packed.Array[Vector2.XY], window_id int64) { //gd:DisplayServer.window_set_mouse_passthrough
 	once.Do(singleton)
 	r_args := struct {
-		region    gdextension.PackedArray[Vector2.XY]
+		region    gdunsafe.PackedArray[Vector2.XY]
 		window_id int64
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](region)), window_id}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.window_set_mouse_passthrough), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -3273,7 +3273,7 @@ func (self class) DialogShow(title String.Readable, description String.Readable,
 	r_args := struct {
 		title       gdunsafe.String
 		description gdunsafe.String
-		buttons     gdextension.PackedArray[gdextension.String]
+		buttons     gdunsafe.PackedArray[gdunsafe.String]
 		callback    gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalPackedStrings(buttons)), pointers.Get(gd.InternalCallable(callback))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.dialog_show), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args))
@@ -3308,7 +3308,7 @@ func (self class) FileDialogShow(title String.Readable, current_directory String
 		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
-		filters           gdextension.PackedArray[gdextension.String]
+		filters           gdunsafe.PackedArray[gdunsafe.String]
 		callback          gdunsafe.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
@@ -3330,7 +3330,7 @@ func (self class) FileDialogWithOptionsShow(title String.Readable, current_direc
 		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
-		filters           gdextension.PackedArray[gdextension.String]
+		filters           gdunsafe.PackedArray[gdunsafe.String]
 		options           gdunsafe.Array
 		callback          gdunsafe.Callable
 		parent_window_id  int64

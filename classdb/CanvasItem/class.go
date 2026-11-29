@@ -1892,7 +1892,7 @@ func (self class) DrawDashedLine(from Vector2.XY, to Vector2.XY, color Color.RGB
 }
 func (self class) DrawPolyline(points Packed.Array[Vector2.XY], color Color.RGBA, width float64, antialiased bool) { //gd:CanvasItem.draw_polyline
 	r_args := struct {
-		points      gdextension.PackedArray[Vector2.XY]
+		points      gdunsafe.PackedArray[Vector2.XY]
 		color       Color.RGBA
 		width       float64
 		antialiased bool
@@ -1903,8 +1903,8 @@ func (self class) DrawPolyline(points Packed.Array[Vector2.XY], color Color.RGBA
 }
 func (self class) DrawPolylineColors(points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], width float64, antialiased bool) { //gd:CanvasItem.draw_polyline_colors
 	r_args := struct {
-		points      gdextension.PackedArray[Vector2.XY]
-		colors      gdextension.PackedArray[Color.RGBA]
+		points      gdunsafe.PackedArray[Vector2.XY]
+		colors      gdunsafe.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
@@ -1944,7 +1944,7 @@ func (self class) DrawArc(center Vector2.XY, radius float64, start_angle float64
 }
 func (self class) DrawMultiline(points Packed.Array[Vector2.XY], color Color.RGBA, width float64, antialiased bool) { //gd:CanvasItem.draw_multiline
 	r_args := struct {
-		points      gdextension.PackedArray[Vector2.XY]
+		points      gdunsafe.PackedArray[Vector2.XY]
 		color       Color.RGBA
 		width       float64
 		antialiased bool
@@ -1955,8 +1955,8 @@ func (self class) DrawMultiline(points Packed.Array[Vector2.XY], color Color.RGB
 }
 func (self class) DrawMultilineColors(points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], width float64, antialiased bool) { //gd:CanvasItem.draw_multiline_colors
 	r_args := struct {
-		points      gdextension.PackedArray[Vector2.XY]
-		colors      gdextension.PackedArray[Color.RGBA]
+		points      gdunsafe.PackedArray[Vector2.XY]
+		colors      gdunsafe.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
@@ -2072,9 +2072,9 @@ func (self class) DrawStyleBox(style_box [1]gdclass.StyleBox, rect Rect2.Positio
 }
 func (self class) DrawPrimitive(points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uvs Packed.Array[Vector2.XY], texture [1]gdclass.Texture2D) { //gd:CanvasItem.draw_primitive
 	r_args := struct {
-		points  gdextension.PackedArray[Vector2.XY]
-		colors  gdextension.PackedArray[Color.RGBA]
-		uvs     gdextension.PackedArray[Vector2.XY]
+		points  gdunsafe.PackedArray[Vector2.XY]
+		colors  gdunsafe.PackedArray[Color.RGBA]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
 		texture gdextension.Object
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_primitive), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeObject<<16)), unsafe.Pointer(&r_args))
@@ -2086,9 +2086,9 @@ func (self class) DrawPrimitive(points Packed.Array[Vector2.XY], colors Packed.A
 }
 func (self class) DrawPolygon(points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uvs Packed.Array[Vector2.XY], texture [1]gdclass.Texture2D) { //gd:CanvasItem.draw_polygon
 	r_args := struct {
-		points  gdextension.PackedArray[Vector2.XY]
-		colors  gdextension.PackedArray[Color.RGBA]
-		uvs     gdextension.PackedArray[Vector2.XY]
+		points  gdunsafe.PackedArray[Vector2.XY]
+		colors  gdunsafe.PackedArray[Color.RGBA]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
 		texture gdextension.Object
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_polygon), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeObject<<16)), unsafe.Pointer(&r_args))
@@ -2100,9 +2100,9 @@ func (self class) DrawPolygon(points Packed.Array[Vector2.XY], colors Packed.Arr
 }
 func (self class) DrawColoredPolygon(points Packed.Array[Vector2.XY], color Color.RGBA, uvs Packed.Array[Vector2.XY], texture [1]gdclass.Texture2D) { //gd:CanvasItem.draw_colored_polygon
 	r_args := struct {
-		points  gdextension.PackedArray[Vector2.XY]
+		points  gdunsafe.PackedArray[Vector2.XY]
 		color   Color.RGBA
-		uvs     gdextension.PackedArray[Vector2.XY]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
 		texture gdextension.Object
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), color, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_colored_polygon), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizeColor<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeObject<<16)), unsafe.Pointer(&r_args))

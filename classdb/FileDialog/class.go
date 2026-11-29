@@ -863,7 +863,7 @@ func (self class) AddFilter(filter String.Readable, description String.Readable,
 }
 func (self class) SetFilters(filters Packed.Strings) { //gd:FileDialog.set_filters
 	r_args := struct {
-		filters gdextension.PackedArray[gdextension.String]
+		filters gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(filters))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_filters), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -871,7 +871,7 @@ func (self class) SetFilters(filters Packed.Strings) { //gd:FileDialog.set_filte
 }
 func (self class) GetFilters() Packed.Strings { //gd:FileDialog.get_filters
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_filters), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_filters), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -903,7 +903,7 @@ func (self class) GetOptionName(option int64) String.Readable { //gd:FileDialog.
 }
 func (self class) GetOptionValues(option int64) Packed.Strings { //gd:FileDialog.get_option_values
 	r_args := struct{ option int64 }{option}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_option_values), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_option_values), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -927,7 +927,7 @@ func (self class) SetOptionName(option int64, name String.Readable) { //gd:FileD
 func (self class) SetOptionValues(option int64, values Packed.Strings) { //gd:FileDialog.set_option_values
 	r_args := struct {
 		option int64
-		values gdextension.PackedArray[gdextension.String]
+		values gdunsafe.PackedArray[gdunsafe.String]
 	}{option, pointers.Get(gd.InternalPackedStrings(values))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_option_values), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -956,7 +956,7 @@ func (self class) GetOptionCount() int64 { //gd:FileDialog.get_option_count
 func (self class) AddOption(name String.Readable, values Packed.Strings, default_value_index int64) { //gd:FileDialog.add_option
 	r_args := struct {
 		name                gdunsafe.String
-		values              gdextension.PackedArray[gdextension.String]
+		values              gdunsafe.PackedArray[gdunsafe.String]
 		default_value_index int64
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalPackedStrings(values)), default_value_index}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_option), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -1131,27 +1131,27 @@ func (self class) DeselectAll() { //gd:FileDialog.deselect_all
 }
 func (self class) SetFavoriteList(favorites Packed.Strings) { //gd:FileDialog.set_favorite_list
 	r_args := struct {
-		favorites gdextension.PackedArray[gdextension.String]
+		favorites gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(favorites))}
 	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.set_favorite_list), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(favorites)
 }
 func (self class) GetFavoriteList() Packed.Strings { //gd:FileDialog.get_favorite_list
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_favorite_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_favorite_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetRecentList(recents Packed.Strings) { //gd:FileDialog.set_recent_list
 	r_args := struct {
-		recents gdextension.PackedArray[gdextension.String]
+		recents gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(recents))}
 	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.set_recent_list), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(recents)
 }
 func (self class) GetRecentList() Packed.Strings { //gd:FileDialog.get_recent_list
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_recent_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_recent_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }

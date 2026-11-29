@@ -485,14 +485,14 @@ func (self class) SetPaletteIndex(palette_index int64) { //gd:FontVariation.set_
 }
 func (self class) GetPaletteCustomColors() Packed.Array[Color.RGBA] { //gd:FontVariation.get_palette_custom_colors
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_palette_custom_colors), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Color.RGBA]](gdcast.Method(methods.get_palette_custom_colors), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) SetPaletteCustomColors(colors Packed.Array[Color.RGBA]) { //gd:FontVariation.set_palette_custom_colors
 	r_args := struct {
-		colors gdextension.PackedArray[Color.RGBA]
+		colors gdunsafe.PackedArray[Color.RGBA]
 	}{pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_palette_custom_colors), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

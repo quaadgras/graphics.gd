@@ -710,17 +710,13 @@ func (self class) SetUv2(uv2 Vector2.XY) { //gd:SurfaceTool.set_uv2
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBones(bones Packed.Array[int32]) { //gd:SurfaceTool.set_bones
-	r_args := struct {
-		bones gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bones))}
+	r_args := struct{ bones gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bones))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bones), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)
 }
 func (self class) SetWeights(weights Packed.Array[float32]) { //gd:SurfaceTool.set_weights
-	r_args := struct {
-		weights gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))}
+	r_args := struct{ weights gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_weights), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(weights)
@@ -740,11 +736,11 @@ func (self class) SetSmoothGroup(index int64) { //gd:SurfaceTool.set_smooth_grou
 }
 func (self class) AddTriangleFan(vertices Packed.Array[Vector3.XYZ], uvs Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uv2s Packed.Array[Vector2.XY], normals Packed.Array[Vector3.XYZ], tangents Array.Contains[Plane.NormalD]) { //gd:SurfaceTool.add_triangle_fan
 	r_args := struct {
-		vertices gdextension.PackedArray[Vector3.XYZ]
-		uvs      gdextension.PackedArray[Vector2.XY]
-		colors   gdextension.PackedArray[Color.RGBA]
-		uv2s     gdextension.PackedArray[Vector2.XY]
-		normals  gdextension.PackedArray[Vector3.XYZ]
+		vertices gdunsafe.PackedArray[Vector3.XYZ]
+		uvs      gdunsafe.PackedArray[Vector2.XY]
+		colors   gdunsafe.PackedArray[Color.RGBA]
+		uv2s     gdunsafe.PackedArray[Vector2.XY]
+		normals  gdunsafe.PackedArray[Vector3.XYZ]
 		tangents gdunsafe.Array
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uv2s)), pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](normals)), pointers.Get(gd.InternalArray(tangents))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_triangle_fan), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizeArray<<24)), unsafe.Pointer(&r_args))

@@ -480,7 +480,7 @@ func (self class) GetSettingWithOverrideAndCustomFeatures(name String.Name, feat
 	once.Do(singleton)
 	r_args := struct {
 		name     gdunsafe.StringName
-		features gdextension.PackedArray[gdextension.String]
+		features gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalPackedStrings(features))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_setting_with_override_and_custom_features), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -600,7 +600,7 @@ func (self class) SaveCustom(file String.Readable) Error.Code { //gd:ProjectSett
 func (self class) GetChangedSettings() Packed.Strings { //gd:ProjectSettings.get_changed_settings
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_changed_settings), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_changed_settings), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }

@@ -309,7 +309,7 @@ func (self class) CreateProxy(obj [1]gdreference.Object, interfaces Packed.Strin
 	once.Do(singleton)
 	r_args := struct {
 		obj        gdextension.Object
-		interfaces gdextension.PackedArray[gdextension.String]
+		interfaces gdunsafe.PackedArray[gdunsafe.String]
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalPackedStrings(interfaces))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_proxy), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(obj[0].Anchor())

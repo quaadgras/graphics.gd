@@ -264,43 +264,43 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 				val := pointers.Let[gd.Array](ptr)
 				value = val
 			case gdextension.TypePackedByteArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, i-offset)
 				val := pointers.Let[gd.PackedByteArray](ptr)
 				value = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](val)))}
 			case gdextension.TypePackedInt32Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, i-offset)
 				val := pointers.Let[gd.PackedInt32Array](ptr)
 				value = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](val)))
 			case gdextension.TypePackedInt64Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[int64]](p_args, i-offset)
 				val := pointers.Let[gd.PackedInt64Array](ptr)
 				value = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](val)))
 			case gdextension.TypePackedFloat32Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, i-offset)
 				val := pointers.Let[gd.PackedFloat32Array](ptr)
 				value = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](val)))
 			case gdextension.TypePackedFloat64Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, i-offset)
 				val := pointers.Let[gd.PackedFloat64Array](ptr)
 				value = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](val)))
 			case gdextension.TypePackedStringArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, i-offset)
 				val := pointers.Let[gd.PackedStringArray](ptr)
 				value = Packed.Strings(Array.Through(gd.WrapPackedStrings(val)))
 			case gdextension.TypePackedVector2Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector2]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector2Array](ptr)
 				value = Packed.Array[gd.Vector2](Array.Through(gd.WrapPacked[gd.PackedVector2Array, gd.Vector2](val)))
 			case gdextension.TypePackedVector3Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector3]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector3Array](ptr)
 				value = Packed.Array[gd.Vector3](Array.Through(gd.WrapPacked[gd.PackedVector3Array, gd.Vector3](val)))
 			case gdextension.TypePackedColorArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Color]](p_args, i-offset)
 				val := pointers.Let[gd.PackedColorArray](ptr)
 				value = Packed.Array[gd.Color](Array.Through(gd.WrapPacked[gd.PackedColorArray, gd.Color](val)))
 			case gdextension.TypePackedVector4Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector4]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector4Array](ptr)
 				value = Packed.Array[gd.Vector4](Array.Through(gd.WrapPacked[gd.PackedVector4Array, gd.Vector4](val)))
 			case gdextension.TypeNil:
@@ -390,23 +390,23 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			gd.UnsafeReplaceArray(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.PackedByteArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedInt32Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedInt64Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedFloat32Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedFloat64Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedStringArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedVector2Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedVector3Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedColorArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case String.Unicode:
 			in := gd.InternalString(val)
 			raw, ok := pointers.End(in)
@@ -459,9 +459,9 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			in := gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](val.Array))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case RID.Any:
 			gd.UnsafeSet[RID.Any](p_ret, val)
@@ -469,73 +469,73 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			in := gd.InternalPacked[gd.PackedInt32Array, int32](Packed.Array[int32](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[int64]:
 			in := gd.InternalPacked[gd.PackedInt64Array, int64](Packed.Array[int64](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[float32]:
 			in := gd.InternalPacked[gd.PackedFloat32Array, float32](Packed.Array[float32](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[float64]:
 			in := gd.InternalPacked[gd.PackedFloat64Array, float64](Packed.Array[float64](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Strings:
 			in := gd.InternalPackedStrings(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector2]:
 			in := gd.InternalPacked[gd.PackedVector2Array, gd.Vector2](Packed.Array[gd.Vector2](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector3]:
 			in := gd.InternalPacked[gd.PackedVector3Array, gd.Vector3](Packed.Array[gd.Vector3](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Color]:
 			in := gd.InternalPacked[gd.PackedColorArray, gd.Color](Packed.Array[gd.Color](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector4]:
 			in := gd.InternalPacked[gd.PackedVector4Array, gd.Vector4](Packed.Array[gd.Vector4](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		default:
 			if !converted {

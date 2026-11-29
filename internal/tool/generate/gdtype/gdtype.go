@@ -462,13 +462,14 @@ func (name Name) IsPointer() (string, bool) {
 		return "gdunsafe.Callable", true
 	case "Callable.Function":
 		return "gdunsafe.Callable", true
-	case "Packed.Bytes", "Packed.Array[int32]",
-		"Packed.Array[int64]", "Packed.Array[float32]",
-		"Packed.Array[float64]", "Packed.Strings",
-		"Packed.Array[Vector2.XY]", "Packed.Array[Vector3.XYZ]",
-		"Packed.Array[Vector4.XYZW]",
-		"Packed.Array[Color.RGBA]":
-		return "gd.PackedPointers", true
+	case "Packed.Bytes":
+		return "gdunsafe.PackedArray[byte]", true
+	case "Packed.Strings":
+		return "gdunsafe.PackedArray[gdunsafe.String]", true
+	case "Packed.Array[int32]", "Packed.Array[int64]", "Packed.Array[float32]",
+		"Packed.Array[float64]", "Packed.Array[Vector2.XY]", "Packed.Array[Vector3.XYZ]",
+		"Packed.Array[Vector4.XYZW]", "Packed.Array[Color.RGBA]":
+		return "gdunsafe.Packed" + strings.TrimPrefix(t, "Packed."), true
 	case "Variant", "variant.Any":
 		return "gdunsafe.Variant", true
 	case "gdreference.Object":
@@ -517,25 +518,25 @@ func (name Name) CallframeType() string {
 	case "String.Name":
 		return "gdunsafe.StringName"
 	case "Packed.Bytes":
-		return "gdextension.PackedArray[byte]"
+		return "gdunsafe.PackedArray[byte]"
 	case "Packed.Strings":
-		return "gdextension.PackedArray[gdextension.String]"
+		return "gdunsafe.PackedArray[gdunsafe.String]"
 	case "Packed.Array[int32]":
-		return "gdextension.PackedArray[int32]"
+		return "gdunsafe.PackedArray[int32]"
 	case "Packed.Array[int64]":
-		return "gdextension.PackedArray[int64]"
+		return "gdunsafe.PackedArray[int64]"
 	case "Packed.Array[float32]":
-		return "gdextension.PackedArray[float32]"
+		return "gdunsafe.PackedArray[float32]"
 	case "Packed.Array[float64]":
-		return "gdextension.PackedArray[float64]"
+		return "gdunsafe.PackedArray[float64]"
 	case "Packed.Array[Vector2.XY]":
-		return "gdextension.PackedArray[Vector2.XY]"
+		return "gdunsafe.PackedArray[Vector2.XY]"
 	case "Packed.Array[Vector3.XYZ]":
-		return "gdextension.PackedArray[Vector3.XYZ]"
+		return "gdunsafe.PackedArray[Vector3.XYZ]"
 	case "Packed.Array[Vector4.XYZW]":
-		return "gdextension.PackedArray[Vector4.XYZW]"
+		return "gdunsafe.PackedArray[Vector4.XYZW]"
 	case "Packed.Array[Color.RGBA]":
-		return "gdextension.PackedArray[Color.RGBA]"
+		return "gdunsafe.PackedArray[Color.RGBA]"
 	}
 	_, argIsPtr := name.IsPointer()
 	if argIsPtr {

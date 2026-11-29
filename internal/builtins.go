@@ -167,7 +167,7 @@ func (c Callable) GetArgumentCount() int64 {
 func (c Callable) Call(args ...Variant) Variant {
 	var values = make([]gdunsafe.Variant, len(args))
 	for i, arg := range args {
-		values[i] = gdunsafe.Variant(pointers.Get(arg))
+		values[i] = pointers.Get(arg)
 	}
 	if threadcheck.Main() {
 		ring.Main.Flush()
@@ -254,7 +254,7 @@ func (a PackedByteArray) Size() int64 {
 }
 func (a PackedByteArray) Duplicate() PackedByteArray {
 	var ptr = pointers.Get(a)
-	return pointers.New[PackedByteArray](callBuiltinMethod[gdextension.PackedArray[byte]](unsafe.Pointer(&ptr), builtin.PackedByteArray.duplicate, gdextension.SizePackedArray|gdextension.SizePackedArray<<4, nil))
+	return pointers.New[PackedByteArray](callBuiltinMethod[gdunsafe.PackedArray[byte]](unsafe.Pointer(&ptr), builtin.PackedByteArray.duplicate, gdextension.SizePackedArray|gdextension.SizePackedArray<<4, nil))
 }
 func (a PackedColorArray) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
@@ -636,7 +636,7 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdu
 	// as the call returns: it holds a reference to a RefCounted object, which
 	// a frame temporary would keep for a frame or two after the call.
 	vo := NewVariant(o)
-	result, err := gdunsafe.Variant(pointers.Get(vo)).Call(name, converted...)
+	result, err := pointers.Get(vo).Call(name, converted...)
 	vo.Free()
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(method)

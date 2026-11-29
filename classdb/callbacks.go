@@ -169,7 +169,7 @@ func handover(v gd.Variant) gdunsafe.Variant {
 	if raw, ok := pointers.End(v); ok {
 		return gdunsafe.Variant(raw)
 	}
-	return gdunsafe.Variant(pointers.Get(v))
+	return pointers.Get(v)
 }
 
 func (extension) InstanceSet(instance uintptr, field gdunsafe.StringName, value gdunsafe.Variant) bool {

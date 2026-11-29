@@ -1623,7 +1623,7 @@ func (self class) MapGetPath(mapping RID.Any, origin Vector3.XYZ, destination Ve
 		optimize          bool
 		navigation_layers int64
 	}{mapping, origin, destination, optimize, navigation_layers}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.map_get_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.map_get_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
@@ -2545,7 +2545,7 @@ func (self class) ObstacleSetVertices(obstacle RID.Any, vertices Packed.Array[Ve
 	once.Do(singleton)
 	r_args := struct {
 		obstacle RID.Any
-		vertices gdextension.PackedArray[Vector3.XYZ]
+		vertices gdunsafe.PackedArray[Vector3.XYZ]
 	}{obstacle, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.obstacle_set_vertices), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(vertices)
@@ -2553,7 +2553,7 @@ func (self class) ObstacleSetVertices(obstacle RID.Any, vertices Packed.Array[Ve
 func (self class) ObstacleGetVertices(obstacle RID.Any) Packed.Array[Vector3.XYZ] { //gd:NavigationServer3D.obstacle_get_vertices
 	once.Do(singleton)
 	r_args := struct{ obstacle RID.Any }{obstacle}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.obstacle_get_vertices), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.obstacle_get_vertices), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
@@ -2637,10 +2637,10 @@ func (self class) SourceGeometryParserSetCallback(parser RID.Any, callback Calla
 func (self class) SimplifyPath(path Packed.Array[Vector3.XYZ], epsilon float64) Packed.Array[Vector3.XYZ] { //gd:NavigationServer3D.simplify_path
 	once.Do(singleton)
 	r_args := struct {
-		path    gdextension.PackedArray[Vector3.XYZ]
+		path    gdunsafe.PackedArray[Vector3.XYZ]
 		epsilon float64
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](path)), epsilon}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.simplify_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.simplify_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret

@@ -166,7 +166,7 @@ The function must return a []float32 of the node's time info, containing the fol
 */
 func (Instance) _process_animation_node(impl func(ptr gdclass.Receiver, playback_info []float64, test_only bool) []float32) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
+		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat64Array, float64](playback_info))
 		var test_only = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -239,7 +239,7 @@ func New() Instance {
 }
 func (class) _process_animation_node(impl func(ptr gdclass.Receiver, playback_info Packed.Array[float64], test_only bool) Packed.Array[float32]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
+		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat64Array, float64](playback_info))
 		var test_only = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -254,9 +254,7 @@ func (class) _process_animation_node(impl func(ptr gdclass.Receiver, playback_in
 }
 
 func (self class) IsLooping(node_info Packed.Array[float32]) bool { //gd:AnimationNodeExtension.is_looping
-	r_args := struct {
-		node_info gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](node_info))}
+	r_args := struct{ node_info gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](node_info))}
 	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.is_looping), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(node_info)
 	var ret = r_ret
@@ -264,7 +262,7 @@ func (self class) IsLooping(node_info Packed.Array[float32]) bool { //gd:Animati
 }
 func (self class) GetRemainingTime(node_info Packed.Array[float32], break_loop bool) float64 { //gd:AnimationNodeExtension.get_remaining_time
 	r_args := struct {
-		node_info  gdextension.PackedArray[float32]
+		node_info  gdunsafe.PackedArray[float32]
 		break_loop bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](node_info)), break_loop}
 	var r_ret = gdcast.Object(0).CallShaped[float64](gdcast.Method(methods.get_remaining_time), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizePackedArray<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))

@@ -1411,7 +1411,7 @@ func (Instance) _run_scene(impl func(ptr gdclass.Receiver, scene string, args []
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(scene))
-		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene.String(), args.Strings())
@@ -2201,7 +2201,7 @@ func (class) _run_scene(impl func(ptr gdclass.Receiver, scene String.Readable, a
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var scene = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(scene))
-		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var args = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene, args)

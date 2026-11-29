@@ -63,8 +63,9 @@ func UnsafeResult(result string) string {
 		return "gdunsafe.Callable"
 	case "gdextension.Signal", "gdunsafe.Signal":
 		return "gdunsafe.Signal"
-	case "gd.PackedPointers", "PackedPointers":
-		return "gdunsafe.PackedArray[byte]"
+	}
+	if strings.HasPrefix(result, "gdunsafe.PackedArray[") {
+		return result
 	}
 	return "int64"
 }
@@ -448,7 +449,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 			}
 			made = "r_made"
 		}
-	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] {
+	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") {
 		made = fmt.Sprintf("jumponly.Call[%s](gdcast.Object(%s), gdcast.Method(methods.%v), gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
 	} else {
 		made = "gdcast.Object(" + callSelf + ")." + call("CallShaped")

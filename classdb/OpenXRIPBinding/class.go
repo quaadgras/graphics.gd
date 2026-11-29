@@ -305,7 +305,7 @@ func (self class) GetBindingModifiers() Array.Any { //gd:OpenXRIPBinding.get_bin
 }
 func (self class) SetPaths(paths Packed.Strings) { //gd:OpenXRIPBinding.set_paths
 	r_args := struct {
-		paths gdextension.PackedArray[gdextension.String]
+		paths gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(paths))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_paths), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -313,7 +313,7 @@ func (self class) SetPaths(paths Packed.Strings) { //gd:OpenXRIPBinding.set_path
 }
 func (self class) GetPaths() Packed.Strings { //gd:OpenXRIPBinding.get_paths
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_paths), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_paths), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

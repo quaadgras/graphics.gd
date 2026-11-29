@@ -268,7 +268,7 @@ func (VariantProxy) String(raw complex128) string {
 	// Untracked temporary conversion String, freed explicitly — a tracked
 	// temp here races the main-thread Cycle when called off-thread (same
 	// rationale as StringName.String).
-	tmp := pointers.Raw[String](gdunsafe.Variant(pointers.Get(pointers.Load[Variant](raw))).UnsafeString())
+	tmp := pointers.Raw[String](pointers.Get(pointers.Load[Variant](raw)).UnsafeString())
 	out := tmp.String()
 	ptr := pointers.Get(tmp)
 	free(ptr)

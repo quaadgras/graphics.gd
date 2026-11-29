@@ -504,7 +504,7 @@ func (self class) ChannelLimit(limit int64) { //gd:ENetConnection.channel_limit
 func (self class) Broadcast(channel int64, packet Packed.Bytes, flags int64) { //gd:ENetConnection.broadcast
 	r_args := struct {
 		channel int64
-		packet  gdextension.PackedArray[byte]
+		packet  gdunsafe.PackedArray[byte]
 		flags   int64
 	}{channel, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array))), flags}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.broadcast), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -573,7 +573,7 @@ func (self class) SocketSend(destination_address String.Readable, destination_po
 	r_args := struct {
 		destination_address gdunsafe.String
 		destination_port    int64
-		packet              gdextension.PackedArray[byte]
+		packet              gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalString(destination_address)), destination_port, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array)))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.socket_send), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

@@ -480,7 +480,7 @@ If the 'cancel' argument is true, the 'restores' transforms should be directly s
 */
 func (Instance) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids []int32, restores []Transform3D.BasisOrigin, cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
+		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
 		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(restores))
@@ -809,7 +809,7 @@ func (class) _get_subgizmo_transform(impl func(ptr gdclass.Receiver, id int64) T
 }
 func (class) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids Packed.Array[int32], restores Array.Contains[Transform3D.BasisOrigin], cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
+		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
 		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(restores))
@@ -821,7 +821,7 @@ func (class) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids Packed.Array[
 
 func (self class) AddLines(lines Packed.Array[Vector3.XYZ], material [1]gdclass.Material, billboard bool, modulate Color.RGBA) { //gd:EditorNode3DGizmo.add_lines
 	r_args := struct {
-		lines     gdextension.PackedArray[Vector3.XYZ]
+		lines     gdunsafe.PackedArray[Vector3.XYZ]
 		material  gdextension.Object
 		billboard bool
 		modulate  Color.RGBA
@@ -846,7 +846,7 @@ func (self class) AddMesh(mesh [1]gdclass.Mesh, material [1]gdclass.Material, tr
 }
 func (self class) AddCollisionSegments(segments Packed.Array[Vector3.XYZ]) { //gd:EditorNode3DGizmo.add_collision_segments
 	r_args := struct {
-		segments gdextension.PackedArray[Vector3.XYZ]
+		segments gdunsafe.PackedArray[Vector3.XYZ]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](segments))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_collision_segments), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -870,9 +870,9 @@ func (self class) AddUnscaledBillboard(material [1]gdclass.Material, default_sca
 }
 func (self class) AddHandles(handles Packed.Array[Vector3.XYZ], material [1]gdclass.Material, ids Packed.Array[int32], billboard bool, secondary bool) { //gd:EditorNode3DGizmo.add_handles
 	r_args := struct {
-		handles   gdextension.PackedArray[Vector3.XYZ]
+		handles   gdunsafe.PackedArray[Vector3.XYZ]
 		material  gdextension.Object
-		ids       gdextension.PackedArray[int32]
+		ids       gdunsafe.PackedArray[int32]
 		billboard bool
 		secondary bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](handles)), gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0])), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](ids)), billboard, secondary}
@@ -921,7 +921,7 @@ func (self class) IsSubgizmoSelected(id int64) bool { //gd:EditorNode3DGizmo.is_
 }
 func (self class) GetSubgizmoSelection() Packed.Array[int32] { //gd:EditorNode3DGizmo.get_subgizmo_selection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_subgizmo_selection), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_subgizmo_selection), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

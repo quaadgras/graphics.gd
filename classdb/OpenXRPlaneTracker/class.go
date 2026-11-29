@@ -331,8 +331,8 @@ func (self class) GetPlaneLabel() String.Readable { //gd:OpenXRPlaneTracker.get_
 func (self class) SetMeshData(origin Transform3D.BasisOrigin, vertices Packed.Array[Vector2.XY], indices Packed.Array[int32]) { //gd:OpenXRPlaneTracker.set_mesh_data
 	r_args := struct {
 		origin   Transform3D.BasisOrigin
-		vertices gdextension.PackedArray[Vector2.XY]
-		indices  gdextension.PackedArray[int32]
+		vertices gdunsafe.PackedArray[Vector2.XY]
+		indices  gdunsafe.PackedArray[int32]
 	}{gd.Transposed(origin), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mesh_data), gdunsafe.Shape(0|(gdextension.SizeTransform3D<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

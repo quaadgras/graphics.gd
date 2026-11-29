@@ -681,9 +681,7 @@ func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:TextLi
 	return ret
 }
 func (self class) TabAlign(tab_stops Packed.Array[float32]) { //gd:TextLine.tab_align
-	r_args := struct {
-		tab_stops gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))}
+	r_args := struct{ tab_stops gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.tab_align), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tab_stops)

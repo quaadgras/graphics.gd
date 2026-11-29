@@ -64,7 +64,7 @@ func (self class) ApplyNewSignal(obj [1]gdreference.Object, function String.Read
 	r_args := struct {
 		obj      gdextension.Object
 		function gdunsafe.String
-		args     gdextension.PackedArray[gdextension.String]
+		args     gdunsafe.PackedArray[gdunsafe.String]
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalString(function)), pointers.Get(gd.InternalPackedStrings(args))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.apply_new_signal), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

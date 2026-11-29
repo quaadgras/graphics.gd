@@ -21,7 +21,7 @@ func loadVariant(v *gdunsafe.Variant, vtype gdextension.VariantType, ptr unsafe.
 
 // variantValue returns the value of the type that v holds.
 func variantValue[T any](vtype gdextension.VariantType, v gdunsafe.Variant) (value T) {
-	gdunsafe.Variant(v).ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), unsafe.Pointer(&value))
+	v.ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), unsafe.Pointer(&value))
 	return value
 }
 
@@ -32,19 +32,9 @@ func makeValue[T any](constructor gdextension.FunctionID, size gdextension.Shape
 	return value
 }
 
-// freeValue releases the value at val, of the variant type. On a goroutine
-// of the program's own (typically a garbage-collector cleanup), it is
-// released behind the calls that are buffered, which may still refer to it.
-func freeValue[T gdextension.AnyVariant](vtype gdextension.VariantType, val *T) {
-	if !threadcheck.Main() && !threadcheck.Engine() {
-		v := *val
-		ring.Threads.Defer(func() { freeAs(vtype, unsafe.Pointer(&v)) })
-		return
-	}
-	freeAs(vtype, unsafe.Pointer(val))
-}
-
-// free releases value, as freeValue does for a value whose type it knows.
+// free releases value. On a goroutine of the program's own (typically a
+// garbage-collector cleanup), it is released behind the calls that are
+// buffered, which may still refer to it.
 func free[T gdunsafe.Freeable](value T) {
 	if !threadcheck.Main() && !threadcheck.Engine() {
 		ring.Threads.Defer(func() { gdunsafe.Free(value) })
@@ -53,46 +43,8 @@ func free[T gdunsafe.Freeable](value T) {
 	gdunsafe.Free(value)
 }
 
-// freeAs releases the value at p, of the variant type, as gdunsafe's own
-// type for it.
-func freeAs(vtype gdextension.VariantType, p unsafe.Pointer) {
-	packed := func() gdextension.PackedArray[byte] { return *(*gdextension.PackedArray[byte])(p) }
-	switch vtype {
-	case gdextension.TypeString:
-		gdunsafe.Free(*(*gdunsafe.String)(p))
-	case gdextension.TypeStringName:
-		gdunsafe.Free(*(*gdunsafe.StringName)(p))
-	case gdextension.TypeNodePath:
-		gdunsafe.Free(gdcast.To[gdunsafe.NodePath](*(*gdunsafe.NodePath)(p)))
-	case gdextension.TypeArray:
-		gdunsafe.Free(*(*gdunsafe.Array)(p))
-	case gdextension.TypeDictionary:
-		gdunsafe.Free(*(*gdunsafe.Dictionary)(p))
-	case gdextension.TypeCallable:
-		gdunsafe.Free(*(*gdunsafe.Callable)(p))
-	case gdextension.TypeSignal:
-		gdunsafe.Free(gdcast.To[gdunsafe.Signal](*(*gdunsafe.Signal)(p)))
-	case gdextension.TypePackedByteArray:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[byte]](packed()))
-	case gdextension.TypePackedInt32Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[int32]](packed()))
-	case gdextension.TypePackedInt64Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[int64]](packed()))
-	case gdextension.TypePackedFloat32Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[float32]](packed()))
-	case gdextension.TypePackedFloat64Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[float64]](packed()))
-	case gdextension.TypePackedStringArray:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[gdunsafe.String]](packed()))
-	case gdextension.TypePackedVector2Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector2]](packed()))
-	case gdextension.TypePackedVector3Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector3]](packed()))
-	case gdextension.TypePackedColorArray:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Color]](packed()))
-	case gdextension.TypePackedVector4Array:
-		gdunsafe.Free(gdcast.To[gdunsafe.PackedArray[Vector4]](packed()))
-	default:
-		panic("gd: a value of type " + vtype.String() + " has nothing to free")
-	}
+// isZero reports whether v is the zero value of its type.
+func isZero[T comparable](v T) bool {
+	var zero T
+	return v == zero
 }

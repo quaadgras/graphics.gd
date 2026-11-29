@@ -6391,7 +6391,7 @@ func (self class) MeshSurfaceUpdateVertexRegion(mesh RID.Any, surface int64, off
 		mesh    RID.Any
 		surface int64
 		offset  int64
-		data    gdextension.PackedArray[byte]
+		data    gdunsafe.PackedArray[byte]
 	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_vertex_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -6402,7 +6402,7 @@ func (self class) MeshSurfaceUpdateAttributeRegion(mesh RID.Any, surface int64, 
 		mesh    RID.Any
 		surface int64
 		offset  int64
-		data    gdextension.PackedArray[byte]
+		data    gdunsafe.PackedArray[byte]
 	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_attribute_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -6413,7 +6413,7 @@ func (self class) MeshSurfaceUpdateSkinRegion(mesh RID.Any, surface int64, offse
 		mesh    RID.Any
 		surface int64
 		offset  int64
-		data    gdextension.PackedArray[byte]
+		data    gdunsafe.PackedArray[byte]
 	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_skin_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -6424,7 +6424,7 @@ func (self class) MeshSurfaceUpdateIndexRegion(mesh RID.Any, surface int64, offs
 		mesh    RID.Any
 		surface int64
 		offset  int64
-		data    gdextension.PackedArray[byte]
+		data    gdunsafe.PackedArray[byte]
 	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_index_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -6595,7 +6595,7 @@ func (self class) MultimeshSetBuffer(multimesh RID.Any, buffer Packed.Array[floa
 	once.Do(singleton)
 	r_args := struct {
 		multimesh RID.Any
-		buffer    gdextension.PackedArray[float32]
+		buffer    gdunsafe.PackedArray[float32]
 	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_buffer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
@@ -6617,7 +6617,7 @@ func (self class) MultimeshGetBufferRdRid(multimesh RID.Any) RID.Any { //gd:Rend
 func (self class) MultimeshGetBuffer(multimesh RID.Any) Packed.Array[float32] { //gd:RenderingServer.multimesh_get_buffer
 	once.Do(singleton)
 	r_args := struct{ multimesh RID.Any }{multimesh}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.multimesh_get_buffer), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[float32]](gdcast.Method(methods.multimesh_get_buffer), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
@@ -6625,8 +6625,8 @@ func (self class) MultimeshSetBufferInterpolated(multimesh RID.Any, buffer Packe
 	once.Do(singleton)
 	r_args := struct {
 		multimesh       RID.Any
-		buffer          gdextension.PackedArray[float32]
-		buffer_previous gdextension.PackedArray[float32]
+		buffer          gdunsafe.PackedArray[float32]
+		buffer_previous gdunsafe.PackedArray[float32]
 	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_previous))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_buffer_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
@@ -7160,10 +7160,10 @@ func (self class) VoxelGiAllocateData(voxel_gi RID.Any, to_cell_xform Transform3
 		to_cell_xform  Transform3D.BasisOrigin
 		aabb           AABB.PositionSize
 		octree_size    Vector3i.XYZ
-		octree_cells   gdextension.PackedArray[byte]
-		data_cells     gdextension.PackedArray[byte]
-		distance_field gdextension.PackedArray[byte]
-		level_counts   gdextension.PackedArray[int32]
+		octree_cells   gdunsafe.PackedArray[byte]
+		data_cells     gdunsafe.PackedArray[byte]
+		distance_field gdunsafe.PackedArray[byte]
+		level_counts   gdunsafe.PackedArray[int32]
 	}{voxel_gi, gd.Transposed(to_cell_xform), aabb, octree_size, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](octree_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](distance_field.Array))), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](level_counts))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_allocate_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeAABB<<12)|(gdextension.SizeVector3i<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizePackedArray<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(octree_cells)
@@ -7181,28 +7181,28 @@ func (self class) VoxelGiGetOctreeSize(voxel_gi RID.Any) Vector3i.XYZ { //gd:Ren
 func (self class) VoxelGiGetOctreeCells(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_octree_cells
 	once.Do(singleton)
 	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_octree_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_octree_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetDataCells(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_data_cells
 	once.Do(singleton)
 	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_data_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_data_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetDistanceField(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_distance_field
 	once.Do(singleton)
 	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_distance_field), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_distance_field), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetLevelCounts(voxel_gi RID.Any) Packed.Array[int32] { //gd:RenderingServer.voxel_gi_get_level_counts
 	once.Do(singleton)
 	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_level_counts), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int32]](gdcast.Method(methods.voxel_gi_get_level_counts), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
@@ -7318,10 +7318,10 @@ func (self class) LightmapSetProbeCaptureData(lightmap RID.Any, points Packed.Ar
 	once.Do(singleton)
 	r_args := struct {
 		lightmap   RID.Any
-		points     gdextension.PackedArray[Vector3.XYZ]
-		point_sh   gdextension.PackedArray[Color.RGBA]
-		tetrahedra gdextension.PackedArray[int32]
-		bsp_tree   gdextension.PackedArray[int32]
+		points     gdunsafe.PackedArray[Vector3.XYZ]
+		point_sh   gdunsafe.PackedArray[Color.RGBA]
+		tetrahedra gdunsafe.PackedArray[int32]
+		bsp_tree   gdunsafe.PackedArray[int32]
 	}{lightmap, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](point_sh)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](tetrahedra)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bsp_tree))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_probe_capture_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
@@ -7332,28 +7332,28 @@ func (self class) LightmapSetProbeCaptureData(lightmap RID.Any, points Packed.Ar
 func (self class) LightmapGetProbeCapturePoints(lightmap RID.Any) Packed.Array[Vector3.XYZ] { //gd:RenderingServer.lightmap_get_probe_capture_points
 	once.Do(singleton)
 	r_args := struct{ lightmap RID.Any }{lightmap}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.lightmap_get_probe_capture_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureSh(lightmap RID.Any) Packed.Array[Color.RGBA] { //gd:RenderingServer.lightmap_get_probe_capture_sh
 	once.Do(singleton)
 	r_args := struct{ lightmap RID.Any }{lightmap}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_sh), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[Color.RGBA]](gdcast.Method(methods.lightmap_get_probe_capture_sh), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureTetrahedra(lightmap RID.Any) Packed.Array[int32] { //gd:RenderingServer.lightmap_get_probe_capture_tetrahedra
 	once.Do(singleton)
 	r_args := struct{ lightmap RID.Any }{lightmap}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_tetrahedra), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int32]](gdcast.Method(methods.lightmap_get_probe_capture_tetrahedra), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureBspTree(lightmap RID.Any) Packed.Array[int32] { //gd:RenderingServer.lightmap_get_probe_capture_bsp_tree
 	once.Do(singleton)
 	r_args := struct{ lightmap RID.Any }{lightmap}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_bsp_tree), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int32]](gdcast.Method(methods.lightmap_get_probe_capture_bsp_tree), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
@@ -7824,8 +7824,8 @@ func (self class) OccluderSetMesh(occluder RID.Any, vertices Packed.Array[Vector
 	once.Do(singleton)
 	r_args := struct {
 		occluder RID.Any
-		vertices gdextension.PackedArray[Vector3.XYZ]
-		indices  gdextension.PackedArray[int32]
+		vertices gdunsafe.PackedArray[Vector3.XYZ]
+		indices  gdunsafe.PackedArray[int32]
 	}{occluder, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.occluder_set_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(vertices)
@@ -8525,7 +8525,7 @@ func (self class) EnvironmentSetGlow(env RID.Any, enable bool, levels Packed.Arr
 	r_args := struct {
 		env                 RID.Any
 		enable              bool
-		levels              gdextension.PackedArray[float32]
+		levels              gdunsafe.PackedArray[float32]
 		intensity           float64
 		strength            float64
 		mix                 float64
@@ -9110,7 +9110,7 @@ func (self class) InstancesCullAabb(aabb AABB.PositionSize, scenario RID.Any) Pa
 		aabb     AABB.PositionSize
 		scenario RID.Any
 	}{aabb, scenario}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_aabb), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeAABB<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int64]](gdcast.Method(methods.instances_cull_aabb), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeAABB<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
@@ -9121,7 +9121,7 @@ func (self class) InstancesCullRay(from Vector3.XYZ, to Vector3.XYZ, scenario RI
 		to       Vector3.XYZ
 		scenario RID.Any
 	}{from, to, scenario}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_ray), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int64]](gdcast.Method(methods.instances_cull_ray), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
@@ -9131,7 +9131,7 @@ func (self class) InstancesCullConvex(convex Array.Contains[Plane.NormalD], scen
 		convex   gdunsafe.Array
 		scenario RID.Any
 	}{pointers.Get(gd.InternalArray(convex)), scenario}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_convex), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[int64]](gdcast.Method(methods.instances_cull_convex), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(convex)
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
@@ -9376,8 +9376,8 @@ func (self class) CanvasItemAddPolyline(item RID.Any, points Packed.Array[Vector
 	once.Do(singleton)
 	r_args := struct {
 		item        RID.Any
-		points      gdextension.PackedArray[Vector2.XY]
-		colors      gdextension.PackedArray[Color.RGBA]
+		points      gdunsafe.PackedArray[Vector2.XY]
+		colors      gdunsafe.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
 	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
@@ -9389,8 +9389,8 @@ func (self class) CanvasItemAddMultiline(item RID.Any, points Packed.Array[Vecto
 	once.Do(singleton)
 	r_args := struct {
 		item        RID.Any
-		points      gdextension.PackedArray[Vector2.XY]
-		colors      gdextension.PackedArray[Color.RGBA]
+		points      gdunsafe.PackedArray[Vector2.XY]
+		colors      gdunsafe.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
 	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
@@ -9501,9 +9501,9 @@ func (self class) CanvasItemAddPrimitive(item RID.Any, points Packed.Array[Vecto
 	once.Do(singleton)
 	r_args := struct {
 		item    RID.Any
-		points  gdextension.PackedArray[Vector2.XY]
-		colors  gdextension.PackedArray[Color.RGBA]
-		uvs     gdextension.PackedArray[Vector2.XY]
+		points  gdunsafe.PackedArray[Vector2.XY]
+		colors  gdunsafe.PackedArray[Color.RGBA]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
 		texture RID.Any
 	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_primitive), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
@@ -9515,9 +9515,9 @@ func (self class) CanvasItemAddPolygon(item RID.Any, points Packed.Array[Vector2
 	once.Do(singleton)
 	r_args := struct {
 		item    RID.Any
-		points  gdextension.PackedArray[Vector2.XY]
-		colors  gdextension.PackedArray[Color.RGBA]
-		uvs     gdextension.PackedArray[Vector2.XY]
+		points  gdunsafe.PackedArray[Vector2.XY]
+		colors  gdunsafe.PackedArray[Color.RGBA]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
 		texture RID.Any
 	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_polygon), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
@@ -9529,12 +9529,12 @@ func (self class) CanvasItemAddTriangleArray(item RID.Any, indices Packed.Array[
 	once.Do(singleton)
 	r_args := struct {
 		item    RID.Any
-		indices gdextension.PackedArray[int32]
-		points  gdextension.PackedArray[Vector2.XY]
-		colors  gdextension.PackedArray[Color.RGBA]
-		uvs     gdextension.PackedArray[Vector2.XY]
-		bones   gdextension.PackedArray[int32]
-		weights gdextension.PackedArray[float32]
+		indices gdunsafe.PackedArray[int32]
+		points  gdunsafe.PackedArray[Vector2.XY]
+		colors  gdunsafe.PackedArray[Color.RGBA]
+		uvs     gdunsafe.PackedArray[Vector2.XY]
+		bones   gdunsafe.PackedArray[int32]
+		weights gdunsafe.PackedArray[float32]
 		texture RID.Any
 		count   int64
 	}{item, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bones)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights)), texture, count}
@@ -10013,7 +10013,7 @@ func (self class) CanvasOccluderPolygonSetShape(occluder_polygon RID.Any, shape 
 	once.Do(singleton)
 	r_args := struct {
 		occluder_polygon RID.Any
-		shape            gdextension.PackedArray[Vector2.XY]
+		shape            gdunsafe.PackedArray[Vector2.XY]
 		closed           bool
 	}{occluder_polygon, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape)), closed}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_occluder_polygon_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))

@@ -4,17 +4,22 @@
 
 package SurfaceTool
 
-import "runtime"
-import "slices"
-import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Array"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Packed"
+import (
+	"runtime"
+	"slices"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/pointers"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Array"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Packed"
+)
 
 /*
 Generates an LOD for a given 'nd_threshold' in linear units (square root of quadric error metric), using at most 'target_index_count' indices.
@@ -46,7 +51,7 @@ func (self class) GenerateLod(nd_threshold float64, target_index_count int64) Pa
 		nd_threshold       float64
 		target_index_count int64
 	}{nd_threshold, target_index_count}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.generate_lod), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.generate_lod), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

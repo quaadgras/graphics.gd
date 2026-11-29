@@ -434,7 +434,7 @@ func (self class) DisconnectPeer(id int64) { //gd:SceneMultiplayer.disconnect_pe
 }
 func (self class) GetAuthenticatingPeers() Packed.Array[int32] { //gd:SceneMultiplayer.get_authenticating_peers
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_authenticating_peers), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_authenticating_peers), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -442,7 +442,7 @@ func (self class) GetAuthenticatingPeers() Packed.Array[int32] { //gd:SceneMulti
 func (self class) SendAuth(id int64, data Packed.Bytes) Error.Code { //gd:SceneMultiplayer.send_auth
 	r_args := struct {
 		id   int64
-		data gdextension.PackedArray[byte]
+		data gdunsafe.PackedArray[byte]
 	}{id, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.send_auth), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -520,7 +520,7 @@ func (self class) IsServerRelayEnabled() bool { //gd:SceneMultiplayer.is_server_
 }
 func (self class) SendBytes(bytes Packed.Bytes, id int64, mode MultiplayerPeer.TransferMode, channel int64) Error.Code { //gd:SceneMultiplayer.send_bytes
 	r_args := struct {
-		bytes   gdextension.PackedArray[byte]
+		bytes   gdunsafe.PackedArray[byte]
 		id      int64
 		mode    MultiplayerPeer.TransferMode
 		channel int64

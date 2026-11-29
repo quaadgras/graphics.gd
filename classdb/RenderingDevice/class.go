@@ -2363,7 +2363,7 @@ func (self class) TextureUpdate(texture RID.Any, layer int64, data Packed.Bytes)
 	r_args := struct {
 		texture RID.Any
 		layer   int64
-		data    gdextension.PackedArray[byte]
+		data    gdunsafe.PackedArray[byte]
 	}{texture, layer, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2376,7 +2376,7 @@ func (self class) TextureGetData(texture RID.Any, layer int64) Packed.Bytes { //
 		texture RID.Any
 		layer   int64
 	}{texture, layer}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.texture_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.texture_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -2593,7 +2593,7 @@ func (self class) SamplerIsFormatSupportedForFilter(format Rendering.DataFormat,
 func (self class) VertexBufferCreate(size_bytes int64, data Packed.Bytes, creation_bits Rendering.BufferCreationBits) RID.Any { //gd:RenderingDevice.vertex_buffer_create
 	r_args := struct {
 		size_bytes    int64
-		data          gdextension.PackedArray[byte]
+		data          gdunsafe.PackedArray[byte]
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), creation_bits}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.vertex_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -2615,7 +2615,7 @@ func (self class) VertexArrayCreate(vertex_count int64, vertex_format int64, src
 		vertex_count  int64
 		vertex_format int64
 		src_buffers   gdunsafe.Array
-		offsets       gdextension.PackedArray[int64]
+		offsets       gdunsafe.PackedArray[int64]
 	}{vertex_count, vertex_format, pointers.Get(gd.InternalArray(src_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.vertex_array_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2628,7 +2628,7 @@ func (self class) IndexBufferCreate(size_indices int64, format Rendering.IndexBu
 	r_args := struct {
 		size_indices        int64
 		format              Rendering.IndexBufferFormat
-		data                gdextension.PackedArray[byte]
+		data                gdunsafe.PackedArray[byte]
 		use_restart_indices bool
 		creation_bits       Rendering.BufferCreationBits
 	}{size_indices, format, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), use_restart_indices, creation_bits}
@@ -2665,7 +2665,7 @@ func (self class) ShaderCompileBinaryFromSpirv(spirv_data [1]gdclass.RDShaderSPI
 		spirv_data gdextension.Object
 		name       gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(spirv_data[0])[0])), pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.shader_compile_binary_from_spirv), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.shader_compile_binary_from_spirv), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(spirv_data[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2686,7 +2686,7 @@ func (self class) ShaderCreateFromSpirv(spirv_data [1]gdclass.RDShaderSPIRV, nam
 }
 func (self class) ShaderCreateFromBytecode(binary_data Packed.Bytes, placeholder_rid RID.Any) RID.Any { //gd:RenderingDevice.shader_create_from_bytecode
 	r_args := struct {
-		binary_data     gdextension.PackedArray[byte]
+		binary_data     gdunsafe.PackedArray[byte]
 		placeholder_rid RID.Any
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](binary_data.Array))), placeholder_rid}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.shader_create_from_bytecode), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizePackedArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
@@ -2712,7 +2712,7 @@ func (self class) ShaderGetVertexInputAttributeMask(shader RID.Any) int64 { //gd
 func (self class) UniformBufferCreate(size_bytes int64, data Packed.Bytes, creation_bits Rendering.BufferCreationBits) RID.Any { //gd:RenderingDevice.uniform_buffer_create
 	r_args := struct {
 		size_bytes    int64
-		data          gdextension.PackedArray[byte]
+		data          gdunsafe.PackedArray[byte]
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), creation_bits}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.uniform_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -2724,7 +2724,7 @@ func (self class) UniformBufferCreate(size_bytes int64, data Packed.Bytes, creat
 func (self class) StorageBufferCreate(size_bytes int64, data Packed.Bytes, usage Rendering.StorageBufferUsage, creation_bits Rendering.BufferCreationBits) RID.Any { //gd:RenderingDevice.storage_buffer_create
 	r_args := struct {
 		size_bytes    int64
-		data          gdextension.PackedArray[byte]
+		data          gdunsafe.PackedArray[byte]
 		usage         Rendering.StorageBufferUsage
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), usage, creation_bits}
@@ -2738,7 +2738,7 @@ func (self class) TextureBufferCreate(size_bytes int64, format Rendering.DataFor
 	r_args := struct {
 		size_bytes int64
 		format     Rendering.DataFormat
-		data       gdextension.PackedArray[byte]
+		data       gdunsafe.PackedArray[byte]
 	}{size_bytes, format, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2783,7 +2783,7 @@ func (self class) BufferUpdate(buffer RID.Any, offset int64, size_bytes int64, d
 		buffer     RID.Any
 		offset     int64
 		size_bytes int64
-		data       gdextension.PackedArray[byte]
+		data       gdunsafe.PackedArray[byte]
 	}{buffer, offset, size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2808,7 +2808,7 @@ func (self class) BufferGetData(buffer RID.Any, offset_bytes int64, size_bytes i
 		offset_bytes int64
 		size_bytes   int64
 	}{buffer, offset_bytes, size_bytes}
-	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.buffer_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.buffer_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -2988,7 +2988,7 @@ func (self class) HitSbtRangeUpdate(hit_sbt RID.Any, arange int64, offset int64,
 		hit_sbt           RID.Any
 		arange            int64
 		offset            int64
-		hit_group_indices gdextension.PackedArray[int32]
+		hit_group_indices gdunsafe.PackedArray[int32]
 	}{hit_sbt, arange, offset, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](hit_group_indices))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_sbt_range_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3031,7 +3031,7 @@ func (self class) DrawListBegin(framebuffer RID.Any, draw_flags Rendering.DrawFl
 	r_args := struct {
 		framebuffer         RID.Any
 		draw_flags          Rendering.DrawFlags
-		clear_color_values  gdextension.PackedArray[Color.RGBA]
+		clear_color_values  gdunsafe.PackedArray[Color.RGBA]
 		clear_depth_value   float64
 		clear_stencil_value int64
 		region              Rect2.PositionSize
@@ -3082,7 +3082,7 @@ func (self class) DrawListBindVertexBuffersFormat(draw_list int64, vertex_format
 		vertex_format  int64
 		vertex_count   int64
 		vertex_buffers gdunsafe.Array
-		offsets        gdextension.PackedArray[int64]
+		offsets        gdunsafe.PackedArray[int64]
 	}{draw_list, vertex_format, vertex_count, pointers.Get(gd.InternalArray(vertex_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_vertex_buffers_format), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeArray<<16)|(gdextension.SizePackedArray<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3100,7 +3100,7 @@ func (self class) DrawListBindIndexArray(draw_list int64, index_array RID.Any) {
 func (self class) DrawListSetPushConstant(draw_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.draw_list_set_push_constant
 	r_args := struct {
 		draw_list  int64
-		buffer     gdextension.PackedArray[byte]
+		buffer     gdunsafe.PackedArray[byte]
 		size_bytes int64
 	}{draw_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -3172,7 +3172,7 @@ func (self class) ComputeListBindComputePipeline(compute_list int64, compute_pip
 func (self class) ComputeListSetPushConstant(compute_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.compute_list_set_push_constant
 	r_args := struct {
 		compute_list int64
-		buffer       gdextension.PackedArray[byte]
+		buffer       gdunsafe.PackedArray[byte]
 		size_bytes   int64
 	}{compute_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -3235,7 +3235,7 @@ func (self class) RaytracingListBindRaytracingPipeline(raytracing_list int64, ra
 func (self class) RaytracingListSetPushConstant(raytracing_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.raytracing_list_set_push_constant
 	r_args := struct {
 		raytracing_list int64
-		buffer          gdextension.PackedArray[byte]
+		buffer          gdunsafe.PackedArray[byte]
 		size_bytes      int64
 	}{raytracing_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))

@@ -1,7 +1,7 @@
 package gd
 
 import (
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/pointers"
 	ArrayType "graphics.gd/variant/Array"
 	ArrayVariant "graphics.gd/variant/Array"
@@ -9,13 +9,13 @@ import (
 	StringType "graphics.gd/variant/String"
 )
 
-type Packed[T any, V gdextension.Packable] interface {
+type Packed[T any, V gdunsafe.Packable] interface {
 	PackedByteArray | PackedInt32Array | PackedInt64Array | PackedFloat32Array |
 		PackedFloat64Array | PackedStringArray |
 		PackedVector2Array | PackedVector3Array | PackedVector4Array |
 		PackedColorArray
 
-	pointers.Generic[T, gdextension.PackedArray[V]]
+	pointers.Generic[T, gdunsafe.PackedArray[V]]
 
 	New() T
 	Len() int
@@ -34,9 +34,9 @@ func (p PackedVector2Array) New() PackedVector2Array { return NewPackedVector2Ar
 func (p PackedVector3Array) New() PackedVector3Array { return NewPackedVector3Array() }
 func (p PackedVector4Array) New() PackedVector4Array { return NewPackedVector4Array() }
 
-func InternalPacked[P Packed[P, V], V gdextension.Packable](array PackedType.Array[V]) P {
+func InternalPacked[P Packed[P, V], V packable](array PackedType.Array[V]) P {
 	_, state := ArrayVariant.As(ArrayType.Contains[V](array), NewPackedProxy[P, V])
-	return pointers.Load[P, PackedPointers](state)
+	return pointers.Load[P, gdunsafe.PackedArray[V]](state)
 }
 
 func InternalPackedStrings(array PackedType.Strings) PackedStringArray {
@@ -44,13 +44,13 @@ func InternalPackedStrings(array PackedType.Strings) PackedStringArray {
 	return pointers.Load[PackedStringArray](state)
 }
 
-func NewPackedProxy[P Packed[P, V], V gdextension.Packable]() (PackedProxy[P, V], complex128) {
+func NewPackedProxy[P Packed[P, V], V gdunsafe.Packable]() (PackedProxy[P, V], complex128) {
 	return WrapPacked[P, V]([1]P{}[0].New())
 }
 
 // PackedProxy is engine-backed proxy state for a packed array, the anchor
 // carries the GC lifetime of goroutine-created arrays — see anchors.go.
-type PackedProxy[P Packed[P, V], V gdextension.Packable] struct {
+type PackedProxy[P Packed[P, V], V gdunsafe.Packable] struct {
 	anchor *P
 }
 
@@ -58,13 +58,13 @@ func (PackedProxy[P, V]) Any(raw complex128) ArrayType.Any {
 	panic("cannot convert packed array to any array! NOT IMPLEMENTED")
 }
 func (PackedProxy[P, V]) Resize(raw complex128, n int) {
-	pointers.Load[P, PackedPointers](raw).Resize(Int(n))
+	pointers.Load[P, gdunsafe.PackedArray[V]](raw).Resize(Int(n))
 }
 func (PackedProxy[P, V]) Index(raw complex128, i int) V {
-	return pointers.Load[P, PackedPointers](raw).Index(Int(i))
+	return pointers.Load[P, gdunsafe.PackedArray[V]](raw).Index(Int(i))
 }
 func (PackedProxy[P, V]) SetIndex(raw complex128, i int, v V) {
-	pointers.Load[P, PackedPointers](raw).SetIndex(Int(i), v)
+	pointers.Load[P, gdunsafe.PackedArray[V]](raw).SetIndex(Int(i), v)
 }
 
 // SetSlice replaces the array's contents with src in a single bulk host copy
@@ -74,17 +74,17 @@ func (PackedProxy[P, V]) SetIndex(raw complex128, i int, v V) {
 func (PackedProxy[P, V]) SetSlice(raw complex128, src []V) {
 	// Re-Load raw for each operation (matching the per-element path); a handle is
 	// not necessarily valid to reuse across a Resize that reallocates the buffer.
-	pointers.Load[P, PackedPointers](raw).Resize(Int(len(src)))
-	if bulk, ok := any(pointers.Load[P, PackedPointers](raw)).(interface{ CopyFromSlice([]V) }); ok {
+	pointers.Load[P, gdunsafe.PackedArray[V]](raw).Resize(Int(len(src)))
+	if bulk, ok := any(pointers.Load[P, gdunsafe.PackedArray[V]](raw)).(interface{ CopyFromSlice([]V) }); ok {
 		bulk.CopyFromSlice(src)
 		return
 	}
 	for i := range src {
-		pointers.Load[P, PackedPointers](raw).SetIndex(Int(i), src[i])
+		pointers.Load[P, gdunsafe.PackedArray[V]](raw).SetIndex(Int(i), src[i])
 	}
 }
 func (PackedProxy[P, V]) Len(raw complex128) int {
-	return int(pointers.Load[P, PackedPointers](raw).Len())
+	return int(pointers.Load[P, gdunsafe.PackedArray[V]](raw).Len())
 }
 func (PackedProxy[P, V]) IsReadOnly(complex128) bool {
 	return false

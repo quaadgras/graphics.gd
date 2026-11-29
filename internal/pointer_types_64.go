@@ -11,7 +11,6 @@ import (
 type gdptr uint64
 
 type EnginePointer = uint64
-type PackedPointers = [2]uint64
 
 func UnsafeGet[T any](frame gdextension.Pointer, index int) T {
 	ptrs := *(*unsafe.Pointer)(unsafe.Pointer(&frame))

@@ -1576,7 +1576,7 @@ Sets font source data, e.g contents of the dynamic font source file.
 func (Instance) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Font, data []byte)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))}
+		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Font(font_rid), data.Bytes())
@@ -2112,7 +2112,7 @@ Sets array of custom colors to override predefined palette. Set to empty array t
 func (Instance) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Font, colors []Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gdunsafe.PackedArray[Color.RGBA]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Font(font_rid), slices.Collect(colors.Values()))
@@ -2653,7 +2653,7 @@ func (Instance) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_r
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
-		var offset = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 3)))))
+		var offset = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 3)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](offset))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Font(font_rid), size, int(texture_index), slices.Collect(offset.Values()))
@@ -4021,7 +4021,7 @@ Aligns shaped text to the given tab-stops.
 func (Instance) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, tab_stops []float32) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped), slices.Collect(tab_stops.Values()))
@@ -4131,7 +4131,7 @@ Breaks text to the lines and columns. Returns character ranges for each segment.
 func (Instance) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, width []float32, start int, once bool, break_flags TextServer.LineBreakFlag) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](width))
 		var start = gd.UnsafeGet[int64](p_args, 2)
 		var once = gd.UnsafeGet[bool](p_args, 3)
@@ -4730,7 +4730,7 @@ func (Instance) _is_confusable(impl func(ptr gdclass.Receiver, s string, dict []
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
-		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(dict))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, s.String(), dict.Strings())
@@ -5037,7 +5037,7 @@ func (class) _create_font_linked_variation(impl func(ptr gdclass.Receiver, font_
 func (class) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Any, data Packed.Bytes)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))}
+		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))
 		self := gdclass.ReceiverOf(class)
 		impl(self, font_rid, data)
@@ -5403,7 +5403,7 @@ func (class) _font_get_palette_colors(impl func(ptr gdclass.Receiver, font_rid R
 func (class) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Any, colors Packed.Array[Color.RGBA])) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gdunsafe.PackedArray[Color.RGBA]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors))
 		self := gdclass.ReceiverOf(class)
 		impl(self, font_rid, colors)
@@ -5774,7 +5774,7 @@ func (class) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_rid 
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
-		var offset = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 3)))))
+		var offset = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 3)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](offset))
 		self := gdclass.ReceiverOf(class)
 		impl(self, font_rid, size, texture_index, offset)
@@ -6747,7 +6747,7 @@ func (class) _shaped_text_fit_to_width(impl func(ptr gdclass.Receiver, shaped RI
 func (class) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RID.Any, tab_stops Packed.Array[float32]) float64) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped, tab_stops)
@@ -6821,7 +6821,7 @@ func (class) _shaped_text_get_range(impl func(ptr gdclass.Receiver, shaped RID.A
 func (class) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver, shaped RID.Any, width Packed.Array[float32], start int64, once bool, break_flags TextServer.LineBreakFlag) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](width))
 		var start = gd.UnsafeGet[int64](p_args, 2)
 		var once = gd.UnsafeGet[bool](p_args, 3)
@@ -7260,7 +7260,7 @@ func (class) _is_confusable(impl func(ptr gdclass.Receiver, s String.Readable, d
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
-		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gd.PackedPointers](p_args, 1)))))
+		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
 		defer pointers.End(gd.InternalPackedStrings(dict))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, s, dict)

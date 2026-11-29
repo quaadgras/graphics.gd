@@ -547,7 +547,7 @@ func (self Instance) SetTimeout(value Float.X) Instance { //gd:HTTPRequest.timeo
 func (self class) Request(url String.Readable, custom_headers Packed.Strings, method HTTPClient.Method, request_data String.Readable) Error.Code { //gd:HTTPRequest.request
 	r_args := struct {
 		url            gdunsafe.String
-		custom_headers gdextension.PackedArray[gdextension.String]
+		custom_headers gdunsafe.PackedArray[gdunsafe.String]
 		method         HTTPClient.Method
 		request_data   gdunsafe.String
 	}{pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(custom_headers)), method, pointers.Get(gd.InternalString(request_data))}
@@ -562,9 +562,9 @@ func (self class) Request(url String.Readable, custom_headers Packed.Strings, me
 func (self class) RequestRaw(url String.Readable, custom_headers Packed.Strings, method HTTPClient.Method, request_data_raw Packed.Bytes) Error.Code { //gd:HTTPRequest.request_raw
 	r_args := struct {
 		url              gdunsafe.String
-		custom_headers   gdextension.PackedArray[gdextension.String]
+		custom_headers   gdunsafe.PackedArray[gdunsafe.String]
 		method           HTTPClient.Method
-		request_data_raw gdextension.PackedArray[byte]
+		request_data_raw gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(custom_headers)), method, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](request_data_raw.Array)))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.request_raw), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

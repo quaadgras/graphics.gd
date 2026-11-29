@@ -331,7 +331,7 @@ func (self class) GetFileType(path String.Readable) String.Readable { //gd:Edito
 }
 func (self class) ReimportFiles(files Packed.Strings) { //gd:EditorFileSystem.reimport_files
 	r_args := struct {
-		files gdextension.PackedArray[gdextension.String]
+		files gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(files))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.reimport_files), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
