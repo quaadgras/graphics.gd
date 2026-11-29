@@ -28,7 +28,7 @@ func TestUnsafe(t *testing.T) {
 		if v := text(gdunsafe.Version()); !strings.Contains(v, "Godot") {
 			t.Fatalf("version %q", v)
 		}
-		if got, want := gdunsafe.IsMainThread(), gdunsafe.IsMainThread(); got != want {
+		if got, want := gdunsafe.OnTheMainThread(), gdunsafe.OnTheMainThread(); got != want {
 			t.Fatalf("IsMainThread() = %v, the other implementation says %v", got, want)
 		}
 	})
@@ -108,23 +108,23 @@ func TestUnsafe(t *testing.T) {
 	})
 
 	t.Run("Builtins", func(t *testing.T) {
-		add := gdunsafe.OperatorOf[int64, int64, int64](variant.OpAdd)
+		add := gdunsafe.OperatorFor[int64, int64, int64](variant.OpAdd)
 		if got := add.Call(2, 3); got != 5 {
 			t.Fatalf("2 + 3 = %d", got)
 		}
-		negate := gdunsafe.OperatorOf[int64, struct{}, int64](variant.OpNegate)
+		negate := gdunsafe.OperatorFor[int64, struct{}, int64](variant.OpNegate)
 		if got := negate.Call(7, struct{}{}); got != -7 {
 			t.Fatalf("-7 = %d", got)
 		}
 		v := Vector2.XY{X: 3, Y: 4}
-		if got := gdunsafe.GetterOf[Vector2.XY, float64](intern("y")).Call(v); got != 4 {
+		if got := gdunsafe.GetterFor[Vector2.XY, float64](intern("y")).Call(v); got != 4 {
 			t.Fatalf("y = %v", got)
 		}
-		gdunsafe.SetterOf[Vector2.XY, float64](intern("x")).Call(&v, 9)
+		gdunsafe.SetterFor[Vector2.XY, float64](intern("x")).Call(&v, 9)
 		if v.X != 9 {
 			t.Fatalf("x = %v", v.X)
 		}
-		components := gdunsafe.IndexerOf[Vector2.XY, float64]()
+		components := gdunsafe.IndexerFor[Vector2.XY, float64]()
 		if got := components.Get(v, 1); got != 4 {
 			t.Fatalf("v[1] = %v", got)
 		}
@@ -134,7 +134,7 @@ func TestUnsafe(t *testing.T) {
 		}
 		// Vector2.length() takes no arguments and returns a float.
 		var length float64
-		method := gdunsafe.BuiltinMethodOf[Vector2.XY](intern("length"), 466405837)
+		method := gdunsafe.BuiltinMethodFor[Vector2.XY](intern("length"), 466405837)
 		v = Vector2.XY{X: 3, Y: 4}
 		method.Call(&v, gdunsafe.ShapeFloat.With(gdunsafe.ShapeVector2), nil, unsafe.Pointer(&length))
 		if length != 5 {
@@ -156,7 +156,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatalf("array[0] = %d", got)
 		}
 		// An array's elements are variants, by the engine's own indexing too.
-		element := gdunsafe.IndexerOf[gdunsafe.Array, gdunsafe.Variant]().Get(array, 0)
+		element := gdunsafe.IndexerFor[gdunsafe.Array, gdunsafe.Variant]().Get(array, 0)
 		if got := element.To[int64](); got != 7 {
 			t.Fatalf("Index(array, 0) = %d", got)
 		}
@@ -189,7 +189,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatalf("packed[0] = %d", packed.Index(0))
 		}
 		// The engine indexes a packed array of int32 with int64s.
-		ints := gdunsafe.IndexerOf[gdunsafe.PackedArray[int32], int64]()
+		ints := gdunsafe.IndexerFor[gdunsafe.PackedArray[int32], int64]()
 		ints.Set(&packed, 1, 60)
 		if got := ints.Get(packed, 1); got != 60 || packed.Index(1) != 60 {
 			t.Fatalf("packed[1] = %d", got)
@@ -204,7 +204,7 @@ func TestUnsafe(t *testing.T) {
 				t.Fatal("an indexer of Vector2.XY for String was made")
 			}
 		}()
-		gdunsafe.IndexerOf[Vector2.XY, gdunsafe.String]()
+		gdunsafe.IndexerFor[Vector2.XY, gdunsafe.String]()
 	})
 
 	t.Run("Objects", func(t *testing.T) {

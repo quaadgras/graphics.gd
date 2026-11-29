@@ -161,7 +161,7 @@ type Addressable interface {
 }
 
 // Indexable is the types whose elements can be got and set by index (see
-// [IndexerOf]): the vectors, by component, the matrices, by row or column, a
+// [IndexerFor]): the vectors, by component, the matrices, by row or column, a
 // String, by character, and the arrays.
 type Indexable interface {
 	String | Vector2.XY | Vector2i.XY | Vector3.XYZ | Vector3i.XYZ |
@@ -173,7 +173,7 @@ type Indexable interface {
 }
 
 // Keyed is the types whose elements can be got and set by key (see
-// [KeyerOf]).
+// [KeyerFor]).
 type Keyed interface {
 	Dictionary | Object
 }
@@ -254,12 +254,12 @@ func (shape Shape) With(arg Shape) Shape {
 	return shape | arg&0xF<<shift
 }
 
-// ShapeOf returns the shape of T as a result.
-func ShapeOf[T Returnable]() Shape { return shapeOf(reflect.TypeFor[T]()) }
+// ShapeFor returns the shape of T as a result.
+func ShapeFor[T Returnable]() Shape { return shapeOf(reflect.TypeFor[T]()) }
 
-// ShapeOfArguments returns result with one argument for each field of the
+// ShapeForArguments returns result with one argument for each field of the
 // struct Args, which is how arguments are packed.
-func ShapeOfArguments[Args any](result Shape) Shape {
+func ShapeForArguments[Args any](result Shape) Shape {
 	shape, shift := result&0xF, 4
 	rtype := reflect.TypeFor[Args]()
 	for i := range rtype.NumField() {
@@ -549,8 +549,8 @@ const (
 	InitializationLevelEditor  InitializationLevel = 3
 )
 
-// TypeOf returns the [variant.Type] of T.
-func TypeOf[T Any]() variant.Type { return typeOf(reflect.TypeFor[T]()) }
+// variantTypeOf returns the variant type of T.
+func variantTypeOf[T Any]() variant.Type { return typeOf(reflect.TypeFor[T]()) }
 
 type typeInfo struct {
 	vtype variant.Type
@@ -663,8 +663,8 @@ func VersionHash() String { return String{raw: gd_version_hash()} }
 // LibraryLocation returns the path of the extension's library.
 func LibraryLocation() String { return String{raw: gd_library_location()} }
 
-// IsMainThread reports whether the caller is on the engine's main thread.
-func IsMainThread() bool { return gd_thread_is_main() }
+// OnTheMainThread reports whether the caller is on the engine's main thread.
+func OnTheMainThread() bool { return gd_thread_is_main() }
 
 // LogLevel is how serious a logged message is.
 type LogLevel uint32
@@ -788,7 +788,7 @@ type Freeable interface {
 
 // Free releases a value of type T that the caller owns.
 func Free[T Freeable](value T) {
-	gd_builtin_free(uint32(TypeOf[T]()), unsafe.Pointer(&value))
+	gd_builtin_free(uint32(variantTypeOf[T]()), unsafe.Pointer(&value))
 }
 
 // FreeUnsafe is [Free] for a caller that only knows the type at run time:
@@ -805,7 +805,7 @@ func (t Type) VariantFromUnsafe(value unsafe.Pointer) (v Variant) {
 
 // To converts the variant to T. The caller owns the result.
 func (v Variant) To[T Any]() (value T) {
-	gd_variant_into(uint32(TypeOf[T]()), v, unsafe.Pointer(&value))
+	gd_variant_into(uint32(variantTypeOf[T]()), v, unsafe.Pointer(&value))
 	return value
 }
 
@@ -825,14 +825,14 @@ func Nil() (v Variant) {
 // VariantFrom returns a variant holding value, with its own reference to
 // it: the caller still owns value.
 func VariantFrom[T Any](value T) (v Variant) {
-	gd_variant_from(uint32(TypeOf[T]()), unsafe.Pointer(&value), &v)
+	gd_variant_from(uint32(variantTypeOf[T]()), unsafe.Pointer(&value), &v)
 	return v
 }
 
 // VariantData returns the address of the T inside a variant, for the types
 // whose value a variant keeps outside itself (see gd_variant_data in gd.h).
 func VariantData[T Any](v Variant) PointerTo[T] {
-	return PointerTo[T](gd_variant_data(uint32(TypeOf[T]()), v))
+	return PointerTo[T](gd_variant_data(uint32(variantTypeOf[T]()), v))
 }
 
 // Type returns the type of the value the variant holds.
@@ -972,7 +972,7 @@ type Type struct {
 func TypeFrom(vtype variant.Type) Type { return Type{vtype: vtype} }
 
 // TypeFor returns the [Type] of T.
-func TypeFor[T Any]() Type { return Type{vtype: TypeOf[T]()} }
+func TypeFor[T Any]() Type { return Type{vtype: variantTypeOf[T]()} }
 
 // TypeByName returns the variant type of that name, such as "Vector2":
 // nil's if there is none.
@@ -1053,10 +1053,10 @@ type Constructor[T Any] struct {
 	raw word
 }
 
-// ConstructorOf returns the nth constructor of T, in the order of the
+// ConstructorFor returns the nth constructor of T, in the order of the
 // engine's API description.
-func ConstructorOf[T Any](n int) Constructor[T] {
-	return Constructor[T]{raw: gd_builtin_constructor_find(uint32(TypeOf[T]()), int64(n))}
+func ConstructorFor[T Any](n int) Constructor[T] {
+	return Constructor[T]{raw: gd_builtin_constructor_find(uint32(variantTypeOf[T]()), int64(n))}
 }
 
 // Call constructs a T from the arguments at args, packed as shape says.
@@ -1077,10 +1077,10 @@ type BuiltinMethod[T Any] struct {
 	raw word
 }
 
-// BuiltinMethodOf returns a method of T. The hash is the one the engine's
+// BuiltinMethodFor returns a method of T. The hash is the one the engine's
 // API description gives for it.
-func BuiltinMethodOf[T Any](method StringName, hash int64) BuiltinMethod[T] {
-	return BuiltinMethod[T]{raw: gd_builtin_method_find(uint32(TypeOf[T]()), method.raw, hash)}
+func BuiltinMethodFor[T Any](method StringName, hash int64) BuiltinMethod[T] {
+	return BuiltinMethod[T]{raw: gd_builtin_method_find(uint32(variantTypeOf[T]()), method.raw, hash)}
 }
 
 // Call calls the method on self, which it may modify in place, with the
@@ -1103,11 +1103,11 @@ type Operator[A Any, B Operand, R Any] struct {
 	shape Shape
 }
 
-// OperatorOf returns the operator for an A and a B, which gives an R.
-func OperatorOf[A Any, B Operand, R Any](op variant.Operator) Operator[A, B, R] {
+// OperatorFor returns the operator for an A and a B, which gives an R.
+func OperatorFor[A Any, B Operand, R Any](op variant.Operator) Operator[A, B, R] {
 	return Operator[A, B, R]{
 		raw:   gd_builtin_operator_find(uint32(op), uint32(typeOf(reflect.TypeFor[A]())), uint32(typeOf(reflect.TypeFor[B]()))),
-		shape: ShapeOf[R]().With(ShapeOf[A]()).With(shapeOf(reflect.TypeFor[B]())),
+		shape: ShapeFor[R]().With(ShapeFor[A]()).With(shapeOf(reflect.TypeFor[B]())),
 	}
 }
 
@@ -1128,14 +1128,14 @@ type Getter[T, E Any] struct {
 	raw word
 }
 
-// GetterOf returns the getter of a member of T.
-func GetterOf[T, E Any](member StringName) Getter[T, E] {
-	return Getter[T, E]{raw: gd_builtin_getter_find(uint32(TypeOf[T]()), member.raw)}
+// GetterFor returns the getter of a member of T.
+func GetterFor[T, E Any](member StringName) Getter[T, E] {
+	return Getter[T, E]{raw: gd_builtin_getter_find(uint32(variantTypeOf[T]()), member.raw)}
 }
 
 // Call gets the member.
 func (fn Getter[T, E]) Call(self T) (result E) {
-	gd_builtin_get(fn.raw, unsafe.Pointer(&self), ShapeOf[E]().With(ShapeOf[T]()), unsafe.Pointer(&result))
+	gd_builtin_get(fn.raw, unsafe.Pointer(&self), ShapeFor[E]().With(ShapeFor[T]()), unsafe.Pointer(&result))
 	return result
 }
 
@@ -1146,14 +1146,14 @@ type Setter[T, E Any] struct {
 	raw word
 }
 
-// SetterOf returns the setter of a member of T.
-func SetterOf[T, E Any](member StringName) Setter[T, E] {
-	return Setter[T, E]{raw: gd_builtin_setter_find(uint32(TypeOf[T]()), member.raw)}
+// SetterFor returns the setter of a member of T.
+func SetterFor[T, E Any](member StringName) Setter[T, E] {
+	return Setter[T, E]{raw: gd_builtin_setter_find(uint32(variantTypeOf[T]()), member.raw)}
 }
 
 // Call sets the member of self, in place.
 func (fn Setter[T, E]) Call(self *T, value E) {
-	gd_builtin_set(fn.raw, unsafe.Pointer(self), empty.With(ShapeOf[T]()).With(ShapeOf[E]()), unsafe.Pointer(&value))
+	gd_builtin_set(fn.raw, unsafe.Pointer(self), empty.With(ShapeFor[T]()).With(ShapeFor[E]()), unsafe.Pointer(&value))
 }
 
 // Indexer gets and sets the elements, of type E, of a T by index.
@@ -1164,18 +1164,18 @@ type Indexer[T Indexable, E Any | Variant] struct {
 	get, set Shape
 }
 
-// IndexerOf returns the indexer of T's elements. E must be their type, which
+// IndexerFor returns the indexer of T's elements. E must be their type, which
 // it panics if it is not: float64 for a Vector2.XY, int64 for a Vector2i.XY
 // or a PackedArray[byte], the vector for a row of a matrix, a String for a
 // String, and Variant for an Array.
-func IndexerOf[T Indexable, E Any | Variant]() Indexer[T, E] {
+func IndexerFor[T Indexable, E Any | Variant]() Indexer[T, E] {
 	if want, got := elementTypes[reflect.TypeFor[T]()], reflect.TypeFor[E](); got != want {
 		panic("gdunsafe: the elements of " + reflect.TypeFor[T]().String() + " are " + want.String() + ", not " + got.String())
 	}
 	return Indexer[T, E]{
-		vtype: uint32(TypeOf[T]()),
-		get:   ShapeOf[E]().With(ShapeOf[T]()),
-		set:   empty.With(ShapeOf[T]()).With(ShapeOf[E]()),
+		vtype: uint32(variantTypeOf[T]()),
+		get:   ShapeFor[E]().With(ShapeFor[T]()),
+		set:   empty.With(ShapeFor[T]()).With(ShapeFor[E]()),
 	}
 }
 
@@ -1228,13 +1228,13 @@ type Keyer[T Keyed] struct {
 	get, set, has Shape
 }
 
-// KeyerOf returns the keyer of T's elements.
-func KeyerOf[T Keyed]() Keyer[T] {
+// KeyerFor returns the keyer of T's elements.
+func KeyerFor[T Keyed]() Keyer[T] {
 	return Keyer[T]{
-		vtype: uint32(TypeOf[T]()),
-		get:   ShapeVariant.With(ShapeOf[T]()).With(ShapeVariant),
-		set:   empty.With(ShapeOf[T]()).With(ShapeVariant).With(ShapeVariant),
-		has:   ShapeBool.With(ShapeOf[T]()).With(ShapeVariant),
+		vtype: uint32(variantTypeOf[T]()),
+		get:   ShapeVariant.With(ShapeFor[T]()).With(ShapeVariant),
+		set:   empty.With(ShapeFor[T]()).With(ShapeVariant).With(ShapeVariant),
+		has:   ShapeBool.With(ShapeFor[T]()).With(ShapeVariant),
 	}
 }
 

@@ -248,7 +248,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("has a key that was never set")
 		}
 		typed := dict.To[gdunsafe.Dictionary]()
-		entries := gdunsafe.KeyerOf[gdunsafe.Dictionary]()
+		entries := gdunsafe.KeyerFor[gdunsafe.Dictionary]()
 		if !entries.Has(typed, key) {
 			t.Fatal("Keyer.Has")
 		}
@@ -264,7 +264,7 @@ func TestUnsafeMore(t *testing.T) {
 
 		// An object's elements by key are its properties.
 		node := gdunsafe.New(gdunsafe.Class(intern("Node")))
-		properties := gdunsafe.KeyerOf[gdunsafe.Object]()
+		properties := gdunsafe.KeyerFor[gdunsafe.Object]()
 		nameKey := gdunsafe.VariantFrom(intern("name"))
 		if !properties.Has(node, nameKey) {
 			t.Fatal("a Node has no name")
@@ -286,7 +286,7 @@ func TestUnsafeMore(t *testing.T) {
 		if nodes.Variant() != variant.TypeObject || nodes.Shape() != gdunsafe.ShapeObject || nodes.Class() != gdunsafe.Class(intern("Node")) {
 			t.Fatal("the type of a class is not that of its objects")
 		}
-		na := gdunsafe.ConstructorOf[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
+		na := gdunsafe.ConstructorFor[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
 		na.SetType(nodes)
 		nv := gdunsafe.VariantFrom(na)
 		gdunsafe.Free(na)
@@ -296,7 +296,7 @@ func TestUnsafeMore(t *testing.T) {
 		nv.Free()
 
 		// An array can be told its type while there is one reference to it.
-		ta := gdunsafe.ConstructorOf[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
+		ta := gdunsafe.ConstructorFor[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
 		ta.SetType(gdunsafe.TypeFor[int64]())
 		tv := gdunsafe.VariantFrom(ta)
 		defer tv.Free()
@@ -364,7 +364,7 @@ func TestUnsafeMore(t *testing.T) {
 		// Vector2(x: float, y: float) is the fourth of its constructors.
 		args := struct{ x, y float64 }{3, 4}
 		shape := gdunsafe.ShapeVector2.With(gdunsafe.ShapeFloat).With(gdunsafe.ShapeFloat)
-		if got := gdunsafe.ConstructorOf[Vector2.XY](3).Call(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
+		if got := gdunsafe.ConstructorFor[Vector2.XY](3).Call(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) = %v", got)
 		}
 		var made Vector2.XY
@@ -391,7 +391,7 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("Shapes", func(t *testing.T) {
-		if gdunsafe.ShapeOf[int64]() != gdunsafe.ShapeInt || gdunsafe.ShapeOf[Vector2.XY]() != gdunsafe.ShapeVector2 || gdunsafe.ShapeOf[struct{}]() != 0 {
+		if gdunsafe.ShapeFor[int64]() != gdunsafe.ShapeInt || gdunsafe.ShapeFor[Vector2.XY]() != gdunsafe.ShapeVector2 || gdunsafe.ShapeFor[struct{}]() != 0 {
 			t.Fatal("ShapeOf")
 		}
 		if gdunsafe.ShapeInt.Size() != 8 || gdunsafe.ShapeBool.Size() != 1 || gdunsafe.ShapeVector2.Size() != int(unsafe.Sizeof(Vector2.XY{})) {
@@ -401,7 +401,7 @@ func TestUnsafeMore(t *testing.T) {
 			flag  bool
 			count int64
 		}
-		shape := gdunsafe.ShapeOfArguments[arguments](gdunsafe.ShapeFloat)
+		shape := gdunsafe.ShapeForArguments[arguments](gdunsafe.ShapeFloat)
 		if shape != gdunsafe.ShapeFloat.With(gdunsafe.ShapeBool).With(gdunsafe.ShapeInt) {
 			t.Fatalf("shape of the arguments: %x", shape)
 		}
