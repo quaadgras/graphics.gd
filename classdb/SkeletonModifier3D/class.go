@@ -20,7 +20,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -63,7 +63,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -366,27 +366,32 @@ func (class) _validate_bone_names(impl func(ptr gdclass.Receiver)) (cb gd.Extens
 }
 
 func (self class) GetSkeleton() [1]gdclass.Skeleton3D { //gd:SkeletonModifier3D.get_skeleton
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_skeleton), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Skeleton3D{gdclass.NewSkeleton3D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetActive(active bool) { //gd:SkeletonModifier3D.set_active
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_active, 0|(gdextension.SizeBool<<4), &struct{ active bool }{active})
+	r_args := struct{ active bool }{active}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_active), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsActive() bool { //gd:SkeletonModifier3D.is_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_active), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInfluence(influence float64) { //gd:SkeletonModifier3D.set_influence
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_influence, 0|(gdextension.SizeFloat<<4), &struct{ influence float64 }{influence})
+	r_args := struct{ influence float64 }{influence}
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_influence), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInfluence() float64 { //gd:SkeletonModifier3D.get_influence
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_influence, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_influence), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

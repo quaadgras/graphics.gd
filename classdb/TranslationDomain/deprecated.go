@@ -7,7 +7,9 @@ package TranslationDomain
 import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Translation"
@@ -29,7 +31,8 @@ func (self Instance) GetTranslationObject(locale string) Translation.Instance { 
 //
 // [FindTranslations]: https://pkg.go.dev/graphics.gd/classdb/TranslationDomain#Instance.FindTranslations
 func (self class) GetTranslationObject(locale String.Readable) [1]gdclass.Translation { //gd:TranslationDomain.get_translation_object
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_translation_object, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_translation_object), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(locale)
 	var ret = [1]gdclass.Translation{gdclass.NewTranslation(gd.PointerWithOwnershipTransferredToGo(r_ret))}

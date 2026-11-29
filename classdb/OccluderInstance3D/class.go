@@ -28,7 +28,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -72,7 +72,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -278,45 +278,53 @@ func (self Instance) SetBakeSimplificationDistance(value Float.X) Instance { //g
 }
 
 func (self class) SetBakeMask(mask int64) { //gd:OccluderInstance3D.set_bake_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bake_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeMask() int64 { //gd:OccluderInstance3D.get_bake_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bake_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bake_mask), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakeMaskValue(layer_number int64, value bool) { //gd:OccluderInstance3D.set_bake_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bake_mask_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeMaskValue(layer_number int64) bool { //gd:OccluderInstance3D.get_bake_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_bake_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_bake_mask_value), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakeSimplificationDistance(simplification_distance float64) { //gd:OccluderInstance3D.set_bake_simplification_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_simplification_distance, 0|(gdextension.SizeFloat<<4), &struct{ simplification_distance float64 }{simplification_distance})
+	r_args := struct{ simplification_distance float64 }{simplification_distance}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bake_simplification_distance), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeSimplificationDistance() float64 { //gd:OccluderInstance3D.get_bake_simplification_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bake_simplification_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bake_simplification_distance), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOccluder(occluder [1]gdclass.Occluder3D) { //gd:OccluderInstance3D.set_occluder
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occluder, 0|(gdextension.SizeObject<<4), &struct{ occluder gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOccluder3D(occluder[0])[0]))})
+	r_args := struct{ occluder gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOccluder3D(occluder[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_occluder), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(occluder[0].Anchor())
 }
 func (self class) GetOccluder() [1]gdclass.Occluder3D { //gd:OccluderInstance3D.get_occluder
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_occluder, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_occluder), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Occluder3D{gdclass.NewOccluder3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -118,7 +118,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -159,7 +159,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -422,58 +422,64 @@ func New() Instance {
 }
 
 func (self class) CreateFromString(pattern String.Readable, show_error bool) [1]gdclass.RegEx { //gd:RegEx.create_from_string
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.create_from_string, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		pattern    gdextension.String
 		show_error bool
-	}{pointers.Get(gd.InternalString(pattern)), show_error})
+	}{pointers.Get(gd.InternalString(pattern)), show_error}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_from_string), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(pattern)
 	var ret = [1]gdclass.RegEx{gdclass.NewRegEx(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Clear() { //gd:RegEx.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Compile(pattern String.Readable, show_error bool) Error.Code { //gd:RegEx.compile
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.compile, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		pattern    gdextension.String
 		show_error bool
-	}{pointers.Get(gd.InternalString(pattern)), show_error})
+	}{pointers.Get(gd.InternalString(pattern)), show_error}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.compile), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(pattern)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Search(subject String.Readable, offset int64, end int64) [1]gdclass.RegExMatch { //gd:RegEx.search
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.search, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		subject gdextension.String
 		offset  int64
 		end     int64
-	}{pointers.Get(gd.InternalString(subject)), offset, end})
+	}{pointers.Get(gd.InternalString(subject)), offset, end}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.search), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(subject)
 	var ret = [1]gdclass.RegExMatch{gdclass.NewRegExMatch(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SearchAll(subject String.Readable, offset int64, end int64) Array.Contains[[1]gdclass.RegExMatch] { //gd:RegEx.search_all
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.search_all, gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		subject gdextension.String
 		offset  int64
 		end     int64
-	}{pointers.Get(gd.InternalString(subject)), offset, end})
+	}{pointers.Get(gd.InternalString(subject)), offset, end}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.search_all), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(subject)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.RegExMatch](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) Sub(subject String.Readable, replacement String.Readable, all bool, offset int64, end int64) String.Readable { //gd:RegEx.sub
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.sub, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		subject     gdextension.String
 		replacement gdextension.String
 		all         bool
 		offset      int64
 		end         int64
-	}{pointers.Get(gd.InternalString(subject)), pointers.Get(gd.InternalString(replacement)), all, offset, end})
+	}{pointers.Get(gd.InternalString(subject)), pointers.Get(gd.InternalString(replacement)), all, offset, end}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.sub), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(subject)
 	runtime.KeepAlive(replacement)
@@ -481,25 +487,29 @@ func (self class) Sub(subject String.Readable, replacement String.Readable, all 
 	return ret
 }
 func (self class) IsValid() bool { //gd:RegEx.is_valid
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_valid, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_valid), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPattern() String.Readable { //gd:RegEx.get_pattern
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_pattern, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_pattern), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetGroupCount() int64 { //gd:RegEx.get_group_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_group_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_group_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNames() Packed.Strings { //gd:RegEx.get_names
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_names, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_names), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

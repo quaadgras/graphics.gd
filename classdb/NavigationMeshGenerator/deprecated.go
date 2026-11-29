@@ -7,7 +7,9 @@ package NavigationMeshGenerator
 import "runtime"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/NavigationMesh"
 import "graphics.gd/classdb/Node"
@@ -30,10 +32,11 @@ func Bake(navigation_mesh NavigationMesh.Instance, root_node Node.Instance) { //
 // [SceneTree]: https://pkg.go.dev/graphics.gd/classdb/SceneTree
 func (self class) Bake(navigation_mesh [1]gdclass.NavigationMesh, root_node [1]gdclass.Node) { //gd:NavigationMeshGenerator.bake
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.bake, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		navigation_mesh gdextension.Object
 		root_node       gdextension.Object
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0]))})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0]))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.bake), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
 }

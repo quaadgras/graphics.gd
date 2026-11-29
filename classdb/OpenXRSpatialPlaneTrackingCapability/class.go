@@ -12,7 +12,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -56,7 +56,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -231,19 +231,21 @@ func New() Instance {
 }
 
 func (self class) IsSupported() bool { //gd:OpenXRSpatialPlaneTrackingCapability.is_supported
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next_snapshot_create [1]gdclass.OpenXRStructureBase, next_snapshot_query [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialPlaneTrackingCapability.start_entity_discovery
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.start_entity_discovery, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20), &struct {
+	r_args := struct {
 		spatial_context      RID.Any
 		component_data       gdextension.Array
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
 		user_callback        gdextension.Callable
-	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))})
+	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.start_entity_discovery), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())

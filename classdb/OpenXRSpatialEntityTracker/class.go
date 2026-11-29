@@ -12,7 +12,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -55,7 +55,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -258,48 +258,57 @@ func (self Instance) SetSpatialTrackingState(value EntityTrackingState) Instance
 }
 
 func (self class) SetSpatialContext(spatial_context RID.Any) { //gd:OpenXRSpatialEntityTracker.set_spatial_context
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spatial_context, 0|(gdextension.SizeRID<<4), &struct{ spatial_context RID.Any }{spatial_context})
+	r_args := struct{ spatial_context RID.Any }{spatial_context}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_spatial_context), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpatialContext() RID.Any { //gd:OpenXRSpatialEntityTracker.get_spatial_context
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_spatial_context, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_spatial_context), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEntity(entity RID.Any) { //gd:OpenXRSpatialEntityTracker.set_entity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_entity, 0|(gdextension.SizeRID<<4), &struct{ entity RID.Any }{entity})
+	r_args := struct{ entity RID.Any }{entity}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_entity), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEntity() RID.Any { //gd:OpenXRSpatialEntityTracker.get_entity
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_entity, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_entity), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpatialTrackingState(spatial_tracking_state EntityTrackingState) { //gd:OpenXRSpatialEntityTracker.set_spatial_tracking_state
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spatial_tracking_state, 0|(gdextension.SizeInt<<4), &struct{ spatial_tracking_state EntityTrackingState }{spatial_tracking_state})
+	r_args := struct{ spatial_tracking_state EntityTrackingState }{spatial_tracking_state}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_spatial_tracking_state), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpatialTrackingState() EntityTrackingState { //gd:OpenXRSpatialEntityTracker.get_spatial_tracking_state
-	var r_ret = jumponly.Call[EntityTrackingState](gd.ObjectChecked(self.AsObject()), methods.get_spatial_tracking_state, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[EntityTrackingState](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_spatial_tracking_state), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNext() [1]gdclass.OpenXRStructureBase { //gd:OpenXRSpatialEntityTracker.get_next
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_next, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_next), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRStructureBase{gdclass.NewOpenXRStructureBase(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AddNext(next [1]gdclass.OpenXRStructureBase) { //gd:OpenXRSpatialEntityTracker.add_next
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_next, 0|(gdextension.SizeObject<<4), &struct{ next gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))})
+	r_args := struct{ next gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_next), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(next[0].Anchor())
 }
 func (self class) RemoveNext(next [1]gdclass.OpenXRStructureBase) { //gd:OpenXRSpatialEntityTracker.remove_next
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_next, 0|(gdextension.SizeObject<<4), &struct{ next gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))})
+	r_args := struct{ next gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_next), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(next[0].Anchor())
 }

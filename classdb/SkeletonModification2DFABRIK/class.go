@@ -24,7 +24,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -67,7 +67,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -294,75 +294,87 @@ func (self Instance) SetFabrikDataChainLength(value int) Instance { //gd:Skeleto
 }
 
 func (self class) SetTargetNode(target_nodepath Path.ToNode) { //gd:SkeletonModification2DFABRIK.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeNodePath<<4), &struct{ target_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))})
+	r_args := struct{ target_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target_node), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_nodepath)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DFABRIK.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.NodePath](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_target_node), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetFabrikDataChainLength(length int64) { //gd:SkeletonModification2DFABRIK.set_fabrik_data_chain_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fabrik_data_chain_length, 0|(gdextension.SizeInt<<4), &struct{ length int64 }{length})
+	r_args := struct{ length int64 }{length}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_data_chain_length), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikDataChainLength() int64 { //gd:SkeletonModification2DFABRIK.get_fabrik_data_chain_length
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fabrik_data_chain_length, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fabrik_data_chain_length), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFabrikJointBone2dNode(joint_idx int64, bone2d_nodepath Path.ToNode) { //gd:SkeletonModification2DFABRIK.set_fabrik_joint_bone2d_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fabrik_joint_bone2d_node, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		joint_idx       int64
 		bone2d_nodepath gdextension.NodePath
-	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_nodepath))})
+	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_nodepath))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_bone2d_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_nodepath)
 }
 func (self class) GetFabrikJointBone2dNode(joint_idx int64) Path.ToNode { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_bone2d_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_fabrik_joint_bone2d_node, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gdcast.To[gdextension.NodePath](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_fabrik_joint_bone2d_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetFabrikJointBoneIndex(joint_idx int64, bone_idx int64) { //gd:SkeletonModification2DFABRIK.set_fabrik_joint_bone_index
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fabrik_joint_bone_index, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		bone_idx  int64
-	}{joint_idx, bone_idx})
+	}{joint_idx, bone_idx}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_bone_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointBoneIndex(joint_idx int64) int64 { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_bone_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fabrik_joint_bone_index, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fabrik_joint_bone_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFabrikJointMagnetPosition(joint_idx int64, magnet_position Vector2.XY) { //gd:SkeletonModification2DFABRIK.set_fabrik_joint_magnet_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fabrik_joint_magnet_position, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		joint_idx       int64
 		magnet_position Vector2.XY
-	}{joint_idx, magnet_position})
+	}{joint_idx, magnet_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_magnet_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointMagnetPosition(joint_idx int64) Vector2.XY { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_magnet_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_fabrik_joint_magnet_position, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_fabrik_joint_magnet_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFabrikJointUseTargetRotation(joint_idx int64, use_target_rotation bool) { //gd:SkeletonModification2DFABRIK.set_fabrik_joint_use_target_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fabrik_joint_use_target_rotation, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx           int64
 		use_target_rotation bool
-	}{joint_idx, use_target_rotation})
+	}{joint_idx, use_target_rotation}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_use_target_rotation), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointUseTargetRotation(joint_idx int64) bool { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_use_target_rotation
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_fabrik_joint_use_target_rotation, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_fabrik_joint_use_target_rotation), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

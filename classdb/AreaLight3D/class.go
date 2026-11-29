@@ -27,7 +27,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -72,7 +72,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -233,32 +233,38 @@ func (self Instance) SetAreaTexture(value Texture2D.Instance) Instance { //gd:Ar
 }
 
 func (self class) SetAreaTexture(texture [1]gdclass.Texture2D) { //gd:AreaLight3D.set_area_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_area_texture, 0|(gdextension.SizeObject<<4), &struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+	r_args := struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_texture), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetAreaTexture() [1]gdclass.Texture2D { //gd:AreaLight3D.get_area_texture
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_area_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_area_texture), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetAreaSize(area_size Vector2.XY) { //gd:AreaLight3D.set_area_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_area_size, 0|(gdextension.SizeVector2<<4), &struct{ area_size Vector2.XY }{area_size})
+	r_args := struct{ area_size Vector2.XY }{area_size}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAreaSize() Vector2.XY { //gd:AreaLight3D.get_area_size
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_area_size, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_area_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAreaNormalizeEnergy(enable bool) { //gd:AreaLight3D.set_area_normalize_energy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_area_normalize_energy, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_normalize_energy), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAreaNormalizingEnergy() bool { //gd:AreaLight3D.is_area_normalizing_energy
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_area_normalizing_energy, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_area_normalizing_energy), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

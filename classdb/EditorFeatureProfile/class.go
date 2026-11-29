@@ -14,7 +14,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -53,7 +53,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -275,50 +275,56 @@ func New() Instance {
 }
 
 func (self class) SetDisableClass(class_name String.Name, disable bool) { //gd:EditorFeatureProfile.set_disable_class
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_class, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_name gdextension.StringName
 		disable    bool
-	}{pointers.Get(gd.InternalStringName(class_name)), disable})
+	}{pointers.Get(gd.InternalStringName(class_name)), disable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_class), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 }
 func (self class) IsClassDisabled(class_name String.Name) bool { //gd:EditorFeatureProfile.is_class_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_class_disabled, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ class_name gdextension.StringName }{pointers.Get(gd.InternalStringName(class_name))})
+	r_args := struct{ class_name gdextension.StringName }{pointers.Get(gd.InternalStringName(class_name))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_class_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableClassEditor(class_name String.Name, disable bool) { //gd:EditorFeatureProfile.set_disable_class_editor
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_class_editor, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_name gdextension.StringName
 		disable    bool
-	}{pointers.Get(gd.InternalStringName(class_name)), disable})
+	}{pointers.Get(gd.InternalStringName(class_name)), disable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_class_editor), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 }
 func (self class) IsClassEditorDisabled(class_name String.Name) bool { //gd:EditorFeatureProfile.is_class_editor_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_class_editor_disabled, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ class_name gdextension.StringName }{pointers.Get(gd.InternalStringName(class_name))})
+	r_args := struct{ class_name gdextension.StringName }{pointers.Get(gd.InternalStringName(class_name))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_class_editor_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableClassProperty(class_name String.Name, property String.Name, disable bool) { //gd:EditorFeatureProfile.set_disable_class_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_class_property, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_name gdextension.StringName
 		property   gdextension.StringName
 		disable    bool
-	}{pointers.Get(gd.InternalStringName(class_name)), pointers.Get(gd.InternalStringName(property)), disable})
+	}{pointers.Get(gd.InternalStringName(class_name)), pointers.Get(gd.InternalStringName(property)), disable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_class_property), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 	runtime.KeepAlive(property)
 }
 func (self class) IsClassPropertyDisabled(class_name String.Name, property String.Name) bool { //gd:EditorFeatureProfile.is_class_property_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_class_property_disabled, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_name gdextension.StringName
 		property   gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_name)), pointers.Get(gd.InternalStringName(property))})
+	}{pointers.Get(gd.InternalStringName(class_name)), pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_class_property_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(class_name)
 	runtime.KeepAlive(property)
@@ -326,33 +332,38 @@ func (self class) IsClassPropertyDisabled(class_name String.Name, property Strin
 	return ret
 }
 func (self class) SetDisableFeature(feature Feature, disable bool) { //gd:EditorFeatureProfile.set_disable_feature
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_feature, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		feature Feature
 		disable bool
-	}{feature, disable})
+	}{feature, disable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_feature), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFeatureDisabled(feature Feature) bool { //gd:EditorFeatureProfile.is_feature_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_feature_disabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ feature Feature }{feature})
+	r_args := struct{ feature Feature }{feature}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_feature_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFeatureName(feature Feature) String.Readable { //gd:EditorFeatureProfile.get_feature_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_feature_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ feature Feature }{feature})
+	r_args := struct{ feature Feature }{feature}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_feature_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SaveToFile(path String.Readable) Error.Code { //gd:EditorFeatureProfile.save_to_file
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.save_to_file, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.save_to_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) LoadFromFile(path String.Readable) Error.Code { //gd:EditorFeatureProfile.load_from_file
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.load_from_file, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load_from_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)

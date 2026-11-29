@@ -20,7 +20,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -64,7 +64,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -192,11 +192,13 @@ func (self Instance) SetSize(value Vector3i.XYZ) Instance { //gd:PlaceholderText
 }
 
 func (self class) SetSize(size Vector3i.XYZ) { //gd:PlaceholderTexture3D.set_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_size, 0|(gdextension.SizeVector3i<<4), &struct{ size Vector3i.XYZ }{size})
+	r_args := struct{ size Vector3i.XYZ }{size}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector3i.XYZ { //gd:PlaceholderTexture3D.get_size
-	var r_ret = jumponly.Call[Vector3i.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_size, gdextension.SizeVector3i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3i.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector3i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

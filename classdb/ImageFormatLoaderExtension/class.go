@@ -16,7 +16,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -58,7 +58,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -281,11 +281,13 @@ func (class) _load_image(impl func(ptr gdclass.Receiver, image [1]gdclass.Image,
 }
 
 func (self class) AddFormatLoader() { //gd:ImageFormatLoaderExtension.add_format_loader
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_format_loader, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_format_loader), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveFormatLoader() { //gd:ImageFormatLoaderExtension.remove_format_loader
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_format_loader, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_format_loader), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsImageFormatLoaderExtension() Advanced         { return Advanced(o) }

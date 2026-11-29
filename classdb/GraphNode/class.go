@@ -26,7 +26,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -76,7 +76,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -680,24 +680,27 @@ func (class) _draw_port(impl func(ptr gdclass.Receiver, slot_index int64, positi
 }
 
 func (self class) SetTitle(title String.Readable) { //gd:GraphNode.set_title
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title, 0|(gdextension.SizeString<<4), &struct{ title gdextension.String }{pointers.Get(gd.InternalString(title))})
+	r_args := struct{ title gdextension.String }{pointers.Get(gd.InternalString(title))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_title), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 }
 func (self class) GetTitle() String.Readable { //gd:GraphNode.get_title
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_title, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_title), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTitlebarHbox() [1]gdclass.HBoxContainer { //gd:GraphNode.get_titlebar_hbox
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_titlebar_hbox, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_titlebar_hbox), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.HBoxContainer{gdclass.NewHBoxContainer(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) SetSlot(slot_index int64, enable_left_port bool, type_left int64, color_left Color.RGBA, enable_right_port bool, type_right int64, color_right Color.RGBA, custom_icon_left [1]gdclass.Texture2D, custom_icon_right [1]gdclass.Texture2D, draw_stylebox bool) { //gd:GraphNode.set_slot
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeColor<<28)|(gdextension.SizeObject<<32)|(gdextension.SizeObject<<36)|(gdextension.SizeBool<<40), &struct {
+	r_args := struct {
 		slot_index        int64
 		enable_left_port  bool
 		type_left         int64
@@ -708,242 +711,281 @@ func (self class) SetSlot(slot_index int64, enable_left_port bool, type_left int
 		custom_icon_left  gdextension.Object
 		custom_icon_right gdextension.Object
 		draw_stylebox     bool
-	}{slot_index, enable_left_port, type_left, color_left, enable_right_port, type_right, color_right, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon_left[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon_right[0])[0])), draw_stylebox})
+	}{slot_index, enable_left_port, type_left, color_left, enable_right_port, type_right, color_right, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon_left[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon_right[0])[0])), draw_stylebox}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeColor<<28)|(gdextension.SizeObject<<32)|(gdextension.SizeObject<<36)|(gdextension.SizeBool<<40)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_icon_left[0].Anchor())
 	runtime.KeepAlive(custom_icon_right[0].Anchor())
 }
 func (self class) ClearSlot(slot_index int64) { //gd:GraphNode.clear_slot
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_slot, 0|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_slot), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearAllSlots() { //gd:GraphNode.clear_all_slots
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_all_slots, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_all_slots), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSlotEnabledLeft(slot_index int64) bool { //gd:GraphNode.is_slot_enabled_left
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slot_enabled_left, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_slot_enabled_left), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotEnabledLeft(slot_index int64, enable bool) { //gd:GraphNode.set_slot_enabled_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_enabled_left, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		enable     bool
-	}{slot_index, enable})
+	}{slot_index, enable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_enabled_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSlotTypeLeft(slot_index int64, atype int64) { //gd:GraphNode.set_slot_type_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_type_left, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		atype      int64
-	}{slot_index, atype})
+	}{slot_index, atype}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_type_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotTypeLeft(slot_index int64) int64 { //gd:GraphNode.get_slot_type_left
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_slot_type_left, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_slot_type_left), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotColorLeft(slot_index int64, color Color.RGBA) { //gd:GraphNode.set_slot_color_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_color_left, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		color      Color.RGBA
-	}{slot_index, color})
+	}{slot_index, color}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_color_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotColorLeft(slot_index int64) Color.RGBA { //gd:GraphNode.get_slot_color_left
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_slot_color_left, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_slot_color_left), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotCustomIconLeft(slot_index int64, custom_icon [1]gdclass.Texture2D) { //gd:GraphNode.set_slot_custom_icon_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_custom_icon_left, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		slot_index  int64
 		custom_icon gdextension.Object
-	}{slot_index, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon[0])[0]))})
+	}{slot_index, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_custom_icon_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_icon[0].Anchor())
 }
 func (self class) GetSlotCustomIconLeft(slot_index int64) [1]gdclass.Texture2D { //gd:GraphNode.get_slot_custom_icon_left
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_slot_custom_icon_left, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_slot_custom_icon_left), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetSlotMetadataLeft(slot_index int64, value variant.Any) { //gd:GraphNode.set_slot_metadata_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_metadata_left, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		value      gdextension.Variant
-	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_metadata_left), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetSlotMetadataLeft(slot_index int64) variant.Any { //gd:GraphNode.get_slot_metadata_left
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_slot_metadata_left, gdextension.SizeVariant|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_left), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) IsSlotEnabledRight(slot_index int64) bool { //gd:GraphNode.is_slot_enabled_right
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slot_enabled_right, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_slot_enabled_right), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotEnabledRight(slot_index int64, enable bool) { //gd:GraphNode.set_slot_enabled_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_enabled_right, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		enable     bool
-	}{slot_index, enable})
+	}{slot_index, enable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_enabled_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSlotTypeRight(slot_index int64, atype int64) { //gd:GraphNode.set_slot_type_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_type_right, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		atype      int64
-	}{slot_index, atype})
+	}{slot_index, atype}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_type_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotTypeRight(slot_index int64) int64 { //gd:GraphNode.get_slot_type_right
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_slot_type_right, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_slot_type_right), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotColorRight(slot_index int64, color Color.RGBA) { //gd:GraphNode.set_slot_color_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_color_right, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		color      Color.RGBA
-	}{slot_index, color})
+	}{slot_index, color}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_color_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotColorRight(slot_index int64) Color.RGBA { //gd:GraphNode.get_slot_color_right
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_slot_color_right, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_slot_color_right), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotCustomIconRight(slot_index int64, custom_icon [1]gdclass.Texture2D) { //gd:GraphNode.set_slot_custom_icon_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_custom_icon_right, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		slot_index  int64
 		custom_icon gdextension.Object
-	}{slot_index, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon[0])[0]))})
+	}{slot_index, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(custom_icon[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_custom_icon_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_icon[0].Anchor())
 }
 func (self class) GetSlotCustomIconRight(slot_index int64) [1]gdclass.Texture2D { //gd:GraphNode.get_slot_custom_icon_right
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_slot_custom_icon_right, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_slot_custom_icon_right), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetSlotMetadataRight(slot_index int64, value variant.Any) { //gd:GraphNode.set_slot_metadata_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_metadata_right, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		value      gdextension.Variant
-	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{slot_index, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_metadata_right), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetSlotMetadataRight(slot_index int64) variant.Any { //gd:GraphNode.get_slot_metadata_right
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_slot_metadata_right, gdextension.SizeVariant|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_slot_metadata_right), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) IsSlotDrawStylebox(slot_index int64) bool { //gd:GraphNode.is_slot_draw_stylebox
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slot_draw_stylebox, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ slot_index int64 }{slot_index})
+	r_args := struct{ slot_index int64 }{slot_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_slot_draw_stylebox), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotDrawStylebox(slot_index int64, enable bool) { //gd:GraphNode.set_slot_draw_stylebox
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slot_draw_stylebox, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		slot_index int64
 		enable     bool
-	}{slot_index, enable})
+	}{slot_index, enable}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slot_draw_stylebox), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetIgnoreInvalidConnectionType(ignore bool) { //gd:GraphNode.set_ignore_invalid_connection_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ignore_invalid_connection_type, 0|(gdextension.SizeBool<<4), &struct{ ignore bool }{ignore})
+	r_args := struct{ ignore bool }{ignore}
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_ignore_invalid_connection_type), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIgnoringValidConnectionType() bool { //gd:GraphNode.is_ignoring_valid_connection_type
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_ignoring_valid_connection_type, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_ignoring_valid_connection_type), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlotsFocusMode(focus_mode Control.FocusMode) { //gd:GraphNode.set_slots_focus_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slots_focus_mode, 0|(gdextension.SizeInt<<4), &struct{ focus_mode Control.FocusMode }{focus_mode})
+	r_args := struct{ focus_mode Control.FocusMode }{focus_mode}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_slots_focus_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotsFocusMode() Control.FocusMode { //gd:GraphNode.get_slots_focus_mode
-	var r_ret = jumponly.Call[Control.FocusMode](gd.ObjectChecked(self.AsObject()), methods.get_slots_focus_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Control.FocusMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_slots_focus_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputPortCount() int64 { //gd:GraphNode.get_input_port_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_input_port_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_input_port_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputPortPosition(port_idx int64) Vector2.XY { //gd:GraphNode.get_input_port_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_input_port_position, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_input_port_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputPortType(port_idx int64) int64 { //gd:GraphNode.get_input_port_type
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_input_port_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_input_port_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputPortColor(port_idx int64) Color.RGBA { //gd:GraphNode.get_input_port_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_input_port_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_input_port_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputPortSlot(port_idx int64) int64 { //gd:GraphNode.get_input_port_slot
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_input_port_slot, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_input_port_slot), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputPortCount() int64 { //gd:GraphNode.get_output_port_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_output_port_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_output_port_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputPortPosition(port_idx int64) Vector2.XY { //gd:GraphNode.get_output_port_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_output_port_position, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_output_port_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputPortType(port_idx int64) int64 { //gd:GraphNode.get_output_port_type
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_output_port_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_output_port_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputPortColor(port_idx int64) Color.RGBA { //gd:GraphNode.get_output_port_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_output_port_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_output_port_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputPortSlot(port_idx int64) int64 { //gd:GraphNode.get_output_port_slot
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_output_port_slot, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ port_idx int64 }{port_idx})
+	r_args := struct{ port_idx int64 }{port_idx}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_output_port_slot), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

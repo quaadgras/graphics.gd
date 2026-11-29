@@ -37,7 +37,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -80,7 +80,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -480,65 +480,73 @@ func New() Instance {
 }
 
 func (self class) HasSetting(name String.Readable) bool { //gd:EditorSettings.has_setting
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_setting, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_setting), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSetting(name String.Readable, value variant.Any) { //gd:EditorSettings.set_setting
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_setting, 0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		name  gdextension.String
 		value gdextension.Variant
-	}{pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{pointers.Get(gd.InternalString(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_setting), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) GetSetting(name String.Readable) variant.Any { //gd:EditorSettings.get_setting
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_setting, gdextension.SizeVariant|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_setting), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) Erase(property String.Readable) { //gd:EditorSettings.erase
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase, 0|(gdextension.SizeString<<4), &struct{ property gdextension.String }{pointers.Get(gd.InternalString(property))})
+	r_args := struct{ property gdextension.String }{pointers.Get(gd.InternalString(property))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.erase), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
 }
 func (self class) SetInitialValue(name String.Name, value variant.Any, update_current bool) { //gd:EditorSettings.set_initial_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_initial_value, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		name           gdextension.StringName
 		value          gdextension.Variant
 		update_current bool
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value))), update_current})
+	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value))), update_current}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_initial_value), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) AddPropertyInfo(info Dictionary.Any) { //gd:EditorSettings.add_property_info
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_property_info, 0|(gdextension.SizeDictionary<<4), &struct{ info gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(info))})
+	r_args := struct{ info gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(info))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property_info), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(info)
 }
 func (self class) SetProjectMetadata(section String.Readable, key String.Readable, data variant.Any) { //gd:EditorSettings.set_project_metadata
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_project_metadata, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		section gdextension.String
 		key     gdextension.String
 		data    gdextension.Variant
-	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(data)))})
+	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(data)))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_project_metadata), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(section)
 	runtime.KeepAlive(key)
 	runtime.KeepAlive(data)
 }
 func (self class) GetProjectMetadata(section String.Readable, key String.Readable, def variant.Any) variant.Any { //gd:EditorSettings.get_project_metadata
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_project_metadata, gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		section gdextension.String
 		key     gdextension.String
 		def     gdextension.Variant
-	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(def)))})
+	}{pointers.Get(gd.InternalString(section)), pointers.Get(gd.InternalString(key)), gdextension.Variant(pointers.Get(gd.InternalVariant(def)))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_project_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(section)
 	runtime.KeepAlive(key)
@@ -547,59 +555,67 @@ func (self class) GetProjectMetadata(section String.Readable, key String.Readabl
 	return ret
 }
 func (self class) SetFavorites(dirs Packed.Strings) { //gd:EditorSettings.set_favorites
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_favorites, 0|(gdextension.SizePackedArray<<4), &struct {
+	r_args := struct {
 		dirs gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(dirs))})
+	}{pointers.Get(gd.InternalPackedStrings(dirs))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_favorites), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dirs)
 }
 func (self class) GetFavorites() Packed.Strings { //gd:EditorSettings.get_favorites
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_favorites, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_favorites), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetRecentDirs(dirs Packed.Strings) { //gd:EditorSettings.set_recent_dirs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_recent_dirs, 0|(gdextension.SizePackedArray<<4), &struct {
+	r_args := struct {
 		dirs gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(dirs))})
+	}{pointers.Get(gd.InternalPackedStrings(dirs))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_recent_dirs), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dirs)
 }
 func (self class) GetRecentDirs() Packed.Strings { //gd:EditorSettings.get_recent_dirs
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_recent_dirs, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](jumponly.Call[gdunsafe.PackedArray[byte]](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_recent_dirs), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetBuiltinActionOverride(name String.Readable, actions_list Array.Contains[[1]gdclass.InputEvent]) { //gd:EditorSettings.set_builtin_action_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_builtin_action_override, 0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8), &struct {
+	r_args := struct {
 		name         gdextension.String
 		actions_list gdextension.Array
-	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalArray(actions_list))})
+	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalArray(actions_list))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_builtin_action_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(actions_list)
 }
 func (self class) AddShortcut(path String.Readable, shortcut [1]gdclass.Shortcut) { //gd:EditorSettings.add_shortcut
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_shortcut, 0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		path     gdextension.String
 		shortcut gdextension.Object
-	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0]))})
+	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_shortcut), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(shortcut[0].Anchor())
 }
 func (self class) RemoveShortcut(path String.Readable) { //gd:EditorSettings.remove_shortcut
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_shortcut, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_shortcut), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) IsShortcut(path String.Readable, event [1]gdclass.InputEvent) bool { //gd:EditorSettings.is_shortcut
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_shortcut, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		path  gdextension.String
 		event gdextension.Object
-	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]))})
+	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_shortcut), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(event[0].Anchor())
@@ -607,40 +623,46 @@ func (self class) IsShortcut(path String.Readable, event [1]gdclass.InputEvent) 
 	return ret
 }
 func (self class) HasShortcut(path String.Readable) bool { //gd:EditorSettings.has_shortcut
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_shortcut, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_shortcut), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetShortcut(path String.Readable) [1]gdclass.Shortcut { //gd:EditorSettings.get_shortcut
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_shortcut, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_shortcut), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.Shortcut{gdclass.NewShortcut(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetShortcutList() Packed.Strings { //gd:EditorSettings.get_shortcut_list
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_shortcut_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_shortcut_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) CheckChangedSettingsInGroup(setting_prefix String.Readable) bool { //gd:EditorSettings.check_changed_settings_in_group
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.check_changed_settings_in_group, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ setting_prefix gdextension.String }{pointers.Get(gd.InternalString(setting_prefix))})
+	r_args := struct{ setting_prefix gdextension.String }{pointers.Get(gd.InternalString(setting_prefix))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.check_changed_settings_in_group), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(setting_prefix)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetChangedSettings() Packed.Strings { //gd:EditorSettings.get_changed_settings
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_changed_settings, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_changed_settings), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) MarkSettingChanged(setting String.Readable) { //gd:EditorSettings.mark_setting_changed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.mark_setting_changed, 0|(gdextension.SizeString<<4), &struct{ setting gdextension.String }{pointers.Get(gd.InternalString(setting))})
+	r_args := struct{ setting gdextension.String }{pointers.Get(gd.InternalString(setting))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.mark_setting_changed), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(setting)
 }

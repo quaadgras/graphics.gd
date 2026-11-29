@@ -64,7 +64,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -104,7 +104,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -802,12 +802,13 @@ func (class) _can_import_threaded(impl func(ptr gdclass.Receiver) bool) (cb gd.E
 }
 
 func (self class) AppendImportExternalResource(path String.Readable, custom_options Dictionary.Any, custom_importer String.Readable, generator_parameters variant.Any) Error.Code { //gd:EditorImportPlugin.append_import_external_resource
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_import_external_resource, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16), &struct {
+	r_args := struct {
 		path                 gdextension.String
 		custom_options       gdextension.Dictionary
 		custom_importer      gdextension.String
 		generator_parameters gdextension.Variant
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(custom_options)), pointers.Get(gd.InternalString(custom_importer)), gdextension.Variant(pointers.Get(gd.InternalVariant(generator_parameters)))})
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(custom_options)), pointers.Get(gd.InternalString(custom_importer)), gdextension.Variant(pointers.Get(gd.InternalVariant(generator_parameters)))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.append_import_external_resource), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(custom_options)

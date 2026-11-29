@@ -19,7 +19,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -59,7 +59,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -181,7 +181,8 @@ func New() Instance {
 }
 
 func (self class) SetTimeout(timeout float64) [1]gdclass.AwaitTweener { //gd:AwaitTweener.set_timeout
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_timeout, gdextension.SizeObject|(gdextension.SizeFloat<<4), &struct{ timeout float64 }{timeout})
+	r_args := struct{ timeout float64 }{timeout}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.set_timeout), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AwaitTweener{gdclass.NewAwaitTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

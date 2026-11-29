@@ -14,7 +14,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -56,7 +56,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -384,7 +384,8 @@ func (class) _can_generate_small_preview(impl func(ptr gdclass.Receiver) bool) (
 }
 
 func (self class) RequestDrawAndWait(viewport RID.Any) { //gd:EditorResourcePreviewGenerator.request_draw_and_wait
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.request_draw_and_wait, 0|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.request_draw_and_wait), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsEditorResourcePreviewGenerator() Advanced         { return Advanced(o) }

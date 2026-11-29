@@ -7,7 +7,9 @@ package SceneReplicationConfig
 import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/Path"
 import "graphics.gd/variant/String"
@@ -60,7 +62,8 @@ func (self Instance) PropertySetWatch(path string, enabled bool) { //gd:SceneRep
 //
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetSync(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_sync
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.property_get_sync, gdextension.SizeBool|(gdextension.SizeNodePath<<4), &struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))})
+	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_sync), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -71,10 +74,11 @@ func (self class) PropertyGetSync(path Path.ToNode) bool { //gd:SceneReplication
 //
 // [PropertySetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertySetReplicationMode
 func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneReplicationConfig.property_set_sync
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.property_set_sync, 0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		path    gdextension.NodePath
 		enabled bool
-	}{pointers.Get(gd.InternalNodePath(path)), enabled})
+	}{pointers.Get(gd.InternalNodePath(path)), enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_sync), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -83,7 +87,8 @@ func (self class) PropertySetSync(path Path.ToNode, enabled bool) { //gd:SceneRe
 //
 // [PropertyGetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertyGetReplicationMode
 func (self class) PropertyGetWatch(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_watch
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.property_get_watch, gdextension.SizeBool|(gdextension.SizeNodePath<<4), &struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))})
+	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_watch), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -94,10 +99,11 @@ func (self class) PropertyGetWatch(path Path.ToNode) bool { //gd:SceneReplicatio
 //
 // [PropertySetReplicationMode]: https://pkg.go.dev/graphics.gd/classdb/SceneReplicationConfig#Instance.PropertySetReplicationMode
 func (self class) PropertySetWatch(path Path.ToNode, enabled bool) { //gd:SceneReplicationConfig.property_set_watch
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.property_set_watch, 0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		path    gdextension.NodePath
 		enabled bool
-	}{pointers.Get(gd.InternalNodePath(path)), enabled})
+	}{pointers.Get(gd.InternalNodePath(path)), enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_watch), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }

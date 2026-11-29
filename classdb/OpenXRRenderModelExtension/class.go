@@ -12,7 +12,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -56,7 +56,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -287,86 +287,99 @@ func New() Instance {
 }
 
 func (self class) IsActive() bool { //gd:OpenXRRenderModelExtension.is_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_active), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RenderModelCreate(render_model_id int64) RID.Any { //gd:OpenXRRenderModelExtension.render_model_create
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.render_model_create, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ render_model_id int64 }{render_model_id})
+	r_args := struct{ render_model_id int64 }{render_model_id}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.render_model_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RenderModelDestroy(render_model RID.Any) { //gd:OpenXRRenderModelExtension.render_model_destroy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.render_model_destroy, 0|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.render_model_destroy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RenderModelGetAll() Array.Contains[RID.Any] { //gd:OpenXRRenderModelExtension.render_model_get_all
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.render_model_get_all, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.render_model_get_all), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) RenderModelNewSceneInstance(render_model RID.Any) [1]gdclass.Node3D { //gd:OpenXRRenderModelExtension.render_model_new_scene_instance
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.render_model_new_scene_instance, gdextension.SizeObject|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.render_model_new_scene_instance), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node3D{gdclass.NewNode3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RenderModelGetSubactionPaths(render_model RID.Any) Packed.Strings { //gd:OpenXRRenderModelExtension.render_model_get_subaction_paths
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.render_model_get_subaction_paths, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.render_model_get_subaction_paths), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) RenderModelGetTopLevelPath(render_model RID.Any) String.Readable { //gd:OpenXRRenderModelExtension.render_model_get_top_level_path
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.render_model_get_top_level_path, gdextension.SizeString|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.render_model_get_top_level_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) RenderModelGetConfidence(render_model RID.Any) XRPose.TrackingConfidence { //gd:OpenXRRenderModelExtension.render_model_get_confidence
-	var r_ret = noescape.Call[XRPose.TrackingConfidence](gd.ObjectChecked(self.AsObject()), methods.render_model_get_confidence, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.To[XRPose.TrackingConfidence](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.render_model_get_confidence), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RenderModelGetRootTransform(render_model RID.Any) Transform3D.BasisOrigin { //gd:OpenXRRenderModelExtension.render_model_get_root_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.render_model_get_root_transform, gdextension.SizeTransform3D|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.render_model_get_root_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) RenderModelGetAnimatableNodeCount(render_model RID.Any) int64 { //gd:OpenXRRenderModelExtension.render_model_get_animatable_node_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.render_model_get_animatable_node_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ render_model RID.Any }{render_model})
+	r_args := struct{ render_model RID.Any }{render_model}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.render_model_get_animatable_node_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RenderModelGetAnimatableNodeName(render_model RID.Any, index int64) String.Readable { //gd:OpenXRRenderModelExtension.render_model_get_animatable_node_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.render_model_get_animatable_node_name, gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		render_model RID.Any
 		index        int64
-	}{render_model, index})
+	}{render_model, index}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.render_model_get_animatable_node_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) RenderModelIsAnimatableNodeVisible(render_model RID.Any, index int64) bool { //gd:OpenXRRenderModelExtension.render_model_is_animatable_node_visible
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.render_model_is_animatable_node_visible, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		render_model RID.Any
 		index        int64
-	}{render_model, index})
+	}{render_model, index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.render_model_is_animatable_node_visible), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RenderModelGetAnimatableNodeTransform(render_model RID.Any, index int64) Transform3D.BasisOrigin { //gd:OpenXRRenderModelExtension.render_model_get_animatable_node_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.render_model_get_animatable_node_transform, gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		render_model RID.Any
 		index        int64
-	}{render_model, index})
+	}{render_model, index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.render_model_get_animatable_node_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret

@@ -26,7 +26,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -67,7 +67,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -385,12 +385,13 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) LoadThreadedRequest(path String.Readable, type_hint String.Readable, use_sub_threads bool, cache_mode CacheMode) Error.Code { //gd:ResourceLoader.load_threaded_request
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.load_threaded_request, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		path            gdextension.String
 		type_hint       gdextension.String
 		use_sub_threads bool
 		cache_mode      CacheMode
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), use_sub_threads, cache_mode})
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), use_sub_threads, cache_mode}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.load_threaded_request), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = Error.Code(r_ret)
@@ -398,10 +399,11 @@ func (self class) LoadThreadedRequest(path String.Readable, type_hint String.Rea
 }
 func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any) ThreadLoadStatus { //gd:ResourceLoader.load_threaded_get_status
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[ThreadLoadStatus](gdreference.GetObject(self.AsObject()[0]), methods.load_threaded_get_status, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8), &struct {
+	r_args := struct {
 		path     gdextension.String
 		progress gdextension.Array
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalArray(progress))})
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalArray(progress))}
+	var r_ret = gdcast.To[ThreadLoadStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.load_threaded_get_status), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(progress)
 	var ret = r_ret
@@ -409,18 +411,20 @@ func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any
 }
 func (self class) LoadThreadedGet(path String.Readable) [1]gdclass.Resource { //gd:ResourceLoader.load_threaded_get
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.load_threaded_get, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.load_threaded_get), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Load(path String.Readable, type_hint String.Readable, cache_mode CacheMode) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.load, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		path       gdextension.String
 		type_hint  gdextension.String
 		cache_mode CacheMode
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), cache_mode})
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), cache_mode}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.load), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -428,55 +432,63 @@ func (self class) Load(path String.Readable, type_hint String.Readable, cache_mo
 }
 func (self class) GetRecognizedExtensionsForType(atype String.Readable) Packed.Strings { //gd:ResourceLoader.get_recognized_extensions_for_type
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_recognized_extensions_for_type, gdextension.SizePackedArray|(gdextension.SizeString<<4), &struct{ atype gdextension.String }{pointers.Get(gd.InternalString(atype))})
+	r_args := struct{ atype gdextension.String }{pointers.Get(gd.InternalString(atype))}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_recognized_extensions_for_type), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(atype)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) AddResourceFormatLoader(format_loader [1]gdclass.ResourceFormatLoader, at_front bool) { //gd:ResourceLoader.add_resource_format_loader
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_resource_format_loader, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		format_loader gdextension.Object
 		at_front      bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0])), at_front})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0])), at_front}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.add_resource_format_loader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_loader[0].Anchor())
 }
 func (self class) RemoveResourceFormatLoader(format_loader [1]gdclass.ResourceFormatLoader) { //gd:ResourceLoader.remove_resource_format_loader
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_resource_format_loader, 0|(gdextension.SizeObject<<4), &struct{ format_loader gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0]))})
+	r_args := struct{ format_loader gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0]))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.remove_resource_format_loader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_loader[0].Anchor())
 }
 func (self class) SetAbortOnMissingResources(abort bool) { //gd:ResourceLoader.set_abort_on_missing_resources
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_abort_on_missing_resources, 0|(gdextension.SizeBool<<4), &struct{ abort bool }{abort})
+	r_args := struct{ abort bool }{abort}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_abort_on_missing_resources), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetDependencies(path String.Readable) Packed.Strings { //gd:ResourceLoader.get_dependencies
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_dependencies, gdextension.SizePackedArray|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_dependencies), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) HasCached(path String.Readable) bool { //gd:ResourceLoader.has_cached
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_cached, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_cached), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCachedRef(path String.Readable) [1]gdclass.Resource { //gd:ResourceLoader.get_cached_ref
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_cached_ref, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.get_cached_ref), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Exists(path String.Readable, type_hint String.Readable) bool { //gd:ResourceLoader.exists
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.exists, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		path      gdextension.String
 		type_hint gdextension.String
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint))})
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = r_ret
@@ -484,14 +496,16 @@ func (self class) Exists(path String.Readable, type_hint String.Readable) bool {
 }
 func (self class) GetResourceUid(path String.Readable) int64 { //gd:ResourceLoader.get_resource_uid
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_resource_uid, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_resource_uid), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) ListDirectory(directory_path String.Readable) Packed.Strings { //gd:ResourceLoader.list_directory
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.list_directory, gdextension.SizePackedArray|(gdextension.SizeString<<4), &struct{ directory_path gdextension.String }{pointers.Get(gd.InternalString(directory_path))})
+	r_args := struct{ directory_path gdextension.String }{pointers.Get(gd.InternalString(directory_path))}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.list_directory), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(directory_path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

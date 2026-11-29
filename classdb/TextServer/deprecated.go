@@ -7,7 +7,9 @@ package TextServer
 import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/Float"
 import "graphics.gd/variant/String"
@@ -116,7 +118,8 @@ func (self MoreArgs) PercentSign(language string) string { //gd:TextServer.perce
 //
 // [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 func (self class) FontGetGlobalOversampling() float64 { //gd:TextServer.font_get_global_oversampling
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.font_get_global_oversampling, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.font_get_global_oversampling), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -126,7 +129,8 @@ func (self class) FontGetGlobalOversampling() float64 { //gd:TextServer.font_get
 //
 // [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 func (self class) FontSetGlobalOversampling(oversampling float64) { //gd:TextServer.font_set_global_oversampling
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.font_set_global_oversampling, 0|(gdextension.SizeFloat<<4), &struct{ oversampling float64 }{oversampling})
+	r_args := struct{ oversampling float64 }{oversampling}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.font_set_global_oversampling), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -134,10 +138,11 @@ func (self class) FontSetGlobalOversampling(oversampling float64) { //gd:TextSer
 //
 // [TranslationServer.FormatNumber]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#FormatNumber
 func (self class) FormatNumber(number String.Readable, language String.Readable) String.Readable { //gd:TextServer.format_number
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.format_number, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		number   gdextension.String
 		language gdextension.String
-	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))})
+	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.format_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -149,10 +154,11 @@ func (self class) FormatNumber(number String.Readable, language String.Readable)
 //
 // [TranslationServer.ParseNumber]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#ParseNumber
 func (self class) ParseNumber(number String.Readable, language String.Readable) String.Readable { //gd:TextServer.parse_number
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.parse_number, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		number   gdextension.String
 		language gdextension.String
-	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))})
+	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(language))}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.parse_number), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(language)
@@ -164,7 +170,8 @@ func (self class) ParseNumber(number String.Readable, language String.Readable) 
 //
 // [TranslationServer.GetPercentSign]: https://pkg.go.dev/graphics.gd/classdb/TranslationServer#GetPercentSign
 func (self class) PercentSign(language String.Readable) String.Readable { //gd:TextServer.percent_sign
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.percent_sign, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.percent_sign), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))

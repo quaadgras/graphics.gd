@@ -804,6 +804,12 @@ func method_call_any_escapes(method, object uintptr, shape Shape, args unsafe.Po
 // the engine's. The result and the error come back by value either way:
 // the engine writes them after the method has run, which can be Go code.
 func gd_object_call(method, object uintptr, args []Variant, result *Variant, err *Error) {
+	if !threadcheck.Main() && !threadcheck.Engine() {
+		// a goroutine of the program's own: variadic calls cannot be put in
+		// the ring, so the main thread makes the call, in the ring's order.
+		ring.Threads.Run(func() { gd_object_call(method, object, args, result, err) })
+		return
+	}
 	if threadcheck.Main() && fastcb.Resident() && variantDepth < len(variantPacks) && len(args) <= len(variantPacks[0].args) {
 		p := &variantPacks[variantDepth]
 		variantDepth++
@@ -1161,6 +1167,7 @@ func virtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
 // goroutine that is on neither the main thread nor one of the engine's, the
 // call is handed to the main thread, and one with a result waits for it.
 func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
+	args = noescape(args) // copied before anything can move it
 	var result T
 	if unsafe.Sizeof(result) == 0 {
 		if threadcheck.Main() {
@@ -1203,17 +1210,15 @@ func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsa
 	return crossingCall[T](obj.raw, method.raw, shape, args)
 }
 
-// CallShapedAnywhere is [Object.CallShaped] made on the calling thread,
-// whatever thread that is, and at once: it is not ordered after the calls
-// that are being held back. It is only for the methods that the engine
-// itself guards against concurrent use.
+// CallShapedAnywhere is [Object.CallShaped] for the methods that the engine
+// itself guards against concurrent use, which a goroutine of the program's
+// own calls on its own thread, at once, instead of having the main thread
+// make the call. On the main thread it is [Object.CallShaped].
 func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
-	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
-		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
-			return residentCall[T](obj.raw, method.raw, shape, n, args)
-		}
+	if threadcheck.Main() {
+		return obj.CallShaped[T](method, shape, args) // in order, on the main thread
 	}
-	return crossingCall[T](obj.raw, method.raw, shape, args)
+	return crossingCall[T](obj.raw, method.raw, shape, noescape(args)) // copied before anything can move it
 }
 
 // residentCall crosses without leaving Go's scheduler, which the main

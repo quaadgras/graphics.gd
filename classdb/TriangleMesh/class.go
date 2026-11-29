@@ -18,7 +18,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -58,7 +58,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -232,34 +232,38 @@ func New() Instance {
 }
 
 func (self class) CreateFromFaces(faces Packed.Array[Vector3.XYZ]) bool { //gd:TriangleMesh.create_from_faces
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.create_from_faces, gdextension.SizeBool|(gdextension.SizePackedArray<<4), &struct {
+	r_args := struct {
 		faces gdextension.PackedArray[Vector3.XYZ]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](faces))})
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](faces))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.create_from_faces), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(faces)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFaces() Packed.Array[Vector3.XYZ] { //gd:TriangleMesh.get_faces
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_faces, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_faces), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) IntersectSegment(begin Vector3.XYZ, end Vector3.XYZ) Dictionary.Any { //gd:TriangleMesh.intersect_segment
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.intersect_segment, gdextension.SizeDictionary|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		begin Vector3.XYZ
 		end   Vector3.XYZ
-	}{begin, end})
+	}{begin, end}
+	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.intersect_segment), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) IntersectRay(begin Vector3.XYZ, dir Vector3.XYZ) Dictionary.Any { //gd:TriangleMesh.intersect_ray
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.intersect_ray, gdextension.SizeDictionary|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		begin Vector3.XYZ
 		dir   Vector3.XYZ
-	}{begin, dir})
+	}{begin, dir}
+	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.intersect_ray), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret

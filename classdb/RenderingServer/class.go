@@ -38,7 +38,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -93,7 +93,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -5811,38 +5811,41 @@ func SetRenderLoopEnabled(value bool) { //gd:RenderingServer.render_loop_enabled
 
 func (self class) Texture2dCreate(image [1]gdclass.Image) RID.Any { //gd:RenderingServer.texture_2d_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_create, gdextension.SizeRID|(gdextension.SizeObject<<4), &struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))})
+	r_args := struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_2d_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture2dLayeredCreate(layers Array.Contains[[1]gdclass.Image], layered_type TextureLayeredType) RID.Any { //gd:RenderingServer.texture_2d_layered_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_layered_create, gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layers       gdextension.Array
 		layered_type TextureLayeredType
-	}{pointers.Get(gd.InternalArray(layers)), layered_type})
+	}{pointers.Get(gd.InternalArray(layers)), layered_type}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_2d_layered_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(layers)
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture3dCreate(format Image.Format, width int64, height int64, depth int64, mipmaps bool, data Array.Contains[[1]gdclass.Image]) RID.Any { //gd:RenderingServer.texture_3d_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_3d_create, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeArray<<24), &struct {
+	r_args := struct {
 		format  Image.Format
 		width   int64
 		height  int64
 		depth   int64
 		mipmaps bool
 		data    gdextension.Array
-	}{format, width, height, depth, mipmaps, pointers.Get(gd.InternalArray(data))})
+	}{format, width, height, depth, mipmaps, pointers.Get(gd.InternalArray(data))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_3d_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeArray<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureCreateFromNativeHandle(atype TextureType, format Image.Format, native_handle int64, width int64, height int64, depth int64, layers int64, layered_type TextureLayeredType) RID.Any { //gd:RenderingServer.texture_create_from_native_handle
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_create_from_native_handle, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		atype         TextureType
 		format        Image.Format
 		native_handle int64
@@ -5851,1148 +5854,1303 @@ func (self class) TextureCreateFromNativeHandle(atype TextureType, format Image.
 		depth         int64
 		layers        int64
 		layered_type  TextureLayeredType
-	}{atype, format, native_handle, width, height, depth, layers, layered_type})
+	}{atype, format, native_handle, width, height, depth, layers, layered_type}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_create_from_native_handle), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureDrawableCreate(width int64, height int64, format TextureDrawableFormat, color Color.RGBA, with_mipmaps bool) RID.Any { //gd:RenderingServer.texture_drawable_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_drawable_create, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		width        int64
 		height       int64
 		format       TextureDrawableFormat
 		color        Color.RGBA
 		with_mipmaps bool
-	}{width, height, format, color, with_mipmaps})
+	}{width, height, format, color, with_mipmaps}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_drawable_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture2dUpdate(texture RID.Any, image [1]gdclass.Image, layer int64) { //gd:RenderingServer.texture_2d_update
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_update, 0|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		texture RID.Any
 		image   gdextension.Object
 		layer   int64
-	}{texture, gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), layer})
+	}{texture, gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), layer}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_2d_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) Texture3dUpdate(texture RID.Any, data Array.Contains[[1]gdclass.Image]) { //gd:RenderingServer.texture_3d_update
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_3d_update, 0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		data    gdextension.Array
-	}{texture, pointers.Get(gd.InternalArray(data))})
+	}{texture, pointers.Get(gd.InternalArray(data))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_3d_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
 func (self class) TextureDrawableBlitRect(textures Array.Contains[RID.Any], rect Rect2i.PositionSize, material RID.Any, modulate Color.RGBA, source_textures Array.Contains[RID.Any], to_mipmap int64) { //gd:RenderingServer.texture_drawable_blit_rect
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_drawable_blit_rect, 0|(gdextension.SizeArray<<4)|(gdextension.SizeRect2i<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeArray<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		textures        gdextension.Array
 		rect            Rect2i.PositionSize
 		material        RID.Any
 		modulate        Color.RGBA
 		source_textures gdextension.Array
 		to_mipmap       int64
-	}{pointers.Get(gd.InternalArray(textures)), rect, material, modulate, pointers.Get(gd.InternalArray(source_textures)), to_mipmap})
+	}{pointers.Get(gd.InternalArray(textures)), rect, material, modulate, pointers.Get(gd.InternalArray(source_textures)), to_mipmap}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_drawable_blit_rect), gdunsafe.Shape(0|(gdextension.SizeArray<<4)|(gdextension.SizeRect2i<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeArray<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(textures)
 	runtime.KeepAlive(source_textures)
 }
 func (self class) Texture2dPlaceholderCreate() RID.Any { //gd:RenderingServer.texture_2d_placeholder_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_placeholder_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_2d_placeholder_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture2dLayeredPlaceholderCreate(layered_type TextureLayeredType) RID.Any { //gd:RenderingServer.texture_2d_layered_placeholder_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_layered_placeholder_create, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ layered_type TextureLayeredType }{layered_type})
+	r_args := struct{ layered_type TextureLayeredType }{layered_type}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_2d_layered_placeholder_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture3dPlaceholderCreate() RID.Any { //gd:RenderingServer.texture_3d_placeholder_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_3d_placeholder_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_3d_placeholder_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Texture2dGet(texture RID.Any) [1]gdclass.Image { //gd:RenderingServer.texture_2d_get
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_get, gdextension.SizeObject|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.texture_2d_get), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Texture2dLayerGet(texture RID.Any, layer int64) [1]gdclass.Image { //gd:RenderingServer.texture_2d_layer_get
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.texture_2d_layer_get, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		layer   int64
-	}{texture, layer})
+	}{texture, layer}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.texture_2d_layer_get), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Texture3dGet(texture RID.Any) Array.Contains[[1]gdclass.Image] { //gd:RenderingServer.texture_3d_get
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.texture_3d_get, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.texture_3d_get), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) TextureDrawableGenerateMipmaps(texture RID.Any) { //gd:RenderingServer.texture_drawable_generate_mipmaps
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_drawable_generate_mipmaps, 0|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_drawable_generate_mipmaps), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) TextureDrawableGetDefaultMaterial() RID.Any { //gd:RenderingServer.texture_drawable_get_default_material
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_drawable_get_default_material, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_drawable_get_default_material), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureReplace(texture RID.Any, by_texture RID.Any) { //gd:RenderingServer.texture_replace
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_replace, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		texture    RID.Any
 		by_texture RID.Any
-	}{texture, by_texture})
+	}{texture, by_texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_replace), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) TextureSetSizeOverride(texture RID.Any, width int64, height int64) { //gd:RenderingServer.texture_set_size_override
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_set_size_override, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		texture RID.Any
 		width   int64
 		height  int64
-	}{texture, width, height})
+	}{texture, width, height}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_set_size_override), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) TextureSetPath(texture RID.Any, path String.Readable) { //gd:RenderingServer.texture_set_path
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_set_path, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		path    gdextension.String
-	}{texture, pointers.Get(gd.InternalString(path))})
+	}{texture, pointers.Get(gd.InternalString(path))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_set_path), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 }
 func (self class) TextureGetPath(texture RID.Any) String.Readable { //gd:RenderingServer.texture_get_path
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.texture_get_path, gdextension.SizeString|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.texture_get_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TextureGetFormat(texture RID.Any) Image.Format { //gd:RenderingServer.texture_get_format
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Image.Format](gdreference.GetObject(self.AsObject()[0]), methods.texture_get_format, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	var r_ret = gdcast.To[Image.Format](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.texture_get_format), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureSetForceRedrawIfVisible(texture RID.Any, enable bool) { //gd:RenderingServer.texture_set_force_redraw_if_visible
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_set_force_redraw_if_visible, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		enable  bool
-	}{texture, enable})
+	}{texture, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_set_force_redraw_if_visible), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) TextureRdCreate(rd_texture RID.Any, layer_type TextureLayeredType) RID.Any { //gd:RenderingServer.texture_rd_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_rd_create, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rd_texture RID.Any
 		layer_type TextureLayeredType
-	}{rd_texture, layer_type})
+	}{rd_texture, layer_type}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_rd_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureGetRdTexture(texture RID.Any, srgb bool) RID.Any { //gd:RenderingServer.texture_get_rd_texture
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_get_rd_texture, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		srgb    bool
-	}{texture, srgb})
+	}{texture, srgb}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_get_rd_texture), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureGetNativeHandle(texture RID.Any, srgb bool) int64 { //gd:RenderingServer.texture_get_native_handle
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.texture_get_native_handle, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		texture RID.Any
 		srgb    bool
-	}{texture, srgb})
+	}{texture, srgb}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.texture_get_native_handle), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ShaderCreate() RID.Any { //gd:RenderingServer.shader_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.shader_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.shader_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ShaderSetCode(shader RID.Any, code String.Readable) { //gd:RenderingServer.shader_set_code
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.shader_set_code, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		shader RID.Any
 		code   gdextension.String
-	}{shader, pointers.Get(gd.InternalString(code))})
+	}{shader, pointers.Get(gd.InternalString(code))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shader_set_code), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(code)
 }
 func (self class) ShaderSetPathHint(shader RID.Any, path String.Readable) { //gd:RenderingServer.shader_set_path_hint
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.shader_set_path_hint, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		shader RID.Any
 		path   gdextension.String
-	}{shader, pointers.Get(gd.InternalString(path))})
+	}{shader, pointers.Get(gd.InternalString(path))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shader_set_path_hint), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 }
 func (self class) ShaderGetCode(shader RID.Any) String.Readable { //gd:RenderingServer.shader_get_code
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.shader_get_code, gdextension.SizeString|(gdextension.SizeRID<<4), &struct{ shader RID.Any }{shader})
+	r_args := struct{ shader RID.Any }{shader}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.shader_get_code), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetShaderParameterList(shader RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.get_shader_parameter_list
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_shader_parameter_list, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ shader RID.Any }{shader})
+	r_args := struct{ shader RID.Any }{shader}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ShaderGetParameterDefault(shader RID.Any, name String.Name) variant.Any { //gd:RenderingServer.shader_get_parameter_default
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.shader_get_parameter_default, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		shader RID.Any
 		name   gdextension.StringName
-	}{shader, pointers.Get(gd.InternalStringName(name))})
+	}{shader, pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.shader_get_parameter_default), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) ShaderSetDefaultTextureParameter(shader RID.Any, name String.Name, texture RID.Any, index int64) { //gd:RenderingServer.shader_set_default_texture_parameter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.shader_set_default_texture_parameter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		shader  RID.Any
 		name    gdextension.StringName
 		texture RID.Any
 		index   int64
-	}{shader, pointers.Get(gd.InternalStringName(name)), texture, index})
+	}{shader, pointers.Get(gd.InternalStringName(name)), texture, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shader_set_default_texture_parameter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) ShaderGetDefaultTextureParameter(shader RID.Any, name String.Name, index int64) RID.Any { //gd:RenderingServer.shader_get_default_texture_parameter
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.shader_get_default_texture_parameter, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		shader RID.Any
 		name   gdextension.StringName
 		index  int64
-	}{shader, pointers.Get(gd.InternalStringName(name)), index})
+	}{shader, pointers.Get(gd.InternalStringName(name)), index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.shader_get_default_texture_parameter), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) MaterialCreate() RID.Any { //gd:RenderingServer.material_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.material_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.material_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MaterialSetShader(shader_material RID.Any, shader RID.Any) { //gd:RenderingServer.material_set_shader
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.material_set_shader, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		shader_material RID.Any
 		shader          RID.Any
-	}{shader_material, shader})
+	}{shader_material, shader}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_shader), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MaterialSetParam(material RID.Any, parameter String.Name, value variant.Any) { //gd:RenderingServer.material_set_param
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.material_set_param, 0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		material  RID.Any
 		parameter gdextension.StringName
 		value     gdextension.Variant
-	}{material, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{material, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(parameter)
 	runtime.KeepAlive(value)
 }
 func (self class) MaterialGetParam(material RID.Any, parameter String.Name) variant.Any { //gd:RenderingServer.material_get_param
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.material_get_param, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		material  RID.Any
 		parameter gdextension.StringName
-	}{material, pointers.Get(gd.InternalStringName(parameter))})
+	}{material, pointers.Get(gd.InternalStringName(parameter))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.material_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) MaterialSetRenderPriority(material RID.Any, priority int64) { //gd:RenderingServer.material_set_render_priority
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.material_set_render_priority, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		material RID.Any
 		priority int64
-	}{material, priority})
+	}{material, priority}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_render_priority), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MaterialSetNextPass(material RID.Any, next_material RID.Any) { //gd:RenderingServer.material_set_next_pass
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.material_set_next_pass, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		material      RID.Any
 		next_material RID.Any
-	}{material, next_material})
+	}{material, next_material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_next_pass), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MaterialSetUseDebanding(enable bool) { //gd:RenderingServer.material_set_use_debanding
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.material_set_use_debanding, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.material_set_use_debanding), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshCreateFromSurfaces(surfaces Array.Contains[Dictionary.Any], blend_shape_count int64) RID.Any { //gd:RenderingServer.mesh_create_from_surfaces
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.mesh_create_from_surfaces, gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		surfaces          gdextension.Array
 		blend_shape_count int64
-	}{pointers.Get(gd.InternalArray(surfaces)), blend_shape_count})
+	}{pointers.Get(gd.InternalArray(surfaces)), blend_shape_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.mesh_create_from_surfaces), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(surfaces)
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshCreate() RID.Any { //gd:RenderingServer.mesh_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.mesh_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.mesh_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatOffset(format ArrayFormat, vertex_count int64, array_index int64) int64 { //gd:RenderingServer.mesh_surface_get_format_offset
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_offset, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
 		array_index  int64
-	}{format, vertex_count, array_index})
+	}{format, vertex_count, array_index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_offset), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatVertexStride(format ArrayFormat, vertex_count int64) int64 { //gd:RenderingServer.mesh_surface_get_format_vertex_stride
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_vertex_stride, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
-	}{format, vertex_count})
+	}{format, vertex_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_vertex_stride), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatNormalTangentStride(format ArrayFormat, vertex_count int64) int64 { //gd:RenderingServer.mesh_surface_get_format_normal_tangent_stride
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_normal_tangent_stride, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
-	}{format, vertex_count})
+	}{format, vertex_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_normal_tangent_stride), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatAttributeStride(format ArrayFormat, vertex_count int64) int64 { //gd:RenderingServer.mesh_surface_get_format_attribute_stride
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_attribute_stride, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
-	}{format, vertex_count})
+	}{format, vertex_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_attribute_stride), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatSkinStride(format ArrayFormat, vertex_count int64) int64 { //gd:RenderingServer.mesh_surface_get_format_skin_stride
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_skin_stride, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
-	}{format, vertex_count})
+	}{format, vertex_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_skin_stride), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceGetFormatIndexStride(format ArrayFormat, vertex_count int64) int64 { //gd:RenderingServer.mesh_surface_get_format_index_stride
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_format_index_stride, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		format       ArrayFormat
 		vertex_count int64
-	}{format, vertex_count})
+	}{format, vertex_count}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_surface_get_format_index_stride), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshAddSurface(mesh RID.Any, surface Dictionary.Any) { //gd:RenderingServer.mesh_add_surface
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_add_surface, 0|(gdextension.SizeRID<<4)|(gdextension.SizeDictionary<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface gdextension.Dictionary
-	}{mesh, pointers.Get(gd.InternalDictionary(surface))})
+	}{mesh, pointers.Get(gd.InternalDictionary(surface))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_add_surface), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(surface)
 }
 func (self class) MeshAddSurfaceFromArrays(mesh RID.Any, primitive PrimitiveType, arrays Array.Any, blend_shapes Array.Any, lods Dictionary.Any, compress_format ArrayFormat) { //gd:RenderingServer.mesh_add_surface_from_arrays
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_add_surface_from_arrays, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeArray<<16)|(gdextension.SizeDictionary<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		mesh            RID.Any
 		primitive       PrimitiveType
 		arrays          gdextension.Array
 		blend_shapes    gdextension.Array
 		lods            gdextension.Dictionary
 		compress_format ArrayFormat
-	}{mesh, primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), compress_format})
+	}{mesh, primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), compress_format}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_add_surface_from_arrays), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeArray<<16)|(gdextension.SizeDictionary<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(arrays)
 	runtime.KeepAlive(blend_shapes)
 	runtime.KeepAlive(lods)
 }
 func (self class) MeshGetBlendShapeCount(mesh RID.Any) int64 { //gd:RenderingServer.mesh_get_blend_shape_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_get_blend_shape_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ mesh RID.Any }{mesh})
+	r_args := struct{ mesh RID.Any }{mesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_get_blend_shape_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSetBlendShapeMode(mesh RID.Any, mode BlendShapeMode) { //gd:RenderingServer.mesh_set_blend_shape_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_set_blend_shape_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh RID.Any
 		mode BlendShapeMode
-	}{mesh, mode})
+	}{mesh, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_set_blend_shape_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshGetBlendShapeMode(mesh RID.Any) BlendShapeMode { //gd:RenderingServer.mesh_get_blend_shape_mode
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[BlendShapeMode](gdreference.GetObject(self.AsObject()[0]), methods.mesh_get_blend_shape_mode, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ mesh RID.Any }{mesh})
+	r_args := struct{ mesh RID.Any }{mesh}
+	var r_ret = gdcast.To[BlendShapeMode](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_get_blend_shape_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceSetMaterial(mesh RID.Any, surface int64, material RID.Any) { //gd:RenderingServer.mesh_surface_set_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_set_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		mesh     RID.Any
 		surface  int64
 		material RID.Any
-	}{mesh, surface, material})
+	}{mesh, surface, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_set_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshSurfaceGetMaterial(mesh RID.Any, surface int64) RID.Any { //gd:RenderingServer.mesh_surface_get_material
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_material, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
-	}{mesh, surface})
+	}{mesh, surface}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.mesh_surface_get_material), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshGetSurface(mesh RID.Any, surface int64) Dictionary.Any { //gd:RenderingServer.mesh_get_surface
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.mesh_get_surface, gdextension.SizeDictionary|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
-	}{mesh, surface})
+	}{mesh, surface}
+	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Dictionary](gdcast.Method(methods.mesh_get_surface), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) MeshSurfaceGetArrays(mesh RID.Any, surface int64) Array.Any { //gd:RenderingServer.mesh_surface_get_arrays
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_arrays, gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
-	}{mesh, surface})
+	}{mesh, surface}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MeshSurfaceGetBlendShapeArrays(mesh RID.Any, surface int64) Array.Contains[Array.Any] { //gd:RenderingServer.mesh_surface_get_blend_shape_arrays
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_get_blend_shape_arrays, gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
-	}{mesh, surface})
+	}{mesh, surface}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[Array.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MeshGetSurfaceCount(mesh RID.Any) int64 { //gd:RenderingServer.mesh_get_surface_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.mesh_get_surface_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ mesh RID.Any }{mesh})
+	r_args := struct{ mesh RID.Any }{mesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.mesh_get_surface_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSetCustomAabb(mesh RID.Any, aabb AABB.PositionSize) { //gd:RenderingServer.mesh_set_custom_aabb
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_set_custom_aabb, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		mesh RID.Any
 		aabb AABB.PositionSize
-	}{mesh, aabb})
+	}{mesh, aabb}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_set_custom_aabb), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshGetCustomAabb(mesh RID.Any) AABB.PositionSize { //gd:RenderingServer.mesh_get_custom_aabb
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[AABB.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.mesh_get_custom_aabb, gdextension.SizeAABB|(gdextension.SizeRID<<4), &struct{ mesh RID.Any }{mesh})
+	r_args := struct{ mesh RID.Any }{mesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[AABB.PositionSize](gdcast.Method(methods.mesh_get_custom_aabb), gdunsafe.Shape(gdextension.SizeAABB|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MeshSurfaceRemove(mesh RID.Any, surface int64) { //gd:RenderingServer.mesh_surface_remove
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_remove, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
-	}{mesh, surface})
+	}{mesh, surface}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_remove), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshClear(mesh RID.Any) { //gd:RenderingServer.mesh_clear
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_clear, 0|(gdextension.SizeRID<<4), &struct{ mesh RID.Any }{mesh})
+	r_args := struct{ mesh RID.Any }{mesh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_clear), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MeshSurfaceUpdateVertexRegion(mesh RID.Any, surface int64, offset int64, data Packed.Bytes) { //gd:RenderingServer.mesh_surface_update_vertex_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_update_vertex_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
 		offset  int64
 		data    gdextension.PackedArray[byte]
-	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_vertex_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
 func (self class) MeshSurfaceUpdateAttributeRegion(mesh RID.Any, surface int64, offset int64, data Packed.Bytes) { //gd:RenderingServer.mesh_surface_update_attribute_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_update_attribute_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
 		offset  int64
 		data    gdextension.PackedArray[byte]
-	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_attribute_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
 func (self class) MeshSurfaceUpdateSkinRegion(mesh RID.Any, surface int64, offset int64, data Packed.Bytes) { //gd:RenderingServer.mesh_surface_update_skin_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_update_skin_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
 		offset  int64
 		data    gdextension.PackedArray[byte]
-	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_skin_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
 func (self class) MeshSurfaceUpdateIndexRegion(mesh RID.Any, surface int64, offset int64, data Packed.Bytes) { //gd:RenderingServer.mesh_surface_update_index_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_surface_update_index_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16), &struct {
+	r_args := struct {
 		mesh    RID.Any
 		surface int64
 		offset  int64
 		data    gdextension.PackedArray[byte]
-	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+	}{mesh, surface, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_surface_update_index_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
 func (self class) MeshSetShadowMesh(mesh RID.Any, shadow_mesh RID.Any) { //gd:RenderingServer.mesh_set_shadow_mesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mesh_set_shadow_mesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		mesh        RID.Any
 		shadow_mesh RID.Any
-	}{mesh, shadow_mesh})
+	}{mesh, shadow_mesh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.mesh_set_shadow_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshCreate() RID.Any { //gd:RenderingServer.multimesh_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.multimesh_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshAllocateData(multimesh RID.Any, instances int64, transform_format MultimeshTransformFormat, color_format bool, custom_data_format bool, use_indirect bool) { //gd:RenderingServer.multimesh_allocate_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_allocate_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeBool<<24), &struct {
+	r_args := struct {
 		multimesh          RID.Any
 		instances          int64
 		transform_format   MultimeshTransformFormat
 		color_format       bool
 		custom_data_format bool
 		use_indirect       bool
-	}{multimesh, instances, transform_format, color_format, custom_data_format, use_indirect})
+	}{multimesh, instances, transform_format, color_format, custom_data_format, use_indirect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_allocate_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshGetInstanceCount(multimesh RID.Any) int64 { //gd:RenderingServer.multimesh_get_instance_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_instance_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.multimesh_get_instance_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshSetMesh(multimesh RID.Any, mesh RID.Any) { //gd:RenderingServer.multimesh_set_mesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_mesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		mesh      RID.Any
-	}{multimesh, mesh})
+	}{multimesh, mesh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstanceSetTransform(multimesh RID.Any, index int64, transform Transform3D.BasisOrigin) { //gd:RenderingServer.multimesh_instance_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform3D<<12), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
 		transform Transform3D.BasisOrigin
-	}{multimesh, index, gd.Transposed(transform)})
+	}{multimesh, index, gd.Transposed(transform)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instance_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform3D<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstanceSetTransform2d(multimesh RID.Any, index int64, transform Transform2D.OriginXY) { //gd:RenderingServer.multimesh_instance_set_transform_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_set_transform_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
 		transform Transform2D.OriginXY
-	}{multimesh, index, transform})
+	}{multimesh, index, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instance_set_transform_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstanceSetColor(multimesh RID.Any, index int64, color Color.RGBA) { //gd:RenderingServer.multimesh_instance_set_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_set_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
 		color     Color.RGBA
-	}{multimesh, index, color})
+	}{multimesh, index, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instance_set_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstanceSetCustomData(multimesh RID.Any, index int64, custom_data Color.RGBA) { //gd:RenderingServer.multimesh_instance_set_custom_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_set_custom_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12), &struct {
+	r_args := struct {
 		multimesh   RID.Any
 		index       int64
 		custom_data Color.RGBA
-	}{multimesh, index, custom_data})
+	}{multimesh, index, custom_data}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instance_set_custom_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshGetMesh(multimesh RID.Any) RID.Any { //gd:RenderingServer.multimesh_get_mesh
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_mesh, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.multimesh_get_mesh), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshGetAabb(multimesh RID.Any) AABB.PositionSize { //gd:RenderingServer.multimesh_get_aabb
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[AABB.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_aabb, gdextension.SizeAABB|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[AABB.PositionSize](gdcast.Method(methods.multimesh_get_aabb), gdunsafe.Shape(gdextension.SizeAABB|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshSetCustomAabb(multimesh RID.Any, aabb AABB.PositionSize) { //gd:RenderingServer.multimesh_set_custom_aabb
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_custom_aabb, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		aabb      AABB.PositionSize
-	}{multimesh, aabb})
+	}{multimesh, aabb}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_custom_aabb), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshGetCustomAabb(multimesh RID.Any) AABB.PositionSize { //gd:RenderingServer.multimesh_get_custom_aabb
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[AABB.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_custom_aabb, gdextension.SizeAABB|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[AABB.PositionSize](gdcast.Method(methods.multimesh_get_custom_aabb), gdunsafe.Shape(gdextension.SizeAABB|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshInstanceGetTransform(multimesh RID.Any, index int64) Transform3D.BasisOrigin { //gd:RenderingServer.multimesh_instance_get_transform
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_get_transform, gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
-	}{multimesh, index})
+	}{multimesh, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform3D.BasisOrigin](gdcast.Method(methods.multimesh_instance_get_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) MultimeshInstanceGetTransform2d(multimesh RID.Any, index int64) Transform2D.OriginXY { //gd:RenderingServer.multimesh_instance_get_transform_2d
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform2D.OriginXY](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_get_transform_2d, gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
-	}{multimesh, index})
+	}{multimesh, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](gdcast.Method(methods.multimesh_instance_get_transform_2d), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshInstanceGetColor(multimesh RID.Any, index int64) Color.RGBA { //gd:RenderingServer.multimesh_instance_get_color
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_get_color, gdextension.SizeColor|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
-	}{multimesh, index})
+	}{multimesh, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Color.RGBA](gdcast.Method(methods.multimesh_instance_get_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshInstanceGetCustomData(multimesh RID.Any, index int64) Color.RGBA { //gd:RenderingServer.multimesh_instance_get_custom_data
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_get_custom_data, gdextension.SizeColor|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
-	}{multimesh, index})
+	}{multimesh, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Color.RGBA](gdcast.Method(methods.multimesh_instance_get_custom_data), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshSetVisibleInstances(multimesh RID.Any, visible int64) { //gd:RenderingServer.multimesh_set_visible_instances
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_visible_instances, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		visible   int64
-	}{multimesh, visible})
+	}{multimesh, visible}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_visible_instances), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshGetVisibleInstances(multimesh RID.Any) int64 { //gd:RenderingServer.multimesh_get_visible_instances
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_visible_instances, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.multimesh_get_visible_instances), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshSetBuffer(multimesh RID.Any, buffer Packed.Array[float32]) { //gd:RenderingServer.multimesh_set_buffer
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_buffer, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		buffer    gdextension.PackedArray[float32]
-	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer))})
+	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_buffer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
 }
 func (self class) MultimeshGetCommandBufferRdRid(multimesh RID.Any) RID.Any { //gd:RenderingServer.multimesh_get_command_buffer_rd_rid
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_command_buffer_rd_rid, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.multimesh_get_command_buffer_rd_rid), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshGetBufferRdRid(multimesh RID.Any) RID.Any { //gd:RenderingServer.multimesh_get_buffer_rd_rid
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_buffer_rd_rid, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.multimesh_get_buffer_rd_rid), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MultimeshGetBuffer(multimesh RID.Any) Packed.Array[float32] { //gd:RenderingServer.multimesh_get_buffer
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_get_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.multimesh_get_buffer), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
 func (self class) MultimeshSetBufferInterpolated(multimesh RID.Any, buffer Packed.Array[float32], buffer_previous Packed.Array[float32]) { //gd:RenderingServer.multimesh_set_buffer_interpolated
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_buffer_interpolated, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		multimesh       RID.Any
 		buffer          gdextension.PackedArray[float32]
 		buffer_previous gdextension.PackedArray[float32]
-	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_previous))})
+	}{multimesh, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_previous))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_buffer_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
 	runtime.KeepAlive(buffer_previous)
 }
 func (self class) MultimeshSetPhysicsInterpolated(multimesh RID.Any, interpolated bool) { //gd:RenderingServer.multimesh_set_physics_interpolated
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_physics_interpolated, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		multimesh    RID.Any
 		interpolated bool
-	}{multimesh, interpolated})
+	}{multimesh, interpolated}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_physics_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshSetPhysicsInterpolationQuality(multimesh RID.Any, quality MultimeshPhysicsInterpolationQuality) { //gd:RenderingServer.multimesh_set_physics_interpolation_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_set_physics_interpolation_quality, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		quality   MultimeshPhysicsInterpolationQuality
-	}{multimesh, quality})
+	}{multimesh, quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_set_physics_interpolation_quality), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstanceResetPhysicsInterpolation(multimesh RID.Any, index int64) { //gd:RenderingServer.multimesh_instance_reset_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instance_reset_physics_interpolation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		multimesh RID.Any
 		index     int64
-	}{multimesh, index})
+	}{multimesh, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instance_reset_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MultimeshInstancesResetPhysicsInterpolation(multimesh RID.Any) { //gd:RenderingServer.multimesh_instances_reset_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.multimesh_instances_reset_physics_interpolation, 0|(gdextension.SizeRID<<4), &struct{ multimesh RID.Any }{multimesh})
+	r_args := struct{ multimesh RID.Any }{multimesh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.multimesh_instances_reset_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SkeletonCreate() RID.Any { //gd:RenderingServer.skeleton_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.skeleton_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SkeletonAllocateData(skeleton RID.Any, bones int64, is_2d_skeleton bool) { //gd:RenderingServer.skeleton_allocate_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_allocate_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		skeleton       RID.Any
 		bones          int64
 		is_2d_skeleton bool
-	}{skeleton, bones, is_2d_skeleton})
+	}{skeleton, bones, is_2d_skeleton}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.skeleton_allocate_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SkeletonGetBoneCount(skeleton RID.Any) int64 { //gd:RenderingServer.skeleton_get_bone_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_get_bone_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ skeleton RID.Any }{skeleton})
+	r_args := struct{ skeleton RID.Any }{skeleton}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.skeleton_get_bone_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SkeletonBoneSetTransform(skeleton RID.Any, bone int64, transform Transform3D.BasisOrigin) { //gd:RenderingServer.skeleton_bone_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_bone_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform3D<<12), &struct {
+	r_args := struct {
 		skeleton  RID.Any
 		bone      int64
 		transform Transform3D.BasisOrigin
-	}{skeleton, bone, gd.Transposed(transform)})
+	}{skeleton, bone, gd.Transposed(transform)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.skeleton_bone_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform3D<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SkeletonBoneGetTransform(skeleton RID.Any, bone int64) Transform3D.BasisOrigin { //gd:RenderingServer.skeleton_bone_get_transform
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_bone_get_transform, gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		skeleton RID.Any
 		bone     int64
-	}{skeleton, bone})
+	}{skeleton, bone}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform3D.BasisOrigin](gdcast.Method(methods.skeleton_bone_get_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SkeletonBoneSetTransform2d(skeleton RID.Any, bone int64, transform Transform2D.OriginXY) { //gd:RenderingServer.skeleton_bone_set_transform_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_bone_set_transform_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12), &struct {
+	r_args := struct {
 		skeleton  RID.Any
 		bone      int64
 		transform Transform2D.OriginXY
-	}{skeleton, bone, transform})
+	}{skeleton, bone, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.skeleton_bone_set_transform_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SkeletonBoneGetTransform2d(skeleton RID.Any, bone int64) Transform2D.OriginXY { //gd:RenderingServer.skeleton_bone_get_transform_2d
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform2D.OriginXY](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_bone_get_transform_2d, gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		skeleton RID.Any
 		bone     int64
-	}{skeleton, bone})
+	}{skeleton, bone}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](gdcast.Method(methods.skeleton_bone_get_transform_2d), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SkeletonSetBaseTransform2d(skeleton RID.Any, base_transform Transform2D.OriginXY) { //gd:RenderingServer.skeleton_set_base_transform_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.skeleton_set_base_transform_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		skeleton       RID.Any
 		base_transform Transform2D.OriginXY
-	}{skeleton, base_transform})
+	}{skeleton, base_transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.skeleton_set_base_transform_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DirectionalLightCreate() RID.Any { //gd:RenderingServer.directional_light_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.directional_light_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.directional_light_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) OmniLightCreate() RID.Any { //gd:RenderingServer.omni_light_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.omni_light_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.omni_light_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SpotLightCreate() RID.Any { //gd:RenderingServer.spot_light_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.spot_light_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.spot_light_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AreaLightCreate() RID.Any { //gd:RenderingServer.area_light_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.area_light_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.area_light_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LightSetColor(light RID.Any, color Color.RGBA) { //gd:RenderingServer.light_set_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		color Color.RGBA
-	}{light, color})
+	}{light, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetParam(light RID.Any, param LightParam, value float64) { //gd:RenderingServer.light_set_param
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_param, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		light RID.Any
 		param LightParam
 		value float64
-	}{light, param, value})
+	}{light, param, value}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetShadow(light RID.Any, enabled bool) { //gd:RenderingServer.light_set_shadow
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_shadow, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		enabled bool
-	}{light, enabled})
+	}{light, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_shadow), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetProjector(light RID.Any, texture RID.Any) { //gd:RenderingServer.light_set_projector
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_projector, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		texture RID.Any
-	}{light, texture})
+	}{light, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_projector), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetNegative(light RID.Any, enable bool) { //gd:RenderingServer.light_set_negative
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_negative, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		enable bool
-	}{light, enable})
+	}{light, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_negative), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetCullMask(light RID.Any, mask int64) { //gd:RenderingServer.light_set_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mask  int64
-	}{light, mask})
+	}{light, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetDistanceFade(decal RID.Any, enabled bool, begin float64, shadow float64, length float64) { //gd:RenderingServer.light_set_distance_fade
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_distance_fade, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20), &struct {
+	r_args := struct {
 		decal   RID.Any
 		enabled bool
 		begin   float64
 		shadow  float64
 		length  float64
-	}{decal, enabled, begin, shadow, length})
+	}{decal, enabled, begin, shadow, length}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_distance_fade), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetReverseCullFaceMode(light RID.Any, enabled bool) { //gd:RenderingServer.light_set_reverse_cull_face_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_reverse_cull_face_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		enabled bool
-	}{light, enabled})
+	}{light, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_reverse_cull_face_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetShadowCasterMask(light RID.Any, mask int64) { //gd:RenderingServer.light_set_shadow_caster_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_shadow_caster_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mask  int64
-	}{light, mask})
+	}{light, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_shadow_caster_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetBakeMode(light RID.Any, bake_mode LightBakeMode) { //gd:RenderingServer.light_set_bake_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_bake_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light     RID.Any
 		bake_mode LightBakeMode
-	}{light, bake_mode})
+	}{light, bake_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_bake_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightSetMaxSdfgiCascade(light RID.Any, cascade int64) { //gd:RenderingServer.light_set_max_sdfgi_cascade
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_set_max_sdfgi_cascade, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		cascade int64
-	}{light, cascade})
+	}{light, cascade}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_set_max_sdfgi_cascade), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightOmniSetShadowMode(light RID.Any, mode LightOmniShadowMode) { //gd:RenderingServer.light_omni_set_shadow_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_omni_set_shadow_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mode  LightOmniShadowMode
-	}{light, mode})
+	}{light, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_omni_set_shadow_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightDirectionalSetShadowMode(light RID.Any, mode LightDirectionalShadowMode) { //gd:RenderingServer.light_directional_set_shadow_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_directional_set_shadow_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mode  LightDirectionalShadowMode
-	}{light, mode})
+	}{light, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_directional_set_shadow_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightDirectionalSetBlendSplits(light RID.Any, enable bool) { //gd:RenderingServer.light_directional_set_blend_splits
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_directional_set_blend_splits, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		enable bool
-	}{light, enable})
+	}{light, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_directional_set_blend_splits), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightDirectionalSetSkyMode(light RID.Any, mode LightDirectionalSkyMode) { //gd:RenderingServer.light_directional_set_sky_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_directional_set_sky_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mode  LightDirectionalSkyMode
-	}{light, mode})
+	}{light, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_directional_set_sky_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightAreaSetSize(light RID.Any, size Vector2.XY) { //gd:RenderingServer.light_area_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_area_set_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		size  Vector2.XY
-	}{light, size})
+	}{light, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_area_set_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightAreaSetNormalizeEnergy(light RID.Any, enable bool) { //gd:RenderingServer.light_area_set_normalize_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_area_set_normalize_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		enable bool
-	}{light, enable})
+	}{light, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_area_set_normalize_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightProjectorsSetFilter(filter LightProjectorFilter) { //gd:RenderingServer.light_projectors_set_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.light_projectors_set_filter, 0|(gdextension.SizeInt<<4), &struct{ filter LightProjectorFilter }{filter})
+	r_args := struct{ filter LightProjectorFilter }{filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.light_projectors_set_filter), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapsSetBicubicFilter(enable bool) { //gd:RenderingServer.lightmaps_set_bicubic_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmaps_set_bicubic_filter, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmaps_set_bicubic_filter), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) PositionalSoftShadowFilterSetQuality(quality ShadowQuality) { //gd:RenderingServer.positional_soft_shadow_filter_set_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.positional_soft_shadow_filter_set_quality, 0|(gdextension.SizeInt<<4), &struct{ quality ShadowQuality }{quality})
+	r_args := struct{ quality ShadowQuality }{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.positional_soft_shadow_filter_set_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) DirectionalSoftShadowFilterSetQuality(quality ShadowQuality) { //gd:RenderingServer.directional_soft_shadow_filter_set_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.directional_soft_shadow_filter_set_quality, 0|(gdextension.SizeInt<<4), &struct{ quality ShadowQuality }{quality})
+	r_args := struct{ quality ShadowQuality }{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.directional_soft_shadow_filter_set_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) DirectionalShadowAtlasSetSize(size int64, is_16bits bool) { //gd:RenderingServer.directional_shadow_atlas_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.directional_shadow_atlas_set_size, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		size      int64
 		is_16bits bool
-	}{size, is_16bits})
+	}{size, is_16bits}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.directional_shadow_atlas_set_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeCreate() RID.Any { //gd:RenderingServer.reflection_probe_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.reflection_probe_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ReflectionProbeSetUpdateMode(probe RID.Any, mode ReflectionProbeUpdateMode) { //gd:RenderingServer.reflection_probe_set_update_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_update_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		probe RID.Any
 		mode  ReflectionProbeUpdateMode
-	}{probe, mode})
+	}{probe, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_update_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetIntensity(probe RID.Any, intensity float64) { //gd:RenderingServer.reflection_probe_set_intensity
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_intensity, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		probe     RID.Any
 		intensity float64
-	}{probe, intensity})
+	}{probe, intensity}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_intensity), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetBlendDistance(probe RID.Any, blend_distance float64) { //gd:RenderingServer.reflection_probe_set_blend_distance
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_blend_distance, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		probe          RID.Any
 		blend_distance float64
-	}{probe, blend_distance})
+	}{probe, blend_distance}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_blend_distance), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetAmbientMode(probe RID.Any, mode ReflectionProbeAmbientMode) { //gd:RenderingServer.reflection_probe_set_ambient_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_ambient_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		probe RID.Any
 		mode  ReflectionProbeAmbientMode
-	}{probe, mode})
+	}{probe, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_ambient_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetAmbientColor(probe RID.Any, color Color.RGBA) { //gd:RenderingServer.reflection_probe_set_ambient_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_ambient_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		probe RID.Any
 		color Color.RGBA
-	}{probe, color})
+	}{probe, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_ambient_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetAmbientEnergy(probe RID.Any, energy float64) { //gd:RenderingServer.reflection_probe_set_ambient_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_ambient_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		energy float64
-	}{probe, energy})
+	}{probe, energy}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_ambient_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetMaxDistance(probe RID.Any, distance float64) { //gd:RenderingServer.reflection_probe_set_max_distance
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_max_distance, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		probe    RID.Any
 		distance float64
-	}{probe, distance})
+	}{probe, distance}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_max_distance), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetSize(probe RID.Any, size Vector3.XYZ) { //gd:RenderingServer.reflection_probe_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		probe RID.Any
 		size  Vector3.XYZ
-	}{probe, size})
+	}{probe, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetOriginOffset(probe RID.Any, offset Vector3.XYZ) { //gd:RenderingServer.reflection_probe_set_origin_offset
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_origin_offset, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		offset Vector3.XYZ
-	}{probe, offset})
+	}{probe, offset}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_origin_offset), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetAsInterior(probe RID.Any, enable bool) { //gd:RenderingServer.reflection_probe_set_as_interior
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_as_interior, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		enable bool
-	}{probe, enable})
+	}{probe, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_as_interior), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetEnableBoxProjection(probe RID.Any, enable bool) { //gd:RenderingServer.reflection_probe_set_enable_box_projection
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_enable_box_projection, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		enable bool
-	}{probe, enable})
+	}{probe, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_enable_box_projection), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetEnableShadows(probe RID.Any, enable bool) { //gd:RenderingServer.reflection_probe_set_enable_shadows
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_enable_shadows, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		enable bool
-	}{probe, enable})
+	}{probe, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_enable_shadows), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetCullMask(probe RID.Any, layers int64) { //gd:RenderingServer.reflection_probe_set_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		layers int64
-	}{probe, layers})
+	}{probe, layers}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetReflectionMask(probe RID.Any, layers int64) { //gd:RenderingServer.reflection_probe_set_reflection_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_reflection_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		layers int64
-	}{probe, layers})
+	}{probe, layers}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_reflection_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ReflectionProbeSetMeshLodThreshold(probe RID.Any, pixels float64) { //gd:RenderingServer.reflection_probe_set_mesh_lod_threshold
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_mesh_lod_threshold, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		probe  RID.Any
 		pixels float64
-	}{probe, pixels})
+	}{probe, pixels}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_mesh_lod_threshold), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalCreate() RID.Any { //gd:RenderingServer.decal_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.decal_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.decal_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) DecalSetSize(decal RID.Any, size Vector3.XYZ) { //gd:RenderingServer.decal_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		decal RID.Any
 		size  Vector3.XYZ
-	}{decal, size})
+	}{decal, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetTexture(decal RID.Any, atype DecalTexture, texture RID.Any) { //gd:RenderingServer.decal_set_texture
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_texture, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		decal   RID.Any
 		atype   DecalTexture
 		texture RID.Any
-	}{decal, atype, texture})
+	}{decal, atype, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_texture), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetEmissionEnergy(decal RID.Any, energy float64) { //gd:RenderingServer.decal_set_emission_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_emission_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		decal  RID.Any
 		energy float64
-	}{decal, energy})
+	}{decal, energy}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_emission_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetAlbedoMix(decal RID.Any, albedo_mix float64) { //gd:RenderingServer.decal_set_albedo_mix
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_albedo_mix, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		decal      RID.Any
 		albedo_mix float64
-	}{decal, albedo_mix})
+	}{decal, albedo_mix}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_albedo_mix), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetModulate(decal RID.Any, color Color.RGBA) { //gd:RenderingServer.decal_set_modulate
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_modulate, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		decal RID.Any
 		color Color.RGBA
-	}{decal, color})
+	}{decal, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_modulate), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetCullMask(decal RID.Any, mask int64) { //gd:RenderingServer.decal_set_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		decal RID.Any
 		mask  int64
-	}{decal, mask})
+	}{decal, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetDistanceFade(decal RID.Any, enabled bool, begin float64, length float64) { //gd:RenderingServer.decal_set_distance_fade
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_distance_fade, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		decal   RID.Any
 		enabled bool
 		begin   float64
 		length  float64
-	}{decal, enabled, begin, length})
+	}{decal, enabled, begin, length}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_distance_fade), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetFade(decal RID.Any, above float64, below float64) { //gd:RenderingServer.decal_set_fade
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_fade, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		decal RID.Any
 		above float64
 		below float64
-	}{decal, above, below})
+	}{decal, above, below}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_fade), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalSetNormalFade(decal RID.Any, fade float64) { //gd:RenderingServer.decal_set_normal_fade
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decal_set_normal_fade, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		decal RID.Any
 		fade  float64
-	}{decal, fade})
+	}{decal, fade}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decal_set_normal_fade), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) DecalsSetFilter(filter DecalFilter) { //gd:RenderingServer.decals_set_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.decals_set_filter, 0|(gdextension.SizeInt<<4), &struct{ filter DecalFilter }{filter})
+	r_args := struct{ filter DecalFilter }{filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.decals_set_filter), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GiSetUseHalfResolution(half_resolution bool) { //gd:RenderingServer.gi_set_use_half_resolution
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.gi_set_use_half_resolution, 0|(gdextension.SizeBool<<4), &struct{ half_resolution bool }{half_resolution})
+	r_args := struct{ half_resolution bool }{half_resolution}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.gi_set_use_half_resolution), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiCreate() RID.Any { //gd:RenderingServer.voxel_gi_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.voxel_gi_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) VoxelGiAllocateData(voxel_gi RID.Any, to_cell_xform Transform3D.BasisOrigin, aabb AABB.PositionSize, octree_size Vector3i.XYZ, octree_cells Packed.Bytes, data_cells Packed.Bytes, distance_field Packed.Bytes, level_counts Packed.Array[int32]) { //gd:RenderingServer.voxel_gi_allocate_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_allocate_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeAABB<<12)|(gdextension.SizeVector3i<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizePackedArray<<32), &struct {
+	r_args := struct {
 		voxel_gi       RID.Any
 		to_cell_xform  Transform3D.BasisOrigin
 		aabb           AABB.PositionSize
@@ -7001,7 +7159,8 @@ func (self class) VoxelGiAllocateData(voxel_gi RID.Any, to_cell_xform Transform3
 		data_cells     gdextension.PackedArray[byte]
 		distance_field gdextension.PackedArray[byte]
 		level_counts   gdextension.PackedArray[int32]
-	}{voxel_gi, gd.Transposed(to_cell_xform), aabb, octree_size, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](octree_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](distance_field.Array))), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](level_counts))})
+	}{voxel_gi, gd.Transposed(to_cell_xform), aabb, octree_size, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](octree_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data_cells.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](distance_field.Array))), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](level_counts))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_allocate_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeAABB<<12)|(gdextension.SizeVector3i<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizePackedArray<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(octree_cells)
 	runtime.KeepAlive(data_cells)
 	runtime.KeepAlive(distance_field)
@@ -7009,137 +7168,157 @@ func (self class) VoxelGiAllocateData(voxel_gi RID.Any, to_cell_xform Transform3
 }
 func (self class) VoxelGiGetOctreeSize(voxel_gi RID.Any) Vector3i.XYZ { //gd:RenderingServer.voxel_gi_get_octree_size
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector3i.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_octree_size, gdextension.SizeVector3i|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Vector3i.XYZ](gdcast.Method(methods.voxel_gi_get_octree_size), gdunsafe.Shape(gdextension.SizeVector3i|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) VoxelGiGetOctreeCells(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_octree_cells
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_octree_cells, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_octree_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetDataCells(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_data_cells
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_data_cells, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_data_cells), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetDistanceField(voxel_gi RID.Any) Packed.Bytes { //gd:RenderingServer.voxel_gi_get_distance_field
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_distance_field, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_distance_field), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) VoxelGiGetLevelCounts(voxel_gi RID.Any) Packed.Array[int32] { //gd:RenderingServer.voxel_gi_get_level_counts
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_level_counts, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.voxel_gi_get_level_counts), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) VoxelGiGetToCellXform(voxel_gi RID.Any) Transform3D.BasisOrigin { //gd:RenderingServer.voxel_gi_get_to_cell_xform
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_get_to_cell_xform, gdextension.SizeTransform3D|(gdextension.SizeRID<<4), &struct{ voxel_gi RID.Any }{voxel_gi})
+	r_args := struct{ voxel_gi RID.Any }{voxel_gi}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform3D.BasisOrigin](gdcast.Method(methods.voxel_gi_get_to_cell_xform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) VoxelGiSetDynamicRange(voxel_gi RID.Any, arange float64) { //gd:RenderingServer.voxel_gi_set_dynamic_range
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_dynamic_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		arange   float64
-	}{voxel_gi, arange})
+	}{voxel_gi, arange}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_dynamic_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetPropagation(voxel_gi RID.Any, amount float64) { //gd:RenderingServer.voxel_gi_set_propagation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_propagation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		amount   float64
-	}{voxel_gi, amount})
+	}{voxel_gi, amount}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_propagation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetEnergy(voxel_gi RID.Any, energy float64) { //gd:RenderingServer.voxel_gi_set_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		energy   float64
-	}{voxel_gi, energy})
+	}{voxel_gi, energy}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetBakedExposureNormalization(voxel_gi RID.Any, baked_exposure float64) { //gd:RenderingServer.voxel_gi_set_baked_exposure_normalization
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_baked_exposure_normalization, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi       RID.Any
 		baked_exposure float64
-	}{voxel_gi, baked_exposure})
+	}{voxel_gi, baked_exposure}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_baked_exposure_normalization), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetBias(voxel_gi RID.Any, bias float64) { //gd:RenderingServer.voxel_gi_set_bias
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_bias, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		bias     float64
-	}{voxel_gi, bias})
+	}{voxel_gi, bias}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_bias), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetNormalBias(voxel_gi RID.Any, bias float64) { //gd:RenderingServer.voxel_gi_set_normal_bias
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_normal_bias, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		bias     float64
-	}{voxel_gi, bias})
+	}{voxel_gi, bias}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_normal_bias), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetInterior(voxel_gi RID.Any, enable bool) { //gd:RenderingServer.voxel_gi_set_interior
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_interior, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		enable   bool
-	}{voxel_gi, enable})
+	}{voxel_gi, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_interior), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetUseTwoBounces(voxel_gi RID.Any, enable bool) { //gd:RenderingServer.voxel_gi_set_use_two_bounces
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_use_two_bounces, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		voxel_gi RID.Any
 		enable   bool
-	}{voxel_gi, enable})
+	}{voxel_gi, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_use_two_bounces), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VoxelGiSetQuality(quality VoxelGIQuality) { //gd:RenderingServer.voxel_gi_set_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.voxel_gi_set_quality, 0|(gdextension.SizeInt<<4), &struct{ quality VoxelGIQuality }{quality})
+	r_args := struct{ quality VoxelGIQuality }{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.voxel_gi_set_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapCreate() RID.Any { //gd:RenderingServer.lightmap_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.lightmap_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LightmapSetTextures(lightmap RID.Any, light RID.Any, uses_sh bool) { //gd:RenderingServer.lightmap_set_textures
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_textures, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		lightmap RID.Any
 		light    RID.Any
 		uses_sh  bool
-	}{lightmap, light, uses_sh})
+	}{lightmap, light, uses_sh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_textures), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapSetProbeBounds(lightmap RID.Any, bounds AABB.PositionSize) { //gd:RenderingServer.lightmap_set_probe_bounds
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_probe_bounds, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		lightmap RID.Any
 		bounds   AABB.PositionSize
-	}{lightmap, bounds})
+	}{lightmap, bounds}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_probe_bounds), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapSetProbeInterior(lightmap RID.Any, interior bool) { //gd:RenderingServer.lightmap_set_probe_interior
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_probe_interior, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		lightmap RID.Any
 		interior bool
-	}{lightmap, interior})
+	}{lightmap, interior}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_probe_interior), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapSetProbeCaptureData(lightmap RID.Any, points Packed.Array[Vector3.XYZ], point_sh Packed.Array[Color.RGBA], tetrahedra Packed.Array[int32], bsp_tree Packed.Array[int32]) { //gd:RenderingServer.lightmap_set_probe_capture_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_probe_capture_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20), &struct {
+	r_args := struct {
 		lightmap   RID.Any
 		points     gdextension.PackedArray[Vector3.XYZ]
 		point_sh   gdextension.PackedArray[Color.RGBA]
 		tetrahedra gdextension.PackedArray[int32]
 		bsp_tree   gdextension.PackedArray[int32]
-	}{lightmap, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](point_sh)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](tetrahedra)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bsp_tree))})
+	}{lightmap, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](point_sh)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](tetrahedra)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bsp_tree))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_probe_capture_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(point_sh)
 	runtime.KeepAlive(tetrahedra)
@@ -7147,1050 +7326,1198 @@ func (self class) LightmapSetProbeCaptureData(lightmap RID.Any, points Packed.Ar
 }
 func (self class) LightmapGetProbeCapturePoints(lightmap RID.Any) Packed.Array[Vector3.XYZ] { //gd:RenderingServer.lightmap_get_probe_capture_points
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_get_probe_capture_points, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ lightmap RID.Any }{lightmap})
+	r_args := struct{ lightmap RID.Any }{lightmap}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureSh(lightmap RID.Any) Packed.Array[Color.RGBA] { //gd:RenderingServer.lightmap_get_probe_capture_sh
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_get_probe_capture_sh, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ lightmap RID.Any }{lightmap})
+	r_args := struct{ lightmap RID.Any }{lightmap}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_sh), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureTetrahedra(lightmap RID.Any) Packed.Array[int32] { //gd:RenderingServer.lightmap_get_probe_capture_tetrahedra
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_get_probe_capture_tetrahedra, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ lightmap RID.Any }{lightmap})
+	r_args := struct{ lightmap RID.Any }{lightmap}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_tetrahedra), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) LightmapGetProbeCaptureBspTree(lightmap RID.Any) Packed.Array[int32] { //gd:RenderingServer.lightmap_get_probe_capture_bsp_tree
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_get_probe_capture_bsp_tree, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ lightmap RID.Any }{lightmap})
+	r_args := struct{ lightmap RID.Any }{lightmap}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.lightmap_get_probe_capture_bsp_tree), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) LightmapSetBakedExposureNormalization(lightmap RID.Any, baked_exposure float64) { //gd:RenderingServer.lightmap_set_baked_exposure_normalization
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_baked_exposure_normalization, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		lightmap       RID.Any
 		baked_exposure float64
-	}{lightmap, baked_exposure})
+	}{lightmap, baked_exposure}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_baked_exposure_normalization), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightmapSetProbeCaptureUpdateSpeed(speed float64) { //gd:RenderingServer.lightmap_set_probe_capture_update_speed
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lightmap_set_probe_capture_update_speed, 0|(gdextension.SizeFloat<<4), &struct{ speed float64 }{speed})
+	r_args := struct{ speed float64 }{speed}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.lightmap_set_probe_capture_update_speed), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCreate() RID.Any { //gd:RenderingServer.particles_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.particles_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.particles_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParticlesSetMode(particles RID.Any, mode ParticlesMode) { //gd:RenderingServer.particles_set_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		mode      ParticlesMode
-	}{particles, mode})
+	}{particles, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetEmitting(particles RID.Any, emitting bool) { //gd:RenderingServer.particles_set_emitting
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_emitting, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		emitting  bool
-	}{particles, emitting})
+	}{particles, emitting}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_emitting), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesGetEmitting(particles RID.Any) bool { //gd:RenderingServer.particles_get_emitting
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.particles_get_emitting, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ particles RID.Any }{particles})
+	r_args := struct{ particles RID.Any }{particles}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.particles_get_emitting), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParticlesSetAmount(particles RID.Any, amount int64) { //gd:RenderingServer.particles_set_amount
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_amount, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		amount    int64
-	}{particles, amount})
+	}{particles, amount}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_amount), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetAmountRatio(particles RID.Any, ratio float64) { //gd:RenderingServer.particles_set_amount_ratio
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_amount_ratio, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		ratio     float64
-	}{particles, ratio})
+	}{particles, ratio}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_amount_ratio), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetLifetime(particles RID.Any, lifetime float64) { //gd:RenderingServer.particles_set_lifetime
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_lifetime, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		lifetime  float64
-	}{particles, lifetime})
+	}{particles, lifetime}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_lifetime), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetOneShot(particles RID.Any, one_shot bool) { //gd:RenderingServer.particles_set_one_shot
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_one_shot, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		one_shot  bool
-	}{particles, one_shot})
+	}{particles, one_shot}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_one_shot), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetPreProcessTime(particles RID.Any, time float64) { //gd:RenderingServer.particles_set_pre_process_time
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_pre_process_time, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		time      float64
-	}{particles, time})
+	}{particles, time}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_pre_process_time), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesRequestProcessTime(particles RID.Any, process_time float64, process_time_residual float64) { //gd:RenderingServer.particles_request_process_time
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_request_process_time, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		particles             RID.Any
 		process_time          float64
 		process_time_residual float64
-	}{particles, process_time, process_time_residual})
+	}{particles, process_time, process_time_residual}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_request_process_time), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetExplosivenessRatio(particles RID.Any, ratio float64) { //gd:RenderingServer.particles_set_explosiveness_ratio
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_explosiveness_ratio, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		ratio     float64
-	}{particles, ratio})
+	}{particles, ratio}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_explosiveness_ratio), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetRandomnessRatio(particles RID.Any, ratio float64) { //gd:RenderingServer.particles_set_randomness_ratio
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_randomness_ratio, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		ratio     float64
-	}{particles, ratio})
+	}{particles, ratio}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_randomness_ratio), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetInterpToEnd(particles RID.Any, factor float64) { //gd:RenderingServer.particles_set_interp_to_end
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_interp_to_end, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		factor    float64
-	}{particles, factor})
+	}{particles, factor}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_interp_to_end), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetEmitterVelocity(particles RID.Any, velocity Vector3.XYZ) { //gd:RenderingServer.particles_set_emitter_velocity
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_emitter_velocity, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		velocity  Vector3.XYZ
-	}{particles, velocity})
+	}{particles, velocity}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_emitter_velocity), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetCustomAabb(particles RID.Any, aabb AABB.PositionSize) { //gd:RenderingServer.particles_set_custom_aabb
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_custom_aabb, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		aabb      AABB.PositionSize
-	}{particles, aabb})
+	}{particles, aabb}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_custom_aabb), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetSpeedScale(particles RID.Any, scale float64) { //gd:RenderingServer.particles_set_speed_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_speed_scale, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		scale     float64
-	}{particles, scale})
+	}{particles, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_speed_scale), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetUseLocalCoordinates(particles RID.Any, enable bool) { //gd:RenderingServer.particles_set_use_local_coordinates
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_use_local_coordinates, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		enable    bool
-	}{particles, enable})
+	}{particles, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_use_local_coordinates), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetProcessMaterial(particles RID.Any, material RID.Any) { //gd:RenderingServer.particles_set_process_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_process_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		material  RID.Any
-	}{particles, material})
+	}{particles, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_process_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetFixedFps(particles RID.Any, fps int64) { //gd:RenderingServer.particles_set_fixed_fps
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_fixed_fps, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		fps       int64
-	}{particles, fps})
+	}{particles, fps}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_fixed_fps), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetInterpolate(particles RID.Any, enable bool) { //gd:RenderingServer.particles_set_interpolate
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_interpolate, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		enable    bool
-	}{particles, enable})
+	}{particles, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_interpolate), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetFractionalDelta(particles RID.Any, enable bool) { //gd:RenderingServer.particles_set_fractional_delta
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_fractional_delta, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		enable    bool
-	}{particles, enable})
+	}{particles, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_fractional_delta), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetCollisionBaseSize(particles RID.Any, size float64) { //gd:RenderingServer.particles_set_collision_base_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_collision_base_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		size      float64
-	}{particles, size})
+	}{particles, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_collision_base_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetTransformAlign(particles RID.Any, align ParticlesTransformAlign) { //gd:RenderingServer.particles_set_transform_align
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_transform_align, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		align     ParticlesTransformAlign
-	}{particles, align})
+	}{particles, align}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_transform_align), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetTransformAlignChannelFilter(particles RID.Any, channel_filter ParticlesTransformAlignCustomSrc) { //gd:RenderingServer.particles_set_transform_align_channel_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_transform_align_channel_filter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles      RID.Any
 		channel_filter ParticlesTransformAlignCustomSrc
-	}{particles, channel_filter})
+	}{particles, channel_filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_transform_align_channel_filter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetTransformAlignAxis(particles RID.Any, rotation_axis ParticlesTransformAlignAxis) { //gd:RenderingServer.particles_set_transform_align_axis
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_transform_align_axis, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles     RID.Any
 		rotation_axis ParticlesTransformAlignAxis
-	}{particles, rotation_axis})
+	}{particles, rotation_axis}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_transform_align_axis), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetTrails(particles RID.Any, enable bool, length_sec float64) { //gd:RenderingServer.particles_set_trails
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_trails, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		particles  RID.Any
 		enable     bool
 		length_sec float64
-	}{particles, enable, length_sec})
+	}{particles, enable, length_sec}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_trails), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetTrailBindPoses(particles RID.Any, bind_poses Array.Contains[Transform3D.BasisOrigin]) { //gd:RenderingServer.particles_set_trail_bind_poses
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_trail_bind_poses, 0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8), &struct {
+	r_args := struct {
 		particles  RID.Any
 		bind_poses gdextension.Array
-	}{particles, pointers.Get(gd.InternalArray(bind_poses))})
+	}{particles, pointers.Get(gd.InternalArray(bind_poses))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_trail_bind_poses), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(bind_poses)
 }
 func (self class) ParticlesIsInactive(particles RID.Any) bool { //gd:RenderingServer.particles_is_inactive
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.particles_is_inactive, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ particles RID.Any }{particles})
+	r_args := struct{ particles RID.Any }{particles}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.particles_is_inactive), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParticlesRequestProcess(particles RID.Any) { //gd:RenderingServer.particles_request_process
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_request_process, 0|(gdextension.SizeRID<<4), &struct{ particles RID.Any }{particles})
+	r_args := struct{ particles RID.Any }{particles}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_request_process), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesRestart(particles RID.Any) { //gd:RenderingServer.particles_restart
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_restart, 0|(gdextension.SizeRID<<4), &struct{ particles RID.Any }{particles})
+	r_args := struct{ particles RID.Any }{particles}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_restart), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetSubemitter(particles RID.Any, subemitter_particles RID.Any) { //gd:RenderingServer.particles_set_subemitter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_subemitter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		particles            RID.Any
 		subemitter_particles RID.Any
-	}{particles, subemitter_particles})
+	}{particles, subemitter_particles}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_subemitter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesEmit(particles RID.Any, transform Transform3D.BasisOrigin, velocity Vector3.XYZ, color Color.RGBA, custom Color.RGBA, emit_flags int64) { //gd:RenderingServer.particles_emit
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_emit, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		particles  RID.Any
 		transform  Transform3D.BasisOrigin
 		velocity   Vector3.XYZ
 		color      Color.RGBA
 		custom     Color.RGBA
 		emit_flags int64
-	}{particles, gd.Transposed(transform), velocity, color, custom, emit_flags})
+	}{particles, gd.Transposed(transform), velocity, color, custom, emit_flags}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_emit), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetDrawOrder(particles RID.Any, order ParticlesDrawOrder) { //gd:RenderingServer.particles_set_draw_order
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_draw_order, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		order     ParticlesDrawOrder
-	}{particles, order})
+	}{particles, order}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_draw_order), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetDrawPasses(particles RID.Any, count int64) { //gd:RenderingServer.particles_set_draw_passes
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_draw_passes, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		count     int64
-	}{particles, count})
+	}{particles, count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_draw_passes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesSetDrawPassMesh(particles RID.Any, pass int64, mesh RID.Any) { //gd:RenderingServer.particles_set_draw_pass_mesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_draw_pass_mesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		particles RID.Any
 		pass      int64
 		mesh      RID.Any
-	}{particles, pass, mesh})
+	}{particles, pass, mesh}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_draw_pass_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesGetCurrentAabb(particles RID.Any) AABB.PositionSize { //gd:RenderingServer.particles_get_current_aabb
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[AABB.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.particles_get_current_aabb, gdextension.SizeAABB|(gdextension.SizeRID<<4), &struct{ particles RID.Any }{particles})
+	r_args := struct{ particles RID.Any }{particles}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[AABB.PositionSize](gdcast.Method(methods.particles_get_current_aabb), gdunsafe.Shape(gdextension.SizeAABB|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParticlesSetEmissionTransform(particles RID.Any, transform Transform3D.BasisOrigin) { //gd:RenderingServer.particles_set_emission_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_set_emission_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		particles RID.Any
 		transform Transform3D.BasisOrigin
-	}{particles, gd.Transposed(transform)})
+	}{particles, gd.Transposed(transform)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_emission_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionCreate() RID.Any { //gd:RenderingServer.particles_collision_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.particles_collision_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParticlesCollisionSetCollisionType(particles_collision RID.Any, atype ParticlesCollisionType) { //gd:RenderingServer.particles_collision_set_collision_type
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_collision_type, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		atype               ParticlesCollisionType
-	}{particles_collision, atype})
+	}{particles_collision, atype}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_collision_type), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetCullMask(particles_collision RID.Any, mask int64) { //gd:RenderingServer.particles_collision_set_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		mask                int64
-	}{particles_collision, mask})
+	}{particles_collision, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetSphereRadius(particles_collision RID.Any, radius float64) { //gd:RenderingServer.particles_collision_set_sphere_radius
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_sphere_radius, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		radius              float64
-	}{particles_collision, radius})
+	}{particles_collision, radius}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_sphere_radius), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetBoxExtents(particles_collision RID.Any, extents Vector3.XYZ) { //gd:RenderingServer.particles_collision_set_box_extents
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_box_extents, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		extents             Vector3.XYZ
-	}{particles_collision, extents})
+	}{particles_collision, extents}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_box_extents), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetAttractorStrength(particles_collision RID.Any, strength float64) { //gd:RenderingServer.particles_collision_set_attractor_strength
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_attractor_strength, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		strength            float64
-	}{particles_collision, strength})
+	}{particles_collision, strength}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_attractor_strength), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetAttractorDirectionality(particles_collision RID.Any, amount float64) { //gd:RenderingServer.particles_collision_set_attractor_directionality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_attractor_directionality, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		amount              float64
-	}{particles_collision, amount})
+	}{particles_collision, amount}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_attractor_directionality), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetAttractorAttenuation(particles_collision RID.Any, curve float64) { //gd:RenderingServer.particles_collision_set_attractor_attenuation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_attractor_attenuation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		curve               float64
-	}{particles_collision, curve})
+	}{particles_collision, curve}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_attractor_attenuation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetFieldTexture(particles_collision RID.Any, texture RID.Any) { //gd:RenderingServer.particles_collision_set_field_texture
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_field_texture, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		texture             RID.Any
-	}{particles_collision, texture})
+	}{particles_collision, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_field_texture), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionHeightFieldUpdate(particles_collision RID.Any) { //gd:RenderingServer.particles_collision_height_field_update
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_height_field_update, 0|(gdextension.SizeRID<<4), &struct{ particles_collision RID.Any }{particles_collision})
+	r_args := struct{ particles_collision RID.Any }{particles_collision}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_height_field_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetHeightFieldResolution(particles_collision RID.Any, resolution ParticlesCollisionHeightfieldResolution) { //gd:RenderingServer.particles_collision_set_height_field_resolution
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_height_field_resolution, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		resolution          ParticlesCollisionHeightfieldResolution
-	}{particles_collision, resolution})
+	}{particles_collision, resolution}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_height_field_resolution), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ParticlesCollisionSetHeightFieldMask(particles_collision RID.Any, mask int64) { //gd:RenderingServer.particles_collision_set_height_field_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.particles_collision_set_height_field_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		particles_collision RID.Any
 		mask                int64
-	}{particles_collision, mask})
+	}{particles_collision, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_collision_set_height_field_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) FogVolumeCreate() RID.Any { //gd:RenderingServer.fog_volume_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.fog_volume_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.fog_volume_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FogVolumeSetShape(fog_volume RID.Any, shape FogVolumeShape) { //gd:RenderingServer.fog_volume_set_shape
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.fog_volume_set_shape, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		fog_volume RID.Any
 		shape      FogVolumeShape
-	}{fog_volume, shape})
+	}{fog_volume, shape}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.fog_volume_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) FogVolumeSetSize(fog_volume RID.Any, size Vector3.XYZ) { //gd:RenderingServer.fog_volume_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.fog_volume_set_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		fog_volume RID.Any
 		size       Vector3.XYZ
-	}{fog_volume, size})
+	}{fog_volume, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.fog_volume_set_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) FogVolumeSetMaterial(fog_volume RID.Any, material RID.Any) { //gd:RenderingServer.fog_volume_set_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.fog_volume_set_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		fog_volume RID.Any
 		material   RID.Any
-	}{fog_volume, material})
+	}{fog_volume, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.fog_volume_set_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VisibilityNotifierCreate() RID.Any { //gd:RenderingServer.visibility_notifier_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.visibility_notifier_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.visibility_notifier_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) VisibilityNotifierSetAabb(notifier RID.Any, aabb AABB.PositionSize) { //gd:RenderingServer.visibility_notifier_set_aabb
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.visibility_notifier_set_aabb, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		notifier RID.Any
 		aabb     AABB.PositionSize
-	}{notifier, aabb})
+	}{notifier, aabb}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.visibility_notifier_set_aabb), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) VisibilityNotifierSetCallbacks(notifier RID.Any, enter_callable Callable.Function, exit_callable Callable.Function) { //gd:RenderingServer.visibility_notifier_set_callbacks
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.visibility_notifier_set_callbacks, 0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		notifier       RID.Any
 		enter_callable gdextension.Callable
 		exit_callable  gdextension.Callable
-	}{notifier, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))})
+	}{notifier, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.visibility_notifier_set_callbacks), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(enter_callable)
 	runtime.KeepAlive(exit_callable)
 }
 func (self class) OccluderCreate() RID.Any { //gd:RenderingServer.occluder_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.occluder_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.occluder_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) OccluderSetMesh(occluder RID.Any, vertices Packed.Array[Vector3.XYZ], indices Packed.Array[int32]) { //gd:RenderingServer.occluder_set_mesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.occluder_set_mesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		occluder RID.Any
 		vertices gdextension.PackedArray[Vector3.XYZ]
 		indices  gdextension.PackedArray[int32]
-	}{occluder, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices))})
+	}{occluder, pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.occluder_set_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(vertices)
 	runtime.KeepAlive(indices)
 }
 func (self class) CameraCreate() RID.Any { //gd:RenderingServer.camera_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.camera_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.camera_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CameraSetPerspective(camera RID.Any, fovy_degrees float64, z_near float64, z_far float64) { //gd:RenderingServer.camera_set_perspective
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_perspective, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		camera       RID.Any
 		fovy_degrees float64
 		z_near       float64
 		z_far        float64
-	}{camera, fovy_degrees, z_near, z_far})
+	}{camera, fovy_degrees, z_near, z_far}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_perspective), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetOrthogonal(camera RID.Any, size float64, z_near float64, z_far float64) { //gd:RenderingServer.camera_set_orthogonal
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_orthogonal, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		camera RID.Any
 		size   float64
 		z_near float64
 		z_far  float64
-	}{camera, size, z_near, z_far})
+	}{camera, size, z_near, z_far}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_orthogonal), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetFrustum(camera RID.Any, size float64, offset Vector2.XY, z_near float64, z_far float64) { //gd:RenderingServer.camera_set_frustum
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_frustum, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20), &struct {
+	r_args := struct {
 		camera RID.Any
 		size   float64
 		offset Vector2.XY
 		z_near float64
 		z_far  float64
-	}{camera, size, offset, z_near, z_far})
+	}{camera, size, offset, z_near, z_far}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_frustum), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetTransform(camera RID.Any, transform Transform3D.BasisOrigin) { //gd:RenderingServer.camera_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		camera    RID.Any
 		transform Transform3D.BasisOrigin
-	}{camera, gd.Transposed(transform)})
+	}{camera, gd.Transposed(transform)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetCullMask(camera RID.Any, layers int64) { //gd:RenderingServer.camera_set_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		camera RID.Any
 		layers int64
-	}{camera, layers})
+	}{camera, layers}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetEnvironment(camera RID.Any, env RID.Any) { //gd:RenderingServer.camera_set_environment
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_environment, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		camera RID.Any
 		env    RID.Any
-	}{camera, env})
+	}{camera, env}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_environment), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetCameraAttributes(camera RID.Any, effects RID.Any) { //gd:RenderingServer.camera_set_camera_attributes
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_camera_attributes, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		camera  RID.Any
 		effects RID.Any
-	}{camera, effects})
+	}{camera, effects}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_camera_attributes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetCompositor(camera RID.Any, compositor RID.Any) { //gd:RenderingServer.camera_set_compositor
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_compositor, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		camera     RID.Any
 		compositor RID.Any
-	}{camera, compositor})
+	}{camera, compositor}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_compositor), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraSetUseVerticalAspect(camera RID.Any, enable bool) { //gd:RenderingServer.camera_set_use_vertical_aspect
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_set_use_vertical_aspect, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		camera RID.Any
 		enable bool
-	}{camera, enable})
+	}{camera, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_set_use_vertical_aspect), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportCreate() RID.Any { //gd:RenderingServer.viewport_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.viewport_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.viewport_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportSetUseXr(viewport RID.Any, use_xr bool) { //gd:RenderingServer.viewport_set_use_xr
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_use_xr, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		use_xr   bool
-	}{viewport, use_xr})
+	}{viewport, use_xr}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_use_xr), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetSize(viewport RID.Any, width int64, height int64, view_count int64) { //gd:RenderingServer.viewport_set_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		viewport   RID.Any
 		width      int64
 		height     int64
 		view_count int64
-	}{viewport, width, height, view_count})
+	}{viewport, width, height, view_count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetActive(viewport RID.Any, active bool) { //gd:RenderingServer.viewport_set_active
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_active, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		active   bool
-	}{viewport, active})
+	}{viewport, active}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_active), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetParentViewport(viewport RID.Any, parent_viewport RID.Any) { //gd:RenderingServer.viewport_set_parent_viewport
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_parent_viewport, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport        RID.Any
 		parent_viewport RID.Any
-	}{viewport, parent_viewport})
+	}{viewport, parent_viewport}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_parent_viewport), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportAttachToScreen(viewport RID.Any, rect Rect2.PositionSize, screen int64) { //gd:RenderingServer.viewport_attach_to_screen
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_attach_to_screen, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		viewport RID.Any
 		rect     Rect2.PositionSize
 		screen   int64
-	}{viewport, rect, screen})
+	}{viewport, rect, screen}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_attach_to_screen), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetRenderDirectToScreen(viewport RID.Any, enabled bool) { //gd:RenderingServer.viewport_set_render_direct_to_screen
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_render_direct_to_screen, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enabled  bool
-	}{viewport, enabled})
+	}{viewport, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_render_direct_to_screen), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetCanvasCullMask(viewport RID.Any, canvas_cull_mask int64) { //gd:RenderingServer.viewport_set_canvas_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_canvas_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport         RID.Any
 		canvas_cull_mask int64
-	}{viewport, canvas_cull_mask})
+	}{viewport, canvas_cull_mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_canvas_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetScaling3dMode(viewport RID.Any, scaling_3d_mode ViewportScaling3DMode) { //gd:RenderingServer.viewport_set_scaling_3d_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_scaling_3d_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport        RID.Any
 		scaling_3d_mode ViewportScaling3DMode
-	}{viewport, scaling_3d_mode})
+	}{viewport, scaling_3d_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_scaling_3d_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetScaling3dScale(viewport RID.Any, scale float64) { //gd:RenderingServer.viewport_set_scaling_3d_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_scaling_3d_scale, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		scale    float64
-	}{viewport, scale})
+	}{viewport, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_scaling_3d_scale), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetFsrSharpness(viewport RID.Any, sharpness float64) { //gd:RenderingServer.viewport_set_fsr_sharpness
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_fsr_sharpness, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		viewport  RID.Any
 		sharpness float64
-	}{viewport, sharpness})
+	}{viewport, sharpness}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_fsr_sharpness), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetTextureMipmapBias(viewport RID.Any, mipmap_bias float64) { //gd:RenderingServer.viewport_set_texture_mipmap_bias
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_texture_mipmap_bias, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		viewport    RID.Any
 		mipmap_bias float64
-	}{viewport, mipmap_bias})
+	}{viewport, mipmap_bias}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_texture_mipmap_bias), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetAnisotropicFilteringLevel(viewport RID.Any, anisotropic_filtering_level ViewportAnisotropicFiltering) { //gd:RenderingServer.viewport_set_anisotropic_filtering_level
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_anisotropic_filtering_level, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport                    RID.Any
 		anisotropic_filtering_level ViewportAnisotropicFiltering
-	}{viewport, anisotropic_filtering_level})
+	}{viewport, anisotropic_filtering_level}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_anisotropic_filtering_level), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetUpdateMode(viewport RID.Any, update_mode ViewportUpdateMode) { //gd:RenderingServer.viewport_set_update_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_update_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport    RID.Any
 		update_mode ViewportUpdateMode
-	}{viewport, update_mode})
+	}{viewport, update_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_update_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportGetUpdateMode(viewport RID.Any) ViewportUpdateMode { //gd:RenderingServer.viewport_get_update_mode
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[ViewportUpdateMode](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_update_mode, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	var r_ret = gdcast.To[ViewportUpdateMode](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.viewport_get_update_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportSetClearMode(viewport RID.Any, clear_mode ViewportClearMode) { //gd:RenderingServer.viewport_set_clear_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_clear_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport   RID.Any
 		clear_mode ViewportClearMode
-	}{viewport, clear_mode})
+	}{viewport, clear_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_clear_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportGetRenderTarget(viewport RID.Any) RID.Any { //gd:RenderingServer.viewport_get_render_target
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_render_target, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.viewport_get_render_target), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportGetTexture(viewport RID.Any) RID.Any { //gd:RenderingServer.viewport_get_texture
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_texture, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.viewport_get_texture), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportSetDisable3d(viewport RID.Any, disable bool) { //gd:RenderingServer.viewport_set_disable_3d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_disable_3d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		disable  bool
-	}{viewport, disable})
+	}{viewport, disable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_disable_3d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetDisable2d(viewport RID.Any, disable bool) { //gd:RenderingServer.viewport_set_disable_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_disable_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		disable  bool
-	}{viewport, disable})
+	}{viewport, disable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_disable_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetEnvironmentMode(viewport RID.Any, mode ViewportEnvironmentMode) { //gd:RenderingServer.viewport_set_environment_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_environment_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		mode     ViewportEnvironmentMode
-	}{viewport, mode})
+	}{viewport, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_environment_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportAttachCamera(viewport RID.Any, camera RID.Any) { //gd:RenderingServer.viewport_attach_camera
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_attach_camera, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		camera   RID.Any
-	}{viewport, camera})
+	}{viewport, camera}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_attach_camera), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetScenario(viewport RID.Any, scenario RID.Any) { //gd:RenderingServer.viewport_set_scenario
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_scenario, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		scenario RID.Any
-	}{viewport, scenario})
+	}{viewport, scenario}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_scenario), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportAttachCanvas(viewport RID.Any, canvas RID.Any) { //gd:RenderingServer.viewport_attach_canvas
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_attach_canvas, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		canvas   RID.Any
-	}{viewport, canvas})
+	}{viewport, canvas}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_attach_canvas), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportRemoveCanvas(viewport RID.Any, canvas RID.Any) { //gd:RenderingServer.viewport_remove_canvas
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_remove_canvas, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		canvas   RID.Any
-	}{viewport, canvas})
+	}{viewport, canvas}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_remove_canvas), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetSnap2dTransformsToPixel(viewport RID.Any, enabled bool) { //gd:RenderingServer.viewport_set_snap_2d_transforms_to_pixel
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_snap_2d_transforms_to_pixel, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enabled  bool
-	}{viewport, enabled})
+	}{viewport, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_snap_2d_transforms_to_pixel), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetSnap2dVerticesToPixel(viewport RID.Any, enabled bool) { //gd:RenderingServer.viewport_set_snap_2d_vertices_to_pixel
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_snap_2d_vertices_to_pixel, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enabled  bool
-	}{viewport, enabled})
+	}{viewport, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_snap_2d_vertices_to_pixel), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetDefaultCanvasItemTextureFilter(viewport RID.Any, filter CanvasItemTextureFilter) { //gd:RenderingServer.viewport_set_default_canvas_item_texture_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_default_canvas_item_texture_filter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		filter   CanvasItemTextureFilter
-	}{viewport, filter})
+	}{viewport, filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_default_canvas_item_texture_filter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetDefaultCanvasItemTextureRepeat(viewport RID.Any, repeat CanvasItemTextureRepeat) { //gd:RenderingServer.viewport_set_default_canvas_item_texture_repeat
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_default_canvas_item_texture_repeat, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		repeat   CanvasItemTextureRepeat
-	}{viewport, repeat})
+	}{viewport, repeat}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_default_canvas_item_texture_repeat), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetCanvasTransform(viewport RID.Any, canvas RID.Any, offset Transform2D.OriginXY) { //gd:RenderingServer.viewport_set_canvas_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_canvas_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12), &struct {
+	r_args := struct {
 		viewport RID.Any
 		canvas   RID.Any
 		offset   Transform2D.OriginXY
-	}{viewport, canvas, offset})
+	}{viewport, canvas, offset}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_canvas_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetCanvasStacking(viewport RID.Any, canvas RID.Any, layer int64, sublayer int64) { //gd:RenderingServer.viewport_set_canvas_stacking
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_canvas_stacking, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		viewport RID.Any
 		canvas   RID.Any
 		layer    int64
 		sublayer int64
-	}{viewport, canvas, layer, sublayer})
+	}{viewport, canvas, layer, sublayer}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_canvas_stacking), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetTransparentBackground(viewport RID.Any, enabled bool) { //gd:RenderingServer.viewport_set_transparent_background
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_transparent_background, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enabled  bool
-	}{viewport, enabled})
+	}{viewport, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_transparent_background), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetGlobalCanvasTransform(viewport RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.viewport_set_global_canvas_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_global_canvas_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		viewport  RID.Any
 		transform Transform2D.OriginXY
-	}{viewport, transform})
+	}{viewport, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_global_canvas_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetSdfOversizeAndScale(viewport RID.Any, oversize ViewportSDFOversize, scale ViewportSDFScale) { //gd:RenderingServer.viewport_set_sdf_oversize_and_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_sdf_oversize_and_scale, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		viewport RID.Any
 		oversize ViewportSDFOversize
 		scale    ViewportSDFScale
-	}{viewport, oversize, scale})
+	}{viewport, oversize, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_sdf_oversize_and_scale), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetPositionalShadowAtlasSize(viewport RID.Any, size int64, use_16_bits bool) { //gd:RenderingServer.viewport_set_positional_shadow_atlas_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_positional_shadow_atlas_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		viewport    RID.Any
 		size        int64
 		use_16_bits bool
-	}{viewport, size, use_16_bits})
+	}{viewport, size, use_16_bits}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_positional_shadow_atlas_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetPositionalShadowAtlasQuadrantSubdivision(viewport RID.Any, quadrant int64, subdivision int64) { //gd:RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_positional_shadow_atlas_quadrant_subdivision, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		viewport    RID.Any
 		quadrant    int64
 		subdivision int64
-	}{viewport, quadrant, subdivision})
+	}{viewport, quadrant, subdivision}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_positional_shadow_atlas_quadrant_subdivision), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetMsaa3d(viewport RID.Any, msaa ViewportMSAA) { //gd:RenderingServer.viewport_set_msaa_3d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_msaa_3d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		msaa     ViewportMSAA
-	}{viewport, msaa})
+	}{viewport, msaa}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_msaa_3d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetMsaa2d(viewport RID.Any, msaa ViewportMSAA) { //gd:RenderingServer.viewport_set_msaa_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_msaa_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		msaa     ViewportMSAA
-	}{viewport, msaa})
+	}{viewport, msaa}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_msaa_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetUseHdr2d(viewport RID.Any, enabled bool) { //gd:RenderingServer.viewport_set_use_hdr_2d
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_use_hdr_2d, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enabled  bool
-	}{viewport, enabled})
+	}{viewport, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_use_hdr_2d), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetScreenSpaceAa(viewport RID.Any, mode ViewportScreenSpaceAA) { //gd:RenderingServer.viewport_set_screen_space_aa
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_screen_space_aa, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		mode     ViewportScreenSpaceAA
-	}{viewport, mode})
+	}{viewport, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_screen_space_aa), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetUseTaa(viewport RID.Any, enable bool) { //gd:RenderingServer.viewport_set_use_taa
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_use_taa, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enable   bool
-	}{viewport, enable})
+	}{viewport, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_use_taa), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetUseDebanding(viewport RID.Any, enable bool) { //gd:RenderingServer.viewport_set_use_debanding
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_use_debanding, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enable   bool
-	}{viewport, enable})
+	}{viewport, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_use_debanding), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetUseOcclusionCulling(viewport RID.Any, enable bool) { //gd:RenderingServer.viewport_set_use_occlusion_culling
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_use_occlusion_culling, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enable   bool
-	}{viewport, enable})
+	}{viewport, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_use_occlusion_culling), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetOcclusionRaysPerThread(rays_per_thread int64) { //gd:RenderingServer.viewport_set_occlusion_rays_per_thread
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_occlusion_rays_per_thread, 0|(gdextension.SizeInt<<4), &struct{ rays_per_thread int64 }{rays_per_thread})
+	r_args := struct{ rays_per_thread int64 }{rays_per_thread}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_occlusion_rays_per_thread), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetOcclusionCullingBuildQuality(quality ViewportOcclusionCullingBuildQuality) { //gd:RenderingServer.viewport_set_occlusion_culling_build_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_occlusion_culling_build_quality, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		quality ViewportOcclusionCullingBuildQuality
-	}{quality})
+	}{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_occlusion_culling_build_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportGetRenderInfo(viewport RID.Any, atype ViewportRenderInfoType, info ViewportRenderInfo) int64 { //gd:RenderingServer.viewport_get_render_info
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_render_info, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		viewport RID.Any
 		atype    ViewportRenderInfoType
 		info     ViewportRenderInfo
-	}{viewport, atype, info})
+	}{viewport, atype, info}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.viewport_get_render_info), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportSetDebugDraw(viewport RID.Any, draw ViewportDebugDraw) { //gd:RenderingServer.viewport_set_debug_draw
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_debug_draw, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		draw     ViewportDebugDraw
-	}{viewport, draw})
+	}{viewport, draw}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_debug_draw), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetMeasureRenderTime(viewport RID.Any, enable bool) { //gd:RenderingServer.viewport_set_measure_render_time
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_measure_render_time, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		enable   bool
-	}{viewport, enable})
+	}{viewport, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_measure_render_time), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportGetMeasuredRenderTimeCpu(viewport RID.Any) float64 { //gd:RenderingServer.viewport_get_measured_render_time_cpu
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_measured_render_time_cpu, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.viewport_get_measured_render_time_cpu), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportGetMeasuredRenderTimeGpu(viewport RID.Any) float64 { //gd:RenderingServer.viewport_get_measured_render_time_gpu
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.viewport_get_measured_render_time_gpu, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ viewport RID.Any }{viewport})
+	r_args := struct{ viewport RID.Any }{viewport}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.viewport_get_measured_render_time_gpu), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ViewportSetVrsMode(viewport RID.Any, mode ViewportVRSMode) { //gd:RenderingServer.viewport_set_vrs_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_vrs_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		mode     ViewportVRSMode
-	}{viewport, mode})
+	}{viewport, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_vrs_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetVrsUpdateMode(viewport RID.Any, mode ViewportVRSUpdateMode) { //gd:RenderingServer.viewport_set_vrs_update_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_vrs_update_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		mode     ViewportVRSUpdateMode
-	}{viewport, mode})
+	}{viewport, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_vrs_update_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ViewportSetVrsTexture(viewport RID.Any, texture RID.Any) { //gd:RenderingServer.viewport_set_vrs_texture
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.viewport_set_vrs_texture, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		viewport RID.Any
 		texture  RID.Any
-	}{viewport, texture})
+	}{viewport, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.viewport_set_vrs_texture), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SkyCreate() RID.Any { //gd:RenderingServer.sky_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.sky_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.sky_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SkySetRadianceSize(sky RID.Any, radiance_size int64) { //gd:RenderingServer.sky_set_radiance_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.sky_set_radiance_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		sky           RID.Any
 		radiance_size int64
-	}{sky, radiance_size})
+	}{sky, radiance_size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.sky_set_radiance_size), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SkySetMode(sky RID.Any, mode SkyMode) { //gd:RenderingServer.sky_set_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.sky_set_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		sky  RID.Any
 		mode SkyMode
-	}{sky, mode})
+	}{sky, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.sky_set_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SkySetMaterial(sky RID.Any, material RID.Any) { //gd:RenderingServer.sky_set_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.sky_set_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		sky      RID.Any
 		material RID.Any
-	}{sky, material})
+	}{sky, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.sky_set_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SkyBakePanorama(sky RID.Any, energy float64, bake_irradiance bool, size Vector2i.XY) [1]gdclass.Image { //gd:RenderingServer.sky_bake_panorama
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.sky_bake_panorama, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeVector2i<<16), &struct {
+	r_args := struct {
 		sky             RID.Any
 		energy          float64
 		bake_irradiance bool
 		size            Vector2i.XY
-	}{sky, energy, bake_irradiance, size})
+	}{sky, energy, bake_irradiance, size}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.sky_bake_panorama), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeVector2i<<16)), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CompositorEffectCreate() RID.Any { //gd:RenderingServer.compositor_effect_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.compositor_effect_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.compositor_effect_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CompositorEffectSetEnabled(effect RID.Any, enabled bool) { //gd:RenderingServer.compositor_effect_set_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.compositor_effect_set_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		effect  RID.Any
 		enabled bool
-	}{effect, enabled})
+	}{effect, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_effect_set_enabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CompositorEffectSetCallback(effect RID.Any, callback_type CompositorEffectCallbackType, callback Callable.Function) { //gd:RenderingServer.compositor_effect_set_callback
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.compositor_effect_set_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		effect        RID.Any
 		callback_type CompositorEffectCallbackType
 		callback      gdextension.Callable
-	}{effect, callback_type, pointers.Get(gd.InternalCallable(callback))})
+	}{effect, callback_type, pointers.Get(gd.InternalCallable(callback))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_effect_set_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) CompositorEffectSetFlag(effect RID.Any, flag CompositorEffectFlags, set bool) { //gd:RenderingServer.compositor_effect_set_flag
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.compositor_effect_set_flag, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		effect RID.Any
 		flag   CompositorEffectFlags
 		set    bool
-	}{effect, flag, set})
+	}{effect, flag, set}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_effect_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CompositorCreate() RID.Any { //gd:RenderingServer.compositor_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.compositor_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.compositor_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CompositorSetCompositorEffects(compositor RID.Any, effects Array.Contains[RID.Any]) { //gd:RenderingServer.compositor_set_compositor_effects
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.compositor_set_compositor_effects, 0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8), &struct {
+	r_args := struct {
 		compositor RID.Any
 		effects    gdextension.Array
-	}{compositor, pointers.Get(gd.InternalArray(effects))})
+	}{compositor, pointers.Get(gd.InternalArray(effects))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_set_compositor_effects), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(effects)
 }
 func (self class) EnvironmentCreate() RID.Any { //gd:RenderingServer.environment_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.environment_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.environment_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) EnvironmentSetBackground(env RID.Any, bg EnvironmentBG) { //gd:RenderingServer.environment_set_background
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_background, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		env RID.Any
 		bg  EnvironmentBG
-	}{env, bg})
+	}{env, bg}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_background), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetCameraId(env RID.Any, id int64) { //gd:RenderingServer.environment_set_camera_id
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_camera_id, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		env RID.Any
 		id  int64
-	}{env, id})
+	}{env, id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_camera_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSky(env RID.Any, sky RID.Any) { //gd:RenderingServer.environment_set_sky
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sky, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		env RID.Any
 		sky RID.Any
-	}{env, sky})
+	}{env, sky}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sky), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSkyCustomFov(env RID.Any, scale float64) { //gd:RenderingServer.environment_set_sky_custom_fov
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sky_custom_fov, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		env   RID.Any
 		scale float64
-	}{env, scale})
+	}{env, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sky_custom_fov), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSkyOrientation(env RID.Any, orientation Basis.XYZ) { //gd:RenderingServer.environment_set_sky_orientation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sky_orientation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBasis<<8), &struct {
+	r_args := struct {
 		env         RID.Any
 		orientation Basis.XYZ
-	}{env, Basis.Transposed(orientation)})
+	}{env, Basis.Transposed(orientation)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sky_orientation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBasis<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetBgColor(env RID.Any, color Color.RGBA) { //gd:RenderingServer.environment_set_bg_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_bg_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		env   RID.Any
 		color Color.RGBA
-	}{env, color})
+	}{env, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_bg_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetBgEnergy(env RID.Any, multiplier float64, exposure_value float64) { //gd:RenderingServer.environment_set_bg_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_bg_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		env            RID.Any
 		multiplier     float64
 		exposure_value float64
-	}{env, multiplier, exposure_value})
+	}{env, multiplier, exposure_value}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_bg_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetCanvasMaxLayer(env RID.Any, max_layer int64) { //gd:RenderingServer.environment_set_canvas_max_layer
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_canvas_max_layer, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		env       RID.Any
 		max_layer int64
-	}{env, max_layer})
+	}{env, max_layer}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_canvas_max_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetAmbientLight(env RID.Any, color Color.RGBA, ambient EnvironmentAmbientSource, energy float64, sky_contribution float64, reflection_source EnvironmentReflectionSource) { //gd:RenderingServer.environment_set_ambient_light
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ambient_light, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		env               RID.Any
 		color             Color.RGBA
 		ambient           EnvironmentAmbientSource
 		energy            float64
 		sky_contribution  float64
 		reflection_source EnvironmentReflectionSource
-	}{env, color, ambient, energy, sky_contribution, reflection_source})
+	}{env, color, ambient, energy, sky_contribution, reflection_source}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ambient_light), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetGlow(env RID.Any, enable bool, levels Packed.Array[float32], intensity float64, strength float64, mix float64, bloom_threshold float64, blend_mode EnvironmentGlowBlendMode, hdr_bleed_threshold float64, hdr_bleed_scale float64, hdr_luminance_cap float64, glow_map_strength float64, glow_map RID.Any) { //gd:RenderingServer.environment_set_glow
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_glow, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeFloat<<44)|(gdextension.SizeFloat<<48)|(gdextension.SizeRID<<52), &struct {
+	r_args := struct {
 		env                 RID.Any
 		enable              bool
 		levels              gdextension.PackedArray[float32]
@@ -8204,28 +8531,31 @@ func (self class) EnvironmentSetGlow(env RID.Any, enable bool, levels Packed.Arr
 		hdr_luminance_cap   float64
 		glow_map_strength   float64
 		glow_map            RID.Any
-	}{env, enable, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](levels)), intensity, strength, mix, bloom_threshold, blend_mode, hdr_bleed_threshold, hdr_bleed_scale, hdr_luminance_cap, glow_map_strength, glow_map})
+	}{env, enable, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](levels)), intensity, strength, mix, bloom_threshold, blend_mode, hdr_bleed_threshold, hdr_bleed_scale, hdr_luminance_cap, glow_map_strength, glow_map}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_glow), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeFloat<<44)|(gdextension.SizeFloat<<48)|(gdextension.SizeRID<<52)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(levels)
 }
 func (self class) EnvironmentSetTonemap(env RID.Any, tone_mapper EnvironmentToneMapper, exposure float64, white float64) { //gd:RenderingServer.environment_set_tonemap
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_tonemap, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		env         RID.Any
 		tone_mapper EnvironmentToneMapper
 		exposure    float64
 		white       float64
-	}{env, tone_mapper, exposure, white})
+	}{env, tone_mapper, exposure, white}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_tonemap), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetTonemapAgxContrast(env RID.Any, agx_contrast float64) { //gd:RenderingServer.environment_set_tonemap_agx_contrast
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_tonemap_agx_contrast, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		env          RID.Any
 		agx_contrast float64
-	}{env, agx_contrast})
+	}{env, agx_contrast}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_tonemap_agx_contrast), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetAdjustment(env RID.Any, enable bool, brightness float64, contrast float64, saturation float64, use_1d_color_correction bool, color_correction RID.Any) { //gd:RenderingServer.environment_set_adjustment
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_adjustment, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeRID<<28), &struct {
+	r_args := struct {
 		env                     RID.Any
 		enable                  bool
 		brightness              float64
@@ -8233,22 +8563,24 @@ func (self class) EnvironmentSetAdjustment(env RID.Any, enable bool, brightness 
 		saturation              float64
 		use_1d_color_correction bool
 		color_correction        RID.Any
-	}{env, enable, brightness, contrast, saturation, use_1d_color_correction, color_correction})
+	}{env, enable, brightness, contrast, saturation, use_1d_color_correction, color_correction}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_adjustment), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeRID<<28)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSsr(env RID.Any, enable bool, max_steps int64, fade_in float64, fade_out float64, depth_tolerance float64) { //gd:RenderingServer.environment_set_ssr
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssr, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24), &struct {
+	r_args := struct {
 		env             RID.Any
 		enable          bool
 		max_steps       int64
 		fade_in         float64
 		fade_out        float64
 		depth_tolerance float64
-	}{env, enable, max_steps, fade_in, fade_out, depth_tolerance})
+	}{env, enable, max_steps, fade_in, fade_out, depth_tolerance}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssr), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSsao(env RID.Any, enable bool, radius float64, intensity float64, power float64, detail float64, horizon float64, sharpness float64, light_affect float64, ao_channel_affect float64) { //gd:RenderingServer.environment_set_ssao
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssao, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40), &struct {
+	r_args := struct {
 		env               RID.Any
 		enable            bool
 		radius            float64
@@ -8259,11 +8591,12 @@ func (self class) EnvironmentSetSsao(env RID.Any, enable bool, radius float64, i
 		sharpness         float64
 		light_affect      float64
 		ao_channel_affect float64
-	}{env, enable, radius, intensity, power, detail, horizon, sharpness, light_affect, ao_channel_affect})
+	}{env, enable, radius, intensity, power, detail, horizon, sharpness, light_affect, ao_channel_affect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssao), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetFog(env RID.Any, enable bool, light_color Color.RGBA, light_energy float64, sun_scatter float64, density float64, height float64, height_density float64, aerial_perspective float64, sky_affect float64, fog_mode EnvironmentFogMode) { //gd:RenderingServer.environment_set_fog
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_fog, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeInt<<44), &struct {
+	r_args := struct {
 		env                RID.Any
 		enable             bool
 		light_color        Color.RGBA
@@ -8275,20 +8608,22 @@ func (self class) EnvironmentSetFog(env RID.Any, enable bool, light_color Color.
 		aerial_perspective float64
 		sky_affect         float64
 		fog_mode           EnvironmentFogMode
-	}{env, enable, light_color, light_energy, sun_scatter, density, height, height_density, aerial_perspective, sky_affect, fog_mode})
+	}{env, enable, light_color, light_energy, sun_scatter, density, height, height_density, aerial_perspective, sky_affect, fog_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_fog), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeInt<<44)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetFogDepth(env RID.Any, curve float64, begin float64, end float64) { //gd:RenderingServer.environment_set_fog_depth
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_fog_depth, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		env   RID.Any
 		curve float64
 		begin float64
 		end   float64
-	}{env, curve, begin, end})
+	}{env, curve, begin, end}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_fog_depth), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSdfgi(env RID.Any, enable bool, cascades int64, min_cell_size float64, y_scale EnvironmentSDFGIYScale, use_occlusion bool, bounce_feedback float64, read_sky bool, energy float64, normal_bias float64, probe_bias float64) { //gd:RenderingServer.environment_set_sdfgi
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sdfgi, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeBool<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeFloat<<44), &struct {
+	r_args := struct {
 		env             RID.Any
 		enable          bool
 		cascades        int64
@@ -8300,11 +8635,12 @@ func (self class) EnvironmentSetSdfgi(env RID.Any, enable bool, cascades int64, 
 		energy          float64
 		normal_bias     float64
 		probe_bias      float64
-	}{env, enable, cascades, min_cell_size, y_scale, use_occlusion, bounce_feedback, read_sky, energy, normal_bias, probe_bias})
+	}{env, enable, cascades, min_cell_size, y_scale, use_occlusion, bounce_feedback, read_sky, energy, normal_bias, probe_bias}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sdfgi), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeBool<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeFloat<<44)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetVolumetricFog(env RID.Any, enable bool, density float64, albedo Color.RGBA, emission Color.RGBA, emission_energy float64, anisotropy float64, length float64, detail_spread float64, gi_inject float64, temporal_reprojection bool, temporal_reprojection_amount float64, ambient_inject float64, sky_affect float64) { //gd:RenderingServer.environment_set_volumetric_fog
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_volumetric_fog, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeBool<<44)|(gdextension.SizeFloat<<48)|(gdextension.SizeFloat<<52)|(gdextension.SizeFloat<<56), &struct {
+	r_args := struct {
 		env                          RID.Any
 		enable                       bool
 		density                      float64
@@ -8319,114 +8655,131 @@ func (self class) EnvironmentSetVolumetricFog(env RID.Any, enable bool, density 
 		temporal_reprojection_amount float64
 		ambient_inject               float64
 		sky_affect                   float64
-	}{env, enable, density, albedo, emission, emission_energy, anisotropy, length, detail_spread, gi_inject, temporal_reprojection, temporal_reprojection_amount, ambient_inject, sky_affect})
+	}{env, enable, density, albedo, emission, emission_energy, anisotropy, length, detail_spread, gi_inject, temporal_reprojection, temporal_reprojection_amount, ambient_inject, sky_affect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_volumetric_fog), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeBool<<44)|(gdextension.SizeFloat<<48)|(gdextension.SizeFloat<<52)|(gdextension.SizeFloat<<56)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentGlowSetUseBicubicUpscale(enable bool) { //gd:RenderingServer.environment_glow_set_use_bicubic_upscale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_glow_set_use_bicubic_upscale, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_glow_set_use_bicubic_upscale), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSsrHalfSize(half_size bool) { //gd:RenderingServer.environment_set_ssr_half_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssr_half_size, 0|(gdextension.SizeBool<<4), &struct{ half_size bool }{half_size})
+	r_args := struct{ half_size bool }{half_size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssr_half_size), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSsaoQuality(quality EnvironmentSSAOQuality, half_size bool, adaptive_target float64, blur_passes int64, fadeout_from float64, fadeout_to float64) { //gd:RenderingServer.environment_set_ssao_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssao_quality, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24), &struct {
+	r_args := struct {
 		quality         EnvironmentSSAOQuality
 		half_size       bool
 		adaptive_target float64
 		blur_passes     int64
 		fadeout_from    float64
 		fadeout_to      float64
-	}{quality, half_size, adaptive_target, blur_passes, fadeout_from, fadeout_to})
+	}{quality, half_size, adaptive_target, blur_passes, fadeout_from, fadeout_to}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssao_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSsilQuality(quality EnvironmentSSILQuality, half_size bool, adaptive_target float64, blur_passes int64, fadeout_from float64, fadeout_to float64) { //gd:RenderingServer.environment_set_ssil_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssil_quality, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24), &struct {
+	r_args := struct {
 		quality         EnvironmentSSILQuality
 		half_size       bool
 		adaptive_target float64
 		blur_passes     int64
 		fadeout_from    float64
 		fadeout_to      float64
-	}{quality, half_size, adaptive_target, blur_passes, fadeout_from, fadeout_to})
+	}{quality, half_size, adaptive_target, blur_passes, fadeout_from, fadeout_to}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssil_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSdfgiRayCount(ray_count EnvironmentSDFGIRayCount) { //gd:RenderingServer.environment_set_sdfgi_ray_count
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sdfgi_ray_count, 0|(gdextension.SizeInt<<4), &struct{ ray_count EnvironmentSDFGIRayCount }{ray_count})
+	r_args := struct{ ray_count EnvironmentSDFGIRayCount }{ray_count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sdfgi_ray_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSdfgiFramesToConverge(frames EnvironmentSDFGIFramesToConverge) { //gd:RenderingServer.environment_set_sdfgi_frames_to_converge
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sdfgi_frames_to_converge, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		frames EnvironmentSDFGIFramesToConverge
-	}{frames})
+	}{frames}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sdfgi_frames_to_converge), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetSdfgiFramesToUpdateLight(frames EnvironmentSDFGIFramesToUpdateLight) { //gd:RenderingServer.environment_set_sdfgi_frames_to_update_light
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_sdfgi_frames_to_update_light, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		frames EnvironmentSDFGIFramesToUpdateLight
-	}{frames})
+	}{frames}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_sdfgi_frames_to_update_light), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetVolumetricFogVolumeSize(size int64, depth int64) { //gd:RenderingServer.environment_set_volumetric_fog_volume_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_volumetric_fog_volume_size, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		size  int64
 		depth int64
-	}{size, depth})
+	}{size, depth}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_volumetric_fog_volume_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentSetVolumetricFogFilterActive(active bool) { //gd:RenderingServer.environment_set_volumetric_fog_filter_active
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_volumetric_fog_filter_active, 0|(gdextension.SizeBool<<4), &struct{ active bool }{active})
+	r_args := struct{ active bool }{active}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_volumetric_fog_filter_active), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) EnvironmentBakePanorama(environment RID.Any, bake_irradiance bool, size Vector2i.XY) [1]gdclass.Image { //gd:RenderingServer.environment_bake_panorama
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.environment_bake_panorama, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeVector2i<<12), &struct {
+	r_args := struct {
 		environment     RID.Any
 		bake_irradiance bool
 		size            Vector2i.XY
-	}{environment, bake_irradiance, size})
+	}{environment, bake_irradiance, size}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.environment_bake_panorama), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ScreenSpaceRoughnessLimiterSetActive(enable bool, amount float64, limit float64) { //gd:RenderingServer.screen_space_roughness_limiter_set_active
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.screen_space_roughness_limiter_set_active, 0|(gdextension.SizeBool<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		enable bool
 		amount float64
 		limit  float64
-	}{enable, amount, limit})
+	}{enable, amount, limit}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.screen_space_roughness_limiter_set_active), gdunsafe.Shape(0|(gdextension.SizeBool<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SubSurfaceScatteringSetQuality(quality SubSurfaceScatteringQuality) { //gd:RenderingServer.sub_surface_scattering_set_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.sub_surface_scattering_set_quality, 0|(gdextension.SizeInt<<4), &struct{ quality SubSurfaceScatteringQuality }{quality})
+	r_args := struct{ quality SubSurfaceScatteringQuality }{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.sub_surface_scattering_set_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SubSurfaceScatteringSetScale(scale float64, depth_scale float64) { //gd:RenderingServer.sub_surface_scattering_set_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.sub_surface_scattering_set_scale, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		scale       float64
 		depth_scale float64
-	}{scale, depth_scale})
+	}{scale, depth_scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.sub_surface_scattering_set_scale), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraAttributesCreate() RID.Any { //gd:RenderingServer.camera_attributes_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.camera_attributes_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CameraAttributesSetDofBlurQuality(quality DOFBlurQuality, use_jitter bool) { //gd:RenderingServer.camera_attributes_set_dof_blur_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_set_dof_blur_quality, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		quality    DOFBlurQuality
 		use_jitter bool
-	}{quality, use_jitter})
+	}{quality, use_jitter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_attributes_set_dof_blur_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraAttributesSetDofBlurBokehShape(shape DOFBokehShape) { //gd:RenderingServer.camera_attributes_set_dof_blur_bokeh_shape
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_set_dof_blur_bokeh_shape, 0|(gdextension.SizeInt<<4), &struct{ shape DOFBokehShape }{shape})
+	r_args := struct{ shape DOFBokehShape }{shape}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_attributes_set_dof_blur_bokeh_shape), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraAttributesSetDofBlur(camera_attributes RID.Any, far_enable bool, far_distance float64, far_transition float64, near_enable bool, near_distance float64, near_transition float64, amount float64) { //gd:RenderingServer.camera_attributes_set_dof_blur
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_set_dof_blur, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32), &struct {
+	r_args := struct {
 		camera_attributes RID.Any
 		far_enable        bool
 		far_distance      float64
@@ -8435,584 +8788,659 @@ func (self class) CameraAttributesSetDofBlur(camera_attributes RID.Any, far_enab
 		near_distance     float64
 		near_transition   float64
 		amount            float64
-	}{camera_attributes, far_enable, far_distance, far_transition, near_enable, near_distance, near_transition, amount})
+	}{camera_attributes, far_enable, far_distance, far_transition, near_enable, near_distance, near_transition, amount}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_attributes_set_dof_blur), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraAttributesSetExposure(camera_attributes RID.Any, multiplier float64, normalization float64) { //gd:RenderingServer.camera_attributes_set_exposure
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_set_exposure, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		camera_attributes RID.Any
 		multiplier        float64
 		normalization     float64
-	}{camera_attributes, multiplier, normalization})
+	}{camera_attributes, multiplier, normalization}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_attributes_set_exposure), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CameraAttributesSetAutoExposure(camera_attributes RID.Any, enable bool, min_sensitivity float64, max_sensitivity float64, speed float64, scale float64) { //gd:RenderingServer.camera_attributes_set_auto_exposure
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.camera_attributes_set_auto_exposure, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24), &struct {
+	r_args := struct {
 		camera_attributes RID.Any
 		enable            bool
 		min_sensitivity   float64
 		max_sensitivity   float64
 		speed             float64
 		scale             float64
-	}{camera_attributes, enable, min_sensitivity, max_sensitivity, speed, scale})
+	}{camera_attributes, enable, min_sensitivity, max_sensitivity, speed, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.camera_attributes_set_auto_exposure), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) ScenarioCreate() RID.Any { //gd:RenderingServer.scenario_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.scenario_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.scenario_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScenarioSetEnvironment(scenario RID.Any, environment RID.Any) { //gd:RenderingServer.scenario_set_environment
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.scenario_set_environment, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		scenario    RID.Any
 		environment RID.Any
-	}{scenario, environment})
+	}{scenario, environment}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.scenario_set_environment), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScenarioSetFallbackEnvironment(scenario RID.Any, environment RID.Any) { //gd:RenderingServer.scenario_set_fallback_environment
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.scenario_set_fallback_environment, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		scenario    RID.Any
 		environment RID.Any
-	}{scenario, environment})
+	}{scenario, environment}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.scenario_set_fallback_environment), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScenarioSetCameraAttributes(scenario RID.Any, effects RID.Any) { //gd:RenderingServer.scenario_set_camera_attributes
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.scenario_set_camera_attributes, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		scenario RID.Any
 		effects  RID.Any
-	}{scenario, effects})
+	}{scenario, effects}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.scenario_set_camera_attributes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScenarioSetCompositor(scenario RID.Any, compositor RID.Any) { //gd:RenderingServer.scenario_set_compositor
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.scenario_set_compositor, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		scenario   RID.Any
 		compositor RID.Any
-	}{scenario, compositor})
+	}{scenario, compositor}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.scenario_set_compositor), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceCreate2(base RID.Any, scenario RID.Any) RID.Any { //gd:RenderingServer.instance_create2
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.instance_create2, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		base     RID.Any
 		scenario RID.Any
-	}{base, scenario})
+	}{base, scenario}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.instance_create2), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) InstanceCreate() RID.Any { //gd:RenderingServer.instance_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.instance_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.instance_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) InstanceSetBase(instance RID.Any, base RID.Any) { //gd:RenderingServer.instance_set_base
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_base, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		base     RID.Any
-	}{instance, base})
+	}{instance, base}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_base), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetScenario(instance RID.Any, scenario RID.Any) { //gd:RenderingServer.instance_set_scenario
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_scenario, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		scenario RID.Any
-	}{instance, scenario})
+	}{instance, scenario}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_scenario), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetLayerMask(instance RID.Any, mask int64) { //gd:RenderingServer.instance_set_layer_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_layer_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		mask     int64
-	}{instance, mask})
+	}{instance, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_layer_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetPivotData(instance RID.Any, sorting_offset float64, use_aabb_center bool) { //gd:RenderingServer.instance_set_pivot_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_pivot_data, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		instance        RID.Any
 		sorting_offset  float64
 		use_aabb_center bool
-	}{instance, sorting_offset, use_aabb_center})
+	}{instance, sorting_offset, use_aabb_center}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_pivot_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetTransform(instance RID.Any, transform Transform3D.BasisOrigin) { //gd:RenderingServer.instance_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		instance  RID.Any
 		transform Transform3D.BasisOrigin
-	}{instance, gd.Transposed(transform)})
+	}{instance, gd.Transposed(transform)}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceAttachObjectInstanceId(instance RID.Any, id int64) { //gd:RenderingServer.instance_attach_object_instance_id
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_attach_object_instance_id, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		id       int64
-	}{instance, id})
+	}{instance, id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_attach_object_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetBlendShapeWeight(instance RID.Any, shape int64, weight float64) { //gd:RenderingServer.instance_set_blend_shape_weight
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_blend_shape_weight, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		instance RID.Any
 		shape    int64
 		weight   float64
-	}{instance, shape, weight})
+	}{instance, shape, weight}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_blend_shape_weight), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetSurfaceOverrideMaterial(instance RID.Any, surface int64, material RID.Any) { //gd:RenderingServer.instance_set_surface_override_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_surface_override_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		instance RID.Any
 		surface  int64
 		material RID.Any
-	}{instance, surface, material})
+	}{instance, surface, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_surface_override_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetVisible(instance RID.Any, visible bool) { //gd:RenderingServer.instance_set_visible
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_visible, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		visible  bool
-	}{instance, visible})
+	}{instance, visible}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_visible), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetTransparency(instance RID.Any, transparency float64) { //gd:RenderingServer.instance_geometry_set_transparency
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_transparency, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		instance     RID.Any
 		transparency float64
-	}{instance, transparency})
+	}{instance, transparency}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_transparency), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceTeleport(instance RID.Any) { //gd:RenderingServer.instance_teleport
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_teleport, 0|(gdextension.SizeRID<<4), &struct{ instance RID.Any }{instance})
+	r_args := struct{ instance RID.Any }{instance}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_teleport), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetCustomAabb(instance RID.Any, aabb AABB.PositionSize) { //gd:RenderingServer.instance_set_custom_aabb
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_custom_aabb, 0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		aabb     AABB.PositionSize
-	}{instance, aabb})
+	}{instance, aabb}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_custom_aabb), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeAABB<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceAttachSkeleton(instance RID.Any, skeleton RID.Any) { //gd:RenderingServer.instance_attach_skeleton
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_attach_skeleton, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		skeleton RID.Any
-	}{instance, skeleton})
+	}{instance, skeleton}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_attach_skeleton), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetExtraVisibilityMargin(instance RID.Any, margin float64) { //gd:RenderingServer.instance_set_extra_visibility_margin
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_extra_visibility_margin, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		margin   float64
-	}{instance, margin})
+	}{instance, margin}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_extra_visibility_margin), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetVisibilityParent(instance RID.Any, parent RID.Any) { //gd:RenderingServer.instance_set_visibility_parent
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_visibility_parent, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		parent   RID.Any
-	}{instance, parent})
+	}{instance, parent}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_visibility_parent), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceSetIgnoreCulling(instance RID.Any, enabled bool) { //gd:RenderingServer.instance_set_ignore_culling
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_set_ignore_culling, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		enabled  bool
-	}{instance, enabled})
+	}{instance, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_set_ignore_culling), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetFlag(instance RID.Any, flag InstanceFlags, enabled bool) { //gd:RenderingServer.instance_geometry_set_flag
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_flag, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		instance RID.Any
 		flag     InstanceFlags
 		enabled  bool
-	}{instance, flag, enabled})
+	}{instance, flag, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetCastShadowsSetting(instance RID.Any, shadow_casting_setting ShadowCastingSetting) { //gd:RenderingServer.instance_geometry_set_cast_shadows_setting
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_cast_shadows_setting, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		instance               RID.Any
 		shadow_casting_setting ShadowCastingSetting
-	}{instance, shadow_casting_setting})
+	}{instance, shadow_casting_setting}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_cast_shadows_setting), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetMaterialOverride(instance RID.Any, material RID.Any) { //gd:RenderingServer.instance_geometry_set_material_override
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_material_override, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		material RID.Any
-	}{instance, material})
+	}{instance, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_material_override), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetMaterialOverlay(instance RID.Any, material RID.Any) { //gd:RenderingServer.instance_geometry_set_material_overlay
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_material_overlay, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		material RID.Any
-	}{instance, material})
+	}{instance, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_material_overlay), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetVisibilityRange(instance RID.Any, min float64, max float64, min_margin float64, max_margin float64, fade_mode VisibilityRangeFadeMode) { //gd:RenderingServer.instance_geometry_set_visibility_range
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_visibility_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		instance   RID.Any
 		min        float64
 		max        float64
 		min_margin float64
 		max_margin float64
 		fade_mode  VisibilityRangeFadeMode
-	}{instance, min, max, min_margin, max_margin, fade_mode})
+	}{instance, min, max, min_margin, max_margin, fade_mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_visibility_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetLightmap(instance RID.Any, lightmap RID.Any, lightmap_uv_scale Rect2.PositionSize, lightmap_slice int64) { //gd:RenderingServer.instance_geometry_set_lightmap
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_lightmap, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		instance          RID.Any
 		lightmap          RID.Any
 		lightmap_uv_scale Rect2.PositionSize
 		lightmap_slice    int64
-	}{instance, lightmap, lightmap_uv_scale, lightmap_slice})
+	}{instance, lightmap, lightmap_uv_scale, lightmap_slice}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_lightmap), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetLodBias(instance RID.Any, lod_bias float64) { //gd:RenderingServer.instance_geometry_set_lod_bias
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_lod_bias, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		instance RID.Any
 		lod_bias float64
-	}{instance, lod_bias})
+	}{instance, lod_bias}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_lod_bias), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) InstanceGeometrySetShaderParameter(instance RID.Any, parameter String.Name, value variant.Any) { //gd:RenderingServer.instance_geometry_set_shader_parameter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_set_shader_parameter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
 		value     gdextension.Variant
-	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.instance_geometry_set_shader_parameter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(parameter)
 	runtime.KeepAlive(value)
 }
 func (self class) InstanceGeometryGetShaderParameter(instance RID.Any, parameter String.Name) variant.Any { //gd:RenderingServer.instance_geometry_get_shader_parameter
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_get_shader_parameter, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
-	}{instance, pointers.Get(gd.InternalStringName(parameter))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.instance_geometry_get_shader_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) InstanceGeometryGetShaderParameterDefaultValue(instance RID.Any, parameter String.Name) variant.Any { //gd:RenderingServer.instance_geometry_get_shader_parameter_default_value
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_get_shader_parameter_default_value, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
-	}{instance, pointers.Get(gd.InternalStringName(parameter))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.instance_geometry_get_shader_parameter_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) InstanceGeometryGetShaderParameterList(instance RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.instance_geometry_get_shader_parameter_list
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.instance_geometry_get_shader_parameter_list, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ instance RID.Any }{instance})
+	r_args := struct{ instance RID.Any }{instance}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.instance_geometry_get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) InstancesCullAabb(aabb AABB.PositionSize, scenario RID.Any) Packed.Array[int64] { //gd:RenderingServer.instances_cull_aabb
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.instances_cull_aabb, gdextension.SizePackedArray|(gdextension.SizeAABB<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		aabb     AABB.PositionSize
 		scenario RID.Any
-	}{aabb, scenario})
+	}{aabb, scenario}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_aabb), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeAABB<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) InstancesCullRay(from Vector3.XYZ, to Vector3.XYZ, scenario RID.Any) Packed.Array[int64] { //gd:RenderingServer.instances_cull_ray
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.instances_cull_ray, gdextension.SizePackedArray|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		from     Vector3.XYZ
 		to       Vector3.XYZ
 		scenario RID.Any
-	}{from, to, scenario})
+	}{from, to, scenario}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_ray), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args)))
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) InstancesCullConvex(convex Array.Contains[Plane.NormalD], scenario RID.Any) Packed.Array[int64] { //gd:RenderingServer.instances_cull_convex
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.instances_cull_convex, gdextension.SizePackedArray|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		convex   gdextension.Array
 		scenario RID.Any
-	}{pointers.Get(gd.InternalArray(convex)), scenario})
+	}{pointers.Get(gd.InternalArray(convex)), scenario}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_convex), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(convex)
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) BakeRenderUv2(base RID.Any, material_overrides Array.Contains[RID.Any], image_size Vector2i.XY) Array.Contains[[1]gdclass.Image] { //gd:RenderingServer.bake_render_uv2
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.bake_render_uv2, gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeVector2i<<12), &struct {
+	r_args := struct {
 		base               RID.Any
 		material_overrides gdextension.Array
 		image_size         Vector2i.XY
-	}{base, pointers.Get(gd.InternalArray(material_overrides)), image_size})
+	}{base, pointers.Get(gd.InternalArray(material_overrides)), image_size}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.bake_render_uv2), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(material_overrides)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) CanvasCreate() RID.Any { //gd:RenderingServer.canvas_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasSetItemMirroring(canvas RID.Any, item RID.Any, mirroring Vector2.XY) { //gd:RenderingServer.canvas_set_item_mirroring
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_set_item_mirroring, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeVector2<<12), &struct {
+	r_args := struct {
 		canvas    RID.Any
 		item      RID.Any
 		mirroring Vector2.XY
-	}{canvas, item, mirroring})
+	}{canvas, item, mirroring}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_set_item_mirroring), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasSetItemRepeat(item RID.Any, repeat_size Vector2.XY, repeat_times int64) { //gd:RenderingServer.canvas_set_item_repeat
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_set_item_repeat, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		item         RID.Any
 		repeat_size  Vector2.XY
 		repeat_times int64
-	}{item, repeat_size, repeat_times})
+	}{item, repeat_size, repeat_times}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_set_item_repeat), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasSetModulate(canvas RID.Any, color Color.RGBA) { //gd:RenderingServer.canvas_set_modulate
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_set_modulate, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		canvas RID.Any
 		color  Color.RGBA
-	}{canvas, color})
+	}{canvas, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_set_modulate), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasSetDisableScale(disable bool) { //gd:RenderingServer.canvas_set_disable_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_set_disable_scale, 0|(gdextension.SizeBool<<4), &struct{ disable bool }{disable})
+	r_args := struct{ disable bool }{disable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_set_disable_scale), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasTextureCreate() RID.Any { //gd:RenderingServer.canvas_texture_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_texture_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_texture_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasTextureSetChannel(canvas_texture RID.Any, channel CanvasTextureChannel, texture RID.Any) { //gd:RenderingServer.canvas_texture_set_channel
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_texture_set_channel, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		canvas_texture RID.Any
 		channel        CanvasTextureChannel
 		texture        RID.Any
-	}{canvas_texture, channel, texture})
+	}{canvas_texture, channel, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_texture_set_channel), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasTextureSetShadingParameters(canvas_texture RID.Any, base_color Color.RGBA, shininess float64) { //gd:RenderingServer.canvas_texture_set_shading_parameters
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_texture_set_shading_parameters, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		canvas_texture RID.Any
 		base_color     Color.RGBA
 		shininess      float64
-	}{canvas_texture, base_color, shininess})
+	}{canvas_texture, base_color, shininess}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_texture_set_shading_parameters), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasTextureSetTextureFilter(canvas_texture RID.Any, filter CanvasItemTextureFilter) { //gd:RenderingServer.canvas_texture_set_texture_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_texture_set_texture_filter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		canvas_texture RID.Any
 		filter         CanvasItemTextureFilter
-	}{canvas_texture, filter})
+	}{canvas_texture, filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_texture_set_texture_filter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasTextureSetTextureRepeat(canvas_texture RID.Any, repeat CanvasItemTextureRepeat) { //gd:RenderingServer.canvas_texture_set_texture_repeat
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_texture_set_texture_repeat, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		canvas_texture RID.Any
 		repeat         CanvasItemTextureRepeat
-	}{canvas_texture, repeat})
+	}{canvas_texture, repeat}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_texture_set_texture_repeat), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemCreate() RID.Any { //gd:RenderingServer.canvas_item_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_item_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasItemSetParent(item RID.Any, parent RID.Any) { //gd:RenderingServer.canvas_item_set_parent
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_parent, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		item   RID.Any
 		parent RID.Any
-	}{item, parent})
+	}{item, parent}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_parent), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetDefaultTextureFilter(item RID.Any, filter CanvasItemTextureFilter) { //gd:RenderingServer.canvas_item_set_default_texture_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_default_texture_filter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item   RID.Any
 		filter CanvasItemTextureFilter
-	}{item, filter})
+	}{item, filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_default_texture_filter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetDefaultTextureRepeat(item RID.Any, repeat CanvasItemTextureRepeat) { //gd:RenderingServer.canvas_item_set_default_texture_repeat
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_default_texture_repeat, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item   RID.Any
 		repeat CanvasItemTextureRepeat
-	}{item, repeat})
+	}{item, repeat}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_default_texture_repeat), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetVisible(item RID.Any, visible bool) { //gd:RenderingServer.canvas_item_set_visible
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_visible, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		visible bool
-	}{item, visible})
+	}{item, visible}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_visible), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetLightMask(item RID.Any, mask int64) { //gd:RenderingServer.canvas_item_set_light_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_light_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item RID.Any
 		mask int64
-	}{item, mask})
+	}{item, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_light_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetVisibilityLayer(item RID.Any, visibility_layer int64) { //gd:RenderingServer.canvas_item_set_visibility_layer
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_visibility_layer, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item             RID.Any
 		visibility_layer int64
-	}{item, visibility_layer})
+	}{item, visibility_layer}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_visibility_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetTransform(item RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_item_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		item      RID.Any
 		transform Transform2D.OriginXY
-	}{item, transform})
+	}{item, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetClip(item RID.Any, clip bool) { //gd:RenderingServer.canvas_item_set_clip
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_clip, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item RID.Any
 		clip bool
-	}{item, clip})
+	}{item, clip}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_clip), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetDistanceFieldMode(item RID.Any, enabled bool) { //gd:RenderingServer.canvas_item_set_distance_field_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_distance_field_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
-	}{item, enabled})
+	}{item, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_distance_field_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetCustomRect(item RID.Any, use_custom_rect bool, rect Rect2.PositionSize) { //gd:RenderingServer.canvas_item_set_custom_rect
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_custom_rect, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12), &struct {
+	r_args := struct {
 		item            RID.Any
 		use_custom_rect bool
 		rect            Rect2.PositionSize
-	}{item, use_custom_rect, rect})
+	}{item, use_custom_rect, rect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_custom_rect), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetModulate(item RID.Any, color Color.RGBA) { //gd:RenderingServer.canvas_item_set_modulate
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_modulate, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		item  RID.Any
 		color Color.RGBA
-	}{item, color})
+	}{item, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_modulate), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetSelfModulate(item RID.Any, color Color.RGBA) { //gd:RenderingServer.canvas_item_set_self_modulate
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_self_modulate, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		item  RID.Any
 		color Color.RGBA
-	}{item, color})
+	}{item, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_self_modulate), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetDrawBehindParent(item RID.Any, enabled bool) { //gd:RenderingServer.canvas_item_set_draw_behind_parent
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_draw_behind_parent, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
-	}{item, enabled})
+	}{item, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_draw_behind_parent), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetInterpolated(item RID.Any, interpolated bool) { //gd:RenderingServer.canvas_item_set_interpolated
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_interpolated, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item         RID.Any
 		interpolated bool
-	}{item, interpolated})
+	}{item, interpolated}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemResetPhysicsInterpolation(item RID.Any) { //gd:RenderingServer.canvas_item_reset_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_reset_physics_interpolation, 0|(gdextension.SizeRID<<4), &struct{ item RID.Any }{item})
+	r_args := struct{ item RID.Any }{item}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_reset_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemTransformPhysicsInterpolation(item RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_item_transform_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_transform_physics_interpolation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		item      RID.Any
 		transform Transform2D.OriginXY
-	}{item, transform})
+	}{item, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_transform_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddLine(item RID.Any, from Vector2.XY, to Vector2.XY, color Color.RGBA, width float64, antialiased bool) { //gd:RenderingServer.canvas_item_add_line
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_line, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24), &struct {
+	r_args := struct {
 		item        RID.Any
 		from        Vector2.XY
 		to          Vector2.XY
 		color       Color.RGBA
 		width       float64
 		antialiased bool
-	}{item, from, to, color, width, antialiased})
+	}{item, from, to, color, width, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddPolyline(item RID.Any, points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], width float64, antialiased bool) { //gd:RenderingServer.canvas_item_add_polyline
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_polyline, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		item        RID.Any
 		points      gdextension.PackedArray[Vector2.XY]
 		colors      gdextension.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
-	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased})
+	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_polyline), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
 }
 func (self class) CanvasItemAddMultiline(item RID.Any, points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], width float64, antialiased bool) { //gd:RenderingServer.canvas_item_add_multiline
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_multiline, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		item        RID.Any
 		points      gdextension.PackedArray[Vector2.XY]
 		colors      gdextension.PackedArray[Color.RGBA]
 		width       float64
 		antialiased bool
-	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased})
+	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), width, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_multiline), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
 }
 func (self class) CanvasItemAddRect(item RID.Any, rect Rect2.PositionSize, color Color.RGBA, antialiased bool) { //gd:RenderingServer.canvas_item_add_rect
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_rect, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		item        RID.Any
 		rect        Rect2.PositionSize
 		color       Color.RGBA
 		antialiased bool
-	}{item, rect, color, antialiased})
+	}{item, rect, color, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_rect), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddCircle(item RID.Any, pos Vector2.XY, radius float64, color Color.RGBA, antialiased bool) { //gd:RenderingServer.canvas_item_add_circle
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_circle, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		item        RID.Any
 		pos         Vector2.XY
 		radius      float64
 		color       Color.RGBA
 		antialiased bool
-	}{item, pos, radius, color, antialiased})
+	}{item, pos, radius, color, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_circle), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddEllipse(item RID.Any, pos Vector2.XY, major float64, minor float64, color Color.RGBA, antialiased bool) { //gd:RenderingServer.canvas_item_add_ellipse
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_ellipse, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24), &struct {
+	r_args := struct {
 		item        RID.Any
 		pos         Vector2.XY
 		major       float64
 		minor       float64
 		color       Color.RGBA
 		antialiased bool
-	}{item, pos, major, minor, color, antialiased})
+	}{item, pos, major, minor, color, antialiased}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_ellipse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddTextureRect(item RID.Any, rect Rect2.PositionSize, texture RID.Any, tile bool, modulate Color.RGBA, transpose bool) { //gd:RenderingServer.canvas_item_add_texture_rect
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_texture_rect, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24), &struct {
+	r_args := struct {
 		item      RID.Any
 		rect      Rect2.PositionSize
 		texture   RID.Any
 		tile      bool
 		modulate  Color.RGBA
 		transpose bool
-	}{item, rect, texture, tile, modulate, transpose})
+	}{item, rect, texture, tile, modulate, transpose}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_texture_rect), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddMsdfTextureRectRegion(item RID.Any, rect Rect2.PositionSize, texture RID.Any, src_rect Rect2.PositionSize, modulate Color.RGBA, outline_size int64, px_range float64, scale float64) { //gd:RenderingServer.canvas_item_add_msdf_texture_rect_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_msdf_texture_rect_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32), &struct {
+	r_args := struct {
 		item         RID.Any
 		rect         Rect2.PositionSize
 		texture      RID.Any
@@ -9021,21 +9449,23 @@ func (self class) CanvasItemAddMsdfTextureRectRegion(item RID.Any, rect Rect2.Po
 		outline_size int64
 		px_range     float64
 		scale        float64
-	}{item, rect, texture, src_rect, modulate, outline_size, px_range, scale})
+	}{item, rect, texture, src_rect, modulate, outline_size, px_range, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_msdf_texture_rect_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeFloat<<28)|(gdextension.SizeFloat<<32)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddLcdTextureRectRegion(item RID.Any, rect Rect2.PositionSize, texture RID.Any, src_rect Rect2.PositionSize, modulate Color.RGBA) { //gd:RenderingServer.canvas_item_add_lcd_texture_rect_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_lcd_texture_rect_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20), &struct {
+	r_args := struct {
 		item     RID.Any
 		rect     Rect2.PositionSize
 		texture  RID.Any
 		src_rect Rect2.PositionSize
 		modulate Color.RGBA
-	}{item, rect, texture, src_rect, modulate})
+	}{item, rect, texture, src_rect, modulate}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_lcd_texture_rect_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddTextureRectRegion(item RID.Any, rect Rect2.PositionSize, texture RID.Any, src_rect Rect2.PositionSize, modulate Color.RGBA, transpose bool, clip_uv bool) { //gd:RenderingServer.canvas_item_add_texture_rect_region
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_texture_rect_region, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeBool<<28), &struct {
+	r_args := struct {
 		item      RID.Any
 		rect      Rect2.PositionSize
 		texture   RID.Any
@@ -9043,11 +9473,12 @@ func (self class) CanvasItemAddTextureRectRegion(item RID.Any, rect Rect2.Positi
 		modulate  Color.RGBA
 		transpose bool
 		clip_uv   bool
-	}{item, rect, texture, src_rect, modulate, transpose, clip_uv})
+	}{item, rect, texture, src_rect, modulate, transpose, clip_uv}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_texture_rect_region), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeBool<<28)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddNinePatch(item RID.Any, rect Rect2.PositionSize, source Rect2.PositionSize, texture RID.Any, topleft Vector2.XY, bottomright Vector2.XY, x_axis_mode NinePatchAxisMode, y_axis_mode NinePatchAxisMode, draw_center bool, modulate Color.RGBA) { //gd:RenderingServer.canvas_item_add_nine_patch
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_nine_patch, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeVector2<<20)|(gdextension.SizeVector2<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeBool<<36)|(gdextension.SizeColor<<40), &struct {
+	r_args := struct {
 		item        RID.Any
 		rect        Rect2.PositionSize
 		source      Rect2.PositionSize
@@ -9058,37 +9489,40 @@ func (self class) CanvasItemAddNinePatch(item RID.Any, rect Rect2.PositionSize, 
 		y_axis_mode NinePatchAxisMode
 		draw_center bool
 		modulate    Color.RGBA
-	}{item, rect, source, texture, topleft, bottomright, x_axis_mode, y_axis_mode, draw_center, modulate})
+	}{item, rect, source, texture, topleft, bottomright, x_axis_mode, y_axis_mode, draw_center, modulate}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_nine_patch), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeVector2<<20)|(gdextension.SizeVector2<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeBool<<36)|(gdextension.SizeColor<<40)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddPrimitive(item RID.Any, points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uvs Packed.Array[Vector2.XY], texture RID.Any) { //gd:RenderingServer.canvas_item_add_primitive
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_primitive, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20), &struct {
+	r_args := struct {
 		item    RID.Any
 		points  gdextension.PackedArray[Vector2.XY]
 		colors  gdextension.PackedArray[Color.RGBA]
 		uvs     gdextension.PackedArray[Vector2.XY]
 		texture RID.Any
-	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture})
+	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_primitive), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
 	runtime.KeepAlive(uvs)
 }
 func (self class) CanvasItemAddPolygon(item RID.Any, points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uvs Packed.Array[Vector2.XY], texture RID.Any) { //gd:RenderingServer.canvas_item_add_polygon
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_polygon, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20), &struct {
+	r_args := struct {
 		item    RID.Any
 		points  gdextension.PackedArray[Vector2.XY]
 		colors  gdextension.PackedArray[Color.RGBA]
 		uvs     gdextension.PackedArray[Vector2.XY]
 		texture RID.Any
-	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture})
+	}{item, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_polygon), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
 	runtime.KeepAlive(uvs)
 }
 func (self class) CanvasItemAddTriangleArray(item RID.Any, indices Packed.Array[int32], points Packed.Array[Vector2.XY], colors Packed.Array[Color.RGBA], uvs Packed.Array[Vector2.XY], bones Packed.Array[int32], weights Packed.Array[float32], texture RID.Any, count int64) { //gd:RenderingServer.canvas_item_add_triangle_array
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_triangle_array, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeRID<<32)|(gdextension.SizeInt<<36), &struct {
+	r_args := struct {
 		item    RID.Any
 		indices gdextension.PackedArray[int32]
 		points  gdextension.PackedArray[Vector2.XY]
@@ -9098,7 +9532,8 @@ func (self class) CanvasItemAddTriangleArray(item RID.Any, indices Packed.Array[
 		weights gdextension.PackedArray[float32]
 		texture RID.Any
 		count   int64
-	}{item, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bones)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights)), texture, count})
+	}{item, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](bones)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights)), texture, count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_triangle_array), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeRID<<32)|(gdextension.SizeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(indices)
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(colors)
@@ -9108,648 +9543,742 @@ func (self class) CanvasItemAddTriangleArray(item RID.Any, indices Packed.Array[
 }
 func (self class) CanvasItemAddMesh(item RID.Any, mesh RID.Any, transform Transform2D.OriginXY, modulate Color.RGBA, texture RID.Any) { //gd:RenderingServer.canvas_item_add_mesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_mesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeRID<<20), &struct {
+	r_args := struct {
 		item      RID.Any
 		mesh      RID.Any
 		transform Transform2D.OriginXY
 		modulate  Color.RGBA
 		texture   RID.Any
-	}{item, mesh, transform, modulate, texture})
+	}{item, mesh, transform, modulate, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_mesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddMultimesh(item RID.Any, mesh RID.Any, texture RID.Any) { //gd:RenderingServer.canvas_item_add_multimesh
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_multimesh, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		item    RID.Any
 		mesh    RID.Any
 		texture RID.Any
-	}{item, mesh, texture})
+	}{item, mesh, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_multimesh), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddParticles(item RID.Any, particles RID.Any, texture RID.Any) { //gd:RenderingServer.canvas_item_add_particles
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_particles, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		item      RID.Any
 		particles RID.Any
 		texture   RID.Any
-	}{item, particles, texture})
+	}{item, particles, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_particles), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddSetTransform(item RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_item_add_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		item      RID.Any
 		transform Transform2D.OriginXY
-	}{item, transform})
+	}{item, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddClipIgnore(item RID.Any, ignore bool) { //gd:RenderingServer.canvas_item_add_clip_ignore
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_clip_ignore, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item   RID.Any
 		ignore bool
-	}{item, ignore})
+	}{item, ignore}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_clip_ignore), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAddAnimationSlice(item RID.Any, animation_length float64, slice_begin float64, slice_end float64, offset float64) { //gd:RenderingServer.canvas_item_add_animation_slice
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_add_animation_slice, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20), &struct {
+	r_args := struct {
 		item             RID.Any
 		animation_length float64
 		slice_begin      float64
 		slice_end        float64
 		offset           float64
-	}{item, animation_length, slice_begin, slice_end, offset})
+	}{item, animation_length, slice_begin, slice_end, offset}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_add_animation_slice), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetSortChildrenByY(item RID.Any, enabled bool) { //gd:RenderingServer.canvas_item_set_sort_children_by_y
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_sort_children_by_y, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
-	}{item, enabled})
+	}{item, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_sort_children_by_y), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetZIndex(item RID.Any, z_index int64) { //gd:RenderingServer.canvas_item_set_z_index
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_z_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		z_index int64
-	}{item, z_index})
+	}{item, z_index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_z_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetZAsRelativeToParent(item RID.Any, enabled bool) { //gd:RenderingServer.canvas_item_set_z_as_relative_to_parent
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_z_as_relative_to_parent, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
-	}{item, enabled})
+	}{item, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_z_as_relative_to_parent), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetCopyToBackbuffer(item RID.Any, enabled bool, rect Rect2.PositionSize) { //gd:RenderingServer.canvas_item_set_copy_to_backbuffer
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_copy_to_backbuffer, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
 		rect    Rect2.PositionSize
-	}{item, enabled, rect})
+	}{item, enabled, rect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_copy_to_backbuffer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemAttachSkeleton(item RID.Any, skeleton RID.Any) { //gd:RenderingServer.canvas_item_attach_skeleton
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_attach_skeleton, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		item     RID.Any
 		skeleton RID.Any
-	}{item, skeleton})
+	}{item, skeleton}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_attach_skeleton), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemClear(item RID.Any) { //gd:RenderingServer.canvas_item_clear
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_clear, 0|(gdextension.SizeRID<<4), &struct{ item RID.Any }{item})
+	r_args := struct{ item RID.Any }{item}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_clear), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetDrawIndex(item RID.Any, index int64) { //gd:RenderingServer.canvas_item_set_draw_index
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_draw_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		item  RID.Any
 		index int64
-	}{item, index})
+	}{item, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_draw_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetMaterial(item RID.Any, material RID.Any) { //gd:RenderingServer.canvas_item_set_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		item     RID.Any
 		material RID.Any
-	}{item, material})
+	}{item, material}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetUseParentMaterial(item RID.Any, enabled bool) { //gd:RenderingServer.canvas_item_set_use_parent_material
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_use_parent_material, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		item    RID.Any
 		enabled bool
-	}{item, enabled})
+	}{item, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_use_parent_material), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasItemSetInstanceShaderParameter(instance RID.Any, parameter String.Name, value variant.Any) { //gd:RenderingServer.canvas_item_set_instance_shader_parameter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_instance_shader_parameter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
 		value     gdextension.Variant
-	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_instance_shader_parameter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(parameter)
 	runtime.KeepAlive(value)
 }
 func (self class) CanvasItemGetInstanceShaderParameter(instance RID.Any, parameter String.Name) variant.Any { //gd:RenderingServer.canvas_item_get_instance_shader_parameter
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_get_instance_shader_parameter, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
-	}{instance, pointers.Get(gd.InternalStringName(parameter))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.canvas_item_get_instance_shader_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) CanvasItemGetInstanceShaderParameterDefaultValue(instance RID.Any, parameter String.Name) variant.Any { //gd:RenderingServer.canvas_item_get_instance_shader_parameter_default_value
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_get_instance_shader_parameter_default_value, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		instance  RID.Any
 		parameter gdextension.StringName
-	}{instance, pointers.Get(gd.InternalStringName(parameter))})
+	}{instance, pointers.Get(gd.InternalStringName(parameter))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.canvas_item_get_instance_shader_parameter_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(parameter)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) CanvasItemGetInstanceShaderParameterList(instance RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.canvas_item_get_instance_shader_parameter_list
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_get_instance_shader_parameter_list, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ instance RID.Any }{instance})
+	r_args := struct{ instance RID.Any }{instance}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.canvas_item_get_instance_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) CanvasItemSetVisibilityNotifier(item RID.Any, enable bool, area Rect2.PositionSize, enter_callable Callable.Function, exit_callable Callable.Function) { //gd:RenderingServer.canvas_item_set_visibility_notifier
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_visibility_notifier, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20), &struct {
+	r_args := struct {
 		item           RID.Any
 		enable         bool
 		area           Rect2.PositionSize
 		enter_callable gdextension.Callable
 		exit_callable  gdextension.Callable
-	}{item, enable, area, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))})
+	}{item, enable, area, pointers.Get(gd.InternalCallable(enter_callable)), pointers.Get(gd.InternalCallable(exit_callable))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_visibility_notifier), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRect2<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(enter_callable)
 	runtime.KeepAlive(exit_callable)
 }
 func (self class) CanvasItemSetCanvasGroupMode(item RID.Any, mode CanvasGroupMode, clear_margin float64, fit_empty bool, fit_margin float64, blur_mipmaps bool) { //gd:RenderingServer.canvas_item_set_canvas_group_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_item_set_canvas_group_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24), &struct {
+	r_args := struct {
 		item         RID.Any
 		mode         CanvasGroupMode
 		clear_margin float64
 		fit_empty    bool
 		fit_margin   float64
 		blur_mipmaps bool
-	}{item, mode, clear_margin, fit_empty, fit_margin, blur_mipmaps})
+	}{item, mode, clear_margin, fit_empty, fit_margin, blur_mipmaps}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_item_set_canvas_group_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
 }
 func (self class) DebugCanvasItemGetRect(item RID.Any) Rect2.PositionSize { //gd:RenderingServer.debug_canvas_item_get_rect
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Rect2.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.debug_canvas_item_get_rect, gdextension.SizeRect2|(gdextension.SizeRID<<4), &struct{ item RID.Any }{item})
+	r_args := struct{ item RID.Any }{item}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Rect2.PositionSize](gdcast.Method(methods.debug_canvas_item_get_rect), gdunsafe.Shape(gdextension.SizeRect2|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasLightCreate() RID.Any { //gd:RenderingServer.canvas_light_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_light_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasLightAttachToCanvas(light RID.Any, canvas RID.Any) { //gd:RenderingServer.canvas_light_attach_to_canvas
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_attach_to_canvas, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		canvas RID.Any
-	}{light, canvas})
+	}{light, canvas}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_attach_to_canvas), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetEnabled(light RID.Any, enabled bool) { //gd:RenderingServer.canvas_light_set_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		enabled bool
-	}{light, enabled})
+	}{light, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_enabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetTextureScale(light RID.Any, scale float64) { //gd:RenderingServer.canvas_light_set_texture_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_texture_scale, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		scale float64
-	}{light, scale})
+	}{light, scale}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_texture_scale), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetTransform(light RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_light_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		light     RID.Any
 		transform Transform2D.OriginXY
-	}{light, transform})
+	}{light, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetTexture(light RID.Any, texture RID.Any) { //gd:RenderingServer.canvas_light_set_texture
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_texture, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		texture RID.Any
-	}{light, texture})
+	}{light, texture}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_texture), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetTextureOffset(light RID.Any, offset Vector2.XY) { //gd:RenderingServer.canvas_light_set_texture_offset
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_texture_offset, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		offset Vector2.XY
-	}{light, offset})
+	}{light, offset}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_texture_offset), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetColor(light RID.Any, color Color.RGBA) { //gd:RenderingServer.canvas_light_set_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		color Color.RGBA
-	}{light, color})
+	}{light, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetHeight(light RID.Any, height float64) { //gd:RenderingServer.canvas_light_set_height
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_height, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		height float64
-	}{light, height})
+	}{light, height}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_height), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetEnergy(light RID.Any, energy float64) { //gd:RenderingServer.canvas_light_set_energy
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_energy, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		energy float64
-	}{light, energy})
+	}{light, energy}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_energy), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetZRange(light RID.Any, min_z int64, max_z int64) { //gd:RenderingServer.canvas_light_set_z_range
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_z_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		light RID.Any
 		min_z int64
 		max_z int64
-	}{light, min_z, max_z})
+	}{light, min_z, max_z}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_z_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetLayerRange(light RID.Any, min_layer int64, max_layer int64) { //gd:RenderingServer.canvas_light_set_layer_range
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_layer_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		light     RID.Any
 		min_layer int64
 		max_layer int64
-	}{light, min_layer, max_layer})
+	}{light, min_layer, max_layer}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_layer_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetItemCullMask(light RID.Any, mask int64) { //gd:RenderingServer.canvas_light_set_item_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_item_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mask  int64
-	}{light, mask})
+	}{light, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_item_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetItemShadowCullMask(light RID.Any, mask int64) { //gd:RenderingServer.canvas_light_set_item_shadow_cull_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_item_shadow_cull_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mask  int64
-	}{light, mask})
+	}{light, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_item_shadow_cull_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetMode(light RID.Any, mode CanvasLightMode) { //gd:RenderingServer.canvas_light_set_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mode  CanvasLightMode
-	}{light, mode})
+	}{light, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetShadowEnabled(light RID.Any, enabled bool) { //gd:RenderingServer.canvas_light_set_shadow_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_shadow_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light   RID.Any
 		enabled bool
-	}{light, enabled})
+	}{light, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_shadow_enabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetShadowFilter(light RID.Any, filter CanvasLightShadowFilter) { //gd:RenderingServer.canvas_light_set_shadow_filter
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_shadow_filter, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		filter CanvasLightShadowFilter
-	}{light, filter})
+	}{light, filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_shadow_filter), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetShadowColor(light RID.Any, color Color.RGBA) { //gd:RenderingServer.canvas_light_set_shadow_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_shadow_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		color Color.RGBA
-	}{light, color})
+	}{light, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_shadow_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetShadowSmooth(light RID.Any, smooth float64) { //gd:RenderingServer.canvas_light_set_shadow_smooth
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_shadow_smooth, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		light  RID.Any
 		smooth float64
-	}{light, smooth})
+	}{light, smooth}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_shadow_smooth), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetBlendMode(light RID.Any, mode CanvasLightBlendMode) { //gd:RenderingServer.canvas_light_set_blend_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_blend_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		light RID.Any
 		mode  CanvasLightBlendMode
-	}{light, mode})
+	}{light, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_blend_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightSetInterpolated(light RID.Any, interpolated bool) { //gd:RenderingServer.canvas_light_set_interpolated
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_set_interpolated, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		light        RID.Any
 		interpolated bool
-	}{light, interpolated})
+	}{light, interpolated}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_set_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightResetPhysicsInterpolation(light RID.Any) { //gd:RenderingServer.canvas_light_reset_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_reset_physics_interpolation, 0|(gdextension.SizeRID<<4), &struct{ light RID.Any }{light})
+	r_args := struct{ light RID.Any }{light}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_reset_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightTransformPhysicsInterpolation(light RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_light_transform_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_transform_physics_interpolation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		light     RID.Any
 		transform Transform2D.OriginXY
-	}{light, transform})
+	}{light, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_transform_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderCreate() RID.Any { //gd:RenderingServer.canvas_light_occluder_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_light_occluder_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasLightOccluderAttachToCanvas(occluder RID.Any, canvas RID.Any) { //gd:RenderingServer.canvas_light_occluder_attach_to_canvas
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_attach_to_canvas, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		occluder RID.Any
 		canvas   RID.Any
-	}{occluder, canvas})
+	}{occluder, canvas}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_attach_to_canvas), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetEnabled(occluder RID.Any, enabled bool) { //gd:RenderingServer.canvas_light_occluder_set_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		occluder RID.Any
 		enabled  bool
-	}{occluder, enabled})
+	}{occluder, enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_enabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetPolygon(occluder RID.Any, polygon RID.Any) { //gd:RenderingServer.canvas_light_occluder_set_polygon
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_polygon, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		occluder RID.Any
 		polygon  RID.Any
-	}{occluder, polygon})
+	}{occluder, polygon}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_polygon), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetAsSdfCollision(occluder RID.Any, enable bool) { //gd:RenderingServer.canvas_light_occluder_set_as_sdf_collision
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_as_sdf_collision, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		occluder RID.Any
 		enable   bool
-	}{occluder, enable})
+	}{occluder, enable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_as_sdf_collision), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetTransform(occluder RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_light_occluder_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		occluder  RID.Any
 		transform Transform2D.OriginXY
-	}{occluder, transform})
+	}{occluder, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetLightMask(occluder RID.Any, mask int64) { //gd:RenderingServer.canvas_light_occluder_set_light_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_light_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		occluder RID.Any
 		mask     int64
-	}{occluder, mask})
+	}{occluder, mask}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_light_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderSetInterpolated(occluder RID.Any, interpolated bool) { //gd:RenderingServer.canvas_light_occluder_set_interpolated
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_set_interpolated, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		occluder     RID.Any
 		interpolated bool
-	}{occluder, interpolated})
+	}{occluder, interpolated}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_set_interpolated), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderResetPhysicsInterpolation(occluder RID.Any) { //gd:RenderingServer.canvas_light_occluder_reset_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_reset_physics_interpolation, 0|(gdextension.SizeRID<<4), &struct{ occluder RID.Any }{occluder})
+	r_args := struct{ occluder RID.Any }{occluder}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_reset_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasLightOccluderTransformPhysicsInterpolation(occluder RID.Any, transform Transform2D.OriginXY) { //gd:RenderingServer.canvas_light_occluder_transform_physics_interpolation
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_light_occluder_transform_physics_interpolation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		occluder  RID.Any
 		transform Transform2D.OriginXY
-	}{occluder, transform})
+	}{occluder, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_light_occluder_transform_physics_interpolation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasOccluderPolygonCreate() RID.Any { //gd:RenderingServer.canvas_occluder_polygon_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.canvas_occluder_polygon_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.canvas_occluder_polygon_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CanvasOccluderPolygonSetShape(occluder_polygon RID.Any, shape Packed.Array[Vector2.XY], closed bool) { //gd:RenderingServer.canvas_occluder_polygon_set_shape
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_occluder_polygon_set_shape, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		occluder_polygon RID.Any
 		shape            gdextension.PackedArray[Vector2.XY]
 		closed           bool
-	}{occluder_polygon, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape)), closed})
+	}{occluder_polygon, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape)), closed}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_occluder_polygon_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shape)
 }
 func (self class) CanvasOccluderPolygonSetCullMode(occluder_polygon RID.Any, mode CanvasOccluderPolygonCullMode) { //gd:RenderingServer.canvas_occluder_polygon_set_cull_mode
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_occluder_polygon_set_cull_mode, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		occluder_polygon RID.Any
 		mode             CanvasOccluderPolygonCullMode
-	}{occluder_polygon, mode})
+	}{occluder_polygon, mode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_occluder_polygon_set_cull_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) CanvasSetShadowTextureSize(size int64) { //gd:RenderingServer.canvas_set_shadow_texture_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.canvas_set_shadow_texture_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.canvas_set_shadow_texture_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GlobalShaderParameterAdd(name String.Name, atype GlobalShaderParameterType, default_value variant.Any) { //gd:RenderingServer.global_shader_parameter_add
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_add, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		name          gdextension.StringName
 		atype         GlobalShaderParameterType
 		default_value gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(name)), atype, gdextension.Variant(pointers.Get(gd.InternalVariant(default_value)))})
+	}{pointers.Get(gd.InternalStringName(name)), atype, gdextension.Variant(pointers.Get(gd.InternalVariant(default_value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_add), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(default_value)
 }
 func (self class) GlobalShaderParameterRemove(name String.Name) { //gd:RenderingServer.global_shader_parameter_remove
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_remove, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_remove), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) GlobalShaderParameterGetList() Array.Contains[String.Name] { //gd:RenderingServer.global_shader_parameter_get_list
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_get_list, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.global_shader_parameter_get_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GlobalShaderParameterSet(name String.Name, value variant.Any) { //gd:RenderingServer.global_shader_parameter_set
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_set, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		name  gdextension.StringName
 		value gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_set), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) GlobalShaderParameterSetOverride(name String.Name, value variant.Any) { //gd:RenderingServer.global_shader_parameter_set_override
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_set_override, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		name  gdextension.StringName
 		value gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{pointers.Get(gd.InternalStringName(name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.global_shader_parameter_set_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) GlobalShaderParameterGet(name String.Name) variant.Any { //gd:RenderingServer.global_shader_parameter_get
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_get, gdextension.SizeVariant|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.global_shader_parameter_get), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) GlobalShaderParameterGetType(name String.Name) GlobalShaderParameterType { //gd:RenderingServer.global_shader_parameter_get_type
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[GlobalShaderParameterType](gdreference.GetObject(self.AsObject()[0]), methods.global_shader_parameter_get_type, gdextension.SizeInt|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdcast.To[GlobalShaderParameterType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.global_shader_parameter_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeRid(rid RID.Any) { //gd:RenderingServer.free_rid
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.free_rid, 0|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.free_rid), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) RequestFrameDrawnCallback(callable Callable.Function) { //gd:RenderingServer.request_frame_drawn_callback
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.request_frame_drawn_callback, 0|(gdextension.SizeCallable<<4), &struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))})
+	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.request_frame_drawn_callback), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) HasChanged() bool { //gd:RenderingServer.has_changed
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_changed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_changed), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRenderingInfo(info RenderingInfo) int64 { //gd:RenderingServer.get_rendering_info
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_rendering_info, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ info RenderingInfo }{info})
+	r_args := struct{ info RenderingInfo }{info}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_rendering_info), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVideoAdapterName() String.Readable { //gd:RenderingServer.get_video_adapter_name
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_video_adapter_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetVideoAdapterVendor() String.Readable { //gd:RenderingServer.get_video_adapter_vendor
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_video_adapter_vendor, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_vendor), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetVideoAdapterType() Rendering.DeviceType { //gd:RenderingServer.get_video_adapter_type
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Rendering.DeviceType](gdreference.GetObject(self.AsObject()[0]), methods.get_video_adapter_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.DeviceType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_video_adapter_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVideoAdapterApiVersion() String.Readable { //gd:RenderingServer.get_video_adapter_api_version
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_video_adapter_api_version, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_video_adapter_api_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentRenderingDriverName() String.Readable { //gd:RenderingServer.get_current_rendering_driver_name
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_current_rendering_driver_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_driver_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentRenderingMethod() String.Readable { //gd:RenderingServer.get_current_rendering_method
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_current_rendering_method, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.String](gdcast.Method(methods.get_current_rendering_method), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args)))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) MakeSphereMesh(latitudes int64, longitudes int64, radius float64) RID.Any { //gd:RenderingServer.make_sphere_mesh
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.make_sphere_mesh, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		latitudes  int64
 		longitudes int64
 		radius     float64
-	}{latitudes, longitudes, radius})
+	}{latitudes, longitudes, radius}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.make_sphere_mesh), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTestCube() RID.Any { //gd:RenderingServer.get_test_cube
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_test_cube, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.get_test_cube), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTestTexture() RID.Any { //gd:RenderingServer.get_test_texture
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_test_texture, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.get_test_texture), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWhiteTexture() RID.Any { //gd:RenderingServer.get_white_texture
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_white_texture, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.get_white_texture), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBootImageWithStretch(image [1]gdclass.Image, color Color.RGBA, stretch_mode SplashStretchMode, use_filter bool) { //gd:RenderingServer.set_boot_image_with_stretch
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_boot_image_with_stretch, 0|(gdextension.SizeObject<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		image        gdextension.Object
 		color        Color.RGBA
 		stretch_mode SplashStretchMode
 		use_filter   bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), color, stretch_mode, use_filter})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), color, stretch_mode, use_filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_boot_image_with_stretch), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) GetDefaultClearColor() Color.RGBA { //gd:RenderingServer.get_default_clear_color
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.get_default_clear_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Color.RGBA](gdcast.Method(methods.get_default_clear_color), gdunsafe.Shape(gdextension.SizeColor), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultClearColor(color Color.RGBA) { //gd:RenderingServer.set_default_clear_color
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_default_clear_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_default_clear_color), gdunsafe.Shape(0|(gdextension.SizeColor<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) HasOsFeature(feature String.Readable) bool { //gd:RenderingServer.has_os_feature
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_os_feature, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ feature gdextension.String }{pointers.Get(gd.InternalString(feature))})
+	r_args := struct{ feature gdextension.String }{pointers.Get(gd.InternalString(feature))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_os_feature), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(feature)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugGenerateWireframes(generate bool) { //gd:RenderingServer.set_debug_generate_wireframes
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_debug_generate_wireframes, 0|(gdextension.SizeBool<<4), &struct{ generate bool }{generate})
+	r_args := struct{ generate bool }{generate}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_debug_generate_wireframes), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsRenderLoopEnabled() bool { //gd:RenderingServer.is_render_loop_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_render_loop_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.is_render_loop_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRenderLoopEnabled(enabled bool) { //gd:RenderingServer.set_render_loop_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_render_loop_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_render_loop_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetFrameSetupTimeCpu() float64 { //gd:RenderingServer.get_frame_setup_time_cpu
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_frame_setup_time_cpu, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.get_frame_setup_time_cpu), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceSync() { //gd:RenderingServer.force_sync
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.force_sync, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.force_sync), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) ForceDraw(swap_buffers bool, frame_step float64) { //gd:RenderingServer.force_draw
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.force_draw, 0|(gdextension.SizeBool<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		swap_buffers bool
 		frame_step   float64
-	}{swap_buffers, frame_step})
+	}{swap_buffers, frame_step}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.force_draw), gdunsafe.Shape(0|(gdextension.SizeBool<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetRenderingDevice() [1]gdclass.RenderingDevice { //gd:RenderingServer.get_rendering_device
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_rendering_device, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.get_rendering_device), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.RenderingDevice{gdclass.NewRenderingDevice(gd.PointerBorrowedTemporarily(r_ret))}
 	return ret
 }
 func (self class) CreateLocalRenderingDevice() [1]gdclass.RenderingDevice { //gd:RenderingServer.create_local_rendering_device
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.create_local_rendering_device, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.create_local_rendering_device), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.RenderingDevice{gdclass.NewRenderingDevice(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsOnRenderThread() bool { //gd:RenderingServer.is_on_render_thread
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_on_render_thread, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.is_on_render_thread), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CallOnRenderThread(callable Callable.Function) { //gd:RenderingServer.call_on_render_thread
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.call_on_render_thread, 0|(gdextension.SizeCallable<<4), &struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))})
+	r_args := struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.call_on_render_thread), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 

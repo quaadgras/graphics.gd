@@ -8,7 +8,9 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/classdb/Rendering"
 import "graphics.gd/variant/Array"
@@ -99,7 +101,8 @@ func (self Instance) DrawCommandInsertLabel(name string, color Color.RGBA) { //g
 //
 // [GetDriverResource]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.GetDriverResource
 func (self class) TextureGetNativeHandle(texture RID.Any) int64 { //gd:RenderingDevice.texture_get_native_handle
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.texture_get_native_handle, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ texture RID.Any }{texture})
+	r_args := struct{ texture RID.Any }{texture}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_get_native_handle), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -107,7 +110,7 @@ func (self class) TextureGetNativeHandle(texture RID.Any) int64 { //gd:Rendering
 
 // Deprecated: Split draw lists are used automatically by RenderingDevice.
 func (self class) DrawListBeginSplit(framebuffer RID.Any, splits int64, initial_color_action Rendering.InitialAction, final_color_action Rendering.FinalAction, initial_depth_action Rendering.InitialAction, final_depth_action Rendering.FinalAction, clear_color_values Packed.Array[Color.RGBA], clear_depth float64, clear_stencil int64, region Rect2.PositionSize, storage_textures Array.Contains[RID.Any]) Packed.Array[int64] { //gd:RenderingDevice.draw_list_begin_split
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.draw_list_begin_split, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeRect2<<40)|(gdextension.SizeArray<<44), &struct {
+	r_args := struct {
 		framebuffer          RID.Any
 		splits               int64
 		initial_color_action Rendering.InitialAction
@@ -119,7 +122,8 @@ func (self class) DrawListBeginSplit(framebuffer RID.Any, splits int64, initial_
 		clear_stencil        int64
 		region               Rect2.PositionSize
 		storage_textures     gdextension.Array
-	}{framebuffer, splits, initial_color_action, final_color_action, initial_depth_action, final_depth_action, pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](clear_color_values)), clear_depth, clear_stencil, region, pointers.Get(gd.InternalArray(storage_textures))})
+	}{framebuffer, splits, initial_color_action, final_color_action, initial_depth_action, final_depth_action, pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](clear_color_values)), clear_depth, clear_stencil, region, pointers.Get(gd.InternalArray(storage_textures))}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.draw_list_begin_split), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeRect2<<40)|(gdextension.SizeArray<<44)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(clear_color_values)
 	runtime.KeepAlive(storage_textures)
@@ -129,7 +133,8 @@ func (self class) DrawListBeginSplit(framebuffer RID.Any, splits int64, initial_
 
 // Deprecated: Split draw lists are used automatically by RenderingDevice.
 func (self class) DrawListSwitchToNextPassSplit(splits int64) Packed.Array[int64] { //gd:RenderingDevice.draw_list_switch_to_next_pass_split
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.draw_list_switch_to_next_pass_split, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ splits int64 }{splits})
+	r_args := struct{ splits int64 }{splits}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.draw_list_switch_to_next_pass_split), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
@@ -137,25 +142,28 @@ func (self class) DrawListSwitchToNextPassSplit(splits int64) Packed.Array[int64
 
 // Deprecated: Barriers are automatically inserted by RenderingDevice.
 func (self class) Barrier(from Rendering.BarrierMask, to Rendering.BarrierMask) { //gd:RenderingDevice.barrier
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.barrier, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from Rendering.BarrierMask
 		to   Rendering.BarrierMask
-	}{from, to})
+	}{from, to}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.barrier), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
 // Deprecated: Barriers are automatically inserted by RenderingDevice.
 func (self class) FullBarrier() { //gd:RenderingDevice.full_barrier
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.full_barrier, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.full_barrier), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
 // Deprecated: Inserting labels no longer applies due to command reordering.
 func (self class) DrawCommandInsertLabel(name String.Readable, color Color.RGBA) { //gd:RenderingDevice.draw_command_insert_label
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.draw_command_insert_label, 0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		name  gdextension.String
 		color Color.RGBA
-	}{pointers.Get(gd.InternalString(name)), color})
+	}{pointers.Get(gd.InternalString(name)), color}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_command_insert_label), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }

@@ -11,7 +11,6 @@ import (
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Error"
 	"graphics.gd/variant/Signal"
@@ -80,9 +79,9 @@ var otype gdextension.ObjectType
 func init() {
 	gdclass.Register("Object", func(ptr gdreference.Object) any { return Instance{ptr} })
 	gd.Links = append(gd.Links, func() {
-		sname := gdcast.StringNameWord(gdunsafe.UTF8.DecodeName("Object"))
-		otype = gdcast.ClassTagWord(gdcast.Class(sname).Tag())
-		noescape.Free(gdextension.TypeStringName, &sname)
+		name := gdunsafe.UTF8.DecodeName("Object")
+		otype = gdcast.ClassTagWord(gdunsafe.Class(name).Tag())
+		gdunsafe.Free(name)
 	})
 }
 

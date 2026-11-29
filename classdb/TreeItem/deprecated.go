@@ -8,7 +8,9 @@ import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/variant/Object"
@@ -36,11 +38,12 @@ func (self Instance) SetCustomDraw(column int, obj Object.Instance, callback str
 //
 // [TreeItem.SetCustomDrawCallback]: https://pkg.go.dev/graphics.gd/classdb/TreeItem#Instance.SetCustomDrawCallback
 func (self class) SetCustomDraw(column int64, obj [1]gdreference.Object, callback String.Name) { //gd:TreeItem.set_custom_draw
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_draw, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12), &struct {
+	r_args := struct {
 		column   int64
 		obj      gdextension.Object
 		callback gdextension.StringName
-	}{column, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(callback))})
+	}{column, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(callback))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_draw), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(callback)

@@ -38,7 +38,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -81,7 +81,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -494,183 +494,211 @@ func New() Instance {
 }
 
 func (self class) SetCopyFlags(index int64, copy_flags TransformFlag) { //gd:CopyTransformModifier3D.set_copy_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_copy_flags, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index      int64
 		copy_flags TransformFlag
-	}{index, copy_flags})
+	}{index, copy_flags}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_copy_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCopyFlags(index int64) TransformFlag { //gd:CopyTransformModifier3D.get_copy_flags
-	var r_ret = noescape.Call[TransformFlag](gd.ObjectChecked(self.AsObject()), methods.get_copy_flags, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[TransformFlag](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_copy_flags), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisFlags(index int64, axis_flags AxisFlag) { //gd:CopyTransformModifier3D.set_axis_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_flags, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index      int64
 		axis_flags AxisFlag
-	}{index, axis_flags})
+	}{index, axis_flags}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxisFlags(index int64) AxisFlag { //gd:CopyTransformModifier3D.get_axis_flags
-	var r_ret = noescape.Call[AxisFlag](gd.ObjectChecked(self.AsObject()), methods.get_axis_flags, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[AxisFlag](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_axis_flags), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInvertFlags(index int64, axis_flags AxisFlag) { //gd:CopyTransformModifier3D.set_invert_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_invert_flags, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index      int64
 		axis_flags AxisFlag
-	}{index, axis_flags})
+	}{index, axis_flags}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_invert_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvertFlags(index int64) AxisFlag { //gd:CopyTransformModifier3D.get_invert_flags
-	var r_ret = noescape.Call[AxisFlag](gd.ObjectChecked(self.AsObject()), methods.get_invert_flags, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[AxisFlag](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_invert_flags), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCopyPosition(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_copy_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_copy_position, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_copy_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPositionCopying(index int64) bool { //gd:CopyTransformModifier3D.is_position_copying
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_position_copying, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_position_copying), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCopyRotation(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_copy_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_copy_rotation, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_copy_rotation), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRotationCopying(index int64) bool { //gd:CopyTransformModifier3D.is_rotation_copying
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_rotation_copying, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_rotation_copying), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCopyScale(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_copy_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_copy_scale, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_copy_scale), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScaleCopying(index int64) bool { //gd:CopyTransformModifier3D.is_scale_copying
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scale_copying, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_scale_copying), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisXEnabled(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_x_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_x_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_x_enabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisXEnabled(index int64) bool { //gd:CopyTransformModifier3D.is_axis_x_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_x_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_x_enabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisYEnabled(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_y_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_y_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_y_enabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisYEnabled(index int64) bool { //gd:CopyTransformModifier3D.is_axis_y_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_y_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_y_enabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisZEnabled(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_z_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_z_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_z_enabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisZEnabled(index int64) bool { //gd:CopyTransformModifier3D.is_axis_z_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_z_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_z_enabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisXInverted(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_x_inverted
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_x_inverted, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_x_inverted), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisXInverted(index int64) bool { //gd:CopyTransformModifier3D.is_axis_x_inverted
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_x_inverted, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_x_inverted), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisYInverted(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_y_inverted
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_y_inverted, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_y_inverted), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisYInverted(index int64) bool { //gd:CopyTransformModifier3D.is_axis_y_inverted
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_y_inverted, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_y_inverted), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisZInverted(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_axis_z_inverted
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_axis_z_inverted, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_z_inverted), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAxisZInverted(index int64) bool { //gd:CopyTransformModifier3D.is_axis_z_inverted
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_axis_z_inverted, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_axis_z_inverted), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRelative(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_relative
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_relative, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_relative), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRelative(index int64) bool { //gd:CopyTransformModifier3D.is_relative
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_relative, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_relative), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAdditive(index int64, enabled bool) { //gd:CopyTransformModifier3D.set_additive
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_additive, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_additive), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAdditive(index int64) bool { //gd:CopyTransformModifier3D.is_additive
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_additive, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_additive), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

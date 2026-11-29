@@ -775,8 +775,7 @@ func (s *String) AppendRune(r rune) { s.raw = gd_string_append_rune(s.raw, r) }
 // It is for the calls in which the engine is done with the pointer before
 // it returns, and runs no Go code that could move the stack meanwhile:
 // making a variant from a value or a value from a variant, the nil variant,
-// freeing a value, and constructing one (which graphics.gd/internal/noescape
-// relies on).
+// freeing a value, and constructing one.
 //
 //go:nosplit
 func noescape(p unsafe.Pointer) unsafe.Pointer {

@@ -5,7 +5,9 @@
 package NavigationPolygon
 
 import "runtime"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -25,6 +27,7 @@ func (self Instance) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_po
 // [NavigationServer2D.BakeFromSourceGeometryData]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer2D#BakeFromSourceGeometryData
 // [NavigationServer2D.ParseSourceGeometryData]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer2D#ParseSourceGeometryData
 func (self class) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_polygons_from_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.make_polygons_from_outlines, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.make_polygons_from_outlines), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

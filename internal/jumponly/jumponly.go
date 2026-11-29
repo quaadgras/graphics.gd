@@ -3,11 +3,11 @@
 package jumponly
 
 import (
-	"reflect"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 )
@@ -20,13 +20,14 @@ var PtrcallFn uintptr
 // bypassing cgo and the ring buffer. The method must have zero function
 // calls in its C++ body (field reads/writes only).
 //
-// Call has the same signature as noescape.Call[T].
-func Call[T any](object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
-	// Off the main thread, defer to noescape.Call: engine-owned threads make
-	// the call directly, user goroutines are routed through the cross-thread
+// Call has the same signature as gdunsafe.Object.CallShaped, with the
+// object as its first argument.
+func Call[T gdunsafe.Returnable](object gdunsafe.Object, method gdunsafe.Method, shape gdunsafe.Shape, args unsafe.Pointer) T {
+	// Off the main thread, defer to gdunsafe: engine-owned threads make the
+	// call directly, user goroutines are routed through the cross-thread
 	// dispatch ring so they observe their own queued writes in order.
 	if !threadcheck.Main() {
-		return noescape.Call[T](object, method, shape, args)
+		return object.CallShaped[T](method, shape, args)
 	}
 	var result T
 	// Flush any pending ring buffer entries to maintain ordering.
@@ -34,13 +35,10 @@ func Call[T any](object gdextension.Object, method gdextension.MethodForClass, s
 		if unsafe.Sizeof(result) > 0 {
 			ring.Main.Flush()
 		} else {
-			return noescape.Call[T](object, method, shape, args)
+			return object.CallShaped[T](method, shape, args)
 		}
 	}
-	var argptr unsafe.Pointer
-	if args != nil {
-		argptr = reflect.ValueOf(args).UnsafePointer()
-	}
+	argptr := args
 	// Decode shape to build the ptrcall args pointer array.
 	var ptrs [16]unsafe.Pointer
 	offset := uintptr(0)
@@ -54,13 +52,8 @@ func Call[T any](object gdextension.Object, method gdextension.MethodForClass, s
 		ptrs[i-1] = unsafe.Add(argptr, offset)
 		offset += uintptr(code.SizeResult())
 	}
-	call(uintptr(method), uintptr(object), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
+	call(uintptr(gdcast.MethodWord(method)), uintptr(gdcast.ObjectWord(object)), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
 	return result
-}
-
-// CallStatic invokes a static trivial method (no object receiver).
-func CallStatic[T any](method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
-	return Call[T](0, method, shape, args)
 }
 
 // call is the assembly trampoline that directly CALLs the ptrcall function

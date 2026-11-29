@@ -9,7 +9,7 @@ import "sync/atomic"
 // They are set at startup from the "physics/2d/run_on_separate_thread" and
 // "physics/3d/run_on_separate_thread" project settings (see
 // startup/singletons.go); the generated physics server bindings consult them
-// through noescape.CallThreadSafeIf.
+// through gdunsafe.Object.CallShapedAnywhere.
 var (
 	PhysicsServer2DThreadSafe atomic.Bool
 	PhysicsServer3DThreadSafe atomic.Bool

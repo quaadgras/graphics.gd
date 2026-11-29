@@ -27,7 +27,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -73,7 +73,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -1091,577 +1091,667 @@ func (self Instance) SetUvClipping(value bool) Instance { //gd:TileSet.uv_clippi
 }
 
 func (self class) GetNextSourceId() int64 { //gd:TileSet.get_next_source_id
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_next_source_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_next_source_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSource(source [1]gdclass.TileSetSource, atlas_source_id_override int64) int64 { //gd:TileSet.add_source
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_source, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		source                   gdextension.Object
 		atlas_source_id_override int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTileSetSource(source[0])[0])), atlas_source_id_override})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetTileSetSource(source[0])[0])), atlas_source_id_override}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_source), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(source[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveSource(source_id int64) { //gd:TileSet.remove_source
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_source, 0|(gdextension.SizeInt<<4), &struct{ source_id int64 }{source_id})
+	r_args := struct{ source_id int64 }{source_id}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_source), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSourceId(source_id int64, new_source_id int64) { //gd:TileSet.set_source_id
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_id, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		source_id     int64
 		new_source_id int64
-	}{source_id, new_source_id})
+	}{source_id, new_source_id}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_source_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceCount() int64 { //gd:TileSet.get_source_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_source_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_source_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSourceId(index int64) int64 { //gd:TileSet.get_source_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_source_id, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_source_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSource(source_id int64) bool { //gd:TileSet.has_source
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_source, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ source_id int64 }{source_id})
+	r_args := struct{ source_id int64 }{source_id}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_source), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSource(source_id int64) [1]gdclass.TileSetSource { //gd:TileSet.get_source
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_source, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ source_id int64 }{source_id})
+	r_args := struct{ source_id int64 }{source_id}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_source), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TileSetSource{gdclass.NewTileSetSource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTileShape(shape TileShape) { //gd:TileSet.set_tile_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_shape, 0|(gdextension.SizeInt<<4), &struct{ shape TileShape }{shape})
+	r_args := struct{ shape TileShape }{shape}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tile_shape), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileShape() TileShape { //gd:TileSet.get_tile_shape
-	var r_ret = jumponly.Call[TileShape](gd.ObjectChecked(self.AsObject()), methods.get_tile_shape, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TileShape](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tile_shape), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileLayout(layout TileLayout) { //gd:TileSet.set_tile_layout
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_layout, 0|(gdextension.SizeInt<<4), &struct{ layout TileLayout }{layout})
+	r_args := struct{ layout TileLayout }{layout}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tile_layout), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileLayout() TileLayout { //gd:TileSet.get_tile_layout
-	var r_ret = jumponly.Call[TileLayout](gd.ObjectChecked(self.AsObject()), methods.get_tile_layout, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TileLayout](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tile_layout), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileOffsetAxis(alignment TileOffsetAxis) { //gd:TileSet.set_tile_offset_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_offset_axis, 0|(gdextension.SizeInt<<4), &struct{ alignment TileOffsetAxis }{alignment})
+	r_args := struct{ alignment TileOffsetAxis }{alignment}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tile_offset_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileOffsetAxis() TileOffsetAxis { //gd:TileSet.get_tile_offset_axis
-	var r_ret = jumponly.Call[TileOffsetAxis](gd.ObjectChecked(self.AsObject()), methods.get_tile_offset_axis, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TileOffsetAxis](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tile_offset_axis), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileSize(size Vector2i.XY) { //gd:TileSet.set_tile_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_size, 0|(gdextension.SizeVector2i<<4), &struct{ size Vector2i.XY }{size})
+	r_args := struct{ size Vector2i.XY }{size}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tile_size), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileSize() Vector2i.XY { //gd:TileSet.get_tile_size
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_tile_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tile_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUvClipping(uv_clipping bool) { //gd:TileSet.set_uv_clipping
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv_clipping, 0|(gdextension.SizeBool<<4), &struct{ uv_clipping bool }{uv_clipping})
+	r_args := struct{ uv_clipping bool }{uv_clipping}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_uv_clipping), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUvClipping() bool { //gd:TileSet.is_uv_clipping
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_uv_clipping, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_uv_clipping), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOcclusionLayersCount() int64 { //gd:TileSet.get_occlusion_layers_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_occlusion_layers_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_occlusion_layers_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddOcclusionLayer(to_position int64) { //gd:TileSet.add_occlusion_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_occlusion_layer, 0|(gdextension.SizeInt<<4), &struct{ to_position int64 }{to_position})
+	r_args := struct{ to_position int64 }{to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_occlusion_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveOcclusionLayer(layer_index int64, to_position int64) { //gd:TileSet.move_occlusion_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_occlusion_layer, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		to_position int64
-	}{layer_index, to_position})
+	}{layer_index, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_occlusion_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveOcclusionLayer(layer_index int64) { //gd:TileSet.remove_occlusion_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_occlusion_layer, 0|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_occlusion_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOcclusionLayerLightMask(layer_index int64, light_mask int64) { //gd:TileSet.set_occlusion_layer_light_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occlusion_layer_light_mask, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		light_mask  int64
-	}{layer_index, light_mask})
+	}{layer_index, light_mask}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_occlusion_layer_light_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOcclusionLayerLightMask(layer_index int64) int64 { //gd:TileSet.get_occlusion_layer_light_mask
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_occlusion_layer_light_mask, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_occlusion_layer_light_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOcclusionLayerSdfCollision(layer_index int64, sdf_collision bool) { //gd:TileSet.set_occlusion_layer_sdf_collision
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occlusion_layer_sdf_collision, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_index   int64
 		sdf_collision bool
-	}{layer_index, sdf_collision})
+	}{layer_index, sdf_collision}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_occlusion_layer_sdf_collision), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOcclusionLayerSdfCollision(layer_index int64) bool { //gd:TileSet.get_occlusion_layer_sdf_collision
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_occlusion_layer_sdf_collision, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_occlusion_layer_sdf_collision), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPhysicsLayersCount() int64 { //gd:TileSet.get_physics_layers_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_physics_layers_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_physics_layers_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddPhysicsLayer(to_position int64) { //gd:TileSet.add_physics_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_physics_layer, 0|(gdextension.SizeInt<<4), &struct{ to_position int64 }{to_position})
+	r_args := struct{ to_position int64 }{to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_physics_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MovePhysicsLayer(layer_index int64, to_position int64) { //gd:TileSet.move_physics_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_physics_layer, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		to_position int64
-	}{layer_index, to_position})
+	}{layer_index, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_physics_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemovePhysicsLayer(layer_index int64) { //gd:TileSet.remove_physics_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_physics_layer, 0|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_physics_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPhysicsLayerCollisionLayer(layer_index int64, layer int64) { //gd:TileSet.set_physics_layer_collision_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_layer_collision_layer, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		layer       int64
-	}{layer_index, layer})
+	}{layer_index, layer}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physics_layer_collision_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsLayerCollisionLayer(layer_index int64) int64 { //gd:TileSet.get_physics_layer_collision_layer
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_physics_layer_collision_layer, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_physics_layer_collision_layer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsLayerCollisionMask(layer_index int64, mask int64) { //gd:TileSet.set_physics_layer_collision_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_layer_collision_mask, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		mask        int64
-	}{layer_index, mask})
+	}{layer_index, mask}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physics_layer_collision_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsLayerCollisionMask(layer_index int64) int64 { //gd:TileSet.get_physics_layer_collision_mask
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_physics_layer_collision_mask, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_physics_layer_collision_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsLayerCollisionPriority(layer_index int64, priority float64) { //gd:TileSet.set_physics_layer_collision_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_layer_collision_priority, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		priority    float64
-	}{layer_index, priority})
+	}{layer_index, priority}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physics_layer_collision_priority), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsLayerCollisionPriority(layer_index int64) float64 { //gd:TileSet.get_physics_layer_collision_priority
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_physics_layer_collision_priority, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_physics_layer_collision_priority), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsLayerPhysicsMaterial(layer_index int64, physics_material [1]gdclass.PhysicsMaterial) { //gd:TileSet.set_physics_layer_physics_material
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_layer_physics_material, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		layer_index      int64
 		physics_material gdextension.Object
-	}{layer_index, gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsMaterial(physics_material[0])[0]))})
+	}{layer_index, gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsMaterial(physics_material[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physics_layer_physics_material), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(physics_material[0].Anchor())
 }
 func (self class) GetPhysicsLayerPhysicsMaterial(layer_index int64) [1]gdclass.PhysicsMaterial { //gd:TileSet.get_physics_layer_physics_material
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_physics_layer_physics_material, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_physics_layer_physics_material), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PhysicsMaterial{gdclass.NewPhysicsMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetTerrainSetsCount() int64 { //gd:TileSet.get_terrain_sets_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain_sets_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_terrain_sets_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddTerrainSet(to_position int64) { //gd:TileSet.add_terrain_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_terrain_set, 0|(gdextension.SizeInt<<4), &struct{ to_position int64 }{to_position})
+	r_args := struct{ to_position int64 }{to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_terrain_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveTerrainSet(terrain_set int64, to_position int64) { //gd:TileSet.move_terrain_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_terrain_set, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set int64
 		to_position int64
-	}{terrain_set, to_position})
+	}{terrain_set, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_terrain_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveTerrainSet(terrain_set int64) { //gd:TileSet.remove_terrain_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_terrain_set, 0|(gdextension.SizeInt<<4), &struct{ terrain_set int64 }{terrain_set})
+	r_args := struct{ terrain_set int64 }{terrain_set}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_terrain_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTerrainSetMode(terrain_set int64, mode TerrainMode) { //gd:TileSet.set_terrain_set_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain_set_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set int64
 		mode        TerrainMode
-	}{terrain_set, mode})
+	}{terrain_set, mode}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_terrain_set_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrainSetMode(terrain_set int64) TerrainMode { //gd:TileSet.get_terrain_set_mode
-	var r_ret = noescape.Call[TerrainMode](gd.ObjectChecked(self.AsObject()), methods.get_terrain_set_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ terrain_set int64 }{terrain_set})
+	r_args := struct{ terrain_set int64 }{terrain_set}
+	var r_ret = gdcast.To[TerrainMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_terrain_set_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTerrainsCount(terrain_set int64) int64 { //gd:TileSet.get_terrains_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrains_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ terrain_set int64 }{terrain_set})
+	r_args := struct{ terrain_set int64 }{terrain_set}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_terrains_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddTerrain(terrain_set int64, to_position int64) { //gd:TileSet.add_terrain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_terrain, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set int64
 		to_position int64
-	}{terrain_set, to_position})
+	}{terrain_set, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_terrain), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveTerrain(terrain_set int64, terrain_index int64, to_position int64) { //gd:TileSet.move_terrain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_terrain, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
 		to_position   int64
-	}{terrain_set, terrain_index, to_position})
+	}{terrain_set, terrain_index, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_terrain), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveTerrain(terrain_set int64, terrain_index int64) { //gd:TileSet.remove_terrain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_terrain, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
-	}{terrain_set, terrain_index})
+	}{terrain_set, terrain_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_terrain), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearTerrains(terrain_set int64) { //gd:TileSet.clear_terrains
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_terrains, 0|(gdextension.SizeInt<<4), &struct{ terrain_set int64 }{terrain_set})
+	r_args := struct{ terrain_set int64 }{terrain_set}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_terrains), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTerrainName(terrain_set int64, terrain_index int64, name String.Readable) { //gd:TileSet.set_terrain_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
 		name          gdextension.String
-	}{terrain_set, terrain_index, pointers.Get(gd.InternalString(name))})
+	}{terrain_set, terrain_index, pointers.Get(gd.InternalString(name))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_terrain_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetTerrainName(terrain_set int64, terrain_index int64) String.Readable { //gd:TileSet.get_terrain_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_terrain_name, gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
-	}{terrain_set, terrain_index})
+	}{terrain_set, terrain_index}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_terrain_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTerrainColor(terrain_set int64, terrain_index int64, color Color.RGBA) { //gd:TileSet.set_terrain_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
 		color         Color.RGBA
-	}{terrain_set, terrain_index, color})
+	}{terrain_set, terrain_index, color}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_terrain_color), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrainColor(terrain_set int64, terrain_index int64) Color.RGBA { //gd:TileSet.get_terrain_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_terrain_color, gdextension.SizeColor|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		terrain_set   int64
 		terrain_index int64
-	}{terrain_set, terrain_index})
+	}{terrain_set, terrain_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_terrain_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNavigationLayersCount() int64 { //gd:TileSet.get_navigation_layers_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layers_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_navigation_layers_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddNavigationLayer(to_position int64) { //gd:TileSet.add_navigation_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_navigation_layer, 0|(gdextension.SizeInt<<4), &struct{ to_position int64 }{to_position})
+	r_args := struct{ to_position int64 }{to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_navigation_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveNavigationLayer(layer_index int64, to_position int64) { //gd:TileSet.move_navigation_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_navigation_layer, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		to_position int64
-	}{layer_index, to_position})
+	}{layer_index, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_navigation_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveNavigationLayer(layer_index int64) { //gd:TileSet.remove_navigation_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_navigation_layer, 0|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_navigation_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNavigationLayerLayers(layer_index int64, layers int64) { //gd:TileSet.set_navigation_layer_layers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_layer_layers, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		layers      int64
-	}{layer_index, layers})
+	}{layer_index, layers}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_navigation_layer_layers), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayerLayers(layer_index int64) int64 { //gd:TileSet.get_navigation_layer_layers
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layer_layers, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_navigation_layer_layers), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationLayerLayerValue(layer_index int64, layer_number int64, value bool) { //gd:TileSet.set_navigation_layer_layer_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_layer_layer_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		layer_index  int64
 		layer_number int64
 		value        bool
-	}{layer_index, layer_number, value})
+	}{layer_index, layer_number, value}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_navigation_layer_layer_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayerLayerValue(layer_index int64, layer_number int64) bool { //gd:TileSet.get_navigation_layer_layer_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layer_layer_value, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index  int64
 		layer_number int64
-	}{layer_index, layer_number})
+	}{layer_index, layer_number}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_navigation_layer_layer_value), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomDataLayersCount() int64 { //gd:TileSet.get_custom_data_layers_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_custom_data_layers_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_custom_data_layers_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddCustomDataLayer(to_position int64) { //gd:TileSet.add_custom_data_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_custom_data_layer, 0|(gdextension.SizeInt<<4), &struct{ to_position int64 }{to_position})
+	r_args := struct{ to_position int64 }{to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_custom_data_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveCustomDataLayer(layer_index int64, to_position int64) { //gd:TileSet.move_custom_data_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_custom_data_layer, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		to_position int64
-	}{layer_index, to_position})
+	}{layer_index, to_position}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_custom_data_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveCustomDataLayer(layer_index int64) { //gd:TileSet.remove_custom_data_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_custom_data_layer, 0|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_custom_data_layer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomDataLayerByName(layer_name String.Readable) int64 { //gd:TileSet.get_custom_data_layer_by_name
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_custom_data_layer_by_name, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))})
+	r_args := struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_custom_data_layer_by_name), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomDataLayerName(layer_index int64, layer_name String.Readable) { //gd:TileSet.set_custom_data_layer_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_data_layer_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		layer_name  gdextension.String
-	}{layer_index, pointers.Get(gd.InternalString(layer_name))})
+	}{layer_index, pointers.Get(gd.InternalString(layer_name))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_data_layer_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 }
 func (self class) HasCustomDataLayerByName(layer_name String.Readable) bool { //gd:TileSet.has_custom_data_layer_by_name
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_custom_data_layer_by_name, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))})
+	r_args := struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_custom_data_layer_by_name), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomDataLayerName(layer_index int64) String.Readable { //gd:TileSet.get_custom_data_layer_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_custom_data_layer_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_custom_data_layer_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetCustomDataLayerType(layer_index int64, layer_type variant.Type) { //gd:TileSet.set_custom_data_layer_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_data_layer_type, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_index int64
 		layer_type  variant.Type
-	}{layer_index, layer_type})
+	}{layer_index, layer_type}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_data_layer_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomDataLayerType(layer_index int64) variant.Type { //gd:TileSet.get_custom_data_layer_type
-	var r_ret = noescape.Call[variant.Type](gd.ObjectChecked(self.AsObject()), methods.get_custom_data_layer_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_index int64 }{layer_index})
+	r_args := struct{ layer_index int64 }{layer_index}
+	var r_ret = gdcast.To[variant.Type](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_custom_data_layer_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSourceLevelTileProxy(source_from int64, source_to int64) { //gd:TileSet.set_source_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_level_tile_proxy, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		source_from int64
 		source_to   int64
-	}{source_from, source_to})
+	}{source_from, source_to}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_source_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceLevelTileProxy(source_from int64) int64 { //gd:TileSet.get_source_level_tile_proxy
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_source_level_tile_proxy, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ source_from int64 }{source_from})
+	r_args := struct{ source_from int64 }{source_from}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_source_level_tile_proxy), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSourceLevelTileProxy(source_from int64) bool { //gd:TileSet.has_source_level_tile_proxy
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_source_level_tile_proxy, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ source_from int64 }{source_from})
+	r_args := struct{ source_from int64 }{source_from}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_source_level_tile_proxy), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveSourceLevelTileProxy(source_from int64) { //gd:TileSet.remove_source_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_source_level_tile_proxy, 0|(gdextension.SizeInt<<4), &struct{ source_from int64 }{source_from})
+	r_args := struct{ source_from int64 }{source_from}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_source_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCoordsLevelTileProxy(source_from int64, coords_from Vector2i.XY, source_to int64, coords_to Vector2i.XY) { //gd:TileSet.set_coords_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_coords_level_tile_proxy, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2i<<16), &struct {
+	r_args := struct {
 		source_from int64
 		coords_from Vector2i.XY
 		source_to   int64
 		coords_to   Vector2i.XY
-	}{source_from, coords_from, source_to, coords_to})
+	}{source_from, coords_from, source_to, coords_to}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_coords_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2i<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCoordsLevelTileProxy(source_from int64, coords_from Vector2i.XY) Array.Any { //gd:TileSet.get_coords_level_tile_proxy
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_coords_level_tile_proxy, gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		source_from int64
 		coords_from Vector2i.XY
-	}{source_from, coords_from})
+	}{source_from, coords_from}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_coords_level_tile_proxy), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) HasCoordsLevelTileProxy(source_from int64, coords_from Vector2i.XY) bool { //gd:TileSet.has_coords_level_tile_proxy
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_coords_level_tile_proxy, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		source_from int64
 		coords_from Vector2i.XY
-	}{source_from, coords_from})
+	}{source_from, coords_from}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_coords_level_tile_proxy), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveCoordsLevelTileProxy(source_from int64, coords_from Vector2i.XY) { //gd:TileSet.remove_coords_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_coords_level_tile_proxy, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		source_from int64
 		coords_from Vector2i.XY
-	}{source_from, coords_from})
+	}{source_from, coords_from}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_coords_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAlternativeLevelTileProxy(source_from int64, coords_from Vector2i.XY, alternative_from int64, source_to int64, coords_to Vector2i.XY, alternative_to int64) { //gd:TileSet.set_alternative_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alternative_level_tile_proxy, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeVector2i<<20)|(gdextension.SizeInt<<24), &struct {
+	r_args := struct {
 		source_from      int64
 		coords_from      Vector2i.XY
 		alternative_from int64
 		source_to        int64
 		coords_to        Vector2i.XY
 		alternative_to   int64
-	}{source_from, coords_from, alternative_from, source_to, coords_to, alternative_to})
+	}{source_from, coords_from, alternative_from, source_to, coords_to, alternative_to}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_alternative_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeVector2i<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlternativeLevelTileProxy(source_from int64, coords_from Vector2i.XY, alternative_from int64) Array.Any { //gd:TileSet.get_alternative_level_tile_proxy
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_alternative_level_tile_proxy, gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		source_from      int64
 		coords_from      Vector2i.XY
 		alternative_from int64
-	}{source_from, coords_from, alternative_from})
+	}{source_from, coords_from, alternative_from}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_alternative_level_tile_proxy), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) HasAlternativeLevelTileProxy(source_from int64, coords_from Vector2i.XY, alternative_from int64) bool { //gd:TileSet.has_alternative_level_tile_proxy
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_alternative_level_tile_proxy, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		source_from      int64
 		coords_from      Vector2i.XY
 		alternative_from int64
-	}{source_from, coords_from, alternative_from})
+	}{source_from, coords_from, alternative_from}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_alternative_level_tile_proxy), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveAlternativeLevelTileProxy(source_from int64, coords_from Vector2i.XY, alternative_from int64) { //gd:TileSet.remove_alternative_level_tile_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_alternative_level_tile_proxy, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		source_from      int64
 		coords_from      Vector2i.XY
 		alternative_from int64
-	}{source_from, coords_from, alternative_from})
+	}{source_from, coords_from, alternative_from}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_alternative_level_tile_proxy), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MapTileProxy(source_from int64, coords_from Vector2i.XY, alternative_from int64) Array.Any { //gd:TileSet.map_tile_proxy
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.map_tile_proxy, gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		source_from      int64
 		coords_from      Vector2i.XY
 		alternative_from int64
-	}{source_from, coords_from, alternative_from})
+	}{source_from, coords_from, alternative_from}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.map_tile_proxy), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) CleanupInvalidTileProxies() { //gd:TileSet.cleanup_invalid_tile_proxies
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.cleanup_invalid_tile_proxies, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.cleanup_invalid_tile_proxies), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearTileProxies() { //gd:TileSet.clear_tile_proxies
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_tile_proxies, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_tile_proxies), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPattern(pattern [1]gdclass.TileMapPattern, index int64) int64 { //gd:TileSet.add_pattern
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_pattern, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		pattern gdextension.Object
 		index   int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTileMapPattern(pattern[0])[0])), index})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetTileMapPattern(pattern[0])[0])), index}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_pattern), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(pattern[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPattern(index int64) [1]gdclass.TileMapPattern { //gd:TileSet.get_pattern
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_pattern, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_pattern), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TileMapPattern{gdclass.NewTileMapPattern(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RemovePattern(index int64) { //gd:TileSet.remove_pattern
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_pattern, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_pattern), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPatternsCount() int64 { //gd:TileSet.get_patterns_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_patterns_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_patterns_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

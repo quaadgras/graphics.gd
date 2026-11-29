@@ -8,7 +8,6 @@ import (
 
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadcheck"
 	VariantPkg "graphics.gd/variant"
@@ -21,12 +20,12 @@ import (
 
 func (s Signal) Free() {
 	if ptr, ok := pointers.End(s); ok {
-		noescape.Free(gdextension.TypeSignal, &ptr)
+		freeValue(gdextension.TypeSignal, &ptr)
 	}
 }
 
 func NewSignalOf(object [1]gdreference.Object, signal StringName) Signal {
-	return pointers.New[Signal](noescape.Make[gdextension.Signal](builtin.creation.Signal[2], gdextension.SizeObject<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
+	return pointers.New[Signal](makeValue[gdextension.Signal](builtin.creation.Signal[2], gdextension.SizeObject<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
 		object gdextension.Object
 		signal gdextension.StringName
 	}{

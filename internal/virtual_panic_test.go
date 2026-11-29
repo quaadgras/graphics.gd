@@ -3,7 +3,10 @@
 package gd_test
 
 import (
+	"unsafe"
+
 	"fmt"
+	gdunsafe "graphics.gd"
 	"sync"
 	"testing"
 
@@ -14,7 +17,6 @@ import (
 	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Object"
@@ -63,9 +65,9 @@ func TestVirtualPanic(t *testing.T) {
 			var got string
 			func() {
 				defer func() { reached = recover() }()
-				noescape.Call[struct{}](object, notify, shapeNotification, &args) // queued: runs Process
-				marker.SetName(want)                                              // queued behind it
-				got = marker.Name()                                               // runs the batch
+				gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
+				marker.SetName(want)                                                                                                        // queued behind it
+				got = marker.Name()                                                                                                         // runs the batch
 			}()
 			if reached != nil {
 				t.Fatalf("round %d: the panic unwound through the engine: %v", round, reached)

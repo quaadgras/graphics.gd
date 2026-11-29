@@ -37,10 +37,10 @@ func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsa
 	return result
 }
 
-// CallShapedAnywhere is [Object.CallShaped] made on the calling thread,
-// whatever thread that is, and at once: it is not ordered after the calls
-// that are being held back. It is only for the methods that the engine
-// itself guards against concurrent use.
+// CallShapedAnywhere is [Object.CallShaped] for the methods that the engine
+// itself guards against concurrent use, which a goroutine of the program's
+// own calls on its own thread, at once, instead of having the main thread
+// make the call. On the main thread it is [Object.CallShaped].
 func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	noEngine()
 	return result

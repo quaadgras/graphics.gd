@@ -7,7 +7,9 @@ package ResourceImporterOggVorbis
 import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/AudioStreamOggVorbis"
@@ -44,7 +46,8 @@ func LoadFromFile(path string) AudioStreamOggVorbis.Instance { //gd:ResourceImpo
 //
 // [AudioStreamOggVorbis.LoadFromBuffer]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamOggVorbis#Instance.LoadFromBuffer
 func (self class) LoadFromBuffer(stream_data Packed.Bytes) [1]gdclass.AudioStreamOggVorbis { //gd:ResourceImporterOggVorbis.load_from_buffer
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.load_from_buffer, gdextension.SizeObject|(gdextension.SizePackedArray<<4), &struct{ stream_data gdextension.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](stream_data.Array)))})
+	r_args := struct{ stream_data gdextension.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](stream_data.Array)))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.load_from_buffer), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(stream_data)
 	var ret = [1]gdclass.AudioStreamOggVorbis{gdclass.NewAudioStreamOggVorbis(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -54,7 +57,8 @@ func (self class) LoadFromBuffer(stream_data Packed.Bytes) [1]gdclass.AudioStrea
 //
 // [AudioStreamOggVorbis.LoadFromFile]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamOggVorbis#Instance.LoadFromFile
 func (self class) LoadFromFile(path String.Readable) [1]gdclass.AudioStreamOggVorbis { //gd:ResourceImporterOggVorbis.load_from_file
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.load_from_file, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.load_from_file), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.AudioStreamOggVorbis{gdclass.NewAudioStreamOggVorbis(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -31,7 +31,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -70,7 +70,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -265,12 +265,13 @@ func New() Instance {
 }
 
 func (self class) PckStart(pck_path String.Readable, alignment int64, key String.Readable, encrypt_directory bool) Error.Code { //gd:PCKPacker.pck_start
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.pck_start, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		pck_path          gdextension.String
 		alignment         int64
 		key               gdextension.String
 		encrypt_directory bool
-	}{pointers.Get(gd.InternalString(pck_path)), alignment, pointers.Get(gd.InternalString(key)), encrypt_directory})
+	}{pointers.Get(gd.InternalString(pck_path)), alignment, pointers.Get(gd.InternalString(key)), encrypt_directory}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.pck_start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(pck_path)
 	runtime.KeepAlive(key)
@@ -278,11 +279,12 @@ func (self class) PckStart(pck_path String.Readable, alignment int64, key String
 	return ret
 }
 func (self class) AddFile(target_path String.Readable, source_path String.Readable, encrypt bool) Error.Code { //gd:PCKPacker.add_file
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_file, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		target_path gdextension.String
 		source_path gdextension.String
 		encrypt     bool
-	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalString(source_path)), encrypt})
+	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalString(source_path)), encrypt}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	runtime.KeepAlive(source_path)
@@ -290,11 +292,12 @@ func (self class) AddFile(target_path String.Readable, source_path String.Readab
 	return ret
 }
 func (self class) AddFileFromBuffer(target_path String.Readable, data Packed.Bytes, encrypt bool) Error.Code { //gd:PCKPacker.add_file_from_buffer
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_file_from_buffer, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		target_path gdextension.String
 		data        gdextension.PackedArray[byte]
 		encrypt     bool
-	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), encrypt})
+	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), encrypt}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file_from_buffer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	runtime.KeepAlive(data)
@@ -302,14 +305,16 @@ func (self class) AddFileFromBuffer(target_path String.Readable, data Packed.Byt
 	return ret
 }
 func (self class) AddFileRemoval(target_path String.Readable) Error.Code { //gd:PCKPacker.add_file_removal
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_file_removal, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ target_path gdextension.String }{pointers.Get(gd.InternalString(target_path))})
+	r_args := struct{ target_path gdextension.String }{pointers.Get(gd.InternalString(target_path))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file_removal), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Flush(verbose bool) Error.Code { //gd:PCKPacker.flush
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.flush, gdextension.SizeInt|(gdextension.SizeBool<<4), &struct{ verbose bool }{verbose})
+	r_args := struct{ verbose bool }{verbose}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.flush), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret

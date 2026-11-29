@@ -37,7 +37,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
@@ -79,7 +79,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ = jumponly.PtrcallFn
@@ -275,23 +275,26 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) Wrap(name String.Readable) [1]gdclass.JavaClass { //gd:JavaClassWrapper.wrap
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.wrap, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.wrap), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.JavaClass{gdclass.NewJavaClass(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetException() [1]gdclass.JavaObject { //gd:JavaClassWrapper.get_exception
 	once.Do(singleton)
-	var r_ret = jumponly.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_exception, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), gdcast.Method(methods.get_exception), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.JavaObject{gdclass.NewJavaObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CreateSamCallback(sam_interface String.Readable, callable Callable.Function) [1]gdclass.JavaObject { //gd:JavaClassWrapper.create_sam_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.create_sam_callback, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		sam_interface gdextension.String
 		callable      gdextension.Callable
-	}{pointers.Get(gd.InternalString(sam_interface)), pointers.Get(gd.InternalCallable(callable))})
+	}{pointers.Get(gd.InternalString(sam_interface)), pointers.Get(gd.InternalCallable(callable))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_sam_callback), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(sam_interface)
 	runtime.KeepAlive(callable)
 	var ret = [1]gdclass.JavaObject{gdclass.NewJavaObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -299,10 +302,11 @@ func (self class) CreateSamCallback(sam_interface String.Readable, callable Call
 }
 func (self class) CreateProxy(obj [1]gdreference.Object, interfaces Packed.Strings) [1]gdclass.JavaObject { //gd:JavaClassWrapper.create_proxy
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.create_proxy, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		obj        gdextension.Object
 		interfaces gdextension.PackedArray[gdextension.String]
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalPackedStrings(interfaces))})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalPackedStrings(interfaces))}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_proxy), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(interfaces)
 	var ret = [1]gdclass.JavaObject{gdclass.NewJavaObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}

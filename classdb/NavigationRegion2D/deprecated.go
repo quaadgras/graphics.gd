@@ -6,7 +6,9 @@ package NavigationRegion2D
 
 import "runtime"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/RID"
 
@@ -27,7 +29,8 @@ func (self Instance) GetRegionRid() RID.NavigationRegion2D { //gd:NavigationRegi
 //
 // [GetRid]: https://pkg.go.dev/graphics.gd/classdb/NavigationRegion2D#Instance.GetRid
 func (self class) GetRegionRid() RID.Any { //gd:NavigationRegion2D.get_region_rid
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_region_rid, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_region_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -18,7 +18,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -57,7 +57,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -400,37 +400,42 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) GetClassList() Packed.Strings { //gd:ClassDB.get_class_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_class_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_class_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args)))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetInheritersFromClass(class_ String.Name) Packed.Strings { //gd:ClassDB.get_inheriters_from_class
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_inheriters_from_class, gdextension.SizePackedArray|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_inheriters_from_class), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetParentClass(class_ String.Name) String.Name { //gd:ClassDB.get_parent_class
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.get_parent_class, gdextension.SizeStringName|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_parent_class), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) ClassExists(class_ String.Name) bool { //gd:ClassDB.class_exists
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.class_exists, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.class_exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsParentClass(class_ String.Name, inherits String.Name) bool { //gd:ClassDB.is_parent_class
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_parent_class, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_   gdextension.StringName
 		inherits gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(inherits))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(inherits))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_parent_class), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(inherits)
 	var ret = r_ret
@@ -438,31 +443,35 @@ func (self class) IsParentClass(class_ String.Name, inherits String.Name) bool {
 }
 func (self class) CanInstantiate(class_ String.Name) bool { //gd:ClassDB.can_instantiate
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.can_instantiate, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.can_instantiate), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = r_ret
 	return ret
 }
 func (self class) Instantiate(class_ String.Name) variant.Any { //gd:ClassDB.instantiate
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.instantiate, gdextension.SizeVariant|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.instantiate), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) ClassGetApiType(class_ String.Name) APIType { //gd:ClassDB.class_get_api_type
 	once.Do(singleton)
-	var r_ret = noescape.Call[APIType](gdreference.GetObject(self.AsObject()[0]), methods.class_get_api_type, gdextension.SizeInt|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.To[APIType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.class_get_api_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = r_ret
 	return ret
 }
 func (self class) ClassHasSignal(class_ String.Name, signal String.Name) bool { //gd:ClassDB.class_has_signal
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.class_has_signal, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_ gdextension.StringName
 		signal gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(signal))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(signal))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.class_has_signal), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(signal)
 	var ret = r_ret
@@ -470,10 +479,11 @@ func (self class) ClassHasSignal(class_ String.Name, signal String.Name) bool { 
 }
 func (self class) ClassGetSignal(class_ String.Name, signal String.Name) Dictionary.Any { //gd:ClassDB.class_get_signal
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.class_get_signal, gdextension.SizeDictionary|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_ gdextension.StringName
 		signal gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(signal))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(signal))}
+	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.class_get_signal), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(signal)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -481,30 +491,33 @@ func (self class) ClassGetSignal(class_ String.Name, signal String.Name) Diction
 }
 func (self class) ClassGetSignalList(class_ String.Name, no_inheritance bool) Array.Contains[Dictionary.Any] { //gd:ClassDB.class_get_signal_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.class_get_signal_list, gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_signal_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClassGetPropertyList(class_ String.Name, no_inheritance bool) Array.Contains[Dictionary.Any] { //gd:ClassDB.class_get_property_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.class_get_property_list, gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_property_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClassGetPropertyGetter(class_ String.Name, property String.Name) String.Name { //gd:ClassDB.class_get_property_getter
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.class_get_property_getter, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_   gdextension.StringName
 		property gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.StringName](gdcast.Method(methods.class_get_property_getter), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(property)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
@@ -512,10 +525,11 @@ func (self class) ClassGetPropertyGetter(class_ String.Name, property String.Nam
 }
 func (self class) ClassGetPropertySetter(class_ String.Name, property String.Name) String.Name { //gd:ClassDB.class_get_property_setter
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.class_get_property_setter, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_   gdextension.StringName
 		property gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.StringName](gdcast.Method(methods.class_get_property_setter), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(property)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
@@ -523,10 +537,11 @@ func (self class) ClassGetPropertySetter(class_ String.Name, property String.Nam
 }
 func (self class) ClassGetProperty(obj [1]gdreference.Object, property String.Name) variant.Any { //gd:ClassDB.class_get_property
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.class_get_property, gdextension.SizeVariant|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		obj      gdextension.Object
 		property gdextension.StringName
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property))})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -534,11 +549,12 @@ func (self class) ClassGetProperty(obj [1]gdreference.Object, property String.Na
 }
 func (self class) ClassSetProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) Error.Code { //gd:ClassDB.class_set_property
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.class_set_property, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		obj      gdextension.Object
 		property gdextension.StringName
 		value    gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.class_set_property), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(value)
@@ -547,10 +563,11 @@ func (self class) ClassSetProperty(obj [1]gdreference.Object, property String.Na
 }
 func (self class) ClassGetPropertyDefaultValue(class_ String.Name, property String.Name) variant.Any { //gd:ClassDB.class_get_property_default_value
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.class_get_property_default_value, gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_   gdextension.StringName
 		property gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.class_get_property_default_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(property)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -558,11 +575,12 @@ func (self class) ClassGetPropertyDefaultValue(class_ String.Name, property Stri
 }
 func (self class) ClassHasMethod(class_ String.Name, method String.Name, no_inheritance bool) bool { //gd:ClassDB.class_has_method
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.class_has_method, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		method         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(method)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(method)), no_inheritance}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.class_has_method), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(method)
 	var ret = r_ret
@@ -570,11 +588,12 @@ func (self class) ClassHasMethod(class_ String.Name, method String.Name, no_inhe
 }
 func (self class) ClassGetMethodArgumentCount(class_ String.Name, method String.Name, no_inheritance bool) int64 { //gd:ClassDB.class_get_method_argument_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.class_get_method_argument_count, gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		method         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(method)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(method)), no_inheritance}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.class_get_method_argument_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(method)
 	var ret = r_ret
@@ -582,10 +601,11 @@ func (self class) ClassGetMethodArgumentCount(class_ String.Name, method String.
 }
 func (self class) ClassGetMethodList(class_ String.Name, no_inheritance bool) Array.Contains[Dictionary.Any] { //gd:ClassDB.class_get_method_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.class_get_method_list, gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
+	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_method_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -604,7 +624,8 @@ func (self class) ClassCallStatic(class_ String.Name, method String.Name, args .
 	for _, arg := range dynamic {
 		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
 	}
-	ret, err := noescape.MethodForClass(methods.class_call_static).Call(gdreference.GetObject(self.AsObject()[0]), packed...)
+	ret, failure := gdcast.Object(gdreference.GetObject(self.AsObject()[0])).Call(gdcast.Method(methods.class_call_static), gdcast.Variants(packed)...)
+	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(fixed)
@@ -617,20 +638,22 @@ func (self class) ClassCallStatic(class_ String.Name, method String.Name, args .
 
 func (self class) ClassGetIntegerConstantList(class_ String.Name, no_inheritance bool) Packed.Strings { //gd:ClassDB.class_get_integer_constant_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.class_get_integer_constant_list, gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_integer_constant_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) ClassHasIntegerConstant(class_ String.Name, name String.Name) bool { //gd:ClassDB.class_has_integer_constant
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.class_has_integer_constant, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_ gdextension.StringName
 		name   gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.class_has_integer_constant), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -638,10 +661,11 @@ func (self class) ClassHasIntegerConstant(class_ String.Name, name String.Name) 
 }
 func (self class) ClassGetIntegerConstant(class_ String.Name, name String.Name) int64 { //gd:ClassDB.class_get_integer_constant
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.class_get_integer_constant, gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		class_ gdextension.StringName
 		name   gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name))})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.class_get_integer_constant), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -649,11 +673,12 @@ func (self class) ClassGetIntegerConstant(class_ String.Name, name String.Name) 
 }
 func (self class) ClassHasEnum(class_ String.Name, name String.Name, no_inheritance bool) bool { //gd:ClassDB.class_has_enum
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.class_has_enum, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		name           gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name)), no_inheritance}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.class_has_enum), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -661,21 +686,23 @@ func (self class) ClassHasEnum(class_ String.Name, name String.Name, no_inherita
 }
 func (self class) ClassGetEnumList(class_ String.Name, no_inheritance bool) Packed.Strings { //gd:ClassDB.class_get_enum_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.class_get_enum_list, gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_enum_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) ClassGetEnumConstants(class_ String.Name, enum String.Name, no_inheritance bool) Packed.Strings { //gd:ClassDB.class_get_enum_constants
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.class_get_enum_constants, gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		enum           gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(enum)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(enum)), no_inheritance}
+	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.class_get_enum_constants), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(enum)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
@@ -683,11 +710,12 @@ func (self class) ClassGetEnumConstants(class_ String.Name, enum String.Name, no
 }
 func (self class) ClassGetIntegerConstantEnum(class_ String.Name, name String.Name, no_inheritance bool) String.Name { //gd:ClassDB.class_get_integer_constant_enum
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.class_get_integer_constant_enum, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		name           gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(name)), no_inheritance}
+	var r_ret = gdcast.To[gdextension.StringName](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.StringName](gdcast.Method(methods.class_get_integer_constant_enum), gdunsafe.Shape(gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(name)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
@@ -695,11 +723,12 @@ func (self class) ClassGetIntegerConstantEnum(class_ String.Name, name String.Na
 }
 func (self class) IsClassEnumBitfield(class_ String.Name, enum String.Name, no_inheritance bool) bool { //gd:ClassDB.is_class_enum_bitfield
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_class_enum_bitfield, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		class_         gdextension.StringName
 		enum           gdextension.StringName
 		no_inheritance bool
-	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(enum)), no_inheritance})
+	}{pointers.Get(gd.InternalStringName(class_)), pointers.Get(gd.InternalStringName(enum)), no_inheritance}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_class_enum_bitfield), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	runtime.KeepAlive(enum)
 	var ret = r_ret
@@ -707,7 +736,8 @@ func (self class) IsClassEnumBitfield(class_ String.Name, enum String.Name, no_i
 }
 func (self class) IsClassEnabled(class_ String.Name) bool { //gd:ClassDB.is_class_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_class_enabled, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))})
+	r_args := struct{ class_ gdextension.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_class_enabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = r_ret
 	return ret

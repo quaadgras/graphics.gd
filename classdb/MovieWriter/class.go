@@ -39,7 +39,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -83,7 +83,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -477,7 +477,8 @@ func (class) _write_end(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCa
 }
 
 func (self class) AddWriter(writer [1]gdclass.MovieWriter) { //gd:MovieWriter.add_writer
-	noescape.CallStatic[struct{}](methods.add_writer, 0|(gdextension.SizeObject<<4), &struct{ writer gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetMovieWriter(writer[0])[0]))})
+	r_args := struct{ writer gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetMovieWriter(writer[0])[0]))}
+	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.add_writer), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(writer[0].Anchor())
 }
 func (o class) AsMovieWriter() Advanced         { return Advanced(o) }

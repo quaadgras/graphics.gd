@@ -6,6 +6,9 @@ package GLTFState
 
 import "runtime"
 import "graphics.gd/internal/gdextension"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 
@@ -28,7 +31,8 @@ func (self Instance) SetHandleBinaryImage(value BinaryHandler) Instance { //gd:G
 //
 // [HandleBinaryImageMode]: https://pkg.go.dev/graphics.gd/classdb/GLTFState#Instance.HandleBinaryImageMode
 func (self class) GetHandleBinaryImage() int64 { //gd:GLTFState.get_handle_binary_image
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_handle_binary_image, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_handle_binary_image), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -38,6 +42,7 @@ func (self class) GetHandleBinaryImage() int64 { //gd:GLTFState.get_handle_binar
 //
 // [HandleBinaryImageMode]: https://pkg.go.dev/graphics.gd/classdb/GLTFState#Instance.HandleBinaryImageMode
 func (self class) SetHandleBinaryImage(method int64) { //gd:GLTFState.set_handle_binary_image
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_handle_binary_image, 0|(gdextension.SizeInt<<4), &struct{ method int64 }{method})
+	r_args := struct{ method int64 }{method}
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_handle_binary_image), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

@@ -5,7 +5,9 @@
 package Window
 
 import "runtime"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -41,6 +43,7 @@ func (self Instance) SetAutoTranslate(value bool) Instance { //gd:Window.auto_tr
 //
 // [Window.GrabFocus]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.GrabFocus
 func (self class) MoveToForeground() { //gd:Window.move_to_foreground
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_to_foreground, 0, &struct{}{})
+	r_args := struct{}{}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.move_to_foreground), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

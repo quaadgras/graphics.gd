@@ -3,7 +3,10 @@
 package gd_test
 
 import (
+	"unsafe"
+
 	"fmt"
+	gdunsafe "graphics.gd"
 	"structs"
 	"testing"
 
@@ -12,7 +15,6 @@ import (
 	"graphics.gd/classdb/Node2D"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Angle"
 	"graphics.gd/variant/Float"
@@ -112,7 +114,7 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 				B.ReportAllocs()
 				B.ResetTimer()
 				for i := 0; B.Loop(); i++ {
-					noescape.Call[struct{}](objects[i%len(objects)], bind, shapeSetPosition, &args)
+					gdcast.Object(objects[i%len(objects)]).CallShaped[struct{}](gdcast.Method(bind), gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
 				}
 				B.StopTimer()
 				gd.Flush()

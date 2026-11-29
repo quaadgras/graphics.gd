@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 )
 
 // UnsafeReplaceArray writes value into the Array slot pointed to by frame
@@ -12,7 +11,7 @@ import (
 // ptrcall return slots typed Array (godotengine/godot#119440).
 func UnsafeReplaceArray(frame gdextension.Pointer, value gdextension.Array) {
 	ptr := (*gdextension.Array)(*(*unsafe.Pointer)(unsafe.Pointer(&frame)))
-	noescape.Free(gdextension.TypeArray, ptr)
+	freeValue(gdextension.TypeArray, ptr)
 	*ptr = value
 }
 
@@ -22,6 +21,6 @@ func UnsafeReplaceArray(frame gdextension.Pointer, value gdextension.Array) {
 // (godotengine/godot#119440).
 func UnsafeReplaceDictionary(frame gdextension.Pointer, value gdextension.Dictionary) {
 	ptr := (*gdextension.Dictionary)(*(*unsafe.Pointer)(unsafe.Pointer(&frame)))
-	noescape.Free(gdextension.TypeDictionary, ptr)
+	freeValue(gdextension.TypeDictionary, ptr)
 	*ptr = value
 }

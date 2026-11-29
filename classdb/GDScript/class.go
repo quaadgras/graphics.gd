@@ -20,7 +20,7 @@ import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
 import "graphics.gd/internal/gdcast"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
@@ -61,7 +61,7 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
 var _ gdunsafe.Object
 var _ = gdcast.Object
 var _ String.Readable
@@ -202,7 +202,8 @@ func (self class) New(args ...gd.Variant) variant.Any { //gd:GDScript.new
 	for _, arg := range dynamic {
 		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
 	}
-	ret, err := noescape.MethodForClass(methods.new).Call(gd.ObjectChecked(self.AsObject()), packed...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.new), gdcast.Variants(packed)...)
+	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fixed)
 	runtime.KeepAlive(dynamic)

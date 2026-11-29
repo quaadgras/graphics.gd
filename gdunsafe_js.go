@@ -218,6 +218,7 @@ const (
 // says, and returns its result, which the caller knows to be a T: see the
 // one that cgo builds have.
 func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+	args = noescape(args) // copied before anything can move it
 	if unsafe.Sizeof(result) == 0 {
 		gd_method_send(method.raw, obj.raw, shape, args)
 		return result
@@ -226,13 +227,12 @@ func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsa
 	return result
 }
 
-// CallShapedAnywhere is [Object.CallShaped] made on the calling thread,
-// whatever thread that is, and at once: it is not ordered after the calls
-// that are being held back. It is only for the methods that the engine
-// itself guards against concurrent use.
+// CallShapedAnywhere is [Object.CallShaped] for the methods that the engine
+// itself guards against concurrent use, which a goroutine of the program's
+// own calls on its own thread, at once, instead of having the main thread
+// make the call. On the main thread it is [Object.CallShaped].
 func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
-	gd_method_call_now(method.raw, obj.raw, shape, args, unsafe.Pointer(&result))
-	return result
+	return obj.CallShaped[T](method, shape, args) // there is one thread
 }
 
 // Engine.

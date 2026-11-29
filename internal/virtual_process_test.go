@@ -3,6 +3,9 @@
 package gd_test
 
 import (
+	"unsafe"
+
+	gdunsafe "graphics.gd"
 	"structs"
 	"sync"
 	"testing"
@@ -13,7 +16,6 @@ import (
 	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Float"
 )
@@ -81,7 +83,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 
 		// Prove the notification reaches Process before timing it: a trigger
 		// that silently did nothing would benchmark an empty loop.
-		noescape.Call[struct{}](object, notify, shapeNotification, &args)
+		gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		gd.Flush()
 		if node.ticks != 1 {
 			B.Fatalf("notification did not reach Process: ticks = %d, want 1", node.ticks)
@@ -89,7 +91,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 
 		B.ResetTimer()
 		for B.Loop() {
-			noescape.Call[struct{}](object, notify, shapeNotification, &args)
+			gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		}
 		B.StopTimer()
 		gd.Flush()

@@ -7,7 +7,9 @@ package RenderingServer
 import "runtime"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Image"
 import "graphics.gd/variant/Color"
@@ -79,7 +81,8 @@ func HasFeature(feature Features) bool { //gd:RenderingServer.has_feature
 // Deprecated: ProxyTexture was removed in Godot 4.
 func (self class) TextureProxyCreate(base RID.Any) RID.Any { //gd:RenderingServer.texture_proxy_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.texture_proxy_create, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ base RID.Any }{base})
+	r_args := struct{ base RID.Any }{base}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_proxy_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -87,45 +90,50 @@ func (self class) TextureProxyCreate(base RID.Any) RID.Any { //gd:RenderingServe
 // Deprecated: ProxyTexture was removed in Godot 4.
 func (self class) TextureProxyUpdate(texture RID.Any, proxy_to RID.Any) { //gd:RenderingServer.texture_proxy_update
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.texture_proxy_update, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		texture  RID.Any
 		proxy_to RID.Any
-	}{texture, proxy_to})
+	}{texture, proxy_to}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_proxy_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: This method has not done anything since Godot 3.
 func (self class) ReflectionProbeSetResolution(probe RID.Any, resolution int64) { //gd:RenderingServer.reflection_probe_set_resolution
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reflection_probe_set_resolution, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		probe      RID.Any
 		resolution int64
-	}{probe, resolution})
+	}{probe, resolution}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.reflection_probe_set_resolution), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: This option no longer does anything.
 func (self class) EnvironmentSetSsrRoughnessQuality(quality EnvironmentSSRRoughnessQuality) { //gd:RenderingServer.environment_set_ssr_roughness_quality
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.environment_set_ssr_roughness_quality, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		quality EnvironmentSSRRoughnessQuality
-	}{quality})
+	}{quality}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.environment_set_ssr_roughness_quality), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [SetBootImageWithStretch] instead.
 func (self class) SetBootImage(image [1]gdclass.Image, color Color.RGBA, scale bool, use_filter bool) { //gd:RenderingServer.set_boot_image
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_boot_image, 0|(gdextension.SizeObject<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		image      gdextension.Object
 		color      Color.RGBA
 		scale      bool
 		use_filter bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), color, scale, use_filter})
+	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), color, scale, use_filter}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_boot_image), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 
 // Deprecated: This method has not been used since Godot 3.0.
 func (self class) HasFeature(feature Features) bool { //gd:RenderingServer.has_feature
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_feature, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ feature Features }{feature})
+	r_args := struct{ feature Features }{feature}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_feature), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

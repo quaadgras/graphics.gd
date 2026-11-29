@@ -7,7 +7,9 @@ package SpriteFrames
 import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/String"
 
@@ -42,10 +44,11 @@ func (self Instance) GetAnimationLoop(anim string) bool { //gd:SpriteFrames.get_
 //
 // [SetAnimationLoopMode]: https://pkg.go.dev/graphics.gd/classdb/SpriteFrames#Instance.SetAnimationLoopMode
 func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFrames.set_animation_loop
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_animation_loop, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		anim gdextension.StringName
 		loop bool
-	}{pointers.Get(gd.InternalStringName(anim)), loop})
+	}{pointers.Get(gd.InternalStringName(anim)), loop}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_animation_loop), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
@@ -54,7 +57,8 @@ func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFra
 //
 // [GetAnimationLoopMode]: https://pkg.go.dev/graphics.gd/classdb/SpriteFrames#Instance.GetAnimationLoopMode
 func (self class) GetAnimationLoop(anim String.Name) bool { //gd:SpriteFrames.get_animation_loop
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_animation_loop, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ anim gdextension.StringName }{pointers.Get(gd.InternalStringName(anim))})
+	r_args := struct{ anim gdextension.StringName }{pointers.Get(gd.InternalStringName(anim))}
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_animation_loop), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret

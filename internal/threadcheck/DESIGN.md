@@ -119,7 +119,7 @@ branch on or compute with a concrete value from the engine.
 ## Cross-Thread Dispatch
 
 **Status: implemented** — `ring.Threads` in `internal/ring/mpsc.go`, routed
-from `noescape.Call` (and `jumponly.Call`, which defers to it off-main), with
+from `gdunsafe.Object.CallShaped` (and `jumponly.Call`, which defers to it off-main), with
 variadic variant calls dispatched as whole-call thunks via `ring.Threads.Run`
 and off-thread destructors queued FIFO behind their uses via
 `ring.Threads.Defer`. The main thread drains the ring every frame
@@ -149,7 +149,7 @@ Lifecycle notes:
 - **GC frees queue behind uses.** Ring entries hold raw engine pointers
   (copied bytes, not Go references), so a dropped wrapper's engine value
   must not be freed before its buffered calls run. Destructor paths reached
-  from goroutines (`noescape.Free`, the off-thread `gdreference.OwnObject`
+  from goroutines (`freeValue`, the off-thread `gdreference.OwnObject`
   cleanup) enqueue the free via `ring.Threads.Defer`: the wrapper was
   necessarily alive when its calls were buffered, so FIFO order runs the
   free after every use. (A `Callable.Defer` free would instead run at the
@@ -185,7 +185,7 @@ values on their own timeline, so for them every proxy-wrapped engine value
 Callable, Signal) is **anchored** instead: constructed pinned (invisible to
 Cycle) with a `runtime.AddCleanup` anchor carried inside the proxy value,
 so the Go garbage collector governs its lifetime. The cleanup releases the
-engine value through `noescape.Free`'s cross-thread path — a `Defer` in the
+engine value through `freeValue`'s cross-thread path — a `Defer` in the
 dispatch ring, FIFO behind any still-buffered uses of the value.
 
 All wrap sites go through the `gd.Wrap*` helpers (`internal/anchors.go`),
@@ -238,7 +238,7 @@ thread as engine-owned and unsafe direct calls would resume.
 
 Methods of engine singletons that the engine itself guards against
 concurrent access never need the ring: their generated bindings call
-`noescape.CallThreadSafe` (or `CallThreadSafeIf` for the settings-gated
+`gdunsafe.Object.CallShapedAnywhere` (or `CallThreadSafeIf` for the settings-gated
 physics servers), which crosses into the engine directly from any thread.
 The set is `gdfunc.ThreadSafeSingletons`, following Godot's "Thread-safe
 APIs" documentation: RenderingServer (all off-render-thread calls go through

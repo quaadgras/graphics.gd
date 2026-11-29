@@ -8,7 +8,6 @@ import (
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	StringType "graphics.gd/variant/String"
 )
@@ -120,7 +119,7 @@ func (p PackedByteArray) Cap() int { return int(p.Size()) }
 
 func (p PackedByteArray) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedByteArray, &ptr)
+		freeValue(gdextension.TypePackedByteArray, &ptr)
 	}
 }
 
@@ -136,7 +135,7 @@ func (p PackedInt32Array) SetIndex(idx Int, value int32) {
 
 func (p PackedInt32Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedInt32Array, &ptr)
+		freeValue(gdextension.TypePackedInt32Array, &ptr)
 	}
 }
 
@@ -158,7 +157,7 @@ func (p PackedInt64Array) SetIndex(idx Int, value int64) {
 
 func (p PackedInt64Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedInt64Array, &ptr)
+		freeValue(gdextension.TypePackedInt64Array, &ptr)
 	}
 }
 
@@ -178,7 +177,7 @@ func (p PackedFloat32Array) SetIndex(idx Int, value float32) {
 
 func (p PackedFloat32Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedFloat32Array, &ptr)
+		freeValue(gdextension.TypePackedFloat32Array, &ptr)
 	}
 }
 
@@ -198,7 +197,7 @@ func (p PackedFloat64Array) SetIndex(idx Int, value float64) {
 
 func (p PackedFloat64Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedFloat64Array, &ptr)
+		freeValue(gdextension.TypePackedFloat64Array, &ptr)
 	}
 }
 
@@ -242,7 +241,7 @@ func (p PackedStringArray) AsSlice() []String {
 
 func (p PackedStringArray) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedStringArray, &ptr)
+		freeValue(gdextension.TypePackedStringArray, &ptr)
 	}
 }
 
@@ -259,7 +258,7 @@ func (p PackedVector2Array) SetIndex(idx Int, value Vector2) {
 
 func (p PackedVector2Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedVector2Array, &ptr)
+		freeValue(gdextension.TypePackedVector2Array, &ptr)
 	}
 }
 
@@ -279,7 +278,7 @@ func (p PackedVector3Array) SetIndex(idx Int, value Vector3) {
 
 func (p PackedVector3Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedVector3Array, &ptr)
+		freeValue(gdextension.TypePackedVector3Array, &ptr)
 	}
 }
 
@@ -299,7 +298,7 @@ func (p PackedVector4Array) SetIndex(idx Int, value Vector4) {
 
 func (p PackedVector4Array) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedVector4Array, &ptr)
+		freeValue(gdextension.TypePackedVector4Array, &ptr)
 	}
 }
 
@@ -319,7 +318,7 @@ func (p PackedColorArray) SetIndex(idx Int, value Color) {
 
 func (p PackedColorArray) Free() {
 	if ptr, ok := pointers.End(p); ok {
-		noescape.Free(gdextension.TypePackedColorArray, &ptr)
+		freeValue(gdextension.TypePackedColorArray, &ptr)
 	}
 }
 
@@ -327,7 +326,7 @@ func (p PackedColorArray) Len() int { return int(p.Size()) }
 func (p PackedColorArray) Cap() int { return int(p.Size()) }
 
 func NewPackedByteArray() PackedByteArray {
-	return pointers.New[PackedByteArray](noescape.Make[gdextension.PackedArray[byte]](builtin.creation.PackedByteArray[0], 0, nil))
+	return pointers.New[PackedByteArray](makeValue[gdextension.PackedArray[byte]](builtin.creation.PackedByteArray[0], 0, nil))
 }
 
 // PackedByteSlice returns a [PackedByteArray] from a byte slice.
@@ -409,7 +408,7 @@ func (p PackedVector4Array) CopyFromSlice(data []Vector4) {
 }
 
 func NewPackedColorArray() PackedColorArray {
-	return pointers.New[PackedColorArray](noescape.Make[gdextension.PackedArray[Color]](builtin.creation.PackedColorArray[0], 0, nil))
+	return pointers.New[PackedColorArray](makeValue[gdextension.PackedArray[Color]](builtin.creation.PackedColorArray[0], 0, nil))
 }
 
 func NewPackedColorSlice(data []Color) PackedColorArray {
@@ -420,7 +419,7 @@ func NewPackedColorSlice(data []Color) PackedColorArray {
 }
 
 func NewPackedFloat32Array() PackedFloat32Array {
-	return pointers.New[PackedFloat32Array](noescape.Make[gdextension.PackedArray[float32]](builtin.creation.PackedFloat32Array[0], 0, nil))
+	return pointers.New[PackedFloat32Array](makeValue[gdextension.PackedArray[float32]](builtin.creation.PackedFloat32Array[0], 0, nil))
 }
 
 func NewPackedFloat32Slice(data []float32) PackedFloat32Array {
@@ -431,7 +430,7 @@ func NewPackedFloat32Slice(data []float32) PackedFloat32Array {
 }
 
 func NewPackedInt32Array() PackedInt32Array {
-	return pointers.New[PackedInt32Array](noescape.Make[gdextension.PackedArray[int32]](builtin.creation.PackedInt32Array[0], 0, nil))
+	return pointers.New[PackedInt32Array](makeValue[gdextension.PackedArray[int32]](builtin.creation.PackedInt32Array[0], 0, nil))
 }
 
 func NewPackedInt32Slice(data []int32) PackedInt32Array {
@@ -442,7 +441,7 @@ func NewPackedInt32Slice(data []int32) PackedInt32Array {
 }
 
 func NewPackedStringArray() PackedStringArray {
-	return pointers.New[PackedStringArray](noescape.Make[gdextension.PackedArray[gdextension.String]](builtin.creation.PackedStringArray[0], 0, nil))
+	return pointers.New[PackedStringArray](makeValue[gdextension.PackedArray[gdextension.String]](builtin.creation.PackedStringArray[0], 0, nil))
 }
 
 func NewPackedStringSlice(data []string) PackedStringArray {
@@ -465,7 +464,7 @@ func NewPackedReadableStringSlice(data []StringType.Unicode) PackedStringArray {
 }
 
 func NewPackedVector2Array() PackedVector2Array {
-	return pointers.New[PackedVector2Array](noescape.Make[gdextension.PackedArray[Vector2]](builtin.creation.PackedVector2Array[0], 0, nil))
+	return pointers.New[PackedVector2Array](makeValue[gdextension.PackedArray[Vector2]](builtin.creation.PackedVector2Array[0], 0, nil))
 }
 
 func NewPackedVector2Slice(data []Vector2) PackedVector2Array {
@@ -476,7 +475,7 @@ func NewPackedVector2Slice(data []Vector2) PackedVector2Array {
 }
 
 func NewPackedVector3Array() PackedVector3Array {
-	return pointers.New[PackedVector3Array](noescape.Make[gdextension.PackedArray[Vector3]](builtin.creation.PackedVector3Array[0], 0, nil))
+	return pointers.New[PackedVector3Array](makeValue[gdextension.PackedArray[Vector3]](builtin.creation.PackedVector3Array[0], 0, nil))
 }
 
 func NewPackedVector3Slice(data []Vector3) PackedVector3Array {
@@ -487,7 +486,7 @@ func NewPackedVector3Slice(data []Vector3) PackedVector3Array {
 }
 
 func NewPackedVector4Array() PackedVector4Array {
-	return pointers.New[PackedVector4Array](noescape.Make[gdextension.PackedArray[Vector4]](builtin.creation.PackedVector4Array[0], 0, nil))
+	return pointers.New[PackedVector4Array](makeValue[gdextension.PackedArray[Vector4]](builtin.creation.PackedVector4Array[0], 0, nil))
 }
 
 func NewPackedVector4Slice(data []Vector4) PackedVector4Array {
@@ -498,7 +497,7 @@ func NewPackedVector4Slice(data []Vector4) PackedVector4Array {
 }
 
 func NewPackedInt64Array() PackedInt64Array {
-	return pointers.New[PackedInt64Array](noescape.Make[gdextension.PackedArray[int64]](builtin.creation.PackedInt64Array[0], 0, nil))
+	return pointers.New[PackedInt64Array](makeValue[gdextension.PackedArray[int64]](builtin.creation.PackedInt64Array[0], 0, nil))
 }
 
 func NewPackedInt64Slice(data []int64) PackedInt64Array {
@@ -509,7 +508,7 @@ func NewPackedInt64Slice(data []int64) PackedInt64Array {
 }
 
 func NewPackedFloat64Array() PackedFloat64Array {
-	return pointers.New[PackedFloat64Array](noescape.Make[gdextension.PackedArray[float64]](builtin.creation.PackedFloat64Array[0], 0, nil))
+	return pointers.New[PackedFloat64Array](makeValue[gdextension.PackedArray[float64]](builtin.creation.PackedFloat64Array[0], 0, nil))
 }
 
 func NewPackedFloat64Slice(data []float64) PackedFloat64Array {

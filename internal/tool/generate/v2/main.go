@@ -384,7 +384,7 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, `import "graphics.gd/internal/callframe"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdextension"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdreference"`)
-	fmt.Fprintln(file, `import "graphics.gd/internal/noescape"`)
+	fmt.Fprintln(file, `import "unsafe"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdcast"`)
 	fmt.Fprintln(file, `import gdunsafe "graphics.gd"`)
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {
@@ -414,7 +414,7 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, "var _ Callable.Function")
 	fmt.Fprintln(file, "var _ Dictionary.Any")
 	fmt.Fprintln(file, "var _ RID.Any")
-	fmt.Fprintln(file, "var _ noescape.Variant")
+	fmt.Fprintln(file, "var _ unsafe.Pointer")
 	fmt.Fprintln(file, "var _ gdunsafe.Object")
 	fmt.Fprintln(file, "var _ = gdcast.Object")
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {

@@ -8,7 +8,9 @@ import "runtime"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/variant"
@@ -1843,11 +1845,12 @@ func AccessibilityUpdateSetForegroundColor(id RID.AccessibilityElement, color Co
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetPopupCallbacks(menu_root String.Readable, open_callback Callable.Function, close_callback Callable.Function) { //gd:DisplayServer.global_menu_set_popup_callbacks
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_popup_callbacks, 0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		menu_root      gdextension.String
 		open_callback  gdextension.Callable
 		close_callback gdextension.Callable
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalCallable(open_callback)), pointers.Get(gd.InternalCallable(close_callback))})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalCallable(open_callback)), pointers.Get(gd.InternalCallable(close_callback))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_popup_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(open_callback)
 	runtime.KeepAlive(close_callback)
@@ -1859,12 +1862,13 @@ func (self class) GlobalMenuSetPopupCallbacks(menu_root String.Readable, open_ca
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddSubmenuItem(menu_root String.Readable, label String.Readable, submenu String.Readable, index int64) int64 { //gd:DisplayServer.global_menu_add_submenu_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_submenu_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		label     gdextension.String
 		submenu   gdextension.String
 		index     int64
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalString(submenu)), index})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalString(submenu)), index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_submenu_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(submenu)
@@ -1878,7 +1882,7 @@ func (self class) GlobalMenuAddSubmenuItem(menu_root String.Readable, label Stri
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		label        gdextension.String
 		callback     gdextension.Callable
@@ -1886,7 +1890,8 @@ func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Read
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1902,7 +1907,7 @@ func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Read
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_check_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		label        gdextension.String
 		callback     gdextension.Callable
@@ -1910,7 +1915,8 @@ func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1926,7 +1932,7 @@ func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_icon_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		icon         gdextension.Object
 		label        gdextension.String
@@ -1935,7 +1941,8 @@ func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdcla
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -1952,7 +1959,7 @@ func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdcla
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_icon_check_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		icon         gdextension.Object
 		label        gdextension.String
@@ -1961,7 +1968,8 @@ func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -1978,7 +1986,7 @@ func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_radio_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_radio_check_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		label        gdextension.String
 		callback     gdextension.Callable
@@ -1986,7 +1994,8 @@ func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label S
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_radio_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -2002,7 +2011,7 @@ func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label S
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_icon_radio_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_icon_radio_check_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		icon         gdextension.Object
 		label        gdextension.String
@@ -2011,7 +2020,8 @@ func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, ico
 		tag          gdextension.Variant
 		accelerator  Input.Key
 		index        int64
-	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_radio_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -2028,7 +2038,7 @@ func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, ico
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label String.Readable, max_states int64, default_state int64, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:DisplayServer.global_menu_add_multistate_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_multistate_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeCallable<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36), &struct {
+	r_args := struct {
 		menu_root     gdextension.String
 		label         gdextension.String
 		max_states    int64
@@ -2038,7 +2048,8 @@ func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label S
 		tag           gdextension.Variant
 		accelerator   Input.Key
 		index         int64
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_multistate_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeCallable<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -2054,10 +2065,11 @@ func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label S
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuAddSeparator(menu_root String.Readable, index int64) int64 { //gd:DisplayServer.global_menu_add_separator
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_add_separator, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		index     int64
-	}{pointers.Get(gd.InternalString(menu_root)), index})
+	}{pointers.Get(gd.InternalString(menu_root)), index}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_separator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2069,10 +2081,11 @@ func (self class) GlobalMenuAddSeparator(menu_root String.Readable, index int64)
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemIndexFromText(menu_root String.Readable, text String.Readable) int64 { //gd:DisplayServer.global_menu_get_item_index_from_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_index_from_text, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		text      gdextension.String
-	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(text))})
+	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(text))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_text), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(text)
 	var ret = r_ret
@@ -2085,10 +2098,11 @@ func (self class) GlobalMenuGetItemIndexFromText(menu_root String.Readable, text
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemIndexFromTag(menu_root String.Readable, tag variant.Any) int64 { //gd:DisplayServer.global_menu_get_item_index_from_tag
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_index_from_tag, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		tag       gdextension.Variant
-	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))})
+	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_tag), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tag)
 	var ret = r_ret
@@ -2101,10 +2115,11 @@ func (self class) GlobalMenuGetItemIndexFromTag(menu_root String.Readable, tag v
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuIsItemChecked(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_checked
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_is_item_checked, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checked), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2116,10 +2131,11 @@ func (self class) GlobalMenuIsItemChecked(menu_root String.Readable, idx int64) 
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuIsItemCheckable(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_checkable
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_is_item_checkable, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2131,10 +2147,11 @@ func (self class) GlobalMenuIsItemCheckable(menu_root String.Readable, idx int64
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuIsItemRadioCheckable(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_radio_checkable
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_is_item_radio_checkable, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_radio_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2146,10 +2163,11 @@ func (self class) GlobalMenuIsItemRadioCheckable(menu_root String.Readable, idx 
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemCallback(menu_root String.Readable, idx int64) Callable.Function { //gd:DisplayServer.global_menu_get_item_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_callback, gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.Callable](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2161,10 +2179,11 @@ func (self class) GlobalMenuGetItemCallback(menu_root String.Readable, idx int64
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemKeyCallback(menu_root String.Readable, idx int64) Callable.Function { //gd:DisplayServer.global_menu_get_item_key_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_key_callback, gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.Callable](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_key_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2176,10 +2195,11 @@ func (self class) GlobalMenuGetItemKeyCallback(menu_root String.Readable, idx in
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemTag(menu_root String.Readable, idx int64) variant.Any { //gd:DisplayServer.global_menu_get_item_tag
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_tag, gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.global_menu_get_item_tag), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -2191,10 +2211,11 @@ func (self class) GlobalMenuGetItemTag(menu_root String.Readable, idx int64) var
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemText(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_text, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2206,10 +2227,11 @@ func (self class) GlobalMenuGetItemText(menu_root String.Readable, idx int64) St
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemSubmenu(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_submenu
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_submenu, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2221,10 +2243,11 @@ func (self class) GlobalMenuGetItemSubmenu(menu_root String.Readable, idx int64)
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemAccelerator(menu_root String.Readable, idx int64) Input.Key { //gd:DisplayServer.global_menu_get_item_accelerator
 	once.Do(singleton)
-	var r_ret = noescape.Call[Input.Key](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_accelerator, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_accelerator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2236,10 +2259,11 @@ func (self class) GlobalMenuGetItemAccelerator(menu_root String.Readable, idx in
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuIsItemDisabled(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_disabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_is_item_disabled, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2251,10 +2275,11 @@ func (self class) GlobalMenuIsItemDisabled(menu_root String.Readable, idx int64)
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuIsItemHidden(menu_root String.Readable, idx int64) bool { //gd:DisplayServer.global_menu_is_item_hidden
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_is_item_hidden, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_hidden), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2266,10 +2291,11 @@ func (self class) GlobalMenuIsItemHidden(menu_root String.Readable, idx int64) b
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemTooltip(menu_root String.Readable, idx int64) String.Readable { //gd:DisplayServer.global_menu_get_item_tooltip
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_tooltip, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.String](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2281,10 +2307,11 @@ func (self class) GlobalMenuGetItemTooltip(menu_root String.Readable, idx int64)
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemState(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_state
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_state, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_state), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2296,10 +2323,11 @@ func (self class) GlobalMenuGetItemState(menu_root String.Readable, idx int64) i
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemMaxStates(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_max_states
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_max_states, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_max_states), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2311,10 +2339,11 @@ func (self class) GlobalMenuGetItemMaxStates(menu_root String.Readable, idx int6
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemIcon(menu_root String.Readable, idx int64) [1]gdclass.Texture2D { //gd:DisplayServer.global_menu_get_item_icon
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_icon, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.global_menu_get_item_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -2326,10 +2355,11 @@ func (self class) GlobalMenuGetItemIcon(menu_root String.Readable, idx int64) [1
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemIndentationLevel(menu_root String.Readable, idx int64) int64 { //gd:DisplayServer.global_menu_get_item_indentation_level
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_indentation_level, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_indentation_level), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2341,11 +2371,12 @@ func (self class) GlobalMenuGetItemIndentationLevel(menu_root String.Readable, i
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemChecked(menu_root String.Readable, idx int64, checked bool) { //gd:DisplayServer.global_menu_set_item_checked
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_checked, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		checked   bool
-	}{pointers.Get(gd.InternalString(menu_root)), idx, checked})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, checked}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_checked), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2355,11 +2386,12 @@ func (self class) GlobalMenuSetItemChecked(menu_root String.Readable, idx int64,
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemCheckable(menu_root String.Readable, idx int64, checkable bool) { //gd:DisplayServer.global_menu_set_item_checkable
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_checkable, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		checkable bool
-	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_checkable), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2369,11 +2401,12 @@ func (self class) GlobalMenuSetItemCheckable(menu_root String.Readable, idx int6
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemRadioCheckable(menu_root String.Readable, idx int64, checkable bool) { //gd:DisplayServer.global_menu_set_item_radio_checkable
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_radio_checkable, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		checkable bool
-	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_radio_checkable), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2383,11 +2416,12 @@ func (self class) GlobalMenuSetItemRadioCheckable(menu_root String.Readable, idx
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemCallback(menu_root String.Readable, idx int64, callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_callback, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		callback  gdextension.Callable
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(callback)
 }
@@ -2398,11 +2432,12 @@ func (self class) GlobalMenuSetItemCallback(menu_root String.Readable, idx int64
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemHoverCallbacks(menu_root String.Readable, idx int64, callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_hover_callbacks
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_hover_callbacks, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		callback  gdextension.Callable
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_hover_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(callback)
 }
@@ -2413,11 +2448,12 @@ func (self class) GlobalMenuSetItemHoverCallbacks(menu_root String.Readable, idx
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemKeyCallback(menu_root String.Readable, idx int64, key_callback Callable.Function) { //gd:DisplayServer.global_menu_set_item_key_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_key_callback, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		menu_root    gdextension.String
 		idx          int64
 		key_callback gdextension.Callable
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(key_callback))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(key_callback))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_key_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(key_callback)
 }
@@ -2428,11 +2464,12 @@ func (self class) GlobalMenuSetItemKeyCallback(menu_root String.Readable, idx in
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemTag(menu_root String.Readable, idx int64, tag variant.Any) { //gd:DisplayServer.global_menu_set_item_tag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_tag, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		tag       gdextension.Variant
-	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_tag), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tag)
 }
@@ -2443,11 +2480,12 @@ func (self class) GlobalMenuSetItemTag(menu_root String.Readable, idx int64, tag
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemText(menu_root String.Readable, idx int64, text String.Readable) { //gd:DisplayServer.global_menu_set_item_text
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_text, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		text      gdextension.String
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(text))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(text))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(text)
 }
@@ -2458,11 +2496,12 @@ func (self class) GlobalMenuSetItemText(menu_root String.Readable, idx int64, te
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemSubmenu(menu_root String.Readable, idx int64, submenu String.Readable) { //gd:DisplayServer.global_menu_set_item_submenu
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_submenu, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		submenu   gdextension.String
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(submenu))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(submenu))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_submenu), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(submenu)
 }
@@ -2473,11 +2512,12 @@ func (self class) GlobalMenuSetItemSubmenu(menu_root String.Readable, idx int64,
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemAccelerator(menu_root String.Readable, idx int64, keycode Input.Key) { //gd:DisplayServer.global_menu_set_item_accelerator
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_accelerator, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		keycode   Input.Key
-	}{pointers.Get(gd.InternalString(menu_root)), idx, keycode})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, keycode}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_accelerator), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2487,11 +2527,12 @@ func (self class) GlobalMenuSetItemAccelerator(menu_root String.Readable, idx in
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemDisabled(menu_root String.Readable, idx int64, disabled bool) { //gd:DisplayServer.global_menu_set_item_disabled
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_disabled, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		disabled  bool
-	}{pointers.Get(gd.InternalString(menu_root)), idx, disabled})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, disabled}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_disabled), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2501,11 +2542,12 @@ func (self class) GlobalMenuSetItemDisabled(menu_root String.Readable, idx int64
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemHidden(menu_root String.Readable, idx int64, hidden bool) { //gd:DisplayServer.global_menu_set_item_hidden
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_hidden, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		hidden    bool
-	}{pointers.Get(gd.InternalString(menu_root)), idx, hidden})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, hidden}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_hidden), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2515,11 +2557,12 @@ func (self class) GlobalMenuSetItemHidden(menu_root String.Readable, idx int64, 
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemTooltip(menu_root String.Readable, idx int64, tooltip String.Readable) { //gd:DisplayServer.global_menu_set_item_tooltip
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_tooltip, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		tooltip   gdextension.String
-	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(tooltip))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(tooltip))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_tooltip), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tooltip)
 }
@@ -2530,11 +2573,12 @@ func (self class) GlobalMenuSetItemTooltip(menu_root String.Readable, idx int64,
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemState(menu_root String.Readable, idx int64, state int64) { //gd:DisplayServer.global_menu_set_item_state
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_state, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		state     int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx, state})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, state}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_state), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2544,11 +2588,12 @@ func (self class) GlobalMenuSetItemState(menu_root String.Readable, idx int64, s
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemMaxStates(menu_root String.Readable, idx int64, max_states int64) { //gd:DisplayServer.global_menu_set_item_max_states
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_max_states, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		menu_root  gdextension.String
 		idx        int64
 		max_states int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx, max_states})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, max_states}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_max_states), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2558,11 +2603,12 @@ func (self class) GlobalMenuSetItemMaxStates(menu_root String.Readable, idx int6
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemIcon(menu_root String.Readable, idx int64, icon [1]gdclass.Texture2D) { //gd:DisplayServer.global_menu_set_item_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_icon, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		icon      gdextension.Object
-	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_icon), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 }
@@ -2573,11 +2619,12 @@ func (self class) GlobalMenuSetItemIcon(menu_root String.Readable, idx int64, ic
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, idx int64, level int64) { //gd:DisplayServer.global_menu_set_item_indentation_level
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_set_item_indentation_level, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
 		level     int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx, level})
+	}{pointers.Get(gd.InternalString(menu_root)), idx, level}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_indentation_level), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2587,7 +2634,8 @@ func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, i
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetItemCount(menu_root String.Readable) int64 { //gd:DisplayServer.global_menu_get_item_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_item_count, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))})
+	r_args := struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2599,10 +2647,11 @@ func (self class) GlobalMenuGetItemCount(menu_root String.Readable) int64 { //gd
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { //gd:DisplayServer.global_menu_remove_item
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_remove_item, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		menu_root gdextension.String
 		idx       int64
-	}{pointers.Get(gd.InternalString(menu_root)), idx})
+	}{pointers.Get(gd.InternalString(menu_root)), idx}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_remove_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2612,7 +2661,8 @@ func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { /
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServer.global_menu_clear
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_clear, 0|(gdextension.SizeString<<4), &struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))})
+	r_args := struct{ menu_root gdextension.String }{pointers.Get(gd.InternalString(menu_root))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_clear), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2622,7 +2672,8 @@ func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServe
 // [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 func (self class) GlobalMenuGetSystemMenuRoots() Dictionary.Any { //gd:DisplayServer.global_menu_get_system_menu_roots
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.global_menu_get_system_menu_roots, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.global_menu_get_system_menu_roots), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args)))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -2632,10 +2683,11 @@ func (self class) GlobalMenuGetSystemMenuRoots() Dictionary.Any { //gd:DisplaySe
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityCreateElement(window_id int64, role AccessibilityRole) RID.Any { //gd:DisplayServer.accessibility_create_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_create_element, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		window_id int64
 		role      AccessibilityRole
-	}{window_id, role})
+	}{window_id, role}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_element), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2645,11 +2697,12 @@ func (self class) AccessibilityCreateElement(window_id int64, role Accessibility
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityCreateSubElement(parent_rid RID.Any, role AccessibilityRole, insert_pos int64) RID.Any { //gd:DisplayServer.accessibility_create_sub_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_create_sub_element, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		parent_rid RID.Any
 		role       AccessibilityRole
 		insert_pos int64
-	}{parent_rid, role, insert_pos})
+	}{parent_rid, role, insert_pos}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_sub_element), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2659,13 +2712,14 @@ func (self class) AccessibilityCreateSubElement(parent_rid RID.Any, role Accessi
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityCreateSubTextEditElements(parent_rid RID.Any, shaped_text RID.Any, min_height float64, insert_pos int64, is_last_line bool) RID.Any { //gd:DisplayServer.accessibility_create_sub_text_edit_elements
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_create_sub_text_edit_elements, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		parent_rid   RID.Any
 		shaped_text  RID.Any
 		min_height   float64
 		insert_pos   int64
 		is_last_line bool
-	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line})
+	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_sub_text_edit_elements), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2675,7 +2729,8 @@ func (self class) AccessibilityCreateSubTextEditElements(parent_rid RID.Any, sha
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityHasElement(id RID.Any) bool { //gd:DisplayServer.accessibility_has_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_has_element, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.accessibility_has_element), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2685,7 +2740,8 @@ func (self class) AccessibilityHasElement(id RID.Any) bool { //gd:DisplayServer.
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityFreeElement(id RID.Any) { //gd:DisplayServer.accessibility_free_element
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_free_element, 0|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_free_element), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2693,10 +2749,11 @@ func (self class) AccessibilityFreeElement(id RID.Any) { //gd:DisplayServer.acce
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityElementSetMeta(id RID.Any, meta variant.Any) { //gd:DisplayServer.accessibility_element_set_meta
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_element_set_meta, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		meta gdextension.Variant
-	}{id, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))})
+	}{id, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_element_set_meta), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meta)
 }
 
@@ -2705,7 +2762,8 @@ func (self class) AccessibilityElementSetMeta(id RID.Any, meta variant.Any) { //
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityElementGetMeta(id RID.Any) variant.Any { //gd:DisplayServer.accessibility_element_get_meta
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_element_get_meta, gdextension.SizeVariant|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	var r_ret = gdcast.To[gdextension.Variant](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.accessibility_element_get_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -2715,11 +2773,12 @@ func (self class) AccessibilityElementGetMeta(id RID.Any) variant.Any { //gd:Dis
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilitySetWindowRect(window_id int64, rect_out Rect2.PositionSize, rect_in Rect2.PositionSize) { //gd:DisplayServer.accessibility_set_window_rect
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_set_window_rect, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12), &struct {
+	r_args := struct {
 		window_id int64
 		rect_out  Rect2.PositionSize
 		rect_in   Rect2.PositionSize
-	}{window_id, rect_out, rect_in})
+	}{window_id, rect_out, rect_in}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_set_window_rect), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2727,10 +2786,11 @@ func (self class) AccessibilitySetWindowRect(window_id int64, rect_out Rect2.Pos
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilitySetWindowFocused(window_id int64, focused bool) { //gd:DisplayServer.accessibility_set_window_focused
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_set_window_focused, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		window_id int64
 		focused   bool
-	}{window_id, focused})
+	}{window_id, focused}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_set_window_focused), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2738,7 +2798,8 @@ func (self class) AccessibilitySetWindowFocused(window_id int64, focused bool) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetFocus(id RID.Any) { //gd:DisplayServer.accessibility_update_set_focus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_focus, 0|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_focus), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2746,7 +2807,8 @@ func (self class) AccessibilityUpdateSetFocus(id RID.Any) { //gd:DisplayServer.a
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityGetWindowRoot(window_id int64) RID.Any { //gd:DisplayServer.accessibility_get_window_root
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_get_window_root, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_get_window_root), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2756,10 +2818,11 @@ func (self class) AccessibilityGetWindowRoot(window_id int64) RID.Any { //gd:Dis
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetRole(id RID.Any, role AccessibilityRole) { //gd:DisplayServer.accessibility_update_set_role
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_role, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		role AccessibilityRole
-	}{id, role})
+	}{id, role}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_role), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2767,10 +2830,11 @@ func (self class) AccessibilityUpdateSetRole(id RID.Any, role AccessibilityRole)
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetName(id RID.Any, name String.Readable) { //gd:DisplayServer.accessibility_update_set_name
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_name, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+	}{id, pointers.Get(gd.InternalString(name))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 
@@ -2779,10 +2843,11 @@ func (self class) AccessibilityUpdateSetName(id RID.Any, name String.Readable) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetExtraInfo(id RID.Any, name String.Readable) { //gd:DisplayServer.accessibility_update_set_extra_info
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_extra_info, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+	}{id, pointers.Get(gd.InternalString(name))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_extra_info), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 
@@ -2791,10 +2856,11 @@ func (self class) AccessibilityUpdateSetExtraInfo(id RID.Any, name String.Readab
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetDescription(id RID.Any, description String.Readable) { //gd:DisplayServer.accessibility_update_set_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
 		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -2803,10 +2869,11 @@ func (self class) AccessibilityUpdateSetDescription(id RID.Any, description Stri
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetValue(id RID.Any, value String.Readable) { //gd:DisplayServer.accessibility_update_set_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		value gdextension.String
-	}{id, pointers.Get(gd.InternalString(value))})
+	}{id, pointers.Get(gd.InternalString(value))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
 }
 
@@ -2815,10 +2882,11 @@ func (self class) AccessibilityUpdateSetValue(id RID.Any, value String.Readable)
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTooltip(id RID.Any, tooltip String.Readable) { //gd:DisplayServer.accessibility_update_set_tooltip
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_tooltip, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id      RID.Any
 		tooltip gdextension.String
-	}{id, pointers.Get(gd.InternalString(tooltip))})
+	}{id, pointers.Get(gd.InternalString(tooltip))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_tooltip), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 
@@ -2827,10 +2895,11 @@ func (self class) AccessibilityUpdateSetTooltip(id RID.Any, tooltip String.Reada
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetBounds(id RID.Any, rect Rect2.PositionSize) { //gd:DisplayServer.accessibility_update_set_bounds
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_bounds, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		rect Rect2.PositionSize
-	}{id, rect})
+	}{id, rect}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_bounds), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2838,10 +2907,11 @@ func (self class) AccessibilityUpdateSetBounds(id RID.Any, rect Rect2.PositionSi
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTransform(id RID.Any, transform Transform2D.OriginXY) { //gd:DisplayServer.accessibility_update_set_transform
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		id        RID.Any
 		transform Transform2D.OriginXY
-	}{id, transform})
+	}{id, transform}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2849,10 +2919,11 @@ func (self class) AccessibilityUpdateSetTransform(id RID.Any, transform Transfor
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddChild(id RID.Any, child_id RID.Any) { //gd:DisplayServer.accessibility_update_add_child
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_child, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		child_id RID.Any
-	}{id, child_id})
+	}{id, child_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_child), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2860,10 +2931,11 @@ func (self class) AccessibilityUpdateAddChild(id RID.Any, child_id RID.Any) { //
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedControls(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_controls
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_controls, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_controls), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2871,10 +2943,11 @@ func (self class) AccessibilityUpdateAddRelatedControls(id RID.Any, related_id R
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedDetails(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_details
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_details, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_details), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2882,10 +2955,11 @@ func (self class) AccessibilityUpdateAddRelatedDetails(id RID.Any, related_id RI
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedDescribedBy(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_described_by
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_described_by, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_described_by), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2893,10 +2967,11 @@ func (self class) AccessibilityUpdateAddRelatedDescribedBy(id RID.Any, related_i
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedFlowTo(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_flow_to
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_flow_to, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_flow_to), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2904,10 +2979,11 @@ func (self class) AccessibilityUpdateAddRelatedFlowTo(id RID.Any, related_id RID
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedLabeledBy(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_labeled_by
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_labeled_by, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_labeled_by), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2915,10 +2991,11 @@ func (self class) AccessibilityUpdateAddRelatedLabeledBy(id RID.Any, related_id 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddRelatedRadioGroup(id RID.Any, related_id RID.Any) { //gd:DisplayServer.accessibility_update_add_related_radio_group
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_related_radio_group, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_radio_group), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2926,10 +3003,11 @@ func (self class) AccessibilityUpdateAddRelatedRadioGroup(id RID.Any, related_id
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetActiveDescendant(id RID.Any, other_id RID.Any) { //gd:DisplayServer.accessibility_update_set_active_descendant
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_active_descendant, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_active_descendant), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2937,10 +3015,11 @@ func (self class) AccessibilityUpdateSetActiveDescendant(id RID.Any, other_id RI
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetNextOnLine(id RID.Any, other_id RID.Any) { //gd:DisplayServer.accessibility_update_set_next_on_line
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_next_on_line, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_next_on_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2948,10 +3027,11 @@ func (self class) AccessibilityUpdateSetNextOnLine(id RID.Any, other_id RID.Any)
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetPreviousOnLine(id RID.Any, other_id RID.Any) { //gd:DisplayServer.accessibility_update_set_previous_on_line
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_previous_on_line, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_previous_on_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2959,10 +3039,11 @@ func (self class) AccessibilityUpdateSetPreviousOnLine(id RID.Any, other_id RID.
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetMemberOf(id RID.Any, group_id RID.Any) { //gd:DisplayServer.accessibility_update_set_member_of
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_member_of, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		group_id RID.Any
-	}{id, group_id})
+	}{id, group_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_member_of), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2970,10 +3051,11 @@ func (self class) AccessibilityUpdateSetMemberOf(id RID.Any, group_id RID.Any) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetInPageLinkTarget(id RID.Any, other_id RID.Any) { //gd:DisplayServer.accessibility_update_set_in_page_link_target
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_in_page_link_target, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_in_page_link_target), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2981,10 +3063,11 @@ func (self class) AccessibilityUpdateSetInPageLinkTarget(id RID.Any, other_id RI
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetErrorMessage(id RID.Any, other_id RID.Any) { //gd:DisplayServer.accessibility_update_set_error_message
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_error_message, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_error_message), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2992,10 +3075,11 @@ func (self class) AccessibilityUpdateSetErrorMessage(id RID.Any, other_id RID.An
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetLive(id RID.Any, live AccessibilityLiveMode) { //gd:DisplayServer.accessibility_update_set_live
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_live, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		live AccessibilityLiveMode
-	}{id, live})
+	}{id, live}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_live), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3003,11 +3087,12 @@ func (self class) AccessibilityUpdateSetLive(id RID.Any, live AccessibilityLiveM
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddAction(id RID.Any, action AccessibilityAction, callable Callable.Function) { //gd:DisplayServer.accessibility_update_add_action
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_action, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		id       RID.Any
 		action   AccessibilityAction
 		callable gdextension.Callable
-	}{id, action, pointers.Get(gd.InternalCallable(callable))})
+	}{id, action, pointers.Get(gd.InternalCallable(callable))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 
@@ -3016,11 +3101,12 @@ func (self class) AccessibilityUpdateAddAction(id RID.Any, action AccessibilityA
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateAddCustomAction(id RID.Any, action_id int64, action_description String.Readable) { //gd:DisplayServer.accessibility_update_add_custom_action
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_add_custom_action, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		id                 RID.Any
 		action_id          int64
 		action_description gdextension.String
-	}{id, action_id, pointers.Get(gd.InternalString(action_description))})
+	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_custom_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
 }
 
@@ -3029,10 +3115,11 @@ func (self class) AccessibilityUpdateAddCustomAction(id RID.Any, action_id int64
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableRowCount(id RID.Any, count int64) { //gd:DisplayServer.accessibility_update_set_table_row_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_row_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		count int64
-	}{id, count})
+	}{id, count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_row_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3040,10 +3127,11 @@ func (self class) AccessibilityUpdateSetTableRowCount(id RID.Any, count int64) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableColumnCount(id RID.Any, count int64) { //gd:DisplayServer.accessibility_update_set_table_column_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_column_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		count int64
-	}{id, count})
+	}{id, count}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_column_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3051,10 +3139,11 @@ func (self class) AccessibilityUpdateSetTableColumnCount(id RID.Any, count int64
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableRowIndex(id RID.Any, index int64) { //gd:DisplayServer.accessibility_update_set_table_row_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_row_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_row_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3062,10 +3151,11 @@ func (self class) AccessibilityUpdateSetTableRowIndex(id RID.Any, index int64) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableColumnIndex(id RID.Any, index int64) { //gd:DisplayServer.accessibility_update_set_table_column_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_column_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_column_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3073,11 +3163,12 @@ func (self class) AccessibilityUpdateSetTableColumnIndex(id RID.Any, index int64
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableCellPosition(id RID.Any, row_index int64, column_index int64) { //gd:DisplayServer.accessibility_update_set_table_cell_position
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_cell_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		id           RID.Any
 		row_index    int64
 		column_index int64
-	}{id, row_index, column_index})
+	}{id, row_index, column_index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_cell_position), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3085,11 +3176,12 @@ func (self class) AccessibilityUpdateSetTableCellPosition(id RID.Any, row_index 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTableCellSpan(id RID.Any, row_span int64, column_span int64) { //gd:DisplayServer.accessibility_update_set_table_cell_span
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_table_cell_span, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		id          RID.Any
 		row_span    int64
 		column_span int64
-	}{id, row_span, column_span})
+	}{id, row_span, column_span}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_cell_span), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3097,10 +3189,11 @@ func (self class) AccessibilityUpdateSetTableCellSpan(id RID.Any, row_span int64
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListItemCount(id RID.Any, size int64) { //gd:DisplayServer.accessibility_update_set_list_item_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_item_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		size int64
-	}{id, size})
+	}{id, size}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3108,10 +3201,11 @@ func (self class) AccessibilityUpdateSetListItemCount(id RID.Any, size int64) { 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListItemIndex(id RID.Any, index int64) { //gd:DisplayServer.accessibility_update_set_list_item_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_item_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3119,10 +3213,11 @@ func (self class) AccessibilityUpdateSetListItemIndex(id RID.Any, index int64) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListItemLevel(id RID.Any, level int64) { //gd:DisplayServer.accessibility_update_set_list_item_level
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_item_level, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		level int64
-	}{id, level})
+	}{id, level}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_level), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3130,10 +3225,11 @@ func (self class) AccessibilityUpdateSetListItemLevel(id RID.Any, level int64) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListItemSelected(id RID.Any, selected bool) { //gd:DisplayServer.accessibility_update_set_list_item_selected
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_item_selected, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		selected bool
-	}{id, selected})
+	}{id, selected}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_selected), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3141,10 +3237,11 @@ func (self class) AccessibilityUpdateSetListItemSelected(id RID.Any, selected bo
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListItemExpanded(id RID.Any, expanded bool) { //gd:DisplayServer.accessibility_update_set_list_item_expanded
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_item_expanded, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		expanded bool
-	}{id, expanded})
+	}{id, expanded}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_expanded), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3152,10 +3249,11 @@ func (self class) AccessibilityUpdateSetListItemExpanded(id RID.Any, expanded bo
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetPopupType(id RID.Any, popup AccessibilityPopupType) { //gd:DisplayServer.accessibility_update_set_popup_type
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_popup_type, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		popup AccessibilityPopupType
-	}{id, popup})
+	}{id, popup}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_popup_type), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3163,10 +3261,11 @@ func (self class) AccessibilityUpdateSetPopupType(id RID.Any, popup Accessibilit
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetChecked(id RID.Any, checekd bool) { //gd:DisplayServer.accessibility_update_set_checked
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_checked, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id      RID.Any
 		checekd bool
-	}{id, checekd})
+	}{id, checekd}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_checked), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3174,10 +3273,11 @@ func (self class) AccessibilityUpdateSetChecked(id RID.Any, checekd bool) { //gd
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetNumValue(id RID.Any, position float64) { //gd:DisplayServer.accessibility_update_set_num_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_num_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3185,11 +3285,12 @@ func (self class) AccessibilityUpdateSetNumValue(id RID.Any, position float64) {
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetNumRange(id RID.Any, min float64, max float64) { //gd:DisplayServer.accessibility_update_set_num_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_num_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3197,10 +3298,11 @@ func (self class) AccessibilityUpdateSetNumRange(id RID.Any, min float64, max fl
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetNumStep(id RID.Any, step float64) { //gd:DisplayServer.accessibility_update_set_num_step
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_num_step, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		step float64
-	}{id, step})
+	}{id, step}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_step), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3208,10 +3310,11 @@ func (self class) AccessibilityUpdateSetNumStep(id RID.Any, step float64) { //gd
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetNumJump(id RID.Any, jump float64) { //gd:DisplayServer.accessibility_update_set_num_jump
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_num_jump, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		jump float64
-	}{id, jump})
+	}{id, jump}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_jump), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3219,10 +3322,11 @@ func (self class) AccessibilityUpdateSetNumJump(id RID.Any, jump float64) { //gd
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetScrollX(id RID.Any, position float64) { //gd:DisplayServer.accessibility_update_set_scroll_x
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_scroll_x, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_x), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3230,11 +3334,12 @@ func (self class) AccessibilityUpdateSetScrollX(id RID.Any, position float64) { 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetScrollXRange(id RID.Any, min float64, max float64) { //gd:DisplayServer.accessibility_update_set_scroll_x_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_scroll_x_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_x_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3242,10 +3347,11 @@ func (self class) AccessibilityUpdateSetScrollXRange(id RID.Any, min float64, ma
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetScrollY(id RID.Any, position float64) { //gd:DisplayServer.accessibility_update_set_scroll_y
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_scroll_y, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_y), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3253,11 +3359,12 @@ func (self class) AccessibilityUpdateSetScrollY(id RID.Any, position float64) { 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetScrollYRange(id RID.Any, min float64, max float64) { //gd:DisplayServer.accessibility_update_set_scroll_y_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_scroll_y_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_y_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3265,12 +3372,13 @@ func (self class) AccessibilityUpdateSetScrollYRange(id RID.Any, min float64, ma
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTextDecorations(id RID.Any, underline bool, strikethrough bool, overline bool) { //gd:DisplayServer.accessibility_update_set_text_decorations
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_text_decorations, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		id            RID.Any
 		underline     bool
 		strikethrough bool
 		overline      bool
-	}{id, underline, strikethrough, overline})
+	}{id, underline, strikethrough, overline}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_decorations), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3278,10 +3386,11 @@ func (self class) AccessibilityUpdateSetTextDecorations(id RID.Any, underline bo
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTextAlign(id RID.Any, align GUI.HorizontalAlignment) { //gd:DisplayServer.accessibility_update_set_text_align
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_text_align, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		align GUI.HorizontalAlignment
-	}{id, align})
+	}{id, align}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_align), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3289,13 +3398,14 @@ func (self class) AccessibilityUpdateSetTextAlign(id RID.Any, align GUI.Horizont
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTextSelection(id RID.Any, text_start_id RID.Any, start_char int64, text_end_id RID.Any, end_char int64) { //gd:DisplayServer.accessibility_update_set_text_selection
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_text_selection, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		id            RID.Any
 		text_start_id RID.Any
 		start_char    int64
 		text_end_id   RID.Any
 		end_char      int64
-	}{id, text_start_id, start_char, text_end_id, end_char})
+	}{id, text_start_id, start_char, text_end_id, end_char}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_selection), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3303,11 +3413,12 @@ func (self class) AccessibilityUpdateSetTextSelection(id RID.Any, text_start_id 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetFlag(id RID.Any, flag AccessibilityFlags, value bool) { //gd:DisplayServer.accessibility_update_set_flag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_flag, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		id    RID.Any
 		flag  AccessibilityFlags
 		value bool
-	}{id, flag, value})
+	}{id, flag, value}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3315,10 +3426,11 @@ func (self class) AccessibilityUpdateSetFlag(id RID.Any, flag AccessibilityFlags
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetClassname(id RID.Any, classname String.Readable) { //gd:DisplayServer.accessibility_update_set_classname
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_classname, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id        RID.Any
 		classname gdextension.String
-	}{id, pointers.Get(gd.InternalString(classname))})
+	}{id, pointers.Get(gd.InternalString(classname))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_classname), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
 }
 
@@ -3327,10 +3439,11 @@ func (self class) AccessibilityUpdateSetClassname(id RID.Any, classname String.R
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetPlaceholder(id RID.Any, placeholder String.Readable) { //gd:DisplayServer.accessibility_update_set_placeholder
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_placeholder, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
 		placeholder gdextension.String
-	}{id, pointers.Get(gd.InternalString(placeholder))})
+	}{id, pointers.Get(gd.InternalString(placeholder))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_placeholder), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
 }
 
@@ -3339,10 +3452,11 @@ func (self class) AccessibilityUpdateSetPlaceholder(id RID.Any, placeholder Stri
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetLanguage(id RID.Any, language String.Readable) { //gd:DisplayServer.accessibility_update_set_language
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_language, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		language gdextension.String
-	}{id, pointers.Get(gd.InternalString(language))})
+	}{id, pointers.Get(gd.InternalString(language))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_language), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 }
 
@@ -3351,10 +3465,11 @@ func (self class) AccessibilityUpdateSetLanguage(id RID.Any, language String.Rea
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetTextOrientation(id RID.Any, vertical bool) { //gd:DisplayServer.accessibility_update_set_text_orientation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_text_orientation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		vertical bool
-	}{id, vertical})
+	}{id, vertical}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_orientation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3362,10 +3477,11 @@ func (self class) AccessibilityUpdateSetTextOrientation(id RID.Any, vertical boo
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetListOrientation(id RID.Any, vertical bool) { //gd:DisplayServer.accessibility_update_set_list_orientation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_list_orientation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		vertical bool
-	}{id, vertical})
+	}{id, vertical}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_orientation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3373,10 +3489,11 @@ func (self class) AccessibilityUpdateSetListOrientation(id RID.Any, vertical boo
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetShortcut(id RID.Any, shortcut String.Readable) { //gd:DisplayServer.accessibility_update_set_shortcut
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_shortcut, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		shortcut gdextension.String
-	}{id, pointers.Get(gd.InternalString(shortcut))})
+	}{id, pointers.Get(gd.InternalString(shortcut))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_shortcut), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
 }
 
@@ -3385,10 +3502,11 @@ func (self class) AccessibilityUpdateSetShortcut(id RID.Any, shortcut String.Rea
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetUrl(id RID.Any, url String.Readable) { //gd:DisplayServer.accessibility_update_set_url
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_url, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id  RID.Any
 		url gdextension.String
-	}{id, pointers.Get(gd.InternalString(url))})
+	}{id, pointers.Get(gd.InternalString(url))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_url), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
 }
 
@@ -3397,10 +3515,11 @@ func (self class) AccessibilityUpdateSetUrl(id RID.Any, url String.Readable) { /
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetRoleDescription(id RID.Any, description String.Readable) { //gd:DisplayServer.accessibility_update_set_role_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_role_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
 		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_role_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -3409,10 +3528,11 @@ func (self class) AccessibilityUpdateSetRoleDescription(id RID.Any, description 
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetStateDescription(id RID.Any, description String.Readable) { //gd:DisplayServer.accessibility_update_set_state_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_state_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
 		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_state_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -3421,10 +3541,11 @@ func (self class) AccessibilityUpdateSetStateDescription(id RID.Any, description
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetColorValue(id RID.Any, color Color.RGBA) { //gd:DisplayServer.accessibility_update_set_color_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_color_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_color_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3432,10 +3553,11 @@ func (self class) AccessibilityUpdateSetColorValue(id RID.Any, color Color.RGBA)
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetBackgroundColor(id RID.Any, color Color.RGBA) { //gd:DisplayServer.accessibility_update_set_background_color
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_background_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_background_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3443,8 +3565,9 @@ func (self class) AccessibilityUpdateSetBackgroundColor(id RID.Any, color Color.
 // [AccessibilityServer]: https://pkg.go.dev/graphics.gd/classdb/AccessibilityServer
 func (self class) AccessibilityUpdateSetForegroundColor(id RID.Any, color Color.RGBA) { //gd:DisplayServer.accessibility_update_set_foreground_color
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_update_set_foreground_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_foreground_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
 }

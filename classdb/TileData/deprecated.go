@@ -7,7 +7,9 @@ package TileData
 import "runtime"
 import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/OccluderPolygon2D"
@@ -56,10 +58,11 @@ func (self MoreArgs) GetOccluder(layer_id int, flip_h bool, flip_v bool, transpo
 //
 // [SetOccluderPolygon]: https://pkg.go.dev/graphics.gd/classdb/TileData#Instance.SetOccluderPolygon
 func (self class) SetOccluder(layer_id int64, occluder_polygon [1]gdclass.OccluderPolygon2D) { //gd:TileData.set_occluder
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occluder, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		layer_id         int64
 		occluder_polygon gdextension.Object
-	}{layer_id, gdextension.Object(gdreference.GetObject(gdclass.GetOccluderPolygon2D(occluder_polygon[0])[0]))})
+	}{layer_id, gdextension.Object(gdreference.GetObject(gdclass.GetOccluderPolygon2D(occluder_polygon[0])[0]))}
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_occluder), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(occluder_polygon[0].Anchor())
 }
@@ -68,12 +71,13 @@ func (self class) SetOccluder(layer_id int64, occluder_polygon [1]gdclass.Occlud
 //
 // [GetOccluderPolygon]: https://pkg.go.dev/graphics.gd/classdb/TileData#Instance.GetOccluderPolygon
 func (self class) GetOccluder(layer_id int64, flip_h bool, flip_v bool, transpose bool) [1]gdclass.OccluderPolygon2D { //gd:TileData.get_occluder
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_occluder, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		layer_id  int64
 		flip_h    bool
 		flip_v    bool
 		transpose bool
-	}{layer_id, flip_h, flip_v, transpose})
+	}{layer_id, flip_h, flip_v, transpose}
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_occluder), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OccluderPolygon2D{gdclass.NewOccluderPolygon2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

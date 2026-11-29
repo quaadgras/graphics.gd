@@ -3,19 +3,15 @@
 package jumponly
 
 import (
-	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
+	"unsafe"
+
+	gdunsafe "graphics.gd"
 )
 
 // PtrcallFn is unused on unsupported platforms.
 var PtrcallFn uintptr
 
-// Call falls back to noescape.Call on unsupported platforms.
-func Call[T any](object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
-	return noescape.Call[T](object, method, shape, args)
-}
-
-// CallStatic falls back to noescape.CallStatic on unsupported platforms.
-func CallStatic[T any](method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
-	return noescape.CallStatic[T](method, shape, args)
+// Call is gdunsafe.Object.CallShaped on unsupported platforms.
+func Call[T gdunsafe.Returnable](object gdunsafe.Object, method gdunsafe.Method, shape gdunsafe.Shape, args unsafe.Pointer) T {
+	return object.CallShaped[T](method, shape, args)
 }

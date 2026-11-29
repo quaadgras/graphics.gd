@@ -8,7 +8,6 @@ import (
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 
 	float "graphics.gd/variant/Float"
@@ -62,7 +61,7 @@ func (c Callable) Free() {
 	if !ok {
 		return
 	}
-	noescape.Free(gdextension.TypeCallable, &ptr)
+	freeValue(gdextension.TypeCallable, &ptr)
 }
 
 func (s Variant) Free() {
