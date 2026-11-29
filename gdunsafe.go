@@ -16,6 +16,7 @@ package gdunsafe
 import (
 	"reflect"
 	"structs"
+	"sync"
 	"sync/atomic"
 	"unsafe"
 
@@ -1444,6 +1445,20 @@ func NewCallable(impl ExtensionCallable, owner ObjectID) (result Callable) {
 // Extension returns the implementation of a callable made by
 // [NewCallable], nil for any other callable.
 func (c Callable) Extension() ExtensionCallable { return callables.Get(gd_callable_get_id(c.raw)) }
+
+// Call calls the callable with the arguments, and returns what it returns.
+// What is called can be Go code, a callable made with [NewCallable] say:
+// nothing the engine reads or writes during the call is where that code
+// could move it.
+func (c Callable) Call(args ...Variant) (result Variant, err Error) {
+	v := VariantFrom(c)
+	result, err = v.Call(callMethod(), args...)
+	v.Free()
+	return result, err
+}
+
+// callMethod is the name of a callable's method that calls it.
+var callMethod = sync.OnceValue(func() StringName { return UTF8.Intern("call") })
 
 // Extension classes.
 

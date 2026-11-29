@@ -233,14 +233,6 @@ func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args u
 	return result
 }
 
-// CallCallable calls the method on a [Callable] with one [Array] for its
-// arguments, which is the shape of Callable.callv, and returns the result.
-func (fn DynamicMethod) CallCallable(self Callable, args Array) (result Variant) {
-	array := args
-	gd_builtin_call(fn.raw, unsafe.Pointer(&self), ShapeVariant|ShapeCallable<<4|ShapeArray<<8, unsafe.Pointer(&array), unsafe.Pointer(&result))
-	return result
-}
-
 // Engine.
 
 //go:wasmimport gd gd_version_major

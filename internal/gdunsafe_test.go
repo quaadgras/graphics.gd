@@ -266,6 +266,21 @@ func TestUnsafe(t *testing.T) {
 		if !impl.freed {
 			t.Fatal("callable was not freed")
 		}
+
+		// A callable called directly, whose Go code moves the stack of the
+		// goroutine that called it before it answers.
+		growing := &unsafeCallable{grow: true}
+		direct := gdunsafe.NewCallable(growing, 0)
+		for range 3 {
+			result, err := direct.Call(gdunsafe.VariantFrom(int64(40)), gdunsafe.VariantFrom(int64(2)))
+			if err.Failed() || result.To[int64]() != 42 {
+				t.Fatalf("Callable.Call: %v, %d", err, result.To[int64]())
+			}
+		}
+		if _, err := direct.Call(gdunsafe.VariantFrom(int64(1))); !err.Failed() {
+			t.Fatal("Callable.Call with too few arguments did not fail")
+		}
+		gdunsafe.Free(direct)
 	})
 
 	t.Run("Classes", func(t *testing.T) {
@@ -308,9 +323,27 @@ func text0(name gdunsafe.StringName) gdunsafe.String {
 	return gdunsafe.VariantFrom(name).To[gdunsafe.String]()
 }
 
-type unsafeCallable struct{ freed bool }
+type unsafeCallable struct {
+	freed bool
+	grow  bool // grow the goroutine's stack (which moves it) before answering
+}
+
+// deep recurses through n frames of about a kilobyte each.
+//
+//go:noinline
+func deep(n int) int {
+	var frame [1024]byte
+	frame[n%len(frame)] = byte(n)
+	if n == 0 {
+		return int(frame[0])
+	}
+	return deep(n-1) + int(frame[n%len(frame)]) - int(byte(n))
+}
 
 func (c *unsafeCallable) Call(args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+	if c.grow {
+		deep(4096)
+	}
 	if err := args.ExpectedLen(2); err.Failed() {
 		return gdunsafe.Nil(), err
 	}

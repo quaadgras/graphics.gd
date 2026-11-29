@@ -46,7 +46,6 @@ var builtin struct {
 		get_method          gdextension.MethodForBuiltinType `hash:"1825232092"`
 		get_bound_arguments gdextension.MethodForBuiltinType `hash:"4144163970"`
 		get_argument_count  gdextension.MethodForBuiltinType `hash:"3173160232"`
-		callv               gdextension.MethodForBuiltinType `hash:"413578926"`
 		bindv               gdextension.MethodForBuiltinType `hash:"3564560322"`
 		call_deferred       gdextension.MethodForBuiltinType `hash:"3286317445"`
 	}
@@ -167,19 +166,15 @@ func (c Callable) GetArgumentCount() int64 {
 	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Callable.get_argument_count, gdextension.SizeInt|gdextension.SizeCallable<<4, nil)
 }
 func (c Callable) Call(args ...Variant) Variant {
-	var array = NewArray()
-	array.Resize(int64(len(args)))
+	var values = make([]gdunsafe.Variant, len(args))
 	for i, arg := range args {
-		array.SetIndex(int64(i), arg)
+		values[i] = gdunsafe.Variant(pointers.Get(arg))
 	}
-	defer array.Free()
 	if threadcheck.Main() {
 		ring.Main.Flush()
 	}
-	// Not callBuiltinMethod: the function being called can be Go code that
-	// moves this goroutine's stack, and the engine writes the result after
-	// it has returned (see gdunsafe.DynamicMethod.CallCallable).
-	return pointers.New[Variant]([3]uint64(gdcast.To[gdunsafe.DynamicMethod](builtin.Callable.callv).CallCallable(gdcast.Callable(pointers.Get(c)), gdcast.Array(pointers.Get(array)))))
+	result, _ := gdcast.Callable(pointers.Get(c)).Call(values...)
+	return pointers.New[Variant]([3]uint64(result))
 }
 func (c Callable) CallDeferred() Variant {
 	var ptr = gdextension.Callable(pointers.Get(c))

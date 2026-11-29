@@ -369,19 +369,6 @@ static void gdu_resident_script_call(void *v) {
 }
 void *gdu_resident_script_call_addr(void) { return (void *)&gdu_resident_script_call; }
 
-// gdu_callable_callv is Callable.callv with everything by value: the
-// callable and its arguments are on the C stack for the call and the result
-// comes back as the return value. What is called can be Go code that moves
-// the calling goroutine's stack, so nothing here may point into it.
-gd_variant gdu_callable_callv(uintptr_t fn, uint64_t c1, uint64_t c2, uintptr_t array) {
-    uint64_t self[2] = { c1, c2 };
-    const void *points[1] = { &array };
-    gd_variant result;
-    gd_memset(&result, 0, sizeof result);
-    ((GDExtensionPtrBuiltInMethod)fn)((GDExtensionTypePtr)&self[0], (const GDExtensionConstTypePtr *)&points[0], (GDExtensionTypePtr)&result, 1);
-    return result;
-}
-
 // gdu_ptrcall_fn_addr returns the engine's own function for calling a
 // method, which Go calls directly for the methods known to be trivial.
 uintptr_t gdu_ptrcall_fn_addr(void) { return (uintptr_t)gde_object_method_bind_ptrcall; }

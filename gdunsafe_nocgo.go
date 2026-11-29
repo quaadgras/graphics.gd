@@ -43,13 +43,6 @@ func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args u
 	return result
 }
 
-// CallCallable calls the method on a [Callable] with one [Array] for its
-// arguments.
-func (fn DynamicMethod) CallCallable(self Callable, args Array) (result Variant) {
-	noEngine()
-	return result
-}
-
 func gd_version_major() (_ uint32) {
 	noEngine()
 	return

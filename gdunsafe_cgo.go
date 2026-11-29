@@ -1151,17 +1151,6 @@ func setFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(w
 // virtualEntry returns what setVirtualEntry was last given.
 func virtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
 
-// CallCallable calls the method on a [Callable] with one [Array] for its
-// arguments, which is the shape of Callable.callv, and returns the result.
-// Nothing the engine reads or writes during the call is in the caller's
-// memory: what is called can be Go code that moves the caller's stack.
-func (fn DynamicMethod) CallCallable(self Callable, args Array) Variant {
-	threadcheck.EnterCall()
-	r := C.gdu_callable_callv(C.uintptr_t(fn.raw), C.uint64_t(self.raw[0]), C.uint64_t(self.raw[1]), C.uintptr_t(args.raw))
-	threadcheck.LeaveCall()
-	return *(*Variant)(unsafe.Pointer(&r))
-}
-
 // ShapedCall calls a method with the arguments at args, packed as shape
 // says, and returns its result, which the caller knows to be a T: use
 // struct{} for a method with no result.
