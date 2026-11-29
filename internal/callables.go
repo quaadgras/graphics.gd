@@ -95,11 +95,13 @@ func (callable *comparableCallable) Compare(other gdunsafe.CallableImplementatio
 	return 1
 }
 
-func (callable *comparableCallable) UnsafeString() gdunsafe.String {
+func (callable *comparableCallable) EngineString() gdunsafe.String {
 	// the engine takes the string over.
-	raw, _ := pointers.End(NewString(reflect.ValueOf(callable.fn).String()))
+	raw, _ := pointers.End(NewString(callable.String()))
 	return raw
 }
+
+func (callable *comparableCallable) String() string { return reflect.ValueOf(callable.fn).String() }
 
 func (callable *comparableCallable) ArgumentCount() int {
 	if rtype := reflect.TypeOf(callable.fn); rtype != nil && rtype.Kind() == reflect.Func {

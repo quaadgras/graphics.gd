@@ -215,7 +215,7 @@ func go_gd_on_instance_to_string(instance C.gd_instance_id) C.gd_string {
 	if byID(uintptr(instance)) {
 		return C.gd_string{opaque: C.uintptr_t(ids.InstanceString(uintptr(instance)).raw)}
 	}
-	return C.gd_string{opaque: C.uintptr_t(instances.Get(untagged(uintptr(instance))).UnsafeString().raw)}
+	return C.gd_string{opaque: C.uintptr_t(instances.Get(untagged(uintptr(instance))).EngineString().raw)}
 }
 
 //export go_gd_on_instance_reference
@@ -354,7 +354,7 @@ func go_gd_on_callable_less_than(a, b C.gd_callable_id) C.bool {
 //export go_gd_on_callable_to_string
 func go_gd_on_callable_to_string(id C.gd_callable_id) C.gd_string {
 	threadcheck.Mark()
-	return C.gd_string{opaque: C.uintptr_t(callables.Get(uintptr(id)).UnsafeString().raw)}
+	return C.gd_string{opaque: C.uintptr_t(callables.Get(uintptr(id)).EngineString().raw)}
 }
 
 //export go_gd_on_callable_argument_count

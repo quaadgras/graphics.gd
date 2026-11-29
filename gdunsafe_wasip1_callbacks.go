@@ -212,7 +212,7 @@ func wire_on_callable_less_than(a, b uint64) uint32 {
 
 //go:wasmexport gd_on_callable_to_string
 func wire_on_callable_to_string(id uint64) uint64 {
-	return uint64(callables.Get(word(id)).UnsafeString().raw)
+	return uint64(callables.Get(word(id)).EngineString().raw)
 }
 
 //go:wasmexport gd_on_callable_argument_count

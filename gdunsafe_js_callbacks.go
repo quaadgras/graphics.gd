@@ -215,7 +215,7 @@ func web_on_instance_to_string(instance uint32) uint32 {
 	if byID(instance) {
 		return ids.InstanceString(uintptr(instance)).raw
 	}
-	return instances.Get(untagged(instance)).UnsafeString().raw
+	return instances.Get(untagged(instance)).EngineString().raw
 }
 
 //go:wasmexport gd_on_instance_reference
@@ -352,7 +352,7 @@ func web_on_callable_less_than(a, b uint32) uint32 {
 //go:wasmexport gd_on_callable_to_string
 func web_on_callable_to_string(id uint32) uint32 {
 	defer leave(threadcheck.EnterFrame())
-	return callables.Get(id).UnsafeString().raw
+	return callables.Get(id).EngineString().raw
 }
 
 //go:wasmexport gd_on_callable_argument_count

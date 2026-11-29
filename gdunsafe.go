@@ -460,9 +460,11 @@ type InstanceImplementation interface {
 	ValidateProperty(*Property) bool
 	// Notification delivers a notification, in reverse order if reversed.
 	Notification(what int32, reversed bool)
-	// UnsafeString returns the instance as text, which the engine frees.
+	// EngineString returns the instance as text, which the engine frees.
 	// The zero String leaves it to the engine.
-	UnsafeString() String
+	EngineString() String
+	// String returns the instance as text, as a Go string.
+	String() string
 	// Reference is called when the reference count of a RefCounted instance
 	// goes up (increment) or down.
 	Reference(increment bool)
@@ -490,8 +492,10 @@ type CallableImplementation interface {
 	Hash() uint32
 	// Compare orders two callables: negative, zero or positive.
 	Compare(CallableImplementation) int
-	// UnsafeString returns the callable as text, which the engine frees.
-	UnsafeString() String
+	// EngineString returns the callable as text, which the engine frees.
+	EngineString() String
+	// String returns the callable as text, as a Go string.
+	String() string
 	// ArgumentCount returns how many arguments the callable takes, -1 if
 	// that is not known.
 	ArgumentCount() int

@@ -389,7 +389,7 @@ func (c *reloadsCallable) Compare(other gdunsafe.CallableImplementation) int {
 	return 1
 }
 
-func (c *reloadsCallable) UnsafeString() gdunsafe.String {
+func (c *reloadsCallable) EngineString() gdunsafe.String {
 	g := c.guest()
 	if g == nil {
 		return gdunsafe.UTF8.Decode("")
@@ -397,6 +397,12 @@ func (c *reloadsCallable) UnsafeString() gdunsafe.String {
 	stack := []uint64{c.id}
 	reloadsCall(g.on_callable_to_string, stack)
 	return gdcast.To[gdunsafe.String](uintptr(stack[0]))
+}
+
+func (c *reloadsCallable) String() string {
+	text := c.EngineString()
+	defer gdunsafe.Free(text)
+	return gdunsafe.UTF8.EncodeToString(text)
 }
 
 func (c *reloadsCallable) ArgumentCount() int {
