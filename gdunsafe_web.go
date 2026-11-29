@@ -24,11 +24,13 @@ import (
 
 func missing(name string) { panic("gdunsafe: " + name + " is not available on this platform yet") }
 
-// Attach is for the platforms where the engine is reached directly.
-func Attach(getProcAddress, library unsafe.Pointer) {}
-
-// Init is for the platforms where the engine is reached directly.
-func Init(getProcAddress, library, initialization unsafe.Pointer) bool { return false }
+// Init sets what the engine calls (there is one for the program). Here the
+// engine was set up before the program started, so there is nothing more
+// to do: the engine's pointers are not needed, and may be nil.
+func Init(impl Extension, getProcAddress, library, initialization unsafe.Pointer) bool {
+	setExtension(impl)
+	return true
+}
 
 func xString(s word) gdextension.String   { return gdextension.String{gdextension.Pointer(s)} }
 func xName(s word) gdextension.StringName { return gdextension.StringName{gdextension.Pointer(s)} }

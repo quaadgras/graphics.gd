@@ -71,8 +71,10 @@ func init() {
 }
 
 // Init is the GDExtension entry point: an extension's entry symbol passes
-// its three arguments on, and returns what Init reports.
-func Init(getProcAddress, library, initialization unsafe.Pointer) bool {
+// on its three arguments, with what the engine is to call (there is one
+// for the program), and returns what Init reports.
+func Init(impl Extension, getProcAddress, library, initialization unsafe.Pointer) bool {
+	setExtension(impl)
 	return C.gdu_extension_init(getProcAddress, library, initialization) != 0
 }
 

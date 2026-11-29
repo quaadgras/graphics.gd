@@ -419,6 +419,11 @@ func (c *reloadsCallable) ArgumentCount() int {
 // module's: a method it no longer has is not called.
 type reloadsExtension struct{ lifecycleCallbacks }
 
+// The host's extension is the guest's from the start: classdb registers
+// nothing here, so there is nothing of the host's own for the engine to
+// call, and nothing is called for the guest until a module is live.
+func init() { extension = reloadsExtension{} }
+
 // reloadsInstanceID returns the id an object's instance was given, 0 if it
 // has none.
 //

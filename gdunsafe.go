@@ -1646,7 +1646,7 @@ type task struct {
 }
 
 // Extension is implemented by the program, to be called by the engine: see
-// [SetExtension]. It is gd.h's callbacks, but for those of the values that
+// [Init]. It is gd.h's callbacks, but for those of the values that
 // are given to the engine one at a time ([NewCallable], [Object.SetInstance]
 // and the like).
 type Extension interface {
@@ -1724,14 +1724,13 @@ var (
 	ids       extensionByID // extension, if it answers by id
 )
 
-// SetExtension sets what the engine calls. There is one for the program, and
-// it has to be set before the engine starts.
-func SetExtension(impl Extension) {
+// setExtension sets what the engine calls, for [Init].
+func setExtension(impl Extension) {
 	extension = impl
 	ids, _ = impl.(extensionByID)
 }
 
-// CurrentExtension returns what [SetExtension] was last given.
+// CurrentExtension returns what [Init] was given.
 func CurrentExtension() Extension { return extension }
 
 // byID reports whether id is one of the extension's own.

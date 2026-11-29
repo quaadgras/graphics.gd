@@ -24,12 +24,13 @@ func (lifecycleCallbacks) FinalFrame() { lifecycle.MainLoop.FinalFrame() }
 func (lifecycleCallbacks) BindingCreated(gdunsafe.Object) gdunsafe.ExtensionBinding { return nil }
 func (lifecycleCallbacks) EditorClassesUsed(*gdunsafe.PackedArray[gdunsafe.String]) {}
 
-// The program's extension is this package's part and classdb's, which has
+// extension is what the engine is to call, which the program gives to
+// gdunsafe.Init as it starts: this package's part, and classdb's, which has
 // the classes.
+var extension gdunsafe.Extension = lifecycleCallbacks{}
+
 func init() {
-	var program gdunsafe.Extension = lifecycleCallbacks{}
 	if internal.ExtensionWithClasses != nil {
-		program = internal.ExtensionWithClasses(program)
+		extension = internal.ExtensionWithClasses(extension)
 	}
-	gdunsafe.SetExtension(program)
 }

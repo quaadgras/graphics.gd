@@ -685,7 +685,6 @@ func reloadsRun() {
 	}
 	loadingSceneWasCalled = true
 	reloadsForwardCallbacks()
-	gdunsafe.SetExtension(reloadsExtension{})
 	switch {
 	case reloadsCShared:
 		// The extension was loaded into a godot process: we are running

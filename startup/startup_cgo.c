@@ -29,12 +29,13 @@ static void pin_self_dll(void) {
 #define EXPORT
 #endif
 
-// The engine is initialised with gdunsafe (graphics.gd).
-extern uint8_t gdu_extension_init(void *get_proc_address, void *library, void *initialization);
+// The engine is initialised with gdunsafe (graphics.gd), which is given the
+// program's extension by entry_cgo.go.
+extern uint8_t graphics_gd_extension_init(void *get_proc_address, void *library, void *initialization);
 
 EXPORT GDExtensionBool cgo_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
 #ifdef _WIN32
     pin_self_dll();
 #endif
-    return gdu_extension_init((void *)p_get_proc_address, (void *)p_library, (void *)r_initialization);
+    return graphics_gd_extension_init((void *)p_get_proc_address, (void *)p_library, (void *)r_initialization);
 }

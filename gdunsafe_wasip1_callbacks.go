@@ -7,7 +7,7 @@ package gdunsafe
 // passes by value arrives as its three words, and wherever the engine wants a
 // result written is an address in its memory.
 //
-// Classes and their instances are the extension's (see [SetExtension]), by
+// Classes and their instances are the extension's (see [Init]), by
 // the ids it chose: the host keeps what it is given, and cannot hold a Go
 // value of this program's.
 
