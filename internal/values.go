@@ -17,12 +17,6 @@ func loadVariant(v *gdunsafe.Variant, vtype variant.Type, ptr unsafe.Pointer) {
 	*v = gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr)
 }
 
-// variantValue returns the value of the type that v holds.
-func variantValue[T any](vtype variant.Type, v gdunsafe.Variant) (value T) {
-	v.ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), unsafe.Pointer(&value))
-	return value
-}
-
 // makeValue constructs a T with a builtin constructor from the arguments at
 // ptr, packed as shape (which includes the result) says.
 func makeValue[T any](constructor gdunsafe.DynamicConstructor, shape gdunsafe.Shape, ptr unsafe.Pointer) (value T) {

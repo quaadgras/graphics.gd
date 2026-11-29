@@ -45,72 +45,72 @@ type VariantProxy struct {
 }
 
 func (VariantProxy) Bool(raw complex128) bool {
-	return variantAsValueType[bool](pointers.Load[Variant](raw), VariantPkg.TypeBool)
+	return variantAsValueType[bool](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Int(raw complex128) int64 {
-	return variantAsValueType[int64](pointers.Load[Variant](raw), VariantPkg.TypeInt)
+	return variantAsValueType[int64](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Float(raw complex128) float64 {
-	return variantAsValueType[float64](pointers.Load[Variant](raw), VariantPkg.TypeFloat)
+	return variantAsValueType[float64](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector2(raw complex128) Vector2Type.XY {
-	return variantAsValueType[Vector2Type.XY](pointers.Load[Variant](raw), VariantPkg.TypeVector2)
+	return variantAsValueType[Vector2Type.XY](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector2i(raw complex128) Vector2iType.XY {
-	return variantAsValueType[Vector2iType.XY](pointers.Load[Variant](raw), VariantPkg.TypeVector2i)
+	return variantAsValueType[Vector2iType.XY](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Rect2(raw complex128) Rect2Type.PositionSize {
-	return variantAsValueType[Rect2Type.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeRect2)
+	return variantAsValueType[Rect2Type.PositionSize](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Rect2i(raw complex128) Rect2iType.PositionSize {
-	return variantAsValueType[Rect2iType.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeRect2i)
+	return variantAsValueType[Rect2iType.PositionSize](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector3(raw complex128) Vector3Type.XYZ {
-	return variantAsValueType[Vector3Type.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeVector3)
+	return variantAsValueType[Vector3Type.XYZ](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector3i(raw complex128) Vector3iType.XYZ {
-	return variantAsValueType[Vector3iType.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeVector3i)
+	return variantAsValueType[Vector3iType.XYZ](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Transform2D(raw complex128) Transform2DType.OriginXY {
-	return variantAsValueType[Transform2DType.OriginXY](pointers.Load[Variant](raw), VariantPkg.TypeTransform2D)
+	return variantAsValueType[Transform2DType.OriginXY](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector4(raw complex128) Vector4Type.XYZW {
-	return variantAsValueType[Vector4Type.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeVector4)
+	return variantAsValueType[Vector4Type.XYZW](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Vector4i(raw complex128) Vector4iType.XYZW {
-	return variantAsValueType[Vector4iType.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeVector4i)
+	return variantAsValueType[Vector4iType.XYZW](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Plane(raw complex128) PlaneType.NormalD {
-	return variantAsValueType[PlaneType.NormalD](pointers.Load[Variant](raw), VariantPkg.TypePlane)
+	return variantAsValueType[PlaneType.NormalD](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Quaternion(raw complex128) QuaternionType.IJKX {
-	return variantAsValueType[QuaternionType.IJKX](pointers.Load[Variant](raw), VariantPkg.TypeQuaternion)
+	return variantAsValueType[QuaternionType.IJKX](pointers.Load[Variant](raw))
 }
 func (VariantProxy) AABB(raw complex128) AABBType.PositionSize {
-	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeAABB)
+	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw))
 }
 
 // The engine stores a basis by rows, Go by columns (axes).
 func (VariantProxy) Basis(raw complex128) BasisType.XYZ {
-	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeBasis))
+	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw)))
 }
 func (VariantProxy) Transform3D(raw complex128) Transform3DType.BasisOrigin {
-	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](pointers.Load[Variant](raw), VariantPkg.TypeTransform3D))
+	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](pointers.Load[Variant](raw)))
 }
 func (VariantProxy) Projection(raw complex128) ProjectionType.XYZW {
-	return variantAsValueType[ProjectionType.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeProjection)
+	return variantAsValueType[ProjectionType.XYZW](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Color(raw complex128) ColorType.RGBA {
-	return variantAsValueType[ColorType.RGBA](pointers.Load[Variant](raw), VariantPkg.TypeColor)
+	return variantAsValueType[ColorType.RGBA](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Interface(raw complex128) any {
 	return pointers.Load[Variant](raw).ConvenientInterface()
 }
 func (VariantProxy) RID(raw complex128) RIDType.Any {
-	return variantAsValueType[RIDType.Any](pointers.Load[Variant](raw), VariantPkg.TypeRID)
+	return variantAsValueType[RIDType.Any](pointers.Load[Variant](raw))
 }
 func (VariantProxy) Bytes(raw complex128) []byte {
-	packed := variantAsPointerType[PackedByteArray](pointers.Load[Variant](raw), VariantPkg.TypePackedByteArray)
+	packed := variantAsPointerType[PackedByteArray](pointers.Load[Variant](raw))
 	return packed.Bytes()
 }
 

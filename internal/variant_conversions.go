@@ -474,54 +474,54 @@ func (variant Variant) Interface() any {
 	case VariantPkg.TypeNil:
 		return nil
 	case VariantPkg.TypeBool:
-		return variantAsValueType[bool](variant, vtype)
+		return variantAsValueType[bool](variant)
 	case VariantPkg.TypeInt:
-		return variantAsValueType[Int](variant, vtype)
+		return variantAsValueType[Int](variant)
 	case VariantPkg.TypeFloat:
-		return variantAsValueType[Float](variant, vtype)
+		return variantAsValueType[Float](variant)
 	case VariantPkg.TypeString:
-		s := variantAsPointerType[String](variant, vtype)
+		s := variantAsPointerType[String](variant)
 		return StringType.Via(WrapString(s))
 	case VariantPkg.TypeVector2:
-		return variantAsValueType[Vector2](variant, vtype)
+		return variantAsValueType[Vector2](variant)
 	case VariantPkg.TypeVector2i:
-		return variantAsValueType[Vector2i](variant, vtype)
+		return variantAsValueType[Vector2i](variant)
 	case VariantPkg.TypeRect2:
-		return variantAsValueType[Rect2](variant, vtype)
+		return variantAsValueType[Rect2](variant)
 	case VariantPkg.TypeRect2i:
-		return variantAsValueType[Rect2i](variant, vtype)
+		return variantAsValueType[Rect2i](variant)
 	case VariantPkg.TypeVector3:
-		return variantAsValueType[Vector3](variant, vtype)
+		return variantAsValueType[Vector3](variant)
 	case VariantPkg.TypeVector3i:
-		return variantAsValueType[Vector3i](variant, vtype)
+		return variantAsValueType[Vector3i](variant)
 	case VariantPkg.TypeTransform2D:
-		return variantAsValueType[Transform2D](variant, vtype)
+		return variantAsValueType[Transform2D](variant)
 	case VariantPkg.TypeVector4:
-		return variantAsValueType[Vector4](variant, vtype)
+		return variantAsValueType[Vector4](variant)
 	case VariantPkg.TypeVector4i:
-		return variantAsValueType[Vector4i](variant, vtype)
+		return variantAsValueType[Vector4i](variant)
 	case VariantPkg.TypePlane:
-		return variantAsValueType[Plane](variant, vtype)
+		return variantAsValueType[Plane](variant)
 	case VariantPkg.TypeQuaternion:
-		return variantAsValueType[Quaternion](variant, vtype)
+		return variantAsValueType[Quaternion](variant)
 	case VariantPkg.TypeAABB:
-		return variantAsValueType[AABB](variant, vtype)
+		return variantAsValueType[AABB](variant)
 	case VariantPkg.TypeBasis:
-		return BasisType.Transposed(variantAsValueType[Basis](variant, vtype))
+		return BasisType.Transposed(variantAsValueType[Basis](variant))
 	case VariantPkg.TypeTransform3D:
-		return Transposed(variantAsValueType[Transform3D](variant, vtype))
+		return Transposed(variantAsValueType[Transform3D](variant))
 	case VariantPkg.TypeProjection:
-		return variantAsValueType[Projection](variant, vtype)
+		return variantAsValueType[Projection](variant)
 	case VariantPkg.TypeColor:
-		return variantAsValueType[Color](variant, vtype)
+		return variantAsValueType[Color](variant)
 	case VariantPkg.TypeStringName:
-		s := variantAsPointerType[StringName](variant, vtype)
+		s := variantAsPointerType[StringName](variant)
 		return StringType.Name(StringType.Via(WrapStringName(s)))
 	case VariantPkg.TypeNodePath:
-		s := variantAsPointerType[NodePath](variant, vtype)
+		s := variantAsPointerType[NodePath](variant)
 		return Path.ToNode(StringType.Via(WrapNodePath(s)))
 	case VariantPkg.TypeRID:
-		return variantAsValueType[RID](variant, vtype)
+		return variantAsValueType[RID](variant)
 	case VariantPkg.TypeObject:
 		var obj = VariantAsObject(variant)
 		if gdreference.BadObject(obj) {
@@ -529,46 +529,46 @@ func (variant Variant) Interface() any {
 		}
 		return ObjectAs(ObjectGetClass(obj).String(), obj)
 	case VariantPkg.TypeCallable:
-		callable := variantAsPointerType[Callable](variant, vtype)
+		callable := variantAsPointerType[Callable](variant)
 		return CallableType.Through(WrapCallable(callable))
 	case VariantPkg.TypeSignal:
-		signal := variantAsPointerType[Signal](variant, vtype)
+		signal := variantAsPointerType[Signal](variant)
 		return SignalType.Via(WrapSignal(signal))
 	case VariantPkg.TypeDictionary:
-		dict := variantAsPointerType[Dictionary](variant, vtype)
+		dict := variantAsPointerType[Dictionary](variant)
 		return DictionaryType.Through(WrapDictionary[VariantPkg.Any, VariantPkg.Any](dict))
 	case VariantPkg.TypeArray:
-		array := variantAsPointerType[Array](variant, vtype)
+		array := variantAsPointerType[Array](variant)
 		return ArrayType.Through(WrapArray[VariantPkg.Any](array))
 	case VariantPkg.TypePackedByteArray:
-		array := variantAsPointerType[PackedByteArray](variant, vtype)
+		array := variantAsPointerType[PackedByteArray](variant)
 		return PackedType.Bytes{Array: PackedType.Array[byte](ArrayType.Through(WrapPacked[PackedByteArray, byte](array)))}
 	case VariantPkg.TypePackedInt32Array:
-		array := variantAsPointerType[PackedInt32Array](variant, vtype)
+		array := variantAsPointerType[PackedInt32Array](variant)
 		return PackedType.Array[int32](ArrayType.Through(WrapPacked[PackedInt32Array, int32](array)))
 	case VariantPkg.TypePackedInt64Array:
-		array := variantAsPointerType[PackedInt64Array](variant, vtype)
+		array := variantAsPointerType[PackedInt64Array](variant)
 		return PackedType.Array[int64](ArrayType.Through(WrapPacked[PackedInt64Array, int64](array)))
 	case VariantPkg.TypePackedFloat32Array:
-		array := variantAsPointerType[PackedFloat32Array](variant, vtype)
+		array := variantAsPointerType[PackedFloat32Array](variant)
 		return PackedType.Array[float32](ArrayType.Through(WrapPacked[PackedFloat32Array, float32](array)))
 	case VariantPkg.TypePackedFloat64Array:
-		array := variantAsPointerType[PackedFloat64Array](variant, vtype)
+		array := variantAsPointerType[PackedFloat64Array](variant)
 		return PackedType.Array[float64](ArrayType.Through(WrapPacked[PackedFloat64Array, float64](array)))
 	case VariantPkg.TypePackedStringArray:
-		array := variantAsPointerType[PackedStringArray](variant, vtype)
+		array := variantAsPointerType[PackedStringArray](variant)
 		return PackedType.Strings(ArrayType.Through(WrapPackedStrings(array)))
 	case VariantPkg.TypePackedVector2Array:
-		array := variantAsPointerType[PackedVector2Array](variant, vtype)
+		array := variantAsPointerType[PackedVector2Array](variant)
 		return PackedType.Array[Vector2](ArrayType.Through(WrapPacked[PackedVector2Array, Vector2](array)))
 	case VariantPkg.TypePackedVector3Array:
-		array := variantAsPointerType[PackedVector3Array](variant, vtype)
+		array := variantAsPointerType[PackedVector3Array](variant)
 		return PackedType.Array[Vector3](ArrayType.Through(WrapPacked[PackedVector3Array, Vector3](array)))
 	case VariantPkg.TypePackedVector4Array:
-		array := variantAsPointerType[PackedVector4Array](variant, vtype)
+		array := variantAsPointerType[PackedVector4Array](variant)
 		return PackedType.Array[Vector4](ArrayType.Through(WrapPacked[PackedVector4Array, Vector4](array)))
 	case VariantPkg.TypePackedColorArray:
-		array := variantAsPointerType[PackedColorArray](variant, vtype)
+		array := variantAsPointerType[PackedColorArray](variant)
 		return PackedType.Array[Color](ArrayType.Through(WrapPacked[PackedColorArray, Color](array)))
 	default:
 		panic("gd.Variant.Interface: invalid variant type " + fmt.Sprint(uint32(vtype)))
@@ -586,15 +586,15 @@ func (variant Variant) ConvenientInterface() any {
 	case VariantPkg.TypeNil:
 		return nil
 	case VariantPkg.TypeInt:
-		return int(variantAsValueType[Int](variant, vtype))
+		return int(variantAsValueType[Int](variant))
 	case VariantPkg.TypeString:
-		return variantAsPointerType[String](variant, vtype).String()
+		return variantAsPointerType[String](variant).String()
 	case VariantPkg.TypeStringName:
-		return variantAsPointerType[StringName](variant, vtype).String()
+		return variantAsPointerType[StringName](variant).String()
 	case VariantPkg.TypeNodePath:
-		return variantAsPointerType[NodePath](variant, vtype).String()
+		return variantAsPointerType[NodePath](variant).String()
 	case VariantPkg.TypeDictionary:
-		dictionary := variantAsPointerType[Dictionary](variant, vtype)
+		dictionary := variantAsPointerType[Dictionary](variant)
 		// Array.Get / Dictionaries.Get return shallow variant headers (memcpy of
 		// the engine's in-place element, no refcount bump — see gd_array_get).
 		// Convert through Raw so we never Free a shallow header and never call
@@ -616,7 +616,7 @@ func (variant Variant) ConvenientInterface() any {
 		}
 		return converted
 	case VariantPkg.TypeArray:
-		array := variantAsPointerType[Array](variant, vtype)
+		array := variantAsPointerType[Array](variant)
 		n := int(array.Size())
 		converted := make([]any, n)
 		for i := 0; i < n; i++ {
@@ -626,52 +626,52 @@ func (variant Variant) ConvenientInterface() any {
 		}
 		return converted
 	case VariantPkg.TypePackedByteArray:
-		tmp := variantAsPointerType[PackedByteArray](variant, vtype)
+		tmp := variantAsPointerType[PackedByteArray](variant)
 		out := tmp.Bytes()
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedInt32Array:
-		tmp := variantAsPointerType[PackedInt32Array](variant, vtype)
+		tmp := variantAsPointerType[PackedInt32Array](variant)
 		out := append([]int32(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedInt64Array:
-		tmp := variantAsPointerType[PackedInt64Array](variant, vtype)
+		tmp := variantAsPointerType[PackedInt64Array](variant)
 		out := append([]int64(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedFloat32Array:
-		tmp := variantAsPointerType[PackedFloat32Array](variant, vtype)
+		tmp := variantAsPointerType[PackedFloat32Array](variant)
 		out := append([]float32(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedFloat64Array:
-		tmp := variantAsPointerType[PackedFloat64Array](variant, vtype)
+		tmp := variantAsPointerType[PackedFloat64Array](variant)
 		out := append([]float64(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedStringArray:
-		tmp := variantAsPointerType[PackedStringArray](variant, vtype)
+		tmp := variantAsPointerType[PackedStringArray](variant)
 		out := tmp.Strings()
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedVector2Array:
-		tmp := variantAsPointerType[PackedVector2Array](variant, vtype)
+		tmp := variantAsPointerType[PackedVector2Array](variant)
 		out := append([]Vector2(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedVector3Array:
-		tmp := variantAsPointerType[PackedVector3Array](variant, vtype)
+		tmp := variantAsPointerType[PackedVector3Array](variant)
 		out := append([]Vector3(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedVector4Array:
-		tmp := variantAsPointerType[PackedVector4Array](variant, vtype)
+		tmp := variantAsPointerType[PackedVector4Array](variant)
 		out := append([]Vector4(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
 	case VariantPkg.TypePackedColorArray:
-		tmp := variantAsPointerType[PackedColorArray](variant, vtype)
+		tmp := variantAsPointerType[PackedColorArray](variant)
 		out := append([]Color(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
@@ -680,20 +680,26 @@ func (variant Variant) ConvenientInterface() any {
 	}
 }
 
-func variantAsValueType[T any](variant Variant, vtype VariantPkg.Type) T {
-	return variantValue[T](vtype, pointers.Get(variant))
+func variantAsValueType[T gdunsafe.Any](variant Variant) T {
+	return pointers.Get(variant).To[T]()
 }
 
-func variantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype VariantPkg.Type) T {
-	return pointers.New[T](variantValue[Size](vtype, pointers.Get(variant)))
+func variantAsPointerType[T pointers.Generic[T, Size], Size interface {
+	gdunsafe.Any
+	comparable
+}](variant Variant) T {
+	return pointers.New[T](pointers.Get(variant).To[Size]())
 }
 
 func VariantAsObject(variant Variant) gdreference.Object {
-	return gdreference.LetObject(variantValue[gdunsafe.Object](VariantPkg.TypeObject, pointers.Get(variant)))
+	return gdreference.LetObject(pointers.Get(variant).To[gdunsafe.Object]())
 }
 
-func LetVariantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype VariantPkg.Type) T {
-	return pointers.Let[T](variantValue[Size](vtype, pointers.Get(variant)))
+func LetVariantAsPointerType[T pointers.Generic[T, Size], Size interface {
+	gdunsafe.Any
+	comparable
+}](variant Variant) T {
+	return pointers.Let[T](pointers.Get(variant).To[Size]())
 }
 
 var ObjectAs = func(name string, ptr gdreference.Object) any {

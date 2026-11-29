@@ -846,13 +846,6 @@ func (v Variant) To[T Any]() (value T) {
 	return value
 }
 
-// ToUnsafe is [Variant.To] for a caller that only knows the type at run
-// time: the value, which the caller then owns, is stored where result
-// points.
-func (v Variant) ToUnsafe(t Type, result unsafe.Pointer) {
-	gd_variant_into(uint32(t.vtype), v, noescape(result))
-}
-
 // Nil returns the nil variant, which needs no freeing.
 func Nil() (v Variant) {
 	gd_variant_nil((*Variant)(noescape(unsafe.Pointer(&v))))

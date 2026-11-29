@@ -200,8 +200,7 @@ func TestUnsafeMore(t *testing.T) {
 
 		var raw float64 = 2.5
 		f := gdunsafe.TypeFrom(variant.TypeFloat).VariantFromUnsafe(unsafe.Pointer(&raw))
-		var back float64
-		f.ToUnsafe(gdunsafe.TypeFrom(variant.TypeFloat), unsafe.Pointer(&back))
+		back := f.To[float64]()
 		if f.Type() != variant.TypeFloat || back != 2.5 {
 			t.Fatalf("unsafe round trip: %v %v", f.Type(), back)
 		}
