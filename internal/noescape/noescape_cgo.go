@@ -1,4 +1,4 @@
-//go:build (cgo && !(gd && wasm)) || wasip1
+//go:build cgo || wasm
 
 package noescape
 
@@ -35,6 +35,10 @@ func Call[T any](object gdextension.Object, method gdextension.MethodForClass, s
 		*(*bool)(unsafe.Pointer(&result)) = obj.ShapedCall[bool](fn, shape, args)
 	case size == 8:
 		*(*int64)(unsafe.Pointer(&result)) = obj.ShapedCall[int64](fn, shape, args)
+	case size == 4 && size == unsafe.Sizeof(gdextension.Pointer(0)):
+		// A handle, on the web: gdunsafe's types for one are padded there.
+		handle := obj.ShapedCall[gdunsafe.Object](fn, shape, args)
+		*(*uint32)(unsafe.Pointer(&result)) = *(*uint32)(unsafe.Pointer(&handle))
 	case size == unsafe.Sizeof(Vector2.XY{}):
 		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.ShapedCall[Vector2.XY](fn, shape, args)
 	case size == unsafe.Sizeof(Vector3.XYZ{}):
@@ -95,6 +99,10 @@ func shapedNow[T any](obj gdunsafe.Object, fn gdunsafe.Method, shape gdunsafe.Sh
 		*(*bool)(unsafe.Pointer(&result)) = obj.ShapedCallNow[bool](fn, shape, args)
 	case size == 8:
 		*(*int64)(unsafe.Pointer(&result)) = obj.ShapedCallNow[int64](fn, shape, args)
+	case size == 4 && size == unsafe.Sizeof(gdextension.Pointer(0)):
+		// A handle, on the web: gdunsafe's types for one are padded there.
+		handle := obj.ShapedCallNow[gdunsafe.Object](fn, shape, args)
+		*(*uint32)(unsafe.Pointer(&result)) = *(*uint32)(unsafe.Pointer(&handle))
 	case size == unsafe.Sizeof(Vector2.XY{}):
 		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.ShapedCallNow[Vector2.XY](fn, shape, args)
 	case size == unsafe.Sizeof(Vector3.XYZ{}):

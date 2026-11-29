@@ -1,4 +1,4 @@
-//go:build wasip1
+//go:build wasip1 || js
 
 package gdmemory
 
@@ -9,8 +9,8 @@ import (
 	"graphics.gd/internal/gdextension"
 )
 
-// The wasip1 build is the guest of the reloads host: the engine's memory is
-// the host's, and is read and written through it.
+// Where the engine's memory is not this program's (the web, and the guest
+// of the reloads host), it is read and written through graphics.gd.
 
 func Get[T gdextension.AnyVariant | gdextension.CallError](frame gdextension.Pointer) (value T) {
 	if frame == 0 {

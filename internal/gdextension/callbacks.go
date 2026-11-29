@@ -1,6 +1,5 @@
 package gdextension
 
-var On Callbacks
 
 type Callbacks struct {
 	Engine CallbacksForEngine

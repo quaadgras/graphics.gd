@@ -25,7 +25,6 @@ import (
 	"graphics.gd/variant/Vector4i"
 )
 
-var Host API
 
 type API struct {
 	Version struct {

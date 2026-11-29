@@ -3,68 +3,27 @@ package gd
 import (
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdextension"
 )
+
+// On the web the engine is a WebAssembly module of its own, whose memory is
+// not this program's: a gdextension.Pointer is an address in it, which is
+// read and written through graphics.gd (see gdunsafe.Pointer.Read).
 
 type gdptr uint32
 
 type EnginePointer = uint32
 type PackedPointers = [1]uint64
 
-func UnsafeGet[T any](frame gdextension.Pointer, index int) T {
-	// frame is a list of pointers, so we need to get the pointer at the index
-	var ptr = frame + gdextension.Pointer(uintptr(index)*unsafe.Sizeof(gdextension.Pointer(0)))
-	var addr = gdextension.Pointer(gdextension.Host.Memory.Load.Uint32(ptr))
-	var zero T
-	var done = 0
-	var size = unsafe.Sizeof([1]T{})
-	for size > 0 {
-		switch {
-		case size >= 4:
-			*(*uint32)(unsafe.Add(unsafe.Pointer(&zero), done)) = gdextension.Host.Memory.Load.Uint32(addr)
-			addr += 4
-			done += 4
-			size -= 4
-		case size >= 2:
-			*(*uint16)(unsafe.Add(unsafe.Pointer(&zero), done)) = gdextension.Host.Memory.Load.Uint16(addr)
-			addr += 2
-			done += 2
-			size -= 2
-		case size >= 1:
-			*(*uint8)(unsafe.Add(unsafe.Pointer(&zero), done)) = gdextension.Host.Memory.Load.Byte(addr)
-			addr += 1
-			done += 1
-			size -= 1
-		}
-	}
-	return zero
+func UnsafeGet[T any](frame gdextension.Pointer, index int) (value T) {
+	// frame is a list of the engine's pointers, one per argument.
+	var addr uint32
+	gdunsafe.Pointer(frame+gdextension.Pointer(index)*gdextension.Pointer(unsafe.Sizeof(addr))).Read(unsafe.Pointer(&addr), unsafe.Sizeof(addr))
+	gdunsafe.Pointer(addr).Read(unsafe.Pointer(&value), unsafe.Sizeof(value))
+	return value
 }
 
 func UnsafeSet[T any](addr gdextension.Pointer, value T) {
-	var size = unsafe.Sizeof([1]T{})
-	var done = 0
-	for size > 0 {
-		switch {
-		case size >= 8:
-			gdextension.Host.Memory.Edit.Uint64(addr, *(*uint64)(unsafe.Add(unsafe.Pointer(&value), done)))
-			addr += 8
-			done += 8
-			size -= 8
-		case size >= 4:
-			gdextension.Host.Memory.Edit.Uint32(addr, *(*uint32)(unsafe.Add(unsafe.Pointer(&value), done)))
-			addr += 4
-			done += 4
-			size -= 4
-		case size >= 2:
-			gdextension.Host.Memory.Edit.Uint16(addr, *(*uint16)(unsafe.Add(unsafe.Pointer(&value), done)))
-			addr += 2
-			done += 2
-			size -= 2
-		case size >= 1:
-			gdextension.Host.Memory.Edit.Byte(addr, *(*uint8)(unsafe.Add(unsafe.Pointer(&value), done)))
-			addr += 1
-			done += 1
-			size -= 1
-		}
-	}
+	gdunsafe.MutablePointer(addr).Write(unsafe.Pointer(&value), unsafe.Sizeof(value))
 }
