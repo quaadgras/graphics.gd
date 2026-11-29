@@ -1167,7 +1167,7 @@ type Indexer[T Indexable, E Any | Variant] struct {
 // IndexerOf returns the indexer of T's elements. E must be their type, which
 // it panics if it is not: float64 for a Vector2.XY, int64 for a Vector2i.XY
 // or a PackedArray[byte], the vector for a row of a matrix, a String for a
-// String, and Variant for an Array (see [ElementType]).
+// String, and Variant for an Array.
 func IndexerOf[T Indexable, E Any | Variant]() Indexer[T, E] {
 	if want, got := elementTypes[reflect.TypeFor[T]()], reflect.TypeFor[E](); got != want {
 		panic("gdunsafe: the elements of " + reflect.TypeFor[T]().String() + " are " + want.String() + ", not " + got.String())
@@ -1189,9 +1189,6 @@ func (ix Indexer[T, E]) Get(self T, index int) (result E) {
 func (ix Indexer[T, E]) Set(self *T, index int, value E) {
 	gd_builtin_set_indexed(ix.vtype, unsafe.Pointer(self), int64(index), ix.set, unsafe.Pointer(&value))
 }
-
-// ElementType returns the type of an [Indexable] T's elements.
-func ElementType[T Indexable]() reflect.Type { return elementTypes[reflect.TypeFor[T]()] }
 
 // elementTypes is the type of each [Indexable] type's elements, as the
 // engine's API description has it (indexing_return_type), for the way that
