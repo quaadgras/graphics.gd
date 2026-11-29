@@ -63,9 +63,15 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("after Clear: %v", got)
 		}
 		want := [16]byte{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
-		var w io.Writer = ptr
-		if n, err := w.Write(want[:]); n != len(want) || err != nil {
-			t.Fatalf("Write: %d, %v", n, err)
+		cursor := ptr
+		var w io.Writer = &cursor
+		for _, half := range [][]byte{want[:8], want[8:]} {
+			if n, err := w.Write(half); n != len(half) || err != nil {
+				t.Fatalf("Write: %d, %v", n, err)
+			}
+		}
+		if cursor != ptr+16 {
+			t.Fatalf("Write advanced to %d past the start, want 16", cursor-ptr)
 		}
 		ptr = ptr.Resize(64)
 		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&got), 16)

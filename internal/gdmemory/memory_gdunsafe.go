@@ -10,7 +10,8 @@ func copyIntoEngine(bytes int, args unsafe.Pointer, into gdunsafe.Pointer) gduns
 	if into == 0 {
 		panic("nil pointer dereference")
 	}
-	gdunsafe.MutablePointer(into).Write(unsafe.Slice((*byte)(args), bytes))
+	w := gdunsafe.MutablePointer(into)
+	w.Write(unsafe.Slice((*byte)(args), bytes))
 	return into
 }
 
@@ -18,7 +19,8 @@ func copyIntoEngine(bytes int, args unsafe.Pointer, into gdunsafe.Pointer) gduns
 // [CopyBufferToGo] frees.
 func CopyBufferToEngine(buf []byte) gdunsafe.Pointer {
 	ptr := gdunsafe.Alloc(uintptr(len(buf)))
-	ptr.Write(buf)
+	w := ptr
+	w.Write(buf)
 	return gdunsafe.Pointer(ptr)
 }
 

@@ -136,11 +136,13 @@ type Pointer word
 // MutablePointer is an address in the engine's memory, for writing.
 type MutablePointer word
 
-// Write copies p to the engine's memory at the address, as an [io.Writer]:
-// it writes all of p, and each Write starts at the same address.
-func (ptr MutablePointer) Write(p []byte) (int, error) {
+// Write copies p to the engine's memory at the address, as an [io.Writer],
+// and advances the address past it, so that the next Write follows on.
+// It writes all of p.
+func (ptr *MutablePointer) Write(p []byte) (int, error) {
 	if len(p) > 0 {
 		ptr.write(unsafe.Pointer(unsafe.SliceData(p)), uintptr(len(p)))
+		*ptr += MutablePointer(len(p))
 	}
 	return len(p), nil
 }

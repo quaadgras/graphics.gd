@@ -45,7 +45,8 @@ func LoadSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, slice []T) {
 	if ptr == 0 {
 		panic("nil pointer dereference")
 	}
-	gdunsafe.MutablePointer(ptr).Write(unsafe.Slice((*byte)(unsafe.Pointer(&slice[0])), uintptr(len(slice))*unsafe.Sizeof(slice[0])))
+	w := gdunsafe.MutablePointer(ptr)
+	w.Write(unsafe.Slice((*byte)(unsafe.Pointer(&slice[0])), uintptr(len(slice))*unsafe.Sizeof(slice[0])))
 }
 
 func (ptr *Pointer[T]) UnsafePointer() (unsafe.Pointer, bool) {
