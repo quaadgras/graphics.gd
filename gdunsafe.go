@@ -770,6 +770,20 @@ func (s *String) AppendRune(r rune) { s.raw = gd_string_append_rune(s.raw, r) }
 
 // Variants.
 
+// noescape hides a pointer from escape analysis, as the runtime's own
+// noescape does, so that what it points to can stay on the caller's stack.
+// It is for the calls in which the engine is done with the pointer before
+// it returns, and runs no Go code that could move the stack meanwhile:
+// making a variant from a value or a value from a variant, the nil variant,
+// freeing a value, and constructing one (which graphics.gd/internal/noescape
+// relies on).
+//
+//go:nosplit
+func noescape(p unsafe.Pointer) unsafe.Pointer {
+	x := uintptr(p)
+	return unsafe.Pointer(x ^ 0)
+}
+
 // Freeable is the types whose values hold something of the engine's, which
 // is released with [Free]. The others are plain values, with nothing to
 // release, and an [Object] is freed as its class has it (see
@@ -783,24 +797,24 @@ type Freeable interface {
 
 // Free releases a value of type T that the caller owns.
 func Free[T Freeable](value T) {
-	gd_builtin_free(uint32(variantTypeOf[T]()), unsafe.Pointer(&value))
+	gd_builtin_free(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)))
 }
 
 // FreeUnsafe is [Free] for a caller that only knows the type at run time:
 // it releases the value of the type that value points to.
-func (t Type) FreeUnsafe(value unsafe.Pointer) { gd_builtin_free(uint32(t.vtype), value) }
+func (t Type) FreeUnsafe(value unsafe.Pointer) { gd_builtin_free(uint32(t.vtype), noescape(value)) }
 
 // VariantFromUnsafe is [NewVariant] for a caller that only knows the type
 // at run time: it returns a variant holding the value of the type that
 // value points to, with its own reference to it.
 func (t Type) VariantFromUnsafe(value unsafe.Pointer) (v Variant) {
-	gd_variant_from(uint32(t.vtype), value, &v)
+	gd_variant_from(uint32(t.vtype), noescape(value), (*Variant)(noescape(unsafe.Pointer(&v))))
 	return v
 }
 
 // To converts the variant to T. The caller owns the result.
 func (v Variant) To[T Any]() (value T) {
-	gd_variant_into(uint32(variantTypeOf[T]()), v, unsafe.Pointer(&value))
+	gd_variant_into(uint32(variantTypeOf[T]()), v, noescape(unsafe.Pointer(&value)))
 	return value
 }
 
@@ -808,19 +822,19 @@ func (v Variant) To[T Any]() (value T) {
 // time: the value, which the caller then owns, is stored where result
 // points.
 func (v Variant) ToUnsafe(t Type, result unsafe.Pointer) {
-	gd_variant_into(uint32(t.vtype), v, result)
+	gd_variant_into(uint32(t.vtype), v, noescape(result))
 }
 
 // Nil returns the nil variant, which needs no freeing.
 func Nil() (v Variant) {
-	gd_variant_nil(&v)
+	gd_variant_nil((*Variant)(noescape(unsafe.Pointer(&v))))
 	return v
 }
 
 // NewVariant returns a variant holding value, with its own reference to
 // it: the caller still owns value.
 func NewVariant[T Any](value T) (v Variant) {
-	gd_variant_from(uint32(variantTypeOf[T]()), unsafe.Pointer(&value), &v)
+	gd_variant_from(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)), (*Variant)(noescape(unsafe.Pointer(&v))))
 	return v
 }
 
@@ -1130,7 +1144,7 @@ func ConstructorFor[T Any](n int) Constructor[T] {
 
 // CallShaped constructs a T from the arguments at args, packed as shape says.
 func (fn Constructor[T]) CallShaped(shape Shape, args unsafe.Pointer) (result T) {
-	gd_builtin_construct(fn.raw, shape, args, unsafe.Pointer(&result))
+	gd_builtin_construct(fn.raw, shape, noescape(args), noescape(unsafe.Pointer(&result)))
 	return result
 }
 
@@ -1922,7 +1936,7 @@ func (t Type) DynamicConstructor(n int) DynamicConstructor {
 // CallShaped constructs a value where result points from the arguments at args,
 // packed as shape says.
 func (fn DynamicConstructor) CallShaped(shape Shape, args, result unsafe.Pointer) {
-	gd_builtin_construct(fn.raw, shape, args, result)
+	gd_builtin_construct(fn.raw, shape, noescape(args), noescape(result))
 }
 
 // DynamicMethod is a [BuiltinMethod] of a type found by its [variant.Type].
