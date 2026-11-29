@@ -304,14 +304,24 @@ func (ios IOS) BuildMain(args ...string) error {
 	if err != nil {
 		return xray.New(err)
 	}
+	// The bundle identifier and versions are the iOS preset's, as the
+	// engine's own exporter has them: an app installed over one built
+	// before (or by Xcode) must have the same identifier. iOS takes
+	// versions of numbers and dots alone.
+	option := func(name, otherwise string) string {
+		if v, _ := presetOption("iOS", name); v != "" {
+			return v
+		}
+		return otherwise
+	}
 	replacer := strings.NewReplacer(
 		"$(INFOPLIST_KEY_CFBundleDisplayName)", project.Name,
 		"$(EXECUTABLE_NAME)", project.AppleSafePackageName(project.Name),
-		"$(PRODUCT_BUNDLE_IDENTIFIER)", "gd.graphics",
+		"$(PRODUCT_BUNDLE_IDENTIFIER)", option("application/bundle_identifier", "gd.graphics"),
 		"$(BUNDLE_NAME)", project.AppleSafePackageName(project.Name),
 		"$(PRODUCT_NAME)", project.Name,
-		"$(MARKETING_VERSION)", "v0.1.0",
-		"$(CURRENT_PROJECT_VERSION)", "1",
+		"$(MARKETING_VERSION)", option("application/short_version", "0.1.0"),
+		"$(CURRENT_PROJECT_VERSION)", option("application/version", "1"),
 	)
 	// Honor display/window/handheld/orientation from the project. The
 	// engine's own iOS exporter substitutes these arrays from the
