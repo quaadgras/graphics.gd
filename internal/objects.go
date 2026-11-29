@@ -139,9 +139,9 @@ func ReferenceCount(raw gdextension.Object) int {
 
 // UnsafeSetRefCounted writes the result of a pointer call whose type is a
 // Ref<T>, which is the engine's: it takes its own reference to obj (see
-// gdunsafe.SetRefCounted), and the caller keeps the one it has.
+// gdunsafe.MutablePointer.SetRefCounted), and the caller keeps the one it has.
 func UnsafeSetRefCounted(result gdextension.Pointer, obj gdextension.Object) {
-	gdunsafe.SetRefCounted(gdunsafe.MutablePointer(result), gdcast.Object(obj))
+	gdunsafe.MutablePointer(result).SetRefCounted(gdcast.Object(obj))
 }
 
 // Unreference drops one reference to a RefCounted object, which must not be
