@@ -35,24 +35,24 @@ func TestUnsafe(t *testing.T) {
 	})
 
 	t.Run("Strings", func(t *testing.T) {
-		s := gdunsafe.UTF8.DecodeString("héllo")
+		s := gdunsafe.UTF8.Decode("héllo")
 		if got := s.Index(1); got != 'é' {
 			t.Fatalf("Index(1) = %q", got)
 		}
 		if got := s.Pointer().Add(4 * 4).Get(); got != 'o' {
 			t.Fatalf("Pointer()[4] = %q", got)
 		}
-		tail := gdunsafe.UTF8.DecodeString(", world")
+		tail := gdunsafe.UTF8.Decode(", world")
 		s.Append(tail)
 		gdunsafe.Free(tail)
 		s.AppendRune('!')
-		s.Edit(0).Set('H')
+		s.Mutate(0).Set('H')
 		if got := text(s); got != "Héllo, world!" {
 			t.Fatalf("got %q", got)
 		}
 		buf := make([]byte, 3)
-		wide := gdunsafe.Latin1.DecodeString("abcdef")
-		if n := gdunsafe.Latin1.Encode(wide, buf); n != 6 || string(buf) != "abc" {
+		wide := gdunsafe.Latin1.Decode("abcdef")
+		if n := gdunsafe.Latin1.EncodeToBytes(wide, buf); n != 6 || string(buf) != "abc" {
 			t.Fatalf("Encode = %d %q", n, buf)
 		}
 		gdunsafe.Free(wide)
@@ -74,7 +74,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatal("nil")
 		}
 
-		s := gdunsafe.UTF8.DecodeString("shared")
+		s := gdunsafe.UTF8.Decode("shared")
 		sv := gdunsafe.NewVariant(s)
 		gdunsafe.Free(s) // the variant has its own reference
 		cp := sv.Copy(false)
@@ -133,9 +133,9 @@ func TestUnsafe(t *testing.T) {
 		}
 		// Vector2.length() takes no arguments and returns a float.
 		var length float64
-		method := gdunsafe.BuiltinMethodFor[Vector2.XY](intern("length"), 466405837)
+		method := gdunsafe.BuiltinMethodFor[Vector2.XY]("length", 466405837)
 		v = Vector2.XY{X: 3, Y: 4}
-		method.ShapedCall(&v, gdunsafe.ShapeFloat.With(gdunsafe.ShapeVector2), nil, unsafe.Pointer(&length))
+		method.CallShaped(&v, gdunsafe.ShapeFloat.With(gdunsafe.ShapeVector2), nil, unsafe.Pointer(&length))
 		if length != 5 {
 			t.Fatalf("length = %v", length)
 		}
@@ -183,7 +183,7 @@ func TestUnsafe(t *testing.T) {
 		if packed.Index(1) != 6 {
 			t.Fatalf("packed[1] = %d", packed.Index(1))
 		}
-		packed.Edit(0).Set(50)
+		packed.Mutate(0).Set(50)
 		if packed.Index(0) != 50 {
 			t.Fatalf("packed[0] = %d", packed.Index(0))
 		}
@@ -227,12 +227,12 @@ func TestUnsafe(t *testing.T) {
 			t.Fatal("lookup by ID")
 		}
 		// Node.get_child_count(include_internal bool) int
-		count := node.Method(intern("get_child_count"), 894402480)
+		count := node.MethodByName("get_child_count", 894402480)
 		if count == (gdunsafe.Method{}) {
 			t.Fatal("no Node.get_child_count")
 		}
 		var args struct{ internal bool }
-		children := obj.ShapedCall[int64](count, gdunsafe.ShapeInt.With(gdunsafe.ShapeBool), unsafe.Pointer(&args))
+		children := obj.CallShaped[int64](count, gdunsafe.ShapeInt.With(gdunsafe.ShapeBool), unsafe.Pointer(&args))
 		if children != 0 {
 			t.Fatalf("children = %d", children)
 		}
@@ -240,7 +240,7 @@ func TestUnsafe(t *testing.T) {
 		if err.Failed() || result.To[int64]() != 0 {
 			t.Fatalf("variant call: %v", err)
 		}
-		if node.Method(intern("no_such_method"), 1) != (gdunsafe.Method{}) {
+		if node.MethodByName("no_such_method", 1) != (gdunsafe.Method{}) {
 			t.Fatal("found a method that does not exist")
 		}
 		id := obj.ID()
@@ -288,7 +288,7 @@ func TestUnsafe(t *testing.T) {
 		defer name.Unregister()
 		methods := gdunsafe.NewMethodList(1)
 		result := gdunsafe.NewPropertyList(1)
-		result.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern(""), ClassName: intern(""), HintString: gdunsafe.UTF8.DecodeString("")})
+		result.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern(""), ClassName: intern(""), HintString: gdunsafe.UTF8.Decode("")})
 		methods.Push("answer", unsafeAnswer{}, 1, result, gdunsafe.PropertyList{})
 		name.RegisterMethods(methods)
 		methods.Free()
@@ -358,7 +358,7 @@ func (c *unsafeCallable) IsValid() bool                               { return t
 func (c *unsafeCallable) Hash() uint32                                { return 1 }
 func (c *unsafeCallable) Compare(gdunsafe.CallableImplementation) int { return 0 }
 func (c *unsafeCallable) UnsafeString() gdunsafe.String {
-	return gdunsafe.UTF8.DecodeString("unsafeCallable")
+	return gdunsafe.UTF8.Decode("unsafeCallable")
 }
 func (c *unsafeCallable) ArgumentCount() int { return 2 }
 func (c *unsafeCallable) Free()              { c.freed = true }
@@ -384,7 +384,7 @@ func (c *unsafeClass) IsVirtual() bool       { return false }
 func (c *unsafeClass) IsAbstract() bool      { return false }
 func (c *unsafeClass) IsExposed() bool       { return true }
 func (c *unsafeClass) IsRuntime() bool       { return false }
-func (c *unsafeClass) Icon() gdunsafe.String { return gdunsafe.UTF8.DecodeString("") }
+func (c *unsafeClass) Icon() gdunsafe.String { return gdunsafe.UTF8.Decode("") }
 
 type unsafeInstance struct{ freed bool }
 

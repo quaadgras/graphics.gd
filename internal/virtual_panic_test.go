@@ -48,7 +48,7 @@ func TestVirtualPanic(t *testing.T) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).Method(gdcast.StringName(pointers.Get(method)), notificationHash))
+		notify := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash))
 		if notify == 0 {
 			t.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}

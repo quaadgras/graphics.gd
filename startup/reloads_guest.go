@@ -393,7 +393,7 @@ func (c *reloadsCallable) Compare(other gdunsafe.CallableImplementation) int {
 func (c *reloadsCallable) UnsafeString() gdunsafe.String {
 	g := c.guest()
 	if g == nil {
-		return gdunsafe.UTF8.DecodeString("")
+		return gdunsafe.UTF8.Decode("")
 	}
 	stack := []uint64{c.id}
 	reloadsCall(g.on_callable_to_string, stack)

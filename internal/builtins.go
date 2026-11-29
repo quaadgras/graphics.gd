@@ -28,7 +28,7 @@ func callBuiltinMethod[T any](self unsafe.Pointer, method gdextension.MethodForB
 		ring.Main.Flush()
 	}
 	var result T
-	gdcast.To[gdunsafe.DynamicMethod](method).ShapedCall(self, gdunsafe.Shape(shape), args, unsafe.Pointer(&result))
+	gdcast.To[gdunsafe.DynamicMethod](method).CallShaped(self, gdunsafe.Shape(shape), args, unsafe.Pointer(&result))
 	return result
 }
 

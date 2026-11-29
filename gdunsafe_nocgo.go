@@ -31,14 +31,14 @@ func (ptr PointerTo[T]) Get() (v T) { noEngine(); return v }
 // Set stores v where ptr points.
 func (ptr MutablePointerTo[T]) Set(v T) { noEngine() }
 
-// ShapedCall calls a method: see the one that cgo builds have.
-func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+// CallShaped calls a method: see the one that cgo builds have.
+func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	noEngine()
 	return result
 }
 
-// ShapedCallNow is [Object.ShapedCall] at once.
-func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+// CallShapedNow is [Object.CallShaped] at once.
+func (obj Object) CallShapedNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	noEngine()
 	return result
 }

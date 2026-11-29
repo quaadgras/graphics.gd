@@ -94,10 +94,10 @@ func init() {
 	}
 }
 
-// ShapedCall calls a method with the arguments at args, packed as shape
+// CallShaped calls a method with the arguments at args, packed as shape
 // says, and returns its result, which the caller knows to be a T: see the
 // one that cgo builds have.
-func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	if unsafe.Sizeof(result) == 0 {
 		gd_method_send(method.raw, obj.raw, shape, args)
 		return result
@@ -106,9 +106,9 @@ func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsa
 	return result
 }
 
-// ShapedCallNow is [Object.ShapedCall] at once, whatever calls are being held
+// CallShapedNow is [Object.CallShaped] at once, whatever calls are being held
 // back.
-func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+func (obj Object) CallShapedNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	gd_method_call_now(method.raw, obj.raw, shape, args, unsafe.Pointer(&result))
 	return result
 }

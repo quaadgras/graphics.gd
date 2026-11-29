@@ -19,10 +19,10 @@ func (self Instance) UnsafeData() gdunsafe.PointerTo[byte] {
 	return gdunsafe.PointerTo[byte](imageData(uintptr(gd.ObjectChecked(self.AsObject()))))
 }
 
-// UnsafeEdit returns the address of the image's pixels in the engine's
+// UnsafeMutate returns the address of the image's pixels in the engine's
 // memory, for writing. It is valid until the image is next resized,
 // converted or freed.
-func (self Instance) UnsafeEdit() gdunsafe.MutablePointerTo[byte] {
+func (self Instance) UnsafeMutate() gdunsafe.MutablePointerTo[byte] {
 	return gdunsafe.MutablePointerTo[byte](imageEdit(uintptr(gd.ObjectChecked(self.AsObject()))))
 }
 

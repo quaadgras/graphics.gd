@@ -13,7 +13,7 @@ import (
 // to wait for: nothing is returned.
 func AddNativeTask(action func(), high_priority bool, description string) {
 	once.Do(singleton)
-	text := gdunsafe.UTF8.DecodeString(description)
+	text := gdunsafe.UTF8.Decode(description)
 	defer gdunsafe.Free(text)
 	addTask(uintptr(gdreference.GetObject(self[0].AsObject()[0])), action, high_priority, uintptr(gdcast.StringWord(text)[0]))
 }
@@ -24,7 +24,7 @@ func AddNativeTask(action func(), high_priority bool, description string) {
 // made for the action, and without a group to wait for: nothing is returned.
 func AddNativeGroupTask(action func(index int), elements int, tasks_needed int, high_priority bool, description string) {
 	once.Do(singleton)
-	text := gdunsafe.UTF8.DecodeString(description)
+	text := gdunsafe.UTF8.Decode(description)
 	defer gdunsafe.Free(text)
 	addGroupTask(uintptr(gdreference.GetObject(self[0].AsObject()[0])), action, elements, tasks_needed, high_priority, uintptr(gdcast.StringWord(text)[0]))
 }

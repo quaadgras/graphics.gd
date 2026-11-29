@@ -26,9 +26,12 @@ func TestTypeByName(t *testing.T) {
 	if node := gdunsafe.TypeByName("Node"); node.Variant() != variant.TypeObject || node.Class() != gdunsafe.ClassByName("Node") {
 		t.Fatal("Node by name is not the type of a Node")
 	}
-	if frame := gdunsafe.TypeByName("AudioFrame"); frame.NativeStruct() == (gdunsafe.StringName{}) || frame.Size() != 8 {
-		t.Fatalf("AudioFrame by name is not the native struct: %d bytes", frame.Size())
+	frame := gdunsafe.TypeByName("AudioFrame")
+	name := frame.Name()
+	if got := gdunsafe.UTF8.EncodeToString(name); got != "AudioFrame" || frame.Size() != 8 {
+		t.Fatalf("AudioFrame by name is %q, of %d bytes", got, frame.Size())
 	}
+	gdunsafe.Free(name)
 	if variantType := gdunsafe.TypeByName("Variant"); variantType.Variant() != variant.TypeNil || variantType.Size() != int(unsafe.Sizeof(gdunsafe.Variant{})) {
 		t.Fatal("Variant by name is not nil's type, the size of a variant")
 	}

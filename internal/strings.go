@@ -74,7 +74,7 @@ func (s String) String() string {
 	// and slice by the number of bytes actually written (which includes the
 	// NUL terminator when the string fits, so drop a trailing NUL).
 	var buf = make([]byte, s.Length()*4+1)
-	n := gdunsafe.UTF8.Encode(gdcast.String(pointers.Get(s)), buf)
+	n := gdunsafe.UTF8.EncodeToBytes(gdcast.String(pointers.Get(s)), buf)
 	if n > 0 && buf[n-1] == 0 {
 		n--
 	}
@@ -163,7 +163,7 @@ func InternalString(s StringType.Unicode) String {
 		if name, ok := static_strings[str]; ok {
 			return pointers.Raw[String](name)
 		}
-		name := gdcast.StringWord(gdunsafe.UTF8.DecodeString(str))
+		name := gdcast.StringWord(gdunsafe.UTF8.Decode(str))
 		static_strings[str] = name
 		return pointers.Raw[String](name)
 	}
@@ -233,7 +233,7 @@ func InternalNodePath(s Path.ToNode) NodePath {
 		if name, ok := static_nodepaths[str]; ok {
 			return pointers.Raw[NodePath](name)
 		}
-		name := gdcast.StringWord(gdunsafe.UTF8.DecodeString(str))
+		name := gdcast.StringWord(gdunsafe.UTF8.Decode(str))
 		path := noescape.Make[gdextension.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&name))
 		static_nodepaths[str] = path
 		noescape.Free(gdextension.TypeString, &name)

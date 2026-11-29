@@ -25,6 +25,7 @@ import (
 
 	"graphics.gd/classdb/Editor"
 	"graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/GDExtension"
 	"graphics.gd/classdb/MainLoop"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/SceneTree"
@@ -458,8 +459,7 @@ var preloaded_documentation = make(map[string]docgen.Class)
 func init() {
 	gd.StartupFunctions = append(gd.StartupFunctions, func() {
 		if Engine.IsEditorHint() {
-			path := pointers.New[gd.String](gdcast.StringWord(gdunsafe.LibraryLocation()))
-			data, err := os.Open(filepath.Join(filepath.Dir(path.String()), "library_documentation.xml"))
+			data, err := os.Open(filepath.Join(filepath.Dir(GDExtension.LibraryPath()), "library_documentation.xml"))
 			if err != nil {
 				if errors.Is(err, os.ErrNotExist) {
 					return

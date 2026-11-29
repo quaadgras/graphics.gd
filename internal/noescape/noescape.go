@@ -74,7 +74,7 @@ func make_native_noescape(constructor gdextension.FunctionID, result unsafe.Poin
 
 //go:linkname make_native graphics.gd/internal/noescape.make_native_noescape
 func make_native(constructor gdextension.FunctionID, result unsafe.Pointer, shape gdextension.Shape, ptr unsafe.Pointer) {
-	gdcast.To[gdunsafe.DynamicConstructor](constructor).ShapedCall(gdunsafe.Shape(shape), ptr, result)
+	gdcast.To[gdunsafe.DynamicConstructor](constructor).CallShaped(gdunsafe.Shape(shape), ptr, result)
 }
 
 func CallStatic[T any](method gdextension.MethodForClass, shape gdextension.Shape, args any) T {

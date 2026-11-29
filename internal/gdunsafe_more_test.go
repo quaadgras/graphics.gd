@@ -47,7 +47,6 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		text(gd.VersionBuild())
 		text(gd.VersionHash())
-		text(gdunsafe.LibraryLocation())
 	})
 
 	t.Run("Memory", func(t *testing.T) {
@@ -101,7 +100,7 @@ func TestUnsafeMore(t *testing.T) {
 		// An encoding's text is a Go string of its bytes: UTF-16 in the
 		// platform's byte order, two bytes to a unit.
 		const sample = "héllo, wörld ✓"
-		s8 := gdunsafe.UTF8.DecodeString(sample)
+		s8 := gdunsafe.UTF8.Decode(sample)
 		if got := gdunsafe.UTF8.EncodeToString(s8); got != sample {
 			t.Fatalf("UTF-8: %q", got)
 		}
@@ -116,7 +115,7 @@ func TestUnsafeMore(t *testing.T) {
 			}
 		}
 		for _, enc := range []gdunsafe.Encoding{gdunsafe.UTF16, gdunsafe.UTF32, gdunsafe.Wide} {
-			back := enc.DecodeString(enc.EncodeToString(s8))
+			back := enc.Decode(enc.EncodeToString(s8))
 			if got := gdunsafe.UTF8.EncodeToString(back); got != sample {
 				t.Fatalf("encoding %d and back: %q", enc, got)
 			}
@@ -126,13 +125,13 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("UTF-32: %d bytes", got)
 		}
 		gdunsafe.Free(s8)
-		latin := gdunsafe.Latin1.DecodeString("plain")
+		latin := gdunsafe.Latin1.Decode("plain")
 		if got := gdunsafe.Latin1.EncodeToString(latin); got != "plain" {
 			t.Fatalf("latin1: %q", got)
 		}
 		gdunsafe.Free(latin)
 
-		s := gdunsafe.UTF8.DecodeString("añb")
+		s := gdunsafe.UTF8.Decode("añb")
 		if got := []rune{s.Index(0), s.Index(1), s.Index(2)}; string(got) != "añb" {
 			t.Fatalf("runes %q", string(got))
 		}
@@ -140,7 +139,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("rune through the pointer: %q", got)
 		}
 		buf := make([]byte, 2)
-		if n := gdunsafe.UTF8.Encode(s, buf); n != 4 {
+		if n := gdunsafe.UTF8.EncodeToBytes(s, buf); n != 4 {
 			t.Fatalf("Encode into a short buffer reports %d bytes, want the 4 it needs", n)
 		}
 		s.Resize(2) // one character and the terminator
@@ -303,7 +302,7 @@ func TestUnsafeMore(t *testing.T) {
 		if nodes.Variant() != variant.TypeObject || nodes.Shape() != gdunsafe.ShapeObject || nodes.Class() != gdunsafe.Class(intern("Node")) {
 			t.Fatal("the type of a class is not that of its objects")
 		}
-		na := gdunsafe.ConstructorFor[gdunsafe.Array](0).ShapedCall(gdunsafe.ShapeArray, nil)
+		na := gdunsafe.ConstructorFor[gdunsafe.Array](0).CallShaped(gdunsafe.ShapeArray, nil)
 		na.SetType(nodes)
 		nv := gdunsafe.NewVariant(na)
 		gdunsafe.Free(na)
@@ -313,7 +312,7 @@ func TestUnsafeMore(t *testing.T) {
 		nv.Free()
 
 		// An array can be told its type while there is one reference to it.
-		ta := gdunsafe.ConstructorFor[gdunsafe.Array](0).ShapedCall(gdunsafe.ShapeArray, nil)
+		ta := gdunsafe.ConstructorFor[gdunsafe.Array](0).CallShaped(gdunsafe.ShapeArray, nil)
 		ta.SetType(gdunsafe.TypeFor[int64]())
 		tv := gdunsafe.NewVariant(ta)
 		defer tv.Free()
@@ -388,27 +387,27 @@ func TestUnsafeMore(t *testing.T) {
 		// Vector2(x: float, y: float) is the fourth of its constructors.
 		args := struct{ x, y float64 }{3, 4}
 		shape := gdunsafe.ShapeVector2.With(gdunsafe.ShapeFloat).With(gdunsafe.ShapeFloat)
-		if got := gdunsafe.ConstructorFor[Vector2.XY](3).ShapedCall(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
+		if got := gdunsafe.ConstructorFor[Vector2.XY](3).CallShaped(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) = %v", got)
 		}
 		var made Vector2.XY
-		gdunsafe.TypeFrom(variant.TypeVector2).DynamicConstructor(3).ShapedCall(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
+		gdunsafe.TypeFrom(variant.TypeVector2).DynamicConstructor(3).CallShaped(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
 		if made != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) by its type = %v", made)
 		}
 		// String.length() takes nothing and returns an integer.
-		s := gdunsafe.UTF8.DecodeString("four")
+		s := gdunsafe.UTF8.Decode("four")
 		var length int64
-		gdunsafe.TypeFrom(variant.TypeString).DynamicMethod(intern("length"), 3173160232).ShapedCall(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
+		gdunsafe.TypeFrom(variant.TypeString).MethodByName("length", 3173160232).CallShaped(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
 		gdunsafe.Free(s)
 		if length != 4 {
 			t.Fatalf("length of \"four\" = %d", length)
 		}
 		// rid_allocate_id() takes nothing and returns an integer.
-		allocate := gdunsafe.UtilityOf(intern("rid_allocate_id"), 701202648)
+		allocate := gdunsafe.UtilityByName("rid_allocate_id", 701202648)
 		var first, second int64
-		allocate.ShapedCall(gdunsafe.ShapeInt, nil, unsafe.Pointer(&first))
-		allocate.ShapedCall(gdunsafe.ShapeInt, nil, unsafe.Pointer(&second))
+		allocate.CallShaped(gdunsafe.ShapeInt, nil, unsafe.Pointer(&first))
+		allocate.CallShaped(gdunsafe.ShapeInt, nil, unsafe.Pointer(&second))
 		if first == 0 || second == first {
 			t.Fatalf("ids %d and %d", first, second)
 		}
@@ -438,14 +437,14 @@ func TestUnsafeMore(t *testing.T) {
 		node := gdunsafe.Class(intern("Node"))
 		parent, child := gdunsafe.New(node), gdunsafe.New(node)
 		defer parent.Free() // frees its children with it
-		count := node.Method(intern("get_child_count"), 894402480)
-		addChild := node.Method(intern("add_child"), 3863233950)
+		count := node.MethodByName("get_child_count", 894402480)
+		addChild := node.MethodByName("add_child", 3863233950)
 		if count == (gdunsafe.Method{}) || addChild == (gdunsafe.Method{}) {
 			t.Fatal("methods of Node")
 		}
 		internal := struct{ internal bool }{}
 		countShape := gdunsafe.ShapeInt.With(gdunsafe.ShapeBool)
-		if got := parent.ShapedCall[int64](count, countShape, unsafe.Pointer(&internal)); got != 0 {
+		if got := parent.CallShaped[int64](count, countShape, unsafe.Pointer(&internal)); got != 0 {
 			t.Fatalf("children before: %d", got)
 		}
 		// A call with no result may be held back: one with a result comes
@@ -456,11 +455,11 @@ func TestUnsafeMore(t *testing.T) {
 			mode     int64
 		}{node: child}
 		addShape := gdunsafe.Shape(0).With(gdunsafe.ShapeObject).With(gdunsafe.ShapeBool).With(gdunsafe.ShapeInt)
-		parent.ShapedCall[struct{}](addChild, addShape, unsafe.Pointer(&add))
-		if got := parent.ShapedCall[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
+		parent.CallShaped[struct{}](addChild, addShape, unsafe.Pointer(&add))
+		if got := parent.CallShaped[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children after: %d", got)
 		}
-		if got := parent.ShapedCallNow[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
+		if got := parent.CallShapedNow[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children, asked at once: %d", got)
 		}
 		if _, err := parent.Call(count, gdunsafe.NewVariant(false), gdunsafe.NewVariant(false)); !err.Failed() {
@@ -514,7 +513,7 @@ func TestUnsafeMore(t *testing.T) {
 		ring.Threads.Run(func() {
 			name.RegisterConstant("", "ANSWER", 42, false)
 			arguments := gdunsafe.NewPropertyList(1)
-			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.DecodeString("")})
+			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.Decode("")})
 			if info := arguments.Info(); info.Type != variant.TypeInt || info.Name != intern("amount") {
 				t.Errorf("the property that was pushed reads back as %v", info)
 			}

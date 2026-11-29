@@ -81,13 +81,12 @@ func linkBuiltin() {
 		for method := range class.Type.Fields() {
 			method.Name = strings.TrimSuffix(method.Name, "_")
 			direct := reflect.NewAt(method.Type, unsafe.Add(value.UnsafePointer(), method.Offset))
-			methodName := NewStringName(method.Name)
 			hash, err := strconv.ParseInt(method.Tag.Get("hash"), 10, 64)
 			if err != nil {
 				panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 			}
 			vtype, _ := variantTypeFromName(class.Name)
-			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.TypeFrom(variant.Type(vtype)).DynamicMethod(gdcast.StringName(pointers.Get(methodName)), hash))
+			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.TypeFrom(variant.Type(vtype)).MethodByName(method.Name, hash))
 		}
 	}
 }
@@ -105,16 +104,12 @@ func LinkMethods(className gdextension.StringName, methods any, editor bool) {
 
 		method.Name = strings.TrimSuffix(method.Name, "_")
 
-		methodName := NewStringName(method.Name)
-
 		hash, err := strconv.ParseInt(method.Tag.Get("hash"), 10, 64)
 		if err != nil {
 			panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 		}
 		// 0 for a method that the engine was built without.
-		*(direct.Interface().(*gdextension.MethodForClass)) = gdcast.MethodWord(gdcast.Class(className).Method(gdcast.StringName(pointers.Get(methodName)), hash))
-
-		methodName.Free()
+		*(direct.Interface().(*gdextension.MethodForClass)) = gdcast.MethodWord(gdcast.Class(className).MethodByName(method.Name, hash))
 	}
 }
 

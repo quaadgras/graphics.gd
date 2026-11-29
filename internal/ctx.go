@@ -18,7 +18,7 @@ import (
 
 // String returns a [String] from a standard UTF8 Go string.
 func NewString(s string) String {
-	return pointers.New[String](gdcast.StringWord(gdunsafe.UTF8.DecodeString(s)))
+	return pointers.New[String](gdcast.StringWord(gdunsafe.UTF8.Decode(s)))
 }
 
 // StringName returns a [StringName] from a standard UTF8 Go string.

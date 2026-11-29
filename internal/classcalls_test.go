@@ -50,9 +50,9 @@ func TestClassCalls(t *testing.T) {
 		if got := image.UnsafeData().Add(4).Get(); got != 255 {
 			t.Fatalf("UnsafeData: red of the second pixel is %d", got)
 		}
-		image.UnsafeEdit().Add(5).Set(128)
+		image.UnsafeMutate().Add(5).Set(128)
 		if got := image.ByteAt(5); got != 128 {
-			t.Fatalf("UnsafeEdit: green of the second pixel is %d", got)
+			t.Fatalf("UnsafeMutate: green of the second pixel is %d", got)
 		}
 	})
 	t.Run("XMLParser", func(t *testing.T) {

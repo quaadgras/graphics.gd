@@ -1151,7 +1151,7 @@ func setFrameNotifications(wanted bool) { C.gdu_set_frame_notifications(C.bool(w
 // virtualEntry returns what setVirtualEntry was last given.
 func virtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
 
-// ShapedCall calls a method with the arguments at args, packed as shape
+// CallShaped calls a method with the arguments at args, packed as shape
 // says, and returns its result, which the caller knows to be a T: use
 // struct{} for a method with no result.
 //
@@ -1160,7 +1160,7 @@ func virtualEntry() unsafe.Pointer { return C.gdu_get_virtual_entry() }
 // next returns from a callback, or at the end of the frame. From a
 // goroutine that is on neither the main thread nor one of the engine's, the
 // call is handed to the main thread, and one with a result waits for it.
-func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
+func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
 	var result T
 	if unsafe.Sizeof(result) == 0 {
 		if threadcheck.Main() {
@@ -1203,10 +1203,10 @@ func (obj Object) ShapedCall[T Returnable](method Method, shape Shape, args unsa
 	return crossingCall[T](obj.raw, method.raw, shape, args)
 }
 
-// ShapedCallNow is [Object.ShapedCall] on the calling thread and at once, whatever
+// CallShapedNow is [Object.CallShaped] on the calling thread and at once, whatever
 // thread that is and whatever calls are being held back: for the methods
 // the engine itself guards against concurrent use.
-func (obj Object) ShapedCallNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
+func (obj Object) CallShapedNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
 	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
 		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
 			return residentCall[T](obj.raw, method.raw, shape, n, args)
