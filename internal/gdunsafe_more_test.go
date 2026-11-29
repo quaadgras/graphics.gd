@@ -11,6 +11,7 @@ import (
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
+	"graphics.gd/variant/Transform3D"
 	"graphics.gd/variant/Vector2"
 )
 
@@ -78,6 +79,21 @@ func TestUnsafeMore(t *testing.T) {
 		// AudioFrame is two 32-bit floats.
 		if size := gdunsafe.Sizeof(intern("AudioFrame")); size != 8 {
 			t.Fatalf("sizeof(AudioFrame) = %d", size)
+		}
+		// The builtin types are as this module lays them out.
+		for name, want := range map[string]uintptr{
+			"Vector2":          unsafe.Sizeof(Vector2.XY{}),
+			"Transform3D":      unsafe.Sizeof(Transform3D.BasisOrigin{}),
+			"int":              8,
+			"String":           unsafe.Sizeof(gdunsafe.String{}),
+			"Callable":         unsafe.Sizeof(gdunsafe.Callable{}),
+			"PackedInt32Array": unsafe.Sizeof(gdunsafe.PackedArray[int32]{}),
+			"Object":           unsafe.Sizeof(uintptr(0)),
+			"Variant":          unsafe.Sizeof(gdunsafe.Variant{}),
+		} {
+			if size := gdunsafe.Sizeof(intern(name)); size != int(want) {
+				t.Fatalf("sizeof(%s) = %d, not %d", name, size, want)
+			}
 		}
 	})
 

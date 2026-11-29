@@ -16,6 +16,7 @@ package gdunsafe
 import (
 	"reflect"
 	"structs"
+	"sync"
 	"sync/atomic"
 	"unsafe"
 
@@ -696,9 +697,34 @@ func (ptr MutablePointer) Free(padded bool) { gd_memory_free(ptr, padded) }
 // Clear zeroes size bytes.
 func (ptr MutablePointer) Clear(size uintptr) { gd_memory_clear(ptr, int64(size)) }
 
-// Sizeof returns the size of one of the engine's native structs, 0 if there
-// is none of that name.
-func Sizeof(nativeStruct StringName) int { return int(gd_memory_sizeof(nativeStruct.raw)) }
+// Sizeof returns the size of a value of the named type: one of the engine's
+// builtin types (such as "Vector2", "Variant" or "Object", which is the size
+// of a pointer to one) or of its native structs (such as "AudioFrame"). It
+// is 0 if there is no type of that name.
+func Sizeof(name StringName) int {
+	if size, ok := builtinSizes()[name.raw]; ok {
+		return size
+	}
+	return int(gd_memory_sizeof(name.raw))
+}
+
+// builtinSizes has the size of each builtin type, by its name: as this
+// module's types for them are laid out, which is how the engine lays out
+// its own, for the precision it was built with.
+var builtinSizes = sync.OnceValue(func() map[word]int {
+	sizes := make(map[word]int, len(typeInfos)+1)
+	name := func(text string) word { return UTF8.Intern(text).raw }
+	for rtype, info := range typeInfos {
+		if info.vtype == variant.TypeNil {
+			continue
+		}
+		typeName := TypeFrom(info.vtype).Name()
+		sizes[name(UTF8.Text(typeName))] = int(rtype.Size())
+		Free(typeName)
+	}
+	sizes[name("Variant")] = int(unsafe.Sizeof(Variant{}))
+	return sizes
+})
 
 // Add returns the pointer offset bytes further on.
 func (ptr PointerTo[T]) Add(offset uintptr) PointerTo[T] { return ptr + PointerTo[T](offset) }
