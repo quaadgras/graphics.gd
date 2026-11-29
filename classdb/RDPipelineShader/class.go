@@ -210,14 +210,14 @@ func (self class) GetShader() RID.Any { //gd:RDPipelineShader.get_shader
 	return ret
 }
 func (self class) SetSpecializationConstants(specialization_constants Array.Contains[[1]gdclass.RDPipelineSpecializationConstant]) { //gd:RDPipelineShader.set_specialization_constants
-	r_args := struct{ specialization_constants gdextension.Array }{pointers.Get(gd.InternalArray(specialization_constants))}
+	r_args := struct{ specialization_constants gdunsafe.Array }{pointers.Get(gd.InternalArray(specialization_constants))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_specialization_constants), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(specialization_constants)
 }
 func (self class) GetSpecializationConstants() Array.Contains[[1]gdclass.RDPipelineSpecializationConstant] { //gd:RDPipelineShader.get_specialization_constants
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_specialization_constants), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_specialization_constants), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.RDPipelineSpecializationConstant](pointers.New[gd.Array](r_ret)))
 	return ret

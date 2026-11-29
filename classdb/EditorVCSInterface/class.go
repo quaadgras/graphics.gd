@@ -1024,7 +1024,7 @@ func (self class) CreateStatusFile(file_path String.Readable, change_type Change
 func (self class) AddDiffHunksIntoDiffFile(diff_file Dictionary.Any, diff_hunks Array.Contains[Dictionary.Any]) Dictionary.Any { //gd:EditorVCSInterface.add_diff_hunks_into_diff_file
 	r_args := struct {
 		diff_file  gdextension.Dictionary
-		diff_hunks gdextension.Array
+		diff_hunks gdunsafe.Array
 	}{pointers.Get(gd.InternalDictionary(diff_file)), pointers.Get(gd.InternalArray(diff_hunks))}
 	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.add_diff_hunks_into_diff_file), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1036,7 +1036,7 @@ func (self class) AddDiffHunksIntoDiffFile(diff_file Dictionary.Any, diff_hunks 
 func (self class) AddLineDiffsIntoDiffHunk(diff_hunk Dictionary.Any, line_diffs Array.Contains[Dictionary.Any]) Dictionary.Any { //gd:EditorVCSInterface.add_line_diffs_into_diff_hunk
 	r_args := struct {
 		diff_hunk  gdextension.Dictionary
-		line_diffs gdextension.Array
+		line_diffs gdunsafe.Array
 	}{pointers.Get(gd.InternalDictionary(diff_hunk)), pointers.Get(gd.InternalArray(line_diffs))}
 	var r_ret = gdcast.To[gdextension.Dictionary](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.add_line_diffs_into_diff_hunk), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())

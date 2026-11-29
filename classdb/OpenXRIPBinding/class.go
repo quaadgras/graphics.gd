@@ -286,14 +286,14 @@ func (self class) GetBindingModifier(index int64) [1]gdclass.OpenXRActionBinding
 	return ret
 }
 func (self class) SetBindingModifiers(binding_modifiers Array.Any) { //gd:OpenXRIPBinding.set_binding_modifiers
-	r_args := struct{ binding_modifiers gdextension.Array }{pointers.Get(gd.InternalArray(binding_modifiers))}
+	r_args := struct{ binding_modifiers gdunsafe.Array }{pointers.Get(gd.InternalArray(binding_modifiers))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_binding_modifiers), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(binding_modifiers)
 }
 func (self class) GetBindingModifiers() Array.Any { //gd:OpenXRIPBinding.get_binding_modifiers
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_binding_modifiers), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_binding_modifiers), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

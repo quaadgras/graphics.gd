@@ -836,14 +836,14 @@ func (self class) GetSurfaceCount() int64 { //gd:Mesh.get_surface_count
 }
 func (self class) SurfaceGetArrays(surf_idx int64) Array.Any { //gd:Mesh.surface_get_arrays
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.surface_get_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.surface_get_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SurfaceGetBlendShapeArrays(surf_idx int64) Array.Contains[Array.Any] { //gd:Mesh.surface_get_blend_shape_arrays
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.surface_get_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.surface_get_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Array.Any](pointers.New[gd.Array](r_ret)))
 	return ret

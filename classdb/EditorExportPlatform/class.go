@@ -516,7 +516,7 @@ func (self class) FindExportTemplate(template_file_name String.Readable) Diction
 }
 func (self class) GetCurrentPresets() Array.Any { //gd:EditorExportPlatform.get_current_presets
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_current_presets), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_current_presets), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -728,7 +728,7 @@ func (self class) SshRunOnRemote(host String.Readable, port String.Readable, ssh
 		port     gdextension.String
 		ssh_arg  gdextension.PackedArray[gdextension.String]
 		cmd_args gdextension.String
-		output   gdextension.Array
+		output   gdunsafe.Array
 		port_fwd int64
 	}{pointers.Get(gd.InternalString(host)), pointers.Get(gd.InternalString(port)), pointers.Get(gd.InternalPackedStrings(ssh_arg)), pointers.Get(gd.InternalString(cmd_args)), pointers.Get(gd.InternalArray(output)), port_fwd}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.ssh_run_on_remote), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeString<<16)|(gdextension.SizeArray<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))

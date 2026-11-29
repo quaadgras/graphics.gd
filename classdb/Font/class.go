@@ -741,14 +741,14 @@ func (self Instance) SetFallbacks(value []Instance) Instance { //gd:Font.fallbac
 }
 
 func (self class) SetFallbacks(fallbacks Array.Contains[[1]gdclass.Font]) { //gd:Font.set_fallbacks
-	r_args := struct{ fallbacks gdextension.Array }{pointers.Get(gd.InternalArray(fallbacks))}
+	r_args := struct{ fallbacks gdunsafe.Array }{pointers.Get(gd.InternalArray(fallbacks))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fallbacks), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fallbacks)
 }
 func (self class) GetFallbacks() Array.Contains[[1]gdclass.Font] { //gd:Font.get_fallbacks
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_fallbacks), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_fallbacks), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Font](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -776,7 +776,7 @@ func (self class) FindVariation(variation_coordinates Dictionary.Any, face_index
 }
 func (self class) GetRids() Array.Contains[RID.Any] { //gd:Font.get_rids
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_rids), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_rids), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret

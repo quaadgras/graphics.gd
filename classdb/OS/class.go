@@ -1655,7 +1655,7 @@ func (self class) Execute(path String.Readable, arguments Packed.Strings, output
 	r_args := struct {
 		path         gdextension.String
 		arguments    gdextension.PackedArray[gdextension.String]
-		output       gdextension.Array
+		output       gdunsafe.Array
 		read_stderr  bool
 		open_console bool
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(arguments)), pointers.Get(gd.InternalArray(output)), read_stderr, open_console}

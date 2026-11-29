@@ -204,7 +204,7 @@ func (self class) Create(format Image.Format, width int64, height int64, depth i
 		height      int64
 		depth       int64
 		use_mipmaps bool
-		data        gdextension.Array
+		data        gdunsafe.Array
 	}{format, width, height, depth, use_mipmaps, pointers.Get(gd.InternalArray(data))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeArray<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -213,7 +213,7 @@ func (self class) Create(format Image.Format, width int64, height int64, depth i
 	return ret
 }
 func (self class) Update(data Array.Contains[[1]gdclass.Image]) { //gd:ImageTexture3D.update
-	r_args := struct{ data gdextension.Array }{pointers.Get(gd.InternalArray(data))}
+	r_args := struct{ data gdunsafe.Array }{pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)

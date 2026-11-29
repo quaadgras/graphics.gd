@@ -309,7 +309,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) ComputeConvexMeshPoints(planes Array.Contains[Plane.NormalD]) Packed.Array[Vector3.XYZ] { //gd:Geometry3D.compute_convex_mesh_points
 	once.Do(singleton)
-	r_args := struct{ planes gdextension.Array }{pointers.Get(gd.InternalArray(planes))}
+	r_args := struct{ planes gdunsafe.Array }{pointers.Get(gd.InternalArray(planes))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.compute_convex_mesh_points), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(planes)
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
@@ -318,7 +318,7 @@ func (self class) ComputeConvexMeshPoints(planes Array.Contains[Plane.NormalD]) 
 func (self class) BuildBoxPlanes(extents Vector3.XYZ) Array.Contains[Plane.NormalD] { //gd:Geometry3D.build_box_planes
 	once.Do(singleton)
 	r_args := struct{ extents Vector3.XYZ }{extents}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_box_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_box_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -330,7 +330,7 @@ func (self class) BuildCylinderPlanes(radius float64, height float64, sides int6
 		sides  int64
 		axis   Vector3.Axis
 	}{radius, height, sides, axis}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_cylinder_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_cylinder_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -343,7 +343,7 @@ func (self class) BuildCapsulePlanes(radius float64, height float64, sides int64
 		lats   int64
 		axis   Vector3.Axis
 	}{radius, height, sides, lats, axis}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_capsule_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.build_capsule_planes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -448,7 +448,7 @@ func (self class) SegmentIntersectsConvex(from Vector3.XYZ, to Vector3.XYZ, plan
 	r_args := struct {
 		from   Vector3.XYZ
 		to     Vector3.XYZ
-		planes gdextension.Array
+		planes gdunsafe.Array
 	}{from, to, pointers.Get(gd.InternalArray(planes))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.segment_intersects_convex), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(planes)

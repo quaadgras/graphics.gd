@@ -1484,7 +1484,7 @@ func (self class) GetLayerForBodyRid(body RID.Any) int64 { //gd:TileMap.get_laye
 func (self class) GetPattern(layer int64, coords_array Array.Contains[Vector2i.XY]) [1]gdclass.TileMapPattern { //gd:TileMap.get_pattern
 	r_args := struct {
 		layer        int64
-		coords_array gdextension.Array
+		coords_array gdunsafe.Array
 	}{layer, pointers.Get(gd.InternalArray(coords_array))}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_pattern), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
@@ -1517,7 +1517,7 @@ func (self class) SetPattern(layer int64, position Vector2i.XY, pattern [1]gdcla
 func (self class) SetCellsTerrainConnect(layer int64, cells Array.Contains[Vector2i.XY], terrain_set int64, terrain int64, ignore_empty_terrains bool) { //gd:TileMap.set_cells_terrain_connect
 	r_args := struct {
 		layer                 int64
-		cells                 gdextension.Array
+		cells                 gdunsafe.Array
 		terrain_set           int64
 		terrain               int64
 		ignore_empty_terrains bool
@@ -1529,7 +1529,7 @@ func (self class) SetCellsTerrainConnect(layer int64, cells Array.Contains[Vecto
 func (self class) SetCellsTerrainPath(layer int64, path Array.Contains[Vector2i.XY], terrain_set int64, terrain int64, ignore_empty_terrains bool) { //gd:TileMap.set_cells_terrain_path
 	r_args := struct {
 		layer                 int64
-		path                  gdextension.Array
+		path                  gdunsafe.Array
 		terrain_set           int64
 		terrain               int64
 		ignore_empty_terrains bool
@@ -1565,14 +1565,14 @@ func (self class) NotifyRuntimeTileDataUpdate(layer int64) { //gd:TileMap.notify
 }
 func (self class) GetSurroundingCells(coords Vector2i.XY) Array.Contains[Vector2i.XY] { //gd:TileMap.get_surrounding_cells
 	r_args := struct{ coords Vector2i.XY }{coords}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surrounding_cells), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surrounding_cells), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedCells(layer int64) Array.Contains[Vector2i.XY] { //gd:TileMap.get_used_cells
 	r_args := struct{ layer int64 }{layer}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_used_cells), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_used_cells), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -1584,7 +1584,7 @@ func (self class) GetUsedCellsById(layer int64, source_id int64, atlas_coords Ve
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
 	}{layer, source_id, atlas_coords, alternative_tile}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_used_cells_by_id), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_used_cells_by_id), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret

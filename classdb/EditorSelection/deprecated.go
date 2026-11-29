@@ -31,7 +31,7 @@ func (self Instance) GetTransformableSelectedNodes() []Node.Instance { //gd:Edit
 // [GetTopSelectedNodes]: https://pkg.go.dev/graphics.gd/classdb/EditorSelection#Instance.GetTopSelectedNodes
 func (self class) GetTransformableSelectedNodes() Array.Contains[[1]gdclass.Node] { //gd:EditorSelection.get_transformable_selected_nodes
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_transformable_selected_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_transformable_selected_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Node](pointers.New[gd.Array](r_ret)))
 	return ret

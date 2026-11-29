@@ -1,6 +1,7 @@
 package gd
 
 import (
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
@@ -23,7 +24,7 @@ type Signal pointers.Type[Signal, gdextension.Signal]
 type Callable pointers.Type[Callable, gdextension.Callable]
 
 type Dictionary pointers.Type[Dictionary, gdextension.Dictionary]
-type Array pointers.Type[Array, gdextension.Array]
+type Array pointers.Type[Array, gdunsafe.Array]
 type String pointers.Type[String, gdextension.String]
 type StringName pointers.Type[StringName, gdextension.StringName]
 type NodePath pointers.Type[NodePath, gdextension.NodePath]

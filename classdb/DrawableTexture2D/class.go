@@ -305,8 +305,8 @@ func (self class) BlitRect(rect Rect2i.PositionSize, source [1]gdclass.Texture2D
 func (self class) BlitRectMulti(rect Rect2i.PositionSize, sources Array.Contains[[1]gdclass.Texture2D], extra_targets Array.Contains[[1]gdclass.DrawableTexture2D], modulate Color.RGBA, mipmap int64, material [1]gdclass.Material) { //gd:DrawableTexture2D.blit_rect_multi
 	r_args := struct {
 		rect          Rect2i.PositionSize
-		sources       gdextension.Array
-		extra_targets gdextension.Array
+		sources       gdunsafe.Array
+		extra_targets gdunsafe.Array
 		modulate      Color.RGBA
 		mipmap        int64
 		material      gdextension.Object

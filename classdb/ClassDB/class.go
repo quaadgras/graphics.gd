@@ -495,7 +495,7 @@ func (self class) ClassGetSignalList(class_ String.Name, no_inheritance bool) Ar
 		class_         gdextension.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_signal_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_signal_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -506,7 +506,7 @@ func (self class) ClassGetPropertyList(class_ String.Name, no_inheritance bool) 
 		class_         gdextension.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_property_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_property_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -605,7 +605,7 @@ func (self class) ClassGetMethodList(class_ String.Name, no_inheritance bool) Ar
 		class_         gdextension.StringName
 		no_inheritance bool
 	}{pointers.Get(gd.InternalStringName(class_)), no_inheritance}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_method_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.class_get_method_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(class_)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret

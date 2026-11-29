@@ -573,8 +573,8 @@ func (self class) GetBlendShapeMode() Mesh.BlendShapeMode { //gd:ArrayMesh.get_b
 func (self class) AddSurfaceFromArrays(primitive Mesh.PrimitiveType, arrays Array.Any, blend_shapes Array.Contains[Array.Any], lods Dictionary.Any, flags Mesh.ArrayFormat) { //gd:ArrayMesh.add_surface_from_arrays
 	r_args := struct {
 		primitive    Mesh.PrimitiveType
-		arrays       gdextension.Array
-		blend_shapes gdextension.Array
+		arrays       gdunsafe.Array
+		blend_shapes gdunsafe.Array
 		lods         gdextension.Dictionary
 		flags        Mesh.ArrayFormat
 	}{primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), flags}

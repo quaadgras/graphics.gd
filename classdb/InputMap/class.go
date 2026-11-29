@@ -316,7 +316,7 @@ func (self class) HasAction(action String.Name) bool { //gd:InputMap.has_action
 func (self class) GetActions() Array.Contains[String.Name] { //gd:InputMap.get_actions
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_actions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_actions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -401,7 +401,7 @@ func (self class) ActionEraseEvents(action String.Name) { //gd:InputMap.action_e
 func (self class) ActionGetEvents(action String.Name) Array.Contains[[1]gdclass.InputEvent] { //gd:InputMap.action_get_events
 	once.Do(singleton)
 	r_args := struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.action_get_events), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.action_get_events), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.InputEvent](pointers.New[gd.Array](r_ret)))
 	return ret

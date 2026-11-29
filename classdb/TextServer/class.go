@@ -3171,7 +3171,7 @@ func (self class) FontGetOversampling(font_rid RID.Any) float64 { //gd:TextServe
 }
 func (self class) FontGetSizeCacheList(font_rid RID.Any) Array.Contains[Vector2i.XY] { //gd:TextServer.font_get_size_cache_list
 	r_args := struct{ font_rid RID.Any }{font_rid}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_size_cache_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_size_cache_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -3191,7 +3191,7 @@ func (self class) FontRemoveSizeCache(font_rid RID.Any, size Vector2i.XY) { //gd
 }
 func (self class) FontGetSizeCacheInfo(font_rid RID.Any) Array.Contains[Dictionary.Any] { //gd:TextServer.font_get_size_cache_info
 	r_args := struct{ font_rid RID.Any }{font_rid}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_size_cache_info), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_size_cache_info), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -3532,7 +3532,7 @@ func (self class) FontGetKerningList(font_rid RID.Any, size int64) Array.Contain
 		font_rid RID.Any
 		size     int64
 	}{font_rid, size}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_kerning_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.font_get_kerning_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -3862,7 +3862,7 @@ func (self class) ShapedTextGetInferredDirection(shaped RID.Any) Direction { //g
 func (self class) ShapedTextSetBidiOverride(shaped RID.Any, override Array.Any) { //gd:TextServer.shaped_text_set_bidi_override
 	r_args := struct {
 		shaped   RID.Any
-		override gdextension.Array
+		override gdunsafe.Array
 	}{shaped, pointers.Get(gd.InternalArray(override))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.shaped_text_set_bidi_override), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3967,7 +3967,7 @@ func (self class) ShapedTextAddString(shaped RID.Any, text String.Readable, font
 	r_args := struct {
 		shaped            RID.Any
 		text              gdextension.String
-		fonts             gdextension.Array
+		fonts             gdunsafe.Array
 		size              int64
 		opentype_features gdextension.Dictionary
 		language          gdextension.String
@@ -4081,7 +4081,7 @@ func (self class) ShapedSetSpanUpdateFont(shaped RID.Any, index int64, fonts Arr
 	r_args := struct {
 		shaped            RID.Any
 		index             int64
-		fonts             gdextension.Array
+		fonts             gdunsafe.Array
 		size              int64
 		opentype_features gdextension.Dictionary
 	}{shaped, index, pointers.Get(gd.InternalArray(fonts)), size, pointers.Get(gd.InternalDictionary(opentype_features))}
@@ -4240,14 +4240,14 @@ func (self class) ShapedTextHasVisibleChars(shaped RID.Any) bool { //gd:TextServ
 }
 func (self class) ShapedTextGetGlyphs(shaped RID.Any) Array.Contains[Dictionary.Any] { //gd:TextServer.shaped_text_get_glyphs
 	r_args := struct{ shaped RID.Any }{shaped}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_glyphs), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_glyphs), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ShapedTextSortLogical(shaped RID.Any) Array.Contains[Dictionary.Any] { //gd:TextServer.shaped_text_sort_logical
 	r_args := struct{ shaped RID.Any }{shaped}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_sort_logical), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_sort_logical), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -4319,7 +4319,7 @@ func (self class) ShapedTextGetEllipsisPos(shaped RID.Any) int64 { //gd:TextServ
 }
 func (self class) ShapedTextGetEllipsisGlyphs(shaped RID.Any) Array.Contains[Dictionary.Any] { //gd:TextServer.shaped_text_get_ellipsis_glyphs
 	r_args := struct{ shaped RID.Any }{shaped}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_ellipsis_glyphs), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_ellipsis_glyphs), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -4342,7 +4342,7 @@ func (self class) ShapedTextOverrunTrimToWidth(shaped RID.Any, width float64, ov
 }
 func (self class) ShapedTextGetObjects(shaped RID.Any) Array.Any { //gd:TextServer.shaped_text_get_objects
 	r_args := struct{ shaped RID.Any }{shaped}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_objects), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.shaped_text_get_objects), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -4675,10 +4675,10 @@ func (self class) StringToTitle(s String.Readable, language String.Readable) Str
 func (self class) ParseStructuredText(parser_type StructuredTextParser, args Array.Any, text String.Readable) Array.Contains[Vector3i.XYZ] { //gd:TextServer.parse_structured_text
 	r_args := struct {
 		parser_type StructuredTextParser
-		args        gdextension.Array
+		args        gdunsafe.Array
 		text        gdextension.String
 	}{parser_type, pointers.Get(gd.InternalArray(args)), pointers.Get(gd.InternalString(text))}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.parse_structured_text), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.parse_structured_text), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(args)
 	runtime.KeepAlive(text)

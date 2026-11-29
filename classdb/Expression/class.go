@@ -286,7 +286,7 @@ func (self class) Parse(expression String.Readable, input_names Packed.Strings) 
 }
 func (self class) Execute(inputs Array.Any, base_instance [1]gdreference.Object, show_error bool, const_calls_only bool) variant.Any { //gd:Expression.execute
 	r_args := struct {
-		inputs           gdextension.Array
+		inputs           gdunsafe.Array
 		base_instance    gdextension.Object
 		show_error       bool
 		const_calls_only bool

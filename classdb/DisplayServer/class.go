@@ -2360,7 +2360,7 @@ func (self class) TtsIsPaused() bool { //gd:DisplayServer.tts_is_paused
 func (self class) TtsGetVoices() Array.Contains[Dictionary.Any] { //gd:DisplayServer.tts_get_voices
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.tts_get_voices), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.tts_get_voices), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -2526,7 +2526,7 @@ func (self class) ClipboardGetPrimary() String.Readable { //gd:DisplayServer.cli
 func (self class) GetDisplayCutouts() Array.Contains[Rect2.PositionSize] { //gd:DisplayServer.get_display_cutouts
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_display_cutouts), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_display_cutouts), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Rect2.PositionSize](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -3326,7 +3326,7 @@ func (self class) FileDialogWithOptionsShow(title String.Readable, current_direc
 		show_hidden       bool
 		mode              FileDialogMode
 		filters           gdextension.PackedArray[gdextension.String]
-		options           gdextension.Array
+		options           gdunsafe.Array
 		callback          gdextension.Callable
 		parent_window_id  int64
 	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(root)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalArray(options)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}

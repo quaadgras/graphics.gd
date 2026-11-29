@@ -2300,7 +2300,7 @@ func (self class) TextureCreate(format [1]gdclass.RDTextureFormat, view [1]gdcla
 	r_args := struct {
 		format gdextension.Object
 		view   gdextension.Object
-		data   gdextension.Array
+		data   gdunsafe.Array
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureFormat(format[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])), pointers.Get(gd.InternalArray(data))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2477,7 +2477,7 @@ func (self class) TextureGetFormat(texture RID.Any) [1]gdclass.RDTextureFormat {
 }
 func (self class) FramebufferFormatCreate(attachments Array.Contains[[1]gdclass.RDAttachmentFormat], view_count int64) int64 { //gd:RenderingDevice.framebuffer_format_create
 	r_args := struct {
-		attachments gdextension.Array
+		attachments gdunsafe.Array
 		view_count  int64
 	}{pointers.Get(gd.InternalArray(attachments)), view_count}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_create), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2488,8 +2488,8 @@ func (self class) FramebufferFormatCreate(attachments Array.Contains[[1]gdclass.
 }
 func (self class) FramebufferFormatCreateMultipass(attachments Array.Contains[[1]gdclass.RDAttachmentFormat], passes Array.Contains[[1]gdclass.RDFramebufferPass], view_count int64) int64 { //gd:RenderingDevice.framebuffer_format_create_multipass
 	r_args := struct {
-		attachments gdextension.Array
-		passes      gdextension.Array
+		attachments gdunsafe.Array
+		passes      gdunsafe.Array
 		view_count  int64
 	}{pointers.Get(gd.InternalArray(attachments)), pointers.Get(gd.InternalArray(passes)), view_count}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_create_multipass), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
@@ -2518,7 +2518,7 @@ func (self class) FramebufferFormatGetTextureSamples(format int64, render_pass i
 }
 func (self class) FramebufferCreate(textures Array.Contains[RID.Any], validate_with_format int64, view_count int64) RID.Any { //gd:RenderingDevice.framebuffer_create
 	r_args := struct {
-		textures             gdextension.Array
+		textures             gdunsafe.Array
 		validate_with_format int64
 		view_count           int64
 	}{pointers.Get(gd.InternalArray(textures)), validate_with_format, view_count}
@@ -2530,8 +2530,8 @@ func (self class) FramebufferCreate(textures Array.Contains[RID.Any], validate_w
 }
 func (self class) FramebufferCreateMultipass(textures Array.Contains[RID.Any], passes Array.Contains[[1]gdclass.RDFramebufferPass], validate_with_format int64, view_count int64) RID.Any { //gd:RenderingDevice.framebuffer_create_multipass
 	r_args := struct {
-		textures             gdextension.Array
-		passes               gdextension.Array
+		textures             gdunsafe.Array
+		passes               gdunsafe.Array
 		validate_with_format int64
 		view_count           int64
 	}{pointers.Get(gd.InternalArray(textures)), pointers.Get(gd.InternalArray(passes)), validate_with_format, view_count}
@@ -2598,7 +2598,7 @@ func (self class) VertexBufferCreate(size_bytes int64, data Packed.Bytes, creati
 	return ret
 }
 func (self class) VertexFormatCreate(vertex_descriptions Array.Contains[[1]gdclass.RDVertexAttribute]) int64 { //gd:RenderingDevice.vertex_format_create
-	r_args := struct{ vertex_descriptions gdextension.Array }{pointers.Get(gd.InternalArray(vertex_descriptions))}
+	r_args := struct{ vertex_descriptions gdunsafe.Array }{pointers.Get(gd.InternalArray(vertex_descriptions))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.vertex_format_create), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertex_descriptions)
@@ -2609,7 +2609,7 @@ func (self class) VertexArrayCreate(vertex_count int64, vertex_format int64, src
 	r_args := struct {
 		vertex_count  int64
 		vertex_format int64
-		src_buffers   gdextension.Array
+		src_buffers   gdunsafe.Array
 		offsets       gdextension.PackedArray[int64]
 	}{vertex_count, vertex_format, pointers.Get(gd.InternalArray(src_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.vertex_array_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
@@ -2743,7 +2743,7 @@ func (self class) TextureBufferCreate(size_bytes int64, format Rendering.DataFor
 }
 func (self class) UniformSetCreate(uniforms Array.Contains[[1]gdclass.RDUniform], shader RID.Any, shader_set int64) RID.Any { //gd:RenderingDevice.uniform_set_create
 	r_args := struct {
-		uniforms   gdextension.Array
+		uniforms   gdunsafe.Array
 		shader     RID.Any
 		shader_set int64
 	}{pointers.Get(gd.InternalArray(uniforms)), shader, shader_set}
@@ -2840,7 +2840,7 @@ func (self class) RenderPipelineCreate(shader RID.Any, framebuffer_format int64,
 		color_blend_state        gdextension.Object
 		dynamic_state_flags      Rendering.PipelineDynamicStateFlags
 		for_render_pass          int64
-		specialization_constants gdextension.Array
+		specialization_constants gdunsafe.Array
 	}{shader, framebuffer_format, vertex_format, primitive, gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineRasterizationState(rasterization_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineMultisampleState(multisample_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineDepthStencilState(stencil_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineColorBlendState(color_blend_state[0])[0])), dynamic_state_flags, for_render_pass, pointers.Get(gd.InternalArray(specialization_constants))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.render_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeObject<<20)|(gdextension.SizeObject<<24)|(gdextension.SizeObject<<28)|(gdextension.SizeObject<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeInt<<40)|(gdextension.SizeArray<<44)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2862,7 +2862,7 @@ func (self class) RenderPipelineIsValid(render_pipeline RID.Any) bool { //gd:Ren
 func (self class) ComputePipelineCreate(shader RID.Any, specialization_constants Array.Contains[[1]gdclass.RDPipelineSpecializationConstant]) RID.Any { //gd:RenderingDevice.compute_pipeline_create
 	r_args := struct {
 		shader                   RID.Any
-		specialization_constants gdextension.Array
+		specialization_constants gdunsafe.Array
 	}{shader, pointers.Get(gd.InternalArray(specialization_constants))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.compute_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -2879,9 +2879,9 @@ func (self class) ComputePipelineIsValid(compute_pipeline RID.Any) bool { //gd:R
 }
 func (self class) RaytracingPipelineCreate(raygen_shaders Array.Contains[[1]gdclass.RDPipelineShader], miss_shaders Array.Contains[[1]gdclass.RDPipelineShader], hit_groups Array.Contains[[1]gdclass.RDHitGroup], max_trace_recursion_depth int64) RID.Any { //gd:RenderingDevice.raytracing_pipeline_create
 	r_args := struct {
-		raygen_shaders            gdextension.Array
-		miss_shaders              gdextension.Array
-		hit_groups                gdextension.Array
+		raygen_shaders            gdunsafe.Array
+		miss_shaders              gdunsafe.Array
+		hit_groups                gdunsafe.Array
 		max_trace_recursion_depth int64
 	}{pointers.Get(gd.InternalArray(raygen_shaders)), pointers.Get(gd.InternalArray(miss_shaders)), pointers.Get(gd.InternalArray(hit_groups)), max_trace_recursion_depth}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.raytracing_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
@@ -2901,7 +2901,7 @@ func (self class) RaytracingPipelineIsValid(raytracing_pipeline RID.Any) bool { 
 }
 func (self class) BlasCreate(geometries Array.Contains[[1]gdclass.RDAccelerationStructureGeometry], flags Rendering.AccelerationStructureFlagBits) RID.Any { //gd:RenderingDevice.blas_create
 	r_args := struct {
-		geometries gdextension.Array
+		geometries gdunsafe.Array
 		flags      Rendering.AccelerationStructureFlagBits
 	}{pointers.Get(gd.InternalArray(geometries)), flags}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.blas_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -2930,7 +2930,7 @@ func (self class) BlasBuild(blas RID.Any) Error.Code { //gd:RenderingDevice.blas
 func (self class) TlasBuild(tlas RID.Any, instances Array.Contains[[1]gdclass.RDAccelerationStructureInstance]) Error.Code { //gd:RenderingDevice.tlas_build
 	r_args := struct {
 		tlas      RID.Any
-		instances gdextension.Array
+		instances gdunsafe.Array
 	}{tlas, pointers.Get(gd.InternalArray(instances))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.tlas_build), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3076,7 +3076,7 @@ func (self class) DrawListBindVertexBuffersFormat(draw_list int64, vertex_format
 		draw_list      int64
 		vertex_format  int64
 		vertex_count   int64
-		vertex_buffers gdextension.Array
+		vertex_buffers gdunsafe.Array
 		offsets        gdextension.PackedArray[int64]
 	}{draw_list, vertex_format, vertex_count, pointers.Get(gd.InternalArray(vertex_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_vertex_buffers_format), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeArray<<16)|(gdextension.SizePackedArray<<20)), unsafe.Pointer(&r_args))

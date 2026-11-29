@@ -326,7 +326,7 @@ Called after parsing all files. You can modify the 'strings' array to add or rem
 */
 func (Instance) _customize_strings(impl func(ptr gdclass.Receiver, strings [][]string) [][]string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 0)))))
+		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(strings))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, gd.ArrayAs[[][]string](gd.InternalArray(strings)))
@@ -408,7 +408,7 @@ func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.S
 }
 func (class) _customize_strings(impl func(ptr gdclass.Receiver, strings Array.Contains[Packed.Strings]) Array.Contains[Packed.Strings]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
-		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 0)))))
+		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(strings))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, strings)

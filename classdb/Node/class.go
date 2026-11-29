@@ -2795,7 +2795,7 @@ func (self class) PrintOrphanNodes() { //gd:Node.print_orphan_nodes
 }
 func (self class) GetOrphanNodeIds() Array.Contains[int64] { //gd:Node.get_orphan_node_ids
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(0).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_orphan_node_ids), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_orphan_node_ids), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[int64](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -2856,7 +2856,7 @@ func (self class) GetChildCount(include_internal bool) int64 { //gd:Node.get_chi
 }
 func (self class) GetChildren(include_internal bool) Array.Contains[[1]gdclass.Node] { //gd:Node.get_children
 	r_args := struct{ include_internal bool }{include_internal}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_children), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_children), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Node](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -2921,7 +2921,7 @@ func (self class) FindChildren(pattern String.Readable, atype String.Readable, r
 		recursive bool
 		owned     bool
 	}{pointers.Get(gd.InternalString(pattern)), pointers.Get(gd.InternalString(atype)), recursive, owned}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.find_children), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.find_children), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(pattern)
 	runtime.KeepAlive(atype)
@@ -2946,7 +2946,7 @@ func (self class) HasNodeAndResource(path Path.ToNode) bool { //gd:Node.has_node
 }
 func (self class) GetNodeAndResource(path Path.ToNode) Array.Any { //gd:Node.get_node_and_resource
 	r_args := struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_node_and_resource), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_node_and_resource), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
@@ -3034,7 +3034,7 @@ func (self class) MoveChild(child_node [1]gdclass.Node, to_index int64) { //gd:N
 }
 func (self class) GetGroups() Array.Contains[String.Name] { //gd:Node.get_groups
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_groups), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_groups), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -3104,7 +3104,7 @@ func (self class) PropagateNotification(what int64) { //gd:Node.propagate_notifi
 func (self class) PropagateCall(method String.Name, args Array.Any, parent_first bool) { //gd:Node.propagate_call
 	r_args := struct {
 		method       gdextension.StringName
-		args         gdextension.Array
+		args         gdunsafe.Array
 		parent_first bool
 	}{pointers.Get(gd.InternalStringName(method)), pointers.Get(gd.InternalArray(args)), parent_first}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.propagate_call), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))

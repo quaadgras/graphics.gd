@@ -256,7 +256,7 @@ func (self class) AddCustomMonitor(id String.Name, callable Callable.Function, a
 	r_args := struct {
 		id        gdextension.StringName
 		callable  gdextension.Callable
-		arguments gdextension.Array
+		arguments gdunsafe.Array
 		atype     MonitorType
 	}{pointers.Get(gd.InternalStringName(id)), pointers.Get(gd.InternalCallable(callable)), pointers.Get(gd.InternalArray(arguments)), atype}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.add_custom_monitor), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
@@ -296,7 +296,7 @@ func (self class) GetMonitorModificationTime() int64 { //gd:Performance.get_moni
 func (self class) GetCustomMonitorNames() Array.Contains[String.Name] { //gd:Performance.get_custom_monitor_names
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_custom_monitor_names), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_custom_monitor_names), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }

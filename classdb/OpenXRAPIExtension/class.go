@@ -720,7 +720,7 @@ func (self class) XrResult(result int64, format String.Readable, args Array.Any)
 	r_args := struct {
 		result int64
 		format gdextension.String
-		args   gdextension.Array
+		args   gdunsafe.Array
 	}{result, pointers.Get(gd.InternalString(format)), pointers.Get(gd.InternalArray(args))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.xr_result), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

@@ -1343,7 +1343,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) GetMaps() Array.Contains[RID.Any] { //gd:NavigationServer2D.get_maps
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.get_maps), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.get_maps), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -1480,28 +1480,28 @@ func (self class) MapGetClosestPointOwner(mapping RID.Any, to_point Vector2.XY) 
 func (self class) MapGetLinks(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_links
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_links), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_links), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetRegions(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_regions
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_regions), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_regions), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetAgents(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_agents
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_agents), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_agents), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetObstacles(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_obstacles
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_obstacles), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.map_get_obstacles), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }

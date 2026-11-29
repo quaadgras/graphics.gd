@@ -3487,7 +3487,7 @@ Overrides BiDi for the structured text.
 func (Instance) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, override []any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(override))
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.TextBuffer(shaped), gd.ArrayAs[[]any](gd.InternalArray(override)))
@@ -3654,7 +3654,7 @@ func (Instance) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped R
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(text))
-		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 2)))))
+		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(fonts))
 		var size = gd.UnsafeGet[int64](p_args, 3)
 		var opentype_features = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 4)))))
@@ -3829,7 +3829,7 @@ func (Instance) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, sha
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
-		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 2)))))
+		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(fonts))
 		var size = gd.UnsafeGet[int64](p_args, 3)
 		var opentype_features = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 4)))))
@@ -4812,7 +4812,7 @@ Default implementation of the BiDi algorithm override function.
 func (Instance) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_type TextServer.StructuredTextParser, args []any, text string) []Vector3i.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var parser_type = gd.UnsafeGet[TextServer.StructuredTextParser](p_args, 0)
-		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(args))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(text))
@@ -6360,7 +6360,7 @@ func (class) _shaped_text_get_inferred_direction(impl func(ptr gdclass.Receiver,
 func (class) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, shaped RID.Any, override Array.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
-		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(override))
 		self := gdclass.ReceiverOf(class)
 		impl(self, shaped, override)
@@ -6475,7 +6475,7 @@ func (class) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(text))
-		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 2)))))
+		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(fonts))
 		var size = gd.UnsafeGet[int64](p_args, 3)
 		var opentype_features = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 4)))))
@@ -6607,7 +6607,7 @@ func (class) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, shaped
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
-		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 2)))))
+		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
 		defer pointers.End(gd.InternalArray(fonts))
 		var size = gd.UnsafeGet[int64](p_args, 3)
 		var opentype_features = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 4)))))
@@ -7322,7 +7322,7 @@ func (class) _string_to_title(impl func(ptr gdclass.Receiver, s String.Readable,
 func (class) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_type TextServer.StructuredTextParser, args Array.Any, text String.Readable) Array.Contains[Vector3i.XYZ]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var parser_type = gd.UnsafeGet[TextServer.StructuredTextParser](p_args, 0)
-		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(args))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(text))

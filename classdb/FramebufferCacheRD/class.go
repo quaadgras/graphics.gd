@@ -176,8 +176,8 @@ func New() Instance {
 
 func (self class) GetCacheMultipass(textures Array.Contains[RID.Any], passes Array.Contains[[1]gdclass.RDFramebufferPass], views int64) RID.Any { //gd:FramebufferCacheRD.get_cache_multipass
 	r_args := struct {
-		textures gdextension.Array
-		passes   gdextension.Array
+		textures gdunsafe.Array
+		passes   gdunsafe.Array
 		views    int64
 	}{pointers.Get(gd.InternalArray(textures)), pointers.Get(gd.InternalArray(passes)), views}
 	var r_ret = gdcast.Object(0).CallShaped[RID.Any](gdcast.Method(methods.get_cache_multipass), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))

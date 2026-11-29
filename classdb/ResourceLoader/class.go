@@ -401,7 +401,7 @@ func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any
 	once.Do(singleton)
 	r_args := struct {
 		path     gdextension.String
-		progress gdextension.Array
+		progress gdunsafe.Array
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalArray(progress))}
 	var r_ret = gdcast.To[ThreadLoadStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.load_threaded_get_status), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)

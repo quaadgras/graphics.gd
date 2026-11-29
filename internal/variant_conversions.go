@@ -351,7 +351,7 @@ func CutVariant(v any, cut bool) Variant {
 			var arg = pointers.Cut(val, cut)
 			loadVariant(&ret, gdextension.TypeDictionary, unsafe.Pointer(&arg))
 		case Array:
-			if pointers.Get(val) == (gdextension.Array{}) {
+			if pointers.Get(val) == (gdunsafe.Array{}) {
 				return Variant{}
 			}
 			var arg = pointers.Cut(val, cut)
@@ -462,7 +462,7 @@ func newArray(val reflect.Value) Array {
 		panic("gd.Variant: unsupported array element type " + val.Type().Elem().String())
 	}
 	var array = NewArray()
-	gdcast.Array(pointers.Get(array)).SetType(gdunsafe.TypeFrom(variant.Type(vtype)))
+	pointers.Get(array).SetType(gdunsafe.TypeFrom(variant.Type(vtype)))
 	array.Resize(Int(val.Len()))
 	for i := 0; i < val.Len(); i++ {
 		array.SetIndex(Int(i), NewVariant(val.Index(i).Interface()))
@@ -606,7 +606,7 @@ func (variant Variant) ConvenientInterface() any {
 		n := int(keys.Size())
 		converted := make(map[any]any, n)
 		for i := 0; i < n; i++ {
-			keyRaw := gdcast.Array(pointers.Get(keys)).Index(i)
+			keyRaw := pointers.Get(keys).Index(i)
 			key := pointers.Raw[Variant]([3]uint64(keyRaw))
 			index := key.ConvenientInterface()
 			if index != nil && !reflect.TypeOf(index).Comparable() {
@@ -623,7 +623,7 @@ func (variant Variant) ConvenientInterface() any {
 		n := int(array.Size())
 		converted := make([]any, n)
 		for i := 0; i < n; i++ {
-			raw := gdcast.Array(pointers.Get(array)).Index(i)
+			raw := pointers.Get(array).Index(i)
 			converted[i] = pointers.Raw[Variant]([3]uint64(raw)).ConvenientInterface()
 			raw.Free()
 		}
@@ -687,7 +687,7 @@ func variantAsValueType[T gdextension.AnyVariant](variant Variant, vtype gdexten
 	return variantValue[T](vtype, gdextension.Variant(pointers.Get(variant)))
 }
 
-func variantAsPointerType[T pointers.Generic[T, Size], Size gdextension.AnyPointer](variant Variant, vtype gdextension.VariantType) T {
+func variantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype gdextension.VariantType) T {
 	return pointers.New[T](variantValue[Size](vtype, gdextension.Variant(pointers.Get(variant))))
 }
 
@@ -695,7 +695,7 @@ func VariantAsObject(variant Variant) gdreference.Object {
 	return gdreference.LetObject(variantValue[gdextension.Object](gdextension.TypeObject, pointers.Get(variant)))
 }
 
-func LetVariantAsPointerType[T pointers.Generic[T, Size], Size gdextension.AnyPointer](variant Variant, vtype gdextension.VariantType) T {
+func LetVariantAsPointerType[T pointers.Generic[T, Size], Size pointers.Size](variant Variant, vtype gdextension.VariantType) T {
 	return pointers.Let[T](variantValue[Size](vtype, gdextension.Variant(pointers.Get(variant))))
 }
 

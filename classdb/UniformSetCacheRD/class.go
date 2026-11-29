@@ -178,7 +178,7 @@ func (self class) GetCache(shader RID.Any, set int64, uniforms Array.Contains[[1
 	r_args := struct {
 		shader   RID.Any
 		set      int64
-		uniforms gdextension.Array
+		uniforms gdunsafe.Array
 	}{shader, set, pointers.Get(gd.InternalArray(uniforms))}
 	var r_ret = gdcast.Object(0).CallShaped[RID.Any](gdcast.Method(methods.get_cache), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(uniforms)

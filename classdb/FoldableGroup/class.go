@@ -218,7 +218,7 @@ func (self class) GetExpandedContainer() [1]gdclass.FoldableContainer { //gd:Fol
 }
 func (self class) GetContainers() Array.Contains[[1]gdclass.FoldableContainer] { //gd:FoldableGroup.get_containers
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_containers), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_containers), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.FoldableContainer](pointers.New[gd.Array](r_ret)))
 	return ret

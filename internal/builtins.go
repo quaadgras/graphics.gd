@@ -158,7 +158,7 @@ func (c Callable) GetMethod() StringName {
 }
 func (c Callable) GetBoundArguments() Array {
 	var ptr = pointers.Get(c)
-	return pointers.New[Array](callBuiltinMethod[gdextension.Array](unsafe.Pointer(&ptr), builtin.Callable.get_bound_arguments, gdextension.SizeArray|gdextension.SizeCallable<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Callable.get_bound_arguments, gdextension.SizeArray|gdextension.SizeCallable<<4, nil))
 }
 func (c Callable) GetArgumentCount() int64 {
 	var ptr = pointers.Get(c)
@@ -188,7 +188,7 @@ func (c Callable) Bind(args ...Variant) Callable {
 	}
 	defer array.Free()
 	return pointers.New[Callable]([2]uint64(callBuiltinMethod[gdextension.Callable](unsafe.Pointer(&ptr), builtin.Callable.bindv, gdextension.SizeCallable|gdextension.SizeCallable<<4|gdextension.SizeArray<<8, unsafe.Pointer(&struct {
-		gdextension.Array
+		gdunsafe.Array
 	}{
 		pointers.Get(array),
 	}))))
@@ -196,7 +196,7 @@ func (c Callable) Bind(args ...Variant) Callable {
 
 func (d Dictionary) Keys() Array {
 	var ptr = pointers.Get(d)
-	return pointers.New[Array](callBuiltinMethod[gdextension.Array](unsafe.Pointer(&ptr), builtin.Dictionary.keys, gdextension.SizeArray|gdextension.SizeDictionary<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Dictionary.keys, gdextension.SizeArray|gdextension.SizeDictionary<<4, nil))
 }
 func (d Dictionary) Has(key Variant) bool {
 	var ptr = pointers.Get(d)
@@ -406,7 +406,7 @@ func (s Signal) GetName() StringName {
 }
 func (s Signal) GetConnections() Array {
 	var ptr = gdextension.Signal(pointers.Get(s))
-	return pointers.New[Array](callBuiltinMethod[gdextension.Array](unsafe.Pointer(&ptr), builtin.Signal.get_connections, gdextension.SizeArray|gdextension.SizeSignal<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Signal.get_connections, gdextension.SizeArray|gdextension.SizeSignal<<4, nil))
 }
 func (s Signal) GetObject() gdreference.Object {
 	var ptr = gdextension.Signal(pointers.Get(s))
@@ -776,7 +776,7 @@ func ObjectNotification(o gdreference.Object, what Int, reversed bool) {
 	runtime.KeepAlive(o.Anchor())
 }
 func ObjectGetPropertyList(o gdreference.Object) Array {
-	var ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Array](gdcast.Method(object_methods.get_property_list), gdunsafe.Shape(gdextension.SizeArray), nil))
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Array](gdcast.Method(object_methods.get_property_list), gdunsafe.Shape(gdextension.SizeArray), nil)
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[Array](ret)
 }

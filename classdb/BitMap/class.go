@@ -416,7 +416,7 @@ func (self class) OpaqueToPolygons(rect Rect2i.PositionSize, epsilon float64) Ar
 		rect    Rect2i.PositionSize
 		epsilon float64
 	}{rect, epsilon}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.opaque_to_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRect2i<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.opaque_to_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRect2i<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret

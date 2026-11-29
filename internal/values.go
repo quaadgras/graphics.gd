@@ -44,6 +44,15 @@ func freeValue[T gdextension.AnyVariant](vtype gdextension.VariantType, val *T) 
 	freeAs(vtype, unsafe.Pointer(val))
 }
 
+// free releases value, as freeValue does for a value whose type it knows.
+func free[T gdunsafe.Freeable](value T) {
+	if !threadcheck.Main() && !threadcheck.Engine() {
+		ring.Threads.Defer(func() { gdunsafe.Free(value) })
+		return
+	}
+	gdunsafe.Free(value)
+}
+
 // freeAs releases the value at p, of the variant type, as gdunsafe's own
 // type for it.
 func freeAs(vtype gdextension.VariantType, p unsafe.Pointer) {

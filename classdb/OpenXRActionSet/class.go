@@ -270,14 +270,14 @@ func (self class) GetActionCount() int64 { //gd:OpenXRActionSet.get_action_count
 	return ret
 }
 func (self class) SetActions(actions Array.Any) { //gd:OpenXRActionSet.set_actions
-	r_args := struct{ actions gdextension.Array }{pointers.Get(gd.InternalArray(actions))}
+	r_args := struct{ actions gdunsafe.Array }{pointers.Get(gd.InternalArray(actions))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_actions), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(actions)
 }
 func (self class) GetActions() Array.Any { //gd:OpenXRActionSet.get_actions
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_actions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_actions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

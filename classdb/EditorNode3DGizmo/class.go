@@ -421,7 +421,7 @@ func (Instance) _subgizmos_intersect_frustum(impl func(ptr gdclass.Receiver, cam
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
-		var frustum = Array.Through(gd.WrapArray[Plane.NormalD](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var frustum = Array.Through(gd.WrapArray[Plane.NormalD](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(frustum))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, camera, gd.ArrayAs[[]Plane.NormalD](gd.InternalArray(frustum)))
@@ -477,7 +477,7 @@ func (Instance) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids []int32, r
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
-		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(restores))
 		var cancel = gd.UnsafeGet[bool](p_args, 2)
 		self := gdclass.ReceiverOf(class)
@@ -774,7 +774,7 @@ func (class) _subgizmos_intersect_frustum(impl func(ptr gdclass.Receiver, camera
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
-		var frustum = Array.Through(gd.WrapArray[Plane.NormalD](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var frustum = Array.Through(gd.WrapArray[Plane.NormalD](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(frustum))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, camera, frustum)
@@ -806,7 +806,7 @@ func (class) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids Packed.Array[
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gd.PackedPointers](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
-		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(restores))
 		var cancel = gd.UnsafeGet[bool](p_args, 2)
 		self := gdclass.ReceiverOf(class)

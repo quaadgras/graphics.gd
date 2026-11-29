@@ -320,7 +320,7 @@ func New() Instance {
 }
 
 func (self class) CreateServer(channels_config Array.Any) Error.Code { //gd:WebRTCMultiplayerPeer.create_server
-	r_args := struct{ channels_config gdextension.Array }{pointers.Get(gd.InternalArray(channels_config))}
+	r_args := struct{ channels_config gdunsafe.Array }{pointers.Get(gd.InternalArray(channels_config))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_server), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(channels_config)
@@ -330,7 +330,7 @@ func (self class) CreateServer(channels_config Array.Any) Error.Code { //gd:WebR
 func (self class) CreateClient(peer_id int64, channels_config Array.Any) Error.Code { //gd:WebRTCMultiplayerPeer.create_client
 	r_args := struct {
 		peer_id         int64
-		channels_config gdextension.Array
+		channels_config gdunsafe.Array
 	}{peer_id, pointers.Get(gd.InternalArray(channels_config))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_client), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -341,7 +341,7 @@ func (self class) CreateClient(peer_id int64, channels_config Array.Any) Error.C
 func (self class) CreateMesh(peer_id int64, channels_config Array.Any) Error.Code { //gd:WebRTCMultiplayerPeer.create_mesh
 	r_args := struct {
 		peer_id         int64
-		channels_config gdextension.Array
+		channels_config gdunsafe.Array
 	}{peer_id, pointers.Get(gd.InternalArray(channels_config))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_mesh), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

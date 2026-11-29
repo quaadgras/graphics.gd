@@ -437,7 +437,7 @@ func (name Name) IsPointer() (string, bool) {
 		return "gdextension.Pointer", true
 	}
 	if strings.HasPrefix(t, "Array.Contains[") {
-		return "gdextension.Array", true
+		return "gdunsafe.Array", true
 	}
 	switch t {
 	case "String":
@@ -447,7 +447,7 @@ func (name Name) IsPointer() (string, bool) {
 	case "NodePath":
 		return "gdextension.NodePath", true
 	case "Array.Any":
-		return "gdextension.Array", true
+		return "gdunsafe.Array", true
 	case "String.Readable":
 		return "gdextension.String", true
 	case "Path.ToNode":
@@ -491,7 +491,7 @@ func (name Name) CallframeType() string {
 		return "gdextension.Pointer"
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
-		return "gdextension.Array"
+		return "gdunsafe.Array"
 	}
 	switch name {
 	case "variant.Any":
@@ -505,7 +505,7 @@ func (name Name) CallframeType() string {
 	case "Signal.Any":
 		return "[2]uint64"
 	case "Array.Any":
-		return "gdextension.Array"
+		return "gdunsafe.Array"
 	case "String.Readable":
 		return "gdextension.String"
 	case "Dictionary.Any":

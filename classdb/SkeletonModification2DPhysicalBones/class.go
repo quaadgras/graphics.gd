@@ -308,13 +308,13 @@ func (self class) FetchPhysicalBones() { //gd:SkeletonModification2DPhysicalBone
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) StartSimulation(bones Array.Contains[String.Name]) { //gd:SkeletonModification2DPhysicalBones.start_simulation
-	r_args := struct{ bones gdextension.Array }{pointers.Get(gd.InternalArray(bones))}
+	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.start_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)
 }
 func (self class) StopSimulation(bones Array.Contains[String.Name]) { //gd:SkeletonModification2DPhysicalBones.stop_simulation
-	r_args := struct{ bones gdextension.Array }{pointers.Get(gd.InternalArray(bones))}
+	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)

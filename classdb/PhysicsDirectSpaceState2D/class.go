@@ -367,7 +367,7 @@ func (self class) IntersectPoint(parameters [1]gdclass.PhysicsPointQueryParamete
 		parameters  gdextension.Object
 		max_results int64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsPointQueryParameters2D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_point), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_point), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
@@ -386,7 +386,7 @@ func (self class) IntersectShape(parameters [1]gdclass.PhysicsShapeQueryParamete
 		parameters  gdextension.Object
 		max_results int64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_shape), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_shape), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
@@ -405,7 +405,7 @@ func (self class) CollideShape(parameters [1]gdclass.PhysicsShapeQueryParameters
 		parameters  gdextension.Object
 		max_results int64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0])), max_results}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.collide_shape), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.collide_shape), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2.XY](pointers.New[gd.Array](r_ret)))

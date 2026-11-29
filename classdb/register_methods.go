@@ -260,7 +260,7 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 				val := pointers.Let[gd.Dictionary](ptr)
 				value = val
 			case gdextension.TypeArray:
-				ptr := gd.UnsafeGet[gdextension.Array](p_args, i-offset)
+				ptr := gd.UnsafeGet[gdunsafe.Array](p_args, i-offset)
 				val := pointers.Let[gd.Array](ptr)
 				value = val
 			case gdextension.TypePackedByteArray:

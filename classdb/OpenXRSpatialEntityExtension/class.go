@@ -499,7 +499,7 @@ func (self class) SupportsComponentType(capability Capability, component_type Co
 }
 func (self class) CreateSpatialContext(capability_configurations Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.create_spatial_context
 	r_args := struct {
-		capability_configurations gdextension.Array
+		capability_configurations gdunsafe.Array
 		next                      gdextension.Object
 		user_callback             gdextension.Callable
 	}{pointers.Get(gd.InternalArray(capability_configurations)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
@@ -533,7 +533,7 @@ func (self class) GetSpatialContextHandle(spatial_context RID.Any) int64 { //gd:
 func (self class) DiscoverSpatialEntitiesWithComponentData(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.discover_spatial_entities_with_component_data
 	r_args := struct {
 		spatial_context RID.Any
-		component_data  gdextension.Array
+		component_data  gdunsafe.Array
 		next            gdextension.Object
 		user_callback   gdextension.Callable
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
@@ -563,7 +563,7 @@ func (self class) DiscoverSpatialEntities(spatial_context RID.Any, component_typ
 func (self class) UpdateSpatialEntities(spatial_context RID.Any, entities Array.Contains[RID.Any], component_types Packed.Array[int64], next [1]gdclass.OpenXRStructureBase) RID.Any { //gd:OpenXRSpatialEntityExtension.update_spatial_entities
 	r_args := struct {
 		spatial_context RID.Any
-		entities        gdextension.Array
+		entities        gdunsafe.Array
 		component_types gdextension.PackedArray[int64]
 		next            gdextension.Object
 	}{spatial_context, pointers.Get(gd.InternalArray(entities)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))}
@@ -597,7 +597,7 @@ func (self class) GetSpatialSnapshotContext(spatial_snapshot RID.Any) RID.Any { 
 func (self class) QuerySnapshot(spatial_snapshot RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next [1]gdclass.OpenXRStructureBase) bool { //gd:OpenXRSpatialEntityExtension.query_snapshot
 	r_args := struct {
 		spatial_snapshot RID.Any
-		component_data   gdextension.Array
+		component_data   gdunsafe.Array
 		next             gdextension.Object
 	}{spatial_snapshot, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.query_snapshot), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))

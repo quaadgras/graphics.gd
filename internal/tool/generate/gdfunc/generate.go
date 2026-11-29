@@ -53,7 +53,7 @@ func UnsafeResult(result string) string {
 		return "gdunsafe.StringName"
 	case "gdextension.NodePath":
 		return "gdunsafe.NodePath"
-	case "gdextension.Array":
+	case "gdextension.Array", "gdunsafe.Array":
 		return "gdunsafe.Array"
 	case "gdextension.Dictionary":
 		return "gdunsafe.Dictionary"
@@ -83,6 +83,7 @@ var allocatingResults = map[string]bool{
 	"gdextension.StringName":         true,
 	"gdextension.NodePath":           true,
 	"gdextension.Array":              true,
+	"gdunsafe.Array":                 true,
 	"gdextension.Dictionary":         true,
 	"gdextension.Variant":            true,
 	"gdextension.PackedByteArray":    true,

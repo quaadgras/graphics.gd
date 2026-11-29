@@ -740,7 +740,7 @@ func (self class) AddTriangleFan(vertices Packed.Array[Vector3.XYZ], uvs Packed.
 		colors   gdextension.PackedArray[Color.RGBA]
 		uv2s     gdextension.PackedArray[Vector2.XY]
 		normals  gdextension.PackedArray[Vector3.XYZ]
-		tangents gdextension.Array
+		tangents gdunsafe.Array
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uvs)), pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uv2s)), pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](normals)), pointers.Get(gd.InternalArray(tangents))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_triangle_fan), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)|(gdextension.SizePackedArray<<20)|(gdextension.SizeArray<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -817,7 +817,7 @@ func (self class) CreateFrom(existing [1]gdclass.Mesh, surface int64) { //gd:Sur
 }
 func (self class) CreateFromArrays(arrays Array.Any, primitive_type Mesh.PrimitiveType) { //gd:SurfaceTool.create_from_arrays
 	r_args := struct {
-		arrays         gdextension.Array
+		arrays         gdunsafe.Array
 		primitive_type Mesh.PrimitiveType
 	}{pointers.Get(gd.InternalArray(arrays)), primitive_type}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_from_arrays), gdunsafe.Shape(0|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -858,7 +858,7 @@ func (self class) Commit(existing [1]gdclass.ArrayMesh, flags int64) [1]gdclass.
 }
 func (self class) CommitToArrays() Array.Any { //gd:SurfaceTool.commit_to_arrays
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.commit_to_arrays), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.commit_to_arrays), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

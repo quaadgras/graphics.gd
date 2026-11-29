@@ -465,7 +465,7 @@ func (self class) SearchAll(subject String.Readable, offset int64, end int64) Ar
 		offset  int64
 		end     int64
 	}{pointers.Get(gd.InternalString(subject)), offset, end}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.search_all), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.search_all), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(subject)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.RegExMatch](pointers.New[gd.Array](r_ret)))

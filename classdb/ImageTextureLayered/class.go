@@ -236,7 +236,7 @@ func New() Instance {
 }
 
 func (self class) CreateFromImages(images Array.Contains[[1]gdclass.Image]) Error.Code { //gd:ImageTextureLayered.create_from_images
-	r_args := struct{ images gdextension.Array }{pointers.Get(gd.InternalArray(images))}
+	r_args := struct{ images gdunsafe.Array }{pointers.Get(gd.InternalArray(images))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_from_images), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(images)

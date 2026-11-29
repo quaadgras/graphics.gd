@@ -397,7 +397,7 @@ func (self class) ProfilerAddFrameData(name String.Name, data Array.Any) { //gd:
 	once.Do(singleton)
 	r_args := struct {
 		name gdextension.StringName
-		data gdextension.Array
+		data gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.profiler_add_frame_data), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -408,7 +408,7 @@ func (self class) ProfilerEnable(name String.Name, enable bool, arguments Array.
 	r_args := struct {
 		name      gdextension.StringName
 		enable    bool
-		arguments gdextension.Array
+		arguments gdunsafe.Array
 	}{pointers.Get(gd.InternalStringName(name)), enable, pointers.Get(gd.InternalArray(arguments))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.profiler_enable), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
@@ -447,7 +447,7 @@ func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:En
 	once.Do(singleton)
 	r_args := struct {
 		message gdextension.String
-		data    gdextension.Array
+		data    gdunsafe.Array
 	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.send_message), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)

@@ -538,7 +538,7 @@ func (self class) UnpersistAnchor(anchor_tracker [1]gdclass.OpenXRAnchorTracker,
 func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next_snapshot_create [1]gdclass.OpenXRStructureBase, next_snapshot_query [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialAnchorCapability.start_entity_discovery
 	r_args := struct {
 		spatial_context      RID.Any
-		component_data       gdextension.Array
+		component_data       gdunsafe.Array
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
 		user_callback        gdextension.Callable
@@ -555,7 +555,7 @@ func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data A
 func (self class) DoEntityUpdate(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next_snapshot_create [1]gdclass.OpenXRStructureBase, next_snapshot_query [1]gdclass.OpenXRStructureBase) { //gd:OpenXRSpatialAnchorCapability.do_entity_update
 	r_args := struct {
 		spatial_context      RID.Any
-		component_data       gdextension.Array
+		component_data       gdunsafe.Array
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0]))}

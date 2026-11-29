@@ -5820,7 +5820,7 @@ func (self class) Texture2dCreate(image [1]gdclass.Image) RID.Any { //gd:Renderi
 func (self class) Texture2dLayeredCreate(layers Array.Contains[[1]gdclass.Image], layered_type TextureLayeredType) RID.Any { //gd:RenderingServer.texture_2d_layered_create
 	once.Do(singleton)
 	r_args := struct {
-		layers       gdextension.Array
+		layers       gdunsafe.Array
 		layered_type TextureLayeredType
 	}{pointers.Get(gd.InternalArray(layers)), layered_type}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_2d_layered_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -5836,7 +5836,7 @@ func (self class) Texture3dCreate(format Image.Format, width int64, height int64
 		height  int64
 		depth   int64
 		mipmaps bool
-		data    gdextension.Array
+		data    gdunsafe.Array
 	}{format, width, height, depth, mipmaps, pointers.Get(gd.InternalArray(data))}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.texture_3d_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeArray<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -5886,7 +5886,7 @@ func (self class) Texture3dUpdate(texture RID.Any, data Array.Contains[[1]gdclas
 	once.Do(singleton)
 	r_args := struct {
 		texture RID.Any
-		data    gdextension.Array
+		data    gdunsafe.Array
 	}{texture, pointers.Get(gd.InternalArray(data))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_3d_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
@@ -5894,11 +5894,11 @@ func (self class) Texture3dUpdate(texture RID.Any, data Array.Contains[[1]gdclas
 func (self class) TextureDrawableBlitRect(textures Array.Contains[RID.Any], rect Rect2i.PositionSize, material RID.Any, modulate Color.RGBA, source_textures Array.Contains[RID.Any], to_mipmap int64) { //gd:RenderingServer.texture_drawable_blit_rect
 	once.Do(singleton)
 	r_args := struct {
-		textures        gdextension.Array
+		textures        gdunsafe.Array
 		rect            Rect2i.PositionSize
 		material        RID.Any
 		modulate        Color.RGBA
-		source_textures gdextension.Array
+		source_textures gdunsafe.Array
 		to_mipmap       int64
 	}{pointers.Get(gd.InternalArray(textures)), rect, material, modulate, pointers.Get(gd.InternalArray(source_textures)), to_mipmap}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.texture_drawable_blit_rect), gdunsafe.Shape(0|(gdextension.SizeArray<<4)|(gdextension.SizeRect2i<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeArray<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
@@ -5946,7 +5946,7 @@ func (self class) Texture2dLayerGet(texture RID.Any, layer int64) [1]gdclass.Ima
 func (self class) Texture3dGet(texture RID.Any) Array.Contains[[1]gdclass.Image] { //gd:RenderingServer.texture_3d_get
 	once.Do(singleton)
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.texture_3d_get), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.texture_3d_get), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -6075,7 +6075,7 @@ func (self class) ShaderGetCode(shader RID.Any) String.Readable { //gd:Rendering
 func (self class) GetShaderParameterList(shader RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.get_shader_parameter_list
 	once.Do(singleton)
 	r_args := struct{ shader RID.Any }{shader}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -6174,7 +6174,7 @@ func (self class) MaterialSetUseDebanding(enable bool) { //gd:RenderingServer.ma
 func (self class) MeshCreateFromSurfaces(surfaces Array.Contains[Dictionary.Any], blend_shape_count int64) RID.Any { //gd:RenderingServer.mesh_create_from_surfaces
 	once.Do(singleton)
 	r_args := struct {
-		surfaces          gdextension.Array
+		surfaces          gdunsafe.Array
 		blend_shape_count int64
 	}{pointers.Get(gd.InternalArray(surfaces)), blend_shape_count}
 	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.mesh_create_from_surfaces), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
@@ -6264,8 +6264,8 @@ func (self class) MeshAddSurfaceFromArrays(mesh RID.Any, primitive PrimitiveType
 	r_args := struct {
 		mesh            RID.Any
 		primitive       PrimitiveType
-		arrays          gdextension.Array
-		blend_shapes    gdextension.Array
+		arrays          gdunsafe.Array
+		blend_shapes    gdunsafe.Array
 		lods            gdextension.Dictionary
 		compress_format ArrayFormat
 	}{mesh, primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), compress_format}
@@ -6331,7 +6331,7 @@ func (self class) MeshSurfaceGetArrays(mesh RID.Any, surface int64) Array.Any { 
 		mesh    RID.Any
 		surface int64
 	}{mesh, surface}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -6341,7 +6341,7 @@ func (self class) MeshSurfaceGetBlendShapeArrays(mesh RID.Any, surface int64) Ar
 		mesh    RID.Any
 		surface int64
 	}{mesh, surface}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.mesh_surface_get_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Array.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -7577,7 +7577,7 @@ func (self class) ParticlesSetTrailBindPoses(particles RID.Any, bind_poses Array
 	once.Do(singleton)
 	r_args := struct {
 		particles  RID.Any
-		bind_poses gdextension.Array
+		bind_poses gdunsafe.Array
 	}{particles, pointers.Get(gd.InternalArray(bind_poses))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.particles_set_trail_bind_poses), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(bind_poses)
@@ -8426,7 +8426,7 @@ func (self class) CompositorSetCompositorEffects(compositor RID.Any, effects Arr
 	once.Do(singleton)
 	r_args := struct {
 		compositor RID.Any
-		effects    gdextension.Array
+		effects    gdunsafe.Array
 	}{compositor, pointers.Get(gd.InternalArray(effects))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.compositor_set_compositor_effects), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(effects)
@@ -9095,7 +9095,7 @@ func (self class) InstanceGeometryGetShaderParameterDefaultValue(instance RID.An
 func (self class) InstanceGeometryGetShaderParameterList(instance RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.instance_geometry_get_shader_parameter_list
 	once.Do(singleton)
 	r_args := struct{ instance RID.Any }{instance}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.instance_geometry_get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.instance_geometry_get_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -9123,7 +9123,7 @@ func (self class) InstancesCullRay(from Vector3.XYZ, to Vector3.XYZ, scenario RI
 func (self class) InstancesCullConvex(convex Array.Contains[Plane.NormalD], scenario RID.Any) Packed.Array[int64] { //gd:RenderingServer.instances_cull_convex
 	once.Do(singleton)
 	r_args := struct {
-		convex   gdextension.Array
+		convex   gdunsafe.Array
 		scenario RID.Any
 	}{pointers.Get(gd.InternalArray(convex)), scenario}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[byte]](gdcast.Method(methods.instances_cull_convex), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args)))
@@ -9135,10 +9135,10 @@ func (self class) BakeRenderUv2(base RID.Any, material_overrides Array.Contains[
 	once.Do(singleton)
 	r_args := struct {
 		base               RID.Any
-		material_overrides gdextension.Array
+		material_overrides gdunsafe.Array
 		image_size         Vector2i.XY
 	}{base, pointers.Get(gd.InternalArray(material_overrides)), image_size}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.bake_render_uv2), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.bake_render_uv2), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(material_overrides)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -9703,7 +9703,7 @@ func (self class) CanvasItemGetInstanceShaderParameterDefaultValue(instance RID.
 func (self class) CanvasItemGetInstanceShaderParameterList(instance RID.Any) Array.Contains[Dictionary.Any] { //gd:RenderingServer.canvas_item_get_instance_shader_parameter_list
 	once.Do(singleton)
 	r_args := struct{ instance RID.Any }{instance}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.canvas_item_get_instance_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.canvas_item_get_instance_shader_parameter_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -10047,7 +10047,7 @@ func (self class) GlobalShaderParameterRemove(name String.Name) { //gd:Rendering
 func (self class) GlobalShaderParameterGetList() Array.Contains[String.Name] { //gd:RenderingServer.global_shader_parameter_get_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.global_shader_parameter_get_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Array](gdcast.Method(methods.global_shader_parameter_get_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }

@@ -587,7 +587,7 @@ func (self class) GetRecentDirs() Packed.Strings { //gd:EditorSettings.get_recen
 func (self class) SetBuiltinActionOverride(name String.Readable, actions_list Array.Contains[[1]gdclass.InputEvent]) { //gd:EditorSettings.set_builtin_action_override
 	r_args := struct {
 		name         gdextension.String
-		actions_list gdextension.Array
+		actions_list gdunsafe.Array
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalArray(actions_list))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_builtin_action_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

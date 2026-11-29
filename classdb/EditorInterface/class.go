@@ -1058,10 +1058,10 @@ func (self class) GetEditorUndoRedo() [1]gdclass.EditorUndoRedoManager { //gd:Ed
 func (self class) MakeMeshPreviews(meshes Array.Contains[[1]gdclass.Mesh], preview_size int64) Array.Contains[[1]gdclass.Texture2D] { //gd:EditorInterface.make_mesh_previews
 	once.Do(singleton)
 	r_args := struct {
-		meshes       gdextension.Array
+		meshes       gdunsafe.Array
 		preview_size int64
 	}{pointers.Get(gd.InternalArray(meshes)), preview_size}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.make_mesh_previews), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.make_mesh_previews), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meshes)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Texture2D](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -1246,7 +1246,7 @@ func (self class) PopupNodeSelector(callback Callable.Function, valid_types Arra
 	once.Do(singleton)
 	r_args := struct {
 		callback      gdextension.Callable
-		valid_types   gdextension.Array
+		valid_types   gdunsafe.Array
 		current_value gdextension.Object
 	}{pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalArray(valid_types)), gdextension.Object(gdreference.GetObject(gdclass.GetNode(current_value[0])[0]))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.popup_node_selector), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
@@ -1284,7 +1284,7 @@ func (self class) PopupQuickOpen(callback Callable.Function, base_types Array.Co
 	once.Do(singleton)
 	r_args := struct {
 		callback   gdextension.Callable
-		base_types gdextension.Array
+		base_types gdunsafe.Array
 	}{pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalArray(base_types))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.popup_quick_open), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
@@ -1297,7 +1297,7 @@ func (self class) PopupCreateDialog(callback Callable.Function, base_type String
 		base_type      gdextension.StringName
 		current_type   gdextension.String
 		dialog_title   gdextension.String
-		type_blocklist gdextension.Array
+		type_blocklist gdunsafe.Array
 	}{pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalStringName(base_type)), pointers.Get(gd.InternalString(current_type)), pointers.Get(gd.InternalString(dialog_title)), pointers.Get(gd.InternalArray(type_blocklist))}
 	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.popup_create_dialog), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)|(gdextension.SizeArray<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
@@ -1430,7 +1430,7 @@ func (self class) GetUnsavedScenes() Packed.Strings { //gd:EditorInterface.get_u
 func (self class) GetOpenSceneRoots() Array.Contains[[1]gdclass.Node] { //gd:EditorInterface.get_open_scene_roots
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_open_scene_roots), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_open_scene_roots), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Node](pointers.New[gd.Array](r_ret)))
 	return ret
 }

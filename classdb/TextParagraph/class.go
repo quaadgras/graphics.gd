@@ -823,7 +823,7 @@ func (self class) GetPreserveControl() bool { //gd:TextParagraph.get_preserve_co
 	return ret
 }
 func (self class) SetBidiOverride(override Array.Any) { //gd:TextParagraph.set_bidi_override
-	r_args := struct{ override gdextension.Array }{pointers.Get(gd.InternalArray(override))}
+	r_args := struct{ override gdunsafe.Array }{pointers.Get(gd.InternalArray(override))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bidi_override), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(override)
@@ -1057,7 +1057,7 @@ func (self class) GetLineSpacing() float64 { //gd:TextParagraph.get_line_spacing
 }
 func (self class) GetLineObjects(line int64) Array.Any { //gd:TextParagraph.get_line_objects
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_line_objects), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_line_objects), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

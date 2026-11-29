@@ -534,8 +534,8 @@ func New() Instance {
 
 func (self class) MergeImporterMeshes(importer_meshes Array.Contains[[1]gdclass.ImporterMesh], relative_transforms Array.Contains[Transform3D.BasisOrigin], deduplicate_surfaces bool) [1]gdclass.ImporterMesh { //gd:ImporterMesh.merge_importer_meshes
 	r_args := struct {
-		importer_meshes      gdextension.Array
-		relative_transforms  gdextension.Array
+		importer_meshes      gdunsafe.Array
+		relative_transforms  gdunsafe.Array
 		deduplicate_surfaces bool
 	}{pointers.Get(gd.InternalArray(importer_meshes)), pointers.Get(gd.InternalArray(relative_transforms)), deduplicate_surfaces}
 	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.merge_importer_meshes), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args)))
@@ -579,8 +579,8 @@ func (self class) GetBlendShapeMode() Mesh.BlendShapeMode { //gd:ImporterMesh.ge
 func (self class) AddSurface(primitive Mesh.PrimitiveType, arrays Array.Any, blend_shapes Array.Contains[Array.Any], lods Dictionary.Any, material [1]gdclass.Material, name String.Readable, flags int64) { //gd:ImporterMesh.add_surface
 	r_args := struct {
 		primitive    Mesh.PrimitiveType
-		arrays       gdextension.Array
-		blend_shapes gdextension.Array
+		arrays       gdunsafe.Array
+		blend_shapes gdunsafe.Array
 		lods         gdextension.Dictionary
 		material     gdextension.Object
 		name         gdextension.String
@@ -617,7 +617,7 @@ func (self class) GetSurfaceName(surface_idx int64) String.Readable { //gd:Impor
 }
 func (self class) GetSurfaceArrays(surface_idx int64) Array.Any { //gd:ImporterMesh.get_surface_arrays
 	r_args := struct{ surface_idx int64 }{surface_idx}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surface_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surface_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -627,7 +627,7 @@ func (self class) GetSurfaceBlendShapeArrays(surface_idx int64, blend_shape_idx 
 		surface_idx     int64
 		blend_shape_idx int64
 	}{surface_idx, blend_shape_idx}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surface_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_surface_blend_shape_arrays), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -695,7 +695,7 @@ func (self class) GenerateLods(normal_merge_angle float64, normal_split_angle fl
 	r_args := struct {
 		normal_merge_angle   float64
 		normal_split_angle   float64
-		bone_transform_array gdextension.Array
+		bone_transform_array gdunsafe.Array
 	}{normal_merge_angle, normal_split_angle, pointers.Get(gd.InternalArray(bone_transform_array))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.generate_lods), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

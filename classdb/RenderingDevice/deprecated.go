@@ -121,7 +121,7 @@ func (self class) DrawListBeginSplit(framebuffer RID.Any, splits int64, initial_
 		clear_depth          float64
 		clear_stencil        int64
 		region               Rect2.PositionSize
-		storage_textures     gdextension.Array
+		storage_textures     gdunsafe.Array
 	}{framebuffer, splits, initial_color_action, final_color_action, initial_depth_action, final_depth_action, pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](clear_color_values)), clear_depth, clear_stencil, region, pointers.Get(gd.InternalArray(storage_textures))}
 	var r_ret = gdcast.To[gd.PackedPointers](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.draw_list_begin_split), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeRect2<<40)|(gdextension.SizeArray<<44)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())

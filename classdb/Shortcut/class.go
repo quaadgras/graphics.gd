@@ -264,14 +264,14 @@ func (self Instance) SetEvents(value []InputEvent.Instance) Instance { //gd:Shor
 }
 
 func (self class) SetEvents(events Array.Any) { //gd:Shortcut.set_events
-	r_args := struct{ events gdextension.Array }{pointers.Get(gd.InternalArray(events))}
+	r_args := struct{ events gdunsafe.Array }{pointers.Get(gd.InternalArray(events))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_events), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(events)
 }
 func (self class) GetEvents() Array.Any { //gd:Shortcut.get_events
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_events), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_events), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

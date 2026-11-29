@@ -231,7 +231,7 @@ func (self class) PhysicalBonesStopSimulation() { //gd:Skeleton3D.physical_bones
 
 // Deprecated:
 func (self class) PhysicalBonesStartSimulation(bones Array.Contains[String.Name]) { //gd:Skeleton3D.physical_bones_start_simulation
-	r_args := struct{ bones gdextension.Array }{pointers.Get(gd.InternalArray(bones))}
+	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.physical_bones_start_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)

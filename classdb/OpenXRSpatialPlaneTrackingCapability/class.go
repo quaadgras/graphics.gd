@@ -240,7 +240,7 @@ func (self class) IsSupported() bool { //gd:OpenXRSpatialPlaneTrackingCapability
 func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next_snapshot_create [1]gdclass.OpenXRStructureBase, next_snapshot_query [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialPlaneTrackingCapability.start_entity_discovery
 	r_args := struct {
 		spatial_context      RID.Any
-		component_data       gdextension.Array
+		component_data       gdunsafe.Array
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
 		user_callback        gdextension.Callable

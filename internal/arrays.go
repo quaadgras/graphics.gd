@@ -24,17 +24,17 @@ func IntsCollectAs[T, S ~int | ~int64 | ~int32](seq iter.Seq[S]) []T {
 
 func (a Array) Index(index int64) Variant {
 	// the element comes back as a copy, which the result owns.
-	return pointers.New[Variant]([3]uint64(gdcast.Array(pointers.Get(a)).Index(int(index))))
+	return pointers.New[Variant]([3]uint64(pointers.Get(a).Index(int(index))))
 }
 
 func (a Array) SetIndex(index int64, value Variant) {
 	// the array takes a copy of the value.
-	gdcast.Array(pointers.Get(a)).SetIndex(int(index), gdunsafe.Variant(pointers.Get(value)))
+	pointers.Get(a).SetIndex(int(index), gdunsafe.Variant(pointers.Get(value)))
 }
 
 func (a Array) Free() {
 	if ptr, ok := pointers.End(a); ok {
-		freeValue(gdextension.TypeArray, &ptr)
+		free(ptr)
 	}
 }
 
@@ -52,7 +52,7 @@ func (a Array) Iter() iter.Seq2[int64, Variant] {
 }
 
 func NewArray() Array {
-	return pointers.New[Array](makeValue[gdextension.Array](builtin.creation.Array[0], 0, nil))
+	return pointers.New[Array](gdcast.Array(makeValue[gdextension.Array](builtin.creation.Array[0], 0, nil)))
 }
 
 func ArrayAs[S []T, T any](array Array) []T {

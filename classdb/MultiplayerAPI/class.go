@@ -406,7 +406,7 @@ func (self class) Rpc(peer int64, obj [1]gdreference.Object, method String.Name,
 		peer      int64
 		obj       gdextension.Object
 		method    gdextension.StringName
-		arguments gdextension.Array
+		arguments gdunsafe.Array
 	}{peer, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(method)), pointers.Get(gd.InternalArray(arguments))}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.rpc), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

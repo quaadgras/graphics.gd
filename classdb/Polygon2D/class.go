@@ -534,14 +534,14 @@ func (self class) GetColor() Color.RGBA { //gd:Polygon2D.get_color
 	return ret
 }
 func (self class) SetPolygons(polygons Array.Any) { //gd:Polygon2D.set_polygons
-	r_args := struct{ polygons gdextension.Array }{pointers.Get(gd.InternalArray(polygons))}
+	r_args := struct{ polygons gdunsafe.Array }{pointers.Get(gd.InternalArray(polygons))}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_polygons), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygons)
 }
 func (self class) GetPolygons() Array.Any { //gd:Polygon2D.get_polygons
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Array](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_polygons), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_polygons), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

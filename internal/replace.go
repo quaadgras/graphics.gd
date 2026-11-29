@@ -3,15 +3,16 @@ package gd
 import (
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdextension"
 )
 
 // UnsafeReplaceArray writes value into the Array slot pointed to by frame
 // after destroying the Array that Godot pre-allocated there. Use this for
 // ptrcall return slots typed Array (godotengine/godot#119440).
-func UnsafeReplaceArray(frame gdextension.Pointer, value gdextension.Array) {
-	ptr := (*gdextension.Array)(*(*unsafe.Pointer)(unsafe.Pointer(&frame)))
-	freeValue(gdextension.TypeArray, ptr)
+func UnsafeReplaceArray(frame gdextension.Pointer, value gdunsafe.Array) {
+	ptr := (*gdunsafe.Array)(*(*unsafe.Pointer)(unsafe.Pointer(&frame)))
+	free(*ptr)
 	*ptr = value
 }
 
