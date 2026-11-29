@@ -172,6 +172,12 @@ type Indexable interface {
 		PackedArray[Vector3.XYZ] | PackedArray[Color.RGBA] | PackedArray[Vector4.XYZW]
 }
 
+// Keyed is the types whose elements can be got and set by key (see
+// [KeyerOf]).
+type Keyed interface {
+	Dictionary | Object
+}
+
 // Returnable is any type an engine function can return: an [Any], a
 // [Variant], or struct{} for nothing.
 type Returnable interface {
@@ -1216,21 +1222,40 @@ var elementTypes = map[reflect.Type]reflect.Type{
 	reflect.TypeFor[PackedArray[Vector4.XYZW]](): reflect.TypeFor[Vector4.XYZW](),
 }
 
-// Lookup gets the element under a key of self.
-func Lookup[T Any](self T, key Variant) (result Variant) {
-	gd_builtin_get_keyed(uint32(TypeOf[T]()), unsafe.Pointer(&self), ShapeVariant.With(ShapeOf[T]()).With(ShapeVariant), unsafe.Pointer(&key), unsafe.Pointer(&result))
+// Keyer gets, sets and asks after the elements of a T by key, which are
+// variants, as the keys are: the entries of a Dictionary, and the
+// properties of an Object.
+type Keyer[T Keyed] struct {
+	_             [0]*T
+	vtype         uint32
+	get, set, has Shape
+}
+
+// KeyerOf returns the keyer of T's elements.
+func KeyerOf[T Keyed]() Keyer[T] {
+	return Keyer[T]{
+		vtype: uint32(TypeOf[T]()),
+		get:   ShapeVariant.With(ShapeOf[T]()).With(ShapeVariant),
+		set:   empty.With(ShapeOf[T]()).With(ShapeVariant).With(ShapeVariant),
+		has:   ShapeBool.With(ShapeOf[T]()).With(ShapeVariant),
+	}
+}
+
+// Get gets the element under a key of self: nil if there is none.
+func (kx Keyer[T]) Get(self T, key Variant) (result Variant) {
+	gd_builtin_get_keyed(kx.vtype, unsafe.Pointer(&self), kx.get, unsafe.Pointer(&key), unsafe.Pointer(&result))
 	return result
 }
 
-// Insert sets the element under a key of self, in place.
-func Insert[T Any](self *T, key, value Variant) {
+// Set sets the element under a key of self, in place.
+func (kx Keyer[T]) Set(self *T, key, value Variant) {
 	args := [2]Variant{key, value}
-	gd_builtin_set_keyed(uint32(TypeOf[T]()), unsafe.Pointer(self), empty.With(ShapeOf[T]()).With(ShapeVariant).With(ShapeVariant), unsafe.Pointer(&args))
+	gd_builtin_set_keyed(kx.vtype, unsafe.Pointer(self), kx.set, unsafe.Pointer(&args))
 }
 
-// HasKey reports whether self has an element under a key.
-func HasKey[T Any](self T, key Variant) bool {
-	return gd_builtin_has_key(uint32(TypeOf[T]()), unsafe.Pointer(&self), ShapeBool.With(ShapeOf[T]()).With(ShapeVariant), unsafe.Pointer(&key))
+// Has reports whether self has an element under a key.
+func (kx Keyer[T]) Has(self T, key Variant) bool {
+	return gd_builtin_has_key(kx.vtype, unsafe.Pointer(&self), kx.has, unsafe.Pointer(&key))
 }
 
 // Utility is one of the engine's global functions, such as lerp or print.

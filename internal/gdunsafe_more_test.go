@@ -248,13 +248,35 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("has a key that was never set")
 		}
 		typed := dict.To[gdunsafe.Dictionary]()
-		if !gdunsafe.HasKey(typed, key) {
-			t.Fatal("HasKey")
+		entries := gdunsafe.KeyerOf[gdunsafe.Dictionary]()
+		if !entries.Has(typed, key) {
+			t.Fatal("Keyer.Has")
 		}
-		if got := integer(gdunsafe.Lookup(typed, key)); got != 49 {
-			t.Fatalf("Lookup: %d", got)
+		if got := integer(entries.Get(typed, key)); got != 49 {
+			t.Fatalf("Keyer.Get: %d", got)
+		}
+		other := gdunsafe.VariantFrom(int64(9))
+		entries.Set(&typed, other, gdunsafe.VariantFrom(int64(81)))
+		if !entries.Has(typed, other) || integer(entries.Get(typed, other)) != 81 {
+			t.Fatal("Keyer.Set")
 		}
 		gdunsafe.Free(typed)
+
+		// An object's elements by key are its properties.
+		node := gdunsafe.New(gdunsafe.Class(intern("Node")))
+		properties := gdunsafe.KeyerOf[gdunsafe.Object]()
+		nameKey := gdunsafe.VariantFrom(intern("name"))
+		if !properties.Has(node, nameKey) {
+			t.Fatal("a Node has no name")
+		}
+		properties.Set(&node, nameKey, gdunsafe.VariantFrom(intern("Keyed")))
+		named := properties.Get(node, nameKey)
+		if named.Type() != variant.TypeStringName || named.To[gdunsafe.StringName]() != intern("Keyed") {
+			t.Fatal("the Node was not renamed")
+		}
+		named.Free()
+		nameKey.Free()
+		node.Free()
 
 		// A type has its shape, and one for objects has their class.
 		if got := gdunsafe.TypeFor[Vector2.XY](); got.Variant() != variant.TypeVector2 || got.Shape() != gdunsafe.ShapeVector2 {
