@@ -16,7 +16,6 @@ package gdunsafe
 import (
 	"unsafe"
 
-	"graphics.gd/internal/callerpc"
 	"graphics.gd/internal/ring"
 )
 
@@ -1042,10 +1041,11 @@ func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, 
 }
 
 // gd_method_send makes a call that has no result, which is buffered in the
-// ring. The call is recorded against whoever called the function this one
-// was inlined into.
+// ring. The call's Go caller is not recorded here (it is natively, for a
+// report of a crash in the call), as finding it on WebAssembly walks the
+// stack, which costs more than the call.
 func gd_method_send(method word, object word, shape Shape, args unsafe.Pointer) {
-	ring.Main.Buffer(uintptr(object), uintptr(method), uint64(shape), args, callerpc.Callerpc())
+	ring.Main.Buffer(uintptr(object), uintptr(method), uint64(shape), args, 0)
 }
 
 // gd_method_call_now makes a call at once, whatever calls are buffered.
