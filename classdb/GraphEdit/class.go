@@ -351,7 +351,7 @@ Below is a sample code to help get started:
 [Rect2.PositionSize]: https://pkg.go.dev/graphics.gd/variant/Rect2#PositionSize
 */
 func (Instance) _is_in_input_hotzone(impl func(ptr gdclass.Receiver, in_node Object.Instance, in_port int, mouse_position Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var in_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(in_node[0])
 		var in_port = gd.UnsafeGet[int64](p_args, 1)
@@ -379,7 +379,7 @@ Below is a sample code to help get started:
 [IsInInputHotzone]: https://pkg.go.dev/graphics.gd/classdb/GraphEdit#Interface
 */
 func (Instance) _is_in_output_hotzone(impl func(ptr gdclass.Receiver, in_node Object.Instance, in_port int, mouse_position Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var in_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(in_node[0])
 		var in_port = gd.UnsafeGet[int64](p_args, 1)
@@ -394,7 +394,7 @@ func (Instance) _is_in_output_hotzone(impl func(ptr gdclass.Receiver, in_node Ob
 Virtual method which can be overridden to customize how connections are drawn.
 */
 func (Instance) _get_connection_line(impl func(ptr gdclass.Receiver, from_position Vector2.XY, to_position Vector2.XY) []Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var to_position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -420,7 +420,7 @@ In this example a connection to same node is suppressed:
 	}
 */
 func (Instance) _is_node_hover_valid(impl func(ptr gdclass.Receiver, from_node string, from_port int, to_node string, to_port int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_node = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(from_node))
 		var from_port = gd.UnsafeGet[int64](p_args, 1)
@@ -1155,7 +1155,7 @@ func (self Instance) SetShowArrangeButton(value bool) Instance { //gd:GraphEdit.
 	return self
 }
 func (class) _is_in_input_hotzone(impl func(ptr gdclass.Receiver, in_node [1]gdreference.Object, in_port int64, mouse_position Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var in_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(in_node[0])
 		var in_port = gd.UnsafeGet[int64](p_args, 1)
@@ -1166,7 +1166,7 @@ func (class) _is_in_input_hotzone(impl func(ptr gdclass.Receiver, in_node [1]gdr
 	}
 }
 func (class) _is_in_output_hotzone(impl func(ptr gdclass.Receiver, in_node [1]gdreference.Object, in_port int64, mouse_position Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var in_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(in_node[0])
 		var in_port = gd.UnsafeGet[int64](p_args, 1)
@@ -1177,7 +1177,7 @@ func (class) _is_in_output_hotzone(impl func(ptr gdclass.Receiver, in_node [1]gd
 	}
 }
 func (class) _get_connection_line(impl func(ptr gdclass.Receiver, from_position Vector2.XY, to_position Vector2.XY) Packed.Array[Vector2.XY]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var to_position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1191,7 +1191,7 @@ func (class) _get_connection_line(impl func(ptr gdclass.Receiver, from_position 
 	}
 }
 func (class) _is_node_hover_valid(impl func(ptr gdclass.Receiver, from_node String.Name, from_port int64, to_node String.Name, to_port int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_node = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(from_node))
 		var from_port = gd.UnsafeGet[int64](p_args, 1)

@@ -270,7 +270,7 @@ func (self implementation) GetLineDiff(file_path string, text string) (_ []DiffL
 Initializes the VCS plugin when called from the editor. Returns whether or not the plugin was successfully initialized. A VCS project is initialized at 'project_path'.
 */
 func (Instance) _initialize(impl func(ptr gdclass.Receiver, project_path string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var project_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(project_path))
 		self := gdclass.ReceiverOf(class)
@@ -283,7 +283,7 @@ func (Instance) _initialize(impl func(ptr gdclass.Receiver, project_path string)
 Set user credentials in the underlying VCS. 'username' and 'password' are used only during HTTPS authentication unless not already mentioned in the remote URL. 'ssh_public_key_path', 'ssh_private_key_path', and 'ssh_passphrase' are only used during SSH authentication.
 */
 func (Instance) _set_credentials(impl func(ptr gdclass.Receiver, username string, password string, ssh_public_key_path string, ssh_private_key_path string, ssh_passphrase string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var username = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(username))
 		var password = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -305,7 +305,7 @@ Returns an slice of data structure items (see [CreateStatusFile]), each containi
 [CreateStatusFile]: https://pkg.go.dev/graphics.gd/classdb/EditorVCSInterface#Instance.CreateStatusFile
 */
 func (Instance) _get_modified_files_data(impl func(ptr gdclass.Receiver) []StatusFile) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -321,7 +321,7 @@ func (Instance) _get_modified_files_data(impl func(ptr gdclass.Receiver) []Statu
 Stages the file present at 'file_path' to the staged area.
 */
 func (Instance) _stage_file(impl func(ptr gdclass.Receiver, file_path string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -333,7 +333,7 @@ func (Instance) _stage_file(impl func(ptr gdclass.Receiver, file_path string)) (
 Unstages the file present at 'file_path' from the staged area to the unstaged area.
 */
 func (Instance) _unstage_file(impl func(ptr gdclass.Receiver, file_path string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -345,7 +345,7 @@ func (Instance) _unstage_file(impl func(ptr gdclass.Receiver, file_path string))
 Discards the changes made in a file present at 'file_path'.
 */
 func (Instance) _discard_file(impl func(ptr gdclass.Receiver, file_path string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -357,7 +357,7 @@ func (Instance) _discard_file(impl func(ptr gdclass.Receiver, file_path string))
 Commits the currently staged changes and applies the commit 'msg' to the resulting commit. If 'amend' is true the commit will modify the most recent commit instead.
 */
 func (Instance) _commit(impl func(ptr gdclass.Receiver, msg string, amend bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var msg = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(msg))
 		var amend = gd.UnsafeGet[bool](p_args, 1)
@@ -370,7 +370,7 @@ func (Instance) _commit(impl func(ptr gdclass.Receiver, msg string, amend bool))
 Returns whether or not the plugin allows commit amends.
 */
 func (Instance) _allow_amends(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -387,7 +387,7 @@ Returns an array of data structure items (see [CreateDiffFile], [CreateDiffHunk]
 [CreateDiffLine]: https://pkg.go.dev/graphics.gd/classdb/EditorVCSInterface#Instance.CreateDiffLine
 */
 func (Instance) _get_diff(impl func(ptr gdclass.Receiver, identifier string, area int) []DiffFile) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var identifier = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(identifier))
 		var area = gd.UnsafeGet[int64](p_args, 1)
@@ -406,7 +406,7 @@ func (Instance) _get_diff(impl func(ptr gdclass.Receiver, identifier string, are
 Shuts down VCS plugin instance. Called when the user either closes the editor or shuts down the VCS plugin through the editor UI.
 */
 func (Instance) _shut_down(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -417,7 +417,7 @@ func (Instance) _shut_down(impl func(ptr gdclass.Receiver) bool) (cb gd.Extensio
 Returns the name of the underlying VCS provider.
 */
 func (Instance) _get_vcs_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -435,7 +435,7 @@ Returns an slice of data structure items (see [CreateCommit]), each containing t
 [CreateCommit]: https://pkg.go.dev/graphics.gd/classdb/EditorVCSInterface#Instance.CreateCommit
 */
 func (Instance) _get_previous_commits(impl func(ptr gdclass.Receiver, max_commits int) []Commit) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var max_commits = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(max_commits))
@@ -452,7 +452,7 @@ func (Instance) _get_previous_commits(impl func(ptr gdclass.Receiver, max_commit
 Gets an instance of an slice of strings containing available branch names in the VCS.
 */
 func (Instance) _get_branch_list(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[String.Readable]](ret)))
@@ -468,7 +468,7 @@ func (Instance) _get_branch_list(impl func(ptr gdclass.Receiver) []string) (cb g
 Returns an slice of strings, each containing the name of a remote configured in the VCS.
 */
 func (Instance) _get_remotes(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[String.Readable]](ret)))
@@ -484,7 +484,7 @@ func (Instance) _get_remotes(impl func(ptr gdclass.Receiver) []string) (cb gd.Ex
 Creates a new branch named 'branch_name' in the VCS.
 */
 func (Instance) _create_branch(impl func(ptr gdclass.Receiver, branch_name string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -496,7 +496,7 @@ func (Instance) _create_branch(impl func(ptr gdclass.Receiver, branch_name strin
 Remove a branch from the local VCS.
 */
 func (Instance) _remove_branch(impl func(ptr gdclass.Receiver, branch_name string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -508,7 +508,7 @@ func (Instance) _remove_branch(impl func(ptr gdclass.Receiver, branch_name strin
 Creates a new remote destination with name 'remote_name' and points it to 'remote_url'. This can be an HTTPS remote or an SSH remote.
 */
 func (Instance) _create_remote(impl func(ptr gdclass.Receiver, remote_name string, remote_url string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote_name))
 		var remote_url = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -522,7 +522,7 @@ func (Instance) _create_remote(impl func(ptr gdclass.Receiver, remote_name strin
 Remove a remote from the local VCS.
 */
 func (Instance) _remove_remote(impl func(ptr gdclass.Receiver, remote_name string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote_name))
 		self := gdclass.ReceiverOf(class)
@@ -534,7 +534,7 @@ func (Instance) _remove_remote(impl func(ptr gdclass.Receiver, remote_name strin
 Gets the current branch name defined in the VCS.
 */
 func (Instance) _get_current_branch_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -550,7 +550,7 @@ func (Instance) _get_current_branch_name(impl func(ptr gdclass.Receiver) string)
 Checks out a 'branch_name' in the VCS.
 */
 func (Instance) _checkout_branch(impl func(ptr gdclass.Receiver, branch_name string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -563,7 +563,7 @@ func (Instance) _checkout_branch(impl func(ptr gdclass.Receiver, branch_name str
 Pulls changes from the remote. This can give rise to merge conflicts.
 */
 func (Instance) _pull(impl func(ptr gdclass.Receiver, remote string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		self := gdclass.ReceiverOf(class)
@@ -575,7 +575,7 @@ func (Instance) _pull(impl func(ptr gdclass.Receiver, remote string)) (cb gd.Ext
 Pushes changes to the 'remote'. If 'force' is true, a force push will override the change history already present on the remote.
 */
 func (Instance) _push(impl func(ptr gdclass.Receiver, remote string, force bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		var force = gd.UnsafeGet[bool](p_args, 1)
@@ -588,7 +588,7 @@ func (Instance) _push(impl func(ptr gdclass.Receiver, remote string, force bool)
 Fetches new changes from the 'remote', but doesn't write changes to the current working directory. Equivalent to git fetch.
 */
 func (Instance) _fetch(impl func(ptr gdclass.Receiver, remote string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		self := gdclass.ReceiverOf(class)
@@ -602,7 +602,7 @@ Returns an slice of data structure items (see [CreateDiffHunk]), each containing
 [CreateDiffHunk]: https://pkg.go.dev/graphics.gd/classdb/EditorVCSInterface#Instance.CreateDiffHunk
 */
 func (Instance) _get_line_diff(impl func(ptr gdclass.Receiver, file_path string, text string) []DiffLine) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -716,7 +716,7 @@ func New() Instance {
 	return casted
 }
 func (class) _initialize(impl func(ptr gdclass.Receiver, project_path String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var project_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(project_path))
 		self := gdclass.ReceiverOf(class)
@@ -725,7 +725,7 @@ func (class) _initialize(impl func(ptr gdclass.Receiver, project_path String.Rea
 	}
 }
 func (class) _set_credentials(impl func(ptr gdclass.Receiver, username String.Readable, password String.Readable, ssh_public_key_path String.Readable, ssh_private_key_path String.Readable, ssh_passphrase String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var username = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(username))
 		var password = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -741,7 +741,7 @@ func (class) _set_credentials(impl func(ptr gdclass.Receiver, username String.Re
 	}
 }
 func (class) _get_modified_files_data(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -753,7 +753,7 @@ func (class) _get_modified_files_data(impl func(ptr gdclass.Receiver) Array.Cont
 	}
 }
 func (class) _stage_file(impl func(ptr gdclass.Receiver, file_path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -761,7 +761,7 @@ func (class) _stage_file(impl func(ptr gdclass.Receiver, file_path String.Readab
 	}
 }
 func (class) _unstage_file(impl func(ptr gdclass.Receiver, file_path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -769,7 +769,7 @@ func (class) _unstage_file(impl func(ptr gdclass.Receiver, file_path String.Read
 	}
 }
 func (class) _discard_file(impl func(ptr gdclass.Receiver, file_path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		self := gdclass.ReceiverOf(class)
@@ -777,7 +777,7 @@ func (class) _discard_file(impl func(ptr gdclass.Receiver, file_path String.Read
 	}
 }
 func (class) _commit(impl func(ptr gdclass.Receiver, msg String.Readable, amend bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var msg = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(msg))
 		var amend = gd.UnsafeGet[bool](p_args, 1)
@@ -786,14 +786,14 @@ func (class) _commit(impl func(ptr gdclass.Receiver, msg String.Readable, amend 
 	}
 }
 func (class) _allow_amends(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_diff(impl func(ptr gdclass.Receiver, identifier String.Readable, area int64) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var identifier = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(identifier))
 		var area = gd.UnsafeGet[int64](p_args, 1)
@@ -808,14 +808,14 @@ func (class) _get_diff(impl func(ptr gdclass.Receiver, identifier String.Readabl
 	}
 }
 func (class) _shut_down(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_vcs_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -827,7 +827,7 @@ func (class) _get_vcs_name(impl func(ptr gdclass.Receiver) String.Readable) (cb 
 	}
 }
 func (class) _get_previous_commits(impl func(ptr gdclass.Receiver, max_commits int64) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var max_commits = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, max_commits)
@@ -840,7 +840,7 @@ func (class) _get_previous_commits(impl func(ptr gdclass.Receiver, max_commits i
 	}
 }
 func (class) _get_branch_list(impl func(ptr gdclass.Receiver) Array.Contains[String.Readable]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -852,7 +852,7 @@ func (class) _get_branch_list(impl func(ptr gdclass.Receiver) Array.Contains[Str
 	}
 }
 func (class) _get_remotes(impl func(ptr gdclass.Receiver) Array.Contains[String.Readable]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -864,7 +864,7 @@ func (class) _get_remotes(impl func(ptr gdclass.Receiver) Array.Contains[String.
 	}
 }
 func (class) _create_branch(impl func(ptr gdclass.Receiver, branch_name String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -872,7 +872,7 @@ func (class) _create_branch(impl func(ptr gdclass.Receiver, branch_name String.R
 	}
 }
 func (class) _remove_branch(impl func(ptr gdclass.Receiver, branch_name String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -880,7 +880,7 @@ func (class) _remove_branch(impl func(ptr gdclass.Receiver, branch_name String.R
 	}
 }
 func (class) _create_remote(impl func(ptr gdclass.Receiver, remote_name String.Readable, remote_url String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote_name))
 		var remote_url = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -890,7 +890,7 @@ func (class) _create_remote(impl func(ptr gdclass.Receiver, remote_name String.R
 	}
 }
 func (class) _remove_remote(impl func(ptr gdclass.Receiver, remote_name String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote_name))
 		self := gdclass.ReceiverOf(class)
@@ -898,7 +898,7 @@ func (class) _remove_remote(impl func(ptr gdclass.Receiver, remote_name String.R
 	}
 }
 func (class) _get_current_branch_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -910,7 +910,7 @@ func (class) _get_current_branch_name(impl func(ptr gdclass.Receiver) String.Rea
 	}
 }
 func (class) _checkout_branch(impl func(ptr gdclass.Receiver, branch_name String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var branch_name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(branch_name))
 		self := gdclass.ReceiverOf(class)
@@ -919,7 +919,7 @@ func (class) _checkout_branch(impl func(ptr gdclass.Receiver, branch_name String
 	}
 }
 func (class) _pull(impl func(ptr gdclass.Receiver, remote String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		self := gdclass.ReceiverOf(class)
@@ -927,7 +927,7 @@ func (class) _pull(impl func(ptr gdclass.Receiver, remote String.Readable)) (cb 
 	}
 }
 func (class) _push(impl func(ptr gdclass.Receiver, remote String.Readable, force bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		var force = gd.UnsafeGet[bool](p_args, 1)
@@ -936,7 +936,7 @@ func (class) _push(impl func(ptr gdclass.Receiver, remote String.Readable, force
 	}
 }
 func (class) _fetch(impl func(ptr gdclass.Receiver, remote String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var remote = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(remote))
 		self := gdclass.ReceiverOf(class)
@@ -944,7 +944,7 @@ func (class) _fetch(impl func(ptr gdclass.Receiver, remote String.Readable)) (cb
 	}
 }
 func (class) _get_line_diff(impl func(ptr gdclass.Receiver, file_path String.Readable, text String.Readable) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var file_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(file_path))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))

@@ -336,7 +336,7 @@ func (self implementation) CanImportThreaded() (_ bool) {
 Gets the unique name of the importer.
 */
 func (Instance) _get_importer_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -352,7 +352,7 @@ func (Instance) _get_importer_name(impl func(ptr gdclass.Receiver) string) (cb g
 Gets the name to display in the import window. You should choose this name as a continuation to "Import as", e.g. "Import as Special Mesh".
 */
 func (Instance) _get_visible_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -373,7 +373,7 @@ By default, there are no presets.
 [GetPresetName]: https://pkg.go.dev/graphics.gd/classdb/EditorImportPlugin#Interface
 */
 func (Instance) _get_preset_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -384,7 +384,7 @@ func (Instance) _get_preset_count(impl func(ptr gdclass.Receiver) int) (cb gd.Ex
 Gets the name of the options preset at this index.
 */
 func (Instance) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var preset_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(preset_index))
@@ -401,7 +401,7 @@ func (Instance) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index in
 Gets the list of file extensions to associate with this loader (case-insensitive). e.g. ["obj"].
 */
 func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
@@ -417,7 +417,7 @@ func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver) []str
 Gets the options and default values for the preset at this index. Returns an Array of Dictionaries with the following keys: name, default_value, property_hint (optional), hint_string (optional), usage (optional).
 */
 func (Instance) _get_import_options(impl func(ptr gdclass.Receiver, path string, preset_index int) []Option) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var preset_index = gd.UnsafeGet[int64](p_args, 1)
@@ -438,7 +438,7 @@ Gets the extension used to save this resource in the .godot/imported directory (
 [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 */
 func (Instance) _get_save_extension(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -454,7 +454,7 @@ func (Instance) _get_save_extension(impl func(ptr gdclass.Receiver) string) (cb 
 Gets the Godot resource type associated with this loader. e.g. "Mesh" or "Animation".
 */
 func (Instance) _get_resource_type(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -470,7 +470,7 @@ func (Instance) _get_resource_type(impl func(ptr gdclass.Receiver) string) (cb g
 Gets the priority of this plugin for the recognized extension. Higher priority plugins will be preferred. The default priority is 1.0.
 */
 func (Instance) _get_priority(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -481,7 +481,7 @@ func (Instance) _get_priority(impl func(ptr gdclass.Receiver) Float.X) (cb gd.Ex
 Gets the order of this importer to be run when importing resources. Importers with lower import orders will be called first, and higher values will be called later. Use this to ensure the importer runs after the dependencies are already imported. The default import order is 0 unless overridden by a specific importer. See [ResourceImporter.ImportOrder] for some predefined values.
 */
 func (Instance) _get_import_order(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -494,7 +494,7 @@ Gets the format version of this importer. Increment this version when making inc
 If not overridden, the format version is 0.
 */
 func (Instance) _get_format_version(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -526,7 +526,7 @@ Gets whether the import option specified by 'option_name' should be visible in t
 	}
 */
 func (Instance) _get_option_visibility(impl func(ptr gdclass.Receiver, path string, option_name string, options map[string]any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var option_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -551,7 +551,7 @@ This method must be overridden to do the actual importing work. See this class' 
 [feature tag]: https://docs.godotengine.org/tutorials/export/feature_tags.html
 */
 func (Instance) _import(impl func(ptr gdclass.Receiver, source_file string, save_path string, options map[string]any, platform_variants []string, gen_files []string) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var source_file = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(source_file))
 		var save_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -581,7 +581,7 @@ If this importer's implementation is thread-safe and can be run in parallel, ove
 If not overridden, returns false.
 */
 func (Instance) _can_import_threaded(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -648,7 +648,7 @@ func New() Instance {
 	return casted
 }
 func (class) _get_importer_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -660,7 +660,7 @@ func (class) _get_importer_name(impl func(ptr gdclass.Receiver) String.Readable)
 	}
 }
 func (class) _get_visible_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -672,14 +672,14 @@ func (class) _get_visible_name(impl func(ptr gdclass.Receiver) String.Readable) 
 	}
 }
 func (class) _get_preset_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var preset_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, preset_index)
@@ -692,7 +692,7 @@ func (class) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index int64
 	}
 }
 func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
@@ -704,7 +704,7 @@ func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.S
 	}
 }
 func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Readable, preset_index int64) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var preset_index = gd.UnsafeGet[int64](p_args, 1)
@@ -719,7 +719,7 @@ func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Rea
 	}
 }
 func (class) _get_save_extension(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -731,7 +731,7 @@ func (class) _get_save_extension(impl func(ptr gdclass.Receiver) String.Readable
 	}
 }
 func (class) _get_resource_type(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -743,28 +743,28 @@ func (class) _get_resource_type(impl func(ptr gdclass.Receiver) String.Readable)
 	}
 }
 func (class) _get_priority(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_import_order(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_format_version(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.Readable, option_name String.Name, options Dictionary.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var option_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -777,7 +777,7 @@ func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.
 	}
 }
 func (class) _import(impl func(ptr gdclass.Receiver, source_file String.Readable, save_path String.Readable, options Dictionary.Any, platform_variants Array.Contains[String.Readable], gen_files Array.Contains[String.Readable]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var source_file = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(source_file))
 		var save_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -799,7 +799,7 @@ func (class) _import(impl func(ptr gdclass.Receiver, source_file String.Readable
 	}
 }
 func (class) _can_import_threaded(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

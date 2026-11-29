@@ -183,7 +183,7 @@ Virtual method to override [GetPluralMessage].
 [GetPluralMessage]: https://pkg.go.dev/graphics.gd/classdb/Translation#Instance.GetPluralMessage
 */
 func (Instance) _get_plural_message(impl func(ptr gdclass.Receiver, src_message string, src_plural_message string, n int, context string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
 		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -208,7 +208,7 @@ Virtual method to override [GetMessage].
 [GetMessage]: https://pkg.go.dev/graphics.gd/classdb/Translation#Instance.GetMessage
 */
 func (Instance) _get_message(impl func(ptr gdclass.Receiver, src_message string, context string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
 		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -422,7 +422,7 @@ func (self Instance) SetPluralRulesOverride(value string) Instance { //gd:Transl
 	return self
 }
 func (class) _get_plural_message(impl func(ptr gdclass.Receiver, src_message String.Name, src_plural_message String.Name, n int64, context String.Name) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
 		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
@@ -441,7 +441,7 @@ func (class) _get_plural_message(impl func(ptr gdclass.Receiver, src_message Str
 	}
 }
 func (class) _get_message(impl func(ptr gdclass.Receiver, src_message String.Name, context String.Name) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
 		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))

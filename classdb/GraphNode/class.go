@@ -214,7 +214,7 @@ type implementation struct{}
 func (self implementation) DrawPort(slot_index int, position Vector2i.XY, left bool, color Color.RGBA) {
 }
 func (Instance) _draw_port(impl func(ptr gdclass.Receiver, slot_index int, position Vector2i.XY, left bool, color Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var slot_index = gd.UnsafeGet[int64](p_args, 0)
 		var position = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var left = gd.UnsafeGet[bool](p_args, 2)
@@ -674,7 +674,7 @@ func (self Instance) SetSlotsFocusMode(value Control.FocusMode) Instance { //gd:
 	return self
 }
 func (class) _draw_port(impl func(ptr gdclass.Receiver, slot_index int64, position Vector2i.XY, left bool, color Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var slot_index = gd.UnsafeGet[int64](p_args, 0)
 		var position = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var left = gd.UnsafeGet[bool](p_args, 2)

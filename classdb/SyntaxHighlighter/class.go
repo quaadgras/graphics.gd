@@ -174,7 +174,7 @@ See [GetLineSyntaxHighlighting] for more details.
 [GetLineSyntaxHighlighting]: https://pkg.go.dev/graphics.gd/classdb/SyntaxHighlighter#Instance.GetLineSyntaxHighlighting
 */
 func (Instance) _get_line_syntax_highlighting(impl func(ptr gdclass.Receiver, line int) map[int]Entry) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var line = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(line))
@@ -191,7 +191,7 @@ func (Instance) _get_line_syntax_highlighting(impl func(ptr gdclass.Receiver, li
 Virtual method which can be overridden to clear any local caches.
 */
 func (Instance) _clear_highlighting_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -201,7 +201,7 @@ func (Instance) _clear_highlighting_cache(impl func(ptr gdclass.Receiver)) (cb g
 Virtual method which can be overridden to update any local caches.
 */
 func (Instance) _update_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -310,7 +310,7 @@ func New() Instance {
 	return casted
 }
 func (class) _get_line_syntax_highlighting(impl func(ptr gdclass.Receiver, line int64) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var line = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, line)
@@ -323,13 +323,13 @@ func (class) _get_line_syntax_highlighting(impl func(ptr gdclass.Receiver, line 
 	}
 }
 func (class) _clear_highlighting_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _update_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}

@@ -194,7 +194,7 @@ Return true if the plugin is going to handle the given [Resource] 'type'.
 [Resource]: https://pkg.go.dev/graphics.gd/classdb/Resource
 */
 func (Instance) _handles(impl func(ptr gdclass.Receiver, atype string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(atype))
 		self := gdclass.ReceiverOf(class)
@@ -229,7 +229,7 @@ Note: If you decide to discard the 'base', make sure to call [Node.QueueFree], b
 [VBoxContainer]: https://pkg.go.dev/graphics.gd/classdb/VBoxContainer
 */
 func (Instance) _make_tooltip_for_path(impl func(ptr gdclass.Receiver, path string, metadata map[string]any, base Control.Instance) Control.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var metadata = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
@@ -300,7 +300,7 @@ func New() Instance {
 	return casted
 }
 func (class) _handles(impl func(ptr gdclass.Receiver, atype String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(atype))
 		self := gdclass.ReceiverOf(class)
@@ -309,7 +309,7 @@ func (class) _handles(impl func(ptr gdclass.Receiver, atype String.Readable) boo
 	}
 }
 func (class) _make_tooltip_for_path(impl func(ptr gdclass.Receiver, path String.Readable, metadata Dictionary.Any, base [1]gdclass.Control) [1]gdclass.Control) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var metadata = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))

@@ -1355,7 +1355,7 @@ func (self implementation) Cleanup() {
 Returns true if the server supports a feature.
 */
 func (Instance) _has_feature(impl func(ptr gdclass.Receiver, feature TextServer.Feature) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var feature = gd.UnsafeGet[TextServer.Feature](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, feature)
@@ -1367,7 +1367,7 @@ func (Instance) _has_feature(impl func(ptr gdclass.Receiver, feature TextServer.
 Returns the name of the server interface.
 */
 func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -1383,7 +1383,7 @@ func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 Returns text server features, see [TextServer.Feature].
 */
 func (Instance) _get_features(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -1396,7 +1396,7 @@ Frees an object created by this [TextServer].
 [TextServer]: https://pkg.go.dev/graphics.gd/classdb/TextServer
 */
 func (Instance) _free_rid(impl func(ptr gdclass.Receiver, rid RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Any(rid))
@@ -1407,7 +1407,7 @@ func (Instance) _free_rid(impl func(ptr gdclass.Receiver, rid RID.Any)) (cb gd.E
 Returns true if 'rid' is valid resource owned by this text server.
 */
 func (Instance) _has(impl func(ptr gdclass.Receiver, rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Any(rid))
@@ -1419,7 +1419,7 @@ func (Instance) _has(impl func(ptr gdclass.Receiver, rid RID.Any) bool) (cb gd.E
 Loads optional TextServer database (e.g. ICU break iterators and dictionaries).
 */
 func (Instance) _load_support_data(impl func(ptr gdclass.Receiver, filename string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var filename = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(filename))
 		self := gdclass.ReceiverOf(class)
@@ -1432,7 +1432,7 @@ func (Instance) _load_support_data(impl func(ptr gdclass.Receiver, filename stri
 Returns default TextServer database (e.g. ICU break iterators and dictionaries) filename.
 */
 func (Instance) _get_support_data_filename(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -1448,7 +1448,7 @@ func (Instance) _get_support_data_filename(impl func(ptr gdclass.Receiver) strin
 Returns TextServer database (e.g. ICU break iterators and dictionaries) description.
 */
 func (Instance) _get_support_data_info(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -1464,7 +1464,7 @@ func (Instance) _get_support_data_info(impl func(ptr gdclass.Receiver) string) (
 Saves optional TextServer database (e.g. ICU break iterators and dictionaries) to the file.
 */
 func (Instance) _save_support_data(impl func(ptr gdclass.Receiver, filename string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var filename = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(filename))
 		self := gdclass.ReceiverOf(class)
@@ -1477,7 +1477,7 @@ func (Instance) _save_support_data(impl func(ptr gdclass.Receiver, filename stri
 Returns default TextServer database (e.g. ICU break iterators and dictionaries).
 */
 func (Instance) _get_support_data(impl func(ptr gdclass.Receiver) []byte) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](Packed.BytesFrom(ret...).Array)))
@@ -1493,7 +1493,7 @@ func (Instance) _get_support_data(impl func(ptr gdclass.Receiver) []byte) (cb gd
 Returns true if the locale requires text server support data for line/word breaking.
 */
 func (Instance) _is_locale_using_support_data(impl func(ptr gdclass.Receiver, locale string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var locale = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(locale))
 		self := gdclass.ReceiverOf(class)
@@ -1506,7 +1506,7 @@ func (Instance) _is_locale_using_support_data(impl func(ptr gdclass.Receiver, lo
 Returns true if locale is right-to-left.
 */
 func (Instance) _is_locale_right_to_left(impl func(ptr gdclass.Receiver, locale string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var locale = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(locale))
 		self := gdclass.ReceiverOf(class)
@@ -1519,7 +1519,7 @@ func (Instance) _is_locale_right_to_left(impl func(ptr gdclass.Receiver, locale 
 Converts the given readable name of a feature, variation, script, or language to an OpenType tag.
 */
 func (Instance) _name_to_tag(impl func(ptr gdclass.Receiver, name string) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(name))
 		self := gdclass.ReceiverOf(class)
@@ -1532,7 +1532,7 @@ func (Instance) _name_to_tag(impl func(ptr gdclass.Receiver, name string) int) (
 Converts the given OpenType tag to the readable name of a feature, variation, script, or language.
 */
 func (Instance) _tag_to_name(impl func(ptr gdclass.Receiver, tag int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var tag = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(tag))
@@ -1549,7 +1549,7 @@ func (Instance) _tag_to_name(impl func(ptr gdclass.Receiver, tag int) string) (c
 Creates a new, empty font cache entry resource.
 */
 func (Instance) _create_font(impl func(ptr gdclass.Receiver) RID.Font) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
@@ -1562,7 +1562,7 @@ Optional, implement if font supports extra spacing or baseline offset.
 Creates a new variation existing font which is reusing the same glyph cache and font data.
 */
 func (Instance) _create_font_linked_variation(impl func(ptr gdclass.Receiver, font_rid RID.Font) RID.Font) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1574,7 +1574,7 @@ func (Instance) _create_font_linked_variation(impl func(ptr gdclass.Receiver, fo
 Sets font source data, e.g contents of the dynamic font source file.
 */
 func (Instance) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Font, data []byte)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))
@@ -1587,9 +1587,9 @@ func (Instance) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Font
 Sets pointer to the font source data, e.g contents of the dynamic font source file.
 */
 func (Instance) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.Font, data_ptr Packed.Bytes)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data_ptr_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 1)
+		var data_ptr_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 1)
 		var data_size = gd.UnsafeGet[int64](p_args, 2)
 		var data_ptr = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](data_ptr_ptr, int(data_size)))}
 		self := gdclass.ReceiverOf(class)
@@ -1601,7 +1601,7 @@ func (Instance) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.
 Sets an active face index in the TrueType / OpenType collection.
 */
 func (Instance) _font_set_face_index(impl func(ptr gdclass.Receiver, font_rid RID.Font, face_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var face_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1613,7 +1613,7 @@ func (Instance) _font_set_face_index(impl func(ptr gdclass.Receiver, font_rid RI
 Returns an active face index in the TrueType / OpenType collection.
 */
 func (Instance) _font_get_face_index(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1625,7 +1625,7 @@ func (Instance) _font_get_face_index(impl func(ptr gdclass.Receiver, font_rid RI
 Returns number of faces in the TrueType / OpenType collection.
 */
 func (Instance) _font_get_face_count(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1637,7 +1637,7 @@ func (Instance) _font_get_face_count(impl func(ptr gdclass.Receiver, font_rid RI
 Sets the font style flags.
 */
 func (Instance) _font_set_style(impl func(ptr gdclass.Receiver, font_rid RID.Font, style TextServer.FontStyle)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var style = gd.UnsafeGet[TextServer.FontStyle](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1649,7 +1649,7 @@ func (Instance) _font_set_style(impl func(ptr gdclass.Receiver, font_rid RID.Fon
 Returns font style flags.
 */
 func (Instance) _font_get_style(impl func(ptr gdclass.Receiver, font_rid RID.Font) TextServer.FontStyle) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1661,7 +1661,7 @@ func (Instance) _font_get_style(impl func(ptr gdclass.Receiver, font_rid RID.Fon
 Sets the font family name.
 */
 func (Instance) _font_set_name(impl func(ptr gdclass.Receiver, font_rid RID.Font, name string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(name))
@@ -1674,7 +1674,7 @@ func (Instance) _font_set_name(impl func(ptr gdclass.Receiver, font_rid RID.Font
 Returns font family name.
 */
 func (Instance) _font_get_name(impl func(ptr gdclass.Receiver, font_rid RID.Font) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1691,7 +1691,7 @@ func (Instance) _font_get_name(impl func(ptr gdclass.Receiver, font_rid RID.Font
 Returns data structure with OpenType font name strings (localized font names, version, description, license information, sample text, etc.).
 */
 func (Instance) _font_get_ot_name_strings(impl func(ptr gdclass.Receiver, font_rid RID.Font) map[string]map[string]string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1708,7 +1708,7 @@ func (Instance) _font_get_ot_name_strings(impl func(ptr gdclass.Receiver, font_r
 Sets the font style name.
 */
 func (Instance) _font_set_style_name(impl func(ptr gdclass.Receiver, font_rid RID.Font, name_style string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var name_style = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(name_style))
@@ -1721,7 +1721,7 @@ func (Instance) _font_set_style_name(impl func(ptr gdclass.Receiver, font_rid RI
 Returns font style name.
 */
 func (Instance) _font_get_style_name(impl func(ptr gdclass.Receiver, font_rid RID.Font) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1738,7 +1738,7 @@ func (Instance) _font_get_style_name(impl func(ptr gdclass.Receiver, font_rid RI
 Sets weight (boldness) of the font. A value in the 100...999 range, normal font weight is 400, bold font weight is 700.
 */
 func (Instance) _font_set_weight(impl func(ptr gdclass.Receiver, font_rid RID.Font, weight int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var weight = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1750,7 +1750,7 @@ func (Instance) _font_set_weight(impl func(ptr gdclass.Receiver, font_rid RID.Fo
 Returns weight (boldness) of the font. A value in the 100...999 range, normal font weight is 400, bold font weight is 700.
 */
 func (Instance) _font_get_weight(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1762,7 +1762,7 @@ func (Instance) _font_get_weight(impl func(ptr gdclass.Receiver, font_rid RID.Fo
 Sets font stretch amount, compared to a normal width. A percentage value between 50% and 200%.
 */
 func (Instance) _font_set_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Font, stretch int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var stretch = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1774,7 +1774,7 @@ func (Instance) _font_set_stretch(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns font stretch amount, compared to a normal width. A percentage value between 50% and 200%.
 */
 func (Instance) _font_get_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1786,7 +1786,7 @@ func (Instance) _font_get_stretch(impl func(ptr gdclass.Receiver, font_rid RID.F
 Sets font anti-aliasing mode.
 */
 func (Instance) _font_set_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID.Font, antialiasing TextServer.FontAntialiasing)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var antialiasing = gd.UnsafeGet[TextServer.FontAntialiasing](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1798,7 +1798,7 @@ func (Instance) _font_set_antialiasing(impl func(ptr gdclass.Receiver, font_rid 
 Returns font anti-aliasing mode.
 */
 func (Instance) _font_get_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID.Font) TextServer.FontAntialiasing) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1810,7 +1810,7 @@ func (Instance) _font_get_antialiasing(impl func(ptr gdclass.Receiver, font_rid 
 If set to true, embedded font bitmap loading is disabled.
 */
 func (Instance) _font_set_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, font_rid RID.Font, disable_embedded_bitmaps bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var disable_embedded_bitmaps = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1822,7 +1822,7 @@ func (Instance) _font_set_disable_embedded_bitmaps(impl func(ptr gdclass.Receive
 Returns whether the font's embedded bitmap loading is disabled.
 */
 func (Instance) _font_get_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1834,7 +1834,7 @@ func (Instance) _font_get_disable_embedded_bitmaps(impl func(ptr gdclass.Receive
 If set to true font texture mipmap generation is enabled.
 */
 func (Instance) _font_set_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid RID.Font, generate_mipmaps bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var generate_mipmaps = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1846,7 +1846,7 @@ func (Instance) _font_set_generate_mipmaps(impl func(ptr gdclass.Receiver, font_
 Returns true if font texture mipmap generation is enabled.
 */
 func (Instance) _font_get_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1858,7 +1858,7 @@ func (Instance) _font_get_generate_mipmaps(impl func(ptr gdclass.Receiver, font_
 If set to true, glyphs of all sizes are rendered using single multichannel signed distance field generated from the dynamic font vector data. MSDF rendering allows displaying the font at any scaling factor without blurriness, and without incurring a CPU cost when the font size changes (since the font no longer needs to be rasterized on the CPU). As a downside, font hinting is not available with MSDF. The lack of font hinting may result in less crisp and less readable fonts at small sizes.
 */
 func (Instance) _font_set_multichannel_signed_distance_field(impl func(ptr gdclass.Receiver, font_rid RID.Font, msdf bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1870,7 +1870,7 @@ func (Instance) _font_set_multichannel_signed_distance_field(impl func(ptr gdcla
 Returns true if glyphs of all sizes are rendered using single multichannel signed distance field generated from the dynamic font vector data.
 */
 func (Instance) _font_is_multichannel_signed_distance_field(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1882,7 +1882,7 @@ func (Instance) _font_is_multichannel_signed_distance_field(impl func(ptr gdclas
 Sets the width of the range around the shape between the minimum and maximum representable signed distance.
 */
 func (Instance) _font_set_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid RID.Font, msdf_pixel_range int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf_pixel_range = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1894,7 +1894,7 @@ func (Instance) _font_set_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_
 Returns the width of the range around the shape between the minimum and maximum representable signed distance.
 */
 func (Instance) _font_get_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1906,7 +1906,7 @@ func (Instance) _font_get_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_
 Sets source font size used to generate MSDF textures.
 */
 func (Instance) _font_set_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.Font, msdf_size int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf_size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1918,7 +1918,7 @@ func (Instance) _font_set_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID
 Returns source font size used to generate MSDF textures.
 */
 func (Instance) _font_get_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1930,7 +1930,7 @@ func (Instance) _font_get_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID
 Sets bitmap font fixed size. If set to value greater than zero, same cache entry will be used for all font sizes.
 */
 func (Instance) _font_set_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.Font, fixed_size int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var fixed_size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1942,7 +1942,7 @@ func (Instance) _font_set_fixed_size(impl func(ptr gdclass.Receiver, font_rid RI
 Returns bitmap font fixed size.
 */
 func (Instance) _font_get_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1954,7 +1954,7 @@ func (Instance) _font_get_fixed_size(impl func(ptr gdclass.Receiver, font_rid RI
 Sets bitmap font scaling mode. This property is used only if fixed_size is greater than zero.
 */
 func (Instance) _font_set_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, font_rid RID.Font, fixed_size_scale_mode TextServer.FixedSizeScaleMode)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var fixed_size_scale_mode = gd.UnsafeGet[TextServer.FixedSizeScaleMode](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1966,7 +1966,7 @@ func (Instance) _font_set_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, 
 Returns bitmap font scaling mode.
 */
 func (Instance) _font_get_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, font_rid RID.Font) TextServer.FixedSizeScaleMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -1978,7 +1978,7 @@ func (Instance) _font_get_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, 
 If set to true, system fonts can be automatically used as fallbacks.
 */
 func (Instance) _font_set_allow_system_fallback(impl func(ptr gdclass.Receiver, font_rid RID.Font, allow_system_fallback bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var allow_system_fallback = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1990,7 +1990,7 @@ func (Instance) _font_set_allow_system_fallback(impl func(ptr gdclass.Receiver, 
 Returns true if system fonts can be automatically used as fallbacks.
 */
 func (Instance) _font_is_allow_system_fallback(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2002,7 +2002,7 @@ func (Instance) _font_is_allow_system_fallback(impl func(ptr gdclass.Receiver, f
 Frees all automatically loaded system fonts.
 */
 func (Instance) _font_clear_system_fallback_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -2012,7 +2012,7 @@ func (Instance) _font_clear_system_fallback_cache(impl func(ptr gdclass.Receiver
 If set to true auto-hinting is preferred over font built-in hinting.
 */
 func (Instance) _font_set_force_autohinter(impl func(ptr gdclass.Receiver, font_rid RID.Font, force_autohinter bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force_autohinter = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2024,7 +2024,7 @@ func (Instance) _font_set_force_autohinter(impl func(ptr gdclass.Receiver, font_
 Returns true if auto-hinting is supported and preferred over font built-in hinting.
 */
 func (Instance) _font_is_force_autohinter(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2036,7 +2036,7 @@ func (Instance) _font_is_force_autohinter(impl func(ptr gdclass.Receiver, font_r
 If set to true, color modulation is applied when drawing colored glyphs, otherwise it's applied to the monochrome glyphs only.
 */
 func (Instance) _font_set_modulate_color_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Font, modulate bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var modulate = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2048,7 +2048,7 @@ func (Instance) _font_set_modulate_color_glyphs(impl func(ptr gdclass.Receiver, 
 Returns true if color modulation is applied when drawing the font's colored glyphs.
 */
 func (Instance) _font_is_modulate_color_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2060,7 +2060,7 @@ func (Instance) _font_is_modulate_color_glyphs(impl func(ptr gdclass.Receiver, f
 Returns the number of predefined color palettes. Palette contains all colors used to render font glyphs. Each palette has the same number of colors.
 */
 func (Instance) _font_get_palette_count(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2072,7 +2072,7 @@ func (Instance) _font_get_palette_count(impl func(ptr gdclass.Receiver, font_rid
 Returns the name of the predefined color palette at 'index'. Palette contains all colors used to render font glyphs. Each palette has the same number of colors.
 */
 func (Instance) _font_get_palette_name(impl func(ptr gdclass.Receiver, font_rid RID.Font, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2092,7 +2092,7 @@ Returns the array in the predefined color palette at 'index'. Palette contains a
 [FontSetPaletteCustomColors]: https://pkg.go.dev/graphics.gd/classdb/TextServerExtension#Interface
 */
 func (Instance) _font_get_palette_colors(impl func(ptr gdclass.Receiver, font_rid RID.Font, index int) []Color.RGBA) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2110,7 +2110,7 @@ func (Instance) _font_get_palette_colors(impl func(ptr gdclass.Receiver, font_ri
 Sets array of custom colors to override predefined palette. Set to empty array to reset overrides. Use Color(0, 0, 0, 0), to keep predefined palette color at specific position.
 */
 func (Instance) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Font, colors []Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gdunsafe.PackedArray[Color.RGBA]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors))
@@ -2123,7 +2123,7 @@ func (Instance) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, 
 Returns array of custom colors to override predefined palette.
 */
 func (Instance) _font_get_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Font) []Color.RGBA) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2140,7 +2140,7 @@ func (Instance) _font_get_palette_custom_colors(impl func(ptr gdclass.Receiver, 
 Returns used palette index.
 */
 func (Instance) _font_get_used_palette(impl func(ptr gdclass.Receiver, font_rid RID.Font) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2152,7 +2152,7 @@ func (Instance) _font_get_used_palette(impl func(ptr gdclass.Receiver, font_rid 
 Sets used palette index.
 */
 func (Instance) _font_set_used_palette(impl func(ptr gdclass.Receiver, font_rid RID.Font, index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2164,7 +2164,7 @@ func (Instance) _font_set_used_palette(impl func(ptr gdclass.Receiver, font_rid 
 Sets font hinting mode. Used by dynamic fonts only.
 */
 func (Instance) _font_set_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Font, hinting TextServer.Hinting)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var hinting = gd.UnsafeGet[TextServer.Hinting](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2176,7 +2176,7 @@ func (Instance) _font_set_hinting(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns the font hinting mode. Used by dynamic fonts only.
 */
 func (Instance) _font_get_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Font) TextServer.Hinting) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2188,7 +2188,7 @@ func (Instance) _font_get_hinting(impl func(ptr gdclass.Receiver, font_rid RID.F
 Sets font subpixel glyph positioning mode.
 */
 func (Instance) _font_set_subpixel_positioning(impl func(ptr gdclass.Receiver, font_rid RID.Font, subpixel_positioning TextServer.SubpixelPositioning)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var subpixel_positioning = gd.UnsafeGet[TextServer.SubpixelPositioning](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2200,7 +2200,7 @@ func (Instance) _font_set_subpixel_positioning(impl func(ptr gdclass.Receiver, f
 Returns font subpixel glyph positioning mode.
 */
 func (Instance) _font_get_subpixel_positioning(impl func(ptr gdclass.Receiver, font_rid RID.Font) TextServer.SubpixelPositioning) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2212,7 +2212,7 @@ func (Instance) _font_get_subpixel_positioning(impl func(ptr gdclass.Receiver, f
 Sets glyph position rounding behavior. If set to true, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
 */
 func (Instance) _font_set_keep_rounding_remainders(impl func(ptr gdclass.Receiver, font_rid RID.Font, keep_rounding_remainders bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var keep_rounding_remainders = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2224,7 +2224,7 @@ func (Instance) _font_set_keep_rounding_remainders(impl func(ptr gdclass.Receive
 Returns glyph position rounding behavior. If set to true, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
 */
 func (Instance) _font_get_keep_rounding_remainders(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2236,7 +2236,7 @@ func (Instance) _font_get_keep_rounding_remainders(impl func(ptr gdclass.Receive
 Sets font embolden strength. If 'strength' is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
 */
 func (Instance) _font_set_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Font, strength Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var strength = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2248,7 +2248,7 @@ func (Instance) _font_set_embolden(impl func(ptr gdclass.Receiver, font_rid RID.
 Returns font embolden strength.
 */
 func (Instance) _font_get_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Font) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2260,7 +2260,7 @@ func (Instance) _font_get_embolden(impl func(ptr gdclass.Receiver, font_rid RID.
 Sets the spacing for 'spacing' to 'value' in pixels (not relative to the font size).
 */
 func (Instance) _font_set_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Font, spacing TextServer.SpacingType, value int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		var value = gd.UnsafeGet[int64](p_args, 2)
@@ -2273,7 +2273,7 @@ func (Instance) _font_set_spacing(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns the spacing for 'spacing' in pixels (not relative to the font size).
 */
 func (Instance) _font_get_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Font, spacing TextServer.SpacingType) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2286,7 +2286,7 @@ func (Instance) _font_get_spacing(impl func(ptr gdclass.Receiver, font_rid RID.F
 Sets extra baseline offset (as a fraction of font height).
 */
 func (Instance) _font_set_baseline_offset(impl func(ptr gdclass.Receiver, font_rid RID.Font, baseline_offset Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var baseline_offset = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2298,7 +2298,7 @@ func (Instance) _font_set_baseline_offset(impl func(ptr gdclass.Receiver, font_r
 Returns extra baseline offset (as a fraction of font height).
 */
 func (Instance) _font_get_baseline_offset(impl func(ptr gdclass.Receiver, font_rid RID.Font) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2310,7 +2310,7 @@ func (Instance) _font_get_baseline_offset(impl func(ptr gdclass.Receiver, font_r
 Sets 2D transform, applied to the font outlines, can be used for slanting, flipping, and rotating glyphs.
 */
 func (Instance) _font_set_transform(impl func(ptr gdclass.Receiver, font_rid RID.Font, transform Transform2D.OriginXY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.UnsafeGet[Transform2D.OriginXY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2322,7 +2322,7 @@ func (Instance) _font_set_transform(impl func(ptr gdclass.Receiver, font_rid RID
 Returns 2D transform applied to the font outlines.
 */
 func (Instance) _font_get_transform(impl func(ptr gdclass.Receiver, font_rid RID.Font) Transform2D.OriginXY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2334,7 +2334,7 @@ func (Instance) _font_get_transform(impl func(ptr gdclass.Receiver, font_rid RID
 Sets variation coordinates for the specified font cache entry.
 */
 func (Instance) _font_set_variation_coordinates(impl func(ptr gdclass.Receiver, font_rid RID.Font, variation_coordinates map[string]float32)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var variation_coordinates = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(variation_coordinates))
@@ -2347,7 +2347,7 @@ func (Instance) _font_set_variation_coordinates(impl func(ptr gdclass.Receiver, 
 Returns variation coordinates for the specified font cache entry.
 */
 func (Instance) _font_get_variation_coordinates(impl func(ptr gdclass.Receiver, font_rid RID.Font) map[string]float32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2366,7 +2366,7 @@ If set to a positive value, overrides the oversampling factor of the viewport th
 [Viewport.Oversampling]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.Oversampling
 */
 func (Instance) _font_set_oversampling(impl func(ptr gdclass.Receiver, font_rid RID.Font, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var oversampling = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2380,7 +2380,7 @@ Returns oversampling factor override. If set to a positive value, overrides the 
 [Viewport.Oversampling]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.Oversampling
 */
 func (Instance) _font_get_oversampling(impl func(ptr gdclass.Receiver, font_rid RID.Font) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2394,7 +2394,7 @@ Returns list of the font sizes in the cache. Each size is [Vector2i.XY] with fon
 [Vector2i.XY]: https://pkg.go.dev/graphics.gd/variant/Vector2i#XY
 */
 func (Instance) _font_get_size_cache_list(impl func(ptr gdclass.Receiver, font_rid RID.Font) []Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2411,7 +2411,7 @@ func (Instance) _font_get_size_cache_list(impl func(ptr gdclass.Receiver, font_r
 Removes all font sizes from the cache entry.
 */
 func (Instance) _font_clear_size_cache(impl func(ptr gdclass.Receiver, font_rid RID.Font)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Font(font_rid))
@@ -2422,7 +2422,7 @@ func (Instance) _font_clear_size_cache(impl func(ptr gdclass.Receiver, font_rid 
 Removes specified font size from the cache entry.
 */
 func (Instance) _font_remove_size_cache(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2434,7 +2434,7 @@ func (Instance) _font_remove_size_cache(impl func(ptr gdclass.Receiver, font_rid
 Returns font cache information, each entry contains the following fields: Vector2i size_px - font size in pixels, float viewport_oversampling - viewport oversampling factor, int glyphs - number of rendered glyphs, int textures - number of used textures, int textures_size - size of texture data in bytes.
 */
 func (Instance) _font_get_size_cache_info(impl func(ptr gdclass.Receiver, font_rid RID.Font) []FontSizeCacheInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -2451,7 +2451,7 @@ func (Instance) _font_get_size_cache_info(impl func(ptr gdclass.Receiver, font_r
 Sets the font ascent (number of pixels above the baseline).
 */
 func (Instance) _font_set_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, ascent Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var ascent = gd.UnsafeGet[float64](p_args, 2)
@@ -2464,7 +2464,7 @@ func (Instance) _font_set_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Fo
 Returns the font ascent (number of pixels above the baseline).
 */
 func (Instance) _font_get_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2477,7 +2477,7 @@ func (Instance) _font_get_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Fo
 Sets the font descent (number of pixels below the baseline).
 */
 func (Instance) _font_set_descent(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, descent Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var descent = gd.UnsafeGet[float64](p_args, 2)
@@ -2490,7 +2490,7 @@ func (Instance) _font_set_descent(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns the font descent (number of pixels below the baseline).
 */
 func (Instance) _font_get_descent(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2503,7 +2503,7 @@ func (Instance) _font_get_descent(impl func(ptr gdclass.Receiver, font_rid RID.F
 Sets pixel offset of the underline below the baseline.
 */
 func (Instance) _font_set_underline_position(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, underline_position Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var underline_position = gd.UnsafeGet[float64](p_args, 2)
@@ -2516,7 +2516,7 @@ func (Instance) _font_set_underline_position(impl func(ptr gdclass.Receiver, fon
 Returns pixel offset of the underline below the baseline.
 */
 func (Instance) _font_get_underline_position(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2529,7 +2529,7 @@ func (Instance) _font_get_underline_position(impl func(ptr gdclass.Receiver, fon
 Sets thickness of the underline in pixels.
 */
 func (Instance) _font_set_underline_thickness(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, underline_thickness Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var underline_thickness = gd.UnsafeGet[float64](p_args, 2)
@@ -2542,7 +2542,7 @@ func (Instance) _font_set_underline_thickness(impl func(ptr gdclass.Receiver, fo
 Returns thickness of the underline in pixels.
 */
 func (Instance) _font_get_underline_thickness(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2555,7 +2555,7 @@ func (Instance) _font_get_underline_thickness(impl func(ptr gdclass.Receiver, fo
 Sets scaling factor of the color bitmap font.
 */
 func (Instance) _font_set_scale(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, scale Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var scale = gd.UnsafeGet[float64](p_args, 2)
@@ -2568,7 +2568,7 @@ func (Instance) _font_set_scale(impl func(ptr gdclass.Receiver, font_rid RID.Fon
 Returns scaling factor of the color bitmap font.
 */
 func (Instance) _font_get_scale(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2581,7 +2581,7 @@ func (Instance) _font_get_scale(impl func(ptr gdclass.Receiver, font_rid RID.Fon
 Returns number of textures used by font cache entry.
 */
 func (Instance) _font_get_texture_count(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2594,7 +2594,7 @@ func (Instance) _font_get_texture_count(impl func(ptr gdclass.Receiver, font_rid
 Removes all textures from font cache entry.
 */
 func (Instance) _font_clear_textures(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2606,7 +2606,7 @@ func (Instance) _font_clear_textures(impl func(ptr gdclass.Receiver, font_rid RI
 Removes specified texture from the cache entry.
 */
 func (Instance) _font_remove_texture(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, texture_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -2619,7 +2619,7 @@ func (Instance) _font_remove_texture(impl func(ptr gdclass.Receiver, font_rid RI
 Sets font cache texture image data.
 */
 func (Instance) _font_set_texture_image(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, texture_index int, image Image.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -2635,7 +2635,7 @@ func (Instance) _font_set_texture_image(impl func(ptr gdclass.Receiver, font_rid
 Returns font cache texture image data.
 */
 func (Instance) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, texture_index int) Image.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -2649,7 +2649,7 @@ func (Instance) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid
 Sets array containing glyph packing data.
 */
 func (Instance) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, texture_index int, offset []int32)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -2664,7 +2664,7 @@ func (Instance) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_r
 Returns array containing glyph packing data.
 */
 func (Instance) _font_get_texture_offsets(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, texture_index int) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -2683,7 +2683,7 @@ func (Instance) _font_get_texture_offsets(impl func(ptr gdclass.Receiver, font_r
 Returns list of rendered glyphs in the cache entry.
 */
 func (Instance) _font_get_glyph_list(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2701,7 +2701,7 @@ func (Instance) _font_get_glyph_list(impl func(ptr gdclass.Receiver, font_rid RI
 Removes all rendered glyph information from the cache entry.
 */
 func (Instance) _font_clear_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2713,7 +2713,7 @@ func (Instance) _font_clear_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.
 Removes specified rendered glyph information from the cache entry.
 */
 func (Instance) _font_remove_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2726,7 +2726,7 @@ func (Instance) _font_remove_glyph(impl func(ptr gdclass.Receiver, font_rid RID.
 Returns glyph advance (offset of the next glyph).
 */
 func (Instance) _font_get_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2740,7 +2740,7 @@ func (Instance) _font_get_glyph_advance(impl func(ptr gdclass.Receiver, font_rid
 Sets glyph advance (offset of the next glyph).
 */
 func (Instance) _font_set_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph int, advance Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2754,7 +2754,7 @@ func (Instance) _font_set_glyph_advance(impl func(ptr gdclass.Receiver, font_rid
 Returns glyph offset from the baseline.
 */
 func (Instance) _font_get_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2768,7 +2768,7 @@ func (Instance) _font_get_glyph_offset(impl func(ptr gdclass.Receiver, font_rid 
 Sets glyph offset from the baseline.
 */
 func (Instance) _font_set_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int, offset Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2782,7 +2782,7 @@ func (Instance) _font_set_glyph_offset(impl func(ptr gdclass.Receiver, font_rid 
 Returns size of the glyph.
 */
 func (Instance) _font_get_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2796,7 +2796,7 @@ func (Instance) _font_get_glyph_size(impl func(ptr gdclass.Receiver, font_rid RI
 Sets size of the glyph.
 */
 func (Instance) _font_set_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int, gl_size Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2810,7 +2810,7 @@ func (Instance) _font_set_glyph_size(impl func(ptr gdclass.Receiver, font_rid RI
 Returns rectangle in the cache texture containing the glyph.
 */
 func (Instance) _font_get_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2824,7 +2824,7 @@ func (Instance) _font_get_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid
 Sets rectangle in the cache texture containing the glyph.
 */
 func (Instance) _font_set_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int, uv_rect Rect2.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2838,7 +2838,7 @@ func (Instance) _font_set_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid
 Returns index of the cache texture containing the glyph.
 */
 func (Instance) _font_get_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2852,7 +2852,7 @@ func (Instance) _font_get_glyph_texture_idx(impl func(ptr gdclass.Receiver, font
 Sets index of the cache texture containing the glyph.
 */
 func (Instance) _font_set_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int, texture_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2866,7 +2866,7 @@ func (Instance) _font_set_glyph_texture_idx(impl func(ptr gdclass.Receiver, font
 Returns resource ID of the cache texture containing the glyph.
 */
 func (Instance) _font_get_glyph_texture_rid(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) RID.Texture) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2880,7 +2880,7 @@ func (Instance) _font_get_glyph_texture_rid(impl func(ptr gdclass.Receiver, font
 Returns size of the cache texture containing the glyph.
 */
 func (Instance) _font_get_glyph_texture_size(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, glyph int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -2894,7 +2894,7 @@ func (Instance) _font_get_glyph_texture_size(impl func(ptr gdclass.Receiver, fon
 Returns outline contours of the glyph.
 */
 func (Instance) _font_get_glyph_contours(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, index int) GlyphContours) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var index = gd.UnsafeGet[int64](p_args, 2)
@@ -2913,7 +2913,7 @@ func (Instance) _font_get_glyph_contours(impl func(ptr gdclass.Receiver, font_ri
 Returns list of the kerning overrides.
 */
 func (Instance) _font_get_kerning_list(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int) []Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2931,7 +2931,7 @@ func (Instance) _font_get_kerning_list(impl func(ptr gdclass.Receiver, font_rid 
 Removes all kerning overrides.
 */
 func (Instance) _font_clear_kerning_map(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2943,7 +2943,7 @@ func (Instance) _font_clear_kerning_map(impl func(ptr gdclass.Receiver, font_rid
 Removes kerning override for the pair of glyphs.
 */
 func (Instance) _font_remove_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph_pair Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -2956,7 +2956,7 @@ func (Instance) _font_remove_kerning(impl func(ptr gdclass.Receiver, font_rid RI
 Sets kerning for the pair of glyphs.
 */
 func (Instance) _font_set_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph_pair Vector2i.XY, kerning Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -2970,7 +2970,7 @@ func (Instance) _font_set_kerning(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns kerning for the pair of glyphs.
 */
 func (Instance) _font_get_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph_pair Vector2i.XY) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -2984,7 +2984,7 @@ func (Instance) _font_get_kerning(impl func(ptr gdclass.Receiver, font_rid RID.F
 Returns the glyph index of a 'char', optionally modified by the 'variation_selector'.
 */
 func (Instance) _font_get_glyph_index(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, char int, variation_selector int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var char = gd.UnsafeGet[int64](p_args, 2)
@@ -2999,7 +2999,7 @@ func (Instance) _font_get_glyph_index(impl func(ptr gdclass.Receiver, font_rid R
 Returns character code associated with 'glyph_index', or 0 if 'glyph_index' is invalid.
 */
 func (Instance) _font_get_char_from_glyph_index(impl func(ptr gdclass.Receiver, font_rid RID.Font, size int, glyph_index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_index = gd.UnsafeGet[int64](p_args, 2)
@@ -3013,7 +3013,7 @@ func (Instance) _font_get_char_from_glyph_index(impl func(ptr gdclass.Receiver, 
 Returns true if a Unicode 'char' is available in the font.
 */
 func (Instance) _font_has_char(impl func(ptr gdclass.Receiver, font_rid RID.Font, char int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var char = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3026,7 +3026,7 @@ func (Instance) _font_has_char(impl func(ptr gdclass.Receiver, font_rid RID.Font
 Returns a string containing all the characters available in the font.
 */
 func (Instance) _font_get_supported_chars(impl func(ptr gdclass.Receiver, font_rid RID.Font) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3043,7 +3043,7 @@ func (Instance) _font_get_supported_chars(impl func(ptr gdclass.Receiver, font_r
 Returns an array containing all glyph indices in the font.
 */
 func (Instance) _font_get_supported_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Font) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3060,7 +3060,7 @@ func (Instance) _font_get_supported_glyphs(impl func(ptr gdclass.Receiver, font_
 Renders the range of characters to the font cache texture.
 */
 func (Instance) _font_render_range(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, start int, end int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var start = gd.UnsafeGet[int64](p_args, 2)
@@ -3074,7 +3074,7 @@ func (Instance) _font_render_range(impl func(ptr gdclass.Receiver, font_rid RID.
 Renders specified glyph to the font cache texture.
 */
 func (Instance) _font_render_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Font, size Vector2i.XY, index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var index = gd.UnsafeGet[int64](p_args, 2)
@@ -3087,7 +3087,7 @@ func (Instance) _font_render_glyph(impl func(ptr gdclass.Receiver, font_rid RID.
 Draws single glyph into a canvas item at the position, using 'font_rid' at the size 'size'. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (Instance) _font_draw_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Font, canvas RID.Canvas, size int, pos Vector2.XY, index int, color Color.RGBA, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var size = gd.UnsafeGet[int64](p_args, 2)
@@ -3104,7 +3104,7 @@ func (Instance) _font_draw_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Fo
 Draws single glyph outline of size 'outline_size' into a canvas item at the position, using 'font_rid' at the size 'size'. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (Instance) _font_draw_glyph_outline(impl func(ptr gdclass.Receiver, font_rid RID.Font, canvas RID.Canvas, size int, outline_size int, pos Vector2.XY, index int, color Color.RGBA, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var size = gd.UnsafeGet[int64](p_args, 2)
@@ -3124,7 +3124,7 @@ Returns true if the font supports the given language (as a [ISO 639] code).
 [ISO 639]: https://en.wikipedia.org/wiki/ISO_639-1
 */
 func (Instance) _font_is_language_supported(impl func(ptr gdclass.Receiver, font_rid RID.Font, language string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -3140,7 +3140,7 @@ Adds override for [FontIsLanguageSupported].
 [FontIsLanguageSupported]: https://pkg.go.dev/graphics.gd/classdb/TextServerExtension#Interface
 */
 func (Instance) _font_set_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, language string, supported bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -3154,7 +3154,7 @@ func (Instance) _font_set_language_support_override(impl func(ptr gdclass.Receiv
 Returns true if support override is enabled for the 'language'.
 */
 func (Instance) _font_get_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, language string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -3168,7 +3168,7 @@ func (Instance) _font_get_language_support_override(impl func(ptr gdclass.Receiv
 Remove language support override.
 */
 func (Instance) _font_remove_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, language string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -3181,7 +3181,7 @@ func (Instance) _font_remove_language_support_override(impl func(ptr gdclass.Rec
 Returns list of language support overrides.
 */
 func (Instance) _font_get_language_support_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Font) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3200,7 +3200,7 @@ Returns true if the font supports the given script (as a [ISO 15924] code).
 [ISO 15924]: https://en.wikipedia.org/wiki/ISO_15924
 */
 func (Instance) _font_is_script_supported(impl func(ptr gdclass.Receiver, font_rid RID.Font, script string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -3216,7 +3216,7 @@ Adds override for [FontIsScriptSupported].
 [FontIsScriptSupported]: https://pkg.go.dev/graphics.gd/classdb/TextServerExtension#Interface
 */
 func (Instance) _font_set_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, script string, supported bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -3230,7 +3230,7 @@ func (Instance) _font_set_script_support_override(impl func(ptr gdclass.Receiver
 Returns true if support override is enabled for the 'script'.
 */
 func (Instance) _font_get_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, script string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -3244,7 +3244,7 @@ func (Instance) _font_get_script_support_override(impl func(ptr gdclass.Receiver
 Removes script support override.
 */
 func (Instance) _font_remove_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Font, script string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -3257,7 +3257,7 @@ func (Instance) _font_remove_script_support_override(impl func(ptr gdclass.Recei
 Returns list of script support overrides.
 */
 func (Instance) _font_get_script_support_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Font) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3274,7 +3274,7 @@ func (Instance) _font_get_script_support_overrides(impl func(ptr gdclass.Receive
 Sets font OpenType feature set override.
 */
 func (Instance) _font_set_opentype_feature_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Font, overrides map[string][2]string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var overrides = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(overrides))
@@ -3287,7 +3287,7 @@ func (Instance) _font_set_opentype_feature_overrides(impl func(ptr gdclass.Recei
 Returns font OpenType feature set override.
 */
 func (Instance) _font_get_opentype_feature_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Font) map[string][2]string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3304,7 +3304,7 @@ func (Instance) _font_get_opentype_feature_overrides(impl func(ptr gdclass.Recei
 Returns the dictionary of the supported OpenType features.
 */
 func (Instance) _font_supported_feature_list(impl func(ptr gdclass.Receiver, font_rid RID.Font) map[string]OpenTypeFeature) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3325,7 +3325,7 @@ func (Instance) _font_supported_variation_list(impl func(ptr gdclass.Receiver, f
 	Y int32
 	Z int32
 }) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid))
@@ -3342,7 +3342,7 @@ func (Instance) _font_supported_variation_list(impl func(ptr gdclass.Receiver, f
 Returns the font oversampling factor, shared by all fonts in the TextServer.
 */
 func (Instance) _font_get_global_oversampling(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -3353,7 +3353,7 @@ func (Instance) _font_get_global_oversampling(impl func(ptr gdclass.Receiver) Fl
 Sets oversampling factor, shared by all font in the TextServer.
 */
 func (Instance) _font_set_global_oversampling(impl func(ptr gdclass.Receiver, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(oversampling))
@@ -3366,7 +3366,7 @@ Increases the reference count of the specified oversampling level. This method i
 [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 */
 func (Instance) _reference_oversampling_level(impl func(ptr gdclass.Receiver, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(oversampling))
@@ -3379,7 +3379,7 @@ Decreases the reference count of the specified oversampling level, and frees the
 [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 */
 func (Instance) _unreference_oversampling_level(impl func(ptr gdclass.Receiver, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(oversampling))
@@ -3390,7 +3390,7 @@ func (Instance) _unreference_oversampling_level(impl func(ptr gdclass.Receiver, 
 Returns size of the replacement character (box with character hexadecimal code that is drawn in place of invalid characters).
 */
 func (Instance) _get_hex_code_box_size(impl func(ptr gdclass.Receiver, size int, index int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var size = gd.UnsafeGet[int64](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3403,7 +3403,7 @@ func (Instance) _get_hex_code_box_size(impl func(ptr gdclass.Receiver, size int,
 Draws box displaying character hexadecimal code.
 */
 func (Instance) _draw_hex_code_box(impl func(ptr gdclass.Receiver, canvas RID.Canvas, size int, pos Vector2.XY, index int, color Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -3418,7 +3418,7 @@ func (Instance) _draw_hex_code_box(impl func(ptr gdclass.Receiver, canvas RID.Ca
 Creates a new buffer for complex text layout, with the given 'direction' and 'orientation'.
 */
 func (Instance) _create_shaped_text(impl func(ptr gdclass.Receiver, direction TextServer.Direction, orientation TextServer.Orientation) RID.TextBuffer) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var direction = gd.UnsafeGet[TextServer.Direction](p_args, 0)
 		var orientation = gd.UnsafeGet[TextServer.Orientation](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3431,7 +3431,7 @@ func (Instance) _create_shaped_text(impl func(ptr gdclass.Receiver, direction Te
 Clears text buffer (removes text and inline objects).
 */
 func (Instance) _shaped_text_clear(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.TextBuffer(shaped))
@@ -3442,7 +3442,7 @@ func (Instance) _shaped_text_clear(impl func(ptr gdclass.Receiver, shaped RID.Te
 Duplicates shaped text buffer.
 */
 func (Instance) _shaped_text_duplicate(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) RID.TextBuffer) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3454,7 +3454,7 @@ func (Instance) _shaped_text_duplicate(impl func(ptr gdclass.Receiver, shaped RI
 Sets desired text direction. If set to [Textserver.DirectionAuto], direction will be detected based on the buffer contents and current locale.
 */
 func (Instance) _shaped_text_set_direction(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, direction TextServer.Direction)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var direction = gd.UnsafeGet[TextServer.Direction](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3466,7 +3466,7 @@ func (Instance) _shaped_text_set_direction(impl func(ptr gdclass.Receiver, shape
 Returns direction of the text.
 */
 func (Instance) _shaped_text_get_direction(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3478,7 +3478,7 @@ func (Instance) _shaped_text_get_direction(impl func(ptr gdclass.Receiver, shape
 Returns direction of the text, inferred by the BiDi algorithm.
 */
 func (Instance) _shaped_text_get_inferred_direction(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3490,7 +3490,7 @@ func (Instance) _shaped_text_get_inferred_direction(impl func(ptr gdclass.Receiv
 Overrides BiDi for the structured text.
 */
 func (Instance) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, override []any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(override))
@@ -3503,7 +3503,7 @@ func (Instance) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, s
 Sets custom punctuation character list, used for word breaking. If set to empty string, server defaults are used.
 */
 func (Instance) _shaped_text_set_custom_punctuation(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, punct string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var punct = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(punct))
@@ -3516,7 +3516,7 @@ func (Instance) _shaped_text_set_custom_punctuation(impl func(ptr gdclass.Receiv
 Returns custom punctuation character list, used for word breaking. If set to empty string, server defaults are used.
 */
 func (Instance) _shaped_text_get_custom_punctuation(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3533,7 +3533,7 @@ func (Instance) _shaped_text_get_custom_punctuation(impl func(ptr gdclass.Receiv
 Sets ellipsis character used for text clipping.
 */
 func (Instance) _shaped_text_set_custom_ellipsis(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, char int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var char = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3545,7 +3545,7 @@ func (Instance) _shaped_text_set_custom_ellipsis(impl func(ptr gdclass.Receiver,
 Returns ellipsis character used for text clipping.
 */
 func (Instance) _shaped_text_get_custom_ellipsis(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3557,7 +3557,7 @@ func (Instance) _shaped_text_get_custom_ellipsis(impl func(ptr gdclass.Receiver,
 Sets desired text orientation.
 */
 func (Instance) _shaped_text_set_orientation(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, orientation TextServer.Orientation)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var orientation = gd.UnsafeGet[TextServer.Orientation](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3569,7 +3569,7 @@ func (Instance) _shaped_text_set_orientation(impl func(ptr gdclass.Receiver, sha
 Returns text orientation.
 */
 func (Instance) _shaped_text_get_orientation(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) TextServer.Orientation) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3581,7 +3581,7 @@ func (Instance) _shaped_text_get_orientation(impl func(ptr gdclass.Receiver, sha
 If set to true text buffer will display invalid characters as hexadecimal codes, otherwise nothing is displayed.
 */
 func (Instance) _shaped_text_set_preserve_invalid(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enabled = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3593,7 +3593,7 @@ func (Instance) _shaped_text_set_preserve_invalid(impl func(ptr gdclass.Receiver
 Returns true if text buffer is configured to display hexadecimal codes in place of invalid characters.
 */
 func (Instance) _shaped_text_get_preserve_invalid(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3605,7 +3605,7 @@ func (Instance) _shaped_text_get_preserve_invalid(impl func(ptr gdclass.Receiver
 If set to true text buffer will display control characters.
 */
 func (Instance) _shaped_text_set_preserve_control(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enabled = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3617,7 +3617,7 @@ func (Instance) _shaped_text_set_preserve_control(impl func(ptr gdclass.Receiver
 Returns true if text buffer is configured to display control characters.
 */
 func (Instance) _shaped_text_get_preserve_control(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3629,7 +3629,7 @@ func (Instance) _shaped_text_get_preserve_control(impl func(ptr gdclass.Receiver
 Sets extra spacing added between glyphs or lines in pixels.
 */
 func (Instance) _shaped_text_set_spacing(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, spacing TextServer.SpacingType, value int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		var value = gd.UnsafeGet[int64](p_args, 2)
@@ -3642,7 +3642,7 @@ func (Instance) _shaped_text_set_spacing(impl func(ptr gdclass.Receiver, shaped 
 Returns extra spacing added between glyphs or lines in pixels.
 */
 func (Instance) _shaped_text_get_spacing(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, spacing TextServer.SpacingType) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3655,7 +3655,7 @@ func (Instance) _shaped_text_get_spacing(impl func(ptr gdclass.Receiver, shaped 
 Adds text span and font to draw it to the text buffer.
 */
 func (Instance) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, text string, fonts []RID.TextBuffer, size int, opentype_features map[string]uint32, language string, meta any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(text))
@@ -3678,7 +3678,7 @@ func (Instance) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped R
 Adds inline object to the text buffer, 'key' must be unique. In the text, object is represented as 'length' object replacement characters.
 */
 func (Instance) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any, size Vector2.XY, inline_align GUI.InlineAlignment, length int, baseline Float.X) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -3696,7 +3696,7 @@ func (Instance) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped R
 Sets new size and alignment of embedded object.
 */
 func (Instance) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline Float.X) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -3713,7 +3713,7 @@ func (Instance) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shape
 Returns true if an object with 'key' is embedded in this shaped text buffer.
 */
 func (Instance) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -3727,7 +3727,7 @@ func (Instance) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped R
 Returns the text buffer source text, including object replacement characters.
 */
 func (Instance) _shaped_get_text(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3747,7 +3747,7 @@ Returns number of text spans added using [ShapedTextAddString] or [ShapedTextAdd
 [ShapedTextAddString]: https://pkg.go.dev/graphics.gd/classdb/TextServerExtension#Interface
 */
 func (Instance) _shaped_get_span_count(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3759,7 +3759,7 @@ func (Instance) _shaped_get_span_count(impl func(ptr gdclass.Receiver, shaped RI
 Returns text span metadata.
 */
 func (Instance) _shaped_get_span_meta(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3777,7 +3777,7 @@ func (Instance) _shaped_get_span_meta(impl func(ptr gdclass.Receiver, shaped RID
 Returns text embedded object key.
 */
 func (Instance) _shaped_get_span_embedded_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3795,7 +3795,7 @@ func (Instance) _shaped_get_span_embedded_object(impl func(ptr gdclass.Receiver,
 Returns the text span source text.
 */
 func (Instance) _shaped_get_span_text(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3813,7 +3813,7 @@ func (Instance) _shaped_get_span_text(impl func(ptr gdclass.Receiver, shaped RID
 Returns the text span embedded object key.
 */
 func (Instance) _shaped_get_span_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3831,7 +3831,7 @@ func (Instance) _shaped_get_span_object(impl func(ptr gdclass.Receiver, shaped R
 Changes text span font, font size, and OpenType features, without changing the text.
 */
 func (Instance) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int, fonts []RID.Font, size int, opentype_features map[string]uint32)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
@@ -3848,7 +3848,7 @@ func (Instance) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, sha
 Returns the number of uniform text runs in the buffer.
 */
 func (Instance) _shaped_get_run_count(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -3860,7 +3860,7 @@ func (Instance) _shaped_get_run_count(impl func(ptr gdclass.Receiver, shaped RID
 Returns the source text of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_text(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3878,7 +3878,7 @@ func (Instance) _shaped_get_run_text(impl func(ptr gdclass.Receiver, shaped RID.
 Returns the source text range of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3891,7 +3891,7 @@ func (Instance) _shaped_get_run_range(impl func(ptr gdclass.Receiver, shaped RID
 Returns the glyph range of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_glyph_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3904,7 +3904,7 @@ func (Instance) _shaped_get_run_glyph_range(impl func(ptr gdclass.Receiver, shap
 Returns the font RID of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_font_rid(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) RID.Font) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3917,7 +3917,7 @@ func (Instance) _shaped_get_run_font_rid(impl func(ptr gdclass.Receiver, shaped 
 Returns the font size of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_font_size(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3930,7 +3930,7 @@ func (Instance) _shaped_get_run_font_size(impl func(ptr gdclass.Receiver, shaped
 Returns the language of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_language(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3948,7 +3948,7 @@ func (Instance) _shaped_get_run_language(impl func(ptr gdclass.Receiver, shaped 
 Returns the direction of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_direction(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3961,7 +3961,7 @@ func (Instance) _shaped_get_run_direction(impl func(ptr gdclass.Receiver, shaped
 Returns the embedded object of the 'index' text run (in visual order).
 */
 func (Instance) _shaped_get_run_object(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, index int) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3979,7 +3979,7 @@ func (Instance) _shaped_get_run_object(impl func(ptr gdclass.Receiver, shaped RI
 Returns text buffer for the substring of the text in the 'shaped' text buffer (including inline objects).
 */
 func (Instance) _shaped_text_substr(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, start int, length int) RID.TextBuffer) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var length = gd.UnsafeGet[int64](p_args, 2)
@@ -3993,7 +3993,7 @@ func (Instance) _shaped_text_substr(impl func(ptr gdclass.Receiver, shaped RID.T
 Returns the parent buffer from which the substring originates.
 */
 func (Instance) _shaped_text_get_parent(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) RID.TextBuffer) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4005,7 +4005,7 @@ func (Instance) _shaped_text_get_parent(impl func(ptr gdclass.Receiver, shaped R
 Adjusts text width to fit to specified width, returns new text width.
 */
 func (Instance) _shaped_text_fit_to_width(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, width Float.X, justification_flags TextServer.JustificationFlag) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var justification_flags = gd.UnsafeGet[TextServer.JustificationFlag](p_args, 2)
@@ -4019,7 +4019,7 @@ func (Instance) _shaped_text_fit_to_width(impl func(ptr gdclass.Receiver, shaped
 Aligns shaped text to the given tab-stops.
 */
 func (Instance) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, tab_stops []float32) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))
@@ -4033,7 +4033,7 @@ func (Instance) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RI
 Shapes buffer if it's not shaped. Returns true if the string is shaped successfully.
 */
 func (Instance) _shaped_text_shape(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4045,7 +4045,7 @@ func (Instance) _shaped_text_shape(impl func(ptr gdclass.Receiver, shaped RID.Te
 Updates break points in the shaped text. This method is called by default implementation of text breaking functions.
 */
 func (Instance) _shaped_text_update_breaks(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4057,7 +4057,7 @@ func (Instance) _shaped_text_update_breaks(impl func(ptr gdclass.Receiver, shape
 Updates justification points in the shaped text. This method is called by default implementation of text justification functions.
 */
 func (Instance) _shaped_text_update_justification_ops(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4069,7 +4069,7 @@ func (Instance) _shaped_text_update_justification_ops(impl func(ptr gdclass.Rece
 Returns true if buffer is successfully shaped.
 */
 func (Instance) _shaped_text_is_ready(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4081,7 +4081,7 @@ func (Instance) _shaped_text_is_ready(impl func(ptr gdclass.Receiver, shaped RID
 Returns an array of glyphs in the visual order.
 */
 func (Instance) _shaped_text_get_glyphs(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4093,7 +4093,7 @@ func (Instance) _shaped_text_get_glyphs(impl func(ptr gdclass.Receiver, shaped R
 Returns text glyphs in the logical order.
 */
 func (Instance) _shaped_text_sort_logical(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4105,7 +4105,7 @@ func (Instance) _shaped_text_sort_logical(impl func(ptr gdclass.Receiver, shaped
 Returns number of glyphs in the buffer.
 */
 func (Instance) _shaped_text_get_glyph_count(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4117,7 +4117,7 @@ func (Instance) _shaped_text_get_glyph_count(impl func(ptr gdclass.Receiver, sha
 Returns substring buffer character range in the parent buffer.
 */
 func (Instance) _shaped_text_get_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4129,7 +4129,7 @@ func (Instance) _shaped_text_get_range(impl func(ptr gdclass.Receiver, shaped RI
 Breaks text to the lines and columns. Returns character ranges for each segment.
 */
 func (Instance) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, width []float32, start int, once bool, break_flags TextServer.LineBreakFlag) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](width))
@@ -4151,7 +4151,7 @@ func (Instance) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver,
 Breaks text to the lines and returns character ranges for each line.
 */
 func (Instance) _shaped_text_get_line_breaks(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, width Float.X, start int, break_flags TextServer.LineBreakFlag) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var start = gd.UnsafeGet[int64](p_args, 2)
@@ -4171,7 +4171,7 @@ func (Instance) _shaped_text_get_line_breaks(impl func(ptr gdclass.Receiver, sha
 Breaks text into words and returns array of character ranges. Use 'grapheme_flags' to set what characters are used for breaking.
 */
 func (Instance) _shaped_text_get_word_breaks(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, grapheme_flags TextServer.GraphemeFlag, skip_grapheme_flags TextServer.GraphemeFlag) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var grapheme_flags = gd.UnsafeGet[TextServer.GraphemeFlag](p_args, 1)
 		var skip_grapheme_flags = gd.UnsafeGet[TextServer.GraphemeFlag](p_args, 2)
@@ -4190,7 +4190,7 @@ func (Instance) _shaped_text_get_word_breaks(impl func(ptr gdclass.Receiver, sha
 Returns the position of the overrun trim.
 */
 func (Instance) _shaped_text_get_trim_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4202,7 +4202,7 @@ func (Instance) _shaped_text_get_trim_pos(impl func(ptr gdclass.Receiver, shaped
 Returns position of the ellipsis.
 */
 func (Instance) _shaped_text_get_ellipsis_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4214,7 +4214,7 @@ func (Instance) _shaped_text_get_ellipsis_pos(impl func(ptr gdclass.Receiver, sh
 Returns number of glyphs in the ellipsis.
 */
 func (Instance) _shaped_text_get_ellipsis_glyph_count(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4226,7 +4226,7 @@ func (Instance) _shaped_text_get_ellipsis_glyph_count(impl func(ptr gdclass.Rece
 Returns array of the glyphs in the ellipsis.
 */
 func (Instance) _shaped_text_get_ellipsis_glyphs(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4238,7 +4238,7 @@ func (Instance) _shaped_text_get_ellipsis_glyphs(impl func(ptr gdclass.Receiver,
 Trims text if it exceeds the given width.
 */
 func (Instance) _shaped_text_overrun_trim_to_width(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, width Float.X, trim_flags TextServer.TextOverrunFlag)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var trim_flags = gd.UnsafeGet[TextServer.TextOverrunFlag](p_args, 2)
@@ -4251,7 +4251,7 @@ func (Instance) _shaped_text_overrun_trim_to_width(impl func(ptr gdclass.Receive
 Returns array of inline objects.
 */
 func (Instance) _shaped_text_get_objects(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) []any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4268,7 +4268,7 @@ func (Instance) _shaped_text_get_objects(impl func(ptr gdclass.Receiver, shaped 
 Returns bounding rectangle of the inline object.
 */
 func (Instance) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -4282,7 +4282,7 @@ func (Instance) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, sha
 Returns the character range of the inline object.
 */
 func (Instance) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -4296,7 +4296,7 @@ func (Instance) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, sh
 Returns the glyph index of the inline object.
 */
 func (Instance) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, key any) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -4310,7 +4310,7 @@ func (Instance) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, sh
 Returns size of the text.
 */
 func (Instance) _shaped_text_get_size(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4322,7 +4322,7 @@ func (Instance) _shaped_text_get_size(impl func(ptr gdclass.Receiver, shaped RID
 Returns the text ascent (number of pixels above the baseline for horizontal layout or to the left of baseline for vertical).
 */
 func (Instance) _shaped_text_get_ascent(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4334,7 +4334,7 @@ func (Instance) _shaped_text_get_ascent(impl func(ptr gdclass.Receiver, shaped R
 Returns the text descent (number of pixels below the baseline for horizontal layout or to the right of baseline for vertical).
 */
 func (Instance) _shaped_text_get_descent(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4346,7 +4346,7 @@ func (Instance) _shaped_text_get_descent(impl func(ptr gdclass.Receiver, shaped 
 Returns width (for horizontal layout) or height (for vertical) of the text.
 */
 func (Instance) _shaped_text_get_width(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4358,7 +4358,7 @@ func (Instance) _shaped_text_get_width(impl func(ptr gdclass.Receiver, shaped RI
 Returns pixel offset of the underline below the baseline.
 */
 func (Instance) _shaped_text_get_underline_position(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4370,7 +4370,7 @@ func (Instance) _shaped_text_get_underline_position(impl func(ptr gdclass.Receiv
 Returns thickness of the underline.
 */
 func (Instance) _shaped_text_get_underline_thickness(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4382,7 +4382,7 @@ func (Instance) _shaped_text_get_underline_thickness(impl func(ptr gdclass.Recei
 Returns dominant direction of in the range of text.
 */
 func (Instance) _shaped_text_get_dominant_direction_in_range(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, start int, end int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var end = gd.UnsafeGet[int64](p_args, 2)
@@ -4396,10 +4396,10 @@ func (Instance) _shaped_text_get_dominant_direction_in_range(impl func(ptr gdcla
 Returns shapes of the carets corresponding to the character offset 'position' in the text. Returned caret shape is 1 pixel wide rectangle.
 */
 func (Instance) _shaped_text_get_carets(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, position int, r_caret Engine.Pointer[CaretInfo])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var position = gd.UnsafeGet[int64](p_args, 1)
-		var r_caret = gdmemory.WrapPointer[CaretInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_caret = gdmemory.WrapPointer[CaretInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.TextBuffer(shaped), int(position), r_caret)
@@ -4410,7 +4410,7 @@ func (Instance) _shaped_text_get_carets(impl func(ptr gdclass.Receiver, shaped R
 Returns selection rectangles for the specified character range.
 */
 func (Instance) _shaped_text_get_selection(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, start int, end int) []Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var end = gd.UnsafeGet[int64](p_args, 2)
@@ -4429,7 +4429,7 @@ func (Instance) _shaped_text_get_selection(impl func(ptr gdclass.Receiver, shape
 Returns grapheme index at the specified pixel offset at the baseline, or -1 if none is found.
 */
 func (Instance) _shaped_text_hit_test_grapheme(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, coord Float.X) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var coord = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4442,7 +4442,7 @@ func (Instance) _shaped_text_hit_test_grapheme(impl func(ptr gdclass.Receiver, s
 Returns caret character offset at the specified pixel offset at the baseline. This function always returns a valid position.
 */
 func (Instance) _shaped_text_hit_test_position(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, coord Float.X) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var coord = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4455,7 +4455,7 @@ func (Instance) _shaped_text_hit_test_position(impl func(ptr gdclass.Receiver, s
 Draw shaped text into a canvas item at a given position, with 'color'. 'pos' specifies the leftmost point of the baseline (for horizontal layout) or topmost point of the baseline (for vertical layout). If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (Instance) _shaped_text_draw(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, canvas RID.Canvas, pos Vector2.XY, clip_l Float.X, clip_r Float.X, color Color.RGBA, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -4472,7 +4472,7 @@ func (Instance) _shaped_text_draw(impl func(ptr gdclass.Receiver, shaped RID.Tex
 Draw the outline of the shaped text into a canvas item at a given position, with 'color'. 'pos' specifies the leftmost point of the baseline (for horizontal layout) or topmost point of the baseline (for vertical layout). If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (Instance) _shaped_text_draw_outline(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, canvas RID.Canvas, pos Vector2.XY, clip_l Float.X, clip_r Float.X, outline_size int, color Color.RGBA, oversampling Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -4490,7 +4490,7 @@ func (Instance) _shaped_text_draw_outline(impl func(ptr gdclass.Receiver, shaped
 Returns composite character's bounds as offsets from the start of the line.
 */
 func (Instance) _shaped_text_get_grapheme_bounds(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4503,7 +4503,7 @@ func (Instance) _shaped_text_get_grapheme_bounds(impl func(ptr gdclass.Receiver,
 Returns grapheme end position closest to the 'pos'.
 */
 func (Instance) _shaped_text_next_grapheme_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4516,7 +4516,7 @@ func (Instance) _shaped_text_next_grapheme_pos(impl func(ptr gdclass.Receiver, s
 Returns grapheme start position closest to the 'pos'.
 */
 func (Instance) _shaped_text_prev_grapheme_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4529,7 +4529,7 @@ func (Instance) _shaped_text_prev_grapheme_pos(impl func(ptr gdclass.Receiver, s
 Returns array of the composite character boundaries.
 */
 func (Instance) _shaped_text_get_character_breaks(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.TextBuffer(shaped))
@@ -4546,7 +4546,7 @@ func (Instance) _shaped_text_get_character_breaks(impl func(ptr gdclass.Receiver
 Returns composite character end position closest to the 'pos'.
 */
 func (Instance) _shaped_text_next_character_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4559,7 +4559,7 @@ func (Instance) _shaped_text_next_character_pos(impl func(ptr gdclass.Receiver, 
 Returns composite character start position closest to the 'pos'.
 */
 func (Instance) _shaped_text_prev_character_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4572,7 +4572,7 @@ func (Instance) _shaped_text_prev_character_pos(impl func(ptr gdclass.Receiver, 
 Returns composite character position closest to the 'pos'.
 */
 func (Instance) _shaped_text_closest_character_pos(impl func(ptr gdclass.Receiver, shaped RID.TextBuffer, pos int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4587,7 +4587,7 @@ Converts a number from Western Arabic (0..9) to the numeral system used in the g
 If 'language' is an empty string, the active locale will be used.
 */
 func (Instance) _format_number(impl func(ptr gdclass.Receiver, number string, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var number = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(number))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4609,7 +4609,7 @@ Converts 'number' from the numeral system used in the given 'language' to Wester
 If 'language' is an empty string, the active locale will be used.
 */
 func (Instance) _parse_number(impl func(ptr gdclass.Receiver, number string, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var number = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(number))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4629,7 +4629,7 @@ func (Instance) _parse_number(impl func(ptr gdclass.Receiver, number string, lan
 Returns percent sign used in the given 'language'.
 */
 func (Instance) _percent_sign(impl func(ptr gdclass.Receiver, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(language))
 		self := gdclass.ReceiverOf(class)
@@ -4647,7 +4647,7 @@ func (Instance) _percent_sign(impl func(ptr gdclass.Receiver, language string) s
 Strips diacritics from the string.
 */
 func (Instance) _strip_diacritics(impl func(ptr gdclass.Receiver, s string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -4665,7 +4665,7 @@ func (Instance) _strip_diacritics(impl func(ptr gdclass.Receiver, s string) stri
 Returns true if 'string' is a valid identifier.
 */
 func (Instance) _is_valid_identifier(impl func(ptr gdclass.Receiver, s string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -4674,7 +4674,7 @@ func (Instance) _is_valid_identifier(impl func(ptr gdclass.Receiver, s string) b
 	}
 }
 func (Instance) _is_valid_letter(impl func(ptr gdclass.Receiver, unicode int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(unicode))
@@ -4686,7 +4686,7 @@ func (Instance) _is_valid_letter(impl func(ptr gdclass.Receiver, unicode int) bo
 Returns an array of the word break boundaries. Elements in the returned array are the offsets of the start and end of words. Therefore the length of the array is always even.
 */
 func (Instance) _string_get_word_breaks(impl func(ptr gdclass.Receiver, s string, language string, chars_per_line int) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4707,7 +4707,7 @@ func (Instance) _string_get_word_breaks(impl func(ptr gdclass.Receiver, s string
 Returns array of the composite character boundaries.
 */
 func (Instance) _string_get_character_breaks(impl func(ptr gdclass.Receiver, s string, language string) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4727,7 +4727,7 @@ func (Instance) _string_get_character_breaks(impl func(ptr gdclass.Receiver, s s
 Returns index of the first string in 'dict' which is visually confusable with the 'string', or -1 if none is found.
 */
 func (Instance) _is_confusable(impl func(ptr gdclass.Receiver, s string, dict []string) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -4742,7 +4742,7 @@ func (Instance) _is_confusable(impl func(ptr gdclass.Receiver, s string, dict []
 Returns true if 'string' is likely to be an attempt at confusing the reader.
 */
 func (Instance) _spoof_check(impl func(ptr gdclass.Receiver, s string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -4755,7 +4755,7 @@ func (Instance) _spoof_check(impl func(ptr gdclass.Receiver, s string) bool) (cb
 Returns the string converted to UPPERCASE.
 */
 func (Instance) _string_to_upper(impl func(ptr gdclass.Receiver, s string, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4775,7 +4775,7 @@ func (Instance) _string_to_upper(impl func(ptr gdclass.Receiver, s string, langu
 Returns the string converted to lowercase.
 */
 func (Instance) _string_to_lower(impl func(ptr gdclass.Receiver, s string, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4795,7 +4795,7 @@ func (Instance) _string_to_lower(impl func(ptr gdclass.Receiver, s string, langu
 Returns the string converted to Title Case.
 */
 func (Instance) _string_to_title(impl func(ptr gdclass.Receiver, s string, language string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -4815,7 +4815,7 @@ func (Instance) _string_to_title(impl func(ptr gdclass.Receiver, s string, langu
 Default implementation of the BiDi algorithm override function.
 */
 func (Instance) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_type TextServer.StructuredTextParser, args []any, text string) []Vector3i.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parser_type = gd.UnsafeGet[TextServer.StructuredTextParser](p_args, 0)
 		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(args))
@@ -4836,7 +4836,7 @@ func (Instance) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_ty
 This method is called before text server is unregistered.
 */
 func (Instance) _cleanup(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -4884,7 +4884,7 @@ func New() Instance {
 	return casted
 }
 func (class) _has_feature(impl func(ptr gdclass.Receiver, feature TextServer.Feature) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var feature = gd.UnsafeGet[TextServer.Feature](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, feature)
@@ -4892,7 +4892,7 @@ func (class) _has_feature(impl func(ptr gdclass.Receiver, feature TextServer.Fea
 	}
 }
 func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -4904,21 +4904,21 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 	}
 }
 func (class) _get_features(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _free_rid(impl func(ptr gdclass.Receiver, rid RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, rid)
 	}
 }
 func (class) _has(impl func(ptr gdclass.Receiver, rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, rid)
@@ -4926,7 +4926,7 @@ func (class) _has(impl func(ptr gdclass.Receiver, rid RID.Any) bool) (cb gd.Exte
 	}
 }
 func (class) _load_support_data(impl func(ptr gdclass.Receiver, filename String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var filename = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(filename))
 		self := gdclass.ReceiverOf(class)
@@ -4935,7 +4935,7 @@ func (class) _load_support_data(impl func(ptr gdclass.Receiver, filename String.
 	}
 }
 func (class) _get_support_data_filename(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -4947,7 +4947,7 @@ func (class) _get_support_data_filename(impl func(ptr gdclass.Receiver) String.R
 	}
 }
 func (class) _get_support_data_info(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -4959,7 +4959,7 @@ func (class) _get_support_data_info(impl func(ptr gdclass.Receiver) String.Reada
 	}
 }
 func (class) _save_support_data(impl func(ptr gdclass.Receiver, filename String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var filename = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(filename))
 		self := gdclass.ReceiverOf(class)
@@ -4968,7 +4968,7 @@ func (class) _save_support_data(impl func(ptr gdclass.Receiver, filename String.
 	}
 }
 func (class) _get_support_data(impl func(ptr gdclass.Receiver) Packed.Bytes) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](ret.Array)))
@@ -4980,7 +4980,7 @@ func (class) _get_support_data(impl func(ptr gdclass.Receiver) Packed.Bytes) (cb
 	}
 }
 func (class) _is_locale_using_support_data(impl func(ptr gdclass.Receiver, locale String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var locale = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(locale))
 		self := gdclass.ReceiverOf(class)
@@ -4989,7 +4989,7 @@ func (class) _is_locale_using_support_data(impl func(ptr gdclass.Receiver, local
 	}
 }
 func (class) _is_locale_right_to_left(impl func(ptr gdclass.Receiver, locale String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var locale = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(locale))
 		self := gdclass.ReceiverOf(class)
@@ -4998,7 +4998,7 @@ func (class) _is_locale_right_to_left(impl func(ptr gdclass.Receiver, locale Str
 	}
 }
 func (class) _name_to_tag(impl func(ptr gdclass.Receiver, name String.Readable) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(name))
 		self := gdclass.ReceiverOf(class)
@@ -5007,7 +5007,7 @@ func (class) _name_to_tag(impl func(ptr gdclass.Receiver, name String.Readable) 
 	}
 }
 func (class) _tag_to_name(impl func(ptr gdclass.Receiver, tag int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var tag = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, tag)
@@ -5020,14 +5020,14 @@ func (class) _tag_to_name(impl func(ptr gdclass.Receiver, tag int64) String.Read
 	}
 }
 func (class) _create_font(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _create_font_linked_variation(impl func(ptr gdclass.Receiver, font_rid RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5035,7 +5035,7 @@ func (class) _create_font_linked_variation(impl func(ptr gdclass.Receiver, font_
 	}
 }
 func (class) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Any, data Packed.Bytes)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var data = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, 1)))))}
 		defer pointers.End(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))
@@ -5044,9 +5044,9 @@ func (class) _font_set_data(impl func(ptr gdclass.Receiver, font_rid RID.Any, da
 	}
 }
 func (class) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.Any, data_ptr Engine.Pointer[byte], data_size int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
-		var data_ptr = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var data_ptr = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		var data_size = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
@@ -5054,7 +5054,7 @@ func (class) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_set_face_index(impl func(ptr gdclass.Receiver, font_rid RID.Any, face_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var face_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5062,7 +5062,7 @@ func (class) _font_set_face_index(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_get_face_index(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5070,7 +5070,7 @@ func (class) _font_get_face_index(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_get_face_count(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5078,7 +5078,7 @@ func (class) _font_get_face_count(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_style(impl func(ptr gdclass.Receiver, font_rid RID.Any, style TextServer.FontStyle)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var style = gd.UnsafeGet[TextServer.FontStyle](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5086,7 +5086,7 @@ func (class) _font_set_style(impl func(ptr gdclass.Receiver, font_rid RID.Any, s
 	}
 }
 func (class) _font_get_style(impl func(ptr gdclass.Receiver, font_rid RID.Any) TextServer.FontStyle) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5094,7 +5094,7 @@ func (class) _font_get_style(impl func(ptr gdclass.Receiver, font_rid RID.Any) T
 	}
 }
 func (class) _font_set_name(impl func(ptr gdclass.Receiver, font_rid RID.Any, name String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var name = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(name))
@@ -5103,7 +5103,7 @@ func (class) _font_set_name(impl func(ptr gdclass.Receiver, font_rid RID.Any, na
 	}
 }
 func (class) _font_get_name(impl func(ptr gdclass.Receiver, font_rid RID.Any) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5116,7 +5116,7 @@ func (class) _font_get_name(impl func(ptr gdclass.Receiver, font_rid RID.Any) St
 	}
 }
 func (class) _font_get_ot_name_strings(impl func(ptr gdclass.Receiver, font_rid RID.Any) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5129,7 +5129,7 @@ func (class) _font_get_ot_name_strings(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_set_style_name(impl func(ptr gdclass.Receiver, font_rid RID.Any, name_style String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var name_style = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(name_style))
@@ -5138,7 +5138,7 @@ func (class) _font_set_style_name(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_get_style_name(impl func(ptr gdclass.Receiver, font_rid RID.Any) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5151,7 +5151,7 @@ func (class) _font_get_style_name(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_weight(impl func(ptr gdclass.Receiver, font_rid RID.Any, weight int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var weight = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5159,7 +5159,7 @@ func (class) _font_set_weight(impl func(ptr gdclass.Receiver, font_rid RID.Any, 
 	}
 }
 func (class) _font_get_weight(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5167,7 +5167,7 @@ func (class) _font_get_weight(impl func(ptr gdclass.Receiver, font_rid RID.Any) 
 	}
 }
 func (class) _font_set_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Any, stretch int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var stretch = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5175,7 +5175,7 @@ func (class) _font_set_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5183,7 +5183,7 @@ func (class) _font_get_stretch(impl func(ptr gdclass.Receiver, font_rid RID.Any)
 	}
 }
 func (class) _font_set_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID.Any, antialiasing TextServer.FontAntialiasing)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var antialiasing = gd.UnsafeGet[TextServer.FontAntialiasing](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5191,7 +5191,7 @@ func (class) _font_set_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_get_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID.Any) TextServer.FontAntialiasing) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5199,7 +5199,7 @@ func (class) _font_get_antialiasing(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_set_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, font_rid RID.Any, disable_embedded_bitmaps bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var disable_embedded_bitmaps = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5207,7 +5207,7 @@ func (class) _font_set_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _font_get_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5215,7 +5215,7 @@ func (class) _font_get_disable_embedded_bitmaps(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _font_set_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid RID.Any, generate_mipmaps bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var generate_mipmaps = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5223,7 +5223,7 @@ func (class) _font_set_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_get_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5231,7 +5231,7 @@ func (class) _font_get_generate_mipmaps(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_set_multichannel_signed_distance_field(impl func(ptr gdclass.Receiver, font_rid RID.Any, msdf bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5239,7 +5239,7 @@ func (class) _font_set_multichannel_signed_distance_field(impl func(ptr gdclass.
 	}
 }
 func (class) _font_is_multichannel_signed_distance_field(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5247,7 +5247,7 @@ func (class) _font_is_multichannel_signed_distance_field(impl func(ptr gdclass.R
 	}
 }
 func (class) _font_set_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid RID.Any, msdf_pixel_range int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf_pixel_range = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5255,7 +5255,7 @@ func (class) _font_set_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_get_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5263,7 +5263,7 @@ func (class) _font_get_msdf_pixel_range(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_set_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.Any, msdf_size int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var msdf_size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5271,7 +5271,7 @@ func (class) _font_set_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.An
 	}
 }
 func (class) _font_get_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5279,7 +5279,7 @@ func (class) _font_get_msdf_size(impl func(ptr gdclass.Receiver, font_rid RID.An
 	}
 }
 func (class) _font_set_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.Any, fixed_size int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var fixed_size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5287,7 +5287,7 @@ func (class) _font_set_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_get_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5295,7 +5295,7 @@ func (class) _font_get_fixed_size(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, font_rid RID.Any, fixed_size_scale_mode TextServer.FixedSizeScaleMode)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var fixed_size_scale_mode = gd.UnsafeGet[TextServer.FixedSizeScaleMode](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5303,7 +5303,7 @@ func (class) _font_set_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_get_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, font_rid RID.Any) TextServer.FixedSizeScaleMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5311,7 +5311,7 @@ func (class) _font_get_fixed_size_scale_mode(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_set_allow_system_fallback(impl func(ptr gdclass.Receiver, font_rid RID.Any, allow_system_fallback bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var allow_system_fallback = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5319,7 +5319,7 @@ func (class) _font_set_allow_system_fallback(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_is_allow_system_fallback(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5327,13 +5327,13 @@ func (class) _font_is_allow_system_fallback(impl func(ptr gdclass.Receiver, font
 	}
 }
 func (class) _font_clear_system_fallback_cache(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _font_set_force_autohinter(impl func(ptr gdclass.Receiver, font_rid RID.Any, force_autohinter bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force_autohinter = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5341,7 +5341,7 @@ func (class) _font_set_force_autohinter(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_is_force_autohinter(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5349,7 +5349,7 @@ func (class) _font_is_force_autohinter(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_set_modulate_color_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Any, modulate bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var modulate = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5357,7 +5357,7 @@ func (class) _font_set_modulate_color_glyphs(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_is_modulate_color_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5365,7 +5365,7 @@ func (class) _font_is_modulate_color_glyphs(impl func(ptr gdclass.Receiver, font
 	}
 }
 func (class) _font_get_palette_count(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5373,7 +5373,7 @@ func (class) _font_get_palette_count(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_get_palette_name(impl func(ptr gdclass.Receiver, font_rid RID.Any, index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5387,7 +5387,7 @@ func (class) _font_get_palette_name(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_get_palette_colors(impl func(ptr gdclass.Receiver, font_rid RID.Any, index int64) Packed.Array[Color.RGBA]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5401,7 +5401,7 @@ func (class) _font_get_palette_colors(impl func(ptr gdclass.Receiver, font_rid R
 	}
 }
 func (class) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Any, colors Packed.Array[Color.RGBA])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var colors = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](gd.UnsafeGet[gdunsafe.PackedArray[Color.RGBA]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](colors))
@@ -5410,7 +5410,7 @@ func (class) _font_set_palette_custom_colors(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_get_palette_custom_colors(impl func(ptr gdclass.Receiver, font_rid RID.Any) Packed.Array[Color.RGBA]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5423,7 +5423,7 @@ func (class) _font_get_palette_custom_colors(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_get_used_palette(impl func(ptr gdclass.Receiver, font_rid RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5431,7 +5431,7 @@ func (class) _font_get_used_palette(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_set_used_palette(impl func(ptr gdclass.Receiver, font_rid RID.Any, index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5439,7 +5439,7 @@ func (class) _font_set_used_palette(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_set_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Any, hinting TextServer.Hinting)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var hinting = gd.UnsafeGet[TextServer.Hinting](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5447,7 +5447,7 @@ func (class) _font_set_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Any) TextServer.Hinting) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5455,7 +5455,7 @@ func (class) _font_get_hinting(impl func(ptr gdclass.Receiver, font_rid RID.Any)
 	}
 }
 func (class) _font_set_subpixel_positioning(impl func(ptr gdclass.Receiver, font_rid RID.Any, subpixel_positioning TextServer.SubpixelPositioning)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var subpixel_positioning = gd.UnsafeGet[TextServer.SubpixelPositioning](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5463,7 +5463,7 @@ func (class) _font_set_subpixel_positioning(impl func(ptr gdclass.Receiver, font
 	}
 }
 func (class) _font_get_subpixel_positioning(impl func(ptr gdclass.Receiver, font_rid RID.Any) TextServer.SubpixelPositioning) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5471,7 +5471,7 @@ func (class) _font_get_subpixel_positioning(impl func(ptr gdclass.Receiver, font
 	}
 }
 func (class) _font_set_keep_rounding_remainders(impl func(ptr gdclass.Receiver, font_rid RID.Any, keep_rounding_remainders bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var keep_rounding_remainders = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5479,7 +5479,7 @@ func (class) _font_set_keep_rounding_remainders(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _font_get_keep_rounding_remainders(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5487,7 +5487,7 @@ func (class) _font_get_keep_rounding_remainders(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _font_set_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Any, strength float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var strength = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5495,7 +5495,7 @@ func (class) _font_set_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_get_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5503,7 +5503,7 @@ func (class) _font_get_embolden(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_set_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Any, spacing TextServer.SpacingType, value int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		var value = gd.UnsafeGet[int64](p_args, 2)
@@ -5512,7 +5512,7 @@ func (class) _font_set_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Any, spacing TextServer.SpacingType) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5521,7 +5521,7 @@ func (class) _font_get_spacing(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_set_baseline_offset(impl func(ptr gdclass.Receiver, font_rid RID.Any, baseline_offset float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var baseline_offset = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5529,7 +5529,7 @@ func (class) _font_set_baseline_offset(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_get_baseline_offset(impl func(ptr gdclass.Receiver, font_rid RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5537,7 +5537,7 @@ func (class) _font_get_baseline_offset(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_set_transform(impl func(ptr gdclass.Receiver, font_rid RID.Any, transform Transform2D.OriginXY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.UnsafeGet[Transform2D.OriginXY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5545,7 +5545,7 @@ func (class) _font_set_transform(impl func(ptr gdclass.Receiver, font_rid RID.An
 	}
 }
 func (class) _font_get_transform(impl func(ptr gdclass.Receiver, font_rid RID.Any) Transform2D.OriginXY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5553,7 +5553,7 @@ func (class) _font_get_transform(impl func(ptr gdclass.Receiver, font_rid RID.An
 	}
 }
 func (class) _font_set_variation_coordinates(impl func(ptr gdclass.Receiver, font_rid RID.Any, variation_coordinates Dictionary.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var variation_coordinates = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(variation_coordinates))
@@ -5562,7 +5562,7 @@ func (class) _font_set_variation_coordinates(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_get_variation_coordinates(impl func(ptr gdclass.Receiver, font_rid RID.Any) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5575,7 +5575,7 @@ func (class) _font_get_variation_coordinates(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_set_oversampling(impl func(ptr gdclass.Receiver, font_rid RID.Any, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var oversampling = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5583,7 +5583,7 @@ func (class) _font_set_oversampling(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_get_oversampling(impl func(ptr gdclass.Receiver, font_rid RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5591,7 +5591,7 @@ func (class) _font_get_oversampling(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_get_size_cache_list(impl func(ptr gdclass.Receiver, font_rid RID.Any) Array.Contains[Vector2i.XY]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5604,14 +5604,14 @@ func (class) _font_get_size_cache_list(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_clear_size_cache(impl func(ptr gdclass.Receiver, font_rid RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, font_rid)
 	}
 }
 func (class) _font_remove_size_cache(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5619,7 +5619,7 @@ func (class) _font_remove_size_cache(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_get_size_cache_info(impl func(ptr gdclass.Receiver, font_rid RID.Any) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -5632,7 +5632,7 @@ func (class) _font_get_size_cache_info(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_set_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, ascent float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var ascent = gd.UnsafeGet[float64](p_args, 2)
@@ -5641,7 +5641,7 @@ func (class) _font_set_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Any, 
 	}
 }
 func (class) _font_get_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5650,7 +5650,7 @@ func (class) _font_get_ascent(impl func(ptr gdclass.Receiver, font_rid RID.Any, 
 	}
 }
 func (class) _font_set_descent(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, descent float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var descent = gd.UnsafeGet[float64](p_args, 2)
@@ -5659,7 +5659,7 @@ func (class) _font_set_descent(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_descent(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5668,7 +5668,7 @@ func (class) _font_get_descent(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_set_underline_position(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, underline_position float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var underline_position = gd.UnsafeGet[float64](p_args, 2)
@@ -5677,7 +5677,7 @@ func (class) _font_set_underline_position(impl func(ptr gdclass.Receiver, font_r
 	}
 }
 func (class) _font_get_underline_position(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5686,7 +5686,7 @@ func (class) _font_get_underline_position(impl func(ptr gdclass.Receiver, font_r
 	}
 }
 func (class) _font_set_underline_thickness(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, underline_thickness float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var underline_thickness = gd.UnsafeGet[float64](p_args, 2)
@@ -5695,7 +5695,7 @@ func (class) _font_set_underline_thickness(impl func(ptr gdclass.Receiver, font_
 	}
 }
 func (class) _font_get_underline_thickness(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5704,7 +5704,7 @@ func (class) _font_get_underline_thickness(impl func(ptr gdclass.Receiver, font_
 	}
 }
 func (class) _font_set_scale(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, scale float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var scale = gd.UnsafeGet[float64](p_args, 2)
@@ -5713,7 +5713,7 @@ func (class) _font_set_scale(impl func(ptr gdclass.Receiver, font_rid RID.Any, s
 	}
 }
 func (class) _font_get_scale(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5722,7 +5722,7 @@ func (class) _font_get_scale(impl func(ptr gdclass.Receiver, font_rid RID.Any, s
 	}
 }
 func (class) _font_get_texture_count(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5731,7 +5731,7 @@ func (class) _font_get_texture_count(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_clear_textures(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5739,7 +5739,7 @@ func (class) _font_clear_textures(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_remove_texture(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -5748,7 +5748,7 @@ func (class) _font_remove_texture(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_texture_image(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64, image [1]gdclass.Image)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -5760,7 +5760,7 @@ func (class) _font_set_texture_image(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64) [1]gdclass.Image) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -5770,7 +5770,7 @@ func (class) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64, offset Packed.Array[int32])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -5781,7 +5781,7 @@ func (class) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_get_texture_offsets(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
@@ -5796,7 +5796,7 @@ func (class) _font_get_texture_offsets(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_get_glyph_list(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5810,7 +5810,7 @@ func (class) _font_get_glyph_list(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_clear_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5818,7 +5818,7 @@ func (class) _font_clear_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_remove_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5827,7 +5827,7 @@ func (class) _font_remove_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_get_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5837,7 +5837,7 @@ func (class) _font_get_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_set_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph int64, advance Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5847,7 +5847,7 @@ func (class) _font_set_glyph_advance(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_get_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5857,7 +5857,7 @@ func (class) _font_get_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_set_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64, offset Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5867,7 +5867,7 @@ func (class) _font_set_glyph_offset(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_get_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5877,7 +5877,7 @@ func (class) _font_get_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64, gl_size Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5887,7 +5887,7 @@ func (class) _font_set_glyph_size(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_get_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5897,7 +5897,7 @@ func (class) _font_get_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_set_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64, uv_rect Rect2.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5907,7 +5907,7 @@ func (class) _font_set_glyph_uv_rect(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_get_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5917,7 +5917,7 @@ func (class) _font_get_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_ri
 	}
 }
 func (class) _font_set_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64, texture_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5927,7 +5927,7 @@ func (class) _font_set_glyph_texture_idx(impl func(ptr gdclass.Receiver, font_ri
 	}
 }
 func (class) _font_get_glyph_texture_rid(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5937,7 +5937,7 @@ func (class) _font_get_glyph_texture_rid(impl func(ptr gdclass.Receiver, font_ri
 	}
 }
 func (class) _font_get_glyph_texture_size(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, glyph int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var glyph = gd.UnsafeGet[int64](p_args, 2)
@@ -5947,7 +5947,7 @@ func (class) _font_get_glyph_texture_size(impl func(ptr gdclass.Receiver, font_r
 	}
 }
 func (class) _font_get_glyph_contours(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, index int64) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var index = gd.UnsafeGet[int64](p_args, 2)
@@ -5962,7 +5962,7 @@ func (class) _font_get_glyph_contours(impl func(ptr gdclass.Receiver, font_rid R
 	}
 }
 func (class) _font_get_kerning_list(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64) Array.Contains[Vector2i.XY]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5976,7 +5976,7 @@ func (class) _font_get_kerning_list(impl func(ptr gdclass.Receiver, font_rid RID
 	}
 }
 func (class) _font_clear_kerning_map(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -5984,7 +5984,7 @@ func (class) _font_clear_kerning_map(impl func(ptr gdclass.Receiver, font_rid RI
 	}
 }
 func (class) _font_remove_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph_pair Vector2i.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -5993,7 +5993,7 @@ func (class) _font_remove_kerning(impl func(ptr gdclass.Receiver, font_rid RID.A
 	}
 }
 func (class) _font_set_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph_pair Vector2i.XY, kerning Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -6003,7 +6003,7 @@ func (class) _font_set_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph_pair Vector2i.XY) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_pair = gd.UnsafeGet[Vector2i.XY](p_args, 2)
@@ -6013,7 +6013,7 @@ func (class) _font_get_kerning(impl func(ptr gdclass.Receiver, font_rid RID.Any,
 	}
 }
 func (class) _font_get_glyph_index(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, char int64, variation_selector int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var char = gd.UnsafeGet[int64](p_args, 2)
@@ -6024,7 +6024,7 @@ func (class) _font_get_glyph_index(impl func(ptr gdclass.Receiver, font_rid RID.
 	}
 }
 func (class) _font_get_char_from_glyph_index(impl func(ptr gdclass.Receiver, font_rid RID.Any, size int64, glyph_index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var glyph_index = gd.UnsafeGet[int64](p_args, 2)
@@ -6034,7 +6034,7 @@ func (class) _font_get_char_from_glyph_index(impl func(ptr gdclass.Receiver, fon
 	}
 }
 func (class) _font_has_char(impl func(ptr gdclass.Receiver, font_rid RID.Any, char int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var char = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6043,7 +6043,7 @@ func (class) _font_has_char(impl func(ptr gdclass.Receiver, font_rid RID.Any, ch
 	}
 }
 func (class) _font_get_supported_chars(impl func(ptr gdclass.Receiver, font_rid RID.Any) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6056,7 +6056,7 @@ func (class) _font_get_supported_chars(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_get_supported_glyphs(impl func(ptr gdclass.Receiver, font_rid RID.Any) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6069,7 +6069,7 @@ func (class) _font_get_supported_glyphs(impl func(ptr gdclass.Receiver, font_rid
 	}
 }
 func (class) _font_render_range(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, start int64, end int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var start = gd.UnsafeGet[int64](p_args, 2)
@@ -6079,7 +6079,7 @@ func (class) _font_render_range(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_render_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var index = gd.UnsafeGet[int64](p_args, 2)
@@ -6088,7 +6088,7 @@ func (class) _font_render_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any
 	}
 }
 func (class) _font_draw_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any, canvas RID.Any, size int64, pos Vector2.XY, index int64, color Color.RGBA, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var size = gd.UnsafeGet[int64](p_args, 2)
@@ -6101,7 +6101,7 @@ func (class) _font_draw_glyph(impl func(ptr gdclass.Receiver, font_rid RID.Any, 
 	}
 }
 func (class) _font_draw_glyph_outline(impl func(ptr gdclass.Receiver, font_rid RID.Any, canvas RID.Any, size int64, outline_size int64, pos Vector2.XY, index int64, color Color.RGBA, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var size = gd.UnsafeGet[int64](p_args, 2)
@@ -6115,7 +6115,7 @@ func (class) _font_draw_glyph_outline(impl func(ptr gdclass.Receiver, font_rid R
 	}
 }
 func (class) _font_is_language_supported(impl func(ptr gdclass.Receiver, font_rid RID.Any, language String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -6125,7 +6125,7 @@ func (class) _font_is_language_supported(impl func(ptr gdclass.Receiver, font_ri
 	}
 }
 func (class) _font_set_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, language String.Readable, supported bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -6135,7 +6135,7 @@ func (class) _font_set_language_support_override(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _font_get_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, language String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -6145,7 +6145,7 @@ func (class) _font_get_language_support_override(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _font_remove_language_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, language String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(language))
@@ -6154,7 +6154,7 @@ func (class) _font_remove_language_support_override(impl func(ptr gdclass.Receiv
 	}
 }
 func (class) _font_get_language_support_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Any) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6167,7 +6167,7 @@ func (class) _font_get_language_support_overrides(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _font_is_script_supported(impl func(ptr gdclass.Receiver, font_rid RID.Any, script String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -6177,7 +6177,7 @@ func (class) _font_is_script_supported(impl func(ptr gdclass.Receiver, font_rid 
 	}
 }
 func (class) _font_set_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, script String.Readable, supported bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -6187,7 +6187,7 @@ func (class) _font_set_script_support_override(impl func(ptr gdclass.Receiver, f
 	}
 }
 func (class) _font_get_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, script String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -6197,7 +6197,7 @@ func (class) _font_get_script_support_override(impl func(ptr gdclass.Receiver, f
 	}
 }
 func (class) _font_remove_script_support_override(impl func(ptr gdclass.Receiver, font_rid RID.Any, script String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var script = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(script))
@@ -6206,7 +6206,7 @@ func (class) _font_remove_script_support_override(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _font_get_script_support_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Any) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6219,7 +6219,7 @@ func (class) _font_get_script_support_overrides(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _font_set_opentype_feature_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Any, overrides Dictionary.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var overrides = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(overrides))
@@ -6228,7 +6228,7 @@ func (class) _font_set_opentype_feature_overrides(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _font_get_opentype_feature_overrides(impl func(ptr gdclass.Receiver, font_rid RID.Any) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6241,7 +6241,7 @@ func (class) _font_get_opentype_feature_overrides(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _font_supported_feature_list(impl func(ptr gdclass.Receiver, font_rid RID.Any) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6254,7 +6254,7 @@ func (class) _font_supported_feature_list(impl func(ptr gdclass.Receiver, font_r
 	}
 }
 func (class) _font_supported_variation_list(impl func(ptr gdclass.Receiver, font_rid RID.Any) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid)
@@ -6267,35 +6267,35 @@ func (class) _font_supported_variation_list(impl func(ptr gdclass.Receiver, font
 	}
 }
 func (class) _font_get_global_oversampling(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _font_set_global_oversampling(impl func(ptr gdclass.Receiver, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, oversampling)
 	}
 }
 func (class) _reference_oversampling_level(impl func(ptr gdclass.Receiver, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, oversampling)
 	}
 }
 func (class) _unreference_oversampling_level(impl func(ptr gdclass.Receiver, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var oversampling = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, oversampling)
 	}
 }
 func (class) _get_hex_code_box_size(impl func(ptr gdclass.Receiver, size int64, index int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var size = gd.UnsafeGet[int64](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6304,7 +6304,7 @@ func (class) _get_hex_code_box_size(impl func(ptr gdclass.Receiver, size int64, 
 	}
 }
 func (class) _draw_hex_code_box(impl func(ptr gdclass.Receiver, canvas RID.Any, size int64, pos Vector2.XY, index int64, color Color.RGBA)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 0)
 		var size = gd.UnsafeGet[int64](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -6315,7 +6315,7 @@ func (class) _draw_hex_code_box(impl func(ptr gdclass.Receiver, canvas RID.Any, 
 	}
 }
 func (class) _create_shaped_text(impl func(ptr gdclass.Receiver, direction TextServer.Direction, orientation TextServer.Orientation) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var direction = gd.UnsafeGet[TextServer.Direction](p_args, 0)
 		var orientation = gd.UnsafeGet[TextServer.Orientation](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6324,14 +6324,14 @@ func (class) _create_shaped_text(impl func(ptr gdclass.Receiver, direction TextS
 	}
 }
 func (class) _shaped_text_clear(impl func(ptr gdclass.Receiver, shaped RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, shaped)
 	}
 }
 func (class) _shaped_text_duplicate(impl func(ptr gdclass.Receiver, shaped RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6339,7 +6339,7 @@ func (class) _shaped_text_duplicate(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_text_set_direction(impl func(ptr gdclass.Receiver, shaped RID.Any, direction TextServer.Direction)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var direction = gd.UnsafeGet[TextServer.Direction](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6347,7 +6347,7 @@ func (class) _shaped_text_set_direction(impl func(ptr gdclass.Receiver, shaped R
 	}
 }
 func (class) _shaped_text_get_direction(impl func(ptr gdclass.Receiver, shaped RID.Any) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6355,7 +6355,7 @@ func (class) _shaped_text_get_direction(impl func(ptr gdclass.Receiver, shaped R
 	}
 }
 func (class) _shaped_text_get_inferred_direction(impl func(ptr gdclass.Receiver, shaped RID.Any) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6363,7 +6363,7 @@ func (class) _shaped_text_get_inferred_direction(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, shaped RID.Any, override Array.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var override = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(override))
@@ -6372,7 +6372,7 @@ func (class) _shaped_text_set_bidi_override(impl func(ptr gdclass.Receiver, shap
 	}
 }
 func (class) _shaped_text_set_custom_punctuation(impl func(ptr gdclass.Receiver, shaped RID.Any, punct String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var punct = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(punct))
@@ -6381,7 +6381,7 @@ func (class) _shaped_text_set_custom_punctuation(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _shaped_text_get_custom_punctuation(impl func(ptr gdclass.Receiver, shaped RID.Any) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6394,7 +6394,7 @@ func (class) _shaped_text_get_custom_punctuation(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _shaped_text_set_custom_ellipsis(impl func(ptr gdclass.Receiver, shaped RID.Any, char int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var char = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6402,7 +6402,7 @@ func (class) _shaped_text_set_custom_ellipsis(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_text_get_custom_ellipsis(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6410,7 +6410,7 @@ func (class) _shaped_text_get_custom_ellipsis(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_text_set_orientation(impl func(ptr gdclass.Receiver, shaped RID.Any, orientation TextServer.Orientation)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var orientation = gd.UnsafeGet[TextServer.Orientation](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6418,7 +6418,7 @@ func (class) _shaped_text_set_orientation(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_get_orientation(impl func(ptr gdclass.Receiver, shaped RID.Any) TextServer.Orientation) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6426,7 +6426,7 @@ func (class) _shaped_text_get_orientation(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_set_preserve_invalid(impl func(ptr gdclass.Receiver, shaped RID.Any, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enabled = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6434,7 +6434,7 @@ func (class) _shaped_text_set_preserve_invalid(impl func(ptr gdclass.Receiver, s
 	}
 }
 func (class) _shaped_text_get_preserve_invalid(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6442,7 +6442,7 @@ func (class) _shaped_text_get_preserve_invalid(impl func(ptr gdclass.Receiver, s
 	}
 }
 func (class) _shaped_text_set_preserve_control(impl func(ptr gdclass.Receiver, shaped RID.Any, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enabled = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6450,7 +6450,7 @@ func (class) _shaped_text_set_preserve_control(impl func(ptr gdclass.Receiver, s
 	}
 }
 func (class) _shaped_text_get_preserve_control(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6458,7 +6458,7 @@ func (class) _shaped_text_get_preserve_control(impl func(ptr gdclass.Receiver, s
 	}
 }
 func (class) _shaped_text_set_spacing(impl func(ptr gdclass.Receiver, shaped RID.Any, spacing TextServer.SpacingType, value int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		var value = gd.UnsafeGet[int64](p_args, 2)
@@ -6467,7 +6467,7 @@ func (class) _shaped_text_set_spacing(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_text_get_spacing(impl func(ptr gdclass.Receiver, shaped RID.Any, spacing TextServer.SpacingType) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var spacing = gd.UnsafeGet[TextServer.SpacingType](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6476,7 +6476,7 @@ func (class) _shaped_text_get_spacing(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.Any, text String.Readable, fonts Array.Contains[RID.Any], size int64, opentype_features Dictionary.Any, language String.Readable, meta variant.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(text))
@@ -6495,7 +6495,7 @@ func (class) _shaped_text_add_string(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, length int64, baseline float64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6509,7 +6509,7 @@ func (class) _shaped_text_add_object(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any, size Vector2.XY, inline_align GUI.InlineAlignment, baseline float64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6522,7 +6522,7 @@ func (class) _shaped_text_resize_object(impl func(ptr gdclass.Receiver, shaped R
 	}
 }
 func (class) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6532,7 +6532,7 @@ func (class) _shaped_text_has_object(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_get_text(impl func(ptr gdclass.Receiver, shaped RID.Any) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6545,7 +6545,7 @@ func (class) _shaped_get_text(impl func(ptr gdclass.Receiver, shaped RID.Any) St
 	}
 }
 func (class) _shaped_get_span_count(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6553,7 +6553,7 @@ func (class) _shaped_get_span_count(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_get_span_meta(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6567,7 +6567,7 @@ func (class) _shaped_get_span_meta(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_get_span_embedded_object(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6581,7 +6581,7 @@ func (class) _shaped_get_span_embedded_object(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_get_span_text(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6595,7 +6595,7 @@ func (class) _shaped_get_span_text(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_get_span_object(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6609,7 +6609,7 @@ func (class) _shaped_get_span_object(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64, fonts Array.Contains[RID.Any], size int64, opentype_features Dictionary.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		var fonts = Array.Through(gd.WrapArray[RID.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 2)))))
@@ -6622,7 +6622,7 @@ func (class) _shaped_set_span_update_font(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_get_run_count(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6630,7 +6630,7 @@ func (class) _shaped_get_run_count(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_get_run_text(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6644,7 +6644,7 @@ func (class) _shaped_get_run_text(impl func(ptr gdclass.Receiver, shaped RID.Any
 	}
 }
 func (class) _shaped_get_run_range(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6653,7 +6653,7 @@ func (class) _shaped_get_run_range(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_get_run_glyph_range(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6662,7 +6662,7 @@ func (class) _shaped_get_run_glyph_range(impl func(ptr gdclass.Receiver, shaped 
 	}
 }
 func (class) _shaped_get_run_font_rid(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6671,7 +6671,7 @@ func (class) _shaped_get_run_font_rid(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_get_run_font_size(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6680,7 +6680,7 @@ func (class) _shaped_get_run_font_size(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_get_run_language(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6694,7 +6694,7 @@ func (class) _shaped_get_run_language(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_get_run_direction(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) TextServer.Direction) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6703,7 +6703,7 @@ func (class) _shaped_get_run_direction(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_get_run_object(impl func(ptr gdclass.Receiver, shaped RID.Any, index int64) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -6717,7 +6717,7 @@ func (class) _shaped_get_run_object(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_text_substr(impl func(ptr gdclass.Receiver, shaped RID.Any, start int64, length int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var length = gd.UnsafeGet[int64](p_args, 2)
@@ -6727,7 +6727,7 @@ func (class) _shaped_text_substr(impl func(ptr gdclass.Receiver, shaped RID.Any,
 	}
 }
 func (class) _shaped_text_get_parent(impl func(ptr gdclass.Receiver, shaped RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6735,7 +6735,7 @@ func (class) _shaped_text_get_parent(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_text_fit_to_width(impl func(ptr gdclass.Receiver, shaped RID.Any, width float64, justification_flags TextServer.JustificationFlag) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var justification_flags = gd.UnsafeGet[TextServer.JustificationFlag](p_args, 2)
@@ -6745,7 +6745,7 @@ func (class) _shaped_text_fit_to_width(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RID.Any, tab_stops Packed.Array[float32]) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var tab_stops = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))
@@ -6755,7 +6755,7 @@ func (class) _shaped_text_tab_align(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_text_shape(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6763,7 +6763,7 @@ func (class) _shaped_text_shape(impl func(ptr gdclass.Receiver, shaped RID.Any) 
 	}
 }
 func (class) _shaped_text_update_breaks(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6771,7 +6771,7 @@ func (class) _shaped_text_update_breaks(impl func(ptr gdclass.Receiver, shaped R
 	}
 }
 func (class) _shaped_text_update_justification_ops(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6779,7 +6779,7 @@ func (class) _shaped_text_update_justification_ops(impl func(ptr gdclass.Receive
 	}
 }
 func (class) _shaped_text_is_ready(impl func(ptr gdclass.Receiver, shaped RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6787,7 +6787,7 @@ func (class) _shaped_text_is_ready(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_text_get_glyphs(impl func(ptr gdclass.Receiver, shaped RID.Any) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6795,7 +6795,7 @@ func (class) _shaped_text_get_glyphs(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_text_sort_logical(impl func(ptr gdclass.Receiver, shaped RID.Any) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6803,7 +6803,7 @@ func (class) _shaped_text_sort_logical(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_text_get_glyph_count(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6811,7 +6811,7 @@ func (class) _shaped_text_get_glyph_count(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_get_range(impl func(ptr gdclass.Receiver, shaped RID.Any) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6819,7 +6819,7 @@ func (class) _shaped_text_get_range(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver, shaped RID.Any, width Packed.Array[float32], start int64, once bool, break_flags TextServer.LineBreakFlag) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, 1)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat32Array, float32](width))
@@ -6837,7 +6837,7 @@ func (class) _shaped_text_get_line_breaks_adv(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_text_get_line_breaks(impl func(ptr gdclass.Receiver, shaped RID.Any, width float64, start int64, break_flags TextServer.LineBreakFlag) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var start = gd.UnsafeGet[int64](p_args, 2)
@@ -6853,7 +6853,7 @@ func (class) _shaped_text_get_line_breaks(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_get_word_breaks(impl func(ptr gdclass.Receiver, shaped RID.Any, grapheme_flags TextServer.GraphemeFlag, skip_grapheme_flags TextServer.GraphemeFlag) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var grapheme_flags = gd.UnsafeGet[TextServer.GraphemeFlag](p_args, 1)
 		var skip_grapheme_flags = gd.UnsafeGet[TextServer.GraphemeFlag](p_args, 2)
@@ -6868,7 +6868,7 @@ func (class) _shaped_text_get_word_breaks(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_get_trim_pos(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6876,7 +6876,7 @@ func (class) _shaped_text_get_trim_pos(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_text_get_ellipsis_pos(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6884,7 +6884,7 @@ func (class) _shaped_text_get_ellipsis_pos(impl func(ptr gdclass.Receiver, shape
 	}
 }
 func (class) _shaped_text_get_ellipsis_glyph_count(impl func(ptr gdclass.Receiver, shaped RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6892,7 +6892,7 @@ func (class) _shaped_text_get_ellipsis_glyph_count(impl func(ptr gdclass.Receive
 	}
 }
 func (class) _shaped_text_get_ellipsis_glyphs(impl func(ptr gdclass.Receiver, shaped RID.Any) Engine.Pointer[Glyph]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6900,7 +6900,7 @@ func (class) _shaped_text_get_ellipsis_glyphs(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_text_overrun_trim_to_width(impl func(ptr gdclass.Receiver, shaped RID.Any, width float64, trim_flags TextServer.TextOverrunFlag)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var width = gd.UnsafeGet[float64](p_args, 1)
 		var trim_flags = gd.UnsafeGet[TextServer.TextOverrunFlag](p_args, 2)
@@ -6909,7 +6909,7 @@ func (class) _shaped_text_overrun_trim_to_width(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _shaped_text_get_objects(impl func(ptr gdclass.Receiver, shaped RID.Any) Array.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6922,7 +6922,7 @@ func (class) _shaped_text_get_objects(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6932,7 +6932,7 @@ func (class) _shaped_text_get_object_rect(impl func(ptr gdclass.Receiver, shaped
 	}
 }
 func (class) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) Vector2i.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6942,7 +6942,7 @@ func (class) _shaped_text_get_object_range(impl func(ptr gdclass.Receiver, shape
 	}
 }
 func (class) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, shaped RID.Any, key variant.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var key = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(key))
@@ -6952,7 +6952,7 @@ func (class) _shaped_text_get_object_glyph(impl func(ptr gdclass.Receiver, shape
 	}
 }
 func (class) _shaped_text_get_size(impl func(ptr gdclass.Receiver, shaped RID.Any) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6960,7 +6960,7 @@ func (class) _shaped_text_get_size(impl func(ptr gdclass.Receiver, shaped RID.An
 	}
 }
 func (class) _shaped_text_get_ascent(impl func(ptr gdclass.Receiver, shaped RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6968,7 +6968,7 @@ func (class) _shaped_text_get_ascent(impl func(ptr gdclass.Receiver, shaped RID.
 	}
 }
 func (class) _shaped_text_get_descent(impl func(ptr gdclass.Receiver, shaped RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6976,7 +6976,7 @@ func (class) _shaped_text_get_descent(impl func(ptr gdclass.Receiver, shaped RID
 	}
 }
 func (class) _shaped_text_get_width(impl func(ptr gdclass.Receiver, shaped RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6984,7 +6984,7 @@ func (class) _shaped_text_get_width(impl func(ptr gdclass.Receiver, shaped RID.A
 	}
 }
 func (class) _shaped_text_get_underline_position(impl func(ptr gdclass.Receiver, shaped RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -6992,7 +6992,7 @@ func (class) _shaped_text_get_underline_position(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _shaped_text_get_underline_thickness(impl func(ptr gdclass.Receiver, shaped RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -7000,7 +7000,7 @@ func (class) _shaped_text_get_underline_thickness(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _shaped_text_get_dominant_direction_in_range(impl func(ptr gdclass.Receiver, shaped RID.Any, start int64, end int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var end = gd.UnsafeGet[int64](p_args, 2)
@@ -7010,17 +7010,17 @@ func (class) _shaped_text_get_dominant_direction_in_range(impl func(ptr gdclass.
 	}
 }
 func (class) _shaped_text_get_carets(impl func(ptr gdclass.Receiver, shaped RID.Any, position int64, r_caret Engine.Pointer[CaretInfo])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var position = gd.UnsafeGet[int64](p_args, 1)
-		var r_caret = gdmemory.WrapPointer[CaretInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_caret = gdmemory.WrapPointer[CaretInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		impl(self, shaped, position, r_caret)
 	}
 }
 func (class) _shaped_text_get_selection(impl func(ptr gdclass.Receiver, shaped RID.Any, start int64, end int64) Packed.Array[Vector2.XY]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var start = gd.UnsafeGet[int64](p_args, 1)
 		var end = gd.UnsafeGet[int64](p_args, 2)
@@ -7035,7 +7035,7 @@ func (class) _shaped_text_get_selection(impl func(ptr gdclass.Receiver, shaped R
 	}
 }
 func (class) _shaped_text_hit_test_grapheme(impl func(ptr gdclass.Receiver, shaped RID.Any, coord float64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var coord = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7044,7 +7044,7 @@ func (class) _shaped_text_hit_test_grapheme(impl func(ptr gdclass.Receiver, shap
 	}
 }
 func (class) _shaped_text_hit_test_position(impl func(ptr gdclass.Receiver, shaped RID.Any, coord float64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var coord = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7053,7 +7053,7 @@ func (class) _shaped_text_hit_test_position(impl func(ptr gdclass.Receiver, shap
 	}
 }
 func (class) _shaped_text_draw(impl func(ptr gdclass.Receiver, shaped RID.Any, canvas RID.Any, pos Vector2.XY, clip_l float64, clip_r float64, color Color.RGBA, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -7066,7 +7066,7 @@ func (class) _shaped_text_draw(impl func(ptr gdclass.Receiver, shaped RID.Any, c
 	}
 }
 func (class) _shaped_text_draw_outline(impl func(ptr gdclass.Receiver, shaped RID.Any, canvas RID.Any, pos Vector2.XY, clip_l float64, clip_r float64, outline_size int64, color Color.RGBA, oversampling float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var canvas = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pos = gd.UnsafeGet[Vector2.XY](p_args, 2)
@@ -7080,7 +7080,7 @@ func (class) _shaped_text_draw_outline(impl func(ptr gdclass.Receiver, shaped RI
 	}
 }
 func (class) _shaped_text_get_grapheme_bounds(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7089,7 +7089,7 @@ func (class) _shaped_text_get_grapheme_bounds(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (class) _shaped_text_next_grapheme_pos(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7098,7 +7098,7 @@ func (class) _shaped_text_next_grapheme_pos(impl func(ptr gdclass.Receiver, shap
 	}
 }
 func (class) _shaped_text_prev_grapheme_pos(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7107,7 +7107,7 @@ func (class) _shaped_text_prev_grapheme_pos(impl func(ptr gdclass.Receiver, shap
 	}
 }
 func (class) _shaped_text_get_character_breaks(impl func(ptr gdclass.Receiver, shaped RID.Any) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shaped)
@@ -7120,7 +7120,7 @@ func (class) _shaped_text_get_character_breaks(impl func(ptr gdclass.Receiver, s
 	}
 }
 func (class) _shaped_text_next_character_pos(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7129,7 +7129,7 @@ func (class) _shaped_text_next_character_pos(impl func(ptr gdclass.Receiver, sha
 	}
 }
 func (class) _shaped_text_prev_character_pos(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7138,7 +7138,7 @@ func (class) _shaped_text_prev_character_pos(impl func(ptr gdclass.Receiver, sha
 	}
 }
 func (class) _shaped_text_closest_character_pos(impl func(ptr gdclass.Receiver, shaped RID.Any, pos int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shaped = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pos = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -7147,7 +7147,7 @@ func (class) _shaped_text_closest_character_pos(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _format_number(impl func(ptr gdclass.Receiver, number String.Readable, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var number = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(number))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7163,7 +7163,7 @@ func (class) _format_number(impl func(ptr gdclass.Receiver, number String.Readab
 	}
 }
 func (class) _parse_number(impl func(ptr gdclass.Receiver, number String.Readable, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var number = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(number))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7179,7 +7179,7 @@ func (class) _parse_number(impl func(ptr gdclass.Receiver, number String.Readabl
 	}
 }
 func (class) _percent_sign(impl func(ptr gdclass.Receiver, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(language))
 		self := gdclass.ReceiverOf(class)
@@ -7193,7 +7193,7 @@ func (class) _percent_sign(impl func(ptr gdclass.Receiver, language String.Reada
 	}
 }
 func (class) _strip_diacritics(impl func(ptr gdclass.Receiver, s String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -7207,7 +7207,7 @@ func (class) _strip_diacritics(impl func(ptr gdclass.Receiver, s String.Readable
 	}
 }
 func (class) _is_valid_identifier(impl func(ptr gdclass.Receiver, s String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -7216,7 +7216,7 @@ func (class) _is_valid_identifier(impl func(ptr gdclass.Receiver, s String.Reada
 	}
 }
 func (class) _is_valid_letter(impl func(ptr gdclass.Receiver, unicode int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, unicode)
@@ -7224,7 +7224,7 @@ func (class) _is_valid_letter(impl func(ptr gdclass.Receiver, unicode int64) boo
 	}
 }
 func (class) _string_get_word_breaks(impl func(ptr gdclass.Receiver, s String.Readable, language String.Readable, chars_per_line int64) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7241,7 +7241,7 @@ func (class) _string_get_word_breaks(impl func(ptr gdclass.Receiver, s String.Re
 	}
 }
 func (class) _string_get_character_breaks(impl func(ptr gdclass.Receiver, s String.Readable, language String.Readable) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7257,7 +7257,7 @@ func (class) _string_get_character_breaks(impl func(ptr gdclass.Receiver, s Stri
 	}
 }
 func (class) _is_confusable(impl func(ptr gdclass.Receiver, s String.Readable, dict Packed.Strings) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var dict = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, 1)))))
@@ -7268,7 +7268,7 @@ func (class) _is_confusable(impl func(ptr gdclass.Receiver, s String.Readable, d
 	}
 }
 func (class) _spoof_check(impl func(ptr gdclass.Receiver, s String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		self := gdclass.ReceiverOf(class)
@@ -7277,7 +7277,7 @@ func (class) _spoof_check(impl func(ptr gdclass.Receiver, s String.Readable) boo
 	}
 }
 func (class) _string_to_upper(impl func(ptr gdclass.Receiver, s String.Readable, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7293,7 +7293,7 @@ func (class) _string_to_upper(impl func(ptr gdclass.Receiver, s String.Readable,
 	}
 }
 func (class) _string_to_lower(impl func(ptr gdclass.Receiver, s String.Readable, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7309,7 +7309,7 @@ func (class) _string_to_lower(impl func(ptr gdclass.Receiver, s String.Readable,
 	}
 }
 func (class) _string_to_title(impl func(ptr gdclass.Receiver, s String.Readable, language String.Readable) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var s = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(s))
 		var language = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -7325,7 +7325,7 @@ func (class) _string_to_title(impl func(ptr gdclass.Receiver, s String.Readable,
 	}
 }
 func (class) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_type TextServer.StructuredTextParser, args Array.Any, text String.Readable) Array.Contains[Vector3i.XYZ]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parser_type = gd.UnsafeGet[TextServer.StructuredTextParser](p_args, 0)
 		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(args))
@@ -7342,7 +7342,7 @@ func (class) _parse_structured_text(impl func(ptr gdclass.Receiver, parser_type 
 	}
 }
 func (class) _cleanup(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}

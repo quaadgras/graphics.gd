@@ -39,7 +39,7 @@ func init() {
 		return
 	}
 	dispatch := func(instance, userdata, result, args uintptr) {
-		virtualCall(gdextension.ExtensionInstanceID(instance), gdextension.Pointer(userdata), gdextension.Pointer(result), gdextension.Pointer(args))
+		virtualCall(gdextension.ExtensionInstanceID(instance), gdunsafe.Pointer(userdata), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 	}
 	sticky.Dispatch = dispatch
 	// Re-arm the direct entry with the closure itself: package gd armed its

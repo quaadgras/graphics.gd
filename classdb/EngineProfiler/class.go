@@ -159,7 +159,7 @@ func (self implementation) Tick(frame_time Float.X, process_time Float.X, physic
 Called when the profiler is enabled/disabled, along with a set of 'options'.
 */
 func (Instance) _toggle(impl func(ptr gdclass.Receiver, enable bool, options []any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var enable = gd.UnsafeGet[bool](p_args, 0)
 		var options = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(options))
@@ -174,7 +174,7 @@ Called when data is added to profiler using [EngineDebugger.ProfilerAddFrameData
 [EngineDebugger.ProfilerAddFrameData]: https://pkg.go.dev/graphics.gd/classdb/EngineDebugger#ProfilerAddFrameData
 */
 func (Instance) _add_frame(impl func(ptr gdclass.Receiver, data []any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var data = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(data))
 		self := gdclass.ReceiverOf(class)
@@ -186,7 +186,7 @@ func (Instance) _add_frame(impl func(ptr gdclass.Receiver, data []any)) (cb gd.E
 Called once every engine iteration when the profiler is active with information about the current frame. All time values are in seconds. Lower values represent faster processing times and are therefore considered better.
 */
 func (Instance) _tick(impl func(ptr gdclass.Receiver, frame_time Float.X, process_time Float.X, physics_time Float.X, physics_frame_time Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var frame_time = gd.UnsafeGet[float64](p_args, 0)
 		var process_time = gd.UnsafeGet[float64](p_args, 1)
 		var physics_time = gd.UnsafeGet[float64](p_args, 2)
@@ -238,7 +238,7 @@ func New() Instance {
 	return casted
 }
 func (class) _toggle(impl func(ptr gdclass.Receiver, enable bool, options Array.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var enable = gd.UnsafeGet[bool](p_args, 0)
 		var options = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(options))
@@ -247,7 +247,7 @@ func (class) _toggle(impl func(ptr gdclass.Receiver, enable bool, options Array.
 	}
 }
 func (class) _add_frame(impl func(ptr gdclass.Receiver, data Array.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var data = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(data))
 		self := gdclass.ReceiverOf(class)
@@ -255,7 +255,7 @@ func (class) _add_frame(impl func(ptr gdclass.Receiver, data Array.Any)) (cb gd.
 	}
 }
 func (class) _tick(impl func(ptr gdclass.Receiver, frame_time float64, process_time float64, physics_time float64, physics_frame_time float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var frame_time = gd.UnsafeGet[float64](p_args, 0)
 		var process_time = gd.UnsafeGet[float64](p_args, 1)
 		var physics_time = gd.UnsafeGet[float64](p_args, 2)

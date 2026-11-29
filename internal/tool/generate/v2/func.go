@@ -406,7 +406,7 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 		fmt.Fprintf(w, "%v %v", fixReserved(arg.Name), classDB.convertTypeSimple(class, class.Name+"."+method.Name+"."+arg.Name, arg.Meta, arg.Type))
 	}
 	fmt.Fprintf(w, ") %v) (cb gd.ExtensionClassCallVirtualFunc) {\n", resultSimple)
-	fmt.Fprintf(w, "\treturn func(class any, p_args, p_back gdextension.Pointer) {\n")
+	fmt.Fprintf(w, "\treturn func(class any, p_args, p_back gdunsafe.Pointer) {\n")
 	// First pass: extract all raw values from the callframe.
 	type deferredSliceable struct {
 		varName string
@@ -418,7 +418,7 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 		key := class.Name + "." + method.Name + "." + arg.Name
 		if s, ok := gdjson.Sliceables[key]; ok {
 			// Extract raw pointer now, defer ArrayContains construction.
-			fmt.Fprintf(w, "\t\tvar %v_ptr = gd.UnsafeGet[gdextension.Pointer](p_args,%d)\n", fixReserved(arg.Name), i)
+			fmt.Fprintf(w, "\t\tvar %v_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args,%d)\n", fixReserved(arg.Name), i)
 			sliceables = append(sliceables, deferredSliceable{fixReserved(arg.Name), s.Elem, fixReserved(s.Count)})
 			continue
 		}
@@ -476,7 +476,7 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 		if set, ok := gdtype.Name(resultExpert).SetRefCountedResult("gd.", ret); ok {
 			fmt.Fprintf(w, "\t\t%s\n", set)
 		} else if strings.HasPrefix(resultExpert, "Engine.Pointer[") {
-			// Engine.Pointer returns are unwrapped back to gdextension.Pointer.
+			// Engine.Pointer returns are unwrapped back to gdunsafe.Pointer.
 			fmt.Fprintf(w, "\t\tgd.UnsafeSet(p_back, %s)\n", gdtype.Name(resultExpert).CallframeValue(ret))
 		} else if needsLifetime {
 			fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(resultExpert).EndPointer(ret))

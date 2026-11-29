@@ -176,7 +176,7 @@ func (self implementation) DrawEditorGizmo() {
 Executes the given modification. This is where the modification performs whatever function it is designed to do.
 */
 func (Instance) _execute(impl func(ptr gdclass.Receiver, delta Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(delta))
@@ -187,7 +187,7 @@ func (Instance) _execute(impl func(ptr gdclass.Receiver, delta Float.X)) (cb gd.
 Called when the modification is setup. This is where the modification performs initialization.
 */
 func (Instance) _setup_modification(impl func(ptr gdclass.Receiver, modification_stack SkeletonModificationStack2D.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var modification_stack = [1]gdclass.SkeletonModificationStack2D{gdclass.NewSkeletonModificationStack2D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetSkeletonModificationStack2D(modification_stack[0])[0])
@@ -205,7 +205,7 @@ Note: You will need to use the Skeleton2D from [SkeletonModificationStack2D.GetS
 [SkeletonModificationStack2D.GetSkeleton]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModificationStack2D#Instance.GetSkeleton
 */
 func (Instance) _draw_editor_gizmo(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -359,14 +359,14 @@ func (self Instance) SetExecutionMode(value int) Instance { //gd:SkeletonModific
 	return self
 }
 func (class) _execute(impl func(ptr gdclass.Receiver, delta float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, delta)
 	}
 }
 func (class) _setup_modification(impl func(ptr gdclass.Receiver, modification_stack [1]gdclass.SkeletonModificationStack2D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var modification_stack = [1]gdclass.SkeletonModificationStack2D{gdclass.NewSkeletonModificationStack2D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetSkeletonModificationStack2D(modification_stack[0])[0])
@@ -375,7 +375,7 @@ func (class) _setup_modification(impl func(ptr gdclass.Receiver, modification_st
 	}
 }
 func (class) _draw_editor_gizmo(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}

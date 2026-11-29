@@ -169,7 +169,7 @@ Implement this function with your custom rendering code. 'effect_callback_type' 
 [EffectCallbackType]: https://pkg.go.dev/graphics.gd/classdb/CompositorEffect#Instance.EffectCallbackType
 */
 func (Instance) _render_callback(impl func(ptr gdclass.Receiver, effect_callback_type int, render_data RenderData.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var effect_callback_type = gd.UnsafeGet[int64](p_args, 0)
 		var render_data = [1]gdclass.RenderData{gdclass.NewRenderData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -331,7 +331,7 @@ func (self Instance) SetNeedsSeparateSpecular(value bool) Instance { //gd:Compos
 	return self
 }
 func (class) _render_callback(impl func(ptr gdclass.Receiver, effect_callback_type int64, render_data [1]gdclass.RenderData)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var effect_callback_type = gd.UnsafeGet[int64](p_args, 0)
 		var render_data = [1]gdclass.RenderData{gdclass.NewRenderData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 

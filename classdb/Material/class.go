@@ -185,7 +185,7 @@ Only exposed for the purpose of overriding. You cannot call this function direct
 [Shader]: https://pkg.go.dev/graphics.gd/classdb/Shader
 */
 func (Instance) _get_shader_rid(impl func(ptr gdclass.Receiver) RID.Shader) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
@@ -196,7 +196,7 @@ func (Instance) _get_shader_rid(impl func(ptr gdclass.Receiver) RID.Shader) (cb 
 Only exposed for the purpose of overriding. You cannot call this function directly. Used internally by various editor tools.
 */
 func (Instance) _get_shader_mode(impl func(ptr gdclass.Receiver) Shader.Mode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -209,7 +209,7 @@ Only exposed for the purpose of overriding. You cannot call this function direct
 [NextPass]: https://pkg.go.dev/graphics.gd/classdb/Material#Instance.NextPass
 */
 func (Instance) _can_do_next_pass(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -222,7 +222,7 @@ Only exposed for the purpose of overriding. You cannot call this function direct
 [RenderPriority]: https://pkg.go.dev/graphics.gd/classdb/Material#Instance.RenderPriority
 */
 func (Instance) _can_use_render_priority(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -333,28 +333,28 @@ func (self Instance) SetNextPass(value Instance) Instance { //gd:Material.next_p
 	return self
 }
 func (class) _get_shader_rid(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_shader_mode(impl func(ptr gdclass.Receiver) Shader.Mode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _can_do_next_pass(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _can_use_render_priority(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

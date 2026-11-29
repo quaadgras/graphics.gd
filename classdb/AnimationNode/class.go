@@ -264,7 +264,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _get_child_nodes(impl func(ptr gdclass.Receiver) map[string]struct{}) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(gd.DictionaryFromMap(ret)))
@@ -283,7 +283,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [Object.GetPropertyList]: https://pkg.go.dev/graphics.gd/variant/Object#GetPropertyList
 */
 func (Instance) _get_parameter_list(impl func(ptr gdclass.Receiver) []struct{}) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.EngineArrayFromSlice(ret)))
@@ -301,7 +301,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _get_child_by_name(impl func(ptr gdclass.Receiver, name string) Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
 		self := gdclass.ReceiverOf(class)
@@ -316,7 +316,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _get_parameter_default_value(impl func(ptr gdclass.Receiver, parameter string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parameter = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(parameter))
 		self := gdclass.ReceiverOf(class)
@@ -336,7 +336,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _is_parameter_read_only(impl func(ptr gdclass.Receiver, parameter string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parameter = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(parameter))
 		self := gdclass.ReceiverOf(class)
@@ -360,7 +360,7 @@ This function should return the delta.
 [SetParameter]: https://pkg.go.dev/graphics.gd/classdb/AnimationNode#Instance.SetParameter
 */
 func (Instance) _process(impl func(ptr gdclass.Receiver, time Float.X, seek bool, is_external_seeking bool, test_only bool) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var time = gd.UnsafeGet[float64](p_args, 0)
 		var seek = gd.UnsafeGet[bool](p_args, 1)
 		var is_external_seeking = gd.UnsafeGet[bool](p_args, 2)
@@ -377,7 +377,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to overr
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _get_caption(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -395,7 +395,7 @@ When inheriting from [AnimationRootNode], implement this virtual method to retur
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
 */
 func (Instance) _has_filter(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -614,7 +614,7 @@ func (self Instance) SetFilterEnabled(value bool) Instance { //gd:AnimationNode.
 	return self
 }
 func (class) _get_child_nodes(impl func(ptr gdclass.Receiver) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(ret))
@@ -626,7 +626,7 @@ func (class) _get_child_nodes(impl func(ptr gdclass.Receiver) Dictionary.Any) (c
 	}
 }
 func (class) _get_parameter_list(impl func(ptr gdclass.Receiver) Array.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -638,7 +638,7 @@ func (class) _get_parameter_list(impl func(ptr gdclass.Receiver) Array.Any) (cb 
 	}
 }
 func (class) _get_child_by_name(impl func(ptr gdclass.Receiver, name String.Name) [1]gdclass.AnimationNode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(name))
 		self := gdclass.ReceiverOf(class)
@@ -647,7 +647,7 @@ func (class) _get_child_by_name(impl func(ptr gdclass.Receiver, name String.Name
 	}
 }
 func (class) _get_parameter_default_value(impl func(ptr gdclass.Receiver, parameter String.Name) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parameter = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(parameter))
 		self := gdclass.ReceiverOf(class)
@@ -661,7 +661,7 @@ func (class) _get_parameter_default_value(impl func(ptr gdclass.Receiver, parame
 	}
 }
 func (class) _is_parameter_read_only(impl func(ptr gdclass.Receiver, parameter String.Name) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var parameter = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(parameter))
 		self := gdclass.ReceiverOf(class)
@@ -670,7 +670,7 @@ func (class) _is_parameter_read_only(impl func(ptr gdclass.Receiver, parameter S
 	}
 }
 func (class) _process(impl func(ptr gdclass.Receiver, time float64, seek bool, is_external_seeking bool, test_only bool) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var time = gd.UnsafeGet[float64](p_args, 0)
 		var seek = gd.UnsafeGet[bool](p_args, 1)
 		var is_external_seeking = gd.UnsafeGet[bool](p_args, 2)
@@ -681,7 +681,7 @@ func (class) _process(impl func(ptr gdclass.Receiver, time float64, seek bool, i
 	}
 }
 func (class) _get_caption(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -693,7 +693,7 @@ func (class) _get_caption(impl func(ptr gdclass.Receiver) String.Readable) (cb g
 	}
 }
 func (class) _has_filter(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

@@ -250,7 +250,7 @@ Note that this function is hidden in the default [AStar3D] class.
 [NeighborFilterEnabled]: https://pkg.go.dev/graphics.gd/classdb/AStar3D#Instance.NeighborFilterEnabled
 */
 func (Instance) _filter_neighbor(impl func(ptr gdclass.Receiver, from_id Point, neighbor_id Point) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var neighbor_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -267,7 +267,7 @@ Note that this function is hidden in the default [AStar3D] class.
 [AStar3D]: https://pkg.go.dev/graphics.gd/classdb/AStar3D
 */
 func (Instance) _estimate_cost(impl func(ptr gdclass.Receiver, from_id Point, end_id Point) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var end_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -284,7 +284,7 @@ Note that this function is hidden in the default [AStar3D] class.
 [AStar3D]: https://pkg.go.dev/graphics.gd/classdb/AStar3D
 */
 func (Instance) _compute_cost(impl func(ptr gdclass.Receiver, from_id Point, to_id Point) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var to_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -692,7 +692,7 @@ func (self Instance) SetNeighborFilterEnabled(value bool) Instance { //gd:AStar3
 	return self
 }
 func (class) _filter_neighbor(impl func(ptr gdclass.Receiver, from_id int64, neighbor_id int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var neighbor_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -701,7 +701,7 @@ func (class) _filter_neighbor(impl func(ptr gdclass.Receiver, from_id int64, nei
 	}
 }
 func (class) _estimate_cost(impl func(ptr gdclass.Receiver, from_id int64, end_id int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var end_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -710,7 +710,7 @@ func (class) _estimate_cost(impl func(ptr gdclass.Receiver, from_id int64, end_i
 	}
 }
 func (class) _compute_cost(impl func(ptr gdclass.Receiver, from_id int64, to_id int64) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[int64](p_args, 0)
 		var to_id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)

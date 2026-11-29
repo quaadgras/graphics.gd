@@ -266,7 +266,7 @@ Note: If the result of this function should changed, use [NotifyRuntimeTileDataU
 [NotifyRuntimeTileDataUpdate]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.NotifyRuntimeTileDataUpdate
 */
 func (Instance) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, layer int, coords Vector2i.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -288,7 +288,7 @@ Note: If the properties of 'tile_data' object should change over time, use [Noti
 [UseTileDataRuntimeUpdate]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Interface
 */
 func (Instance) _tile_data_runtime_update(impl func(ptr gdclass.Receiver, layer int, coords Vector2i.XY, tile_data TileData.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var tile_data = [1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
@@ -1149,7 +1149,7 @@ func (self Instance) SetNavigationVisibilityMode(value VisibilityMode) Instance 
 	return self
 }
 func (class) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, layer int64, coords Vector2i.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1158,7 +1158,7 @@ func (class) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, layer
 	}
 }
 func (class) _tile_data_runtime_update(impl func(ptr gdclass.Receiver, layer int64, coords Vector2i.XY, tile_data [1]gdclass.TileData)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		var tile_data = [1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}

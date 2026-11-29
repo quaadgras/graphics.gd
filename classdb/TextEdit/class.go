@@ -452,7 +452,7 @@ func (self implementation) PastePrimaryClipboard(caret_index int) {
 Override this method to define what happens when the user types in the provided key 'unicode_char'.
 */
 func (Instance) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char int, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode_char = gd.UnsafeGet[int64](p_args, 0)
 		var caret_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -464,7 +464,7 @@ func (Instance) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_ch
 Override this method to define what happens when the user presses the backspace key.
 */
 func (Instance) _backspace(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -475,7 +475,7 @@ func (Instance) _backspace(impl func(ptr gdclass.Receiver, caret_index int)) (cb
 Override this method to define what happens when the user performs a cut operation.
 */
 func (Instance) _cut(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -486,7 +486,7 @@ func (Instance) _cut(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.Ex
 Override this method to define what happens when the user performs a copy operation.
 */
 func (Instance) _copy(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -497,7 +497,7 @@ func (Instance) _copy(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.E
 Override this method to define what happens when the user performs a paste operation.
 */
 func (Instance) _paste(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -510,7 +510,7 @@ Override this method to define what happens when the user performs a paste opera
 Note: This method is only implemented on Linux.
 */
 func (Instance) _paste_primary_clipboard(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -3019,7 +3019,7 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 	return self
 }
 func (class) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char int64, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode_char = gd.UnsafeGet[int64](p_args, 0)
 		var caret_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3027,35 +3027,35 @@ func (class) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char 
 	}
 }
 func (class) _backspace(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _cut(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _copy(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _paste(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _paste_primary_clipboard(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)

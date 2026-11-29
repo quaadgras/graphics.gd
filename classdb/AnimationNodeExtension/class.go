@@ -165,7 +165,7 @@ The function must return a []float32 of the node's time info, containing the fol
 [AnimationNode.Process]: https://pkg.go.dev/graphics.gd/classdb/AnimationNode#Instance.Process
 */
 func (Instance) _process_animation_node(impl func(ptr gdclass.Receiver, playback_info []float64, test_only bool) []float32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat64Array, float64](playback_info))
 		var test_only = gd.UnsafeGet[bool](p_args, 1)
@@ -238,7 +238,7 @@ func New() Instance {
 	return casted
 }
 func (class) _process_animation_node(impl func(ptr gdclass.Receiver, playback_info Packed.Array[float64], test_only bool) Packed.Array[float32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var playback_info = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](pointers.Let[gd.PackedFloat64Array](gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedFloat64Array, float64](playback_info))
 		var test_only = gd.UnsafeGet[bool](p_args, 1)

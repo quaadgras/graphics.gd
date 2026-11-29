@@ -19,7 +19,7 @@ import (
 	"graphics.gd/internal/threadcheck"
 )
 
-type ExtensionClassCallVirtualFunc func(any, gdextension.Pointer, gdextension.Pointer)
+type ExtensionClassCallVirtualFunc func(any, gdunsafe.Pointer, gdunsafe.Pointer)
 
 var ExtensionInstanceLookup func(gdextension.Object) any
 var ExtensionInstanceGoOnly func(gdextension.Object, bool) (gdreference.Object, bool)
@@ -140,7 +140,7 @@ func ReferenceCount(raw gdextension.Object) int {
 // UnsafeSetRefCounted writes the result of a pointer call whose type is a
 // Ref<T>, which is the engine's: it takes its own reference to obj (see
 // gdunsafe.MutablePointer.SetRef), and the caller keeps the one it has.
-func UnsafeSetRefCounted(result gdextension.Pointer, obj gdextension.Object) {
+func UnsafeSetRefCounted(result gdunsafe.Pointer, obj gdextension.Object) {
 	gdunsafe.MutablePointer(result).SetRef(gdcast.Object(obj))
 }
 

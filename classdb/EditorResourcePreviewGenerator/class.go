@@ -198,7 +198,7 @@ func (self implementation) CanGenerateSmallPreview() (_ bool) {
 Returns true if your generator supports the resource of type 'type'.
 */
 func (Instance) _handles(impl func(ptr gdclass.Receiver, atype string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(atype))
 		self := gdclass.ReceiverOf(class)
@@ -219,7 +219,7 @@ Care must be taken because this function is always called from a thread (not the
 [EditorResourceTooltipPlugin.MakeTooltipForPath]: https://pkg.go.dev/graphics.gd/classdb/EditorResourceTooltipPlugin#Instance.MakeTooltipForPath
 */
 func (Instance) _generate(impl func(ptr gdclass.Receiver, resource Resource.Instance, size Vector2i.XY, metadata map[string]any) Texture2D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
@@ -245,7 +245,7 @@ Care must be taken because this function is always called from a thread (not the
 [Generate]: https://pkg.go.dev/graphics.gd/classdb/EditorResourcePreviewGenerator#Interface
 */
 func (Instance) _generate_from_path(impl func(ptr gdclass.Receiver, path string, size Vector2i.XY, metadata map[string]any) Texture2D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
@@ -266,7 +266,7 @@ By default, it returns false.
 [GenerateFromPath]: https://pkg.go.dev/graphics.gd/classdb/EditorResourcePreviewGenerator#Interface
 */
 func (Instance) _generate_small_preview_automatically(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -282,7 +282,7 @@ By default, it returns false.
 [GenerateFromPath]: https://pkg.go.dev/graphics.gd/classdb/EditorResourcePreviewGenerator#Interface
 */
 func (Instance) _can_generate_small_preview(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -340,7 +340,7 @@ func New() Instance {
 	return casted
 }
 func (class) _handles(impl func(ptr gdclass.Receiver, atype String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(atype))
 		self := gdclass.ReceiverOf(class)
@@ -349,7 +349,7 @@ func (class) _handles(impl func(ptr gdclass.Receiver, atype String.Readable) boo
 	}
 }
 func (class) _generate(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource, size Vector2i.XY, metadata Dictionary.Any) [1]gdclass.Texture2D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
@@ -362,7 +362,7 @@ func (class) _generate(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resou
 	}
 }
 func (class) _generate_from_path(impl func(ptr gdclass.Receiver, path String.Readable, size Vector2i.XY, metadata Dictionary.Any) [1]gdclass.Texture2D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var size = gd.UnsafeGet[Vector2i.XY](p_args, 1)
@@ -374,14 +374,14 @@ func (class) _generate_from_path(impl func(ptr gdclass.Receiver, path String.Rea
 	}
 }
 func (class) _generate_small_preview_automatically(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _can_generate_small_preview(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

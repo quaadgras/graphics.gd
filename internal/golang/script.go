@@ -1,10 +1,10 @@
 package golang
 
 import (
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb/Script"
 	"graphics.gd/classdb/ScriptExtension"
 	"graphics.gd/classdb/ScriptLanguage"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/variant/Object"
 )
 
@@ -12,19 +12,19 @@ type GoScript struct {
 	ScriptExtension.Extension[GoScript] `gd:"GoScript"`
 }
 
-func (script *GoScript) EditorCanReloadFromFile() bool                     { return true }
-func (script *GoScript) PlaceholderErased(placeholder gdextension.Pointer) {}
-func (script *GoScript) CanInstantiate() bool                              { return false }
-func (script *GoScript) GetBaseScript() Script.Instance                    { return script.AsScript() }
-func (script *GoScript) GetGlobalName() string                             { return "gdscript" }
-func (script *GoScript) InheritsScript(parent Script.Instance) bool        { return false }
+func (script *GoScript) EditorCanReloadFromFile() bool                  { return true }
+func (script *GoScript) PlaceholderErased(placeholder gdunsafe.Pointer) {}
+func (script *GoScript) CanInstantiate() bool                           { return false }
+func (script *GoScript) GetBaseScript() Script.Instance                 { return script.AsScript() }
+func (script *GoScript) GetGlobalName() string                          { return "gdscript" }
+func (script *GoScript) InheritsScript(parent Script.Instance) bool     { return false }
 func (script *GoScript) GetInstanceBaseType() string {
 	return "Node"
 }
-func (script *GoScript) InstanceCreate(obj Object.Instance) gdextension.Pointer {
+func (script *GoScript) InstanceCreate(obj Object.Instance) gdunsafe.Pointer {
 	return 0
 }
-func (script *GoScript) PlaceholderInstanceCreate(for_object Object.Instance) gdextension.Pointer {
+func (script *GoScript) PlaceholderInstanceCreate(for_object Object.Instance) gdunsafe.Pointer {
 	return 0
 }
 func (script *GoScript) InstanceHas(obj Object.Instance) bool {

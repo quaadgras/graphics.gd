@@ -294,7 +294,7 @@ Corresponds to the [NotificationDraw] notification in [Object.Notification].
 [QueueRedraw]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.QueueRedraw
 */
 func (Instance) _draw(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 		gd.Flush()
@@ -1718,7 +1718,7 @@ func (self Instance) SetUseParentMaterial(value bool) Instance { //gd:CanvasItem
 	return self
 }
 func (class) _draw(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}

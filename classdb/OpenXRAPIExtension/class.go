@@ -715,7 +715,7 @@ func (self class) GetSession() int64 { //gd:OpenXRAPIExtension.get_session
 	return ret
 }
 func (self class) TransformFromPose(pose Engine.Pointer[OpenXR.Posef]) Transform3D.BasisOrigin { //gd:OpenXRAPIExtension.transform_from_pose
-	r_args := struct{ pose gdextension.Pointer }{gdmemory.UnwrapPointer[OpenXR.Posef](pose)}
+	r_args := struct{ pose gdunsafe.Pointer }{gdmemory.UnwrapPointer[OpenXR.Posef](pose)}
 	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.transform_from_pose, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapePointer<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
@@ -818,7 +818,7 @@ func (self class) IsRunning() bool { //gd:OpenXRAPIExtension.is_running
 	return ret
 }
 func (self class) SetCustomPlaySpace(space uintptr) { //gd:OpenXRAPIExtension.set_custom_play_space
-	r_args := struct{ space gdextension.Pointer }{gdextension.Pointer(space)}
+	r_args := struct{ space gdunsafe.Pointer }{gdunsafe.Pointer(space)}
 	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_play_space, gdunsafe.Shape(0|(gdunsafe.ShapePointer<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

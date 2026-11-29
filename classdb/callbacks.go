@@ -250,17 +250,17 @@ func (extension) PointerCall(instance uintptr, fn uintptr, args gdunsafe.Pointer
 	if instance != 0 {
 		receiver = instanceOf(instance)
 	}
-	methodOf(fn).checked(receiver, gdextension.Pointer(args), gdextension.Pointer(result))
+	methodOf(fn).checked(receiver, gdunsafe.Pointer(args), gdunsafe.Pointer(result))
 	gdreference.Barrier()
 }
 
 func (extension) VirtualCall(instance uintptr, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
-	virtualCall(gdextension.ExtensionInstanceID(instance), gdextension.Pointer(fn), gdextension.Pointer(result), gdextension.Pointer(args))
+	virtualCall(gdextension.ExtensionInstanceID(instance), gdunsafe.Pointer(fn), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 }
 
 // virtualCall calls a virtual function: callData is the word the engine
 // was given for it (see virtualWord).
-func virtualCall(instance gdextension.ExtensionInstanceID, callData, result, args gdextension.Pointer) {
+func virtualCall(instance gdextension.ExtensionInstanceID, callData, result, args gdunsafe.Pointer) {
 	defer gd.Recover()
 	pv := virtualOf(callData)
 	if pv.tick != nil && instance != 0 {

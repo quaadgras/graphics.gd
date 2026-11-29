@@ -283,36 +283,36 @@ func (self implementation) InstanceHas(obj Object.Instance) (_ bool) {
 	return
 }
 func (Instance) _editor_can_reload_from_file(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _placeholder_erased(impl func(ptr gdclass.Receiver, placeholder uintptr)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var placeholder = uintptr(gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var placeholder = uintptr(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer func(uintptr) (uintptr, bool) { return 0, true }(placeholder)
 		self := gdclass.ReceiverOf(class)
 		impl(self, placeholder)
 	}
 }
 func (Instance) _can_instantiate(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _get_base_script(impl func(ptr gdclass.Receiver) Script.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetScript(ret[0])[0]))
 	}
 }
 func (Instance) _get_global_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
@@ -324,7 +324,7 @@ func (Instance) _get_global_name(impl func(ptr gdclass.Receiver) string) (cb gd.
 	}
 }
 func (Instance) _inherits_script(impl func(ptr gdclass.Receiver, script Script.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])
@@ -334,7 +334,7 @@ func (Instance) _inherits_script(impl func(ptr gdclass.Receiver, script Script.I
 	}
 }
 func (Instance) _get_instance_base_type(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
@@ -346,7 +346,7 @@ func (Instance) _get_instance_base_type(impl func(ptr gdclass.Receiver) string) 
 	}
 }
 func (Instance) _instance_create(impl func(ptr gdclass.Receiver, for_object Object.Instance) uintptr) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
@@ -360,7 +360,7 @@ func (Instance) _instance_create(impl func(ptr gdclass.Receiver, for_object Obje
 	}
 }
 func (Instance) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for_object Object.Instance) uintptr) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
@@ -374,14 +374,14 @@ func (Instance) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for
 	}
 }
 func (Instance) _has_source_code(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _get_source_code(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -393,7 +393,7 @@ func (Instance) _get_source_code(impl func(ptr gdclass.Receiver) string) (cb gd.
 	}
 }
 func (Instance) _set_source_code(impl func(ptr gdclass.Receiver, code string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var code = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(code))
 		self := gdclass.ReceiverOf(class)
@@ -401,7 +401,7 @@ func (Instance) _set_source_code(impl func(ptr gdclass.Receiver, code string)) (
 	}
 }
 func (Instance) _reload(impl func(ptr gdclass.Receiver, keep_state bool) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var keep_state = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, keep_state)
@@ -414,7 +414,7 @@ func (Instance) _reload(impl func(ptr gdclass.Receiver, keep_state bool) error) 
 	}
 }
 func (Instance) _get_doc_class_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
@@ -426,7 +426,7 @@ func (Instance) _get_doc_class_name(impl func(ptr gdclass.Receiver) string) (cb 
 	}
 }
 func (Instance) _get_documentation(impl func(ptr gdclass.Receiver) []ClassDoc) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -438,7 +438,7 @@ func (Instance) _get_documentation(impl func(ptr gdclass.Receiver) []ClassDoc) (
 	}
 }
 func (Instance) _get_class_icon_path(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -450,7 +450,7 @@ func (Instance) _get_class_icon_path(impl func(ptr gdclass.Receiver) string) (cb
 	}
 }
 func (Instance) _has_method(impl func(ptr gdclass.Receiver, method string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -459,7 +459,7 @@ func (Instance) _has_method(impl func(ptr gdclass.Receiver, method string) bool)
 	}
 }
 func (Instance) _has_static_method(impl func(ptr gdclass.Receiver, method string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -472,7 +472,7 @@ func (Instance) _has_static_method(impl func(ptr gdclass.Receiver, method string
 Return the expected argument count for the given 'method', or null if it can't be determined (which will then fall back to the default behavior).
 */
 func (Instance) _get_script_method_argument_count(impl func(ptr gdclass.Receiver, method string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -486,7 +486,7 @@ func (Instance) _get_script_method_argument_count(impl func(ptr gdclass.Receiver
 	}
 }
 func (Instance) _get_method_info(impl func(ptr gdclass.Receiver, method string) Object.MethodInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -500,14 +500,14 @@ func (Instance) _get_method_info(impl func(ptr gdclass.Receiver, method string) 
 	}
 }
 func (Instance) _is_tool(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _is_valid(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -518,14 +518,14 @@ func (Instance) _is_valid(impl func(ptr gdclass.Receiver) bool) (cb gd.Extension
 Returns true if the script is an abstract script. Abstract scripts cannot be instantiated directly, instead other scripts should inherit them. Abstract scripts will be either unselectable or hidden in the Create New Node dialog (unselectable if there are non-abstract classes inheriting it, otherwise hidden).
 */
 func (Instance) _is_abstract(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _get_language(impl func(ptr gdclass.Receiver) ScriptLanguage.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := gdreference.EndObject(gdclass.GetScriptLanguage(ret[0])[0])
@@ -537,7 +537,7 @@ func (Instance) _get_language(impl func(ptr gdclass.Receiver) ScriptLanguage.Ins
 	}
 }
 func (Instance) _has_script_signal(impl func(ptr gdclass.Receiver, signal string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var signal = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(signal))
 		self := gdclass.ReceiverOf(class)
@@ -546,7 +546,7 @@ func (Instance) _has_script_signal(impl func(ptr gdclass.Receiver, signal string
 	}
 }
 func (Instance) _get_script_signal_list(impl func(ptr gdclass.Receiver) []Object.MethodInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -558,7 +558,7 @@ func (Instance) _get_script_signal_list(impl func(ptr gdclass.Receiver) []Object
 	}
 }
 func (Instance) _has_property_default_value(impl func(ptr gdclass.Receiver, property string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(property))
 		self := gdclass.ReceiverOf(class)
@@ -567,7 +567,7 @@ func (Instance) _has_property_default_value(impl func(ptr gdclass.Receiver, prop
 	}
 }
 func (Instance) _get_property_default_value(impl func(ptr gdclass.Receiver, property string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(property))
 		self := gdclass.ReceiverOf(class)
@@ -581,13 +581,13 @@ func (Instance) _get_property_default_value(impl func(ptr gdclass.Receiver, prop
 	}
 }
 func (Instance) _update_exports(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _get_script_method_list(impl func(ptr gdclass.Receiver) []Object.MethodInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -599,7 +599,7 @@ func (Instance) _get_script_method_list(impl func(ptr gdclass.Receiver) []Object
 	}
 }
 func (Instance) _get_script_property_list(impl func(ptr gdclass.Receiver) []Object.PropertyInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -611,7 +611,7 @@ func (Instance) _get_script_property_list(impl func(ptr gdclass.Receiver) []Obje
 	}
 }
 func (Instance) _get_member_line(impl func(ptr gdclass.Receiver, member string) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var member = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(member))
 		self := gdclass.ReceiverOf(class)
@@ -620,7 +620,7 @@ func (Instance) _get_member_line(impl func(ptr gdclass.Receiver, member string) 
 	}
 }
 func (Instance) _get_constants(impl func(ptr gdclass.Receiver) map[string]any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(gd.DictionaryFromMap(ret)))
@@ -632,7 +632,7 @@ func (Instance) _get_constants(impl func(ptr gdclass.Receiver) map[string]any) (
 	}
 }
 func (Instance) _get_members(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[String.Name]](ret)))
@@ -644,14 +644,14 @@ func (Instance) _get_members(impl func(ptr gdclass.Receiver) []string) (cb gd.Ex
 	}
 }
 func (Instance) _is_placeholder_fallback_enabled(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _get_rpc_config(impl func(ptr gdclass.Receiver) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalVariant(variant.New(ret)))
@@ -663,7 +663,7 @@ func (Instance) _get_rpc_config(impl func(ptr gdclass.Receiver) any) (cb gd.Exte
 	}
 }
 func (Instance) _instance_has(impl func(ptr gdclass.Receiver, obj Object.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)
@@ -714,36 +714,36 @@ func New() Instance {
 	return casted
 }
 func (class) _editor_can_reload_from_file(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _placeholder_erased(impl func(ptr gdclass.Receiver, placeholder uintptr)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var placeholder = uintptr(gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var placeholder = uintptr(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer func(uintptr) (uintptr, bool) { return 0, true }(placeholder)
 		self := gdclass.ReceiverOf(class)
 		impl(self, placeholder)
 	}
 }
 func (class) _can_instantiate(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_base_script(impl func(ptr gdclass.Receiver) [1]gdclass.Script) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetScript(ret[0])[0]))
 	}
 }
 func (class) _get_global_name(impl func(ptr gdclass.Receiver) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(ret))
@@ -755,7 +755,7 @@ func (class) _get_global_name(impl func(ptr gdclass.Receiver) String.Name) (cb g
 	}
 }
 func (class) _inherits_script(impl func(ptr gdclass.Receiver, script [1]gdclass.Script) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])
@@ -765,7 +765,7 @@ func (class) _inherits_script(impl func(ptr gdclass.Receiver, script [1]gdclass.
 	}
 }
 func (class) _get_instance_base_type(impl func(ptr gdclass.Receiver) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(ret))
@@ -777,7 +777,7 @@ func (class) _get_instance_base_type(impl func(ptr gdclass.Receiver) String.Name
 	}
 }
 func (class) _instance_create(impl func(ptr gdclass.Receiver, for_object [1]gdreference.Object) uintptr) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
@@ -791,7 +791,7 @@ func (class) _instance_create(impl func(ptr gdclass.Receiver, for_object [1]gdre
 	}
 }
 func (class) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for_object [1]gdreference.Object) uintptr) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_object = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
@@ -805,14 +805,14 @@ func (class) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for_ob
 	}
 }
 func (class) _has_source_code(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_source_code(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -824,7 +824,7 @@ func (class) _get_source_code(impl func(ptr gdclass.Receiver) String.Readable) (
 	}
 }
 func (class) _set_source_code(impl func(ptr gdclass.Receiver, code String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var code = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(code))
 		self := gdclass.ReceiverOf(class)
@@ -832,7 +832,7 @@ func (class) _set_source_code(impl func(ptr gdclass.Receiver, code String.Readab
 	}
 }
 func (class) _reload(impl func(ptr gdclass.Receiver, keep_state bool) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var keep_state = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, keep_state)
@@ -845,7 +845,7 @@ func (class) _reload(impl func(ptr gdclass.Receiver, keep_state bool) Error.Code
 	}
 }
 func (class) _get_doc_class_name(impl func(ptr gdclass.Receiver) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalStringName(ret))
@@ -857,7 +857,7 @@ func (class) _get_doc_class_name(impl func(ptr gdclass.Receiver) String.Name) (c
 	}
 }
 func (class) _get_documentation(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -869,7 +869,7 @@ func (class) _get_documentation(impl func(ptr gdclass.Receiver) Array.Contains[D
 	}
 }
 func (class) _get_class_icon_path(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -881,7 +881,7 @@ func (class) _get_class_icon_path(impl func(ptr gdclass.Receiver) String.Readabl
 	}
 }
 func (class) _has_method(impl func(ptr gdclass.Receiver, method String.Name) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -890,7 +890,7 @@ func (class) _has_method(impl func(ptr gdclass.Receiver, method String.Name) boo
 	}
 }
 func (class) _has_static_method(impl func(ptr gdclass.Receiver, method String.Name) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -899,7 +899,7 @@ func (class) _has_static_method(impl func(ptr gdclass.Receiver, method String.Na
 	}
 }
 func (class) _get_script_method_argument_count(impl func(ptr gdclass.Receiver, method String.Name) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -913,7 +913,7 @@ func (class) _get_script_method_argument_count(impl func(ptr gdclass.Receiver, m
 	}
 }
 func (class) _get_method_info(impl func(ptr gdclass.Receiver, method String.Name) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(method))
 		self := gdclass.ReceiverOf(class)
@@ -927,28 +927,28 @@ func (class) _get_method_info(impl func(ptr gdclass.Receiver, method String.Name
 	}
 }
 func (class) _is_tool(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _is_valid(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _is_abstract(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_language(impl func(ptr gdclass.Receiver) [1]gdclass.ScriptLanguage) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := gdreference.EndObject(gdclass.GetScriptLanguage(ret[0])[0])
@@ -960,7 +960,7 @@ func (class) _get_language(impl func(ptr gdclass.Receiver) [1]gdclass.ScriptLang
 	}
 }
 func (class) _has_script_signal(impl func(ptr gdclass.Receiver, signal String.Name) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var signal = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(signal))
 		self := gdclass.ReceiverOf(class)
@@ -969,7 +969,7 @@ func (class) _has_script_signal(impl func(ptr gdclass.Receiver, signal String.Na
 	}
 }
 func (class) _get_script_signal_list(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -981,7 +981,7 @@ func (class) _get_script_signal_list(impl func(ptr gdclass.Receiver) Array.Conta
 	}
 }
 func (class) _has_property_default_value(impl func(ptr gdclass.Receiver, property String.Name) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(property))
 		self := gdclass.ReceiverOf(class)
@@ -990,7 +990,7 @@ func (class) _has_property_default_value(impl func(ptr gdclass.Receiver, propert
 	}
 }
 func (class) _get_property_default_value(impl func(ptr gdclass.Receiver, property String.Name) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(property))
 		self := gdclass.ReceiverOf(class)
@@ -1004,13 +1004,13 @@ func (class) _get_property_default_value(impl func(ptr gdclass.Receiver, propert
 	}
 }
 func (class) _update_exports(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _get_script_method_list(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -1022,7 +1022,7 @@ func (class) _get_script_method_list(impl func(ptr gdclass.Receiver) Array.Conta
 	}
 }
 func (class) _get_script_property_list(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -1034,7 +1034,7 @@ func (class) _get_script_property_list(impl func(ptr gdclass.Receiver) Array.Con
 	}
 }
 func (class) _get_member_line(impl func(ptr gdclass.Receiver, member String.Name) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var member = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(member))
 		self := gdclass.ReceiverOf(class)
@@ -1043,7 +1043,7 @@ func (class) _get_member_line(impl func(ptr gdclass.Receiver, member String.Name
 	}
 }
 func (class) _get_constants(impl func(ptr gdclass.Receiver) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(ret))
@@ -1055,7 +1055,7 @@ func (class) _get_constants(impl func(ptr gdclass.Receiver) Dictionary.Any) (cb 
 	}
 }
 func (class) _get_members(impl func(ptr gdclass.Receiver) Array.Contains[String.Name]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -1067,14 +1067,14 @@ func (class) _get_members(impl func(ptr gdclass.Receiver) Array.Contains[String.
 	}
 }
 func (class) _is_placeholder_fallback_enabled(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_rpc_config(impl func(ptr gdclass.Receiver) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalVariant(ret))
@@ -1086,7 +1086,7 @@ func (class) _get_rpc_config(impl func(ptr gdclass.Receiver) variant.Any) (cb gd
 	}
 }
 func (class) _instance_has(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
 		self := gdclass.ReceiverOf(class)

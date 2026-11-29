@@ -238,7 +238,7 @@ Note that this function is hidden in the default [AStarGrid2D] class.
 [AStarGrid2D]: https://pkg.go.dev/graphics.gd/classdb/AStarGrid2D
 */
 func (Instance) _estimate_cost(impl func(ptr gdclass.Receiver, from_id Point, end_id Point) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var end_id = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -255,7 +255,7 @@ Note that this function is hidden in the default [AStarGrid2D] class.
 [AStarGrid2D]: https://pkg.go.dev/graphics.gd/classdb/AStarGrid2D
 */
 func (Instance) _compute_cost(impl func(ptr gdclass.Receiver, from_id Point, to_id Point) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var to_id = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -648,7 +648,7 @@ func (self Instance) SetDiagonalMode(value DiagonalMode) Instance { //gd:AStarGr
 	return self
 }
 func (class) _estimate_cost(impl func(ptr gdclass.Receiver, from_id Vector2i.XY, end_id Vector2i.XY) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var end_id = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -657,7 +657,7 @@ func (class) _estimate_cost(impl func(ptr gdclass.Receiver, from_id Vector2i.XY,
 	}
 }
 func (class) _compute_cost(impl func(ptr gdclass.Receiver, from_id Vector2i.XY, to_id Vector2i.XY) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from_id = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var to_id = gd.UnsafeGet[Vector2i.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)

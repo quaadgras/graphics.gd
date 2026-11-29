@@ -188,7 +188,7 @@ func (self implementation) GetFormats() (_ []Format) {
 Called when the camera feed is activated.
 */
 func (Instance) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -199,7 +199,7 @@ func (Instance) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.Exte
 Called when the camera feed is deactivated.
 */
 func (Instance) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -209,7 +209,7 @@ func (Instance) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.Extensi
 Override this method to set the format of the camera feed.
 */
 func (Instance) _set_format(impl func(ptr gdclass.Receiver, index int, parameters FormatParameters) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(parameters))
@@ -223,7 +223,7 @@ func (Instance) _set_format(impl func(ptr gdclass.Receiver, index int, parameter
 Override this method to define supported formats of the camera feed.
 */
 func (Instance) _get_formats(impl func(ptr gdclass.Receiver) []Format) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.EngineArrayFromSlice(ret)))
@@ -420,20 +420,20 @@ func (self Instance) Formats() []Format { //gd:CameraFeed.formats
 	return []Format(gd.ArrayAs[[]Format](gd.InternalArray(class(self).GetFormats())))
 }
 func (class) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _set_format(impl func(ptr gdclass.Receiver, index int64, parameters Dictionary.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(parameters))
@@ -443,7 +443,7 @@ func (class) _set_format(impl func(ptr gdclass.Receiver, index int64, parameters
 	}
 }
 func (class) _get_formats(impl func(ptr gdclass.Receiver) Array.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))

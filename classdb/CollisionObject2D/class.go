@@ -245,7 +245,7 @@ Note: [InputEvent] requires [InputPickable] to be true and at least one [Collisi
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _input_event(impl func(ptr gdclass.Receiver, viewport Viewport.Instance, event InputEvent.Instance, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetViewport(viewport[0])[0])
@@ -266,7 +266,7 @@ Called when the mouse pointer enters any of this object's shapes. Requires [Inpu
 [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
 */
 func (Instance) _mouse_enter(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -280,7 +280,7 @@ Called when the mouse pointer exits all this object's shapes. Requires [InputPic
 [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
 */
 func (Instance) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -294,7 +294,7 @@ Called when the mouse pointer enters any of this object's shapes or moves from o
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _mouse_shape_enter(impl func(ptr gdclass.Receiver, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(shape_idx))
@@ -309,7 +309,7 @@ Called when the mouse pointer exits any of this object's shapes. 'shape_idx' is 
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _mouse_shape_exit(impl func(ptr gdclass.Receiver, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(shape_idx))
@@ -649,7 +649,7 @@ func (self Instance) SetInputPickable(value bool) Instance { //gd:CollisionObjec
 	return self
 }
 func (class) _input_event(impl func(ptr gdclass.Receiver, viewport [1]gdclass.Viewport, event [1]gdclass.InputEvent, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetViewport(viewport[0])[0])
@@ -662,26 +662,26 @@ func (class) _input_event(impl func(ptr gdclass.Receiver, viewport [1]gdclass.Vi
 	}
 }
 func (class) _mouse_enter(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _mouse_shape_enter(impl func(ptr gdclass.Receiver, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, shape_idx)
 	}
 }
 func (class) _mouse_shape_exit(impl func(ptr gdclass.Receiver, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, shape_idx)

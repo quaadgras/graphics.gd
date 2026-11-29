@@ -477,7 +477,7 @@ Returns a data structure of OpenXR extensions related to this extension. 'xr_ver
 - If the bool * points to a boolean, the boolean will be updated to true if the extension is enabled.
 */
 func (Instance) _get_requested_extensions(impl func(ptr gdclass.Receiver, xr_version int) map[string]*bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var xr_version = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(xr_version))
@@ -494,8 +494,8 @@ func (Instance) _get_requested_extensions(impl func(ptr gdclass.Receiver, xr_ver
 Add additional data structures when querying OpenXR system abilities.
 */
 func (Instance) _set_system_properties_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -507,9 +507,9 @@ func (Instance) _set_system_properties_and_get_next_pointer(impl func(ptr gdclas
 Add additional data structures when the OpenXR instance is created. 'xr_version' specifies the OpenXR version we're instantiating.
 */
 func (Instance) _set_instance_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, xr_version int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var xr_version = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(xr_version), next_pointer)
@@ -521,8 +521,8 @@ func (Instance) _set_instance_create_info_and_get_next_pointer(impl func(ptr gdc
 Add additional data structures when the OpenXR session is created.
 */
 func (Instance) _set_session_create_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -534,8 +534,8 @@ func (Instance) _set_session_create_and_get_next_pointer(impl func(ptr gdclass.R
 Add additional data structures when creating OpenXR swapchains.
 */
 func (Instance) _set_swapchain_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -547,9 +547,9 @@ func (Instance) _set_swapchain_create_info_and_get_next_pointer(impl func(ptr gd
 Add additional data structures when each hand tracker is created.
 */
 func (Instance) _set_hand_joint_locations_and_get_next_pointer(impl func(ptr gdclass.Receiver, hand_index int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var hand_index = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(hand_index), next_pointer)
@@ -565,9 +565,9 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OnPreRender]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
 */
 func (Instance) _set_projection_views_and_get_next_pointer(impl func(ptr gdclass.Receiver, view_index int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view_index = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(view_index), next_pointer)
@@ -585,8 +585,8 @@ Note: This virtual method will be called on the render thread.
 [OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
 */
 func (Instance) _set_frame_wait_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -605,8 +605,8 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
 */
 func (Instance) _set_frame_end_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -622,8 +622,8 @@ This will only be called if the extension previously registered itself with [Ope
 [OpenXRAPIExtension.RegisterProjectionLayerExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterProjectionLayerExtension
 */
 func (Instance) _set_projection_layer_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -642,8 +642,8 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
 */
 func (Instance) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -655,9 +655,9 @@ func (Instance) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass
 Add additional data structures to XrReferenceSpaceCreateInfo.
 */
 func (Instance) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, reference_space_type int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var reference_space_type = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(reference_space_type), next_pointer)
@@ -671,7 +671,7 @@ Called before [SetViewConfigurationAndGetNextPointer] to allow the extension to 
 [SetViewConfigurationAndGetNextPointer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
 */
 func (Instance) _prepare_view_configuration(impl func(ptr gdclass.Receiver, view_count int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view_count = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(view_count))
@@ -682,9 +682,9 @@ func (Instance) _prepare_view_configuration(impl func(ptr gdclass.Receiver, view
 Add additional data structures when querying OpenXR view configuration.
 */
 func (Instance) _set_view_configuration_and_get_next_pointer(impl func(ptr gdclass.Receiver, view int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(view), next_pointer)
@@ -696,7 +696,7 @@ func (Instance) _set_view_configuration_and_get_next_pointer(impl func(ptr gdcla
 Called to allow an extension to print additional information about its view configuration, if applicable. This will only be called if verbose output is enabled.
 */
 func (Instance) _print_view_configuration_info(impl func(ptr gdclass.Receiver, view int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(view))
@@ -715,7 +715,7 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRAPIExtension.RegisterCompositionLayerProvider]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterCompositionLayerProvider
 */
 func (Instance) _get_composition_layer_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -733,7 +733,7 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRAPIExtension.RegisterCompositionLayerProvider]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterCompositionLayerProvider
 */
 func (Instance) _get_composition_layer(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -753,7 +753,7 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRAPIExtension.RegisterCompositionLayerProvider]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterCompositionLayerProvider
 */
 func (Instance) _get_composition_layer_order(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -765,7 +765,7 @@ func (Instance) _get_composition_layer_order(impl func(ptr gdclass.Receiver, ind
 Returns a []string of positional tracker names that are used within the extension wrapper.
 */
 func (Instance) _get_suggested_tracker_names(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
@@ -783,7 +783,7 @@ Allows extensions to register additional controller metadata. This function is c
 Extensions should also provide metadata regardless of whether they are supported on the host system. The controller data is used to setup action maps for users who may have access to the relevant hardware.
 */
 func (Instance) _on_register_metadata(impl func(ptr gdclass.Receiver, interaction_profile_metadata OpenXRInteractionProfileMetadata.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var interaction_profile_metadata = [1]gdclass.OpenXRInteractionProfileMetadata{gdclass.NewOpenXRInteractionProfileMetadata(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetOpenXRInteractionProfileMetadata(interaction_profile_metadata[0])[0])
@@ -798,7 +798,7 @@ Called before the OpenXR instance is created.
 Note: This virtual method will be called on the main thread, however, it will be called before OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render thread.
 */
 func (Instance) _on_before_instance_created(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -810,7 +810,7 @@ Called right after the OpenXR instance is created.
 Note: This virtual method will be called on the main thread, however, it will be called before OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render thread.
 */
 func (Instance) _on_instance_created(impl func(ptr gdclass.Receiver, instance int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var instance = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(instance))
@@ -823,7 +823,7 @@ Called right before the OpenXR instance is destroyed.
 Note: This virtual method will be called on the main thread, however, it will be called after OpenXR is done being involved in rendering, so it is safe to write to data that was used by the render thread.
 */
 func (Instance) _on_instance_destroyed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -835,7 +835,7 @@ Called right after the OpenXR session is created.
 Note: This virtual method will be called on the main thread, however, it will be called before OpenXR becomes involved in rendering, so it is safe to write to data that will be used by the render thread.
 */
 func (Instance) _on_session_created(impl func(ptr gdclass.Receiver, session int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var session = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(session))
@@ -846,7 +846,7 @@ func (Instance) _on_session_created(impl func(ptr gdclass.Receiver, session int)
 Called as part of the OpenXR process handling. This happens right before general and physics processing steps of the main loop. During this step controller data is queried and made available to game logic.
 */
 func (Instance) _on_process(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -856,7 +856,7 @@ func (Instance) _on_process(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionCla
 Called when OpenXR has performed its action sync.
 */
 func (Instance) _on_sync_actions(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -868,7 +868,7 @@ Called right before the XR viewports begin their rendering step.
 Note: This virtual method will be called on the render thread.
 */
 func (Instance) _on_pre_render(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -880,7 +880,7 @@ Called right after the main swapchains are (re)created.
 Note: This virtual method will be called on the render thread.
 */
 func (Instance) _on_main_swapchains_created(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -892,7 +892,7 @@ Called right before the given viewport is rendered.
 Note: This virtual method will be called on the render thread.
 */
 func (Instance) _on_pre_draw_viewport(impl func(ptr gdclass.Receiver, viewport RID.Viewport)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Viewport(viewport))
@@ -907,7 +907,7 @@ Note: The draw commands might only be queued at this point, not executed.
 Note: This virtual method will be called on the render thread.
 */
 func (Instance) _on_post_draw_viewport(impl func(ptr gdclass.Receiver, viewport RID.Viewport)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Viewport(viewport))
@@ -920,7 +920,7 @@ Called right before the OpenXR session is destroyed.
 Note: This virtual method will be called on the main thread, however, it will be called after OpenXR is done being involved in rendering, so it is safe to write to data that was used by the render thread.
 */
 func (Instance) _on_session_destroyed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -930,7 +930,7 @@ func (Instance) _on_session_destroyed(impl func(ptr gdclass.Receiver)) (cb gd.Ex
 Called when the OpenXR session state is changed to idle.
 */
 func (Instance) _on_state_idle(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -940,7 +940,7 @@ func (Instance) _on_state_idle(impl func(ptr gdclass.Receiver)) (cb gd.Extension
 Called when the OpenXR session state is changed to ready. This means OpenXR is ready to set up the session.
 */
 func (Instance) _on_state_ready(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -950,7 +950,7 @@ func (Instance) _on_state_ready(impl func(ptr gdclass.Receiver)) (cb gd.Extensio
 Called when the OpenXR session state is changed to synchronized. OpenXR also returns to this state when the application loses focus.
 */
 func (Instance) _on_state_synchronized(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -960,7 +960,7 @@ func (Instance) _on_state_synchronized(impl func(ptr gdclass.Receiver)) (cb gd.E
 Called when the OpenXR session state is changed to visible. This means OpenXR is now ready to receive frames.
 */
 func (Instance) _on_state_visible(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -970,7 +970,7 @@ func (Instance) _on_state_visible(impl func(ptr gdclass.Receiver)) (cb gd.Extens
 Called when the OpenXR session state is changed to focused. This state is the active state when the game runs.
 */
 func (Instance) _on_state_focused(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -980,7 +980,7 @@ func (Instance) _on_state_focused(impl func(ptr gdclass.Receiver)) (cb gd.Extens
 Called when the OpenXR session state is changed to stopping.
 */
 func (Instance) _on_state_stopping(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -990,7 +990,7 @@ func (Instance) _on_state_stopping(impl func(ptr gdclass.Receiver)) (cb gd.Exten
 Called when the OpenXR session state is changed to loss pending.
 */
 func (Instance) _on_state_loss_pending(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -1000,7 +1000,7 @@ func (Instance) _on_state_loss_pending(impl func(ptr gdclass.Receiver)) (cb gd.E
 Called when the OpenXR session state is changed to exiting.
 */
 func (Instance) _on_state_exiting(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -1010,8 +1010,8 @@ func (Instance) _on_state_exiting(impl func(ptr gdclass.Receiver)) (cb gd.Extens
 Called when there is an OpenXR event to process. When implementing, return true if the event was handled, return false otherwise.
 */
 func (Instance) _on_event_polled(impl func(ptr gdclass.Receiver, event Engine.Pointer[OpenXR.EventDataBuffer]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var event = gdmemory.WrapPointer[OpenXR.EventDataBuffer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var event = gdmemory.WrapPointer[OpenXR.EventDataBuffer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, event)
@@ -1033,12 +1033,12 @@ Note: This virtual method will be called on the render thread. Additionally, the
 [OpenXRCompositionLayer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRCompositionLayer
 */
 func (Instance) _set_viewport_composition_layer_and_get_next_pointer(impl func(ptr gdclass.Receiver, layer Engine.Pointer[OpenXR.CompositionLayer], property_values Object.PropertyInfo, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var property_values = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(property_values))
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, layer, gd.DictionaryAs[Object.PropertyInfo](property_values), next_pointer)
@@ -1055,7 +1055,7 @@ Note: This virtual method will be called on the render thread.
 [OpenXRCompositionLayer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRCompositionLayer
 */
 func (Instance) _get_viewport_composition_layer_extension_properties(impl func(ptr gdclass.Receiver) []Object.PropertyInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Dictionary.Any]](ret)))
@@ -1073,7 +1073,7 @@ Gets a data structure containing the default values for the properties returned 
 [GetViewportCompositionLayerExtensionProperties]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
 */
 func (Instance) _get_viewport_composition_layer_extension_property_defaults(impl func(ptr gdclass.Receiver) map[string]any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(gd.DictionaryFromMap(ret)))
@@ -1093,8 +1093,8 @@ Called when a composition layer created via [OpenXRCompositionLayer] is destroye
 [OpenXRCompositionLayer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRCompositionLayer
 */
 func (Instance) _on_viewport_composition_layer_destroyed(impl func(ptr gdclass.Receiver, layer Engine.Pointer[OpenXR.CompositionLayer])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		impl(self, layer)
@@ -1112,10 +1112,10 @@ Note: This virtual method will be called on the render thread.
 [OpenXRCompositionLayer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRCompositionLayer
 */
 func (Instance) _set_android_surface_swapchain_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, property_values Object.PropertyInfo, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property_values = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 0)))))
 		defer pointers.End(gd.InternalDictionary(property_values))
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, gd.DictionaryAs[Object.PropertyInfo](property_values), next_pointer)
@@ -1174,7 +1174,7 @@ func New() Instance {
 	return casted
 }
 func (class) _get_requested_extensions(impl func(ptr gdclass.Receiver, xr_version int64) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var xr_version = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, xr_version)
@@ -1187,8 +1187,8 @@ func (class) _get_requested_extensions(impl func(ptr gdclass.Receiver, xr_versio
 	}
 }
 func (class) _set_system_properties_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1196,9 +1196,9 @@ func (class) _set_system_properties_and_get_next_pointer(impl func(ptr gdclass.R
 	}
 }
 func (class) _set_instance_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, xr_version int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var xr_version = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, xr_version, next_pointer)
@@ -1206,8 +1206,8 @@ func (class) _set_instance_create_info_and_get_next_pointer(impl func(ptr gdclas
 	}
 }
 func (class) _set_session_create_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1215,8 +1215,8 @@ func (class) _set_session_create_and_get_next_pointer(impl func(ptr gdclass.Rece
 	}
 }
 func (class) _set_swapchain_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1224,9 +1224,9 @@ func (class) _set_swapchain_create_info_and_get_next_pointer(impl func(ptr gdcla
 	}
 }
 func (class) _set_hand_joint_locations_and_get_next_pointer(impl func(ptr gdclass.Receiver, hand_index int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var hand_index = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, hand_index, next_pointer)
@@ -1234,9 +1234,9 @@ func (class) _set_hand_joint_locations_and_get_next_pointer(impl func(ptr gdclas
 	}
 }
 func (class) _set_projection_views_and_get_next_pointer(impl func(ptr gdclass.Receiver, view_index int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view_index = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, view_index, next_pointer)
@@ -1244,8 +1244,8 @@ func (class) _set_projection_views_and_get_next_pointer(impl func(ptr gdclass.Re
 	}
 }
 func (class) _set_frame_wait_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1253,8 +1253,8 @@ func (class) _set_frame_wait_info_and_get_next_pointer(impl func(ptr gdclass.Rec
 	}
 }
 func (class) _set_frame_end_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1262,8 +1262,8 @@ func (class) _set_frame_end_info_and_get_next_pointer(impl func(ptr gdclass.Rece
 	}
 }
 func (class) _set_projection_layer_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1271,8 +1271,8 @@ func (class) _set_projection_layer_and_get_next_pointer(impl func(ptr gdclass.Re
 	}
 }
 func (class) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next_pointer)
@@ -1280,9 +1280,9 @@ func (class) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass.Re
 	}
 }
 func (class) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, reference_space_type int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var reference_space_type = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, reference_space_type, next_pointer)
@@ -1290,16 +1290,16 @@ func (class) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr
 	}
 }
 func (class) _prepare_view_configuration(impl func(ptr gdclass.Receiver, view_count int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view_count = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, view_count)
 	}
 }
 func (class) _set_view_configuration_and_get_next_pointer(impl func(ptr gdclass.Receiver, view int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view = gd.UnsafeGet[int64](p_args, 0)
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, view, next_pointer)
@@ -1307,21 +1307,21 @@ func (class) _set_view_configuration_and_get_next_pointer(impl func(ptr gdclass.
 	}
 }
 func (class) _print_view_configuration_info(impl func(ptr gdclass.Receiver, view int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, view)
 	}
 }
 func (class) _get_composition_layer_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_composition_layer(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -1329,7 +1329,7 @@ func (class) _get_composition_layer(impl func(ptr gdclass.Receiver, index int64)
 	}
 }
 func (class) _get_composition_layer_order(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -1337,7 +1337,7 @@ func (class) _get_composition_layer_order(impl func(ptr gdclass.Receiver, index 
 	}
 }
 func (class) _get_suggested_tracker_names(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
@@ -1349,7 +1349,7 @@ func (class) _get_suggested_tracker_names(impl func(ptr gdclass.Receiver) Packed
 	}
 }
 func (class) _on_register_metadata(impl func(ptr gdclass.Receiver, interaction_profile_metadata [1]gdclass.OpenXRInteractionProfileMetadata)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var interaction_profile_metadata = [1]gdclass.OpenXRInteractionProfileMetadata{gdclass.NewOpenXRInteractionProfileMetadata(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetOpenXRInteractionProfileMetadata(interaction_profile_metadata[0])[0])
@@ -1358,126 +1358,126 @@ func (class) _on_register_metadata(impl func(ptr gdclass.Receiver, interaction_p
 	}
 }
 func (class) _on_before_instance_created(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_instance_created(impl func(ptr gdclass.Receiver, instance int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var instance = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, instance)
 	}
 }
 func (class) _on_instance_destroyed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_session_created(impl func(ptr gdclass.Receiver, session int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var session = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, session)
 	}
 }
 func (class) _on_process(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_sync_actions(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_pre_render(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_main_swapchains_created(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_pre_draw_viewport(impl func(ptr gdclass.Receiver, viewport RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, viewport)
 	}
 }
 func (class) _on_post_draw_viewport(impl func(ptr gdclass.Receiver, viewport RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var viewport = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, viewport)
 	}
 }
 func (class) _on_session_destroyed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_idle(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_ready(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_synchronized(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_visible(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_focused(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_stopping(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_loss_pending(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_state_exiting(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _on_event_polled(impl func(ptr gdclass.Receiver, event Engine.Pointer[OpenXR.EventDataBuffer]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var event = gdmemory.WrapPointer[OpenXR.EventDataBuffer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var event = gdmemory.WrapPointer[OpenXR.EventDataBuffer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, event)
@@ -1485,19 +1485,19 @@ func (class) _on_event_polled(impl func(ptr gdclass.Receiver, event Engine.Point
 	}
 }
 func (class) _set_viewport_composition_layer_and_get_next_pointer(impl func(ptr gdclass.Receiver, layer Engine.Pointer[OpenXR.CompositionLayer], property_values Dictionary.Any, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var property_values = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(property_values))
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, layer, property_values, next_pointer)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_viewport_composition_layer_extension_properties(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -1509,7 +1509,7 @@ func (class) _get_viewport_composition_layer_extension_properties(impl func(ptr 
 	}
 }
 func (class) _get_viewport_composition_layer_extension_property_defaults(impl func(ptr gdclass.Receiver) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalDictionary(ret))
@@ -1521,18 +1521,18 @@ func (class) _get_viewport_composition_layer_extension_property_defaults(impl fu
 	}
 }
 func (class) _on_viewport_composition_layer_destroyed(impl func(ptr gdclass.Receiver, layer Engine.Pointer[OpenXR.CompositionLayer])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layer = gdmemory.WrapPointer[OpenXR.CompositionLayer](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		impl(self, layer)
 	}
 }
 func (class) _set_android_surface_swapchain_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, property_values Dictionary.Any, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var property_values = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 0)))))
 		defer pointers.End(gd.InternalDictionary(property_values))
-		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, property_values, next_pointer)

@@ -779,7 +779,7 @@ If not overridden, default behavior is checking if the point is within the contr
 Note: If you want to check if a point is inside the control, you can use Rect2(Vector2.ZERO, size).has_point(point).
 */
 func (Instance) _has_point(impl func(ptr gdclass.Receiver, point Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var point = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, point)
@@ -795,7 +795,7 @@ Returns an slice of [Vector3i.XYZ] text ranges and text base directions, in the 
 [Vector3i.XYZ]: https://pkg.go.dev/graphics.gd/variant/Vector3i#XYZ
 */
 func (Instance) _structured_text_parser(impl func(ptr gdclass.Receiver, args []any, text string) []Vector3i.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(args))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -827,7 +827,7 @@ Note: It is recommended to use [GetBoundMinimumSize] instead of [GetCombinedMini
 [ScrollContainer]: https://pkg.go.dev/graphics.gd/classdb/ScrollContainer
 */
 func (Instance) _get_maximum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -850,7 +850,7 @@ Note: This method will not be called when the script is attached to a [Control] 
 [PanelContainer]: https://pkg.go.dev/graphics.gd/classdb/PanelContainer
 */
 func (Instance) _get_minimum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -866,7 +866,7 @@ Note: If this method returns an empty string and [MakeCustomTooltip] is not over
 [MakeCustomTooltip]: https://pkg.go.dev/graphics.gd/classdb/Control#Interface
 */
 func (Instance) _get_tooltip(impl func(ptr gdclass.Receiver, at_position Vector2.XY) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -885,7 +885,7 @@ Return the auto-translation mode at the given 'at_position'. If not implemented,
 [TooltipAutoTranslateMode]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.TooltipAutoTranslateMode
 */
 func (Instance) _get_tooltip_auto_translate_mode_at(impl func(ptr gdclass.Receiver, at_position Vector2.XY) Node.AutoTranslateMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -913,7 +913,7 @@ Note: If the drag was initiated by a keyboard shortcut or [AccessibilityDrag], '
 [SetDragPreview]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.SetDragPreview
 */
 func (Instance) _get_drag_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -942,7 +942,7 @@ Note: If the drag was initiated by a keyboard shortcut or [AccessibilityDrag], '
 [GetDragData]: https://pkg.go.dev/graphics.gd/classdb/Control#Interface
 */
 func (Instance) _can_drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY, data any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -969,7 +969,7 @@ Note: If the drag was initiated by a keyboard shortcut or [AccessibilityDrag], '
 [GetDragData]: https://pkg.go.dev/graphics.gd/classdb/Control#Interface
 */
 func (Instance) _drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY, data any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -1033,7 +1033,7 @@ Example: Use a scene instance as a tooltip:
 [TooltipText]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.TooltipText
 */
 func (Instance) _make_custom_tooltip(impl func(ptr gdclass.Receiver, for_text string) Object.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(for_text))
 		self := gdclass.ReceiverOf(class)
@@ -1056,7 +1056,7 @@ If not overridden, defaults to [MouseDefaultCursorShape].
 [MouseDefaultCursorShape]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.MouseDefaultCursorShape
 */
 func (Instance) _get_cursor_shape(impl func(ptr gdclass.Receiver, at_position Vector2.XY) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -1068,7 +1068,7 @@ func (Instance) _get_cursor_shape(impl func(ptr gdclass.Receiver, at_position Ve
 Return the description of the keyboard shortcuts and other contextual help for this control.
 */
 func (Instance) _accessibility_get_contextual_info(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -1086,7 +1086,7 @@ Override this method to return a human-readable description of the position of t
 [AccessibilityName]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.AccessibilityName
 */
 func (Instance) _get_accessibility_container_name(impl func(ptr gdclass.Receiver, node Node.Instance) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
@@ -1135,7 +1135,7 @@ Note: The 'event”s position is relative to this control's origin.
 [MouseFilter]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.MouseFilter
 */
 func (Instance) _gui_input(impl func(ptr gdclass.Receiver, event InputEvent.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
@@ -3501,7 +3501,7 @@ func (self Instance) SetThemeTypeVariation(value string) Instance { //gd:Control
 	return self
 }
 func (class) _has_point(impl func(ptr gdclass.Receiver, point Vector2.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var point = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, point)
@@ -3509,7 +3509,7 @@ func (class) _has_point(impl func(ptr gdclass.Receiver, point Vector2.XY) bool) 
 	}
 }
 func (class) _structured_text_parser(impl func(ptr gdclass.Receiver, args Array.Any, text String.Readable) Array.Contains[Vector3i.XYZ]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(args))
 		var text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -3525,21 +3525,21 @@ func (class) _structured_text_parser(impl func(ptr gdclass.Receiver, args Array.
 	}
 }
 func (class) _get_maximum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_minimum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_tooltip(impl func(ptr gdclass.Receiver, at_position Vector2.XY) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -3552,7 +3552,7 @@ func (class) _get_tooltip(impl func(ptr gdclass.Receiver, at_position Vector2.XY
 	}
 }
 func (class) _get_tooltip_auto_translate_mode_at(impl func(ptr gdclass.Receiver, at_position Vector2.XY) Node.AutoTranslateMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -3560,7 +3560,7 @@ func (class) _get_tooltip_auto_translate_mode_at(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _get_drag_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -3573,7 +3573,7 @@ func (class) _get_drag_data(impl func(ptr gdclass.Receiver, at_position Vector2.
 	}
 }
 func (class) _can_drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY, data variant.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -3583,7 +3583,7 @@ func (class) _can_drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.
 	}
 }
 func (class) _drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY, data variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -3592,7 +3592,7 @@ func (class) _drop_data(impl func(ptr gdclass.Receiver, at_position Vector2.XY, 
 	}
 }
 func (class) _make_custom_tooltip(impl func(ptr gdclass.Receiver, for_text String.Readable) [1]gdreference.Object) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var for_text = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(for_text))
 		self := gdclass.ReceiverOf(class)
@@ -3606,7 +3606,7 @@ func (class) _make_custom_tooltip(impl func(ptr gdclass.Receiver, for_text Strin
 	}
 }
 func (class) _get_cursor_shape(impl func(ptr gdclass.Receiver, at_position Vector2.XY) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
@@ -3614,7 +3614,7 @@ func (class) _get_cursor_shape(impl func(ptr gdclass.Receiver, at_position Vecto
 	}
 }
 func (class) _accessibility_get_contextual_info(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -3626,7 +3626,7 @@ func (class) _accessibility_get_contextual_info(impl func(ptr gdclass.Receiver) 
 	}
 }
 func (class) _get_accessibility_container_name(impl func(ptr gdclass.Receiver, node [1]gdclass.Node) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
@@ -3641,7 +3641,7 @@ func (class) _get_accessibility_container_name(impl func(ptr gdclass.Receiver, n
 	}
 }
 func (class) _gui_input(impl func(ptr gdclass.Receiver, event [1]gdclass.InputEvent)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])

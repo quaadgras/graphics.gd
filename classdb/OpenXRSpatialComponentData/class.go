@@ -156,7 +156,7 @@ func (self implementation) GetStructureData(next int) (_ int) {
 Sets the expected capacity as provided by the spatial entities query system. Buffers should be initialized with the correct storage.
 */
 func (Instance) _set_capacity(impl func(ptr gdclass.Receiver, capacity int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var capacity = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(capacity))
@@ -167,7 +167,7 @@ func (Instance) _set_capacity(impl func(ptr gdclass.Receiver, capacity int)) (cb
 Return the component type for the component we store data for.
 */
 func (Instance) _get_component_type(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -178,7 +178,7 @@ func (Instance) _get_component_type(impl func(ptr gdclass.Receiver) int) (cb gd.
 Return a pointer to the structure data that will be submitted along with the snapshot query. This pointer must remain valid as long as this object is instantiated.
 */
 func (Instance) _get_structure_data(impl func(ptr gdclass.Receiver, next int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var next = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(next))
@@ -247,21 +247,21 @@ func New() Instance {
 	return casted
 }
 func (class) _set_capacity(impl func(ptr gdclass.Receiver, capacity int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var capacity = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, capacity)
 	}
 }
 func (class) _get_component_type(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_structure_data(impl func(ptr gdclass.Receiver, next int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var next = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next)

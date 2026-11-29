@@ -75,7 +75,7 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 			methodByID(methods.New(&methodImplementation{
 				arg_count: method.Type.NumIn(),
 				dynamic:   call,
-				checked: func(instance *instanceImplementation, args, ret gdextension.Pointer) {
+				checked: func(instance *instanceImplementation, args, ret gdunsafe.Pointer) {
 					extensionInstance, ok := instance.Interface()
 					if !ok {
 						return
@@ -115,7 +115,7 @@ func registerStaticMethod(class gd.StringName, name string, fn reflect.Value) {
 		methodByID(methods.New(&methodImplementation{
 			arg_count: ftype.NumIn(),
 			dynamic:   call,
-			checked: func(instance *instanceImplementation, args, ret gdextension.Pointer) {
+			checked: func(instance *instanceImplementation, args, ret gdunsafe.Pointer) {
 				slowCall(false, fn, args, ret)
 			},
 			variant: func(instance any, v ...gd.Variant) gd.Variant {
@@ -134,7 +134,7 @@ type methodImplementation struct {
 	arg_count int
 
 	dynamic func(instance any, v ...gd.Variant) (gd.Variant, error)
-	checked func(instance *instanceImplementation, args, ret gdextension.Pointer)
+	checked func(instance *instanceImplementation, args, ret gdunsafe.Pointer)
 	variant func(instance any, v ...gd.Variant) gd.Variant
 }
 
@@ -178,7 +178,7 @@ func variantCall(method reflect.Method) func(instance any, v ...gd.Variant) (gd.
 	}
 }
 
-func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.Pointer) {
+func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdunsafe.Pointer) {
 	var (
 		args = make([]reflect.Value, method.Type().NumIn())
 	)

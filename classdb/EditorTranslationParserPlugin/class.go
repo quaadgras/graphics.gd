@@ -268,7 +268,7 @@ func (self implementation) CustomizeStrings(strings [][]string) (_ [][]string) {
 Override this method to define a custom parsing logic to extract the translatable strings.
 */
 func (Instance) _parse_file(impl func(ptr gdclass.Receiver, path string) [][]string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
@@ -286,7 +286,7 @@ func (Instance) _parse_file(impl func(ptr gdclass.Receiver, path string) [][]str
 Gets the list of file extensions to associate with this parser, e.g. ["csv"].
 */
 func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
@@ -330,7 +330,7 @@ Called after parsing all files. You can modify the 'strings' array to add or rem
 [EditorTranslationParserPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorTranslationParserPlugin
 */
 func (Instance) _customize_strings(impl func(ptr gdclass.Receiver, strings [][]string) [][]string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(strings))
 		self := gdclass.ReceiverOf(class)
@@ -386,7 +386,7 @@ func New() Instance {
 	return casted
 }
 func (class) _parse_file(impl func(ptr gdclass.Receiver, path String.Readable) Array.Contains[Packed.Strings]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
@@ -400,7 +400,7 @@ func (class) _parse_file(impl func(ptr gdclass.Receiver, path String.Readable) A
 	}
 }
 func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
@@ -412,7 +412,7 @@ func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.S
 	}
 }
 func (class) _customize_strings(impl func(ptr gdclass.Receiver, strings Array.Contains[Packed.Strings]) Array.Contains[Packed.Strings]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var strings = Array.Through(gd.WrapArray[Packed.Strings](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(strings))
 		self := gdclass.ReceiverOf(class)

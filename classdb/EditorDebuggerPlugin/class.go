@@ -281,7 +281,7 @@ Override this method to be notified whenever a new [EditorDebuggerSession] is cr
 [EditorDebuggerSession]: https://pkg.go.dev/graphics.gd/classdb/EditorDebuggerSession
 */
 func (Instance) _setup_session(impl func(ptr gdclass.Receiver, session_id int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var session_id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(session_id))
@@ -294,7 +294,7 @@ Override this method to enable receiving messages from the debugger. If 'capture
 [Capture]: https://pkg.go.dev/graphics.gd/classdb/EditorDebuggerPlugin#Interface
 */
 func (Instance) _has_capture(impl func(ptr gdclass.Receiver, capture string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var capture = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(capture))
 		self := gdclass.ReceiverOf(class)
@@ -310,7 +310,7 @@ Override this method to process incoming messages. The 'session_id' is the ID of
 [GetSession]: https://pkg.go.dev/graphics.gd/classdb/EditorDebuggerPlugin#Instance.GetSession
 */
 func (Instance) _capture(impl func(ptr gdclass.Receiver, message string, data []any, session_id int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var message = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(message))
 		var data = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
@@ -326,7 +326,7 @@ func (Instance) _capture(impl func(ptr gdclass.Receiver, message string, data []
 Override this method to be notified when a breakpoint line has been clicked in the debugger breakpoint panel.
 */
 func (Instance) _goto_script_line(impl func(ptr gdclass.Receiver, script Script.Instance, line int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])
@@ -340,7 +340,7 @@ func (Instance) _goto_script_line(impl func(ptr gdclass.Receiver, script Script.
 Override this method to be notified when all breakpoints are cleared in the editor.
 */
 func (Instance) _breakpoints_cleared_in_tree(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -350,7 +350,7 @@ func (Instance) _breakpoints_cleared_in_tree(impl func(ptr gdclass.Receiver)) (c
 Override this method to be notified when a breakpoint is set in the editor.
 */
 func (Instance) _breakpoint_set_in_tree(impl func(ptr gdclass.Receiver, script Script.Instance, line int, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])
@@ -424,14 +424,14 @@ func New() Instance {
 	return casted
 }
 func (class) _setup_session(impl func(ptr gdclass.Receiver, session_id int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var session_id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, session_id)
 	}
 }
 func (class) _has_capture(impl func(ptr gdclass.Receiver, capture String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var capture = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(capture))
 		self := gdclass.ReceiverOf(class)
@@ -440,7 +440,7 @@ func (class) _has_capture(impl func(ptr gdclass.Receiver, capture String.Readabl
 	}
 }
 func (class) _capture(impl func(ptr gdclass.Receiver, message String.Readable, data Array.Any, session_id int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var message = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(message))
 		var data = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
@@ -452,7 +452,7 @@ func (class) _capture(impl func(ptr gdclass.Receiver, message String.Readable, d
 	}
 }
 func (class) _goto_script_line(impl func(ptr gdclass.Receiver, script [1]gdclass.Script, line int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])
@@ -462,13 +462,13 @@ func (class) _goto_script_line(impl func(ptr gdclass.Receiver, script [1]gdclass
 	}
 }
 func (class) _breakpoints_cleared_in_tree(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _breakpoint_set_in_tree(impl func(ptr gdclass.Receiver, script [1]gdclass.Script, line int64, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var script = [1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetScript(script[0])[0])

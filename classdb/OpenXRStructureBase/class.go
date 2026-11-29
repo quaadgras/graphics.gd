@@ -145,7 +145,7 @@ func (self implementation) GetHeader(next int) (_ int) {
 	return
 }
 func (Instance) _get_header(impl func(ptr gdclass.Receiver, next int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var next = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(next))
@@ -215,7 +215,7 @@ func (self Instance) SetNext(value Instance) Instance { //gd:OpenXRStructureBase
 	return self
 }
 func (class) _get_header(impl func(ptr gdclass.Receiver, next int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var next = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, next)

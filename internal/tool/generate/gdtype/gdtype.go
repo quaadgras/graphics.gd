@@ -379,7 +379,7 @@ func (name Name) LoadOntoCallFrame(val string) string {
 		return fmt.Sprintf("\tcallframe.Arg(frame, gdmemory.UnwrapPointer[%s](%s))\n", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("\tcallframe.Arg(frame, gdextension.Pointer(%s))\n", val)
+		return fmt.Sprintf("\tcallframe.Arg(frame, gdunsafe.Pointer(%s))\n", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("\tcallframe.Arg(frame, pointers.Get(gd.InternalArray(%v)))\n", val)
@@ -431,10 +431,10 @@ func (name Name) IsPointer() (string, bool) {
 	t = strings.TrimPrefix(t, "gdclass.")
 	t = strings.TrimPrefix(t, "[1]gdclass.")
 	if strings.HasPrefix(t, "Engine.Pointer[") {
-		return "gdextension.Pointer", true
+		return "gdunsafe.Pointer", true
 	}
 	if t == "uintptr" {
-		return "gdextension.Pointer", true
+		return "gdunsafe.Pointer", true
 	}
 	if strings.HasPrefix(t, "Array.Contains[") {
 		return "gdunsafe.Array", true
@@ -486,10 +486,10 @@ func (name Name) IsPointer() (string, bool) {
 
 func (name Name) CallframeType() string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") {
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	}
 	if name == "uintptr" {
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return "gdunsafe.Array"
@@ -555,7 +555,7 @@ func (name Name) CallframeValue(val string) string {
 		return fmt.Sprintf("gdmemory.UnwrapPointer[%s](%s)", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("gdextension.Pointer(%s)", val)
+		return fmt.Sprintf("gdunsafe.Pointer(%s)", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.Get(gd.InternalArray(%v))", val)

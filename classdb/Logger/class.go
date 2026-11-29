@@ -192,7 +192,7 @@ Note: Logging errors from this method using functions like [@GlobalScope.PushErr
 [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 */
 func (Instance) _log_error(impl func(ptr gdclass.Receiver, function string, file string, line int, code string, rationale string, editor_notify bool, error_type int, script_backtraces []ScriptBacktrace.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var function = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(function))
 		var file = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -222,7 +222,7 @@ Note: Logging another message from this method using functions like [@GlobalScop
 [Mutex]: https://pkg.go.dev/graphics.gd/classdb/Mutex
 */
 func (Instance) _log_message(impl func(ptr gdclass.Receiver, message string, error bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var message = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(message))
 		var error = gd.UnsafeGet[bool](p_args, 1)
@@ -273,7 +273,7 @@ func New() Instance {
 	return casted
 }
 func (class) _log_error(impl func(ptr gdclass.Receiver, function String.Readable, file String.Readable, line int64, code String.Readable, rationale String.Readable, editor_notify bool, error_type int64, script_backtraces Array.Contains[[1]gdclass.ScriptBacktrace])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var function = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(function))
 		var file = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
@@ -292,7 +292,7 @@ func (class) _log_error(impl func(ptr gdclass.Receiver, function String.Readable
 	}
 }
 func (class) _log_message(impl func(ptr gdclass.Receiver, message String.Readable, error bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var message = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(message))
 		var error = gd.UnsafeGet[bool](p_args, 1)

@@ -259,7 +259,7 @@ Implement this method to handle the layout switching for this dock. 'layout' is 
 	}
 */
 func (Instance) _update_layout(impl func(ptr gdclass.Receiver, layout int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(layout))
@@ -273,7 +273,7 @@ Implement this method to handle saving this dock's layout. It's equivalent to [E
 [LayoutKey]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.LayoutKey
 */
 func (Instance) _save_layout_to_config(impl func(ptr gdclass.Receiver, config ConfigFile.Instance, section string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
@@ -291,7 +291,7 @@ Implement this method to handle loading this dock's layout. It's equivalent to [
 [LayoutKey]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.LayoutKey
 */
 func (Instance) _load_layout_from_config(impl func(ptr gdclass.Receiver, config ConfigFile.Instance, section string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
@@ -545,14 +545,14 @@ func (self Instance) SetAvailableLayouts(value DockLayout) Instance { //gd:Edito
 	return self
 }
 func (class) _update_layout(impl func(ptr gdclass.Receiver, layout int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, layout)
 	}
 }
 func (class) _save_layout_to_config(impl func(ptr gdclass.Receiver, config [1]gdclass.ConfigFile, section String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
@@ -563,7 +563,7 @@ func (class) _save_layout_to_config(impl func(ptr gdclass.Receiver, config [1]gd
 	}
 }
 func (class) _load_layout_from_config(impl func(ptr gdclass.Receiver, config [1]gdclass.ConfigFile, section String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])

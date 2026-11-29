@@ -456,7 +456,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.TotalGravity] an
 [PhysicsDirectBodyState2D.TotalGravity]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.TotalGravity
 */
 func (Instance) _get_total_gravity(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -469,7 +469,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.TotalLinearDamp]
 [PhysicsDirectBodyState2D.TotalLinearDamp]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.TotalLinearDamp
 */
 func (Instance) _get_total_linear_damp(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -482,7 +482,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.TotalAngularDamp
 [PhysicsDirectBodyState2D.TotalAngularDamp]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.TotalAngularDamp
 */
 func (Instance) _get_total_angular_damp(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -495,7 +495,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.CenterOfMass] an
 [PhysicsDirectBodyState2D.CenterOfMass]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.CenterOfMass
 */
 func (Instance) _get_center_of_mass(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -508,7 +508,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.CenterOfMassLoca
 [PhysicsDirectBodyState2D.CenterOfMassLocal]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.CenterOfMassLocal
 */
 func (Instance) _get_center_of_mass_local(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -521,7 +521,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.InverseMass] and
 [PhysicsDirectBodyState2D.InverseMass]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.InverseMass
 */
 func (Instance) _get_inverse_mass(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -534,7 +534,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.InverseInertia] 
 [PhysicsDirectBodyState2D.InverseInertia]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.InverseInertia
 */
 func (Instance) _get_inverse_inertia(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -547,7 +547,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.LinearVelocity] 
 [PhysicsDirectBodyState2D.LinearVelocity]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.LinearVelocity
 */
 func (Instance) _set_linear_velocity(impl func(ptr gdclass.Receiver, velocity Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var velocity = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, velocity)
@@ -560,7 +560,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.LinearVelocity] 
 [PhysicsDirectBodyState2D.LinearVelocity]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.LinearVelocity
 */
 func (Instance) _get_linear_velocity(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -573,7 +573,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.AngularVelocity]
 [PhysicsDirectBodyState2D.AngularVelocity]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.AngularVelocity
 */
 func (Instance) _set_angular_velocity(impl func(ptr gdclass.Receiver, velocity Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var velocity = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(velocity))
@@ -586,7 +586,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.AngularVelocity]
 [PhysicsDirectBodyState2D.AngularVelocity]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.AngularVelocity
 */
 func (Instance) _get_angular_velocity(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -599,7 +599,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.Transform] and i
 [PhysicsDirectBodyState2D.Transform]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.Transform
 */
 func (Instance) _set_transform(impl func(ptr gdclass.Receiver, transform Transform2D.OriginXY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var transform = gd.UnsafeGet[Transform2D.OriginXY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, transform)
@@ -612,7 +612,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.Transform] and i
 [PhysicsDirectBodyState2D.Transform]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.Transform
 */
 func (Instance) _get_transform(impl func(ptr gdclass.Receiver) Transform2D.OriginXY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Transform2D.OriginXY(ret))
@@ -625,7 +625,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetVelocityAtLocalPosition].
 [PhysicsDirectBodyState2D.GetVelocityAtLocalPosition]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetVelocityAtLocalPosition
 */
 func (Instance) _get_velocity_at_local_position(impl func(ptr gdclass.Receiver, local_position Vector2.XY) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var local_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, local_position)
@@ -639,7 +639,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyCentralImpulse].
 [PhysicsDirectBodyState2D.ApplyCentralImpulse]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyCentralImpulse
 */
 func (Instance) _apply_central_impulse(impl func(ptr gdclass.Receiver, impulse Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, impulse)
@@ -652,7 +652,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyImpulse].
 [PhysicsDirectBodyState2D.ApplyImpulse]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyImpulse
 */
 func (Instance) _apply_impulse(impl func(ptr gdclass.Receiver, impulse Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -666,7 +666,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyTorqueImpulse].
 [PhysicsDirectBodyState2D.ApplyTorqueImpulse]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyTorqueImpulse
 */
 func (Instance) _apply_torque_impulse(impl func(ptr gdclass.Receiver, impulse Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(impulse))
@@ -679,7 +679,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyCentralForce].
 [PhysicsDirectBodyState2D.ApplyCentralForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyCentralForce
 */
 func (Instance) _apply_central_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
@@ -692,7 +692,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyForce].
 [PhysicsDirectBodyState2D.ApplyForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyForce
 */
 func (Instance) _apply_force(impl func(ptr gdclass.Receiver, force Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -706,7 +706,7 @@ Overridable version of [PhysicsDirectBodyState2D.ApplyTorque].
 [PhysicsDirectBodyState2D.ApplyTorque]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.ApplyTorque
 */
 func (Instance) _apply_torque(impl func(ptr gdclass.Receiver, torque Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(torque))
@@ -719,7 +719,7 @@ Overridable version of [PhysicsDirectBodyState2D.AddConstantCentralForce].
 [PhysicsDirectBodyState2D.AddConstantCentralForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.AddConstantCentralForce
 */
 func (Instance) _add_constant_central_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
@@ -732,7 +732,7 @@ Overridable version of [PhysicsDirectBodyState2D.AddConstantForce].
 [PhysicsDirectBodyState2D.AddConstantForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.AddConstantForce
 */
 func (Instance) _add_constant_force(impl func(ptr gdclass.Receiver, force Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -746,7 +746,7 @@ Overridable version of [PhysicsDirectBodyState2D.AddConstantTorque].
 [PhysicsDirectBodyState2D.AddConstantTorque]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.AddConstantTorque
 */
 func (Instance) _add_constant_torque(impl func(ptr gdclass.Receiver, torque Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(torque))
@@ -759,7 +759,7 @@ Overridable version of [PhysicsDirectBodyState2D.SetConstantForce].
 [PhysicsDirectBodyState2D.SetConstantForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.SetConstantForce
 */
 func (Instance) _set_constant_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
@@ -772,7 +772,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetConstantForce].
 [PhysicsDirectBodyState2D.GetConstantForce]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetConstantForce
 */
 func (Instance) _get_constant_force(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
@@ -785,7 +785,7 @@ Overridable version of [PhysicsDirectBodyState2D.SetConstantTorque].
 [PhysicsDirectBodyState2D.SetConstantTorque]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.SetConstantTorque
 */
 func (Instance) _set_constant_torque(impl func(ptr gdclass.Receiver, torque Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(torque))
@@ -798,7 +798,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetConstantTorque].
 [PhysicsDirectBodyState2D.GetConstantTorque]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetConstantTorque
 */
 func (Instance) _get_constant_torque(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -811,7 +811,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.Sleeping] and it
 [PhysicsDirectBodyState2D.Sleeping]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.Sleeping
 */
 func (Instance) _set_sleep_state(impl func(ptr gdclass.Receiver, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var enabled = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, enabled)
@@ -824,35 +824,35 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.Sleeping] and it
 [PhysicsDirectBodyState2D.Sleeping]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.Sleeping
 */
 func (Instance) _is_sleeping(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _set_collision_layer(impl func(ptr gdclass.Receiver, layer int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(layer))
 	}
 }
 func (Instance) _get_collision_layer(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
 	}
 }
 func (Instance) _set_collision_mask(impl func(ptr gdclass.Receiver, mask int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mask = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(mask))
 	}
 }
 func (Instance) _get_collision_mask(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -865,7 +865,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactCount].
 [PhysicsDirectBodyState2D.GetContactCount]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactCount
 */
 func (Instance) _get_contact_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -878,7 +878,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactLocalPosition].
 [PhysicsDirectBodyState2D.GetContactLocalPosition]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactLocalPosition
 */
 func (Instance) _get_contact_local_position(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -892,7 +892,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactLocalNormal].
 [PhysicsDirectBodyState2D.GetContactLocalNormal]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactLocalNormal
 */
 func (Instance) _get_contact_local_normal(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -906,7 +906,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactLocalShape].
 [PhysicsDirectBodyState2D.GetContactLocalShape]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactLocalShape
 */
 func (Instance) _get_contact_local_shape(impl func(ptr gdclass.Receiver, contact_idx int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -920,7 +920,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactLocalVelocityAtPositi
 [PhysicsDirectBodyState2D.GetContactLocalVelocityAtPosition]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactLocalVelocityAtPosition
 */
 func (Instance) _get_contact_local_velocity_at_position(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -934,7 +934,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactCollider].
 [PhysicsDirectBodyState2D.GetContactCollider]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactCollider
 */
 func (Instance) _get_contact_collider(impl func(ptr gdclass.Receiver, contact_idx int) RID.Body2D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -948,7 +948,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactColliderPosition].
 [PhysicsDirectBodyState2D.GetContactColliderPosition]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactColliderPosition
 */
 func (Instance) _get_contact_collider_position(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -962,7 +962,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactColliderId].
 [PhysicsDirectBodyState2D.GetContactColliderId]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactColliderId
 */
 func (Instance) _get_contact_collider_id(impl func(ptr gdclass.Receiver, contact_idx int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -976,7 +976,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactColliderObject].
 [PhysicsDirectBodyState2D.GetContactColliderObject]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactColliderObject
 */
 func (Instance) _get_contact_collider_object(impl func(ptr gdclass.Receiver, contact_idx int) Object.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -995,7 +995,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactColliderShape].
 [PhysicsDirectBodyState2D.GetContactColliderShape]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactColliderShape
 */
 func (Instance) _get_contact_collider_shape(impl func(ptr gdclass.Receiver, contact_idx int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -1009,7 +1009,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactColliderVelocityAtPos
 [PhysicsDirectBodyState2D.GetContactColliderVelocityAtPosition]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactColliderVelocityAtPosition
 */
 func (Instance) _get_contact_collider_velocity_at_position(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -1023,7 +1023,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetContactImpulse].
 [PhysicsDirectBodyState2D.GetContactImpulse]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetContactImpulse
 */
 func (Instance) _get_contact_impulse(impl func(ptr gdclass.Receiver, contact_idx int) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
@@ -1037,7 +1037,7 @@ Implement to override the behavior of [PhysicsDirectBodyState2D.Step] and its re
 [PhysicsDirectBodyState2D.Step]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.Step
 */
 func (Instance) _get_step(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -1050,7 +1050,7 @@ Overridable version of [PhysicsDirectBodyState2D.IntegrateForces].
 [PhysicsDirectBodyState2D.IntegrateForces]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.IntegrateForces
 */
 func (Instance) _integrate_forces(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -1062,7 +1062,7 @@ Overridable version of [PhysicsDirectBodyState2D.GetSpaceState].
 [PhysicsDirectBodyState2D.GetSpaceState]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D#Instance.GetSpaceState
 */
 func (Instance) _get_space_state(impl func(ptr gdclass.Receiver) PhysicsDirectSpaceState2D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])
@@ -1116,98 +1116,98 @@ func New() Instance {
 	return casted
 }
 func (class) _get_total_gravity(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_total_linear_damp(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_total_angular_damp(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_center_of_mass(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_center_of_mass_local(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_inverse_mass(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_inverse_inertia(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_linear_velocity(impl func(ptr gdclass.Receiver, velocity Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var velocity = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, velocity)
 	}
 }
 func (class) _get_linear_velocity(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_angular_velocity(impl func(ptr gdclass.Receiver, velocity float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var velocity = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, velocity)
 	}
 }
 func (class) _get_angular_velocity(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_transform(impl func(ptr gdclass.Receiver, transform Transform2D.OriginXY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var transform = gd.UnsafeGet[Transform2D.OriginXY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, transform)
 	}
 }
 func (class) _get_transform(impl func(ptr gdclass.Receiver) Transform2D.OriginXY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_velocity_at_local_position(impl func(ptr gdclass.Receiver, local_position Vector2.XY) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var local_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, local_position)
@@ -1215,14 +1215,14 @@ func (class) _get_velocity_at_local_position(impl func(ptr gdclass.Receiver, loc
 	}
 }
 func (class) _apply_central_impulse(impl func(ptr gdclass.Receiver, impulse Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, impulse)
 	}
 }
 func (class) _apply_impulse(impl func(ptr gdclass.Receiver, impulse Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1230,21 +1230,21 @@ func (class) _apply_impulse(impl func(ptr gdclass.Receiver, impulse Vector2.XY, 
 	}
 }
 func (class) _apply_torque_impulse(impl func(ptr gdclass.Receiver, impulse float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var impulse = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, impulse)
 	}
 }
 func (class) _apply_central_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
 	}
 }
 func (class) _apply_force(impl func(ptr gdclass.Receiver, force Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1252,21 +1252,21 @@ func (class) _apply_force(impl func(ptr gdclass.Receiver, force Vector2.XY, posi
 	}
 }
 func (class) _apply_torque(impl func(ptr gdclass.Receiver, torque float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, torque)
 	}
 }
 func (class) _add_constant_central_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
 	}
 }
 func (class) _add_constant_force(impl func(ptr gdclass.Receiver, force Vector2.XY, position Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var position = gd.UnsafeGet[Vector2.XY](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1274,91 +1274,91 @@ func (class) _add_constant_force(impl func(ptr gdclass.Receiver, force Vector2.X
 	}
 }
 func (class) _add_constant_torque(impl func(ptr gdclass.Receiver, torque float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, torque)
 	}
 }
 func (class) _set_constant_force(impl func(ptr gdclass.Receiver, force Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
 	}
 }
 func (class) _get_constant_force(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_constant_torque(impl func(ptr gdclass.Receiver, torque float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var torque = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, torque)
 	}
 }
 func (class) _get_constant_torque(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_sleep_state(impl func(ptr gdclass.Receiver, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var enabled = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, enabled)
 	}
 }
 func (class) _is_sleeping(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_collision_layer(impl func(ptr gdclass.Receiver, layer int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layer = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, layer)
 	}
 }
 func (class) _get_collision_layer(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_collision_mask(impl func(ptr gdclass.Receiver, mask int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mask = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, mask)
 	}
 }
 func (class) _get_collision_mask(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_contact_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_contact_local_position(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1366,7 +1366,7 @@ func (class) _get_contact_local_position(impl func(ptr gdclass.Receiver, contact
 	}
 }
 func (class) _get_contact_local_normal(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1374,7 +1374,7 @@ func (class) _get_contact_local_normal(impl func(ptr gdclass.Receiver, contact_i
 	}
 }
 func (class) _get_contact_local_shape(impl func(ptr gdclass.Receiver, contact_idx int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1382,7 +1382,7 @@ func (class) _get_contact_local_shape(impl func(ptr gdclass.Receiver, contact_id
 	}
 }
 func (class) _get_contact_local_velocity_at_position(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1390,7 +1390,7 @@ func (class) _get_contact_local_velocity_at_position(impl func(ptr gdclass.Recei
 	}
 }
 func (class) _get_contact_collider(impl func(ptr gdclass.Receiver, contact_idx int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1398,7 +1398,7 @@ func (class) _get_contact_collider(impl func(ptr gdclass.Receiver, contact_idx i
 	}
 }
 func (class) _get_contact_collider_position(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1406,7 +1406,7 @@ func (class) _get_contact_collider_position(impl func(ptr gdclass.Receiver, cont
 	}
 }
 func (class) _get_contact_collider_id(impl func(ptr gdclass.Receiver, contact_idx int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1414,7 +1414,7 @@ func (class) _get_contact_collider_id(impl func(ptr gdclass.Receiver, contact_id
 	}
 }
 func (class) _get_contact_collider_object(impl func(ptr gdclass.Receiver, contact_idx int64) [1]gdreference.Object) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1427,7 +1427,7 @@ func (class) _get_contact_collider_object(impl func(ptr gdclass.Receiver, contac
 	}
 }
 func (class) _get_contact_collider_shape(impl func(ptr gdclass.Receiver, contact_idx int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1435,7 +1435,7 @@ func (class) _get_contact_collider_shape(impl func(ptr gdclass.Receiver, contact
 	}
 }
 func (class) _get_contact_collider_velocity_at_position(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1443,7 +1443,7 @@ func (class) _get_contact_collider_velocity_at_position(impl func(ptr gdclass.Re
 	}
 }
 func (class) _get_contact_impulse(impl func(ptr gdclass.Receiver, contact_idx int64) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
@@ -1451,20 +1451,20 @@ func (class) _get_contact_impulse(impl func(ptr gdclass.Receiver, contact_idx in
 	}
 }
 func (class) _get_step(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _integrate_forces(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _get_space_state(impl func(ptr gdclass.Receiver) [1]gdclass.PhysicsDirectSpaceState2D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])

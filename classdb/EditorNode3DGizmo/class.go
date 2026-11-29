@@ -278,7 +278,7 @@ Override this method to add all the gizmo elements whenever a gizmo update is re
 [Clear]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Instance.Clear
 */
 func (Instance) _redraw(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -292,7 +292,7 @@ The 'secondary' argument is true when the requested handle is secondary (see [Ad
 [AddHandles]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Instance.AddHandles
 */
 func (Instance) _get_handle_name(impl func(ptr gdclass.Receiver, id int, secondary bool) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -314,7 +314,7 @@ The 'secondary' argument is true when the requested handle is secondary (see [Ad
 [AddHandles]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Instance.AddHandles
 */
 func (Instance) _is_handle_highlighted(impl func(ptr gdclass.Receiver, id int, secondary bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -332,7 +332,7 @@ The 'secondary' argument is true when the requested handle is secondary (see [Ad
 [CommitHandle]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Interface
 */
 func (Instance) _get_handle_value(impl func(ptr gdclass.Receiver, id int, secondary bool) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -346,7 +346,7 @@ func (Instance) _get_handle_value(impl func(ptr gdclass.Receiver, id int, second
 	}
 }
 func (Instance) _begin_handle_action(impl func(ptr gdclass.Receiver, id int, secondary bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -362,7 +362,7 @@ The 'secondary' argument is true when the edited handle is secondary (see [AddHa
 [AddHandles]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Instance.AddHandles
 */
 func (Instance) _set_handle(impl func(ptr gdclass.Receiver, id int, secondary bool, camera Camera3D.Instance, point Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
@@ -385,7 +385,7 @@ The 'secondary' argument is true when the committed handle is secondary (see [Ad
 [UndoRedo]: https://pkg.go.dev/graphics.gd/classdb/UndoRedo
 */
 func (Instance) _commit_handle(impl func(ptr gdclass.Receiver, id int, secondary bool, restore any, cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		var restore = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -403,7 +403,7 @@ Override this method to allow selecting subgizmos using mouse clicks. Given a 'c
 [GetSubgizmoTransform]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Interface
 */
 func (Instance) _subgizmos_intersect_ray(impl func(ptr gdclass.Receiver, camera Camera3D.Instance, point Vector2.XY) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
@@ -422,7 +422,7 @@ Override this method to allow selecting subgizmos using mouse drag box selection
 [Plane.NormalD]: https://pkg.go.dev/graphics.gd/variant/Plane#NormalD
 */
 func (Instance) _subgizmos_intersect_frustum(impl func(ptr gdclass.Receiver, camera Camera3D.Instance, frustum []Plane.NormalD) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
@@ -447,7 +447,7 @@ Override this method to update the node properties during subgizmo editing (see 
 [SubgizmosIntersectRay]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Interface
 */
 func (Instance) _set_subgizmo_transform(impl func(ptr gdclass.Receiver, id int, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -461,7 +461,7 @@ Override this method to return the current transform of a subgizmo. This transfo
 [CommitSubgizmos]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Interface
 */
 func (Instance) _get_subgizmo_transform(impl func(ptr gdclass.Receiver, id int) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(id))
@@ -479,7 +479,7 @@ If the 'cancel' argument is true, the 'restores' transforms should be directly s
 [UndoRedo]: https://pkg.go.dev/graphics.gd/classdb/UndoRedo
 */
 func (Instance) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids []int32, restores []Transform3D.BasisOrigin, cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
 		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
@@ -690,13 +690,13 @@ func New() Instance {
 	return casted
 }
 func (class) _redraw(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _get_handle_name(impl func(ptr gdclass.Receiver, id int64, secondary bool) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -710,7 +710,7 @@ func (class) _get_handle_name(impl func(ptr gdclass.Receiver, id int64, secondar
 	}
 }
 func (class) _is_handle_highlighted(impl func(ptr gdclass.Receiver, id int64, secondary bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -719,7 +719,7 @@ func (class) _is_handle_highlighted(impl func(ptr gdclass.Receiver, id int64, se
 	}
 }
 func (class) _get_handle_value(impl func(ptr gdclass.Receiver, id int64, secondary bool) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -733,7 +733,7 @@ func (class) _get_handle_value(impl func(ptr gdclass.Receiver, id int64, seconda
 	}
 }
 func (class) _begin_handle_action(impl func(ptr gdclass.Receiver, id int64, secondary bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -741,7 +741,7 @@ func (class) _begin_handle_action(impl func(ptr gdclass.Receiver, id int64, seco
 	}
 }
 func (class) _set_handle(impl func(ptr gdclass.Receiver, id int64, secondary bool, camera [1]gdclass.Camera3D, point Vector2.XY)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 2), gd.Free))}
@@ -753,7 +753,7 @@ func (class) _set_handle(impl func(ptr gdclass.Receiver, id int64, secondary boo
 	}
 }
 func (class) _commit_handle(impl func(ptr gdclass.Receiver, id int64, secondary bool, restore variant.Any, cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		var restore = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -764,7 +764,7 @@ func (class) _commit_handle(impl func(ptr gdclass.Receiver, id int64, secondary 
 	}
 }
 func (class) _subgizmos_intersect_ray(impl func(ptr gdclass.Receiver, camera [1]gdclass.Camera3D, point Vector2.XY) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
@@ -775,7 +775,7 @@ func (class) _subgizmos_intersect_ray(impl func(ptr gdclass.Receiver, camera [1]
 	}
 }
 func (class) _subgizmos_intersect_frustum(impl func(ptr gdclass.Receiver, camera [1]gdclass.Camera3D, frustum Array.Contains[Plane.NormalD]) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var camera = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCamera3D(camera[0])[0])
@@ -792,7 +792,7 @@ func (class) _subgizmos_intersect_frustum(impl func(ptr gdclass.Receiver, camera
 	}
 }
 func (class) _set_subgizmo_transform(impl func(ptr gdclass.Receiver, id int64, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -800,7 +800,7 @@ func (class) _set_subgizmo_transform(impl func(ptr gdclass.Receiver, id int64, t
 	}
 }
 func (class) _get_subgizmo_transform(impl func(ptr gdclass.Receiver, id int64) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, id)
@@ -808,7 +808,7 @@ func (class) _get_subgizmo_transform(impl func(ptr gdclass.Receiver, id int64) T
 	}
 }
 func (class) _commit_subgizmos(impl func(ptr gdclass.Receiver, ids Packed.Array[int32], restores Array.Contains[Transform3D.BasisOrigin], cancel bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var ids = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, 0)))))
 		defer pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ids))
 		var restores = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))

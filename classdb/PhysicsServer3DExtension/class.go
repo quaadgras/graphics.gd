@@ -817,77 +817,77 @@ func (self implementation) GetProcessInfo(process_info PhysicsServer3D.ProcessIn
 	return
 }
 func (Instance) _world_boundary_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _separation_ray_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _sphere_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _box_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _capsule_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _cylinder_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _convex_polygon_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _concave_polygon_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _heightmap_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _custom_shape_create(impl func(ptr gdclass.Receiver) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Shape3D, data any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -896,7 +896,7 @@ func (Instance) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Shape3
 	}
 }
 func (Instance) _shape_set_custom_solver_bias(impl func(ptr gdclass.Receiver, shape RID.Shape3D, bias Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var bias = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -904,7 +904,7 @@ func (Instance) _shape_set_custom_solver_bias(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (Instance) _shape_set_margin(impl func(ptr gdclass.Receiver, shape RID.Shape3D, margin Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var margin = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -912,7 +912,7 @@ func (Instance) _shape_set_margin(impl func(ptr gdclass.Receiver, shape RID.Shap
 	}
 }
 func (Instance) _shape_get_margin(impl func(ptr gdclass.Receiver, shape RID.Shape3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape))
@@ -920,7 +920,7 @@ func (Instance) _shape_get_margin(impl func(ptr gdclass.Receiver, shape RID.Shap
 	}
 }
 func (Instance) _shape_get_type(impl func(ptr gdclass.Receiver, shape RID.Shape3D) PhysicsServer3D.ShapeType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape))
@@ -928,7 +928,7 @@ func (Instance) _shape_get_type(impl func(ptr gdclass.Receiver, shape RID.Shape3
 	}
 }
 func (Instance) _shape_get_data(impl func(ptr gdclass.Receiver, shape RID.Shape3D) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape))
@@ -941,7 +941,7 @@ func (Instance) _shape_get_data(impl func(ptr gdclass.Receiver, shape RID.Shape3
 	}
 }
 func (Instance) _shape_get_custom_solver_bias(impl func(ptr gdclass.Receiver, shape RID.Shape3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape))
@@ -949,14 +949,14 @@ func (Instance) _shape_get_custom_solver_bias(impl func(ptr gdclass.Receiver, sh
 	}
 }
 func (Instance) _space_create(impl func(ptr gdclass.Receiver) RID.Space3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _space_set_active(impl func(ptr gdclass.Receiver, space RID.Space3D, active bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var active = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -964,7 +964,7 @@ func (Instance) _space_set_active(impl func(ptr gdclass.Receiver, space RID.Spac
 	}
 }
 func (Instance) _space_is_active(impl func(ptr gdclass.Receiver, space RID.Space3D) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Space3D(space))
@@ -972,7 +972,7 @@ func (Instance) _space_is_active(impl func(ptr gdclass.Receiver, space RID.Space
 	}
 }
 func (Instance) _space_set_param(impl func(ptr gdclass.Receiver, space RID.Space3D, param PhysicsServer3D.SpaceParameter, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SpaceParameter](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -981,7 +981,7 @@ func (Instance) _space_set_param(impl func(ptr gdclass.Receiver, space RID.Space
 	}
 }
 func (Instance) _space_get_param(impl func(ptr gdclass.Receiver, space RID.Space3D, param PhysicsServer3D.SpaceParameter) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SpaceParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -990,7 +990,7 @@ func (Instance) _space_get_param(impl func(ptr gdclass.Receiver, space RID.Space
 	}
 }
 func (Instance) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RID.Space3D) PhysicsDirectSpaceState3D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Space3D(space))
@@ -1003,7 +1003,7 @@ func (Instance) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RI
 	}
 }
 func (Instance) _space_set_debug_contacts(impl func(ptr gdclass.Receiver, space RID.Space3D, max_contacts int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var max_contacts = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1011,7 +1011,7 @@ func (Instance) _space_set_debug_contacts(impl func(ptr gdclass.Receiver, space 
 	}
 }
 func (Instance) _space_get_contacts(impl func(ptr gdclass.Receiver, space RID.Space3D) []Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Space3D(space))
@@ -1024,7 +1024,7 @@ func (Instance) _space_get_contacts(impl func(ptr gdclass.Receiver, space RID.Sp
 	}
 }
 func (Instance) _space_get_contact_count(impl func(ptr gdclass.Receiver, space RID.Space3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Space3D(space))
@@ -1032,14 +1032,14 @@ func (Instance) _space_get_contact_count(impl func(ptr gdclass.Receiver, space R
 	}
 }
 func (Instance) _area_create(impl func(ptr gdclass.Receiver) RID.Area3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _area_set_space(impl func(ptr gdclass.Receiver, area RID.Area3D, space RID.Space3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1047,7 +1047,7 @@ func (Instance) _area_set_space(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_get_space(impl func(ptr gdclass.Receiver, area RID.Area3D) RID.Space3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1055,7 +1055,7 @@ func (Instance) _area_get_space(impl func(ptr gdclass.Receiver, area RID.Area3D)
 	}
 }
 func (Instance) _area_add_shape(impl func(ptr gdclass.Receiver, area RID.Area3D, shape RID.Shape3D, transform Transform3D.BasisOrigin, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -1065,7 +1065,7 @@ func (Instance) _area_add_shape(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_set_shape(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int, shape RID.Shape3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 2)
@@ -1074,7 +1074,7 @@ func (Instance) _area_set_shape(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_set_shape_transform(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -1083,7 +1083,7 @@ func (Instance) _area_set_shape_transform(impl func(ptr gdclass.Receiver, area R
 	}
 }
 func (Instance) _area_set_shape_disabled(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var disabled = gd.UnsafeGet[bool](p_args, 2)
@@ -1092,7 +1092,7 @@ func (Instance) _area_set_shape_disabled(impl func(ptr gdclass.Receiver, area RI
 	}
 }
 func (Instance) _area_get_shape_count(impl func(ptr gdclass.Receiver, area RID.Area3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1100,7 +1100,7 @@ func (Instance) _area_get_shape_count(impl func(ptr gdclass.Receiver, area RID.A
 	}
 }
 func (Instance) _area_get_shape(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1109,7 +1109,7 @@ func (Instance) _area_get_shape(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_get_shape_transform(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1118,7 +1118,7 @@ func (Instance) _area_get_shape_transform(impl func(ptr gdclass.Receiver, area R
 	}
 }
 func (Instance) _area_remove_shape(impl func(ptr gdclass.Receiver, area RID.Area3D, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1126,14 +1126,14 @@ func (Instance) _area_remove_shape(impl func(ptr gdclass.Receiver, area RID.Area
 	}
 }
 func (Instance) _area_clear_shapes(impl func(ptr gdclass.Receiver, area RID.Area3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Area3D(area))
 	}
 }
 func (Instance) _area_attach_object_instance_id(impl func(ptr gdclass.Receiver, area RID.Area3D, id int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1141,7 +1141,7 @@ func (Instance) _area_attach_object_instance_id(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _area_get_object_instance_id(impl func(ptr gdclass.Receiver, area RID.Area3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1149,7 +1149,7 @@ func (Instance) _area_get_object_instance_id(impl func(ptr gdclass.Receiver, are
 	}
 }
 func (Instance) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Area3D, param PhysicsServer3D.AreaParameter, value any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -1159,7 +1159,7 @@ func (Instance) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_set_transform(impl func(ptr gdclass.Receiver, area RID.Area3D, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -1167,7 +1167,7 @@ func (Instance) _area_set_transform(impl func(ptr gdclass.Receiver, area RID.Are
 	}
 }
 func (Instance) _area_get_param(impl func(ptr gdclass.Receiver, area RID.Area3D, param PhysicsServer3D.AreaParameter) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1181,7 +1181,7 @@ func (Instance) _area_get_param(impl func(ptr gdclass.Receiver, area RID.Area3D,
 	}
 }
 func (Instance) _area_get_transform(impl func(ptr gdclass.Receiver, area RID.Area3D) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1189,7 +1189,7 @@ func (Instance) _area_get_transform(impl func(ptr gdclass.Receiver, area RID.Are
 	}
 }
 func (Instance) _area_set_collision_layer(impl func(ptr gdclass.Receiver, area RID.Area3D, layer int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1197,7 +1197,7 @@ func (Instance) _area_set_collision_layer(impl func(ptr gdclass.Receiver, area R
 	}
 }
 func (Instance) _area_get_collision_layer(impl func(ptr gdclass.Receiver, area RID.Area3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1205,7 +1205,7 @@ func (Instance) _area_get_collision_layer(impl func(ptr gdclass.Receiver, area R
 	}
 }
 func (Instance) _area_set_collision_mask(impl func(ptr gdclass.Receiver, area RID.Area3D, mask int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1213,7 +1213,7 @@ func (Instance) _area_set_collision_mask(impl func(ptr gdclass.Receiver, area RI
 	}
 }
 func (Instance) _area_get_collision_mask(impl func(ptr gdclass.Receiver, area RID.Area3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Area3D(area))
@@ -1221,7 +1221,7 @@ func (Instance) _area_get_collision_mask(impl func(ptr gdclass.Receiver, area RI
 	}
 }
 func (Instance) _area_set_monitorable(impl func(ptr gdclass.Receiver, area RID.Area3D, monitorable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var monitorable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1229,7 +1229,7 @@ func (Instance) _area_set_monitorable(impl func(ptr gdclass.Receiver, area RID.A
 	}
 }
 func (Instance) _area_set_ray_pickable(impl func(ptr gdclass.Receiver, area RID.Area3D, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1237,7 +1237,7 @@ func (Instance) _area_set_ray_pickable(impl func(ptr gdclass.Receiver, area RID.
 	}
 }
 func (Instance) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Area3D, callback func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int))) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
@@ -1246,7 +1246,7 @@ func (Instance) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area 
 	}
 }
 func (Instance) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Area3D, callback func(status int, body_rid RID.Any, instance_id Object.ID, body_shape_idx int, self_shape_idx int))) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
@@ -1255,14 +1255,14 @@ func (Instance) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _body_create(impl func(ptr gdclass.Receiver) RID.Body3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _body_set_space(impl func(ptr gdclass.Receiver, body RID.Body3D, space RID.Space3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1270,7 +1270,7 @@ func (Instance) _body_set_space(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_get_space(impl func(ptr gdclass.Receiver, body RID.Body3D) RID.Space3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1278,7 +1278,7 @@ func (Instance) _body_get_space(impl func(ptr gdclass.Receiver, body RID.Body3D)
 	}
 }
 func (Instance) _body_set_mode(impl func(ptr gdclass.Receiver, body RID.Body3D, mode PhysicsServer3D.BodyMode)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mode = gd.UnsafeGet[PhysicsServer3D.BodyMode](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1286,7 +1286,7 @@ func (Instance) _body_set_mode(impl func(ptr gdclass.Receiver, body RID.Body3D, 
 	}
 }
 func (Instance) _body_get_mode(impl func(ptr gdclass.Receiver, body RID.Body3D) PhysicsServer3D.BodyMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1294,7 +1294,7 @@ func (Instance) _body_get_mode(impl func(ptr gdclass.Receiver, body RID.Body3D) 
 	}
 }
 func (Instance) _body_add_shape(impl func(ptr gdclass.Receiver, body RID.Body3D, shape RID.Shape3D, transform Transform3D.BasisOrigin, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -1304,7 +1304,7 @@ func (Instance) _body_add_shape(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_set_shape(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int, shape RID.Shape3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 2)
@@ -1313,7 +1313,7 @@ func (Instance) _body_set_shape(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_set_shape_transform(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -1322,7 +1322,7 @@ func (Instance) _body_set_shape_transform(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_set_shape_disabled(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var disabled = gd.UnsafeGet[bool](p_args, 2)
@@ -1331,7 +1331,7 @@ func (Instance) _body_set_shape_disabled(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_get_shape_count(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1339,7 +1339,7 @@ func (Instance) _body_get_shape_count(impl func(ptr gdclass.Receiver, body RID.B
 	}
 }
 func (Instance) _body_get_shape(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int) RID.Shape3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1348,7 +1348,7 @@ func (Instance) _body_get_shape(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_get_shape_transform(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1357,7 +1357,7 @@ func (Instance) _body_get_shape_transform(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_remove_shape(impl func(ptr gdclass.Receiver, body RID.Body3D, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1365,14 +1365,14 @@ func (Instance) _body_remove_shape(impl func(ptr gdclass.Receiver, body RID.Body
 	}
 }
 func (Instance) _body_clear_shapes(impl func(ptr gdclass.Receiver, body RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body3D(body))
 	}
 }
 func (Instance) _body_attach_object_instance_id(impl func(ptr gdclass.Receiver, body RID.Body3D, id int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1380,7 +1380,7 @@ func (Instance) _body_attach_object_instance_id(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _body_get_object_instance_id(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1388,7 +1388,7 @@ func (Instance) _body_get_object_instance_id(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (Instance) _body_set_enable_continuous_collision_detection(impl func(ptr gdclass.Receiver, body RID.Body3D, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1396,7 +1396,7 @@ func (Instance) _body_set_enable_continuous_collision_detection(impl func(ptr gd
 	}
 }
 func (Instance) _body_is_continuous_collision_detection_enabled(impl func(ptr gdclass.Receiver, body RID.Body3D) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1404,7 +1404,7 @@ func (Instance) _body_is_continuous_collision_detection_enabled(impl func(ptr gd
 	}
 }
 func (Instance) _body_set_collision_layer(impl func(ptr gdclass.Receiver, body RID.Body3D, layer int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1412,7 +1412,7 @@ func (Instance) _body_set_collision_layer(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_get_collision_layer(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1420,7 +1420,7 @@ func (Instance) _body_get_collision_layer(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_set_collision_mask(impl func(ptr gdclass.Receiver, body RID.Body3D, mask int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1428,7 +1428,7 @@ func (Instance) _body_set_collision_mask(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_get_collision_mask(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1436,7 +1436,7 @@ func (Instance) _body_get_collision_mask(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_set_collision_priority(impl func(ptr gdclass.Receiver, body RID.Body3D, priority Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var priority = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1444,7 +1444,7 @@ func (Instance) _body_set_collision_priority(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (Instance) _body_get_collision_priority(impl func(ptr gdclass.Receiver, body RID.Body3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1452,7 +1452,7 @@ func (Instance) _body_get_collision_priority(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (Instance) _body_set_user_flags(impl func(ptr gdclass.Receiver, body RID.Body3D, flags int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flags = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1460,7 +1460,7 @@ func (Instance) _body_set_user_flags(impl func(ptr gdclass.Receiver, body RID.Bo
 	}
 }
 func (Instance) _body_get_user_flags(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1468,7 +1468,7 @@ func (Instance) _body_get_user_flags(impl func(ptr gdclass.Receiver, body RID.Bo
 	}
 }
 func (Instance) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Body3D, param PhysicsServer3D.BodyParameter, value any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -1478,7 +1478,7 @@ func (Instance) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_get_param(impl func(ptr gdclass.Receiver, body RID.Body3D, param PhysicsServer3D.BodyParameter) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1492,14 +1492,14 @@ func (Instance) _body_get_param(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_reset_mass_properties(impl func(ptr gdclass.Receiver, body RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Body3D(body))
 	}
 }
 func (Instance) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Body3D, state PhysicsServer3D.BodyState, value any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -1509,7 +1509,7 @@ func (Instance) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_get_state(impl func(ptr gdclass.Receiver, body RID.Body3D, state PhysicsServer3D.BodyState) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1523,7 +1523,7 @@ func (Instance) _body_get_state(impl func(ptr gdclass.Receiver, body RID.Body3D,
 	}
 }
 func (Instance) _body_apply_central_impulse(impl func(ptr gdclass.Receiver, body RID.Body3D, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1531,7 +1531,7 @@ func (Instance) _body_apply_central_impulse(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (Instance) _body_apply_impulse(impl func(ptr gdclass.Receiver, body RID.Body3D, impulse Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -1540,7 +1540,7 @@ func (Instance) _body_apply_impulse(impl func(ptr gdclass.Receiver, body RID.Bod
 	}
 }
 func (Instance) _body_apply_torque_impulse(impl func(ptr gdclass.Receiver, body RID.Body3D, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1548,7 +1548,7 @@ func (Instance) _body_apply_torque_impulse(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (Instance) _body_apply_central_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1556,7 +1556,7 @@ func (Instance) _body_apply_central_force(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_apply_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -1565,7 +1565,7 @@ func (Instance) _body_apply_force(impl func(ptr gdclass.Receiver, body RID.Body3
 	}
 }
 func (Instance) _body_apply_torque(impl func(ptr gdclass.Receiver, body RID.Body3D, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1573,7 +1573,7 @@ func (Instance) _body_apply_torque(impl func(ptr gdclass.Receiver, body RID.Body
 	}
 }
 func (Instance) _body_add_constant_central_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1581,7 +1581,7 @@ func (Instance) _body_add_constant_central_force(impl func(ptr gdclass.Receiver,
 	}
 }
 func (Instance) _body_add_constant_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -1590,7 +1590,7 @@ func (Instance) _body_add_constant_force(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_add_constant_torque(impl func(ptr gdclass.Receiver, body RID.Body3D, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1598,7 +1598,7 @@ func (Instance) _body_add_constant_torque(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_set_constant_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1606,7 +1606,7 @@ func (Instance) _body_set_constant_force(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_get_constant_force(impl func(ptr gdclass.Receiver, body RID.Body3D) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1614,7 +1614,7 @@ func (Instance) _body_get_constant_force(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _body_set_constant_torque(impl func(ptr gdclass.Receiver, body RID.Body3D, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1622,7 +1622,7 @@ func (Instance) _body_set_constant_torque(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_get_constant_torque(impl func(ptr gdclass.Receiver, body RID.Body3D) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1630,7 +1630,7 @@ func (Instance) _body_get_constant_torque(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _body_set_axis_velocity(impl func(ptr gdclass.Receiver, body RID.Body3D, axis_velocity Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis_velocity = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1638,7 +1638,7 @@ func (Instance) _body_set_axis_velocity(impl func(ptr gdclass.Receiver, body RID
 	}
 }
 func (Instance) _body_set_axis_lock(impl func(ptr gdclass.Receiver, body RID.Body3D, axis PhysicsServer3D.BodyAxis, lock bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[PhysicsServer3D.BodyAxis](p_args, 1)
 		var lock = gd.UnsafeGet[bool](p_args, 2)
@@ -1647,7 +1647,7 @@ func (Instance) _body_set_axis_lock(impl func(ptr gdclass.Receiver, body RID.Bod
 	}
 }
 func (Instance) _body_is_axis_locked(impl func(ptr gdclass.Receiver, body RID.Body3D, axis PhysicsServer3D.BodyAxis) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[PhysicsServer3D.BodyAxis](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1656,7 +1656,7 @@ func (Instance) _body_is_axis_locked(impl func(ptr gdclass.Receiver, body RID.Bo
 	}
 }
 func (Instance) _body_add_collision_exception(impl func(ptr gdclass.Receiver, body RID.Body3D, excepted_body RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var excepted_body = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1664,7 +1664,7 @@ func (Instance) _body_add_collision_exception(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (Instance) _body_remove_collision_exception(impl func(ptr gdclass.Receiver, body RID.Body3D, excepted_body RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var excepted_body = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1672,7 +1672,7 @@ func (Instance) _body_remove_collision_exception(impl func(ptr gdclass.Receiver,
 	}
 }
 func (Instance) _body_get_collision_exceptions(impl func(ptr gdclass.Receiver, body RID.Body3D) []RID.Body3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1685,7 +1685,7 @@ func (Instance) _body_get_collision_exceptions(impl func(ptr gdclass.Receiver, b
 	}
 }
 func (Instance) _body_set_max_contacts_reported(impl func(ptr gdclass.Receiver, body RID.Body3D, amount int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var amount = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1693,7 +1693,7 @@ func (Instance) _body_set_max_contacts_reported(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _body_get_max_contacts_reported(impl func(ptr gdclass.Receiver, body RID.Body3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1701,7 +1701,7 @@ func (Instance) _body_get_max_contacts_reported(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _body_set_contacts_reported_depth_threshold(impl func(ptr gdclass.Receiver, body RID.Body3D, threshold Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var threshold = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1709,7 +1709,7 @@ func (Instance) _body_set_contacts_reported_depth_threshold(impl func(ptr gdclas
 	}
 }
 func (Instance) _body_get_contacts_reported_depth_threshold(impl func(ptr gdclass.Receiver, body RID.Body3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1717,7 +1717,7 @@ func (Instance) _body_get_contacts_reported_depth_threshold(impl func(ptr gdclas
 	}
 }
 func (Instance) _body_set_omit_force_integration(impl func(ptr gdclass.Receiver, body RID.Body3D, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1725,7 +1725,7 @@ func (Instance) _body_set_omit_force_integration(impl func(ptr gdclass.Receiver,
 	}
 }
 func (Instance) _body_is_omitting_force_integration(impl func(ptr gdclass.Receiver, body RID.Body3D) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1733,7 +1733,7 @@ func (Instance) _body_is_omitting_force_integration(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body RID.Body3D, callable func(state PhysicsDirectBodyState3D.Instance))) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
@@ -1742,7 +1742,7 @@ func (Instance) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (Instance) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver, body RID.Body3D, callable func(state PhysicsDirectBodyState3D.Instance, userdata any), userdata any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
@@ -1753,7 +1753,7 @@ func (Instance) _body_set_force_integration_callback(impl func(ptr gdclass.Recei
 	}
 }
 func (Instance) _body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.Body3D, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1761,7 +1761,7 @@ func (Instance) _body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (Instance) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Body3D, from Transform3D.BasisOrigin, motion Vector3.XYZ, margin Float.X, max_collisions int, collide_separation_ray bool, recovery_as_collision bool, r_result Engine.Pointer[MotionResult]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var from = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -1769,7 +1769,7 @@ func (Instance) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Body3
 		var max_collisions = gd.UnsafeGet[int64](p_args, 4)
 		var collide_separation_ray = gd.UnsafeGet[bool](p_args, 5)
 		var recovery_as_collision = gd.UnsafeGet[bool](p_args, 6)
-		var r_result = gdmemory.WrapPointer[MotionResult](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_result = gdmemory.WrapPointer[MotionResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body), from, motion, Float.X(margin), int(max_collisions), collide_separation_ray, recovery_as_collision, r_result)
@@ -1777,7 +1777,7 @@ func (Instance) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Body3
 	}
 }
 func (Instance) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.Body3D) PhysicsDirectBodyState3D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1790,14 +1790,14 @@ func (Instance) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (Instance) _soft_body_create(impl func(ptr gdclass.Receiver) RID.SoftBody3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _soft_body_update_rendering_server(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, rendering_server_handler PhysicsServer3DRenderingServerHandler.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var rendering_server_handler = [1]gdclass.PhysicsServer3DRenderingServerHandler{gdclass.NewPhysicsServer3DRenderingServerHandler(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -1807,7 +1807,7 @@ func (Instance) _soft_body_update_rendering_server(impl func(ptr gdclass.Receive
 	}
 }
 func (Instance) _soft_body_set_space(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, space RID.Space3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1815,7 +1815,7 @@ func (Instance) _soft_body_set_space(impl func(ptr gdclass.Receiver, body RID.So
 	}
 }
 func (Instance) _soft_body_get_space(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) RID.Space3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1823,7 +1823,7 @@ func (Instance) _soft_body_get_space(impl func(ptr gdclass.Receiver, body RID.So
 	}
 }
 func (Instance) _soft_body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1831,7 +1831,7 @@ func (Instance) _soft_body_set_ray_pickable(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (Instance) _soft_body_set_collision_layer(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, layer int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1839,7 +1839,7 @@ func (Instance) _soft_body_set_collision_layer(impl func(ptr gdclass.Receiver, b
 	}
 }
 func (Instance) _soft_body_get_collision_layer(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1847,7 +1847,7 @@ func (Instance) _soft_body_get_collision_layer(impl func(ptr gdclass.Receiver, b
 	}
 }
 func (Instance) _soft_body_set_collision_mask(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, mask int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1855,7 +1855,7 @@ func (Instance) _soft_body_set_collision_mask(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (Instance) _soft_body_get_collision_mask(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1863,7 +1863,7 @@ func (Instance) _soft_body_get_collision_mask(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (Instance) _soft_body_add_collision_exception(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, body_b RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_b = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1871,7 +1871,7 @@ func (Instance) _soft_body_add_collision_exception(impl func(ptr gdclass.Receive
 	}
 }
 func (Instance) _soft_body_remove_collision_exception(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, body_b RID.Body3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_b = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1879,7 +1879,7 @@ func (Instance) _soft_body_remove_collision_exception(impl func(ptr gdclass.Rece
 	}
 }
 func (Instance) _soft_body_get_collision_exceptions(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) []RID.Body3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1892,7 +1892,7 @@ func (Instance) _soft_body_get_collision_exceptions(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, state PhysicsServer3D.BodyState, v any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -1902,7 +1902,7 @@ func (Instance) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.So
 	}
 }
 func (Instance) _soft_body_get_state(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, state PhysicsServer3D.BodyState) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1916,7 +1916,7 @@ func (Instance) _soft_body_get_state(impl func(ptr gdclass.Receiver, body RID.So
 	}
 }
 func (Instance) _soft_body_set_transform(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -1924,7 +1924,7 @@ func (Instance) _soft_body_set_transform(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (Instance) _soft_body_set_simulation_precision(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, simulation_precision int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var simulation_precision = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1932,7 +1932,7 @@ func (Instance) _soft_body_set_simulation_precision(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _soft_body_get_simulation_precision(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1940,7 +1940,7 @@ func (Instance) _soft_body_get_simulation_precision(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _soft_body_set_total_mass(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, total_mass Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var total_mass = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1948,7 +1948,7 @@ func (Instance) _soft_body_set_total_mass(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _soft_body_get_total_mass(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1956,7 +1956,7 @@ func (Instance) _soft_body_get_total_mass(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (Instance) _soft_body_set_linear_stiffness(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, linear_stiffness Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var linear_stiffness = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1964,7 +1964,7 @@ func (Instance) _soft_body_set_linear_stiffness(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_get_linear_stiffness(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -1972,7 +1972,7 @@ func (Instance) _soft_body_get_linear_stiffness(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_set_shrinking_factor(impl func(ptr gdclass.Receiver, body RID.Body3D, shrinking_factor Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shrinking_factor = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1980,7 +1980,7 @@ func (Instance) _soft_body_set_shrinking_factor(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_get_shrinking_factor(impl func(ptr gdclass.Receiver, body RID.Body3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body3D(body))
@@ -1988,7 +1988,7 @@ func (Instance) _soft_body_get_shrinking_factor(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_set_pressure_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, pressure_coefficient Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pressure_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -1996,7 +1996,7 @@ func (Instance) _soft_body_set_pressure_coefficient(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _soft_body_get_pressure_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -2004,7 +2004,7 @@ func (Instance) _soft_body_get_pressure_coefficient(impl func(ptr gdclass.Receiv
 	}
 }
 func (Instance) _soft_body_set_damping_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, damping_coefficient Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var damping_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2012,7 +2012,7 @@ func (Instance) _soft_body_set_damping_coefficient(impl func(ptr gdclass.Receive
 	}
 }
 func (Instance) _soft_body_get_damping_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -2020,7 +2020,7 @@ func (Instance) _soft_body_get_damping_coefficient(impl func(ptr gdclass.Receive
 	}
 }
 func (Instance) _soft_body_set_drag_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, drag_coefficient Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var drag_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2028,7 +2028,7 @@ func (Instance) _soft_body_set_drag_coefficient(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_get_drag_coefficient(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -2036,7 +2036,7 @@ func (Instance) _soft_body_get_drag_coefficient(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (Instance) _soft_body_set_mesh(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, mesh RID.Mesh)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mesh = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2044,7 +2044,7 @@ func (Instance) _soft_body_set_mesh(impl func(ptr gdclass.Receiver, body RID.Sof
 	}
 }
 func (Instance) _soft_body_get_bounds(impl func(ptr gdclass.Receiver, body RID.SoftBody3D) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.SoftBody3D(body))
@@ -2052,7 +2052,7 @@ func (Instance) _soft_body_get_bounds(impl func(ptr gdclass.Receiver, body RID.S
 	}
 }
 func (Instance) _soft_body_move_point(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, point_index int, global_position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var global_position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -2061,7 +2061,7 @@ func (Instance) _soft_body_move_point(impl func(ptr gdclass.Receiver, body RID.S
 	}
 }
 func (Instance) _soft_body_get_point_global_position(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, point_index int) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2070,14 +2070,14 @@ func (Instance) _soft_body_get_point_global_position(impl func(ptr gdclass.Recei
 	}
 }
 func (Instance) _soft_body_remove_all_pinned_points(impl func(ptr gdclass.Receiver, body RID.SoftBody3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.SoftBody3D(body))
 	}
 }
 func (Instance) _soft_body_pin_point(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, point_index int, pin bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var pin = gd.UnsafeGet[bool](p_args, 2)
@@ -2086,7 +2086,7 @@ func (Instance) _soft_body_pin_point(impl func(ptr gdclass.Receiver, body RID.So
 	}
 }
 func (Instance) _soft_body_is_point_pinned(impl func(ptr gdclass.Receiver, body RID.SoftBody3D, point_index int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2095,7 +2095,7 @@ func (Instance) _soft_body_is_point_pinned(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (Instance) _soft_body_apply_point_impulse(impl func(ptr gdclass.Receiver, body RID.Body3D, point_index int, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -2104,7 +2104,7 @@ func (Instance) _soft_body_apply_point_impulse(impl func(ptr gdclass.Receiver, b
 	}
 }
 func (Instance) _soft_body_apply_point_force(impl func(ptr gdclass.Receiver, body RID.Body3D, point_index int, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -2113,7 +2113,7 @@ func (Instance) _soft_body_apply_point_force(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (Instance) _soft_body_apply_central_impulse(impl func(ptr gdclass.Receiver, body RID.Body3D, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2121,7 +2121,7 @@ func (Instance) _soft_body_apply_central_impulse(impl func(ptr gdclass.Receiver,
 	}
 }
 func (Instance) _soft_body_apply_central_force(impl func(ptr gdclass.Receiver, body RID.Body3D, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2129,21 +2129,21 @@ func (Instance) _soft_body_apply_central_force(impl func(ptr gdclass.Receiver, b
 	}
 }
 func (Instance) _joint_create(impl func(ptr gdclass.Receiver) RID.Joint3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, RID.Any(ret))
 	}
 }
 func (Instance) _joint_clear(impl func(ptr gdclass.Receiver, joint RID.Joint3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Joint3D(joint))
 	}
 }
 func (Instance) _joint_make_pin(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, local_A Vector3.XYZ, body_B RID.Body3D, local_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_A = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -2154,7 +2154,7 @@ func (Instance) _joint_make_pin(impl func(ptr gdclass.Receiver, joint RID.Joint3
 	}
 }
 func (Instance) _pin_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.PinJointParam, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.PinJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -2163,7 +2163,7 @@ func (Instance) _pin_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.J
 	}
 }
 func (Instance) _pin_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.PinJointParam) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.PinJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2172,7 +2172,7 @@ func (Instance) _pin_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.J
 	}
 }
 func (Instance) _pin_joint_set_local_a(impl func(ptr gdclass.Receiver, joint RID.Joint3D, local_A Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var local_A = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2180,7 +2180,7 @@ func (Instance) _pin_joint_set_local_a(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _pin_joint_get_local_a(impl func(ptr gdclass.Receiver, joint RID.Joint3D) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint))
@@ -2188,7 +2188,7 @@ func (Instance) _pin_joint_get_local_a(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _pin_joint_set_local_b(impl func(ptr gdclass.Receiver, joint RID.Joint3D, local_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var local_B = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2196,7 +2196,7 @@ func (Instance) _pin_joint_set_local_b(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _pin_joint_get_local_b(impl func(ptr gdclass.Receiver, joint RID.Joint3D) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint))
@@ -2204,7 +2204,7 @@ func (Instance) _pin_joint_get_local_b(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _joint_make_hinge(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, hinge_A Transform3D.BasisOrigin, body_B RID.Body3D, hinge_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var hinge_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2215,7 +2215,7 @@ func (Instance) _joint_make_hinge(impl func(ptr gdclass.Receiver, joint RID.Join
 	}
 }
 func (Instance) _joint_make_hinge_simple(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, pivot_A Vector3.XYZ, axis_A Vector3.XYZ, body_B RID.Body3D, pivot_B Vector3.XYZ, axis_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pivot_A = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -2228,7 +2228,7 @@ func (Instance) _joint_make_hinge_simple(impl func(ptr gdclass.Receiver, joint R
 	}
 }
 func (Instance) _hinge_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.HingeJointParam, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.HingeJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -2237,7 +2237,7 @@ func (Instance) _hinge_joint_set_param(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _hinge_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.HingeJointParam) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.HingeJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2246,7 +2246,7 @@ func (Instance) _hinge_joint_get_param(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _hinge_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.Joint3D, flag PhysicsServer3D.HingeJointFlag, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flag = gd.UnsafeGet[PhysicsServer3D.HingeJointFlag](p_args, 1)
 		var enabled = gd.UnsafeGet[bool](p_args, 2)
@@ -2255,7 +2255,7 @@ func (Instance) _hinge_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.
 	}
 }
 func (Instance) _hinge_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.Joint3D, flag PhysicsServer3D.HingeJointFlag) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flag = gd.UnsafeGet[PhysicsServer3D.HingeJointFlag](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2264,7 +2264,7 @@ func (Instance) _hinge_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.
 	}
 }
 func (Instance) _joint_make_slider(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, local_ref_A Transform3D.BasisOrigin, body_B RID.Body3D, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2275,7 +2275,7 @@ func (Instance) _joint_make_slider(impl func(ptr gdclass.Receiver, joint RID.Joi
 	}
 }
 func (Instance) _slider_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.SliderJointParam, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SliderJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -2284,7 +2284,7 @@ func (Instance) _slider_joint_set_param(impl func(ptr gdclass.Receiver, joint RI
 	}
 }
 func (Instance) _slider_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.SliderJointParam) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SliderJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2293,7 +2293,7 @@ func (Instance) _slider_joint_get_param(impl func(ptr gdclass.Receiver, joint RI
 	}
 }
 func (Instance) _joint_make_cone_twist(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, local_ref_A Transform3D.BasisOrigin, body_B RID.Body3D, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2304,7 +2304,7 @@ func (Instance) _joint_make_cone_twist(impl func(ptr gdclass.Receiver, joint RID
 	}
 }
 func (Instance) _cone_twist_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.ConeTwistJointParam, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.ConeTwistJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -2313,7 +2313,7 @@ func (Instance) _cone_twist_joint_set_param(impl func(ptr gdclass.Receiver, join
 	}
 }
 func (Instance) _cone_twist_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, param PhysicsServer3D.ConeTwistJointParam) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.ConeTwistJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2322,7 +2322,7 @@ func (Instance) _cone_twist_joint_get_param(impl func(ptr gdclass.Receiver, join
 	}
 }
 func (Instance) _joint_make_generic_6dof(impl func(ptr gdclass.Receiver, joint RID.Joint3D, body_A RID.Body3D, local_ref_A Transform3D.BasisOrigin, body_B RID.Body3D, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2333,7 +2333,7 @@ func (Instance) _joint_make_generic_6dof(impl func(ptr gdclass.Receiver, joint R
 	}
 }
 func (Instance) _generic_6dof_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, axis Vector3.Axis, param PhysicsServer3D.G6DOFJointAxisParam, value Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var param = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisParam](p_args, 2)
@@ -2343,7 +2343,7 @@ func (Instance) _generic_6dof_joint_set_param(impl func(ptr gdclass.Receiver, jo
 	}
 }
 func (Instance) _generic_6dof_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Joint3D, axis Vector3.Axis, param PhysicsServer3D.G6DOFJointAxisParam) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var param = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisParam](p_args, 2)
@@ -2353,7 +2353,7 @@ func (Instance) _generic_6dof_joint_get_param(impl func(ptr gdclass.Receiver, jo
 	}
 }
 func (Instance) _generic_6dof_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var flag = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisFlag](p_args, 2)
@@ -2363,7 +2363,7 @@ func (Instance) _generic_6dof_joint_set_flag(impl func(ptr gdclass.Receiver, joi
 	}
 }
 func (Instance) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var flag = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisFlag](p_args, 2)
@@ -2373,7 +2373,7 @@ func (Instance) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joi
 	}
 }
 func (Instance) _joint_get_type(impl func(ptr gdclass.Receiver, joint RID.Joint3D) PhysicsServer3D.JointType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint))
@@ -2381,7 +2381,7 @@ func (Instance) _joint_get_type(impl func(ptr gdclass.Receiver, joint RID.Joint3
 	}
 }
 func (Instance) _joint_set_solver_priority(impl func(ptr gdclass.Receiver, joint RID.Joint3D, priority int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var priority = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2389,7 +2389,7 @@ func (Instance) _joint_set_solver_priority(impl func(ptr gdclass.Receiver, joint
 	}
 }
 func (Instance) _joint_get_solver_priority(impl func(ptr gdclass.Receiver, joint RID.Joint3D) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint))
@@ -2397,7 +2397,7 @@ func (Instance) _joint_get_solver_priority(impl func(ptr gdclass.Receiver, joint
 	}
 }
 func (Instance) _joint_disable_collisions_between_bodies(impl func(ptr gdclass.Receiver, joint RID.Joint3D, disable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var disable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2405,7 +2405,7 @@ func (Instance) _joint_disable_collisions_between_bodies(impl func(ptr gdclass.R
 	}
 }
 func (Instance) _joint_is_disabled_collisions_between_bodies(impl func(ptr gdclass.Receiver, joint RID.Joint3D) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint))
@@ -2413,65 +2413,65 @@ func (Instance) _joint_is_disabled_collisions_between_bodies(impl func(ptr gdcla
 	}
 }
 func (Instance) _free_rid(impl func(ptr gdclass.Receiver, rid RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Any(rid))
 	}
 }
 func (Instance) _set_active(impl func(ptr gdclass.Receiver, active bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var active = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, active)
 	}
 }
 func (Instance) _init(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _step(impl func(ptr gdclass.Receiver, step Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var step = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(step))
 	}
 }
 func (Instance) _sync(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _flush_queries(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _end_sync(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _finish(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (Instance) _is_flushing_queries(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (Instance) _get_process_info(impl func(ptr gdclass.Receiver, process_info PhysicsServer3D.ProcessInfo) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var process_info = gd.UnsafeGet[PhysicsServer3D.ProcessInfo](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, process_info)
@@ -2527,77 +2527,77 @@ func New() Instance {
 	return casted
 }
 func (class) _world_boundary_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _separation_ray_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _sphere_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _box_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _capsule_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _cylinder_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _convex_polygon_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _concave_polygon_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _heightmap_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _custom_shape_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Any, data variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var data = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(data))
@@ -2606,7 +2606,7 @@ func (class) _shape_set_data(impl func(ptr gdclass.Receiver, shape RID.Any, data
 	}
 }
 func (class) _shape_set_custom_solver_bias(impl func(ptr gdclass.Receiver, shape RID.Any, bias float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var bias = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2614,7 +2614,7 @@ func (class) _shape_set_custom_solver_bias(impl func(ptr gdclass.Receiver, shape
 	}
 }
 func (class) _shape_set_margin(impl func(ptr gdclass.Receiver, shape RID.Any, margin float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		var margin = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2622,7 +2622,7 @@ func (class) _shape_set_margin(impl func(ptr gdclass.Receiver, shape RID.Any, ma
 	}
 }
 func (class) _shape_get_margin(impl func(ptr gdclass.Receiver, shape RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape)
@@ -2630,7 +2630,7 @@ func (class) _shape_get_margin(impl func(ptr gdclass.Receiver, shape RID.Any) fl
 	}
 }
 func (class) _shape_get_type(impl func(ptr gdclass.Receiver, shape RID.Any) PhysicsServer3D.ShapeType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape)
@@ -2638,7 +2638,7 @@ func (class) _shape_get_type(impl func(ptr gdclass.Receiver, shape RID.Any) Phys
 	}
 }
 func (class) _shape_get_data(impl func(ptr gdclass.Receiver, shape RID.Any) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape)
@@ -2651,7 +2651,7 @@ func (class) _shape_get_data(impl func(ptr gdclass.Receiver, shape RID.Any) vari
 	}
 }
 func (class) _shape_get_custom_solver_bias(impl func(ptr gdclass.Receiver, shape RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape)
@@ -2659,14 +2659,14 @@ func (class) _shape_get_custom_solver_bias(impl func(ptr gdclass.Receiver, shape
 	}
 }
 func (class) _space_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _space_set_active(impl func(ptr gdclass.Receiver, space RID.Any, active bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var active = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2674,7 +2674,7 @@ func (class) _space_set_active(impl func(ptr gdclass.Receiver, space RID.Any, ac
 	}
 }
 func (class) _space_is_active(impl func(ptr gdclass.Receiver, space RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, space)
@@ -2682,7 +2682,7 @@ func (class) _space_is_active(impl func(ptr gdclass.Receiver, space RID.Any) boo
 	}
 }
 func (class) _space_set_param(impl func(ptr gdclass.Receiver, space RID.Any, param PhysicsServer3D.SpaceParameter, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SpaceParameter](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -2691,7 +2691,7 @@ func (class) _space_set_param(impl func(ptr gdclass.Receiver, space RID.Any, par
 	}
 }
 func (class) _space_get_param(impl func(ptr gdclass.Receiver, space RID.Any, param PhysicsServer3D.SpaceParameter) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SpaceParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2700,7 +2700,7 @@ func (class) _space_get_param(impl func(ptr gdclass.Receiver, space RID.Any, par
 	}
 }
 func (class) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RID.Any) [1]gdclass.PhysicsDirectSpaceState3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, space)
@@ -2713,7 +2713,7 @@ func (class) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RID.A
 	}
 }
 func (class) _space_set_debug_contacts(impl func(ptr gdclass.Receiver, space RID.Any, max_contacts int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		var max_contacts = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2721,7 +2721,7 @@ func (class) _space_set_debug_contacts(impl func(ptr gdclass.Receiver, space RID
 	}
 }
 func (class) _space_get_contacts(impl func(ptr gdclass.Receiver, space RID.Any) Packed.Array[Vector3.XYZ]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, space)
@@ -2734,7 +2734,7 @@ func (class) _space_get_contacts(impl func(ptr gdclass.Receiver, space RID.Any) 
 	}
 }
 func (class) _space_get_contact_count(impl func(ptr gdclass.Receiver, space RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, space)
@@ -2742,14 +2742,14 @@ func (class) _space_get_contact_count(impl func(ptr gdclass.Receiver, space RID.
 	}
 }
 func (class) _area_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _area_set_space(impl func(ptr gdclass.Receiver, area RID.Any, space RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2757,7 +2757,7 @@ func (class) _area_set_space(impl func(ptr gdclass.Receiver, area RID.Any, space
 	}
 }
 func (class) _area_get_space(impl func(ptr gdclass.Receiver, area RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2765,7 +2765,7 @@ func (class) _area_get_space(impl func(ptr gdclass.Receiver, area RID.Any) RID.A
 	}
 }
 func (class) _area_add_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape RID.Any, transform Transform3D.BasisOrigin, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2775,7 +2775,7 @@ func (class) _area_add_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape
 	}
 }
 func (class) _area_set_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64, shape RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 2)
@@ -2784,7 +2784,7 @@ func (class) _area_set_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape
 	}
 }
 func (class) _area_set_shape_transform(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -2793,7 +2793,7 @@ func (class) _area_set_shape_transform(impl func(ptr gdclass.Receiver, area RID.
 	}
 }
 func (class) _area_set_shape_disabled(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var disabled = gd.UnsafeGet[bool](p_args, 2)
@@ -2802,7 +2802,7 @@ func (class) _area_set_shape_disabled(impl func(ptr gdclass.Receiver, area RID.A
 	}
 }
 func (class) _area_get_shape_count(impl func(ptr gdclass.Receiver, area RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2810,7 +2810,7 @@ func (class) _area_get_shape_count(impl func(ptr gdclass.Receiver, area RID.Any)
 	}
 }
 func (class) _area_get_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2819,7 +2819,7 @@ func (class) _area_get_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape
 	}
 }
 func (class) _area_get_shape_transform(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2828,7 +2828,7 @@ func (class) _area_get_shape_transform(impl func(ptr gdclass.Receiver, area RID.
 	}
 }
 func (class) _area_remove_shape(impl func(ptr gdclass.Receiver, area RID.Any, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2836,14 +2836,14 @@ func (class) _area_remove_shape(impl func(ptr gdclass.Receiver, area RID.Any, sh
 	}
 }
 func (class) _area_clear_shapes(impl func(ptr gdclass.Receiver, area RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, area)
 	}
 }
 func (class) _area_attach_object_instance_id(impl func(ptr gdclass.Receiver, area RID.Any, id int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2851,7 +2851,7 @@ func (class) _area_attach_object_instance_id(impl func(ptr gdclass.Receiver, are
 	}
 }
 func (class) _area_get_object_instance_id(impl func(ptr gdclass.Receiver, area RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2859,7 +2859,7 @@ func (class) _area_get_object_instance_id(impl func(ptr gdclass.Receiver, area R
 	}
 }
 func (class) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Any, param PhysicsServer3D.AreaParameter, value variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -2869,7 +2869,7 @@ func (class) _area_set_param(impl func(ptr gdclass.Receiver, area RID.Any, param
 	}
 }
 func (class) _area_set_transform(impl func(ptr gdclass.Receiver, area RID.Any, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -2877,7 +2877,7 @@ func (class) _area_set_transform(impl func(ptr gdclass.Receiver, area RID.Any, t
 	}
 }
 func (class) _area_get_param(impl func(ptr gdclass.Receiver, area RID.Any, param PhysicsServer3D.AreaParameter) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.AreaParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2891,7 +2891,7 @@ func (class) _area_get_param(impl func(ptr gdclass.Receiver, area RID.Any, param
 	}
 }
 func (class) _area_get_transform(impl func(ptr gdclass.Receiver, area RID.Any) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2899,7 +2899,7 @@ func (class) _area_get_transform(impl func(ptr gdclass.Receiver, area RID.Any) T
 	}
 }
 func (class) _area_set_collision_layer(impl func(ptr gdclass.Receiver, area RID.Any, layer int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2907,7 +2907,7 @@ func (class) _area_set_collision_layer(impl func(ptr gdclass.Receiver, area RID.
 	}
 }
 func (class) _area_get_collision_layer(impl func(ptr gdclass.Receiver, area RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2915,7 +2915,7 @@ func (class) _area_get_collision_layer(impl func(ptr gdclass.Receiver, area RID.
 	}
 }
 func (class) _area_set_collision_mask(impl func(ptr gdclass.Receiver, area RID.Any, mask int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2923,7 +2923,7 @@ func (class) _area_set_collision_mask(impl func(ptr gdclass.Receiver, area RID.A
 	}
 }
 func (class) _area_get_collision_mask(impl func(ptr gdclass.Receiver, area RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, area)
@@ -2931,7 +2931,7 @@ func (class) _area_get_collision_mask(impl func(ptr gdclass.Receiver, area RID.A
 	}
 }
 func (class) _area_set_monitorable(impl func(ptr gdclass.Receiver, area RID.Any, monitorable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var monitorable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2939,7 +2939,7 @@ func (class) _area_set_monitorable(impl func(ptr gdclass.Receiver, area RID.Any,
 	}
 }
 func (class) _area_set_ray_pickable(impl func(ptr gdclass.Receiver, area RID.Any, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2947,7 +2947,7 @@ func (class) _area_set_ray_pickable(impl func(ptr gdclass.Receiver, area RID.Any
 	}
 }
 func (class) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Any, callback Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
@@ -2956,7 +2956,7 @@ func (class) _area_set_monitor_callback(impl func(ptr gdclass.Receiver, area RID
 	}
 }
 func (class) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, area RID.Any, callback Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var area = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callback = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callback))
@@ -2965,14 +2965,14 @@ func (class) _area_set_area_monitor_callback(impl func(ptr gdclass.Receiver, are
 	}
 }
 func (class) _body_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _body_set_space(impl func(ptr gdclass.Receiver, body RID.Any, space RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2980,7 +2980,7 @@ func (class) _body_set_space(impl func(ptr gdclass.Receiver, body RID.Any, space
 	}
 }
 func (class) _body_get_space(impl func(ptr gdclass.Receiver, body RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -2988,7 +2988,7 @@ func (class) _body_get_space(impl func(ptr gdclass.Receiver, body RID.Any) RID.A
 	}
 }
 func (class) _body_set_mode(impl func(ptr gdclass.Receiver, body RID.Any, mode PhysicsServer3D.BodyMode)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mode = gd.UnsafeGet[PhysicsServer3D.BodyMode](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -2996,7 +2996,7 @@ func (class) _body_set_mode(impl func(ptr gdclass.Receiver, body RID.Any, mode P
 	}
 }
 func (class) _body_get_mode(impl func(ptr gdclass.Receiver, body RID.Any) PhysicsServer3D.BodyMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3004,7 +3004,7 @@ func (class) _body_get_mode(impl func(ptr gdclass.Receiver, body RID.Any) Physic
 	}
 }
 func (class) _body_add_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape RID.Any, transform Transform3D.BasisOrigin, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -3014,7 +3014,7 @@ func (class) _body_add_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape
 	}
 }
 func (class) _body_set_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64, shape RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var shape = gd.UnsafeGet[RID.Any](p_args, 2)
@@ -3023,7 +3023,7 @@ func (class) _body_set_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape
 	}
 }
 func (class) _body_set_shape_transform(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -3032,7 +3032,7 @@ func (class) _body_set_shape_transform(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_set_shape_disabled(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64, disabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		var disabled = gd.UnsafeGet[bool](p_args, 2)
@@ -3041,7 +3041,7 @@ func (class) _body_set_shape_disabled(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_get_shape_count(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3049,7 +3049,7 @@ func (class) _body_get_shape_count(impl func(ptr gdclass.Receiver, body RID.Any)
 	}
 }
 func (class) _body_get_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3058,7 +3058,7 @@ func (class) _body_get_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape
 	}
 }
 func (class) _body_get_shape_transform(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3067,7 +3067,7 @@ func (class) _body_get_shape_transform(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_remove_shape(impl func(ptr gdclass.Receiver, body RID.Any, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shape_idx = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3075,14 +3075,14 @@ func (class) _body_remove_shape(impl func(ptr gdclass.Receiver, body RID.Any, sh
 	}
 }
 func (class) _body_clear_shapes(impl func(ptr gdclass.Receiver, body RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, body)
 	}
 }
 func (class) _body_attach_object_instance_id(impl func(ptr gdclass.Receiver, body RID.Any, id int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var id = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3090,7 +3090,7 @@ func (class) _body_attach_object_instance_id(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _body_get_object_instance_id(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3098,7 +3098,7 @@ func (class) _body_get_object_instance_id(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (class) _body_set_enable_continuous_collision_detection(impl func(ptr gdclass.Receiver, body RID.Any, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3106,7 +3106,7 @@ func (class) _body_set_enable_continuous_collision_detection(impl func(ptr gdcla
 	}
 }
 func (class) _body_is_continuous_collision_detection_enabled(impl func(ptr gdclass.Receiver, body RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3114,7 +3114,7 @@ func (class) _body_is_continuous_collision_detection_enabled(impl func(ptr gdcla
 	}
 }
 func (class) _body_set_collision_layer(impl func(ptr gdclass.Receiver, body RID.Any, layer int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3122,7 +3122,7 @@ func (class) _body_set_collision_layer(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_get_collision_layer(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3130,7 +3130,7 @@ func (class) _body_get_collision_layer(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_set_collision_mask(impl func(ptr gdclass.Receiver, body RID.Any, mask int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3138,7 +3138,7 @@ func (class) _body_set_collision_mask(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_get_collision_mask(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3146,7 +3146,7 @@ func (class) _body_get_collision_mask(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_set_collision_priority(impl func(ptr gdclass.Receiver, body RID.Any, priority float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var priority = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3154,7 +3154,7 @@ func (class) _body_set_collision_priority(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (class) _body_get_collision_priority(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3162,7 +3162,7 @@ func (class) _body_get_collision_priority(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (class) _body_set_user_flags(impl func(ptr gdclass.Receiver, body RID.Any, flags int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flags = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3170,7 +3170,7 @@ func (class) _body_set_user_flags(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _body_get_user_flags(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3178,7 +3178,7 @@ func (class) _body_get_user_flags(impl func(ptr gdclass.Receiver, body RID.Any) 
 	}
 }
 func (class) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Any, param PhysicsServer3D.BodyParameter, value variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -3188,7 +3188,7 @@ func (class) _body_set_param(impl func(ptr gdclass.Receiver, body RID.Any, param
 	}
 }
 func (class) _body_get_param(impl func(ptr gdclass.Receiver, body RID.Any, param PhysicsServer3D.BodyParameter) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.BodyParameter](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3202,14 +3202,14 @@ func (class) _body_get_param(impl func(ptr gdclass.Receiver, body RID.Any, param
 	}
 }
 func (class) _body_reset_mass_properties(impl func(ptr gdclass.Receiver, body RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, body)
 	}
 }
 func (class) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, state PhysicsServer3D.BodyState, value variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		var value = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -3219,7 +3219,7 @@ func (class) _body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, state
 	}
 }
 func (class) _body_get_state(impl func(ptr gdclass.Receiver, body RID.Any, state PhysicsServer3D.BodyState) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3233,7 +3233,7 @@ func (class) _body_get_state(impl func(ptr gdclass.Receiver, body RID.Any, state
 	}
 }
 func (class) _body_apply_central_impulse(impl func(ptr gdclass.Receiver, body RID.Any, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3241,7 +3241,7 @@ func (class) _body_apply_central_impulse(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (class) _body_apply_impulse(impl func(ptr gdclass.Receiver, body RID.Any, impulse Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3250,7 +3250,7 @@ func (class) _body_apply_impulse(impl func(ptr gdclass.Receiver, body RID.Any, i
 	}
 }
 func (class) _body_apply_torque_impulse(impl func(ptr gdclass.Receiver, body RID.Any, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3258,7 +3258,7 @@ func (class) _body_apply_torque_impulse(impl func(ptr gdclass.Receiver, body RID
 	}
 }
 func (class) _body_apply_central_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3266,7 +3266,7 @@ func (class) _body_apply_central_force(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_apply_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3275,7 +3275,7 @@ func (class) _body_apply_force(impl func(ptr gdclass.Receiver, body RID.Any, for
 	}
 }
 func (class) _body_apply_torque(impl func(ptr gdclass.Receiver, body RID.Any, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3283,7 +3283,7 @@ func (class) _body_apply_torque(impl func(ptr gdclass.Receiver, body RID.Any, to
 	}
 }
 func (class) _body_add_constant_central_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3291,7 +3291,7 @@ func (class) _body_add_constant_central_force(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (class) _body_add_constant_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ, position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3300,7 +3300,7 @@ func (class) _body_add_constant_force(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_add_constant_torque(impl func(ptr gdclass.Receiver, body RID.Any, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3308,7 +3308,7 @@ func (class) _body_add_constant_torque(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_set_constant_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3316,7 +3316,7 @@ func (class) _body_set_constant_force(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_get_constant_force(impl func(ptr gdclass.Receiver, body RID.Any) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3324,7 +3324,7 @@ func (class) _body_get_constant_force(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _body_set_constant_torque(impl func(ptr gdclass.Receiver, body RID.Any, torque Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var torque = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3332,7 +3332,7 @@ func (class) _body_set_constant_torque(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_get_constant_torque(impl func(ptr gdclass.Receiver, body RID.Any) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3340,7 +3340,7 @@ func (class) _body_get_constant_torque(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _body_set_axis_velocity(impl func(ptr gdclass.Receiver, body RID.Any, axis_velocity Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis_velocity = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3348,7 +3348,7 @@ func (class) _body_set_axis_velocity(impl func(ptr gdclass.Receiver, body RID.An
 	}
 }
 func (class) _body_set_axis_lock(impl func(ptr gdclass.Receiver, body RID.Any, axis PhysicsServer3D.BodyAxis, lock bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[PhysicsServer3D.BodyAxis](p_args, 1)
 		var lock = gd.UnsafeGet[bool](p_args, 2)
@@ -3357,7 +3357,7 @@ func (class) _body_set_axis_lock(impl func(ptr gdclass.Receiver, body RID.Any, a
 	}
 }
 func (class) _body_is_axis_locked(impl func(ptr gdclass.Receiver, body RID.Any, axis PhysicsServer3D.BodyAxis) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[PhysicsServer3D.BodyAxis](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3366,7 +3366,7 @@ func (class) _body_is_axis_locked(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _body_add_collision_exception(impl func(ptr gdclass.Receiver, body RID.Any, excepted_body RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var excepted_body = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3374,7 +3374,7 @@ func (class) _body_add_collision_exception(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (class) _body_remove_collision_exception(impl func(ptr gdclass.Receiver, body RID.Any, excepted_body RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var excepted_body = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3382,7 +3382,7 @@ func (class) _body_remove_collision_exception(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (class) _body_get_collision_exceptions(impl func(ptr gdclass.Receiver, body RID.Any) Array.Contains[RID.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3395,7 +3395,7 @@ func (class) _body_get_collision_exceptions(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (class) _body_set_max_contacts_reported(impl func(ptr gdclass.Receiver, body RID.Any, amount int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var amount = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3403,7 +3403,7 @@ func (class) _body_set_max_contacts_reported(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _body_get_max_contacts_reported(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3411,7 +3411,7 @@ func (class) _body_get_max_contacts_reported(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _body_set_contacts_reported_depth_threshold(impl func(ptr gdclass.Receiver, body RID.Any, threshold float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var threshold = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3419,7 +3419,7 @@ func (class) _body_set_contacts_reported_depth_threshold(impl func(ptr gdclass.R
 	}
 }
 func (class) _body_get_contacts_reported_depth_threshold(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3427,7 +3427,7 @@ func (class) _body_get_contacts_reported_depth_threshold(impl func(ptr gdclass.R
 	}
 }
 func (class) _body_set_omit_force_integration(impl func(ptr gdclass.Receiver, body RID.Any, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3435,7 +3435,7 @@ func (class) _body_set_omit_force_integration(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (class) _body_is_omitting_force_integration(impl func(ptr gdclass.Receiver, body RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3443,7 +3443,7 @@ func (class) _body_is_omitting_force_integration(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body RID.Any, callable Callable.Function)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
@@ -3452,7 +3452,7 @@ func (class) _body_set_state_sync_callback(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (class) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver, body RID.Any, callable Callable.Function, userdata variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var callable = Callable.Through(gd.WrapCallable(pointers.Pin(pointers.New[gd.Callable](gd.UnsafeGet[gdunsafe.Callable](p_args, 1)))))
 		defer pointers.End(gd.InternalCallable(callable))
@@ -3463,7 +3463,7 @@ func (class) _body_set_force_integration_callback(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.Any, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3471,7 +3471,7 @@ func (class) _body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.Any
 	}
 }
 func (class) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Any, from Transform3D.BasisOrigin, motion Vector3.XYZ, margin float64, max_collisions int64, collide_separation_ray bool, recovery_as_collision bool, r_result Engine.Pointer[MotionResult]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var from = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3479,7 +3479,7 @@ func (class) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Any, fro
 		var max_collisions = gd.UnsafeGet[int64](p_args, 4)
 		var collide_separation_ray = gd.UnsafeGet[bool](p_args, 5)
 		var recovery_as_collision = gd.UnsafeGet[bool](p_args, 6)
-		var r_result = gdmemory.WrapPointer[MotionResult](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_result = gdmemory.WrapPointer[MotionResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body, from, motion, margin, max_collisions, collide_separation_ray, recovery_as_collision, r_result)
@@ -3487,7 +3487,7 @@ func (class) _body_test_motion(impl func(ptr gdclass.Receiver, body RID.Any, fro
 	}
 }
 func (class) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.Any) [1]gdclass.PhysicsDirectBodyState3D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3500,14 +3500,14 @@ func (class) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.Any
 	}
 }
 func (class) _soft_body_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _soft_body_update_rendering_server(impl func(ptr gdclass.Receiver, body RID.Any, rendering_server_handler [1]gdclass.PhysicsServer3DRenderingServerHandler)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var rendering_server_handler = [1]gdclass.PhysicsServer3DRenderingServerHandler{gdclass.NewPhysicsServer3DRenderingServerHandler(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -3517,7 +3517,7 @@ func (class) _soft_body_update_rendering_server(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _soft_body_set_space(impl func(ptr gdclass.Receiver, body RID.Any, space RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var space = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3525,7 +3525,7 @@ func (class) _soft_body_set_space(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _soft_body_get_space(impl func(ptr gdclass.Receiver, body RID.Any) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3533,7 +3533,7 @@ func (class) _soft_body_get_space(impl func(ptr gdclass.Receiver, body RID.Any) 
 	}
 }
 func (class) _soft_body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RID.Any, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var enable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3541,7 +3541,7 @@ func (class) _soft_body_set_ray_pickable(impl func(ptr gdclass.Receiver, body RI
 	}
 }
 func (class) _soft_body_set_collision_layer(impl func(ptr gdclass.Receiver, body RID.Any, layer int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var layer = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3549,7 +3549,7 @@ func (class) _soft_body_set_collision_layer(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (class) _soft_body_get_collision_layer(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3557,7 +3557,7 @@ func (class) _soft_body_get_collision_layer(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (class) _soft_body_set_collision_mask(impl func(ptr gdclass.Receiver, body RID.Any, mask int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mask = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3565,7 +3565,7 @@ func (class) _soft_body_set_collision_mask(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (class) _soft_body_get_collision_mask(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3573,7 +3573,7 @@ func (class) _soft_body_get_collision_mask(impl func(ptr gdclass.Receiver, body 
 	}
 }
 func (class) _soft_body_add_collision_exception(impl func(ptr gdclass.Receiver, body RID.Any, body_b RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_b = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3581,7 +3581,7 @@ func (class) _soft_body_add_collision_exception(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _soft_body_remove_collision_exception(impl func(ptr gdclass.Receiver, body RID.Any, body_b RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_b = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3589,7 +3589,7 @@ func (class) _soft_body_remove_collision_exception(impl func(ptr gdclass.Receive
 	}
 }
 func (class) _soft_body_get_collision_exceptions(impl func(ptr gdclass.Receiver, body RID.Any) Array.Contains[RID.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3602,7 +3602,7 @@ func (class) _soft_body_get_collision_exceptions(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, state PhysicsServer3D.BodyState, v variant.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		var v = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 2)))))
@@ -3612,7 +3612,7 @@ func (class) _soft_body_set_state(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _soft_body_get_state(impl func(ptr gdclass.Receiver, body RID.Any, state PhysicsServer3D.BodyState) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var state = gd.UnsafeGet[PhysicsServer3D.BodyState](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3626,7 +3626,7 @@ func (class) _soft_body_get_state(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _soft_body_set_transform(impl func(ptr gdclass.Receiver, body RID.Any, transform Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		self := gdclass.ReceiverOf(class)
@@ -3634,7 +3634,7 @@ func (class) _soft_body_set_transform(impl func(ptr gdclass.Receiver, body RID.A
 	}
 }
 func (class) _soft_body_set_simulation_precision(impl func(ptr gdclass.Receiver, body RID.Any, simulation_precision int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var simulation_precision = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3642,7 +3642,7 @@ func (class) _soft_body_set_simulation_precision(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _soft_body_get_simulation_precision(impl func(ptr gdclass.Receiver, body RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3650,7 +3650,7 @@ func (class) _soft_body_get_simulation_precision(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _soft_body_set_total_mass(impl func(ptr gdclass.Receiver, body RID.Any, total_mass float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var total_mass = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3658,7 +3658,7 @@ func (class) _soft_body_set_total_mass(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _soft_body_get_total_mass(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3666,7 +3666,7 @@ func (class) _soft_body_get_total_mass(impl func(ptr gdclass.Receiver, body RID.
 	}
 }
 func (class) _soft_body_set_linear_stiffness(impl func(ptr gdclass.Receiver, body RID.Any, linear_stiffness float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var linear_stiffness = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3674,7 +3674,7 @@ func (class) _soft_body_set_linear_stiffness(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_get_linear_stiffness(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3682,7 +3682,7 @@ func (class) _soft_body_get_linear_stiffness(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_set_shrinking_factor(impl func(ptr gdclass.Receiver, body RID.Any, shrinking_factor float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var shrinking_factor = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3690,7 +3690,7 @@ func (class) _soft_body_set_shrinking_factor(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_get_shrinking_factor(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3698,7 +3698,7 @@ func (class) _soft_body_get_shrinking_factor(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_set_pressure_coefficient(impl func(ptr gdclass.Receiver, body RID.Any, pressure_coefficient float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var pressure_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3706,7 +3706,7 @@ func (class) _soft_body_set_pressure_coefficient(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _soft_body_get_pressure_coefficient(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3714,7 +3714,7 @@ func (class) _soft_body_get_pressure_coefficient(impl func(ptr gdclass.Receiver,
 	}
 }
 func (class) _soft_body_set_damping_coefficient(impl func(ptr gdclass.Receiver, body RID.Any, damping_coefficient float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var damping_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3722,7 +3722,7 @@ func (class) _soft_body_set_damping_coefficient(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _soft_body_get_damping_coefficient(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3730,7 +3730,7 @@ func (class) _soft_body_get_damping_coefficient(impl func(ptr gdclass.Receiver, 
 	}
 }
 func (class) _soft_body_set_drag_coefficient(impl func(ptr gdclass.Receiver, body RID.Any, drag_coefficient float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var drag_coefficient = gd.UnsafeGet[float64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3738,7 +3738,7 @@ func (class) _soft_body_set_drag_coefficient(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_get_drag_coefficient(impl func(ptr gdclass.Receiver, body RID.Any) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3746,7 +3746,7 @@ func (class) _soft_body_get_drag_coefficient(impl func(ptr gdclass.Receiver, bod
 	}
 }
 func (class) _soft_body_set_mesh(impl func(ptr gdclass.Receiver, body RID.Any, mesh RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var mesh = gd.UnsafeGet[RID.Any](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3754,7 +3754,7 @@ func (class) _soft_body_set_mesh(impl func(ptr gdclass.Receiver, body RID.Any, m
 	}
 }
 func (class) _soft_body_get_bounds(impl func(ptr gdclass.Receiver, body RID.Any) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
@@ -3762,7 +3762,7 @@ func (class) _soft_body_get_bounds(impl func(ptr gdclass.Receiver, body RID.Any)
 	}
 }
 func (class) _soft_body_move_point(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64, global_position Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var global_position = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3771,7 +3771,7 @@ func (class) _soft_body_move_point(impl func(ptr gdclass.Receiver, body RID.Any,
 	}
 }
 func (class) _soft_body_get_point_global_position(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3780,14 +3780,14 @@ func (class) _soft_body_get_point_global_position(impl func(ptr gdclass.Receiver
 	}
 }
 func (class) _soft_body_remove_all_pinned_points(impl func(ptr gdclass.Receiver, body RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, body)
 	}
 }
 func (class) _soft_body_pin_point(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64, pin bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var pin = gd.UnsafeGet[bool](p_args, 2)
@@ -3796,7 +3796,7 @@ func (class) _soft_body_pin_point(impl func(ptr gdclass.Receiver, body RID.Any, 
 	}
 }
 func (class) _soft_body_is_point_pinned(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3805,7 +3805,7 @@ func (class) _soft_body_is_point_pinned(impl func(ptr gdclass.Receiver, body RID
 	}
 }
 func (class) _soft_body_apply_point_impulse(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3814,7 +3814,7 @@ func (class) _soft_body_apply_point_impulse(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (class) _soft_body_apply_point_force(impl func(ptr gdclass.Receiver, body RID.Any, point_index int64, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point_index = gd.UnsafeGet[int64](p_args, 1)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3823,7 +3823,7 @@ func (class) _soft_body_apply_point_force(impl func(ptr gdclass.Receiver, body R
 	}
 }
 func (class) _soft_body_apply_central_impulse(impl func(ptr gdclass.Receiver, body RID.Any, impulse Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var impulse = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3831,7 +3831,7 @@ func (class) _soft_body_apply_central_impulse(impl func(ptr gdclass.Receiver, bo
 	}
 }
 func (class) _soft_body_apply_central_force(impl func(ptr gdclass.Receiver, body RID.Any, force Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		var force = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3839,21 +3839,21 @@ func (class) _soft_body_apply_central_force(impl func(ptr gdclass.Receiver, body
 	}
 }
 func (class) _joint_create(impl func(ptr gdclass.Receiver) RID.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _joint_clear(impl func(ptr gdclass.Receiver, joint RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, joint)
 	}
 }
 func (class) _joint_make_pin(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, local_A Vector3.XYZ, body_B RID.Any, local_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_A = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3864,7 +3864,7 @@ func (class) _joint_make_pin(impl func(ptr gdclass.Receiver, joint RID.Any, body
 	}
 }
 func (class) _pin_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.PinJointParam, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.PinJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -3873,7 +3873,7 @@ func (class) _pin_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any,
 	}
 }
 func (class) _pin_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.PinJointParam) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.PinJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3882,7 +3882,7 @@ func (class) _pin_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any,
 	}
 }
 func (class) _pin_joint_set_local_a(impl func(ptr gdclass.Receiver, joint RID.Any, local_A Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var local_A = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3890,7 +3890,7 @@ func (class) _pin_joint_set_local_a(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _pin_joint_get_local_a(impl func(ptr gdclass.Receiver, joint RID.Any) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, joint)
@@ -3898,7 +3898,7 @@ func (class) _pin_joint_get_local_a(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _pin_joint_set_local_b(impl func(ptr gdclass.Receiver, joint RID.Any, local_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var local_B = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3906,7 +3906,7 @@ func (class) _pin_joint_set_local_b(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _pin_joint_get_local_b(impl func(ptr gdclass.Receiver, joint RID.Any) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, joint)
@@ -3914,7 +3914,7 @@ func (class) _pin_joint_get_local_b(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _joint_make_hinge(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, hinge_A Transform3D.BasisOrigin, body_B RID.Any, hinge_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var hinge_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -3925,7 +3925,7 @@ func (class) _joint_make_hinge(impl func(ptr gdclass.Receiver, joint RID.Any, bo
 	}
 }
 func (class) _joint_make_hinge_simple(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, pivot_A Vector3.XYZ, axis_A Vector3.XYZ, body_B RID.Any, pivot_B Vector3.XYZ, axis_B Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var pivot_A = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -3938,7 +3938,7 @@ func (class) _joint_make_hinge_simple(impl func(ptr gdclass.Receiver, joint RID.
 	}
 }
 func (class) _hinge_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.HingeJointParam, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.HingeJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -3947,7 +3947,7 @@ func (class) _hinge_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _hinge_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.HingeJointParam) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.HingeJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3956,7 +3956,7 @@ func (class) _hinge_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _hinge_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.Any, flag PhysicsServer3D.HingeJointFlag, enabled bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flag = gd.UnsafeGet[PhysicsServer3D.HingeJointFlag](p_args, 1)
 		var enabled = gd.UnsafeGet[bool](p_args, 2)
@@ -3965,7 +3965,7 @@ func (class) _hinge_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.Any
 	}
 }
 func (class) _hinge_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.Any, flag PhysicsServer3D.HingeJointFlag) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var flag = gd.UnsafeGet[PhysicsServer3D.HingeJointFlag](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3974,7 +3974,7 @@ func (class) _hinge_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.Any
 	}
 }
 func (class) _joint_make_slider(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, local_ref_A Transform3D.BasisOrigin, body_B RID.Any, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -3985,7 +3985,7 @@ func (class) _joint_make_slider(impl func(ptr gdclass.Receiver, joint RID.Any, b
 	}
 }
 func (class) _slider_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.SliderJointParam, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SliderJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -3994,7 +3994,7 @@ func (class) _slider_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.A
 	}
 }
 func (class) _slider_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.SliderJointParam) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.SliderJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4003,7 +4003,7 @@ func (class) _slider_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.A
 	}
 }
 func (class) _joint_make_cone_twist(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, local_ref_A Transform3D.BasisOrigin, body_B RID.Any, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -4014,7 +4014,7 @@ func (class) _joint_make_cone_twist(impl func(ptr gdclass.Receiver, joint RID.An
 	}
 }
 func (class) _cone_twist_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.ConeTwistJointParam, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.ConeTwistJointParam](p_args, 1)
 		var value = gd.UnsafeGet[float64](p_args, 2)
@@ -4023,7 +4023,7 @@ func (class) _cone_twist_joint_set_param(impl func(ptr gdclass.Receiver, joint R
 	}
 }
 func (class) _cone_twist_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any, param PhysicsServer3D.ConeTwistJointParam) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var param = gd.UnsafeGet[PhysicsServer3D.ConeTwistJointParam](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4032,7 +4032,7 @@ func (class) _cone_twist_joint_get_param(impl func(ptr gdclass.Receiver, joint R
 	}
 }
 func (class) _joint_make_generic_6dof(impl func(ptr gdclass.Receiver, joint RID.Any, body_A RID.Any, local_ref_A Transform3D.BasisOrigin, body_B RID.Any, local_ref_B Transform3D.BasisOrigin)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var body_A = gd.UnsafeGet[RID.Any](p_args, 1)
 		var local_ref_A = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 2))
@@ -4043,7 +4043,7 @@ func (class) _joint_make_generic_6dof(impl func(ptr gdclass.Receiver, joint RID.
 	}
 }
 func (class) _generic_6dof_joint_set_param(impl func(ptr gdclass.Receiver, joint RID.Any, axis Vector3.Axis, param PhysicsServer3D.G6DOFJointAxisParam, value float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var param = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisParam](p_args, 2)
@@ -4053,7 +4053,7 @@ func (class) _generic_6dof_joint_set_param(impl func(ptr gdclass.Receiver, joint
 	}
 }
 func (class) _generic_6dof_joint_get_param(impl func(ptr gdclass.Receiver, joint RID.Any, axis Vector3.Axis, param PhysicsServer3D.G6DOFJointAxisParam) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var param = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisParam](p_args, 2)
@@ -4063,7 +4063,7 @@ func (class) _generic_6dof_joint_get_param(impl func(ptr gdclass.Receiver, joint
 	}
 }
 func (class) _generic_6dof_joint_set_flag(impl func(ptr gdclass.Receiver, joint RID.Any, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag, enable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var flag = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisFlag](p_args, 2)
@@ -4073,7 +4073,7 @@ func (class) _generic_6dof_joint_set_flag(impl func(ptr gdclass.Receiver, joint 
 	}
 }
 func (class) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joint RID.Any, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var axis = gd.UnsafeGet[Vector3.Axis](p_args, 1)
 		var flag = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisFlag](p_args, 2)
@@ -4083,7 +4083,7 @@ func (class) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joint 
 	}
 }
 func (class) _joint_get_type(impl func(ptr gdclass.Receiver, joint RID.Any) PhysicsServer3D.JointType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, joint)
@@ -4091,7 +4091,7 @@ func (class) _joint_get_type(impl func(ptr gdclass.Receiver, joint RID.Any) Phys
 	}
 }
 func (class) _joint_set_solver_priority(impl func(ptr gdclass.Receiver, joint RID.Any, priority int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var priority = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4099,7 +4099,7 @@ func (class) _joint_set_solver_priority(impl func(ptr gdclass.Receiver, joint RI
 	}
 }
 func (class) _joint_get_solver_priority(impl func(ptr gdclass.Receiver, joint RID.Any) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, joint)
@@ -4107,7 +4107,7 @@ func (class) _joint_get_solver_priority(impl func(ptr gdclass.Receiver, joint RI
 	}
 }
 func (class) _joint_disable_collisions_between_bodies(impl func(ptr gdclass.Receiver, joint RID.Any, disable bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		var disable = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -4115,7 +4115,7 @@ func (class) _joint_disable_collisions_between_bodies(impl func(ptr gdclass.Rece
 	}
 }
 func (class) _joint_is_disabled_collisions_between_bodies(impl func(ptr gdclass.Receiver, joint RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, joint)
@@ -4123,65 +4123,65 @@ func (class) _joint_is_disabled_collisions_between_bodies(impl func(ptr gdclass.
 	}
 }
 func (class) _free_rid(impl func(ptr gdclass.Receiver, rid RID.Any)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, rid)
 	}
 }
 func (class) _set_active(impl func(ptr gdclass.Receiver, active bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var active = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, active)
 	}
 }
 func (class) _init(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _step(impl func(ptr gdclass.Receiver, step float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var step = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, step)
 	}
 }
 func (class) _sync(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _flush_queries(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _end_sync(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _finish(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _is_flushing_queries(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_process_info(impl func(ptr gdclass.Receiver, process_info PhysicsServer3D.ProcessInfo) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var process_info = gd.UnsafeGet[PhysicsServer3D.ProcessInfo](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, process_info)

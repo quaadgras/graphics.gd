@@ -200,7 +200,7 @@ func (self implementation) SetReadOnly(read_only bool) {
 When this virtual function is called, you must update your editor.
 */
 func (Instance) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -210,7 +210,7 @@ func (Instance) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.Extensi
 Called when the read-only status of the property is changed. It may be used to change custom controls into a read-only or modifiable state.
 */
 func (Instance) _set_read_only(impl func(ptr gdclass.Receiver, read_only bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var read_only = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, read_only)
@@ -522,13 +522,13 @@ func (self Instance) SetNameSplitRatio(value Float.X) Instance { //gd:EditorProp
 	return self
 }
 func (class) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _set_read_only(impl func(ptr gdclass.Receiver, read_only bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var read_only = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, read_only)

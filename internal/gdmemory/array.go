@@ -3,13 +3,14 @@ package gdmemory
 import (
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/variant/Array"
 )
 
 // ArrayContains wraps a raw engine pointer and element count into an [Array.Contains]
 // backed by the pointed-to memory. The returned array is valid until the next barrier.
-func ArrayContains[T any](ptr gdextension.Pointer, length int) Array.Contains[T] {
+func ArrayContains[T any](ptr gdunsafe.Pointer, length int) Array.Contains[T] {
 	return Array.Through[T](&enginePointerBackedArray[T]{
 		ptr: ptr,
 		cap: length,
@@ -19,7 +20,7 @@ func ArrayContains[T any](ptr gdextension.Pointer, length int) Array.Contains[T]
 
 // pointerBacked implements [Array.Proxy] over a contiguous region of engine memory.
 type enginePointerBackedArray[T any] struct {
-	ptr gdextension.Pointer
+	ptr gdunsafe.Pointer
 	cap int
 	rev uint64
 }
@@ -38,7 +39,7 @@ func (p *enginePointerBackedArray[T]) Index(_ complex128, i int) T {
 		panic("out of bounds")
 	}
 	var value T
-	CopyBufferToGo(p.ptr+gdextension.Pointer(offset), unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof([1]T{})))
+	CopyBufferToGo(p.ptr+gdunsafe.Pointer(offset), unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof([1]T{})))
 	return value
 }
 
@@ -51,7 +52,7 @@ func (p *enginePointerBackedArray[T]) SetIndex(_ complex128, i int, v T) {
 	if i < 0 || int(p.ptr)+offset > p.cap-elemSize {
 		panic("out of bounds")
 	}
-	copyIntoEngine(int(unsafe.Sizeof([1]T{})), unsafe.Pointer(&v), p.ptr+gdextension.Pointer(offset))
+	copyIntoEngine(int(unsafe.Sizeof([1]T{})), unsafe.Pointer(&v), p.ptr+gdunsafe.Pointer(offset))
 }
 
 func (p *enginePointerBackedArray[T]) Len(complex128) int { return p.cap }

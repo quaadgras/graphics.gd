@@ -206,7 +206,7 @@ Note: This method may be called outside [Node.Process] and [Node.PhysicsProcess]
 [Skeleton3D.Advance]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.Advance
 */
 func (Instance) _process_modification_with_delta(impl func(ptr gdclass.Receiver, delta Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(delta))
@@ -223,7 +223,7 @@ Override this virtual method to implement a custom skeleton modifier. You should
 [Skeleton3D]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D
 */
 func (Instance) _process_modification(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -233,7 +233,7 @@ func (Instance) _process_modification(impl func(ptr gdclass.Receiver)) (cb gd.Ex
 Called when the skeleton is changed.
 */
 func (Instance) _skeleton_changed(impl func(ptr gdclass.Receiver, old_skeleton Skeleton3D.Instance, new_skeleton Skeleton3D.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var old_skeleton = [1]gdclass.Skeleton3D{gdclass.NewSkeleton3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetSkeleton3D(old_skeleton[0])[0])
@@ -249,7 +249,7 @@ func (Instance) _skeleton_changed(impl func(ptr gdclass.Receiver, old_skeleton S
 Called when bone names and indices need to be validated, such as when entering the scene tree or changing skeleton.
 */
 func (Instance) _validate_bone_names(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -339,20 +339,20 @@ func (self Instance) SetInfluence(value Float.X) Instance { //gd:SkeletonModifie
 	return self
 }
 func (class) _process_modification_with_delta(impl func(ptr gdclass.Receiver, delta float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, delta)
 	}
 }
 func (class) _process_modification(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _skeleton_changed(impl func(ptr gdclass.Receiver, old_skeleton [1]gdclass.Skeleton3D, new_skeleton [1]gdclass.Skeleton3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var old_skeleton = [1]gdclass.Skeleton3D{gdclass.NewSkeleton3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetSkeleton3D(old_skeleton[0])[0])
@@ -364,7 +364,7 @@ func (class) _skeleton_changed(impl func(ptr gdclass.Receiver, old_skeleton [1]g
 	}
 }
 func (class) _validate_bone_names(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}

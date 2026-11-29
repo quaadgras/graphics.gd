@@ -169,9 +169,9 @@ Note: It is not useful to override this method in GDScript or C#. Only GDExtensi
 [ProcessSilence]: https://pkg.go.dev/graphics.gd/classdb/AudioEffectInstance#Interface
 */
 func (Instance) _process(impl func(ptr gdclass.Receiver, src_buffer Array.Contains[AudioFrame], r_dst_buffer Array.Contains[AudioFrame])) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_buffer_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
-		var r_dst_buffer_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 1)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_buffer_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
+		var r_dst_buffer_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 1)
 		var frame_count = gd.UnsafeGet[int64](p_args, 2)
 		var src_buffer = gdmemory.ArrayContains[AudioFrame](src_buffer_ptr, int(frame_count))
 		var r_dst_buffer = gdmemory.ArrayContains[AudioFrame](r_dst_buffer_ptr, int(frame_count))
@@ -189,7 +189,7 @@ Should return true to force the [AudioServer] to always call [Process], even if 
 [Process]: https://pkg.go.dev/graphics.gd/classdb/AudioEffectInstance#Interface
 */
 func (Instance) _process_silence(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -238,17 +238,17 @@ func New() Instance {
 	return casted
 }
 func (class) _process(impl func(ptr gdclass.Receiver, src_buffer Engine.Pointer[AudioFrame], r_dst_buffer Engine.Pointer[AudioFrame], frame_count int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
-		var r_dst_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var r_dst_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		var frame_count = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		impl(self, src_buffer, r_dst_buffer, frame_count)
 	}
 }
 func (class) _process_silence(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

@@ -47,7 +47,7 @@ func Recover() {
 func RecoverCall(call_error gdextension.Returns[gdextension.CallError]) {
 	if !traceCrash {
 		if err := recover(); err != nil {
-			gdmemory.Set(gdextension.Pointer(call_error), gdextension.CallError{})
+			gdmemory.Set(gdunsafe.Pointer(call_error), gdextension.CallError{})
 			recovery(err)
 		}
 	}

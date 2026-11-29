@@ -6,13 +6,13 @@ import (
 	"reflect"
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 )
 
 // Pointer is a typed pointer to a value of type T in engine memory.
 type Pointer[T any] struct {
 	_   [0]func(T) // prevent comparison/conversion
-	raw gdextension.Pointer
+	raw gdunsafe.Pointer
 	rev uint64
 	cap uintptr
 }
@@ -60,7 +60,7 @@ func New[T comparable](val T) Pointer[T] {
 }
 
 // WrapPointer wraps a raw engine pointer into a barrier-checked [Pointer].
-func WrapPointer[T any](ptr gdextension.Pointer) Pointer[T] {
+func WrapPointer[T any](ptr gdunsafe.Pointer) Pointer[T] {
 	return Pointer[T]{
 		raw: ptr,
 		rev: barrier,
@@ -69,7 +69,7 @@ func WrapPointer[T any](ptr gdextension.Pointer) Pointer[T] {
 }
 
 // UnwrapPointer extracts the raw engine pointer from a [Pointer].
-func UnwrapPointer[T any](p Pointer[T]) gdextension.Pointer {
+func UnwrapPointer[T any](p Pointer[T]) gdunsafe.Pointer {
 	if p.rev != barrier {
 		panic("invalidated Engine.Pointer")
 	}

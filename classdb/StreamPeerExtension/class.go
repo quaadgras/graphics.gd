@@ -156,10 +156,10 @@ func (self implementation) GetAvailableBytes() (_ int) {
 	return
 }
 func (Instance) _get_data(impl func(ptr gdclass.Receiver, r_buffer Packed.Bytes, r_received Engine.Pointer[int32]) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var r_buffer_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var r_buffer_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
 		var r_bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		var r_buffer = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](r_buffer_ptr, int(r_bytes)))}
 		self := gdclass.ReceiverOf(class)
@@ -173,10 +173,10 @@ func (Instance) _get_data(impl func(ptr gdclass.Receiver, r_buffer Packed.Bytes,
 	}
 }
 func (Instance) _get_partial_data(impl func(ptr gdclass.Receiver, r_buffer Packed.Bytes, r_received Engine.Pointer[int32]) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var r_buffer_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var r_buffer_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
 		var r_bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		var r_buffer = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](r_buffer_ptr, int(r_bytes)))}
 		self := gdclass.ReceiverOf(class)
@@ -190,10 +190,10 @@ func (Instance) _get_partial_data(impl func(ptr gdclass.Receiver, r_buffer Packe
 	}
 }
 func (Instance) _put_data(impl func(ptr gdclass.Receiver, data Packed.Bytes, r_sent Engine.Pointer[int32]) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var data_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var data_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
 		var bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		var data = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](data_ptr, int(bytes)))}
 		self := gdclass.ReceiverOf(class)
@@ -207,10 +207,10 @@ func (Instance) _put_data(impl func(ptr gdclass.Receiver, data Packed.Bytes, r_s
 	}
 }
 func (Instance) _put_partial_data(impl func(ptr gdclass.Receiver, data Packed.Bytes, r_sent Engine.Pointer[int32]) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var data_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var data_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
 		var bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		defer gdmemory.Barrier()
 		var data = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](data_ptr, int(bytes)))}
 		self := gdclass.ReceiverOf(class)
@@ -224,7 +224,7 @@ func (Instance) _put_partial_data(impl func(ptr gdclass.Receiver, data Packed.By
 	}
 }
 func (Instance) _get_available_bytes(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -273,11 +273,11 @@ func New() Instance {
 	return casted
 }
 func (class) _get_data(impl func(ptr gdclass.Receiver, r_buffer Engine.Pointer[byte], r_bytes int64, r_received Engine.Pointer[int32]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var r_buffer = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var r_buffer = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var r_bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, r_buffer, r_bytes, r_received)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(ret)
@@ -289,11 +289,11 @@ func (class) _get_data(impl func(ptr gdclass.Receiver, r_buffer Engine.Pointer[b
 	}
 }
 func (class) _get_partial_data(impl func(ptr gdclass.Receiver, r_buffer Engine.Pointer[byte], r_bytes int64, r_received Engine.Pointer[int32]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var r_buffer = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var r_buffer = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var r_bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_received = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, r_buffer, r_bytes, r_received)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(ret)
@@ -305,11 +305,11 @@ func (class) _get_partial_data(impl func(ptr gdclass.Receiver, r_buffer Engine.P
 	}
 }
 func (class) _put_data(impl func(ptr gdclass.Receiver, data Engine.Pointer[byte], bytes int64, r_sent Engine.Pointer[int32]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var data = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var data = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, data, bytes, r_sent)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(ret)
@@ -321,11 +321,11 @@ func (class) _put_data(impl func(ptr gdclass.Receiver, data Engine.Pointer[byte]
 	}
 }
 func (class) _put_partial_data(impl func(ptr gdclass.Receiver, data Engine.Pointer[byte], bytes int64, r_sent Engine.Pointer[int32]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var data = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var data = gdmemory.WrapPointer[byte](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var bytes = gd.UnsafeGet[int64](p_args, 1)
-		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 2))
+		var r_sent = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 2))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, data, bytes, r_sent)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(ret)
@@ -337,7 +337,7 @@ func (class) _put_partial_data(impl func(ptr gdclass.Receiver, data Engine.Point
 	}
 }
 func (class) _get_available_bytes(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

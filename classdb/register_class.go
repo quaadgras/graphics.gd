@@ -960,7 +960,7 @@ type instanceImplementation struct {
 	// engineMemory holds the allocations behind the class's
 	// [Engine.Allocated] fields, handed back when the engine frees the
 	// instance (instanceTable.Del).
-	engineMemory []gdextension.Pointer
+	engineMemory []gdunsafe.Pointer
 
 	// itab caches the interface type-word for (*Type, gdclass.Pointer). It is
 	// static per class, so once resolved every subsequent [Interface] call can
@@ -1173,7 +1173,7 @@ func (instance *instanceImplementation) ownedByEngine(engine bool) {
 	instance.pinner.Unpin()
 }
 
-func (instance *instanceImplementation) CallVirtual(virtual gd.ExtensionClassCallVirtualFunc, args, back gdextension.Pointer) {
+func (instance *instanceImplementation) CallVirtual(virtual gd.ExtensionClassCallVirtualFunc, args, back gdunsafe.Pointer) {
 	val, ok := instance.Interface()
 	if !ok {
 		return

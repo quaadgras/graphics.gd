@@ -199,7 +199,7 @@ Override to add internal import options. These will appear in the 3D scene impor
 [AddImportOptionAdvanced]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin#Instance.AddImportOptionAdvanced
 */
 func (Instance) _get_internal_import_options(impl func(ptr gdclass.Receiver, category int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(category))
@@ -210,7 +210,7 @@ func (Instance) _get_internal_import_options(impl func(ptr gdclass.Receiver, cat
 Should return true to show the given option, false to hide the given option, or null to ignore.
 */
 func (Instance) _get_internal_option_visibility(impl func(ptr gdclass.Receiver, category int, for_animation bool, option string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -230,7 +230,7 @@ func (Instance) _get_internal_option_visibility(impl func(ptr gdclass.Receiver, 
 Should return true if the 3D view of the import dialog needs to update when changing the given option.
 */
 func (Instance) _get_internal_option_update_view_required(impl func(ptr gdclass.Receiver, category int, option string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(option))
@@ -249,7 +249,7 @@ func (Instance) _get_internal_option_update_view_required(impl func(ptr gdclass.
 Process a specific node or resource for a given category.
 */
 func (Instance) _internal_process(impl func(ptr gdclass.Receiver, category int, base_node Node.Instance, node Node.Instance, resource Resource.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var base_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -272,7 +272,7 @@ Override to add general import options. These will appear in the main import doc
 [AddImportOptionAdvanced]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin#Instance.AddImportOptionAdvanced
 */
 func (Instance) _get_import_options(impl func(ptr gdclass.Receiver, path string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
@@ -284,7 +284,7 @@ func (Instance) _get_import_options(impl func(ptr gdclass.Receiver, path string)
 Should return true to show the given option, false to hide the given option, or null to ignore.
 */
 func (Instance) _get_option_visibility(impl func(ptr gdclass.Receiver, path string, for_animation bool, option string) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
@@ -307,7 +307,7 @@ Pre-process the scene. This function is called right after the scene format load
 Pre-process may be used to adjust internal import options in the "nodes", "meshes", "animations" or "materials" keys inside get_option_value("_subresources").
 */
 func (Instance) _pre_process(impl func(ptr gdclass.Receiver, scene Node.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
@@ -320,7 +320,7 @@ func (Instance) _pre_process(impl func(ptr gdclass.Receiver, scene Node.Instance
 Post-process the scene. This function is called after the final scene has been configured.
 */
 func (Instance) _post_process(impl func(ptr gdclass.Receiver, scene Node.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
@@ -408,14 +408,14 @@ func New() Instance {
 	return casted
 }
 func (class) _get_internal_import_options(impl func(ptr gdclass.Receiver, category int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, category)
 	}
 }
 func (class) _get_internal_option_visibility(impl func(ptr gdclass.Receiver, category int64, for_animation bool, option String.Readable) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
@@ -431,7 +431,7 @@ func (class) _get_internal_option_visibility(impl func(ptr gdclass.Receiver, cat
 	}
 }
 func (class) _get_internal_option_update_view_required(impl func(ptr gdclass.Receiver, category int64, option String.Readable) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var option = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(option))
@@ -446,7 +446,7 @@ func (class) _get_internal_option_update_view_required(impl func(ptr gdclass.Rec
 	}
 }
 func (class) _internal_process(impl func(ptr gdclass.Receiver, category int64, base_node [1]gdclass.Node, node [1]gdclass.Node, resource [1]gdclass.Resource)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var category = gd.UnsafeGet[int64](p_args, 0)
 		var base_node = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -462,7 +462,7 @@ func (class) _internal_process(impl func(ptr gdclass.Receiver, category int64, b
 	}
 }
 func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
@@ -470,7 +470,7 @@ func (class) _get_import_options(impl func(ptr gdclass.Receiver, path String.Rea
 	}
 }
 func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.Readable, for_animation bool, option String.Readable) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var for_animation = gd.UnsafeGet[bool](p_args, 1)
@@ -487,7 +487,7 @@ func (class) _get_option_visibility(impl func(ptr gdclass.Receiver, path String.
 	}
 }
 func (class) _pre_process(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
@@ -496,7 +496,7 @@ func (class) _pre_process(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node)
 	}
 }
 func (class) _post_process(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])

@@ -272,7 +272,7 @@ Virtual method to override the surface count for a custom class extending [Mesh]
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _get_surface_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -285,7 +285,7 @@ Virtual method to override the surface array length for a custom class extending
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_array_len(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -299,7 +299,7 @@ Virtual method to override the surface array index length for a custom class ext
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_array_index_len(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -313,7 +313,7 @@ Virtual method to override the surface arrays for a custom class extending [Mesh
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_arrays(impl func(ptr gdclass.Receiver, index int) []any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -332,7 +332,7 @@ Virtual method to override the blend shape arrays for a custom class extending [
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_blend_shape_arrays(impl func(ptr gdclass.Receiver, index int) [][]any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -351,7 +351,7 @@ Virtual method to override the surface LODs for a custom class extending [Mesh].
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_lods(impl func(ptr gdclass.Receiver, index int) map[float32][]int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -370,7 +370,7 @@ Virtual method to override the surface format for a custom class extending [Mesh
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_format(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -384,7 +384,7 @@ Virtual method to override the surface primitive type for a custom class extendi
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_primitive_type(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -398,7 +398,7 @@ Virtual method to override the setting of a 'material' at the given 'index' for 
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_set_material(impl func(ptr gdclass.Receiver, index int, material Material.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -414,7 +414,7 @@ Virtual method to override the surface material for a custom class extending [Me
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _surface_get_material(impl func(ptr gdclass.Receiver, index int) Material.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -428,7 +428,7 @@ Virtual method to override the number of blend shapes for a custom class extendi
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _get_blend_shape_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -441,7 +441,7 @@ Virtual method to override the retrieval of blend shape names for a custom class
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _get_blend_shape_name(impl func(ptr gdclass.Receiver, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -460,7 +460,7 @@ Virtual method to override the names of blend shapes for a custom class extendin
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _set_blend_shape_name(impl func(ptr gdclass.Receiver, index int, name string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(name))
@@ -476,7 +476,7 @@ Virtual method to override the [AABB.PositionSize] for a custom class extending 
 [Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
 */
 func (Instance) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, AABB.PositionSize(ret))
@@ -674,14 +674,14 @@ func (self Instance) SetLightmapSizeHint(value Vector2i.XY) Instance { //gd:Mesh
 	return self
 }
 func (class) _get_surface_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _surface_get_array_len(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -689,7 +689,7 @@ func (class) _surface_get_array_len(impl func(ptr gdclass.Receiver, index int64)
 	}
 }
 func (class) _surface_get_array_index_len(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -697,7 +697,7 @@ func (class) _surface_get_array_index_len(impl func(ptr gdclass.Receiver, index 
 	}
 }
 func (class) _surface_get_arrays(impl func(ptr gdclass.Receiver, index int64) Array.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -710,7 +710,7 @@ func (class) _surface_get_arrays(impl func(ptr gdclass.Receiver, index int64) Ar
 	}
 }
 func (class) _surface_get_blend_shape_arrays(impl func(ptr gdclass.Receiver, index int64) Array.Contains[Array.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -723,7 +723,7 @@ func (class) _surface_get_blend_shape_arrays(impl func(ptr gdclass.Receiver, ind
 	}
 }
 func (class) _surface_get_lods(impl func(ptr gdclass.Receiver, index int64) Dictionary.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -736,7 +736,7 @@ func (class) _surface_get_lods(impl func(ptr gdclass.Receiver, index int64) Dict
 	}
 }
 func (class) _surface_get_format(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -744,7 +744,7 @@ func (class) _surface_get_format(impl func(ptr gdclass.Receiver, index int64) in
 	}
 }
 func (class) _surface_get_primitive_type(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -752,7 +752,7 @@ func (class) _surface_get_primitive_type(impl func(ptr gdclass.Receiver, index i
 	}
 }
 func (class) _surface_set_material(impl func(ptr gdclass.Receiver, index int64, material [1]gdclass.Material)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var material = [1]gdclass.Material{gdclass.NewMaterial(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -762,7 +762,7 @@ func (class) _surface_set_material(impl func(ptr gdclass.Receiver, index int64, 
 	}
 }
 func (class) _surface_get_material(impl func(ptr gdclass.Receiver, index int64) [1]gdclass.Material) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -770,14 +770,14 @@ func (class) _surface_get_material(impl func(ptr gdclass.Receiver, index int64) 
 	}
 }
 func (class) _get_blend_shape_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_blend_shape_name(impl func(ptr gdclass.Receiver, index int64) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -790,7 +790,7 @@ func (class) _get_blend_shape_name(impl func(ptr gdclass.Receiver, index int64) 
 	}
 }
 func (class) _set_blend_shape_name(impl func(ptr gdclass.Receiver, index int64, name String.Name)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		var name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(name))
@@ -799,7 +799,7 @@ func (class) _set_blend_shape_name(impl func(ptr gdclass.Receiver, index int64, 
 	}
 }
 func (class) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

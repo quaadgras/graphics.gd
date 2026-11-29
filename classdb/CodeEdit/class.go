@@ -292,7 +292,7 @@ func (self implementation) FilterCodeCompletionCandidates(candidates []Completio
 Override this method to define how the selected entry should be inserted. If 'replace' is true, any existing text should be replaced.
 */
 func (Instance) _confirm_code_completion(impl func(ptr gdclass.Receiver, replace bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var replace = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, replace)
@@ -303,7 +303,7 @@ func (Instance) _confirm_code_completion(impl func(ptr gdclass.Receiver, replace
 Override this method to define what happens when the user requests code completion. If 'force' is true, any checks should be bypassed.
 */
 func (Instance) _request_code_completion(impl func(ptr gdclass.Receiver, force bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
@@ -318,7 +318,7 @@ Both 'candidates' and the return is an slice of data structure, see [GetCodeComp
 [GetCodeCompletionOption]: https://pkg.go.dev/graphics.gd/classdb/CodeEdit#Instance.GetCodeCompletionOption
 */
 func (Instance) _filter_code_completion_candidates(impl func(ptr gdclass.Receiver, candidates []CompletionInfo) []CompletionInfo) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var candidates = Array.Through(gd.WrapArray[Dictionary.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(candidates))
 		self := gdclass.ReceiverOf(class)
@@ -1399,21 +1399,21 @@ func (self Instance) SetAutoBraceCompletionPairs(value map[any]any) Instance { /
 	return self
 }
 func (class) _confirm_code_completion(impl func(ptr gdclass.Receiver, replace bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var replace = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, replace)
 	}
 }
 func (class) _request_code_completion(impl func(ptr gdclass.Receiver, force bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var force = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, force)
 	}
 }
 func (class) _filter_code_completion_candidates(impl func(ptr gdclass.Receiver, candidates Array.Contains[Dictionary.Any]) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var candidates = Array.Through(gd.WrapArray[Dictionary.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(candidates))
 		self := gdclass.ReceiverOf(class)

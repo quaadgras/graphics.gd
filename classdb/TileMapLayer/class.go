@@ -281,7 +281,7 @@ Note: If the result of this function should change, use [NotifyRuntimeTileDataUp
 [TileMapLayer]: https://pkg.go.dev/graphics.gd/classdb/TileMapLayer
 */
 func (Instance) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, coords Vector2i.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, coords)
@@ -304,7 +304,7 @@ Note: If the properties of 'tile_data' object should change over time, use [Noti
 [UseTileDataRuntimeUpdate]: https://pkg.go.dev/graphics.gd/classdb/TileMapLayer#Interface
 */
 func (Instance) _tile_data_runtime_update(impl func(ptr gdclass.Receiver, coords Vector2i.XY, tile_data TileData.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var tile_data = [1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -336,7 +336,7 @@ Warning: Implementing this method may degrade the [TileMapLayer]'s performance.
 [UpdateInternals]: https://pkg.go.dev/graphics.gd/classdb/TileMapLayer#Instance.UpdateInternals
 */
 func (Instance) _update_cells(impl func(ptr gdclass.Receiver, coords []Vector2i.XY, forced_cleanup bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = Array.Through(gd.WrapArray[Vector2i.XY](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(coords))
 		var forced_cleanup = gd.UnsafeGet[bool](p_args, 1)
@@ -975,7 +975,7 @@ func (self Instance) SetNavigationVisibilityMode(value DebugVisibilityMode) Inst
 	return self
 }
 func (class) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, coords Vector2i.XY) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, coords)
@@ -983,7 +983,7 @@ func (class) _use_tile_data_runtime_update(impl func(ptr gdclass.Receiver, coord
 	}
 }
 func (class) _tile_data_runtime_update(impl func(ptr gdclass.Receiver, coords Vector2i.XY, tile_data [1]gdclass.TileData)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var tile_data = [1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
 
@@ -993,7 +993,7 @@ func (class) _tile_data_runtime_update(impl func(ptr gdclass.Receiver, coords Ve
 	}
 }
 func (class) _update_cells(impl func(ptr gdclass.Receiver, coords Array.Contains[Vector2i.XY], forced_cleanup bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var coords = Array.Through(gd.WrapArray[Vector2i.XY](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(coords))
 		var forced_cleanup = gd.UnsafeGet[bool](p_args, 1)

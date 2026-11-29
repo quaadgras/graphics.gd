@@ -178,7 +178,7 @@ func (self implementation) PostImport(scene Node.Instance) (_ Object.Instance) {
 Called after the scene was imported. This method must return the modified version of the scene.
 */
 func (Instance) _post_import(impl func(ptr gdclass.Receiver, scene Node.Instance) Object.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
@@ -242,7 +242,7 @@ func New() Instance {
 	return casted
 }
 func (class) _post_import(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node) [1]gdreference.Object) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var scene = [1]gdclass.Node{gdclass.NewNode(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])

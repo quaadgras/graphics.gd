@@ -163,7 +163,7 @@ func (self implementation) ProcessCustomFx(char_fx CharFXTransform.Instance) (_ 
 Override this method to modify properties in 'char_fx'. The method must return true if the character could be transformed successfully. If the method returns false, it will skip transformation to avoid displaying broken text.
 */
 func (Instance) _process_custom_fx(impl func(ptr gdclass.Receiver, char_fx CharFXTransform.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var char_fx = [1]gdclass.CharFXTransform{gdclass.NewCharFXTransform(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCharFXTransform(char_fx[0])[0])
@@ -215,7 +215,7 @@ func New() Instance {
 	return casted
 }
 func (class) _process_custom_fx(impl func(ptr gdclass.Receiver, char_fx [1]gdclass.CharFXTransform) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var char_fx = [1]gdclass.CharFXTransform{gdclass.NewCharFXTransform(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetCharFXTransform(char_fx[0])[0])

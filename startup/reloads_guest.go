@@ -128,7 +128,7 @@ var reloadsGuest atomic.Pointer[reloadsGuestExports]
 func reloadsCall(fn api.Function, stack []uint64) { reloadsCallPooled(fn, stack) }
 
 func reloadsNameOf(name uint64) string {
-	return pointers.Raw[gd.StringName](gdextension.StringName{gdextension.Pointer(name)}).String()
+	return pointers.Raw[gd.StringName](gdextension.StringName{gdunsafe.Pointer(name)}).String()
 }
 
 // What the guest registers. Godot's unregister_extension_class frees method
@@ -397,7 +397,7 @@ func (c *reloadsCallable) UnsafeString() gdunsafe.String {
 	}
 	stack := []uint64{c.id}
 	reloadsCall(g.on_callable_to_string, stack)
-	return gdcast.String(gdextension.String{gdextension.Pointer(stack[0])})
+	return gdcast.String(gdextension.String{gdunsafe.Pointer(stack[0])})
 }
 
 func (c *reloadsCallable) ArgumentCount() int {
@@ -569,7 +569,7 @@ func (reloadsExtension) InstanceString(instance uintptr) gdunsafe.String {
 	}
 	stack := []uint64{uint64(instance)}
 	reloadsCall(g.on_instance_to_string, stack)
-	return gdcast.String(gdextension.String{gdextension.Pointer(stack[0])})
+	return gdcast.String(gdextension.String{gdunsafe.Pointer(stack[0])})
 }
 
 func (reloadsExtension) InstanceReference(instance uintptr, increment bool) {

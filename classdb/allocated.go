@@ -7,8 +7,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-
-	"graphics.gd/internal/gdextension"
 )
 
 // allocatedElem reports whether a field type is an instantiation of
@@ -27,8 +25,8 @@ func allocatedElem(rtype reflect.Type) (reflect.Type, bool) {
 // engine was just allocating the instance's own object — the two halves
 // of the instance end up neighbours. The allocations are returned so the
 // instance can hand them back when the engine frees it.
-func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdextension.Pointer {
-	var allocs []gdextension.Pointer
+func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdunsafe.Pointer {
+	var allocs []gdunsafe.Pointer
 	for i := range rtype.NumField() {
 		field := rtype.Field(i)
 		elem, ok := allocatedElem(field.Type)
@@ -38,7 +36,7 @@ func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdextension.Point
 		if pointersIn(elem) {
 			panic(fmt.Sprintf("classdb: %s.%s: Engine.Allocated[%s] can hold a Go pointer, which the collector would not see", rtype, field.Name, elem))
 		}
-		addr := gdextension.Pointer(gdunsafe.Alloc(uintptr(int(elem.Size()))))
+		addr := gdunsafe.Pointer(gdunsafe.Alloc(uintptr(int(elem.Size()))))
 		gdunsafe.MutablePointer(addr).Clear(uintptr(int(elem.Size())))
 		*(*unsafe.Pointer)(unsafe.Add(base, field.Offset)) = unsafe.Pointer(uintptr(addr))
 		allocs = append(allocs, addr)

@@ -12,7 +12,7 @@ import (
 // Where the engine's memory is not this program's (the web, and the guest
 // of the reloads host), it is read and written through graphics.gd.
 
-func Get[T gdextension.AnyVariant | gdextension.CallError](frame gdextension.Pointer) (value T) {
+func Get[T gdextension.AnyVariant | gdextension.CallError](frame gdunsafe.Pointer) (value T) {
 	if frame == 0 {
 		panic("nil pointer dereference")
 	}
@@ -20,14 +20,14 @@ func Get[T gdextension.AnyVariant | gdextension.CallError](frame gdextension.Poi
 	return value
 }
 
-func Set[T gdextension.AnyVariant | gdextension.CallError](frame gdextension.Pointer, value T) {
+func Set[T gdextension.AnyVariant | gdextension.CallError](frame gdunsafe.Pointer, value T) {
 	if frame == 0 {
 		panic("nil pointer dereference")
 	}
 	gdunsafe.MutablePointer(frame).Write(unsafe.Pointer(&value), unsafe.Sizeof(value))
 }
 
-func IntoSlice[T gdextension.Packable](ptr gdextension.Pointer, len int) []T {
+func IntoSlice[T gdextension.Packable](ptr gdunsafe.Pointer, len int) []T {
 	if len == 0 {
 		return []T{}
 	}
@@ -39,7 +39,7 @@ func IntoSlice[T gdextension.Packable](ptr gdextension.Pointer, len int) []T {
 	return slice
 }
 
-func LoadSlice[T gdextension.Packable](ptr gdextension.Pointer, slice []T) {
+func LoadSlice[T gdextension.Packable](ptr gdunsafe.Pointer, slice []T) {
 	if len(slice) == 0 {
 		return
 	}
@@ -53,11 +53,11 @@ func IndexVariants(addr gdextension.Accepts[gdextension.Variant], len, idx int) 
 	if addr == [1]gdextension.Accepts[gdextension.Variant]{}[0] {
 		panic("nil pointer dereference")
 	}
-	ptr := Get[gdextension.Object](gdextension.Pointer(addr) + gdextension.Pointer(idx)*gdextension.Pointer(unsafe.Sizeof(gdextension.Pointer(0))))
+	ptr := Get[gdextension.Object](gdunsafe.Pointer(addr) + gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(gdunsafe.Pointer(0))))
 	if ptr == 0 {
 		return gdextension.Variant{}
 	}
-	return Get[gdextension.Variant](gdextension.Pointer(ptr))
+	return Get[gdextension.Variant](gdunsafe.Pointer(ptr))
 }
 
 func (ptr *Pointer[T]) UnsafePointer() (unsafe.Pointer, bool) {

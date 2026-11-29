@@ -173,7 +173,7 @@ func (self implementation) TestMask(point Vector2.XY, rect Rect2.PositionSize) (
 	return
 }
 func (Instance) _draw(impl func(ptr gdclass.Receiver, to_canvas_item RID.CanvasItem, rect Rect2.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var to_canvas_item = gd.UnsafeGet[RID.Any](p_args, 0)
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -182,7 +182,7 @@ func (Instance) _draw(impl func(ptr gdclass.Receiver, to_canvas_item RID.CanvasI
 	}
 }
 func (Instance) _get_draw_rect(impl func(ptr gdclass.Receiver, rect Rect2.PositionSize) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, rect)
@@ -196,14 +196,14 @@ Virtual method to be implemented by the user. Returns a custom minimum size that
 [GetMinimumSize]: https://pkg.go.dev/graphics.gd/classdb/StyleBox#Instance.GetMinimumSize
 */
 func (Instance) _get_minimum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, Vector2.XY(ret))
 	}
 }
 func (Instance) _test_mask(impl func(ptr gdclass.Receiver, point Vector2.XY, rect Rect2.PositionSize) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var point = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -388,7 +388,7 @@ func (self Instance) SetContentMarginBottom(value Float.X) Instance { //gd:Style
 	return self
 }
 func (class) _draw(impl func(ptr gdclass.Receiver, to_canvas_item RID.Any, rect Rect2.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var to_canvas_item = gd.UnsafeGet[RID.Any](p_args, 0)
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -396,7 +396,7 @@ func (class) _draw(impl func(ptr gdclass.Receiver, to_canvas_item RID.Any, rect 
 	}
 }
 func (class) _get_draw_rect(impl func(ptr gdclass.Receiver, rect Rect2.PositionSize) Rect2.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, rect)
@@ -404,14 +404,14 @@ func (class) _get_draw_rect(impl func(ptr gdclass.Receiver, rect Rect2.PositionS
 	}
 }
 func (class) _get_minimum_size(impl func(ptr gdclass.Receiver) Vector2.XY) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _test_mask(impl func(ptr gdclass.Receiver, point Vector2.XY, rect Rect2.PositionSize) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var point = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		var rect = gd.UnsafeGet[Rect2.PositionSize](p_args, 1)
 		self := gdclass.ReceiverOf(class)

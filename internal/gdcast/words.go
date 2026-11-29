@@ -49,6 +49,6 @@ func MethodWord(m gdunsafe.Method) gdunsafe.Method {
 	return To[gdunsafe.Method](m)
 }
 func VariantWord(v gdunsafe.Variant) gdextension.Variant { return gdextension.Variant(v) }
-func PointerWord(p gdunsafe.Pointer) gdextension.Pointer { return gdextension.Pointer(p) }
+func PointerWord(p gdunsafe.Pointer) gdunsafe.Pointer    { return gdunsafe.Pointer(p) }
 func ErrorWord(err gdunsafe.Error) gdextension.CallError { return To[gdextension.CallError](err) }
 func Error(err gdextension.CallError) gdunsafe.Error     { return To[gdunsafe.Error](err) }

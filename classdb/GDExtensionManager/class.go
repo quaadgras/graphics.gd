@@ -231,8 +231,8 @@ func (self class) LoadExtensionFromFunction(path String.Readable, init_func uint
 	once.Do(singleton)
 	r_args := struct {
 		path      gdunsafe.String
-		init_func gdextension.Pointer
-	}{pointers.Get(gd.InternalString(path)), gdextension.Pointer(init_func)}
+		init_func gdunsafe.Pointer
+	}{pointers.Get(gd.InternalString(path)), gdunsafe.Pointer(init_func)}
 	var r_ret = gdcast.To[LoadStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.load_extension_from_function, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = r_ret

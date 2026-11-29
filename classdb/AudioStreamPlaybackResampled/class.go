@@ -169,8 +169,8 @@ Called by [BeginResample] to mix an [AudioStream] to [AudioServer.GetMixRate]. U
 [GetStreamSamplingRate]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamPlaybackResampled#Interface
 */
 func (Instance) _mix_resampled(impl func(ptr gdclass.Receiver, dst_buffer Array.Contains[AudioFrame]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var dst_buffer_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 0)
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var dst_buffer_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 0)
 		var frame_count = gd.UnsafeGet[int64](p_args, 1)
 		var dst_buffer = gdmemory.ArrayContains[AudioFrame](dst_buffer_ptr, int(frame_count))
 		self := gdclass.ReceiverOf(class)
@@ -185,7 +185,7 @@ Returns an [AudioStream]'s sample rate, in Hz. Used to perform resampling.
 [AudioStream]: https://pkg.go.dev/graphics.gd/classdb/AudioStream
 */
 func (Instance) _get_stream_sampling_rate(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -244,8 +244,8 @@ func New() Instance {
 	return casted
 }
 func (class) _mix_resampled(impl func(ptr gdclass.Receiver, dst_buffer Engine.Pointer[AudioFrame], frame_count int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var dst_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdextension.Pointer](p_args, 0))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var dst_buffer = gdmemory.WrapPointer[AudioFrame](gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer gdmemory.Barrier()
 		var frame_count = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -254,7 +254,7 @@ func (class) _mix_resampled(impl func(ptr gdclass.Receiver, dst_buffer Engine.Po
 	}
 }
 func (class) _get_stream_sampling_rate(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)

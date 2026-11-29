@@ -194,7 +194,7 @@ Note: Relevant built-in options ("Load", "Copy", "Paste", etc.) are automaticall
 [PopupMenu]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu
 */
 func (Instance) _set_create_options(impl func(ptr gdclass.Receiver, menu_node Object.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var menu_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(menu_node[0])
 		self := gdclass.ReceiverOf(class)
@@ -208,7 +208,7 @@ This virtual method can be implemented to handle context menu items not handled 
 [SetCreateOptions]: https://pkg.go.dev/graphics.gd/classdb/EditorResourcePicker#Interface
 */
 func (Instance) _handle_menu_selected(impl func(ptr gdclass.Receiver, id int) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(id))
@@ -333,7 +333,7 @@ func (self Instance) SetToggleMode(value bool) Instance { //gd:EditorResourcePic
 	return self
 }
 func (class) _set_create_options(impl func(ptr gdclass.Receiver, menu_node [1]gdreference.Object)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var menu_node = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(menu_node[0])
 		self := gdclass.ReceiverOf(class)
@@ -341,7 +341,7 @@ func (class) _set_create_options(impl func(ptr gdclass.Receiver, menu_node [1]gd
 	}
 }
 func (class) _handle_menu_selected(impl func(ptr gdclass.Receiver, id int64) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var id = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, id)
