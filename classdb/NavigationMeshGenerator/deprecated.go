@@ -4,17 +4,13 @@
 
 package NavigationMeshGenerator
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/classdb/NavigationMesh"
-	"graphics.gd/classdb/Node"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/NavigationMesh"
+import "graphics.gd/classdb/Node"
 
 /*
 Bakes the 'navigation_mesh' with source geometry collected starting from the 'root_node'.

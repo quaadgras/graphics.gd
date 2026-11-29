@@ -9,7 +9,6 @@ import (
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 )
@@ -25,7 +24,7 @@ func init() {
 // objects created by the previous module are handed off to the new one
 // so they keep dispatching into live Go code. The Go-side state of the
 // adopted instance starts from the class's zero value.
-func adoptForReload(class gdextension.ExtensionClassID, raw gdunsafe.Object) gdextension.ExtensionInstanceID {
+func adoptForReload(class uintptr, raw gdunsafe.Object) uintptr {
 	impl := classes.Get(class >> 1) // the engine has twice where the class is
 	if impl == nil {
 		return 0

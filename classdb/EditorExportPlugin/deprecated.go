@@ -4,17 +4,12 @@
 
 package EditorExportPlugin
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/String"
 
 /*
 Adds a static library from the given 'path' to the iOS project.

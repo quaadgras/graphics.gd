@@ -11,7 +11,6 @@ import (
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Resource"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Array"
@@ -28,20 +27,20 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 	if ok {
 		name = tag
 	}
-	var vtype gdextension.VariantType
+	var vtype variant.Type
 	var hint PropertyHint
 	var hintString = nameOf(field.Type)
 	var enum = registerEnumsFor(class, field.Type)
 	var className = nameOf(field.Type)
 	if instance, ok := field.Type.MethodByName("Instance"); ok && instance.Type.NumOut() == 2 && field.Type.Name() == "ID" {
-		vtype = gdextension.TypeObject
+		vtype = variant.TypeObject
 		className = nameOf(instance.Type.Out(0))
 		hintString = className
 		field.Type = instance.Type.Out(0)
 	} else {
 		switch {
 		case enum != nil:
-			vtype = gdextension.TypeInt
+			vtype = variant.TypeInt
 			hint |= PropertyHintEnum
 			hintString = ""
 			var first = true
@@ -53,7 +52,7 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 				first = false
 			}
 		case field.Type.Kind() == reflect.Pointer && field.Type.Implements(reflect.TypeFor[[0]interface{ Super() Resource.Instance }]().Elem()):
-			vtype = gdextension.TypeObject
+			vtype = variant.TypeObject
 			hint |= PropertyHintResourceType
 			hintString = nameOf(field.Type.Elem())
 		default:
@@ -61,13 +60,13 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 			if !ok {
 				return false
 			}
-			if vtype == gdextension.TypeObject {
+			if vtype == variant.TypeObject {
 				hintString = nameOf(field.Type)
 			}
-			if vtype == gdextension.TypeArray {
+			if vtype == variant.TypeArray {
 				var ok bool
 				var elem reflect.Type
-				var etype gdextension.VariantType
+				var etype variant.Type
 				if field.Type.Implements(reflect.TypeFor[Array.Interface]()) {
 					elem = reflect.Zero(field.Type).Interface().(Array.Interface).ElemType()
 					etype, ok = gd.VariantTypeOf(elem)
@@ -78,10 +77,10 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 				if !ok {
 					return false
 				}
-				if etype != gdextension.TypeNil {
+				if etype != variant.TypeNil {
 					hint |= PropertyHintArrayType
 					if elem.Implements(reflect.TypeFor[Resource.Any]()) {
-						hintString = fmt.Sprintf("%d/%d:%s", gdextension.TypeObject, PropertyHintResourceType, nameOf(elem)) // MAKE_RESOURCE_TYPE_HINT
+						hintString = fmt.Sprintf("%d/%d:%s", variant.TypeObject, PropertyHintResourceType, nameOf(elem)) // MAKE_RESOURCE_TYPE_HINT
 					} else {
 						hintString = etype.String()
 					}
@@ -96,7 +95,7 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 		hint |= PropertyHintNodeType
 	}
 	var usage = PropertyUsageStorage | PropertyUsageEditor
-	if vtype == gdextension.TypeNil {
+	if vtype == variant.TypeNil {
 		usage |= PropertyUsageNilIsVariant
 	}
 	if rangeHint, ok := field.Tag.Lookup("range"); ok {
@@ -168,7 +167,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 	onSetter, hasOnSetter := val.(interface {
 		OnSet(string, any)
 	})
-	if value.Type() == gdextension.TypeNil {
+	if value.Type() == variant.TypeNil {
 		nilVal := reflect.Zero(field.Type())
 		field.Set(nilVal)
 		if hasOnSetter {
@@ -177,7 +176,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 		return true
 	}
 	if reflect.PointerTo(field.Type()).Implements(reflect.TypeFor[Enum.Pointer]()) {
-		if value.Type() != gdextension.TypeInt {
+		if value.Type() != variant.TypeInt {
 			return false
 		}
 		intVal := int(value.Int())
@@ -189,7 +188,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 	}
 	var isExtensionClass bool
 	var converted reflect.Value
-	if value.Type() == gdextension.TypeObject && field.Kind() != reflect.Uint64 { // support setting Object.ID fields with Object
+	if value.Type() == variant.TypeObject && field.Kind() != reflect.Uint64 { // support setting Object.ID fields with Object
 		obj := gd.VariantAsObject(value)
 		ext := gd.ExtensionInstanceLookup(gdreference.GetObject(obj))
 		// only assign the Go instance directly when the field can hold it,
@@ -395,7 +394,7 @@ func (instance *instanceImplementation) ValidateProperty(property *gdunsafe.Prop
 		return bool(validate.ValidateProperty(Object.PropertyInfo{
 			ClassName:  pointers.Raw[gd.StringName](property.ClassName).String(),
 			Usage:      int(property.Usage),
-			Type:       gd.ConvieniantGoTypeOf(gdextension.VariantType(property.Type)),
+			Type:       gd.ConvieniantGoTypeOf(variant.Type(property.Type)),
 			HintString: pointers.Raw[gd.String](property.HintString).String(),
 			Hint:       int(property.Hint),
 			Name:       pointers.Raw[gd.StringName](property.Name).String(),

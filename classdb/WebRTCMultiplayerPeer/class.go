@@ -20,41 +20,36 @@ Note: When exporting to Android, make sure to enable the INTERNET permission in 
 */
 package WebRTCMultiplayerPeer
 
-import (
-	"reflect"
-	"runtime"
-	"slices"
-	"unsafe"
-
-	"graphics.gd/internal/callframe"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/MultiplayerPeer"
-	"graphics.gd/classdb/PacketPeer"
-	"graphics.gd/classdb/WebRTCPeerConnection"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/ie"
-	"graphics.gd/variant"
-	"graphics.gd/variant/Angle"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Callable"
-	"graphics.gd/variant/Dictionary"
-	"graphics.gd/variant/Error"
-	"graphics.gd/variant/Euler"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/Object"
-	"graphics.gd/variant/Packed"
-	"graphics.gd/variant/Path"
-	"graphics.gd/variant/RID"
-	"graphics.gd/variant/RefCounted"
-	"graphics.gd/variant/Signal"
-	"graphics.gd/variant/String"
-)
+import "reflect"
+import "runtime"
+import "slices"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/callframe"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/internal/ie"
+import "graphics.gd/variant"
+import "graphics.gd/variant/Angle"
+import "graphics.gd/variant/Euler"
+import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/MultiplayerPeer"
+import "graphics.gd/classdb/PacketPeer"
+import "graphics.gd/classdb/WebRTCPeerConnection"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Callable"
+import "graphics.gd/variant/Dictionary"
+import "graphics.gd/variant/Error"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Object"
+import "graphics.gd/variant/Packed"
+import "graphics.gd/variant/Path"
+import "graphics.gd/variant/RID"
+import "graphics.gd/variant/RefCounted"
+import "graphics.gd/variant/String"
 
 var _ Object.ID
 
@@ -75,7 +70,7 @@ var _ Dictionary.Any
 var _ RID.Any
 var _ unsafe.Pointer
 var _ gdunsafe.Object
-var _ = gdcast.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode

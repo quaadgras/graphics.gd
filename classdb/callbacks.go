@@ -11,7 +11,6 @@ import (
 	"graphics.gd/internal/gdcast"
 
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -66,7 +65,7 @@ var tickDisabled = strings.Contains(os.Getenv("GDDEBUG"), "notick")
 
 func init() {
 	gd.ExtensionInstanceLookup = func(obj gdunsafe.Object) any {
-		val := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](obj))))
+		val := instances.Get(uintptr(objectInstanceID(gdcast.To[uintptr](obj))))
 		if val == nil {
 			return nil
 		}
@@ -74,7 +73,7 @@ func init() {
 		return ptr
 	}
 	gd.ExtensionInstanceGoOnly = func(obj gdunsafe.Object, goOnly bool) (gdreference.Object, bool) {
-		impl := instances.Get(gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](obj))))
+		impl := instances.Get(uintptr(objectInstanceID(gdcast.To[uintptr](obj))))
 		if impl == nil {
 			return gdreference.Object{}, false
 		}
@@ -152,15 +151,15 @@ type extension struct {
 }
 
 func classOf(id uintptr) *classImplementation {
-	return classes.Get(gdextension.ExtensionClassID(id >> 1))
+	return classes.Get(uintptr(id >> 1))
 }
 
 func methodOf(id uintptr) *methodImplementation {
-	return methods.Get(gdextension.FunctionID(id >> 1))
+	return methods.Get(uintptr(id >> 1))
 }
 
 func instanceOf(id uintptr) *instanceImplementation {
-	return instances.Get(gdextension.ExtensionInstanceID(id))
+	return instances.Get(uintptr(id))
 }
 
 // handover returns a variant for the engine to keep: the variant itself if
@@ -237,7 +236,7 @@ func (extension) InstanceNotification(instance uintptr, what int32, reverse bool
 }
 
 func (extension) InstanceFree(instance uintptr) {
-	id := gdextension.ExtensionInstanceID(instance)
+	id := uintptr(instance)
 	if impl := instances.Get(id); impl != nil {
 		impl.Free()
 	}
@@ -255,12 +254,12 @@ func (extension) PointerCall(instance uintptr, fn uintptr, args gdunsafe.Pointer
 }
 
 func (extension) VirtualCall(instance uintptr, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
-	virtualCall(gdextension.ExtensionInstanceID(instance), gdunsafe.Pointer(fn), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
+	virtualCall(uintptr(instance), gdunsafe.Pointer(fn), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 }
 
 // virtualCall calls a virtual function: callData is the word the engine
 // was given for it (see virtualWord).
-func virtualCall(instance gdextension.ExtensionInstanceID, callData, result, args gdunsafe.Pointer) {
+func virtualCall(instance uintptr, callData, result, args gdunsafe.Pointer) {
 	defer gd.Recover()
 	pv := virtualOf(callData)
 	if pv.tick != nil && instance != 0 {
@@ -317,7 +316,7 @@ func (extension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {
 
 func (extension) ClassVirtual(class uintptr, method gdunsafe.StringName, hash uint32) uintptr {
 	name := method
-	key := [2]uintptr{uintptr(class), uintptr(gdcast.StringNameWord(name)[0])}
+	key := [2]uintptr{uintptr(class), gdcast.To[uintptr](name)}
 	if cached, ok := pinnedVirtualCache.Lookup(key); ok {
 		return cached
 	}

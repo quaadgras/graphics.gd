@@ -12,7 +12,6 @@ import (
 
 	gdunsafe "graphics.gd"
 
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
@@ -30,7 +29,7 @@ func (variant Variant) ConvertTo(rtype reflect.Type) (reflect.Value, error) {
 }
 
 func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.Value, error) {
-	if value.Type() == gdextension.TypeNil {
+	if value.Type() == VariantPkg.TypeNil {
 		return reflect.Zero(rtype), nil
 	}
 	switch rtype {
@@ -50,7 +49,7 @@ func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.V
 		return reflect.ValueOf(pointers.Get(value).Bool()).Convert(rtype), nil
 	case reflect.Array:
 		if reflect.PointerTo(rtype).Implements(reflect.TypeFor[IsClassCastable]()) {
-			if value.Type() != gdextension.TypeObject {
+			if value.Type() != VariantPkg.TypeObject {
 				return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %s to %s", value.Type(), rtype))
 			}
 			var result = reflect.New(rtype)
@@ -70,7 +69,7 @@ func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.V
 func VariantAs[T any](value Variant) T {
 	switch reflect.TypeFor[T]() {
 	case reflect.TypeFor[VariantPkg.Any]():
-		if value.Type() == gdextension.TypeNil {
+		if value.Type() == VariantPkg.TypeNil {
 			return any(VariantPkg.Nil).(T)
 		}
 		return any(VariantPkg.New(value.ConvenientInterface())).(T)
@@ -116,7 +115,7 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 	if rtype == reflect.TypeFor[reflect.Type]() {
 		switch value := value.(type) {
 		case int64:
-			return reflect.ValueOf(ConvieniantGoTypeOf(gdextension.VariantType(value))), nil
+			return reflect.ValueOf(ConvieniantGoTypeOf(VariantPkg.Type(value))), nil
 		default:
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
 		}

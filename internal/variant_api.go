@@ -5,8 +5,8 @@ package gd
 import (
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
+	VariantPkg "graphics.gd/variant"
 )
 
 // FIXME/TODO move this into gdextension package?
@@ -19,8 +19,8 @@ func (variant Variant) Copy() Variant {
 
 // Type returns the variant's type, similar to [reflect.Kind] but for a variant
 // value.
-func (variant Variant) Type() gdextension.VariantType {
-	return gdextension.VariantType(pointers.Get(variant).Type())
+func (variant Variant) Type() VariantPkg.Type {
+	return VariantPkg.Type(pointers.Get(variant).Type())
 }
 
 // Get returns the value specified by the given key variant and a boolean
@@ -44,7 +44,7 @@ func (variant Variant) Call(method StringName, args ...Variant) (Variant, error)
 		converted = append(converted, pointers.Get(args[i]))
 	}
 	raw, err := pointers.Get(variant).Call(pointers.Get(method), converted...)
-	return pointers.New[Variant]([3]uint64(raw)), gdcast.ErrorWord(err).Err()
+	return pointers.New[Variant](raw), callError(err)
 }
 
 // Iterator returns an iterator for the variant.
@@ -56,7 +56,7 @@ func (variant Variant) Iterator() Iterator {
 	halves := gdcast.To[[2][3]uint64](raw)
 	return Iterator{
 		over: pointers.New[Variant](halves[0]),
-		iter: pointers.New[iterator](gdextension.Iterator(halves[1])),
+		iter: pointers.New[iterator]([3]uint64(halves[1])),
 	}
 }
 

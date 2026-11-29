@@ -4,18 +4,13 @@
 
 package TileData
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/OccluderPolygon2D"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/OccluderPolygon2D"
 
 /*
 Sets the occluder for the TileSet occlusion layer with index 'layer_id'.

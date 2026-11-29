@@ -4,18 +4,13 @@
 
 package XRPositionalTracker
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant"
+import "graphics.gd/variant/String"
 
 /*
 Returns an input for this tracker. It can return a boolean, float or [Vector2.XY] value depending on whether the input is a button, trigger or thumbstick/thumbpad.

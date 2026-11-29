@@ -4,31 +4,26 @@
 
 package DisplayServer
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/GUI"
-	"graphics.gd/classdb/Input"
-	"graphics.gd/classdb/Texture2D"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant"
-	"graphics.gd/variant/Callable"
-	"graphics.gd/variant/Color"
-	"graphics.gd/variant/Dictionary"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/RID"
-	"graphics.gd/variant/Rect2"
-	"graphics.gd/variant/String"
-	"graphics.gd/variant/Transform2D"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/variant"
+import "graphics.gd/classdb/GUI"
+import "graphics.gd/classdb/Input"
+import "graphics.gd/classdb/Texture2D"
+import "graphics.gd/variant/Callable"
+import "graphics.gd/variant/Color"
+import "graphics.gd/variant/Dictionary"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/RID"
+import "graphics.gd/variant/Rect2"
+import "graphics.gd/variant/String"
+import "graphics.gd/variant/Transform2D"
 
 /*
 Registers callables to emit when the menu is respectively about to show or closed. Callback methods should have zero arguments.

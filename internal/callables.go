@@ -7,9 +7,7 @@ import (
 	"reflect"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
 
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	ArrayType "graphics.gd/variant/Array"
@@ -53,10 +51,7 @@ func (callable *comparableCallable) Call(args gdunsafe.Variants) (result gdunsaf
 			to_type = rtype.In(rtype.NumIn() - 1).Elem()
 		} else {
 			if i >= rtype.NumIn() {
-				return result, gdcast.Error(gdextension.CallError{
-					Type:     gdextension.CallTooManyArguments,
-					Expected: int32(rtype.NumIn()),
-				})
+				return result, args.ExpectedLen(rtype.NumIn())
 			}
 			to_type = rtype.In(i)
 		}
@@ -64,18 +59,14 @@ func (callable *comparableCallable) Call(args gdunsafe.Variants) (result gdunsaf
 		vargs[i], err = ConvertToDesiredGoType(pointers.Let[Variant]([3]uint64(args.Index(i))), to_type)
 		if err != nil {
 			vtype, _ := VariantTypeOf(rtype.In(i))
-			return result, gdcast.Error(gdextension.CallError{
-				Type:     gdextension.CallInvalidArguments,
-				Argument: int32(i),
-				Expected: int32(vtype),
-			})
+			if _, failure := args.ExpectedArg(i, vtype); failure.Failed() {
+				return result, failure
+			}
+			panic(err) // of the expected type, but not convertible to the argument
 		}
 	}
 	if len(vargs) < rtype.NumIn() && (!rtype.IsVariadic() && len(vargs) == rtype.NumIn()-1) {
-		return result, gdcast.Error(gdextension.CallError{
-			Type:     gdextension.CallTooFewArguments,
-			Expected: int32(rtype.NumIn()),
-		})
+		return result, args.ExpectedLen(rtype.NumIn())
 	}
 	results := reflect.ValueOf(callable.fn).Call(vargs)
 	if len(results) > 0 {

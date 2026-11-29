@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"testing"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
@@ -25,10 +26,10 @@ func TestRegister(t *testing.T) {
 	}
 	classdb.Register[TestingSimpleClass]()
 
-	if tag := gdcast.ClassTagWord(gdcast.Class(pointers.Get(gd.NewStringName("Node2D"))).Tag()); tag == 0 {
+	if tag := gdcast.Class(pointers.Get(gd.NewStringName("Node2D"))).Tag(); tag == (gdunsafe.ClassTag{}) {
 		t.Fail()
 	}
-	if tag := gdcast.ClassTagWord(gdcast.Class(pointers.Get(gd.NewStringName("TestingSimpleClass"))).Tag()); tag == 0 {
+	if tag := gdcast.Class(pointers.Get(gd.NewStringName("TestingSimpleClass"))).Tag(); tag == (gdunsafe.ClassTag{}) {
 		t.Fail()
 	}
 
@@ -119,10 +120,10 @@ func TestExtensionInherits(t *testing.T) {
 	classdb.Register[ChildExtension]()
 
 	// Verify both classes are registered
-	if tag := gdcast.ClassTagWord(gdcast.Class(pointers.Get(gd.NewStringName("ParentExtension"))).Tag()); tag == 0 {
+	if tag := gdcast.Class(pointers.Get(gd.NewStringName("ParentExtension"))).Tag(); tag == (gdunsafe.ClassTag{}) {
 		t.Fatal("ParentExtension not registered")
 	}
-	if tag := gdcast.ClassTagWord(gdcast.Class(pointers.Get(gd.NewStringName("ChildExtension"))).Tag()); tag == 0 {
+	if tag := gdcast.Class(pointers.Get(gd.NewStringName("ChildExtension"))).Tag(); tag == (gdunsafe.ClassTag{}) {
 		t.Fatal("ChildExtension not registered")
 	}
 

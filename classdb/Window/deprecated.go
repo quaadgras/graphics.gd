@@ -4,14 +4,10 @@
 
 package Window
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 Causes the window to grab focus, allowing it to receive user input.

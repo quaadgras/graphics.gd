@@ -11,7 +11,6 @@ import (
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Callable"
@@ -53,7 +52,7 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 func init() {
 	lifecycle.Engine = engineCallbacks{
 		Init: func(level gdunsafe.InitializationLevel) {
-			gd.Init(gdextension.InitializationLevel(level))
+			gd.Init(gdunsafe.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()

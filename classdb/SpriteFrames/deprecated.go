@@ -4,17 +4,12 @@
 
 package SpriteFrames
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/String"
 
 /*
 If 'loop' is false equivalent to set_animation_loop_mode(LOOP_NONE).

@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 )
 
 // Portable fallback for compilers or Go versions where the interface layout
@@ -26,14 +25,14 @@ func (instance *instanceImplementation) cacheInterface(iface gdclass.Pointer) {}
 // pin is taken.
 var nextInstanceID atomic.Uintptr
 
-func instanceID(instance *instanceImplementation, data reflect.Value) gdextension.ExtensionInstanceID {
-	return gdextension.ExtensionInstanceID(nextInstanceID.Add(2)) // even: see gdunsafe.InstanceID
+func instanceID(instance *instanceImplementation, data reflect.Value) uintptr {
+	return uintptr(nextInstanceID.Add(2)) // even: see gdunsafe.InstanceID
 }
 
 func repinInstance(instance *instanceImplementation) {}
 
 func classTab(classType reflect.Type) unsafe.Pointer { return nil }
 
-func fastInterface(tab unsafe.Pointer, id gdextension.ExtensionInstanceID) (gdclass.Pointer, bool) {
+func fastInterface(tab unsafe.Pointer, id uintptr) (gdclass.Pointer, bool) {
 	return nil, false
 }

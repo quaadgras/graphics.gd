@@ -4,18 +4,13 @@
 
 package Viewport
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/InputEvent"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/InputEvent"
 
 /*
 Triggers the given 'event' in this [Viewport]. This can be used to pass an [InputEvent] between viewports, or to locally apply inputs that were sent over the network or saved to a file.

@@ -4,20 +4,15 @@
 
 package TreeItem
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant/Object"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/variant/Object"
+import "graphics.gd/variant/String"
 
 /*
 Sets the given column's custom draw callback to the 'callback' method on 'object'.

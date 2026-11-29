@@ -4,19 +4,14 @@
 
 package EditorSelection
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/Node"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant/Array"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/Node"
+import "graphics.gd/variant/Array"
 
 /*
 Returns the list of top selected nodes only, excluding any children. This is useful for performing transform operations (moving them, rotating, etc.). See [GetTopSelectedNodes].

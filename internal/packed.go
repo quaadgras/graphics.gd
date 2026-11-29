@@ -5,7 +5,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/pointers"
 	StringType "graphics.gd/variant/String"
@@ -78,7 +77,7 @@ func (p PackedByteArray) SetIndex(idx Int, value byte) {
 // their share of the buffer and leave us a new one that nothing frees,
 // so those are left to the caller to write in place, as the engine's
 // by-reference packed arrays would be.
-func packedSet[T pointers.Generic[T, gdunsafe.PackedArray[E]], E gdunsafe.Packable, V any](p T, set gdextension.MethodForBuiltinType, shape gdunsafe.Shape, idx Int, value V) bool {
+func packedSet[T pointers.Generic[T, gdunsafe.PackedArray[E]], E gdunsafe.Packable, V any](p T, set gdunsafe.DynamicMethod, shape gdunsafe.Shape, idx Int, value V) bool {
 	if !pointers.Owned(p) {
 		return false
 	}

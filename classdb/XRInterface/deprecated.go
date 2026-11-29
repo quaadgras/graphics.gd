@@ -4,14 +4,10 @@
 
 package XRInterface
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 Returns true if this interface supports passthrough.

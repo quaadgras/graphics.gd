@@ -6,7 +6,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	AABBType "graphics.gd/variant/AABB"
@@ -46,72 +45,72 @@ type VariantProxy struct {
 }
 
 func (VariantProxy) Bool(raw complex128) bool {
-	return variantAsValueType[bool](pointers.Load[Variant](raw), gdextension.TypeBool)
+	return variantAsValueType[bool](pointers.Load[Variant](raw), VariantPkg.TypeBool)
 }
 func (VariantProxy) Int(raw complex128) int64 {
-	return variantAsValueType[int64](pointers.Load[Variant](raw), gdextension.TypeInt)
+	return variantAsValueType[int64](pointers.Load[Variant](raw), VariantPkg.TypeInt)
 }
 func (VariantProxy) Float(raw complex128) float64 {
-	return variantAsValueType[float64](pointers.Load[Variant](raw), gdextension.TypeFloat)
+	return variantAsValueType[float64](pointers.Load[Variant](raw), VariantPkg.TypeFloat)
 }
 func (VariantProxy) Vector2(raw complex128) Vector2Type.XY {
-	return variantAsValueType[Vector2Type.XY](pointers.Load[Variant](raw), gdextension.TypeVector2)
+	return variantAsValueType[Vector2Type.XY](pointers.Load[Variant](raw), VariantPkg.TypeVector2)
 }
 func (VariantProxy) Vector2i(raw complex128) Vector2iType.XY {
-	return variantAsValueType[Vector2iType.XY](pointers.Load[Variant](raw), gdextension.TypeVector2i)
+	return variantAsValueType[Vector2iType.XY](pointers.Load[Variant](raw), VariantPkg.TypeVector2i)
 }
 func (VariantProxy) Rect2(raw complex128) Rect2Type.PositionSize {
-	return variantAsValueType[Rect2Type.PositionSize](pointers.Load[Variant](raw), gdextension.TypeRect2)
+	return variantAsValueType[Rect2Type.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeRect2)
 }
 func (VariantProxy) Rect2i(raw complex128) Rect2iType.PositionSize {
-	return variantAsValueType[Rect2iType.PositionSize](pointers.Load[Variant](raw), gdextension.TypeRect2i)
+	return variantAsValueType[Rect2iType.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeRect2i)
 }
 func (VariantProxy) Vector3(raw complex128) Vector3Type.XYZ {
-	return variantAsValueType[Vector3Type.XYZ](pointers.Load[Variant](raw), gdextension.TypeVector3)
+	return variantAsValueType[Vector3Type.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeVector3)
 }
 func (VariantProxy) Vector3i(raw complex128) Vector3iType.XYZ {
-	return variantAsValueType[Vector3iType.XYZ](pointers.Load[Variant](raw), gdextension.TypeVector3i)
+	return variantAsValueType[Vector3iType.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeVector3i)
 }
 func (VariantProxy) Transform2D(raw complex128) Transform2DType.OriginXY {
-	return variantAsValueType[Transform2DType.OriginXY](pointers.Load[Variant](raw), gdextension.TypeTransform2D)
+	return variantAsValueType[Transform2DType.OriginXY](pointers.Load[Variant](raw), VariantPkg.TypeTransform2D)
 }
 func (VariantProxy) Vector4(raw complex128) Vector4Type.XYZW {
-	return variantAsValueType[Vector4Type.XYZW](pointers.Load[Variant](raw), gdextension.TypeVector4)
+	return variantAsValueType[Vector4Type.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeVector4)
 }
 func (VariantProxy) Vector4i(raw complex128) Vector4iType.XYZW {
-	return variantAsValueType[Vector4iType.XYZW](pointers.Load[Variant](raw), gdextension.TypeVector4i)
+	return variantAsValueType[Vector4iType.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeVector4i)
 }
 func (VariantProxy) Plane(raw complex128) PlaneType.NormalD {
-	return variantAsValueType[PlaneType.NormalD](pointers.Load[Variant](raw), gdextension.TypePlane)
+	return variantAsValueType[PlaneType.NormalD](pointers.Load[Variant](raw), VariantPkg.TypePlane)
 }
 func (VariantProxy) Quaternion(raw complex128) QuaternionType.IJKX {
-	return variantAsValueType[QuaternionType.IJKX](pointers.Load[Variant](raw), gdextension.TypeQuaternion)
+	return variantAsValueType[QuaternionType.IJKX](pointers.Load[Variant](raw), VariantPkg.TypeQuaternion)
 }
 func (VariantProxy) AABB(raw complex128) AABBType.PositionSize {
-	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw), gdextension.TypeAABB)
+	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw), VariantPkg.TypeAABB)
 }
 
 // The engine stores a basis by rows, Go by columns (axes).
 func (VariantProxy) Basis(raw complex128) BasisType.XYZ {
-	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw), gdextension.TypeBasis))
+	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw), VariantPkg.TypeBasis))
 }
 func (VariantProxy) Transform3D(raw complex128) Transform3DType.BasisOrigin {
-	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](pointers.Load[Variant](raw), gdextension.TypeTransform3D))
+	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](pointers.Load[Variant](raw), VariantPkg.TypeTransform3D))
 }
 func (VariantProxy) Projection(raw complex128) ProjectionType.XYZW {
-	return variantAsValueType[ProjectionType.XYZW](pointers.Load[Variant](raw), gdextension.TypeProjection)
+	return variantAsValueType[ProjectionType.XYZW](pointers.Load[Variant](raw), VariantPkg.TypeProjection)
 }
 func (VariantProxy) Color(raw complex128) ColorType.RGBA {
-	return variantAsValueType[ColorType.RGBA](pointers.Load[Variant](raw), gdextension.TypeColor)
+	return variantAsValueType[ColorType.RGBA](pointers.Load[Variant](raw), VariantPkg.TypeColor)
 }
 func (VariantProxy) Interface(raw complex128) any {
 	return pointers.Load[Variant](raw).ConvenientInterface()
 }
 func (VariantProxy) RID(raw complex128) RIDType.Any {
-	return variantAsValueType[RIDType.Any](pointers.Load[Variant](raw), gdextension.TypeRID)
+	return variantAsValueType[RIDType.Any](pointers.Load[Variant](raw), VariantPkg.TypeRID)
 }
 func (VariantProxy) Bytes(raw complex128) []byte {
-	packed := variantAsPointerType[PackedByteArray](pointers.Load[Variant](raw), gdextension.TypePackedByteArray)
+	packed := variantAsPointerType[PackedByteArray](pointers.Load[Variant](raw), VariantPkg.TypePackedByteArray)
 	return packed.Bytes()
 }
 
@@ -120,111 +119,111 @@ func (VariantProxy) New(val any) complex128 {
 }
 func (VariantProxy) NewBool(val bool) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeBool, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeBool, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewInt(val int64) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeInt, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeInt, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewFloat(val float64) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeFloat, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeFloat, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector2(val Vector2Type.XY) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector2, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector2, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector2i(val Vector2iType.XY) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector2i, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector2i, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewRect2(val Rect2Type.PositionSize) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeRect2, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeRect2, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewRect2i(val Rect2iType.PositionSize) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeRect2i, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeRect2i, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector3(val Vector3Type.XYZ) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector3, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector3, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector3i(val Vector3iType.XYZ) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector3i, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector3i, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewTransform2D(val Transform2DType.OriginXY) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeTransform2D, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeTransform2D, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector4(val Vector4Type.XYZW) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector4, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector4, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewVector4i(val Vector4iType.XYZW) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeVector4i, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeVector4i, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewPlane(val PlaneType.NormalD) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypePlane, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypePlane, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewQuaternion(val QuaternionType.IJKX) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeQuaternion, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeQuaternion, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewAABB(val AABBType.PositionSize) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeAABB, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeAABB, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewBasis(val BasisType.XYZ) complex128 {
 	val = BasisType.Transposed(val) // (rows, as the engine stores it)
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeBasis, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeBasis, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewTransform3D(val Transform3DType.BasisOrigin) complex128 {
 	val = Transposed(val) // (rows, as the engine stores it)
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeTransform3D, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeTransform3D, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewProjection(val ProjectionType.XYZW) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeProjection, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeProjection, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewColor(val ColorType.RGBA) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeColor, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeColor, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 func (VariantProxy) NewRID(val RIDType.Any) complex128 {
 	var ret gdunsafe.Variant
-	loadVariant(&ret, gdextension.TypeRID, unsafe.Pointer(&val))
+	loadVariant(&ret, VariantPkg.TypeRID, unsafe.Pointer(&val))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 
 func (VariantProxy) NewBytes(val []byte) complex128 {
 	var ret gdunsafe.Variant
 	var arr = pointers.Get(NewPackedByteSlice(val))
-	loadVariant(&ret, gdextension.TypePackedByteArray, unsafe.Pointer(&arr))
+	loadVariant(&ret, VariantPkg.TypePackedByteArray, unsafe.Pointer(&arr))
 	return pointers.Pack(pointers.New[Variant]([3]uint64(ret)))
 }
 

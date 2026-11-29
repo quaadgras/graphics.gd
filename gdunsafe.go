@@ -20,7 +20,7 @@ import (
 	"sync/atomic"
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	_ "graphics.gd/internal/bakedenv" // variables gd run baked in on-device
 	"graphics.gd/internal/threadsafe"
 	"graphics.gd/variant"
 	"graphics.gd/variant/AABB"
@@ -1094,14 +1094,6 @@ func (t Type) Name() String {
 		return UTF8.Decode(t.native)
 	}
 	return String{raw: gd_type_name(uint32(t.vtype))}
-}
-
-func init() {
-	gdextension.VariantTypeName = func(vtype gdextension.VariantType) string {
-		name := TypeFrom(variant.Type(vtype)).Name()
-		defer Free(name)
-		return UTF8.EncodeToString(name)
-	}
 }
 
 // ConvertibleTo reports whether a value of the type converts to another.

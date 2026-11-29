@@ -9,7 +9,6 @@ import (
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Callable"
@@ -26,9 +25,9 @@ type ID = gd.RID
 type UID int
 
 var (
-	rid_allocate_id       gdextension.FunctionID
+	rid_allocate_id       gdunsafe.Utility
 	rid_allocate_id_setup = sync.OnceFunc(func() {
-		rid_allocate_id = gdcast.To[gdextension.FunctionID](gdunsafe.UtilityByName("rid_allocate_id", 701202648))
+		rid_allocate_id = gdunsafe.UtilityByName("rid_allocate_id", 701202648)
 	})
 )
 
@@ -37,7 +36,7 @@ var (
 func AllocateID() ID { //gd:rid_allocate_id
 	rid_allocate_id_setup()
 	var id int64
-	gdcast.To[gdunsafe.Utility](rid_allocate_id).CallShaped(gdunsafe.Shape(gdunsafe.ShapeInt), nil, unsafe.Pointer(&id))
+	rid_allocate_id.CallShaped(gdunsafe.Shape(gdunsafe.ShapeInt), nil, unsafe.Pointer(&id))
 	return Int64(id)
 }
 

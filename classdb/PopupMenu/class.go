@@ -24,50 +24,45 @@ Note: The ID values used for items are limited to 32 bits, not full 64 bits of i
 */
 package PopupMenu
 
-import (
-	"reflect"
-	"runtime"
-	"slices"
-	"unsafe"
-
-	"graphics.gd/internal/callframe"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/internal/jumponly"
-
-	"graphics.gd/classdb/Control"
-	"graphics.gd/classdb/Input"
-	"graphics.gd/classdb/InputEvent"
-	"graphics.gd/classdb/NativeMenu"
-	"graphics.gd/classdb/Node"
-	"graphics.gd/classdb/Popup"
-	"graphics.gd/classdb/Shortcut"
-	"graphics.gd/classdb/Texture2D"
-	"graphics.gd/classdb/Viewport"
-	"graphics.gd/classdb/Window"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/ie"
-	"graphics.gd/variant"
-	"graphics.gd/variant/Angle"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Callable"
-	"graphics.gd/variant/Color"
-	"graphics.gd/variant/Dictionary"
-	"graphics.gd/variant/Error"
-	"graphics.gd/variant/Euler"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/Object"
-	"graphics.gd/variant/Packed"
-	"graphics.gd/variant/Path"
-	"graphics.gd/variant/RID"
-	"graphics.gd/variant/RefCounted"
-	"graphics.gd/variant/Signal"
-	"graphics.gd/variant/String"
-)
+import "reflect"
+import "runtime"
+import "slices"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/callframe"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/jumponly"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/internal/ie"
+import "graphics.gd/variant"
+import "graphics.gd/variant/Angle"
+import "graphics.gd/variant/Euler"
+import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/Control"
+import "graphics.gd/classdb/Input"
+import "graphics.gd/classdb/InputEvent"
+import "graphics.gd/classdb/NativeMenu"
+import "graphics.gd/classdb/Node"
+import "graphics.gd/classdb/Popup"
+import "graphics.gd/classdb/Shortcut"
+import "graphics.gd/classdb/Texture2D"
+import "graphics.gd/classdb/Viewport"
+import "graphics.gd/classdb/Window"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Callable"
+import "graphics.gd/variant/Color"
+import "graphics.gd/variant/Dictionary"
+import "graphics.gd/variant/Error"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Object"
+import "graphics.gd/variant/Packed"
+import "graphics.gd/variant/Path"
+import "graphics.gd/variant/RID"
+import "graphics.gd/variant/RefCounted"
+import "graphics.gd/variant/String"
 
 var _ Object.ID
 
@@ -88,7 +83,7 @@ var _ Dictionary.Any
 var _ RID.Any
 var _ unsafe.Pointer
 var _ gdunsafe.Object
-var _ = gdcast.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode

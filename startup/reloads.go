@@ -46,7 +46,6 @@ import (
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Startup"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 )
 
 // reloadsGuestPages is the most memory a guest can have, in 64KiB pages: 2GiB.
@@ -73,7 +72,7 @@ var (
 	reloadsClasses []string
 )
 
-var reloadsInitLevels []gdextension.InitializationLevel
+var reloadsInitLevels []gdunsafe.InitializationLevel
 
 var reloadsNeedsStart bool
 
@@ -443,11 +442,11 @@ func reloadsForwardCallbacks() {
 		// fired during process initialization, before this chain
 		// existed. The scene (and editor) levels fire later, inside
 		// startup.Start(), and are recorded (and forwarded) live.
-		reloadsInitLevels = []gdextension.InitializationLevel{0, 1}
+		reloadsInitLevels = []gdunsafe.InitializationLevel{0, 1}
 	}
 	engineInit := lifecycle.Engine.Init
 	lifecycle.Engine.Init = func(level gdunsafe.InitializationLevel) {
-		reloadsInitLevels = append(reloadsInitLevels, gdextension.InitializationLevel(level))
+		reloadsInitLevels = append(reloadsInitLevels, gdunsafe.InitializationLevel(level))
 		engineInit(level)
 		// Forward live to the guest: the scene level must reach it only
 		// once the engine has its own scene classes registered, which is
@@ -693,7 +692,7 @@ func reloadsRun() {
 		// already fired natively and the engine is mid-initialization.
 		// Sessions replay them into each guest; later levels (editor)
 		// reach the guest live via the Engine.Init chain.
-		reloadsInitLevels = []gdextension.InitializationLevel{0, 1, 2}
+		reloadsInitLevels = []gdunsafe.InitializationLevel{0, 1, 2}
 	case reloadsEngine().Library == (Startup.Instance{}):
 		// Shared library path: the engine does not exist until Start(),
 		// so it runs up front and the guest registers as soon as the

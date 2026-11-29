@@ -1,8 +1,5 @@
-// Package gdcast views one of the engine's words as another type of the
-// same layout. It is how the code that still keeps its handles in the
-// integer types of graphics.gd/internal/gdextension passes them to
-// graphics.gd and takes them back: a gdunsafe.Object and a
-// gdunsafe.Object are the same word.
+// Package gdcast views a value as another type of the same layout, such as
+// one of graphics.gd's handles as the word it holds.
 package gdcast
 
 import "unsafe"

@@ -10,7 +10,6 @@ import (
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Error"
@@ -75,19 +74,19 @@ type Extension[T gdclass.Interface] struct {
 // that embeds this Extension.
 type Singleton[T gdclass.Interface] = Extension[T]
 
-var otype gdextension.ObjectType
+var otype gdunsafe.ClassTag
 
 func init() {
 	gdclass.Register("Object", func(ptr gdreference.Object) any { return Instance{ptr} })
 	gd.Links = append(gd.Links, func() {
 		name := gdunsafe.UTF8.DecodeName("Object")
-		otype = gdcast.ClassTagWord(gdunsafe.Class(name).Tag())
+		otype = gdunsafe.Class(name).Tag()
 		gdunsafe.Free(name)
 	})
 }
 
 func (self *Instance) SetObject(obj [1]gdclass.Object) bool {
-	if gdreference.GetObject(obj[0]).Cast(gdcast.ClassTag(otype)) != (gdunsafe.Object{}) {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = *(*gdclass.Object)(unsafe.Pointer(&obj))
 		return true
 	}

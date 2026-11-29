@@ -4,14 +4,10 @@
 
 package NavigationPolygon
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 Creates polygons from the outlines added in the editor or by script.

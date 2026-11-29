@@ -4,23 +4,18 @@
 
 package GDScriptLanguageProtocol
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/GDScriptTextDocument"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant"
-	"graphics.gd/variant/Dictionary"
-	"graphics.gd/variant/Error"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/variant"
+import "graphics.gd/classdb/GDScriptTextDocument"
+import "graphics.gd/variant/Dictionary"
+import "graphics.gd/variant/Error"
+import "graphics.gd/variant/String"
 
 /*
 Returns the language server's [GDScriptTextDocument] instance.

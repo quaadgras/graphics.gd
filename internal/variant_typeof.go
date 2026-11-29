@@ -4,7 +4,6 @@ import (
 	"reflect"
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	VariantPkg "graphics.gd/variant"
 	ArrayType "graphics.gd/variant/Array"
@@ -17,290 +16,290 @@ import (
 	StringType "graphics.gd/variant/String"
 )
 
-func ConvieniantGoTypeOf(vtype gdextension.VariantType) reflect.Type {
+func ConvieniantGoTypeOf(vtype VariantPkg.Type) reflect.Type {
 	switch vtype {
-	case gdextension.TypeNil:
+	case VariantPkg.TypeNil:
 		return reflect.TypeFor[any]()
-	case gdextension.TypeBool:
+	case VariantPkg.TypeBool:
 		return reflect.TypeFor[bool]()
-	case gdextension.TypeInt:
+	case VariantPkg.TypeInt:
 		return reflect.TypeFor[int]()
-	case gdextension.TypeFloat:
+	case VariantPkg.TypeFloat:
 		return reflect.TypeFor[FloatType.X]()
-	case gdextension.TypeString:
+	case VariantPkg.TypeString:
 		return reflect.TypeFor[string]()
-	case gdextension.TypeVector2:
+	case VariantPkg.TypeVector2:
 		return reflect.TypeFor[Vector2]()
-	case gdextension.TypeVector2i:
+	case VariantPkg.TypeVector2i:
 		return reflect.TypeFor[Vector2i]()
-	case gdextension.TypeRect2:
+	case VariantPkg.TypeRect2:
 		return reflect.TypeFor[Rect2]()
-	case gdextension.TypeRect2i:
+	case VariantPkg.TypeRect2i:
 		return reflect.TypeFor[Rect2i]()
-	case gdextension.TypeVector3:
+	case VariantPkg.TypeVector3:
 		return reflect.TypeFor[Vector3]()
-	case gdextension.TypeVector3i:
+	case VariantPkg.TypeVector3i:
 		return reflect.TypeFor[Vector3i]()
-	case gdextension.TypeTransform2D:
+	case VariantPkg.TypeTransform2D:
 		return reflect.TypeFor[Transform2D]()
-	case gdextension.TypeVector4:
+	case VariantPkg.TypeVector4:
 		return reflect.TypeFor[Vector4]()
-	case gdextension.TypeVector4i:
+	case VariantPkg.TypeVector4i:
 		return reflect.TypeFor[Vector4i]()
-	case gdextension.TypePlane:
+	case VariantPkg.TypePlane:
 		return reflect.TypeFor[Plane]()
-	case gdextension.TypeQuaternion:
+	case VariantPkg.TypeQuaternion:
 		return reflect.TypeFor[Quaternion]()
-	case gdextension.TypeAABB:
+	case VariantPkg.TypeAABB:
 		return reflect.TypeFor[AABB]()
-	case gdextension.TypeBasis:
+	case VariantPkg.TypeBasis:
 		return reflect.TypeFor[Basis]()
-	case gdextension.TypeTransform3D:
+	case VariantPkg.TypeTransform3D:
 		return reflect.TypeFor[Transform3D]()
-	case gdextension.TypeProjection:
+	case VariantPkg.TypeProjection:
 		return reflect.TypeFor[Projection]()
-	case gdextension.TypeColor:
+	case VariantPkg.TypeColor:
 		return reflect.TypeFor[Color]()
-	case gdextension.TypeStringName:
+	case VariantPkg.TypeStringName:
 		return reflect.TypeFor[string]()
-	case gdextension.TypeNodePath:
+	case VariantPkg.TypeNodePath:
 		return reflect.TypeFor[Path.ToNode]()
-	case gdextension.TypeRID:
+	case VariantPkg.TypeRID:
 		return reflect.TypeFor[RID]()
-	case gdextension.TypeObject:
+	case VariantPkg.TypeObject:
 		return reflect.TypeFor[gdreference.Object]()
-	case gdextension.TypeCallable:
+	case VariantPkg.TypeCallable:
 		return reflect.TypeFor[CallableType.Function]()
-	case gdextension.TypeSignal:
+	case VariantPkg.TypeSignal:
 		return reflect.TypeFor[SignalType.Any]()
-	case gdextension.TypeDictionary:
+	case VariantPkg.TypeDictionary:
 		return reflect.TypeFor[DictionaryType.Any]()
-	case gdextension.TypeArray:
+	case VariantPkg.TypeArray:
 		return reflect.TypeFor[ArrayType.Any]()
-	case gdextension.TypePackedByteArray:
+	case VariantPkg.TypePackedByteArray:
 		return reflect.TypeFor[PackedType.Bytes]()
-	case gdextension.TypePackedInt32Array:
+	case VariantPkg.TypePackedInt32Array:
 		return reflect.TypeFor[PackedType.Array[int32]]()
-	case gdextension.TypePackedInt64Array:
+	case VariantPkg.TypePackedInt64Array:
 		return reflect.TypeFor[PackedType.Array[int64]]()
-	case gdextension.TypePackedFloat32Array:
+	case VariantPkg.TypePackedFloat32Array:
 		return reflect.TypeFor[PackedType.Array[float32]]()
-	case gdextension.TypePackedFloat64Array:
+	case VariantPkg.TypePackedFloat64Array:
 		return reflect.TypeFor[PackedType.Array[float64]]()
-	case gdextension.TypePackedStringArray:
+	case VariantPkg.TypePackedStringArray:
 		return reflect.TypeFor[PackedType.Strings]()
-	case gdextension.TypePackedVector2Array:
+	case VariantPkg.TypePackedVector2Array:
 		return reflect.TypeFor[PackedType.Array[Vector2]]()
-	case gdextension.TypePackedVector3Array:
+	case VariantPkg.TypePackedVector3Array:
 		return reflect.TypeFor[PackedType.Array[Vector3]]()
-	case gdextension.TypePackedColorArray:
+	case VariantPkg.TypePackedColorArray:
 		return reflect.TypeFor[PackedType.Array[Color]]()
-	case gdextension.TypePackedVector4Array:
+	case VariantPkg.TypePackedVector4Array:
 		return reflect.TypeFor[PackedType.Array[Vector4]]()
 	default:
 		return nil
 	}
 }
 
-func VariantTypeOf(rtype reflect.Type) (vtype gdextension.VariantType, ok bool) {
+func VariantTypeOf(rtype reflect.Type) (vtype VariantPkg.Type, ok bool) {
 	if rtype == reflect.TypeFor[error]() {
-		return gdextension.TypeInt, true
+		return VariantPkg.TypeInt, true
 	}
 	switch rtype.Kind() {
 	case reflect.Bool:
-		return gdextension.TypeBool, true
+		return VariantPkg.TypeBool, true
 	case reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64, reflect.Int, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint:
-		return gdextension.TypeInt, true
+		return VariantPkg.TypeInt, true
 	case reflect.Uint64:
-		return gdextension.TypeRID, true
+		return VariantPkg.TypeRID, true
 	case reflect.Float32, reflect.Float64:
-		return gdextension.TypeFloat, true
+		return VariantPkg.TypeFloat, true
 	case reflect.Complex64, reflect.Complex128:
-		return gdextension.TypeVector2, true
+		return VariantPkg.TypeVector2, true
 	case reflect.Pointer:
 		if rtype.Implements(reflect.TypeFor[IsClass]()) {
-			return gdextension.TypeObject, true
+			return VariantPkg.TypeObject, true
 		}
 		return VariantTypeOf(rtype.Elem())
 	case reflect.Func:
-		return gdextension.TypeCallable, true
+		return VariantPkg.TypeCallable, true
 	case reflect.Array:
 		if rtype.Implements(reflect.TypeFor[IsClass]()) {
-			return gdextension.TypeObject, true
+			return VariantPkg.TypeObject, true
 		}
-		return gdextension.TypeArray, true
+		return VariantPkg.TypeArray, true
 	case reflect.String:
 		if rtype == reflect.TypeFor[Path.ToNode]() {
-			return gdextension.TypeNodePath, true
+			return VariantPkg.TypeNodePath, true
 		}
-		return gdextension.TypeString, true
+		return VariantPkg.TypeString, true
 	case reflect.Slice:
 		switch rtype.Elem().Kind() {
 		case reflect.Uint8:
-			return gdextension.TypePackedByteArray, true
+			return VariantPkg.TypePackedByteArray, true
 		case reflect.Int32:
-			return gdextension.TypePackedInt32Array, true
+			return VariantPkg.TypePackedInt32Array, true
 		case reflect.Int64:
-			return gdextension.TypePackedInt64Array, true
+			return VariantPkg.TypePackedInt64Array, true
 		case reflect.Float32:
-			return gdextension.TypePackedFloat32Array, true
+			return VariantPkg.TypePackedFloat32Array, true
 		case reflect.Float64:
-			return gdextension.TypePackedFloat64Array, true
+			return VariantPkg.TypePackedFloat64Array, true
 		case reflect.String:
-			return gdextension.TypePackedStringArray, true
+			return VariantPkg.TypePackedStringArray, true
 		default:
 			switch rtype.Elem() {
 			case reflect.TypeFor[Vector2]():
-				return gdextension.TypePackedVector2Array, true
+				return VariantPkg.TypePackedVector2Array, true
 			case reflect.TypeFor[Vector3]():
-				return gdextension.TypePackedVector3Array, true
+				return VariantPkg.TypePackedVector3Array, true
 			case reflect.TypeFor[Color]():
-				return gdextension.TypePackedColorArray, true
+				return VariantPkg.TypePackedColorArray, true
 			case reflect.TypeFor[Vector4]():
-				return gdextension.TypePackedVector4Array, true
+				return VariantPkg.TypePackedVector4Array, true
 			default:
-				return gdextension.TypeArray, true
+				return VariantPkg.TypeArray, true
 			}
 		}
 	case reflect.Map:
-		return gdextension.TypeDictionary, true
+		return VariantPkg.TypeDictionary, true
 	case reflect.Interface:
 		if rtype == reflect.TypeFor[any]() {
-			return gdextension.TypeNil, true
+			return VariantPkg.TypeNil, true
 		}
-		return gdextension.TypeNil, false
+		return VariantPkg.TypeNil, false
 	case reflect.Struct:
 		switch rtype {
 		case reflect.TypeFor[VariantPkg.Any]():
-			return gdextension.TypeNil, true
+			return VariantPkg.TypeNil, true
 		case reflect.TypeFor[PackedType.Bytes]():
-			return gdextension.TypePackedByteArray, true
+			return VariantPkg.TypePackedByteArray, true
 		case reflect.TypeFor[PackedType.Array[int32]]():
-			return gdextension.TypePackedInt32Array, true
+			return VariantPkg.TypePackedInt32Array, true
 		case reflect.TypeFor[PackedType.Array[int64]]():
-			return gdextension.TypePackedInt64Array, true
+			return VariantPkg.TypePackedInt64Array, true
 		case reflect.TypeFor[PackedType.Array[float32]]():
-			return gdextension.TypePackedFloat32Array, true
+			return VariantPkg.TypePackedFloat32Array, true
 		case reflect.TypeFor[PackedType.Array[float64]]():
-			return gdextension.TypePackedFloat64Array, true
+			return VariantPkg.TypePackedFloat64Array, true
 		case reflect.TypeFor[PackedType.Strings]():
-			return gdextension.TypePackedStringArray, true
+			return VariantPkg.TypePackedStringArray, true
 		case reflect.TypeFor[PackedType.Array[Vector2]]():
-			return gdextension.TypePackedVector2Array, true
+			return VariantPkg.TypePackedVector2Array, true
 		case reflect.TypeFor[PackedType.Array[Vector3]]():
-			return gdextension.TypePackedVector3Array, true
+			return VariantPkg.TypePackedVector3Array, true
 		case reflect.TypeFor[PackedType.Array[Color]]():
-			return gdextension.TypePackedColorArray, true
+			return VariantPkg.TypePackedColorArray, true
 		case reflect.TypeFor[PackedType.Array[Vector4]]():
-			return gdextension.TypePackedVector4Array, true
+			return VariantPkg.TypePackedVector4Array, true
 		case reflect.TypeFor[ArrayType.Any]():
-			return gdextension.TypeArray, true
+			return VariantPkg.TypeArray, true
 		case reflect.TypeFor[StringType.Unicode]():
-			return gdextension.TypeString, true
+			return VariantPkg.TypeString, true
 		case reflect.TypeFor[Path.ToNode]():
-			return gdextension.TypeNodePath, true
+			return VariantPkg.TypeNodePath, true
 		case reflect.TypeFor[StringType.Name]():
-			return gdextension.TypeStringName, true
+			return VariantPkg.TypeStringName, true
 		case reflect.TypeFor[DictionaryType.Any]():
-			return gdextension.TypeDictionary, true
+			return VariantPkg.TypeDictionary, true
 		case reflect.TypeFor[SignalType.Any]():
-			return gdextension.TypeSignal, true
+			return VariantPkg.TypeSignal, true
 		case reflect.TypeFor[[0]Variant]().Elem():
-			vtype = gdextension.TypeNil
+			vtype = VariantPkg.TypeNil
 		case reflect.TypeFor[[0]bool]().Elem():
-			vtype = gdextension.TypeBool
+			vtype = VariantPkg.TypeBool
 		case reflect.TypeFor[[0]Int]().Elem():
-			vtype = gdextension.TypeInt
+			vtype = VariantPkg.TypeInt
 		case reflect.TypeFor[[0]Float]().Elem():
-			vtype = gdextension.TypeFloat
+			vtype = VariantPkg.TypeFloat
 		case reflect.TypeFor[[0]String]().Elem():
-			vtype = gdextension.TypeString
+			vtype = VariantPkg.TypeString
 		case reflect.TypeFor[[0]Vector2]().Elem():
-			vtype = gdextension.TypeVector2
+			vtype = VariantPkg.TypeVector2
 		case reflect.TypeFor[[0]Vector2i]().Elem():
-			vtype = gdextension.TypeVector2i
+			vtype = VariantPkg.TypeVector2i
 		case reflect.TypeFor[[0]Rect2]().Elem():
-			vtype = gdextension.TypeRect2
+			vtype = VariantPkg.TypeRect2
 		case reflect.TypeFor[[0]Rect2i]().Elem():
-			vtype = gdextension.TypeRect2i
+			vtype = VariantPkg.TypeRect2i
 		case reflect.TypeFor[[0]Vector3]().Elem():
-			vtype = gdextension.TypeVector3
+			vtype = VariantPkg.TypeVector3
 		case reflect.TypeFor[[0]Vector3i]().Elem():
-			vtype = gdextension.TypeVector3i
+			vtype = VariantPkg.TypeVector3i
 		case reflect.TypeFor[[0]Transform2D]().Elem():
-			vtype = gdextension.TypeTransform2D
+			vtype = VariantPkg.TypeTransform2D
 		case reflect.TypeFor[[0]Vector4]().Elem():
-			vtype = gdextension.TypeVector4
+			vtype = VariantPkg.TypeVector4
 		case reflect.TypeFor[[0]Vector4i]().Elem():
-			vtype = gdextension.TypeVector4i
+			vtype = VariantPkg.TypeVector4i
 		case reflect.TypeFor[[0]Plane]().Elem():
-			vtype = gdextension.TypePlane
+			vtype = VariantPkg.TypePlane
 		case reflect.TypeFor[[0]Quaternion]().Elem():
-			vtype = gdextension.TypeQuaternion
+			vtype = VariantPkg.TypeQuaternion
 		case reflect.TypeFor[[0]AABB]().Elem():
-			vtype = gdextension.TypeAABB
+			vtype = VariantPkg.TypeAABB
 		case reflect.TypeFor[[0]Basis]().Elem():
-			vtype = gdextension.TypeBasis
+			vtype = VariantPkg.TypeBasis
 		case reflect.TypeFor[[0]Transform3D]().Elem():
-			vtype = gdextension.TypeTransform3D
+			vtype = VariantPkg.TypeTransform3D
 		case reflect.TypeFor[[0]Projection]().Elem():
-			vtype = gdextension.TypeProjection
+			vtype = VariantPkg.TypeProjection
 		case reflect.TypeFor[[0]Color]().Elem():
-			vtype = gdextension.TypeColor
+			vtype = VariantPkg.TypeColor
 		case reflect.TypeFor[[0]StringName]().Elem():
-			vtype = gdextension.TypeStringName
+			vtype = VariantPkg.TypeStringName
 		case reflect.TypeFor[[0]NodePath]().Elem():
-			vtype = gdextension.TypeNodePath
+			vtype = VariantPkg.TypeNodePath
 		case reflect.TypeFor[[0]RID]().Elem():
-			vtype = gdextension.TypeRID
+			vtype = VariantPkg.TypeRID
 		case reflect.TypeFor[[0]gdreference.Object]().Elem():
-			vtype = gdextension.TypeObject
+			vtype = VariantPkg.TypeObject
 		case reflect.TypeFor[Callable](), reflect.TypeFor[CallableType.Function]():
-			vtype = gdextension.TypeCallable
+			vtype = VariantPkg.TypeCallable
 		case reflect.TypeFor[[0]Dictionary]().Elem():
-			vtype = gdextension.TypeDictionary
+			vtype = VariantPkg.TypeDictionary
 		case reflect.TypeFor[[0]Array]().Elem():
-			vtype = gdextension.TypeArray
+			vtype = VariantPkg.TypeArray
 		case reflect.TypeFor[[0]PackedByteArray]().Elem():
-			vtype = gdextension.TypePackedByteArray
+			vtype = VariantPkg.TypePackedByteArray
 		case reflect.TypeFor[[0]PackedInt32Array]().Elem():
-			vtype = gdextension.TypePackedInt32Array
+			vtype = VariantPkg.TypePackedInt32Array
 		case reflect.TypeFor[[0]PackedInt64Array]().Elem():
-			vtype = gdextension.TypePackedInt64Array
+			vtype = VariantPkg.TypePackedInt64Array
 		case reflect.TypeFor[[0]PackedFloat32Array]().Elem():
-			vtype = gdextension.TypePackedFloat32Array
+			vtype = VariantPkg.TypePackedFloat32Array
 		case reflect.TypeFor[[0]PackedFloat64Array]().Elem():
-			vtype = gdextension.TypePackedFloat64Array
+			vtype = VariantPkg.TypePackedFloat64Array
 		case reflect.TypeFor[[0]PackedStringArray]().Elem():
-			vtype = gdextension.TypePackedStringArray
+			vtype = VariantPkg.TypePackedStringArray
 		case reflect.TypeFor[[0]PackedVector2Array]().Elem():
-			vtype = gdextension.TypePackedVector2Array
+			vtype = VariantPkg.TypePackedVector2Array
 		case reflect.TypeFor[[0]PackedVector3Array]().Elem():
-			vtype = gdextension.TypePackedVector3Array
+			vtype = VariantPkg.TypePackedVector3Array
 		case reflect.TypeFor[[0]PackedColorArray]().Elem():
-			vtype = gdextension.TypePackedColorArray
+			vtype = VariantPkg.TypePackedColorArray
 		case reflect.TypeFor[VariantPkg.Any]():
-			vtype = gdextension.TypeNil
+			vtype = VariantPkg.TypeNil
 		case reflect.TypeFor[[0]unsafe.Pointer]().Elem():
-			vtype = gdextension.TypeNil
+			vtype = VariantPkg.TypeNil
 		case reflect.TypeFor[[0]*ScriptLanguageExtensionProfilingInfo]().Elem():
-			vtype = gdextension.TypeNil
+			vtype = VariantPkg.TypeNil
 		default:
 			switch {
 			case rtype.Implements(reflect.TypeFor[[0]IsClass]().Elem()):
-				vtype = gdextension.TypeObject
+				vtype = VariantPkg.TypeObject
 			case reflect.PointerTo(rtype).Implements(reflect.TypeFor[SignalType.Pointer]()):
-				vtype = gdextension.TypeSignal
+				vtype = VariantPkg.TypeSignal
 			case rtype.Implements(reflect.TypeFor[ArrayType.Interface]()):
-				vtype = gdextension.TypeArray
+				vtype = VariantPkg.TypeArray
 			case rtype.Implements(reflect.TypeFor[DictionaryType.Interface]()):
-				vtype = gdextension.TypeDictionary
+				vtype = VariantPkg.TypeDictionary
 			default:
-				vtype = gdextension.TypeDictionary
+				vtype = VariantPkg.TypeDictionary
 			}
 		}
 		return vtype, true
 	default:
-		return gdextension.TypeNil, false
+		return VariantPkg.TypeNil, false
 	}
 }

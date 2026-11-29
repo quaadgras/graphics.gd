@@ -6,7 +6,6 @@ import (
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/jumponly"
 	"graphics.gd/internal/pointers"
@@ -14,7 +13,7 @@ import (
 	"graphics.gd/internal/threadcheck"
 )
 
-func callBuiltinMethod[T any](self unsafe.Pointer, method gdextension.MethodForBuiltinType, shape gdunsafe.Shape, args unsafe.Pointer) T {
+func callBuiltinMethod[T any](self unsafe.Pointer, method gdunsafe.DynamicMethod, shape gdunsafe.Shape, args unsafe.Pointer) T {
 	// ring.Main is a main-thread-only batch buffer; a non-main caller (e.g. the
 	// dedicated resource-loading thread, via a ResourceFormatLoader callback that
 	// performs String operations) must not touch it, or it races the main thread.
@@ -36,97 +35,97 @@ var builtin struct {
 	typeset
 
 	Array struct {
-		size           gdextension.MethodForBuiltinType `hash:"3173160232"`
-		resize         gdextension.MethodForBuiltinType `hash:"848867239"`
-		is_read_only   gdextension.MethodForBuiltinType `hash:"3918633141"`
-		make_read_only gdextension.MethodForBuiltinType `hash:"3218959716"`
+		size           gdunsafe.DynamicMethod `hash:"3173160232"`
+		resize         gdunsafe.DynamicMethod `hash:"848867239"`
+		is_read_only   gdunsafe.DynamicMethod `hash:"3918633141"`
+		make_read_only gdunsafe.DynamicMethod `hash:"3218959716"`
 	}
 	Callable struct {
-		get_method          gdextension.MethodForBuiltinType `hash:"1825232092"`
-		get_bound_arguments gdextension.MethodForBuiltinType `hash:"4144163970"`
-		get_argument_count  gdextension.MethodForBuiltinType `hash:"3173160232"`
-		bindv               gdextension.MethodForBuiltinType `hash:"3564560322"`
-		call_deferred       gdextension.MethodForBuiltinType `hash:"3286317445"`
+		get_method          gdunsafe.DynamicMethod `hash:"1825232092"`
+		get_bound_arguments gdunsafe.DynamicMethod `hash:"4144163970"`
+		get_argument_count  gdunsafe.DynamicMethod `hash:"3173160232"`
+		bindv               gdunsafe.DynamicMethod `hash:"3564560322"`
+		call_deferred       gdunsafe.DynamicMethod `hash:"3286317445"`
 	}
 	Dictionary struct {
-		keys           gdextension.MethodForBuiltinType `hash:"4144163970"`
-		has            gdextension.MethodForBuiltinType `hash:"3680194679"`
-		clear          gdextension.MethodForBuiltinType `hash:"3218959716"`
-		sort           gdextension.MethodForBuiltinType `hash:"3218959716"`
-		erase          gdextension.MethodForBuiltinType `hash:"1776646889"`
-		hash           gdextension.MethodForBuiltinType `hash:"3173160232"`
-		size           gdextension.MethodForBuiltinType `hash:"3173160232"`
-		is_read_only   gdextension.MethodForBuiltinType `hash:"3918633141"`
-		make_read_only gdextension.MethodForBuiltinType `hash:"3218959716"`
+		keys           gdunsafe.DynamicMethod `hash:"4144163970"`
+		has            gdunsafe.DynamicMethod `hash:"3680194679"`
+		clear          gdunsafe.DynamicMethod `hash:"3218959716"`
+		sort           gdunsafe.DynamicMethod `hash:"3218959716"`
+		erase          gdunsafe.DynamicMethod `hash:"1776646889"`
+		hash           gdunsafe.DynamicMethod `hash:"3173160232"`
+		size           gdunsafe.DynamicMethod `hash:"3173160232"`
+		is_read_only   gdunsafe.DynamicMethod `hash:"3918633141"`
+		make_read_only gdunsafe.DynamicMethod `hash:"3218959716"`
 	}
 	PackedByteArray struct {
-		resize    gdextension.MethodForBuiltinType `hash:"848867239"`
-		size      gdextension.MethodForBuiltinType `hash:"3173160232"`
-		duplicate gdextension.MethodForBuiltinType `hash:"247621236"`
-		set       gdextension.MethodForBuiltinType `hash:"3638975848"`
+		resize    gdunsafe.DynamicMethod `hash:"848867239"`
+		size      gdunsafe.DynamicMethod `hash:"3173160232"`
+		duplicate gdunsafe.DynamicMethod `hash:"247621236"`
+		set       gdunsafe.DynamicMethod `hash:"3638975848"`
 	}
 	PackedColorArray struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"1444096570"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"1444096570"`
 	}
 	PackedFloat32Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"1113000516"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"1113000516"`
 	}
 	PackedFloat64Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"1113000516"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"1113000516"`
 	}
 	PackedInt32Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"3638975848"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"3638975848"`
 	}
 	PackedStringArray struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"725585539"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"725585539"`
 	}
 	PackedVector2Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"635767250"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"635767250"`
 	}
 	PackedVector3Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"3975343409"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"3975343409"`
 	}
 	PackedVector4Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"1350366223"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"1350366223"`
 	}
 	PackedInt64Array struct {
-		resize gdextension.MethodForBuiltinType `hash:"848867239"`
-		size   gdextension.MethodForBuiltinType `hash:"3173160232"`
-		set    gdextension.MethodForBuiltinType `hash:"3638975848"`
+		resize gdunsafe.DynamicMethod `hash:"848867239"`
+		size   gdunsafe.DynamicMethod `hash:"3173160232"`
+		set    gdunsafe.DynamicMethod `hash:"3638975848"`
 	}
 	Signal struct {
-		emit            gdextension.MethodForBuiltinType `hash:"3286317445"`
-		connect         gdextension.MethodForBuiltinType `hash:"979702392"`
-		disconnect      gdextension.MethodForBuiltinType `hash:"3470848906"`
-		get_name        gdextension.MethodForBuiltinType `hash:"1825232092"`
-		get_connections gdextension.MethodForBuiltinType `hash:"4144163970"`
-		get_object      gdextension.MethodForBuiltinType `hash:"4008621732"`
+		emit            gdunsafe.DynamicMethod `hash:"3286317445"`
+		connect         gdunsafe.DynamicMethod `hash:"979702392"`
+		disconnect      gdunsafe.DynamicMethod `hash:"3470848906"`
+		get_name        gdunsafe.DynamicMethod `hash:"1825232092"`
+		get_connections gdunsafe.DynamicMethod `hash:"4144163970"`
+		get_object      gdunsafe.DynamicMethod `hash:"4008621732"`
 	}
 	String struct {
-		length     gdextension.MethodForBuiltinType `hash:"3173160232"`
-		substr     gdextension.MethodForBuiltinType `hash:"787537301"`
-		casecmp_to gdextension.MethodForBuiltinType `hash:"2920860731"`
+		length     gdunsafe.DynamicMethod `hash:"3173160232"`
+		substr     gdunsafe.DynamicMethod `hash:"787537301"`
+		casecmp_to gdunsafe.DynamicMethod `hash:"2920860731"`
 	}
 	StringName struct {
-		length     gdextension.MethodForBuiltinType `hash:"3173160232"`
-		substr     gdextension.MethodForBuiltinType `hash:"787537301"`
-		casecmp_to gdextension.MethodForBuiltinType `hash:"2920860731"`
+		length     gdunsafe.DynamicMethod `hash:"3173160232"`
+		substr     gdunsafe.DynamicMethod `hash:"787537301"`
+		casecmp_to gdunsafe.DynamicMethod `hash:"2920860731"`
 	}
 }
 
@@ -630,7 +629,7 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdu
 		runtime.KeepAlive(o.Anchor())
 		runtime.KeepAlive(method)
 		runtime.KeepAlive(args)
-		return result, gdcast.ErrorWord(err).Err()
+		return result, callError(err)
 	}
 	// the call goes through a variant of the object, which is freed as soon
 	// as the call returns: it holds a reference to a RefCounted object, which
@@ -641,7 +640,7 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdu
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(args)
-	return result, gdcast.ErrorWord(err).Err()
+	return result, callError(err)
 }
 
 func ObjectCanTranslateMessages(o gdreference.Object) bool {

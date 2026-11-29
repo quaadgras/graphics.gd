@@ -10,7 +10,6 @@ import (
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant"
 )
@@ -45,8 +44,8 @@ func LinkPlatform() {
 	}
 }
 
-func Init(level gdextension.InitializationLevel) {
-	if !LinkedCore && level == gdextension.InitializationLevelCore {
+func Init(level gdunsafe.InitializationLevel) {
+	if !LinkedCore && level == gdunsafe.InitializationLevelCore {
 		linkBuiltin()
 		linkTypeset()
 		linkTypesetCreation()
@@ -56,14 +55,14 @@ func Init(level gdextension.InitializationLevel) {
 		}
 		LinkedCore = true
 	}
-	if !Linked && level == gdextension.InitializationLevelScene {
+	if !Linked && level == gdunsafe.InitializationLevelScene {
 		LinkMethods(pointers.Get(NewStringName("RefCounted")), &refcounted_methods, false)
 		for _, fn := range Links {
 			fn()
 		}
 		Linked = true
 	}
-	if !LinkedEditor && level == gdextension.InitializationLevelEditor {
+	if !LinkedEditor && level == gdunsafe.InitializationLevelEditor {
 		for _, fn := range EditorStartupFunctions {
 			fn()
 		}
@@ -83,10 +82,10 @@ func linkBuiltin() {
 			direct := reflect.NewAt(method.Type, unsafe.Add(value.UnsafePointer(), method.Offset))
 			hash, err := strconv.ParseInt(method.Tag.Get("hash"), 10, 64)
 			if err != nil {
-				panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
+				panic("gd.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 			}
 			vtype, _ := variantTypeFromName(class.Name)
-			*(direct.Interface().(*gdextension.MethodForBuiltinType)) = gdcast.To[gdextension.MethodForBuiltinType](gdunsafe.TypeFrom(variant.Type(vtype)).MethodByName(method.Name, hash))
+			*(direct.Interface().(*gdunsafe.DynamicMethod)) = gdcast.To[gdunsafe.DynamicMethod](gdunsafe.TypeFrom(variant.Type(vtype)).MethodByName(method.Name, hash))
 		}
 	}
 }
@@ -106,17 +105,17 @@ func LinkMethods(className gdunsafe.StringName, methods any, editor bool) {
 
 		hash, err := strconv.ParseInt(method.Tag.Get("hash"), 10, 64)
 		if err != nil {
-			panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
+			panic("gd.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 		}
 		// 0 for a method that the engine was built without.
 		*(direct.Interface().(*gdunsafe.Method)) = gdcast.Class(className).MethodByName(method.Name, hash)
 	}
 }
 
-var refCountedClassTag gdextension.ObjectType
+var refCountedClassTag gdunsafe.ClassTag
 
 func linkTypeset() {
-	refCountedClassTag = gdcast.ClassTagWord(gdcast.Class(pointers.Get(NewStringName("RefCounted"))).Tag())
+	refCountedClassTag = gdcast.Class(pointers.Get(NewStringName("RefCounted"))).Tag()
 }
 
 // linkTypesetCreation, each field is an array of constructors.
@@ -127,7 +126,7 @@ func linkTypesetCreation() {
 		vtype, _ := variantTypeFromName(field.Name)
 		for i := 0; i < field.Type.Len(); i++ {
 			value := reflect.NewAt(field.Type.Elem(), unsafe.Add(rvalue.Addr().UnsafePointer(), field.Offset+uintptr(i)*esize))
-			*(value.Interface().(*gdextension.FunctionID)) = gdcast.To[gdextension.FunctionID](gdunsafe.TypeFrom(variant.Type(vtype)).DynamicConstructor(i))
+			*(value.Interface().(*gdunsafe.DynamicConstructor)) = gdunsafe.TypeFrom(variant.Type(vtype)).DynamicConstructor(i)
 		}
 	}
 }

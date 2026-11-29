@@ -37,7 +37,7 @@ func Recover() {
 
 func recovery(err any) {
 	if traceALL || traceSystem {
-		EngineLog(0, fmt.Sprint(err, "\n", string(debug.Stack())), "", "gdextension.recovery", "err.go", 18, true)
+		EngineLog(0, fmt.Sprint(err, "\n", string(debug.Stack())), "", "gd.recovery", "err.go", 18, true)
 	} else {
 		name, file, line := "", "", 0
 		var buf [10]uintptr

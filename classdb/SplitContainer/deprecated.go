@@ -4,16 +4,12 @@
 
 package SplitContainer
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/Control"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/Control"
 
 /*
 Returns the drag area [Control]. For example, you can move a pre-configured button into the drag area [Control] so that it rides along with the split bar. Try setting the [Button] anchors to center prior to the reparent() call.

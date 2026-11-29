@@ -4,17 +4,12 @@
 
 package PopupMenu
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/String"
 
 /*
 Adds an item that will act as a submenu of the parent [PopupMenu] node when clicked. The 'submenu' argument must be the name of an existing [PopupMenu] that has been added as a child to this node. This submenu will be shown when the item is clicked, hovered for long enough, or activated using the ui_select or ui_right input actions.

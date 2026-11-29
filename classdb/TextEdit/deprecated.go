@@ -4,20 +4,15 @@
 
 package TextEdit
 
-import (
-	"runtime"
-	"slices"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/internal/jumponly"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Packed"
-)
+import "runtime"
+import "slices"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/jumponly"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Packed"
 
 /*
 This method does nothing.

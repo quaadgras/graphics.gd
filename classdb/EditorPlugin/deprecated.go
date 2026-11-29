@@ -4,24 +4,19 @@
 
 package EditorPlugin
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/Button"
-	"graphics.gd/classdb/Control"
-	"graphics.gd/classdb/EditorInterface"
-	"graphics.gd/classdb/Shortcut"
-	"graphics.gd/classdb/Texture2D"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/Button"
+import "graphics.gd/classdb/Control"
+import "graphics.gd/classdb/EditorInterface"
+import "graphics.gd/classdb/Shortcut"
+import "graphics.gd/classdb/Texture2D"
+import "graphics.gd/variant/String"
 
 /*
 Adds the control to a specific dock slot.

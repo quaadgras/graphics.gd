@@ -20,7 +20,6 @@ import (
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/SceneTree"
 	internal "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -61,7 +60,7 @@ func init() {
 					}
 				}
 			}
-			internal.Init(gdextension.InitializationLevel(level))
+			internal.Init(gdunsafe.InitializationLevel(level))
 			if level == 0 {
 				initJumponly()
 			}

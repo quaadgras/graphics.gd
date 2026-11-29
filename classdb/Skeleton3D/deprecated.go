@@ -4,21 +4,16 @@
 
 package Skeleton3D
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/RID"
-	"graphics.gd/variant/String"
-	"graphics.gd/variant/Transform3D"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/RID"
+import "graphics.gd/variant/String"
+import "graphics.gd/variant/Transform3D"
 
 /*
 Force updates the bone transforms/poses for all bones in the skeleton.

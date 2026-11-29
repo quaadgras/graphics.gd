@@ -47,21 +47,21 @@ func UnsafeResult(result string) string {
 		return result
 	case "gdunsafe.Object":
 		return "gdunsafe.Object"
-	case "gdextension.String", "gdunsafe.String":
+	case "gdunsafe.String":
 		return "gdunsafe.String"
-	case "gdextension.StringName", "gdunsafe.StringName":
+	case "gdunsafe.StringName":
 		return "gdunsafe.StringName"
-	case "gdextension.NodePath", "gdunsafe.NodePath":
+	case "gdunsafe.NodePath":
 		return "gdunsafe.NodePath"
-	case "gdextension.Array", "gdunsafe.Array":
+	case "gdunsafe.Array":
 		return "gdunsafe.Array"
-	case "gdextension.Dictionary", "gdunsafe.Dictionary":
+	case "gdunsafe.Dictionary":
 		return "gdunsafe.Dictionary"
-	case "gdextension.Variant", "gdunsafe.Variant":
+	case "gdunsafe.Variant":
 		return "gdunsafe.Variant"
-	case "gdextension.Callable", "gdunsafe.Callable":
+	case "gdunsafe.Callable":
 		return "gdunsafe.Callable"
-	case "gdextension.Signal", "gdunsafe.Signal":
+	case "gdunsafe.Signal":
 		return "gdunsafe.Signal"
 	}
 	if strings.HasPrefix(result, "gdunsafe.PackedArray[") {
@@ -80,28 +80,12 @@ func UnsafeResult(result string) string {
 // TypedArray<GLTFNode>). Object/value-type returns are a plain store and stay on
 // the fast path; these never do.
 var allocatingResults = map[string]bool{
-	"gdextension.String":             true,
-	"gdextension.StringName":         true,
-	"gdextension.NodePath":           true,
-	"gdextension.Array":              true,
-	"gdunsafe.Array":                 true,
-	"gdunsafe.String":                true,
-	"gdunsafe.StringName":            true,
-	"gdunsafe.NodePath":              true,
-	"gdunsafe.Dictionary":            true,
-	"gdunsafe.Variant":               true,
-	"gdextension.Dictionary":         true,
-	"gdextension.Variant":            true,
-	"gdextension.PackedByteArray":    true,
-	"gdextension.PackedInt32Array":   true,
-	"gdextension.PackedInt64Array":   true,
-	"gdextension.PackedFloat32Array": true,
-	"gdextension.PackedFloat64Array": true,
-	"gdextension.PackedStringArray":  true,
-	"gdextension.PackedVector2Array": true,
-	"gdextension.PackedVector3Array": true,
-	"gdextension.PackedColorArray":   true,
-	"gdextension.PackedVector4Array": true,
+	"gdunsafe.Array":      true,
+	"gdunsafe.String":     true,
+	"gdunsafe.StringName": true,
+	"gdunsafe.NodePath":   true,
+	"gdunsafe.Dictionary": true,
+	"gdunsafe.Variant":    true,
 }
 
 type Type int
@@ -371,7 +355,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 			callSelf = "(gdunsafe.Object{})"
 		}
 		fmt.Fprintf(w, "\tret, failure := %s.Call(methods.%v, packed...)\n", callSelf, method.Name)
-		fmt.Fprintf(w, "\terr := gdcast.ErrorWord(failure).Err()\n")
+		fmt.Fprintf(w, "\tvar err error\n\tif failure.Failed() {\n\t\terr = failure\n\t}\n")
 		keepalives(w, classDB, method, singleton)
 		fmt.Fprintln(w, "\truntime.KeepAlive(fixed)")
 		fmt.Fprintln(w, "\truntime.KeepAlive(dynamic)")

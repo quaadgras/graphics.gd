@@ -4,18 +4,13 @@
 
 package SceneReplicationConfig
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Path"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Path"
+import "graphics.gd/variant/String"
 
 /*
 Returns true if the property identified by the given 'path' is configured to be synchronized on process.

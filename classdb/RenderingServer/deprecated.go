@@ -4,18 +4,14 @@
 
 package RenderingServer
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/classdb/Image"
-	"graphics.gd/internal/gdclass"
-	"graphics.gd/variant/Color"
-	"graphics.gd/variant/RID"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/Image"
+import "graphics.gd/variant/Color"
+import "graphics.gd/variant/RID"
 
 /*
 This method does nothing and always returns an invalid [Resource.ID].

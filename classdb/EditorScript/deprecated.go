@@ -4,19 +4,14 @@
 
 package EditorScript
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/EditorInterface"
-	"graphics.gd/classdb/Node"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/EditorInterface"
+import "graphics.gd/classdb/Node"
 
 /*
 Makes 'node' root of the currently opened scene. Only works if the scene is empty. If the 'node' is a scene instance, an inheriting scene will be created.

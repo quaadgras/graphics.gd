@@ -4,25 +4,20 @@
 
 package RenderingDevice
 
-import (
-	"runtime"
-	"slices"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	"graphics.gd/classdb/Rendering"
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Color"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/Packed"
-	"graphics.gd/variant/RID"
-	"graphics.gd/variant/Rect2"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "slices"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/classdb/Rendering"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Color"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Packed"
+import "graphics.gd/variant/RID"
+import "graphics.gd/variant/Rect2"
+import "graphics.gd/variant/String"
 
 /*
 Returns the internal graphics handle for this texture object. For use when communicating with third-party APIs mostly with GDExtension.

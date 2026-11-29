@@ -4,14 +4,10 @@
 
 package Resource
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 Calls [SetupLocalToScene]. If [ResourceLocalToScene] is set to true, this method is automatically called from [PackedScene.Instantiate] by the newly duplicated resource within the scene instance.

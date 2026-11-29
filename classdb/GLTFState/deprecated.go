@@ -4,15 +4,11 @@
 
 package GLTFState
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/internal/jumponly"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/jumponly"
+import gd "graphics.gd/internal"
 
 /*
 Deprecated: Use [HandleBinaryImageMode] instead.

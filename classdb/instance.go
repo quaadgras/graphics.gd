@@ -8,7 +8,6 @@ import (
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/threadsafe"
 )
 
@@ -27,10 +26,10 @@ import (
 var instances instanceTable
 
 type instanceTable struct {
-	table threadsafe.Map[gdextension.ExtensionInstanceID, *instanceImplementation]
+	table threadsafe.Map[uintptr, *instanceImplementation]
 }
 
-func (t *instanceTable) Get(id gdextension.ExtensionInstanceID) *instanceImplementation {
+func (t *instanceTable) Get(id uintptr) *instanceImplementation {
 	impl, _ := t.table.Lookup(id)
 	return impl
 }
@@ -39,7 +38,7 @@ func (t *instanceTable) Get(id gdextension.ExtensionInstanceID) *instanceImpleme
 // user's struct (data) on layout-known builds, an opaque counter otherwise
 // (see instanceID). data must be the pointer wrapped by instance.strong /
 // instance.weak.
-func (t *instanceTable) New(instance *instanceImplementation, data reflect.Value) gdextension.ExtensionInstanceID {
+func (t *instanceTable) New(instance *instanceImplementation, data reflect.Value) uintptr {
 	id := instanceID(instance, data)
 	instance.id = uintptr(id)
 	t.table.Insert(id, instance)
@@ -50,7 +49,7 @@ func (t *instanceTable) New(instance *instanceImplementation, data reflect.Value
 // Callers must not use id with the engine after this returns. The
 // memory behind the class's [Engine.Allocated] fields goes back to the
 // engine here, which is what ends its life.
-func (t *instanceTable) Del(id gdextension.ExtensionInstanceID) {
+func (t *instanceTable) Del(id uintptr) {
 	if impl, ok := t.table.Lookup(id); ok && impl != nil {
 		impl.pinner.Unpin()
 		for _, addr := range impl.engineMemory {

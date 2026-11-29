@@ -35,14 +35,14 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 		if reflect.PointerTo(field.Type).Implements(reflect.TypeFor[Signal.Pointer]()) {
 			var emit, ok = field.Type.MethodByName("Emit")
 			if !ok {
-				panic("gdextension.RegisterClass: Signal[T] Emit method not found")
+				panic("classdb.Register: Signal[T] Emit method not found")
 			}
 			ftype := emit.Type
 			if ftype.Kind() != reflect.Func {
-				panic("gdextension.RegisterClass: Signal[T] Emit field must be a function")
+				panic("classdb.Register: Signal[T] Emit field must be a function")
 			}
 			if ftype.NumOut() != 0 {
-				panic(fmt.Sprintf("gdextension.RegisterClass: %v.%v must not return any values",
+				panic(fmt.Sprintf("classdb.Register: %v.%v must not return any values",
 					rtype.Name(), name))
 			}
 			var args = gdunsafe.NewPropertyList(ftype.NumIn() - 1)

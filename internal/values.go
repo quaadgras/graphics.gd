@@ -4,8 +4,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 	"graphics.gd/variant"
@@ -15,20 +13,20 @@ import (
 // graphics.gd, which keeps what they are given on the caller's stack.
 
 // loadVariant makes v hold the value of the type that ptr points to.
-func loadVariant(v *gdunsafe.Variant, vtype gdextension.VariantType, ptr unsafe.Pointer) {
+func loadVariant(v *gdunsafe.Variant, vtype variant.Type, ptr unsafe.Pointer) {
 	*v = gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr)
 }
 
 // variantValue returns the value of the type that v holds.
-func variantValue[T any](vtype gdextension.VariantType, v gdunsafe.Variant) (value T) {
+func variantValue[T any](vtype variant.Type, v gdunsafe.Variant) (value T) {
 	v.ToUnsafe(gdunsafe.TypeFrom(variant.Type(vtype)), unsafe.Pointer(&value))
 	return value
 }
 
 // makeValue constructs a T with a builtin constructor from the arguments at
 // ptr, packed as shape (which includes the result) says.
-func makeValue[T any](constructor gdextension.FunctionID, shape gdunsafe.Shape, ptr unsafe.Pointer) (value T) {
-	gdcast.To[gdunsafe.DynamicConstructor](constructor).CallShaped(shape, ptr, unsafe.Pointer(&value))
+func makeValue[T any](constructor gdunsafe.DynamicConstructor, shape gdunsafe.Shape, ptr unsafe.Pointer) (value T) {
+	constructor.CallShaped(shape, ptr, unsafe.Pointer(&value))
 	return value
 }
 
@@ -56,4 +54,12 @@ func ShapeVariants(count int) gdunsafe.Shape {
 		shape = shape.With(gdunsafe.ShapeVariant)
 	}
 	return shape
+}
+
+// callError returns err as an error, which is nil when the call was made.
+func callError(err gdunsafe.Error) error {
+	if err.Failed() {
+		return err
+	}
+	return nil
 }

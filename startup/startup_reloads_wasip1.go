@@ -24,7 +24,6 @@ import (
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -41,7 +40,7 @@ import (
 //go:wasmexport reloads_adopt
 func reloads_adopt(class uint64, obj uint64) uint64 {
 	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
-	return uint64(gd.ExtensionInstanceAdopt(gdextension.ExtensionClassID(class), gdcast.To[gdunsafe.Object](obj)))
+	return uint64(gd.ExtensionInstanceAdopt(uintptr(class), gdcast.To[gdunsafe.Object](obj)))
 }
 
 // reloads_ready signals that the guest's registrations are queued: the
@@ -129,7 +128,7 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 func init() {
 	lifecycle.Engine = engineCallbacks{
 		Init: func(level gdunsafe.InitializationLevel) {
-			gd.Init(gdextension.InitializationLevel(level))
+			gd.Init(gdunsafe.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()

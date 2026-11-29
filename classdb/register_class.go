@@ -45,7 +45,6 @@ import (
 	"graphics.gd/internal/docgen"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/notifyfilter"
 	"graphics.gd/internal/pointers"
@@ -53,7 +52,7 @@ import (
 	"graphics.gd/internal/threadsafe"
 )
 
-var classes threadsafe.Handles[*classImplementation, gdextension.ExtensionClassID]
+var classes threadsafe.Handles[*classImplementation, uintptr]
 
 // pendingRegistrations holds registration functions that are waiting for their parent
 // extension class to be registered first. Key is the parent's reflect.Type.
@@ -299,7 +298,7 @@ func Register[T Class](exports ...any) {
 			case map[string]any:
 				for name, fn := range export {
 					if reflect.TypeOf(fn).Kind() != reflect.Func {
-						panic(fmt.Sprintf("gdextension.RegisterClass: invalid map elem type %T (expected function)", fn))
+						panic(fmt.Sprintf("classdb.Register: invalid map elem type %T (expected function)", fn))
 					}
 					rvalue := reflect.ValueOf(fn)
 					pc := rvalue.Pointer()
@@ -339,7 +338,7 @@ func Register[T Class](exports ...any) {
 						registerStaticMethod(className, String.ToSnakeCase(name), rvalue)
 					}
 				default:
-					panic(fmt.Sprintf("gdextension.RegisterClass: invalid argument type %T (expected function or map)", export))
+					panic(fmt.Sprintf("classdb.Register: invalid argument type %T (expected function or map)", export))
 				}
 			}
 		}
@@ -704,7 +703,7 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// the orphan is collected) and an engine object — so hand back the
 	// existing instance instead.
 	if raw := gdreference.GetObject(*super); raw != (gdunsafe.Object{}) {
-		if id := gdextension.ExtensionInstanceID(objectInstanceID(gdcast.To[uintptr](raw))); id != 0 {
+		if id := uintptr(objectInstanceID(gdcast.To[uintptr](raw))); id != 0 {
 			if existing := instances.Get(id); existing != nil {
 				if add_root {
 					s, _ := reflect.TypeAssert[gdclass.Pointer](value)
@@ -915,23 +914,23 @@ func (class classImplementation) getVirtual(name gd.StringName) any {
 		return nil
 	}
 	if method.Type.NumIn() != vtype.NumIn() {
-		panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+		panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 	}
 	for i := 1; i < method.Type.NumIn(); i++ {
 		atype := method.Type.In(i)
 		btype := vtype.In(i)
 		if atype != btype && !(atype.ConvertibleTo(btype) && atype.Kind() == btype.Kind()) {
-			panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+			panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 		}
 	}
 	if method.Type.NumOut() != vtype.NumOut() {
-		panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+		panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 	}
 	if method.Type.NumOut() > 0 {
 		atype := method.Type.Out(0)
 		btype := vtype.Out(0)
 		if atype != btype && !(atype.ConvertibleTo(btype) && atype.Kind() == btype.Kind()) {
-			panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+			panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 		}
 	}
 	var copy = reflect.New(method.Type)

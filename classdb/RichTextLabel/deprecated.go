@@ -4,14 +4,10 @@
 
 package RichTextLabel
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always return true.

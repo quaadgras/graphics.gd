@@ -4,15 +4,11 @@
 
 package TileMap
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/RID"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/RID"
 
 /*
 Assigns 'map' as a [NavigationServer2D] navigation map for the specified TileMap layer 'layer'.

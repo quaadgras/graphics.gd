@@ -4,14 +4,10 @@
 
 package Image
 
-import (
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
 
 /*
 Creates an empty image of the given size and format. If 'use_mipmaps' is true, generates mipmaps for this image (see [GenerateMipmaps]).

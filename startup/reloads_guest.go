@@ -432,7 +432,7 @@ func reloadsInstanceID(object uintptr) uintptr
 func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.To[gdunsafe.Object](uintptr(raw)) }
 
 func reloadsNameWord(name gdunsafe.StringName) uint64 {
-	return uint64(gdcast.StringNameWord(name)[0])
+	return uint64(gdcast.To[uintptr](name))
 }
 
 // reloadsInstanceGuest returns the module to call for an instance, nil if

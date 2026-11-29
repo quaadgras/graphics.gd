@@ -4,15 +4,11 @@
 
 package NavigationRegion3D
 
-import (
-	"runtime"
-	"unsafe"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/RID"
-)
+import "runtime"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/RID"
 
 /*
 Returns the [Resource.ID] of this region on the [NavigationServer3D].

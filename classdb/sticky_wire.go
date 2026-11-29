@@ -5,7 +5,6 @@ package classdb
 import (
 	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/sticky"
 )
 
@@ -39,7 +38,7 @@ func init() {
 		return
 	}
 	dispatch := func(instance, userdata, result, args uintptr) {
-		virtualCall(gdextension.ExtensionInstanceID(instance), gdunsafe.Pointer(userdata), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
+		virtualCall(uintptr(instance), gdunsafe.Pointer(userdata), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 	}
 	sticky.Dispatch = dispatch
 	// Re-arm the direct entry with the closure itself: package gd armed its

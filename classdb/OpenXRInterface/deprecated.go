@@ -4,19 +4,14 @@
 
 package OpenXRInterface
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdcast"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/Quaternion"
-	"graphics.gd/variant/Vector3"
-)
+import "runtime"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Quaternion"
+import "graphics.gd/variant/Vector3"
 
 /*
 If handtracking is enabled and hand tracking source is supported, gets the source of the hand tracking data for 'hand'.

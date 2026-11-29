@@ -4,19 +4,14 @@
 
 package CollisionShape3D
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/internal/jumponly"
-
-	"graphics.gd/classdb/Resource"
-	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdclass"
-)
+import "runtime"
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/internal/jumponly"
+import gd "graphics.gd/internal"
+import "graphics.gd/internal/gdclass"
+import "graphics.gd/classdb/Resource"
 
 /*
 This method does nothing.

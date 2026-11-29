@@ -4,20 +4,15 @@
 
 package GDScriptTextDocument
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Dictionary"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Dictionary"
+import "graphics.gd/variant/String"
 
 /*
 Deprecated: Use [ScriptEditor.GotoHelp] instead.

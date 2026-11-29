@@ -382,7 +382,6 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, `import "slices"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/pointers"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/callframe"`)
-	fmt.Fprintln(file, `import "graphics.gd/internal/gdextension"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdreference"`)
 	fmt.Fprintln(file, `import "unsafe"`)
 	fmt.Fprintln(file, `import "graphics.gd/internal/gdcast"`)
@@ -416,7 +415,7 @@ func generateImports(file io.Writer, class gdjson.Class, singleton bool) {
 	fmt.Fprintln(file, "var _ RID.Any")
 	fmt.Fprintln(file, "var _ unsafe.Pointer")
 	fmt.Fprintln(file, "var _ gdunsafe.Object")
-	fmt.Fprintln(file, "var _ = gdcast.Object")
+	fmt.Fprintln(file, "var _ = gdcast.To[int, int]")
 	if gdfunc.TrivialMethods != nil && len(gdfunc.TrivialMethods[class.Name]) > 0 {
 		fmt.Fprintln(file, "var _ = jumponly.PtrcallFn")
 	}

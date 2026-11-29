@@ -15,7 +15,7 @@ func AddNativeTask(action func(), high_priority bool, description string) {
 	once.Do(singleton)
 	text := gdunsafe.UTF8.Decode(description)
 	defer gdunsafe.Free(text)
-	addTask(gdcast.To[uintptr](gdreference.GetObject(self[0].AsObject()[0])), action, high_priority, uintptr(gdcast.StringWord(text)[0]))
+	addTask(gdcast.To[uintptr](gdreference.GetObject(self[0].AsObject()[0])), action, high_priority, gdcast.To[uintptr](text))
 }
 
 // AddNativeGroupTask queues action to run once for each index below
@@ -26,7 +26,7 @@ func AddNativeGroupTask(action func(index int), elements int, tasks_needed int, 
 	once.Do(singleton)
 	text := gdunsafe.UTF8.Decode(description)
 	defer gdunsafe.Free(text)
-	addGroupTask(gdcast.To[uintptr](gdreference.GetObject(self[0].AsObject()[0])), action, elements, tasks_needed, high_priority, uintptr(gdcast.StringWord(text)[0]))
+	addGroupTask(gdcast.To[uintptr](gdreference.GetObject(self[0].AsObject()[0])), action, elements, tasks_needed, high_priority, gdcast.To[uintptr](text))
 }
 
 // These are the engine's, by way of graphics.gd, which has no reason to

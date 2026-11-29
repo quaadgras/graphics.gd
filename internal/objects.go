@@ -12,7 +12,6 @@ import (
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -35,7 +34,7 @@ var ExtensionWithClasses func(gdunsafe.ExtensionImplementation) gdunsafe.Extensi
 // the hot-reload runtime (graphics.gd/startup with -tags reloads) to
 // hand objects that outlived a swapped-out wasm module over to its
 // replacement.
-var ExtensionInstanceAdopt func(class gdextension.ExtensionClassID, obj gdunsafe.Object) gdextension.ExtensionInstanceID
+var ExtensionInstanceAdopt func(class uintptr, obj gdunsafe.Object) uintptr
 
 type NotificationType int32
 
@@ -268,6 +267,6 @@ var BindStruct func(value any, root [1]gdreference.Object)
 
 // objectCast returns obj if it is of the class the tag is for (or of one
 // that extends it), 0 if it is not.
-func objectCast(obj gdunsafe.Object, to gdextension.ObjectType) gdunsafe.Object {
-	return obj.Cast(gdcast.ClassTag(to))
+func objectCast(obj gdunsafe.Object, to gdunsafe.ClassTag) gdunsafe.Object {
+	return obj.Cast(to)
 }

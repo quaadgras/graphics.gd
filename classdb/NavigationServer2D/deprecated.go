@@ -4,14 +4,10 @@
 
 package NavigationServer2D
 
-import (
-	"unsafe"
-
-	"graphics.gd/internal/gdreference"
-
-	gdunsafe "graphics.gd"
-	"graphics.gd/variant/RID"
-)
+import "graphics.gd/internal/gdreference"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import "graphics.gd/variant/RID"
 
 /*
 This function immediately forces synchronization of the specified navigation 'map' [Resource.ID]. By default navigation maps are only synchronized at the end of each physics frame. This function can be used to immediately (re)calculate all the navigation meshes and region connections of the navigation map. This makes it possible to query a navigation path for a changed map immediately and in the same frame (multiple times if needed).

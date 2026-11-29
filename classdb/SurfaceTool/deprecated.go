@@ -4,20 +4,15 @@
 
 package SurfaceTool
 
-import (
-	"runtime"
-	"slices"
-	"unsafe"
-
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Array"
-	"graphics.gd/variant/Float"
-	"graphics.gd/variant/Packed"
-)
+import "runtime"
+import "slices"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Array"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Packed"
 
 /*
 Generates an LOD for a given 'nd_threshold' in linear units (square root of quadric error metric), using at most 'target_index_count' indices.

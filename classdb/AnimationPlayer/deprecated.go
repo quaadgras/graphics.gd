@@ -4,19 +4,14 @@
 
 package AnimationPlayer
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/pointers"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-	"graphics.gd/variant/Path"
-	"graphics.gd/variant/String"
-)
+import "runtime"
+import "graphics.gd/internal/pointers"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
+import "graphics.gd/variant/Path"
+import "graphics.gd/variant/String"
 
 /*
 Sets the process notification in which to update animations.

@@ -4,16 +4,11 @@
 
 package AnimationTree
 
-import (
-	"runtime"
-	"unsafe"
-
-	"graphics.gd/internal/gdcast"
-
-	gdunsafe "graphics.gd"
-
-	gd "graphics.gd/internal"
-)
+import "runtime"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
+import gd "graphics.gd/internal"
 
 /*
 Sets the process notification in which to update animations.
