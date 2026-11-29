@@ -5,6 +5,7 @@ package gd_test
 import (
 	"bytes"
 	"io"
+	"runtime"
 	"testing"
 	"unsafe"
 
@@ -68,6 +69,9 @@ func TestClassCalls(t *testing.T) {
 		}
 	})
 	t.Run("WorkerThreadPool", func(t *testing.T) {
+		if runtime.GOOS == "js" {
+			t.Skip("the engine's worker threads cannot call into Go on the web")
+		}
 		done := make(chan struct{})
 		WorkerThreadPool.AddNativeTask(func() { close(done) }, false, "classcalls")
 		<-done

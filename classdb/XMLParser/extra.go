@@ -1,6 +1,7 @@
 package XMLParser
 
 import (
+	"runtime"
 	"unsafe"
 
 	gd "graphics.gd/internal"
@@ -10,8 +11,12 @@ import (
 // OpenUnsafe opens size bytes of XML at buf, as [Instance.OpenBuffer] does
 // but without a copy of them being made: the parser reads from buf as it
 // goes, so the memory must stay valid, and where it is, for as long as the
-// parser is in use.
+// parser is in use. On the web, where the engine's memory is not Go's, the
+// bytes are copied as [Instance.OpenBuffer] copies them.
 func (self Instance) OpenUnsafe(buf unsafe.Pointer, size int) error {
+	if runtime.GOOS == "js" {
+		return self.OpenBuffer(unsafe.Slice((*byte)(buf), size))
+	}
 	return error(gd.ToError(Error.Code(xmlParserLoad(uintptr(gd.ObjectChecked(self.AsObject())), buf, size))))
 }
 
