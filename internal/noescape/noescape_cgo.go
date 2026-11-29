@@ -72,7 +72,7 @@ func CallThreadSafe[T any](object gdextension.Object, method gdextension.MethodF
 	if threadcheck.Main() {
 		return Call[T](object, method, shape, args)
 	}
-	return shapedNow[T](gdcast.Object(object), gdcast.Method(method), gdunsafe.Shape(shape), (*eface)(unsafe.Pointer(&args)).data)
+	return shapedAnywhere[T](gdcast.Object(object), gdcast.Method(method), gdunsafe.Shape(shape), (*eface)(unsafe.Pointer(&args)).data)
 }
 
 // CallThreadSafeIf is CallThreadSafe gated on a runtime condition, for
@@ -80,47 +80,47 @@ func CallThreadSafe[T any](object gdextension.Object, method gdextension.MethodF
 // physics servers); when the condition is false it behaves like Call.
 func CallThreadSafeIf[T any](safe *atomic.Bool, object gdextension.Object, method gdextension.MethodForClass, shape gdextension.Shape, args any) T {
 	if safe.Load() && !threadcheck.Main() {
-		return shapedNow[T](gdcast.Object(object), gdcast.Method(method), gdunsafe.Shape(shape), (*eface)(unsafe.Pointer(&args)).data)
+		return shapedAnywhere[T](gdcast.Object(object), gdcast.Method(method), gdunsafe.Shape(shape), (*eface)(unsafe.Pointer(&args)).data)
 	}
 	return Call[T](object, method, shape, args)
 }
 
-// shapedNow is gdunsafe.Object.CallShapedNow for a T that is one of this module's
+// shapedAnywhere is gdunsafe.Object.CallShapedAnywhere for a T that is one of this module's
 // own types (a handle, a value or an enumeration): the call is made with the
 // type of gdunsafe's that the engine returns in as many bytes, which is what
 // the T is underneath. The size of a T is known where this is compiled, so
 // one case is left of the switch. [Call] has the same switch written out, so
 // that nothing stands between it and the call (which measures).
-func shapedNow[T any](obj gdunsafe.Object, fn gdunsafe.Method, shape gdunsafe.Shape, args unsafe.Pointer) (result T) {
+func shapedAnywhere[T any](obj gdunsafe.Object, fn gdunsafe.Method, shape gdunsafe.Shape, args unsafe.Pointer) (result T) {
 	switch size := unsafe.Sizeof(result); {
 	case size == 0:
-		*(*struct{})(unsafe.Pointer(&result)) = obj.CallShapedNow[struct{}](fn, shape, args)
+		*(*struct{})(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[struct{}](fn, shape, args)
 	case size == 1:
-		*(*bool)(unsafe.Pointer(&result)) = obj.CallShapedNow[bool](fn, shape, args)
+		*(*bool)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[bool](fn, shape, args)
 	case size == 8:
-		*(*int64)(unsafe.Pointer(&result)) = obj.CallShapedNow[int64](fn, shape, args)
+		*(*int64)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[int64](fn, shape, args)
 	case size == 4 && size == unsafe.Sizeof(gdextension.Pointer(0)):
 		// A handle, on the web: gdunsafe's types for one are padded there.
-		handle := obj.CallShapedNow[gdunsafe.Object](fn, shape, args)
+		handle := obj.CallShapedAnywhere[gdunsafe.Object](fn, shape, args)
 		*(*uint32)(unsafe.Pointer(&result)) = *(*uint32)(unsafe.Pointer(&handle))
 	case size == unsafe.Sizeof(Vector2.XY{}):
-		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.CallShapedNow[Vector2.XY](fn, shape, args)
+		*(*Vector2.XY)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Vector2.XY](fn, shape, args)
 	case size == unsafe.Sizeof(Vector3.XYZ{}):
-		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = obj.CallShapedNow[Vector3.XYZ](fn, shape, args)
+		*(*Vector3.XYZ)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Vector3.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Callable{}):
-		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = obj.CallShapedNow[gdunsafe.Callable](fn, shape, args)
+		*(*gdunsafe.Callable)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[gdunsafe.Callable](fn, shape, args)
 	case size == unsafe.Sizeof(Vector4.XYZW{}):
-		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = obj.CallShapedNow[Vector4.XYZW](fn, shape, args)
+		*(*Vector4.XYZW)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Vector4.XYZW](fn, shape, args)
 	case size == unsafe.Sizeof(gdunsafe.Variant{}):
-		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = obj.CallShapedNow[gdunsafe.Variant](fn, shape, args)
+		*(*gdunsafe.Variant)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[gdunsafe.Variant](fn, shape, args)
 	case size == unsafe.Sizeof(Transform2D.OriginXY{}):
-		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = obj.CallShapedNow[Transform2D.OriginXY](fn, shape, args)
+		*(*Transform2D.OriginXY)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Transform2D.OriginXY](fn, shape, args)
 	case size == unsafe.Sizeof(Basis.XYZ{}):
-		*(*Basis.XYZ)(unsafe.Pointer(&result)) = obj.CallShapedNow[Basis.XYZ](fn, shape, args)
+		*(*Basis.XYZ)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Basis.XYZ](fn, shape, args)
 	case size == unsafe.Sizeof(Transform3D.BasisOrigin{}):
-		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = obj.CallShapedNow[Transform3D.BasisOrigin](fn, shape, args)
+		*(*Transform3D.BasisOrigin)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Transform3D.BasisOrigin](fn, shape, args)
 	case size == unsafe.Sizeof(Projection.XYZW{}):
-		*(*Projection.XYZW)(unsafe.Pointer(&result)) = obj.CallShapedNow[Projection.XYZW](fn, shape, args)
+		*(*Projection.XYZW)(unsafe.Pointer(&result)) = obj.CallShapedAnywhere[Projection.XYZW](fn, shape, args)
 	default:
 		panic("noescape: the engine returns nothing of this size")
 	}

@@ -1203,10 +1203,11 @@ func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsa
 	return crossingCall[T](obj.raw, method.raw, shape, args)
 }
 
-// CallShapedNow is [Object.CallShaped] on the calling thread and at once, whatever
-// thread that is and whatever calls are being held back: for the methods
-// the engine itself guards against concurrent use.
-func (obj Object) CallShapedNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
+// CallShapedAnywhere is [Object.CallShaped] made on the calling thread,
+// whatever thread that is, and at once: it is not ordered after the calls
+// that are being held back. It is only for the methods that the engine
+// itself guards against concurrent use.
+func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
 	if threadcheck.Main() && fastcb.Resident() && callDepth < len(callPacks) {
 		if n := shape.SizeArguments(); n <= len(callPacks[0].args) {
 			return residentCall[T](obj.raw, method.raw, shape, n, args)

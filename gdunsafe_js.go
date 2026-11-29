@@ -226,9 +226,11 @@ func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsa
 	return result
 }
 
-// CallShapedNow is [Object.CallShaped] at once, whatever calls are being held
-// back.
-func (obj Object) CallShapedNow[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
+// CallShapedAnywhere is [Object.CallShaped] made on the calling thread,
+// whatever thread that is, and at once: it is not ordered after the calls
+// that are being held back. It is only for the methods that the engine
+// itself guards against concurrent use.
+func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
 	gd_method_call_now(method.raw, obj.raw, shape, args, unsafe.Pointer(&result))
 	return result
 }

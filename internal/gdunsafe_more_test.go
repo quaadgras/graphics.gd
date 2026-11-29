@@ -459,7 +459,7 @@ func TestUnsafeMore(t *testing.T) {
 		if got := parent.CallShaped[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children after: %d", got)
 		}
-		if got := parent.CallShapedNow[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
+		if got := parent.CallShapedAnywhere[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children, asked at once: %d", got)
 		}
 		if _, err := parent.Call(count, gdunsafe.NewVariant(false), gdunsafe.NewVariant(false)); !err.Failed() {
