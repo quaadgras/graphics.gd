@@ -123,8 +123,8 @@ type Instance [1]gdclass.GPUParticlesCollision3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_cull_mask gdextension.MethodForClass `hash:"1286410249"`
-	get_cull_mask gdextension.MethodForClass `hash:"3905245786"`
+	set_cull_mask gdunsafe.Method `hash:"1286410249"`
+	get_cull_mask gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -212,12 +212,12 @@ func (self Instance) SetCullMask(value int) Instance { //gd:GPUParticlesCollisio
 
 func (self class) SetCullMask(mask int64) { //gd:GPUParticlesCollision3D.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:GPUParticlesCollision3D.get_cull_mask
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_cull_mask), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_cull_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

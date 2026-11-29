@@ -120,8 +120,8 @@ type Instance [1]gdclass.EditorScriptPicker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_script_owner gdextension.MethodForClass `hash:"1078189570"`
-	get_script_owner gdextension.MethodForClass `hash:"3160264692"`
+	set_script_owner gdunsafe.Method `hash:"1078189570"`
+	get_script_owner gdunsafe.Method `hash:"3160264692"`
 }
 
 func init() {
@@ -203,13 +203,13 @@ func (self Instance) SetScriptOwner(value Node.Instance) Instance { //gd:EditorS
 
 func (self class) SetScriptOwner(owner_node [1]gdclass.Node) { //gd:EditorScriptPicker.set_script_owner
 	r_args := struct{ owner_node gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetNode(owner_node[0])[0]))}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_script_owner), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_script_owner, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(owner_node[0].Anchor())
 }
 func (self class) GetScriptOwner() [1]gdclass.Node { //gd:EditorScriptPicker.get_script_owner
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_script_owner), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_script_owner, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret

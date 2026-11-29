@@ -126,15 +126,15 @@ type Instance [1]gdclass.TLSOptions
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	client                   gdextension.MethodForClass `hash:"3565000357"`
-	client_unsafe            gdextension.MethodForClass `hash:"2090251749"`
-	server                   gdextension.MethodForClass `hash:"36969539"`
-	is_server                gdextension.MethodForClass `hash:"36873697"`
-	is_unsafe_client         gdextension.MethodForClass `hash:"36873697"`
-	get_common_name_override gdextension.MethodForClass `hash:"201670096"`
-	get_trusted_ca_chain     gdextension.MethodForClass `hash:"1120709175"`
-	get_private_key          gdextension.MethodForClass `hash:"2119971811"`
-	get_own_certificate      gdextension.MethodForClass `hash:"1120709175"`
+	client                   gdunsafe.Method `hash:"3565000357"`
+	client_unsafe            gdunsafe.Method `hash:"2090251749"`
+	server                   gdunsafe.Method `hash:"36969539"`
+	is_server                gdunsafe.Method `hash:"36873697"`
+	is_unsafe_client         gdunsafe.Method `hash:"36873697"`
+	get_common_name_override gdunsafe.Method `hash:"201670096"`
+	get_trusted_ca_chain     gdunsafe.Method `hash:"1120709175"`
+	get_private_key          gdunsafe.Method `hash:"2119971811"`
+	get_own_certificate      gdunsafe.Method `hash:"1120709175"`
 }
 
 func init() {
@@ -294,7 +294,7 @@ func (self class) Client(trusted_chain [1]gdclass.X509Certificate, common_name_o
 		trusted_chain        gdextension.Object
 		common_name_override gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetX509Certificate(trusted_chain[0])[0])), pointers.Get(gd.InternalString(common_name_override))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.client), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.client, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(trusted_chain[0].Anchor())
 	runtime.KeepAlive(common_name_override)
 	var ret = [1]gdclass.TLSOptions{gdclass.NewTLSOptions(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -302,7 +302,7 @@ func (self class) Client(trusted_chain [1]gdclass.X509Certificate, common_name_o
 }
 func (self class) ClientUnsafe(trusted_chain [1]gdclass.X509Certificate) [1]gdclass.TLSOptions { //gd:TLSOptions.client_unsafe
 	r_args := struct{ trusted_chain gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetX509Certificate(trusted_chain[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.client_unsafe), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.client_unsafe, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(trusted_chain[0].Anchor())
 	var ret = [1]gdclass.TLSOptions{gdclass.NewTLSOptions(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -312,7 +312,7 @@ func (self class) Server(key [1]gdclass.CryptoKey, certificate [1]gdclass.X509Ce
 		key         gdextension.Object
 		certificate gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetCryptoKey(key[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetX509Certificate(certificate[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.server), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.server, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(key[0].Anchor())
 	runtime.KeepAlive(certificate[0].Anchor())
 	var ret = [1]gdclass.TLSOptions{gdclass.NewTLSOptions(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -320,42 +320,42 @@ func (self class) Server(key [1]gdclass.CryptoKey, certificate [1]gdclass.X509Ce
 }
 func (self class) IsServer() bool { //gd:TLSOptions.is_server
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_server), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_server, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsUnsafeClient() bool { //gd:TLSOptions.is_unsafe_client
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_unsafe_client), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_unsafe_client, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCommonNameOverride() String.Readable { //gd:TLSOptions.get_common_name_override
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_common_name_override), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_common_name_override, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTrustedCaChain() [1]gdclass.X509Certificate { //gd:TLSOptions.get_trusted_ca_chain
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_trusted_ca_chain), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_trusted_ca_chain, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.X509Certificate{gdclass.NewX509Certificate(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetPrivateKey() [1]gdclass.CryptoKey { //gd:TLSOptions.get_private_key
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_private_key), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_private_key, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CryptoKey{gdclass.NewCryptoKey(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetOwnCertificate() [1]gdclass.X509Certificate { //gd:TLSOptions.get_own_certificate
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_own_certificate), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_own_certificate, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.X509Certificate{gdclass.NewX509Certificate(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -16,7 +16,6 @@ import (
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Float"
 )
@@ -45,7 +44,7 @@ type notifyArgs struct {
 
 // shapeNotification describes Object.notification for the unsafe call path:
 // no result (nibble 0), an int argument (nibble 1) and a bool (nibble 2).
-const shapeNotification = gdextension.Shape(0 | 4<<4 | 1<<8)
+const shapeNotification = gdunsafe.Shape(0 | 4<<4 | 1<<8)
 
 // notificationHash is Godot 4.7's hash for Object.notification(int, bool). A
 // hash the engine does not recognise yields a null method bind, which the
@@ -76,15 +75,15 @@ func BenchmarkVirtualProcess(B *testing.B) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash))
-		if notify == 0 {
+		notify := gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash)
+		if notify == (gdunsafe.Method{}) {
 			B.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}
 		args := notifyArgs{what: int64(Node.NotificationProcess)}
 
 		// Prove the notification reaches Process before timing it: a trigger
 		// that silently did nothing would benchmark an empty loop.
-		gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
+		gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		gd.Flush()
 		if node.ticks != 1 {
 			B.Fatalf("notification did not reach Process: ticks = %d, want 1", node.ticks)
@@ -92,7 +91,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 
 		B.ResetTimer()
 		for B.Loop() {
-			gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
+			gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args))
 		}
 		B.StopTimer()
 		gd.Flush()

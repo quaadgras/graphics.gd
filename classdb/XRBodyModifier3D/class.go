@@ -116,12 +116,12 @@ type Instance [1]gdclass.XRBodyModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_body_tracker gdextension.MethodForClass `hash:"3304788590"`
-	get_body_tracker gdextension.MethodForClass `hash:"2002593661"`
-	set_body_update  gdextension.MethodForClass `hash:"2211199417"`
-	get_body_update  gdextension.MethodForClass `hash:"2642335328"`
-	set_bone_update  gdextension.MethodForClass `hash:"3356796943"`
-	get_bone_update  gdextension.MethodForClass `hash:"1309305964"`
+	set_body_tracker gdunsafe.Method `hash:"3304788590"`
+	get_body_tracker gdunsafe.Method `hash:"2002593661"`
+	set_body_update  gdunsafe.Method `hash:"2211199417"`
+	get_body_update  gdunsafe.Method `hash:"2642335328"`
+	set_bone_update  gdunsafe.Method `hash:"3356796943"`
+	get_bone_update  gdunsafe.Method `hash:"1309305964"`
 }
 
 func init() {
@@ -230,37 +230,37 @@ func (self Instance) SetBoneUpdate(value BoneUpdate) Instance { //gd:XRBodyModif
 
 func (self class) SetBodyTracker(tracker_name String.Name) { //gd:XRBodyModifier3D.set_body_tracker
 	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_body_tracker), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_body_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tracker_name)
 }
 func (self class) GetBodyTracker() String.Name { //gd:XRBodyModifier3D.get_body_tracker
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_body_tracker), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_body_tracker, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetBodyUpdate(body_update BodyUpdate) { //gd:XRBodyModifier3D.set_body_update
 	r_args := struct{ body_update BodyUpdate }{body_update}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_body_update), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_body_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodyUpdate() BodyUpdate { //gd:XRBodyModifier3D.get_body_update
 	r_args := struct{}{}
-	var r_ret = gdcast.To[BodyUpdate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_body_update), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[BodyUpdate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_body_update, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBoneUpdate(bone_update BoneUpdate) { //gd:XRBodyModifier3D.set_bone_update
 	r_args := struct{ bone_update BoneUpdate }{bone_update}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone_update), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneUpdate() BoneUpdate { //gd:XRBodyModifier3D.get_bone_update
 	r_args := struct{}{}
-	var r_ret = gdcast.To[BoneUpdate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bone_update), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[BoneUpdate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bone_update, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

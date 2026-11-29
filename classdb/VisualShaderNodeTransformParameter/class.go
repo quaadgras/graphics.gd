@@ -109,10 +109,10 @@ type Instance [1]gdclass.VisualShaderNodeTransformParameter
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_default_value_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_default_value_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_default_value         gdextension.MethodForClass `hash:"2952846383"`
-	get_default_value         gdextension.MethodForClass `hash:"3229777777"`
+	set_default_value_enabled gdunsafe.Method `hash:"2586408642"`
+	is_default_value_enabled  gdunsafe.Method `hash:"36873697"`
+	set_default_value         gdunsafe.Method `hash:"2952846383"`
+	get_default_value         gdunsafe.Method `hash:"3229777777"`
 }
 
 func init() {
@@ -207,24 +207,24 @@ func (self Instance) SetDefaultValue(value Transform3D.BasisOrigin) Instance { /
 
 func (self class) SetDefaultValueEnabled(enabled bool) { //gd:VisualShaderNodeTransformParameter.set_default_value_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_value_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_value_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDefaultValueEnabled() bool { //gd:VisualShaderNodeTransformParameter.is_default_value_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_default_value_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_default_value_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultValue(value Transform3D.BasisOrigin) { //gd:VisualShaderNodeTransformParameter.set_default_value
 	r_args := struct{ value Transform3D.BasisOrigin }{gd.Transposed(value)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_value), gdunsafe.Shape(0|(gdextension.SizeTransform3D<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultValue() Transform3D.BasisOrigin { //gd:VisualShaderNodeTransformParameter.get_default_value
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_default_value), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_default_value, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret

@@ -104,10 +104,10 @@ type Instance [1]gdclass.SocketServer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_connection_available gdextension.MethodForClass `hash:"36873697"`
-	is_listening            gdextension.MethodForClass `hash:"36873697"`
-	stop                    gdextension.MethodForClass `hash:"3218959716"`
-	take_socket_connection  gdextension.MethodForClass `hash:"1883962599"`
+	is_connection_available gdunsafe.Method `hash:"36873697"`
+	is_listening            gdunsafe.Method `hash:"36873697"`
+	stop                    gdunsafe.Method `hash:"3218959716"`
+	take_socket_connection  gdunsafe.Method `hash:"1883962599"`
 }
 
 func init() {
@@ -202,26 +202,26 @@ func New() Instance {
 
 func (self class) IsConnectionAvailable() bool { //gd:SocketServer.is_connection_available
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_connection_available), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_connection_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsListening() bool { //gd:SocketServer.is_listening
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_listening), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_listening, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Stop() { //gd:SocketServer.stop
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TakeSocketConnection() [1]gdclass.StreamPeerSocket { //gd:SocketServer.take_socket_connection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.take_socket_connection), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.take_socket_connection, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeerSocket{gdclass.NewStreamPeerSocket(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

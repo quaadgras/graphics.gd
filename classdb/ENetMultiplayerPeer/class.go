@@ -114,13 +114,13 @@ type Instance [1]gdclass.ENetMultiplayerPeer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_server gdextension.MethodForClass `hash:"2917761309"`
-	create_client gdextension.MethodForClass `hash:"2327163476"`
-	create_mesh   gdextension.MethodForClass `hash:"844576869"`
-	add_mesh_peer gdextension.MethodForClass `hash:"1293458335"`
-	set_bind_ip   gdextension.MethodForClass `hash:"83702148"`
-	get_host      gdextension.MethodForClass `hash:"4103238886"`
-	get_peer      gdextension.MethodForClass `hash:"3793311544"`
+	create_server gdunsafe.Method `hash:"2917761309"`
+	create_client gdunsafe.Method `hash:"2327163476"`
+	create_mesh   gdunsafe.Method `hash:"844576869"`
+	add_mesh_peer gdunsafe.Method `hash:"1293458335"`
+	set_bind_ip   gdunsafe.Method `hash:"83702148"`
+	get_host      gdunsafe.Method `hash:"4103238886"`
+	get_peer      gdunsafe.Method `hash:"3793311544"`
 }
 
 func init() {
@@ -291,7 +291,7 @@ func (self class) CreateServer(port int64, max_clients int64, max_channels int64
 		in_bandwidth  int64
 		out_bandwidth int64
 	}{port, max_clients, max_channels, in_bandwidth, out_bandwidth}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_server), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.create_server, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -305,7 +305,7 @@ func (self class) CreateClient(address String.Readable, port int64, channel_coun
 		out_bandwidth int64
 		local_port    int64
 	}{pointers.Get(gd.InternalString(address)), port, channel_count, in_bandwidth, out_bandwidth, local_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_client), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.create_client, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(address)
 	var ret = Error.Code(r_ret)
@@ -313,7 +313,7 @@ func (self class) CreateClient(address String.Readable, port int64, channel_coun
 }
 func (self class) CreateMesh(unique_id int64) Error.Code { //gd:ENetMultiplayerPeer.create_mesh
 	r_args := struct{ unique_id int64 }{unique_id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_mesh), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.create_mesh, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -323,7 +323,7 @@ func (self class) AddMeshPeer(peer_id int64, host [1]gdclass.ENetConnection) Err
 		peer_id int64
 		host    gdextension.Object
 	}{peer_id, gdextension.Object(gdreference.GetObject(gdclass.GetENetConnection(host[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_mesh_peer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_mesh_peer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host[0].Anchor())
 	var ret = Error.Code(r_ret)
@@ -331,20 +331,20 @@ func (self class) AddMeshPeer(peer_id int64, host [1]gdclass.ENetConnection) Err
 }
 func (self class) SetBindIp(ip String.Readable) { //gd:ENetMultiplayerPeer.set_bind_ip
 	r_args := struct{ ip gdunsafe.String }{pointers.Get(gd.InternalString(ip))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bind_ip), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bind_ip, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(ip)
 }
 func (self class) GetHost() [1]gdclass.ENetConnection { //gd:ENetMultiplayerPeer.get_host
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_host), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_host, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ENetConnection{gdclass.NewENetConnection(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetPeer(id int64) [1]gdclass.ENetPacketPeer { //gd:ENetMultiplayerPeer.get_peer
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_peer), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_peer, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ENetPacketPeer{gdclass.NewENetPacketPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -119,20 +119,20 @@ type Instance [1]gdclass.ResourceLoader
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	load_threaded_request              gdextension.MethodForClass `hash:"3614384323"`
-	load_threaded_get_status           gdextension.MethodForClass `hash:"4137685479"`
-	load_threaded_get                  gdextension.MethodForClass `hash:"1748875256"`
-	load                               gdextension.MethodForClass `hash:"3358495409"`
-	get_recognized_extensions_for_type gdextension.MethodForClass `hash:"3538744774"`
-	add_resource_format_loader         gdextension.MethodForClass `hash:"2896595483"`
-	remove_resource_format_loader      gdextension.MethodForClass `hash:"405397102"`
-	set_abort_on_missing_resources     gdextension.MethodForClass `hash:"2586408642"`
-	get_dependencies                   gdextension.MethodForClass `hash:"3538744774"`
-	has_cached                         gdextension.MethodForClass `hash:"2323990056"`
-	get_cached_ref                     gdextension.MethodForClass `hash:"1748875256"`
-	exists                             gdextension.MethodForClass `hash:"4185558881"`
-	get_resource_uid                   gdextension.MethodForClass `hash:"1597066294"`
-	list_directory                     gdextension.MethodForClass `hash:"3538744774"`
+	load_threaded_request              gdunsafe.Method `hash:"3614384323"`
+	load_threaded_get_status           gdunsafe.Method `hash:"4137685479"`
+	load_threaded_get                  gdunsafe.Method `hash:"1748875256"`
+	load                               gdunsafe.Method `hash:"3358495409"`
+	get_recognized_extensions_for_type gdunsafe.Method `hash:"3538744774"`
+	add_resource_format_loader         gdunsafe.Method `hash:"2896595483"`
+	remove_resource_format_loader      gdunsafe.Method `hash:"405397102"`
+	set_abort_on_missing_resources     gdunsafe.Method `hash:"2586408642"`
+	get_dependencies                   gdunsafe.Method `hash:"3538744774"`
+	has_cached                         gdunsafe.Method `hash:"2323990056"`
+	get_cached_ref                     gdunsafe.Method `hash:"1748875256"`
+	exists                             gdunsafe.Method `hash:"4185558881"`
+	get_resource_uid                   gdunsafe.Method `hash:"1597066294"`
+	list_directory                     gdunsafe.Method `hash:"3538744774"`
 }
 
 func init() {
@@ -396,7 +396,7 @@ func (self class) LoadThreadedRequest(path String.Readable, type_hint String.Rea
 		use_sub_threads bool
 		cache_mode      CacheMode
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), use_sub_threads, cache_mode}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.load_threaded_request), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.load_threaded_request, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = Error.Code(r_ret)
@@ -408,7 +408,7 @@ func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any
 		path     gdunsafe.String
 		progress gdunsafe.Array
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalArray(progress))}
-	var r_ret = gdcast.To[ThreadLoadStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.load_threaded_get_status), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ThreadLoadStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.load_threaded_get_status, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(progress)
 	var ret = r_ret
@@ -417,7 +417,7 @@ func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any
 func (self class) LoadThreadedGet(path String.Readable) [1]gdclass.Resource { //gd:ResourceLoader.load_threaded_get
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.load_threaded_get), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](methods.load_threaded_get, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -429,7 +429,7 @@ func (self class) Load(path String.Readable, type_hint String.Readable, cache_mo
 		type_hint  gdunsafe.String
 		cache_mode CacheMode
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), cache_mode}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.load), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](methods.load, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -438,7 +438,7 @@ func (self class) Load(path String.Readable, type_hint String.Readable, cache_mo
 func (self class) GetRecognizedExtensionsForType(atype String.Readable) Packed.Strings { //gd:ResourceLoader.get_recognized_extensions_for_type
 	once.Do(singleton)
 	r_args := struct{ atype gdunsafe.String }{pointers.Get(gd.InternalString(atype))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_recognized_extensions_for_type), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](methods.get_recognized_extensions_for_type, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(atype)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -449,24 +449,24 @@ func (self class) AddResourceFormatLoader(format_loader [1]gdclass.ResourceForma
 		format_loader gdextension.Object
 		at_front      bool
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0])), at_front}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.add_resource_format_loader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.add_resource_format_loader, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_loader[0].Anchor())
 }
 func (self class) RemoveResourceFormatLoader(format_loader [1]gdclass.ResourceFormatLoader) { //gd:ResourceLoader.remove_resource_format_loader
 	once.Do(singleton)
 	r_args := struct{ format_loader gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatLoader(format_loader[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.remove_resource_format_loader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.remove_resource_format_loader, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_loader[0].Anchor())
 }
 func (self class) SetAbortOnMissingResources(abort bool) { //gd:ResourceLoader.set_abort_on_missing_resources
 	once.Do(singleton)
 	r_args := struct{ abort bool }{abort}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_abort_on_missing_resources), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.set_abort_on_missing_resources, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetDependencies(path String.Readable) Packed.Strings { //gd:ResourceLoader.get_dependencies
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_dependencies), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](methods.get_dependencies, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -474,7 +474,7 @@ func (self class) GetDependencies(path String.Readable) Packed.Strings { //gd:Re
 func (self class) HasCached(path String.Readable) bool { //gd:ResourceLoader.has_cached
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.has_cached), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.has_cached, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
@@ -482,7 +482,7 @@ func (self class) HasCached(path String.Readable) bool { //gd:ResourceLoader.has
 func (self class) GetCachedRef(path String.Readable) [1]gdclass.Resource { //gd:ResourceLoader.get_cached_ref
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.get_cached_ref), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](methods.get_cached_ref, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -493,7 +493,7 @@ func (self class) Exists(path String.Readable, type_hint String.Readable) bool {
 		path      gdunsafe.String
 		type_hint gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.exists, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(type_hint)
 	var ret = r_ret
@@ -502,7 +502,7 @@ func (self class) Exists(path String.Readable, type_hint String.Readable) bool {
 func (self class) GetResourceUid(path String.Readable) int64 { //gd:ResourceLoader.get_resource_uid
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_resource_uid), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.get_resource_uid, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
@@ -510,7 +510,7 @@ func (self class) GetResourceUid(path String.Readable) int64 { //gd:ResourceLoad
 func (self class) ListDirectory(directory_path String.Readable) Packed.Strings { //gd:ResourceLoader.list_directory
 	once.Do(singleton)
 	r_args := struct{ directory_path gdunsafe.String }{pointers.Get(gd.InternalString(directory_path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.list_directory), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](methods.list_directory, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(directory_path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

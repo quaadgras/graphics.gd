@@ -108,13 +108,13 @@ type Instance [1]gdclass.SkeletonModification2DPhysicalBones
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_physical_bone_chain_length gdextension.MethodForClass `hash:"1286410249"`
-	get_physical_bone_chain_length gdextension.MethodForClass `hash:"2455072627"`
-	set_physical_bone_node         gdextension.MethodForClass `hash:"2761262315"`
-	get_physical_bone_node         gdextension.MethodForClass `hash:"408788394"`
-	fetch_physical_bones           gdextension.MethodForClass `hash:"3218959716"`
-	start_simulation               gdextension.MethodForClass `hash:"2787316981"`
-	stop_simulation                gdextension.MethodForClass `hash:"2787316981"`
+	set_physical_bone_chain_length gdunsafe.Method `hash:"1286410249"`
+	get_physical_bone_chain_length gdunsafe.Method `hash:"2455072627"`
+	set_physical_bone_node         gdunsafe.Method `hash:"2761262315"`
+	get_physical_bone_node         gdunsafe.Method `hash:"408788394"`
+	fetch_physical_bones           gdunsafe.Method `hash:"3218959716"`
+	start_simulation               gdunsafe.Method `hash:"2787316981"`
+	stop_simulation                gdunsafe.Method `hash:"2787316981"`
 }
 
 func init() {
@@ -281,12 +281,12 @@ func (self Instance) SetPhysicalBoneChainLength(value int) Instance { //gd:Skele
 
 func (self class) SetPhysicalBoneChainLength(length int64) { //gd:SkeletonModification2DPhysicalBones.set_physical_bone_chain_length
 	r_args := struct{ length int64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physical_bone_chain_length), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_physical_bone_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicalBoneChainLength() int64 { //gd:SkeletonModification2DPhysicalBones.get_physical_bone_chain_length
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_physical_bone_chain_length), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_physical_bone_chain_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -296,31 +296,31 @@ func (self class) SetPhysicalBoneNode(joint_idx int64, physicalbone2d_node Path.
 		joint_idx           int64
 		physicalbone2d_node gdunsafe.NodePath
 	}{joint_idx, pointers.Get(gd.InternalNodePath(physicalbone2d_node))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_physical_bone_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_physical_bone_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(physicalbone2d_node)
 }
 func (self class) GetPhysicalBoneNode(joint_idx int64) Path.ToNode { //gd:SkeletonModification2DPhysicalBones.get_physical_bone_node
 	r_args := struct{ joint_idx int64 }{joint_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_physical_bone_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_physical_bone_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) FetchPhysicalBones() { //gd:SkeletonModification2DPhysicalBones.fetch_physical_bones
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.fetch_physical_bones), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.fetch_physical_bones, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) StartSimulation(bones Array.Contains[String.Name]) { //gd:SkeletonModification2DPhysicalBones.start_simulation
 	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.start_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.start_simulation, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)
 }
 func (self class) StopSimulation(bones Array.Contains[String.Name]) { //gd:SkeletonModification2DPhysicalBones.stop_simulation
 	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop_simulation, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)
 }

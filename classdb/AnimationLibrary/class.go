@@ -107,13 +107,13 @@ type Instance [1]gdclass.AnimationLibrary
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_animation           gdextension.MethodForClass `hash:"1811855551"`
-	remove_animation        gdextension.MethodForClass `hash:"3304788590"`
-	rename_animation        gdextension.MethodForClass `hash:"3740211285"`
-	has_animation           gdextension.MethodForClass `hash:"2619796661"`
-	get_animation           gdextension.MethodForClass `hash:"2933122410"`
-	get_animation_list      gdextension.MethodForClass `hash:"3995934104"`
-	get_animation_list_size gdextension.MethodForClass `hash:"3905245786"`
+	add_animation           gdunsafe.Method `hash:"1811855551"`
+	remove_animation        gdunsafe.Method `hash:"3304788590"`
+	rename_animation        gdunsafe.Method `hash:"3740211285"`
+	has_animation           gdunsafe.Method `hash:"2619796661"`
+	get_animation           gdunsafe.Method `hash:"2933122410"`
+	get_animation_list      gdunsafe.Method `hash:"3995934104"`
+	get_animation_list_size gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -244,7 +244,7 @@ func (self class) AddAnimation(name String.Name, animation [1]gdclass.Animation)
 		name      gdunsafe.StringName
 		animation gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetAnimation(animation[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_animation), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_animation, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(animation[0].Anchor())
@@ -253,7 +253,7 @@ func (self class) AddAnimation(name String.Name, animation [1]gdclass.Animation)
 }
 func (self class) RemoveAnimation(name String.Name) { //gd:AnimationLibrary.remove_animation
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_animation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -262,14 +262,14 @@ func (self class) RenameAnimation(name String.Name, newname String.Name) { //gd:
 		name    gdunsafe.StringName
 		newname gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(newname))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.rename_animation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.rename_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(newname)
 }
 func (self class) HasAnimation(name String.Name) bool { //gd:AnimationLibrary.has_animation
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_animation), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_animation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -277,7 +277,7 @@ func (self class) HasAnimation(name String.Name) bool { //gd:AnimationLibrary.ha
 }
 func (self class) GetAnimation(name String.Name) [1]gdclass.Animation { //gd:AnimationLibrary.get_animation
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_animation), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_animation, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.Animation{gdclass.NewAnimation(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -285,14 +285,14 @@ func (self class) GetAnimation(name String.Name) [1]gdclass.Animation { //gd:Ani
 }
 func (self class) GetAnimationList() Array.Contains[String.Name] { //gd:AnimationLibrary.get_animation_list
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_animation_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_animation_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetAnimationListSize() int64 { //gd:AnimationLibrary.get_animation_list_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_animation_list_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_animation_list_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

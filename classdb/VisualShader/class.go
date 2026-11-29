@@ -111,28 +111,28 @@ type Instance [1]gdclass.VisualShader
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_mode               gdextension.MethodForClass `hash:"3978014962"`
-	add_node               gdextension.MethodForClass `hash:"1560769431"`
-	get_node               gdextension.MethodForClass `hash:"3784670312"`
-	set_node_position      gdextension.MethodForClass `hash:"2726660721"`
-	get_node_position      gdextension.MethodForClass `hash:"2175036082"`
-	get_node_list          gdextension.MethodForClass `hash:"2370592410"`
-	get_valid_node_id      gdextension.MethodForClass `hash:"629467342"`
-	remove_node            gdextension.MethodForClass `hash:"844050912"`
-	replace_node           gdextension.MethodForClass `hash:"3144735253"`
-	is_node_connection     gdextension.MethodForClass `hash:"3922381898"`
-	can_connect_nodes      gdextension.MethodForClass `hash:"3922381898"`
-	connect_nodes          gdextension.MethodForClass `hash:"3081049573"`
-	disconnect_nodes       gdextension.MethodForClass `hash:"2268060358"`
-	connect_nodes_forced   gdextension.MethodForClass `hash:"2268060358"`
-	get_node_connections   gdextension.MethodForClass `hash:"1441964831"`
-	attach_node_to_frame   gdextension.MethodForClass `hash:"2479945279"`
-	detach_node_from_frame gdextension.MethodForClass `hash:"844050912"`
-	add_varying            gdextension.MethodForClass `hash:"2084110726"`
-	remove_varying         gdextension.MethodForClass `hash:"83702148"`
-	has_varying            gdextension.MethodForClass `hash:"3927539163"`
-	set_graph_offset       gdextension.MethodForClass `hash:"743155724"`
-	get_graph_offset       gdextension.MethodForClass `hash:"3341600327"`
+	set_mode               gdunsafe.Method `hash:"3978014962"`
+	add_node               gdunsafe.Method `hash:"1560769431"`
+	get_node               gdunsafe.Method `hash:"3784670312"`
+	set_node_position      gdunsafe.Method `hash:"2726660721"`
+	get_node_position      gdunsafe.Method `hash:"2175036082"`
+	get_node_list          gdunsafe.Method `hash:"2370592410"`
+	get_valid_node_id      gdunsafe.Method `hash:"629467342"`
+	remove_node            gdunsafe.Method `hash:"844050912"`
+	replace_node           gdunsafe.Method `hash:"3144735253"`
+	is_node_connection     gdunsafe.Method `hash:"3922381898"`
+	can_connect_nodes      gdunsafe.Method `hash:"3922381898"`
+	connect_nodes          gdunsafe.Method `hash:"3081049573"`
+	disconnect_nodes       gdunsafe.Method `hash:"2268060358"`
+	connect_nodes_forced   gdunsafe.Method `hash:"2268060358"`
+	get_node_connections   gdunsafe.Method `hash:"1441964831"`
+	attach_node_to_frame   gdunsafe.Method `hash:"2479945279"`
+	detach_node_from_frame gdunsafe.Method `hash:"844050912"`
+	add_varying            gdunsafe.Method `hash:"2084110726"`
+	remove_varying         gdunsafe.Method `hash:"83702148"`
+	has_varying            gdunsafe.Method `hash:"3927539163"`
+	set_graph_offset       gdunsafe.Method `hash:"743155724"`
+	get_graph_offset       gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
@@ -345,7 +345,7 @@ func New() Instance {
 
 func (self class) SetMode(mode Shader.Mode) { //gd:VisualShader.set_mode
 	r_args := struct{ mode Shader.Mode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddNode(atype Type, node [1]gdclass.VisualShaderNode, position Vector2.XY, id int64) { //gd:VisualShader.add_node
@@ -355,7 +355,7 @@ func (self class) AddNode(atype Type, node [1]gdclass.VisualShaderNode, position
 		position Vector2.XY
 		id       int64
 	}{atype, gdextension.Object(gdreference.GetObject(gdclass.GetVisualShaderNode(node[0])[0])), position, id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }
@@ -364,7 +364,7 @@ func (self class) GetNode(atype Type, id int64) [1]gdclass.VisualShaderNode { //
 		atype Type
 		id    int64
 	}{atype, id}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_node), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_node, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VisualShaderNode{gdclass.NewVisualShaderNode(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -375,7 +375,7 @@ func (self class) SetNodePosition(atype Type, id int64, position Vector2.XY) { /
 		id       int64
 		position Vector2.XY
 	}{atype, id, position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_node_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_node_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNodePosition(atype Type, id int64) Vector2.XY { //gd:VisualShader.get_node_position
@@ -383,21 +383,21 @@ func (self class) GetNodePosition(atype Type, id int64) Vector2.XY { //gd:Visual
 		atype Type
 		id    int64
 	}{atype, id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_node_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_node_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNodeList(atype Type) Packed.Array[int32] { //gd:VisualShader.get_node_list
 	r_args := struct{ atype Type }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_node_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_node_list, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetValidNodeId(atype Type) int64 { //gd:VisualShader.get_valid_node_id
 	r_args := struct{ atype Type }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_valid_node_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_valid_node_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -407,7 +407,7 @@ func (self class) RemoveNode(atype Type, id int64) { //gd:VisualShader.remove_no
 		atype Type
 		id    int64
 	}{atype, id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ReplaceNode(atype Type, id int64, new_class String.Name) { //gd:VisualShader.replace_node
@@ -416,7 +416,7 @@ func (self class) ReplaceNode(atype Type, id int64, new_class String.Name) { //g
 		id        int64
 		new_class gdunsafe.StringName
 	}{atype, id, pointers.Get(gd.InternalStringName(new_class))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.replace_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.replace_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(new_class)
 }
@@ -428,7 +428,7 @@ func (self class) IsNodeConnection(atype Type, from_node int64, from_port int64,
 		to_node   int64
 		to_port   int64
 	}{atype, from_node, from_port, to_node, to_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_node_connection), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_node_connection, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -441,7 +441,7 @@ func (self class) CanConnectNodes(atype Type, from_node int64, from_port int64, 
 		to_node   int64
 		to_port   int64
 	}{atype, from_node, from_port, to_node, to_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.can_connect_nodes), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.can_connect_nodes, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -454,7 +454,7 @@ func (self class) ConnectNodes(atype Type, from_node int64, from_port int64, to_
 		to_node   int64
 		to_port   int64
 	}{atype, from_node, from_port, to_node, to_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_nodes), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_nodes, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -467,7 +467,7 @@ func (self class) DisconnectNodes(atype Type, from_node int64, from_port int64, 
 		to_node   int64
 		to_port   int64
 	}{atype, from_node, from_port, to_node, to_port}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_nodes), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ConnectNodesForced(atype Type, from_node int64, from_port int64, to_node int64, to_port int64) { //gd:VisualShader.connect_nodes_forced
@@ -478,12 +478,12 @@ func (self class) ConnectNodesForced(atype Type, from_node int64, from_port int6
 		to_node   int64
 		to_port   int64
 	}{atype, from_node, from_port, to_node, to_port}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.connect_nodes_forced), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.connect_nodes_forced, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNodeConnections(atype Type) Array.Contains[Dictionary.Any] { //gd:VisualShader.get_node_connections
 	r_args := struct{ atype Type }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_node_connections), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_node_connections, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -494,7 +494,7 @@ func (self class) AttachNodeToFrame(atype Type, id int64, frame_ int64) { //gd:V
 		id     int64
 		frame_ int64
 	}{atype, id, frame_}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.attach_node_to_frame), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.attach_node_to_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DetachNodeFromFrame(atype Type, id int64) { //gd:VisualShader.detach_node_from_frame
@@ -502,7 +502,7 @@ func (self class) DetachNodeFromFrame(atype Type, id int64) { //gd:VisualShader.
 		atype Type
 		id    int64
 	}{atype, id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.detach_node_from_frame), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.detach_node_from_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddVarying(name String.Readable, mode VaryingMode, atype VaryingType) { //gd:VisualShader.add_varying
@@ -511,19 +511,19 @@ func (self class) AddVarying(name String.Readable, mode VaryingMode, atype Varyi
 		mode  VaryingMode
 		atype VaryingType
 	}{pointers.Get(gd.InternalString(name)), mode, atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_varying), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_varying, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveVarying(name String.Readable) { //gd:VisualShader.remove_varying
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_varying), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_varying, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) HasVarying(name String.Readable) bool { //gd:VisualShader.has_varying
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_varying), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_varying, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -531,12 +531,12 @@ func (self class) HasVarying(name String.Readable) bool { //gd:VisualShader.has_
 }
 func (self class) SetGraphOffset(offset Vector2.XY) { //gd:VisualShader.set_graph_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_graph_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_graph_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGraphOffset() Vector2.XY { //gd:VisualShader.get_graph_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_graph_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_graph_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

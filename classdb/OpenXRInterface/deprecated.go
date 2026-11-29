@@ -4,15 +4,19 @@
 
 package OpenXRInterface
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/Float"
-import "graphics.gd/variant/Quaternion"
-import "graphics.gd/variant/Vector3"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Quaternion"
+	"graphics.gd/variant/Vector3"
+)
 
 /*
 If handtracking is enabled and hand tracking source is supported, gets the source of the hand tracking data for 'hand'.
@@ -107,7 +111,7 @@ func (self Instance) GetHandJointAngularVelocity(hand Hand, joint HandJoints) Ve
 // [XRServer.GetTracker]: https://pkg.go.dev/graphics.gd/classdb/XRServer#GetTracker
 func (self class) GetHandTrackingSource(hand Hand) HandTrackedSource { //gd:OpenXRInterface.get_hand_tracking_source
 	r_args := struct{ hand Hand }{hand}
-	var r_ret = gdcast.To[HandTrackedSource](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_hand_tracking_source), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[HandTrackedSource](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_hand_tracking_source, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -122,7 +126,7 @@ func (self class) GetHandJointFlags(hand Hand, joint HandJoints) HandJointFlags 
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.To[HandJointFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_hand_joint_flags), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[HandJointFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_hand_joint_flags, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -137,7 +141,7 @@ func (self class) GetHandJointRotation(hand Hand, joint HandJoints) Quaternion.I
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Quaternion.IJKX](gdcast.Method(methods.get_hand_joint_rotation), gdunsafe.Shape(gdextension.SizeQuaternion|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Quaternion.IJKX](methods.get_hand_joint_rotation, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -152,7 +156,7 @@ func (self class) GetHandJointPosition(hand Hand, joint HandJoints) Vector3.XYZ 
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_hand_joint_position), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_hand_joint_position, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -167,7 +171,7 @@ func (self class) GetHandJointRadius(hand Hand, joint HandJoints) float64 { //gd
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_hand_joint_radius), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_hand_joint_radius, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -182,7 +186,7 @@ func (self class) GetHandJointLinearVelocity(hand Hand, joint HandJoints) Vector
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_hand_joint_linear_velocity), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_hand_joint_linear_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -197,7 +201,7 @@ func (self class) GetHandJointAngularVelocity(hand Hand, joint HandJoints) Vecto
 		hand  Hand
 		joint HandJoints
 	}{hand, joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_hand_joint_angular_velocity), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_hand_joint_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

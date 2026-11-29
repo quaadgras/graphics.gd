@@ -3,8 +3,9 @@
 package Startup
 
 import (
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdcast"
 )
 
 // IterationResident runs one main-loop iteration via gd.IterationHoldingP
@@ -15,5 +16,5 @@ import (
 // transition. Main thread only; the caller must have enabled residency.
 func (self Instance) IterationResident() bool {
 	adv := Advanced(self)
-	return gd.IterationHoldingP(uintptr(gd.ObjectChecked(adv.AsObject())), uintptr(methods.iteration), uintptr(gdextension.SizeBool))
+	return gd.IterationHoldingP(uintptr(gd.ObjectChecked(adv.AsObject())), gdcast.To[uintptr](methods.iteration), uintptr(gdunsafe.ShapeBool))
 }

@@ -115,8 +115,8 @@ type Instance [1]gdclass.InputEventPanGesture
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_delta gdextension.MethodForClass `hash:"743155724"`
-	get_delta gdextension.MethodForClass `hash:"3341600327"`
+	set_delta gdunsafe.Method `hash:"743155724"`
+	get_delta gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
@@ -196,12 +196,12 @@ func (self Instance) SetDelta(value Vector2.XY) Instance { //gd:InputEventPanGes
 
 func (self class) SetDelta(delta Vector2.XY) { //gd:InputEventPanGesture.set_delta
 	r_args := struct{ delta Vector2.XY }{delta}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_delta), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_delta, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDelta() Vector2.XY { //gd:InputEventPanGesture.get_delta
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_delta), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_delta, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

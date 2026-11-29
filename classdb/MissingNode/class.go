@@ -108,14 +108,14 @@ type Instance [1]gdclass.MissingNode
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_original_class       gdextension.MethodForClass `hash:"83702148"`
-	get_original_class       gdextension.MethodForClass `hash:"201670096"`
-	set_original_scene       gdextension.MethodForClass `hash:"83702148"`
-	get_original_scene       gdextension.MethodForClass `hash:"201670096"`
-	set_recording_properties gdextension.MethodForClass `hash:"2586408642"`
-	is_recording_properties  gdextension.MethodForClass `hash:"36873697"`
-	set_recording_signals    gdextension.MethodForClass `hash:"2586408642"`
-	is_recording_signals     gdextension.MethodForClass `hash:"36873697"`
+	set_original_class       gdunsafe.Method `hash:"83702148"`
+	get_original_class       gdunsafe.Method `hash:"201670096"`
+	set_original_scene       gdunsafe.Method `hash:"83702148"`
+	get_original_scene       gdunsafe.Method `hash:"201670096"`
+	set_recording_properties gdunsafe.Method `hash:"2586408642"`
+	is_recording_properties  gdunsafe.Method `hash:"36873697"`
+	set_recording_signals    gdunsafe.Method `hash:"2586408642"`
+	is_recording_signals     gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -236,50 +236,50 @@ func (self Instance) SetRecordingSignals(value bool) Instance { //gd:MissingNode
 
 func (self class) SetOriginalClass(name String.Readable) { //gd:MissingNode.set_original_class
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_original_class), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_original_class, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetOriginalClass() String.Readable { //gd:MissingNode.get_original_class
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_original_class), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_original_class, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOriginalScene(name String.Readable) { //gd:MissingNode.set_original_scene
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_original_scene), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_original_scene, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetOriginalScene() String.Readable { //gd:MissingNode.get_original_scene
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_original_scene), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_original_scene, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetRecordingProperties(enable bool) { //gd:MissingNode.set_recording_properties
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_recording_properties), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_recording_properties, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRecordingProperties() bool { //gd:MissingNode.is_recording_properties
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_recording_properties), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_recording_properties, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRecordingSignals(enable bool) { //gd:MissingNode.set_recording_signals
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_recording_signals), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_recording_signals, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRecordingSignals() bool { //gd:MissingNode.is_recording_signals
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_recording_signals), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_recording_signals, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

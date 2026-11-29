@@ -111,16 +111,16 @@ type Instance [1]gdclass.RDFramebufferPass
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_color_attachments    gdextension.MethodForClass `hash:"3614634198"`
-	get_color_attachments    gdextension.MethodForClass `hash:"1930428628"`
-	set_input_attachments    gdextension.MethodForClass `hash:"3614634198"`
-	get_input_attachments    gdextension.MethodForClass `hash:"1930428628"`
-	set_resolve_attachments  gdextension.MethodForClass `hash:"3614634198"`
-	get_resolve_attachments  gdextension.MethodForClass `hash:"1930428628"`
-	set_preserve_attachments gdextension.MethodForClass `hash:"3614634198"`
-	get_preserve_attachments gdextension.MethodForClass `hash:"1930428628"`
-	set_depth_attachment     gdextension.MethodForClass `hash:"1286410249"`
-	get_depth_attachment     gdextension.MethodForClass `hash:"3905245786"`
+	set_color_attachments    gdunsafe.Method `hash:"3614634198"`
+	get_color_attachments    gdunsafe.Method `hash:"1930428628"`
+	set_input_attachments    gdunsafe.Method `hash:"3614634198"`
+	get_input_attachments    gdunsafe.Method `hash:"1930428628"`
+	set_resolve_attachments  gdunsafe.Method `hash:"3614634198"`
+	get_resolve_attachments  gdunsafe.Method `hash:"1930428628"`
+	set_preserve_attachments gdunsafe.Method `hash:"3614634198"`
+	get_preserve_attachments gdunsafe.Method `hash:"1930428628"`
+	set_depth_attachment     gdunsafe.Method `hash:"1286410249"`
+	get_depth_attachment     gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -254,64 +254,64 @@ func (self Instance) SetDepthAttachment(value int) Instance { //gd:RDFramebuffer
 
 func (self class) SetColorAttachments(p_member Packed.Array[int32]) { //gd:RDFramebufferPass.set_color_attachments
 	r_args := struct{ p_member gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](p_member))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_color_attachments), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_color_attachments, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member)
 }
 func (self class) GetColorAttachments() Packed.Array[int32] { //gd:RDFramebufferPass.get_color_attachments
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_color_attachments), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_color_attachments, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetInputAttachments(p_member Packed.Array[int32]) { //gd:RDFramebufferPass.set_input_attachments
 	r_args := struct{ p_member gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](p_member))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_input_attachments), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_input_attachments, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member)
 }
 func (self class) GetInputAttachments() Packed.Array[int32] { //gd:RDFramebufferPass.get_input_attachments
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_input_attachments), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_input_attachments, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetResolveAttachments(p_member Packed.Array[int32]) { //gd:RDFramebufferPass.set_resolve_attachments
 	r_args := struct{ p_member gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](p_member))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_resolve_attachments), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_resolve_attachments, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member)
 }
 func (self class) GetResolveAttachments() Packed.Array[int32] { //gd:RDFramebufferPass.get_resolve_attachments
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_resolve_attachments), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_resolve_attachments, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetPreserveAttachments(p_member Packed.Array[int32]) { //gd:RDFramebufferPass.set_preserve_attachments
 	r_args := struct{ p_member gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](p_member))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_preserve_attachments), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_preserve_attachments, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member)
 }
 func (self class) GetPreserveAttachments() Packed.Array[int32] { //gd:RDFramebufferPass.get_preserve_attachments
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_preserve_attachments), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_preserve_attachments, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetDepthAttachment(p_member int64) { //gd:RDFramebufferPass.set_depth_attachment
 	r_args := struct{ p_member int64 }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_depth_attachment), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_depth_attachment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthAttachment() int64 { //gd:RDFramebufferPass.get_depth_attachment
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_depth_attachment), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_depth_attachment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -109,15 +109,15 @@ type Instance [1]gdclass.OpenXRActionSet
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_localized_name gdextension.MethodForClass `hash:"83702148"`
-	get_localized_name gdextension.MethodForClass `hash:"201670096"`
-	set_priority       gdextension.MethodForClass `hash:"1286410249"`
-	get_priority       gdextension.MethodForClass `hash:"3905245786"`
-	get_action_count   gdextension.MethodForClass `hash:"3905245786"`
-	set_actions        gdextension.MethodForClass `hash:"381264803"`
-	get_actions        gdextension.MethodForClass `hash:"3995934104"`
-	add_action         gdextension.MethodForClass `hash:"349361333"`
-	remove_action      gdextension.MethodForClass `hash:"349361333"`
+	set_localized_name gdunsafe.Method `hash:"83702148"`
+	get_localized_name gdunsafe.Method `hash:"201670096"`
+	set_priority       gdunsafe.Method `hash:"1286410249"`
+	get_priority       gdunsafe.Method `hash:"3905245786"`
+	get_action_count   gdunsafe.Method `hash:"3905245786"`
+	set_actions        gdunsafe.Method `hash:"381264803"`
+	get_actions        gdunsafe.Method `hash:"3995934104"`
+	add_action         gdunsafe.Method `hash:"349361333"`
+	remove_action      gdunsafe.Method `hash:"349361333"`
 }
 
 func init() {
@@ -244,58 +244,58 @@ func (self Instance) SetActions(value []OpenXRAction.Instance) Instance { //gd:O
 
 func (self class) SetLocalizedName(localized_name String.Readable) { //gd:OpenXRActionSet.set_localized_name
 	r_args := struct{ localized_name gdunsafe.String }{pointers.Get(gd.InternalString(localized_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_localized_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_localized_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(localized_name)
 }
 func (self class) GetLocalizedName() String.Readable { //gd:OpenXRActionSet.get_localized_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_localized_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_localized_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetPriority(priority int64) { //gd:OpenXRActionSet.set_priority
 	r_args := struct{ priority int64 }{priority}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_priority), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPriority() int64 { //gd:OpenXRActionSet.get_priority
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_priority), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_priority, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetActionCount() int64 { //gd:OpenXRActionSet.get_action_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_action_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_action_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetActions(actions Array.Any) { //gd:OpenXRActionSet.set_actions
 	r_args := struct{ actions gdunsafe.Array }{pointers.Get(gd.InternalArray(actions))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_actions), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_actions, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(actions)
 }
 func (self class) GetActions() Array.Any { //gd:OpenXRActionSet.get_actions
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_actions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_actions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) AddAction(action [1]gdclass.OpenXRAction) { //gd:OpenXRActionSet.add_action
 	r_args := struct{ action gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRAction(action[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_action), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_action, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action[0].Anchor())
 }
 func (self class) RemoveAction(action [1]gdclass.OpenXRAction) { //gd:OpenXRActionSet.remove_action
 	r_args := struct{ action gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRAction(action[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_action), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_action, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action[0].Anchor())
 }

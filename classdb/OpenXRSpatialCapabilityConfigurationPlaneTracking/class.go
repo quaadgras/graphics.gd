@@ -108,10 +108,10 @@ type Instance [1]gdclass.OpenXRSpatialCapabilityConfigurationPlaneTracking
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	supports_mesh_2d       gdextension.MethodForClass `hash:"2240911060"`
-	supports_polygons      gdextension.MethodForClass `hash:"2240911060"`
-	supports_labels        gdextension.MethodForClass `hash:"2240911060"`
-	get_enabled_components gdextension.MethodForClass `hash:"235988956"`
+	supports_mesh_2d       gdunsafe.Method `hash:"2240911060"`
+	supports_polygons      gdunsafe.Method `hash:"2240911060"`
+	supports_labels        gdunsafe.Method `hash:"2240911060"`
+	get_enabled_components gdunsafe.Method `hash:"235988956"`
 }
 
 func init() {
@@ -214,28 +214,28 @@ func New() Instance {
 
 func (self class) SupportsMesh2d() bool { //gd:OpenXRSpatialCapabilityConfigurationPlaneTracking.supports_mesh_2d
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.supports_mesh_2d), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.supports_mesh_2d, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SupportsPolygons() bool { //gd:OpenXRSpatialCapabilityConfigurationPlaneTracking.supports_polygons
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.supports_polygons), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.supports_polygons, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SupportsLabels() bool { //gd:OpenXRSpatialCapabilityConfigurationPlaneTracking.supports_labels
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.supports_labels), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.supports_labels, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEnabledComponents() Packed.Array[int64] { //gd:OpenXRSpatialCapabilityConfigurationPlaneTracking.get_enabled_components
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](gdcast.Method(methods.get_enabled_components), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](methods.get_enabled_components, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret

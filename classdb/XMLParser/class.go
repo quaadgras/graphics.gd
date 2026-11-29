@@ -134,23 +134,23 @@ type Instance [1]gdclass.XMLParser
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	read                           gdextension.MethodForClass `hash:"166280745"`
-	get_node_type                  gdextension.MethodForClass `hash:"2984359541"`
-	get_node_name                  gdextension.MethodForClass `hash:"201670096"`
-	get_node_data                  gdextension.MethodForClass `hash:"201670096"`
-	get_node_offset                gdextension.MethodForClass `hash:"3905245786"`
-	get_attribute_count            gdextension.MethodForClass `hash:"3905245786"`
-	get_attribute_name             gdextension.MethodForClass `hash:"844755477"`
-	get_attribute_value            gdextension.MethodForClass `hash:"844755477"`
-	has_attribute                  gdextension.MethodForClass `hash:"3927539163"`
-	get_named_attribute_value      gdextension.MethodForClass `hash:"3135753539"`
-	get_named_attribute_value_safe gdextension.MethodForClass `hash:"3135753539"`
-	is_empty                       gdextension.MethodForClass `hash:"36873697"`
-	get_current_line               gdextension.MethodForClass `hash:"3905245786"`
-	skip_section                   gdextension.MethodForClass `hash:"3218959716"`
-	seek                           gdextension.MethodForClass `hash:"844576869"`
-	open                           gdextension.MethodForClass `hash:"166001499"`
-	open_buffer                    gdextension.MethodForClass `hash:"680677267"`
+	read                           gdunsafe.Method `hash:"166280745"`
+	get_node_type                  gdunsafe.Method `hash:"2984359541"`
+	get_node_name                  gdunsafe.Method `hash:"201670096"`
+	get_node_data                  gdunsafe.Method `hash:"201670096"`
+	get_node_offset                gdunsafe.Method `hash:"3905245786"`
+	get_attribute_count            gdunsafe.Method `hash:"3905245786"`
+	get_attribute_name             gdunsafe.Method `hash:"844755477"`
+	get_attribute_value            gdunsafe.Method `hash:"844755477"`
+	has_attribute                  gdunsafe.Method `hash:"3927539163"`
+	get_named_attribute_value      gdunsafe.Method `hash:"3135753539"`
+	get_named_attribute_value_safe gdunsafe.Method `hash:"3135753539"`
+	is_empty                       gdunsafe.Method `hash:"36873697"`
+	get_current_line               gdunsafe.Method `hash:"3905245786"`
+	skip_section                   gdunsafe.Method `hash:"3218959716"`
+	seek                           gdunsafe.Method `hash:"844576869"`
+	open                           gdunsafe.Method `hash:"166001499"`
+	open_buffer                    gdunsafe.Method `hash:"680677267"`
 }
 
 func init() {
@@ -340,63 +340,63 @@ func New() Instance {
 
 func (self class) Read() Error.Code { //gd:XMLParser.read
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.read), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.read, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetNodeType() NodeType { //gd:XMLParser.get_node_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[NodeType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_node_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[NodeType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_node_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNodeName() String.Readable { //gd:XMLParser.get_node_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_node_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_node_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetNodeData() String.Readable { //gd:XMLParser.get_node_data
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_node_data), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_node_data, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetNodeOffset() int64 { //gd:XMLParser.get_node_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_node_offset), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_node_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAttributeCount() int64 { //gd:XMLParser.get_attribute_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_attribute_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_attribute_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAttributeName(idx int64) String.Readable { //gd:XMLParser.get_attribute_name
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_attribute_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_attribute_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetAttributeValue(idx int64) String.Readable { //gd:XMLParser.get_attribute_value
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_attribute_value), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_attribute_value, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) HasAttribute(name String.Readable) bool { //gd:XMLParser.has_attribute
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_attribute), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_attribute, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -404,7 +404,7 @@ func (self class) HasAttribute(name String.Readable) bool { //gd:XMLParser.has_a
 }
 func (self class) GetNamedAttributeValue(name String.Readable) String.Readable { //gd:XMLParser.get_named_attribute_value
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_named_attribute_value), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_named_attribute_value, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -412,7 +412,7 @@ func (self class) GetNamedAttributeValue(name String.Readable) String.Readable {
 }
 func (self class) GetNamedAttributeValueSafe(name String.Readable) String.Readable { //gd:XMLParser.get_named_attribute_value_safe
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_named_attribute_value_safe), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_named_attribute_value_safe, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -420,33 +420,33 @@ func (self class) GetNamedAttributeValueSafe(name String.Readable) String.Readab
 }
 func (self class) IsEmpty() bool { //gd:XMLParser.is_empty
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_empty), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_empty, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCurrentLine() int64 { //gd:XMLParser.get_current_line
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_current_line), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_current_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SkipSection() { //gd:XMLParser.skip_section
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.skip_section), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.skip_section, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekTo(position int64) Error.Code { //gd:XMLParser.seek
 	r_args := struct{ position int64 }{position}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.seek), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.seek, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Open(file String.Readable) Error.Code { //gd:XMLParser.open
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.open), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.open, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(file)
 	var ret = Error.Code(r_ret)
@@ -454,7 +454,7 @@ func (self class) Open(file String.Readable) Error.Code { //gd:XMLParser.open
 }
 func (self class) OpenBuffer(buffer Packed.Bytes) Error.Code { //gd:XMLParser.open_buffer
 	r_args := struct{ buffer gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.open_buffer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.open_buffer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 	var ret = Error.Code(r_ret)

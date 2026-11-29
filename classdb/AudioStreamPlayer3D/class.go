@@ -123,56 +123,56 @@ type Instance [1]gdclass.AudioStreamPlayer3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_stream                               gdextension.MethodForClass `hash:"2210767741"`
-	get_stream                               gdextension.MethodForClass `hash:"160907539"`
-	set_volume_db                            gdextension.MethodForClass `hash:"373806689"`
-	get_volume_db                            gdextension.MethodForClass `hash:"1740695150"`
-	set_volume_linear                        gdextension.MethodForClass `hash:"373806689"`
-	get_volume_linear                        gdextension.MethodForClass `hash:"1740695150"`
-	set_unit_size                            gdextension.MethodForClass `hash:"373806689"`
-	get_unit_size                            gdextension.MethodForClass `hash:"1740695150"`
-	set_max_db                               gdextension.MethodForClass `hash:"373806689"`
-	get_max_db                               gdextension.MethodForClass `hash:"1740695150"`
-	set_pitch_scale                          gdextension.MethodForClass `hash:"373806689"`
-	get_pitch_scale                          gdextension.MethodForClass `hash:"1740695150"`
-	play                                     gdextension.MethodForClass `hash:"1958160172"`
-	seek                                     gdextension.MethodForClass `hash:"373806689"`
-	stop                                     gdextension.MethodForClass `hash:"3218959716"`
-	is_playing                               gdextension.MethodForClass `hash:"36873697"`
-	get_playback_position                    gdextension.MethodForClass `hash:"191475506"`
-	set_bus                                  gdextension.MethodForClass `hash:"3304788590"`
-	get_bus                                  gdextension.MethodForClass `hash:"2002593661"`
-	set_autoplay                             gdextension.MethodForClass `hash:"2586408642"`
-	is_autoplay_enabled                      gdextension.MethodForClass `hash:"36873697"`
-	set_playing                              gdextension.MethodForClass `hash:"2586408642"`
-	set_max_distance                         gdextension.MethodForClass `hash:"373806689"`
-	get_max_distance                         gdextension.MethodForClass `hash:"1740695150"`
-	set_area_mask                            gdextension.MethodForClass `hash:"1286410249"`
-	get_area_mask                            gdextension.MethodForClass `hash:"3905245786"`
-	set_emission_angle                       gdextension.MethodForClass `hash:"373806689"`
-	get_emission_angle                       gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_angle_enabled               gdextension.MethodForClass `hash:"2586408642"`
-	is_emission_angle_enabled                gdextension.MethodForClass `hash:"36873697"`
-	set_emission_angle_filter_attenuation_db gdextension.MethodForClass `hash:"373806689"`
-	get_emission_angle_filter_attenuation_db gdextension.MethodForClass `hash:"1740695150"`
-	set_attenuation_filter_cutoff_hz         gdextension.MethodForClass `hash:"373806689"`
-	get_attenuation_filter_cutoff_hz         gdextension.MethodForClass `hash:"1740695150"`
-	set_attenuation_filter_db                gdextension.MethodForClass `hash:"373806689"`
-	get_attenuation_filter_db                gdextension.MethodForClass `hash:"1740695150"`
-	set_attenuation_model                    gdextension.MethodForClass `hash:"2988086229"`
-	get_attenuation_model                    gdextension.MethodForClass `hash:"3035106060"`
-	set_doppler_tracking                     gdextension.MethodForClass `hash:"3968161450"`
-	get_doppler_tracking                     gdextension.MethodForClass `hash:"1702418664"`
-	set_stream_paused                        gdextension.MethodForClass `hash:"2586408642"`
-	get_stream_paused                        gdextension.MethodForClass `hash:"36873697"`
-	set_max_polyphony                        gdextension.MethodForClass `hash:"1286410249"`
-	get_max_polyphony                        gdextension.MethodForClass `hash:"3905245786"`
-	set_panning_strength                     gdextension.MethodForClass `hash:"373806689"`
-	get_panning_strength                     gdextension.MethodForClass `hash:"1740695150"`
-	has_stream_playback                      gdextension.MethodForClass `hash:"2240911060"`
-	get_stream_playback                      gdextension.MethodForClass `hash:"210135309"`
-	set_playback_type                        gdextension.MethodForClass `hash:"725473817"`
-	get_playback_type                        gdextension.MethodForClass `hash:"4011264623"`
+	set_stream                               gdunsafe.Method `hash:"2210767741"`
+	get_stream                               gdunsafe.Method `hash:"160907539"`
+	set_volume_db                            gdunsafe.Method `hash:"373806689"`
+	get_volume_db                            gdunsafe.Method `hash:"1740695150"`
+	set_volume_linear                        gdunsafe.Method `hash:"373806689"`
+	get_volume_linear                        gdunsafe.Method `hash:"1740695150"`
+	set_unit_size                            gdunsafe.Method `hash:"373806689"`
+	get_unit_size                            gdunsafe.Method `hash:"1740695150"`
+	set_max_db                               gdunsafe.Method `hash:"373806689"`
+	get_max_db                               gdunsafe.Method `hash:"1740695150"`
+	set_pitch_scale                          gdunsafe.Method `hash:"373806689"`
+	get_pitch_scale                          gdunsafe.Method `hash:"1740695150"`
+	play                                     gdunsafe.Method `hash:"1958160172"`
+	seek                                     gdunsafe.Method `hash:"373806689"`
+	stop                                     gdunsafe.Method `hash:"3218959716"`
+	is_playing                               gdunsafe.Method `hash:"36873697"`
+	get_playback_position                    gdunsafe.Method `hash:"191475506"`
+	set_bus                                  gdunsafe.Method `hash:"3304788590"`
+	get_bus                                  gdunsafe.Method `hash:"2002593661"`
+	set_autoplay                             gdunsafe.Method `hash:"2586408642"`
+	is_autoplay_enabled                      gdunsafe.Method `hash:"36873697"`
+	set_playing                              gdunsafe.Method `hash:"2586408642"`
+	set_max_distance                         gdunsafe.Method `hash:"373806689"`
+	get_max_distance                         gdunsafe.Method `hash:"1740695150"`
+	set_area_mask                            gdunsafe.Method `hash:"1286410249"`
+	get_area_mask                            gdunsafe.Method `hash:"3905245786"`
+	set_emission_angle                       gdunsafe.Method `hash:"373806689"`
+	get_emission_angle                       gdunsafe.Method `hash:"1740695150"`
+	set_emission_angle_enabled               gdunsafe.Method `hash:"2586408642"`
+	is_emission_angle_enabled                gdunsafe.Method `hash:"36873697"`
+	set_emission_angle_filter_attenuation_db gdunsafe.Method `hash:"373806689"`
+	get_emission_angle_filter_attenuation_db gdunsafe.Method `hash:"1740695150"`
+	set_attenuation_filter_cutoff_hz         gdunsafe.Method `hash:"373806689"`
+	get_attenuation_filter_cutoff_hz         gdunsafe.Method `hash:"1740695150"`
+	set_attenuation_filter_db                gdunsafe.Method `hash:"373806689"`
+	get_attenuation_filter_db                gdunsafe.Method `hash:"1740695150"`
+	set_attenuation_model                    gdunsafe.Method `hash:"2988086229"`
+	get_attenuation_model                    gdunsafe.Method `hash:"3035106060"`
+	set_doppler_tracking                     gdunsafe.Method `hash:"3968161450"`
+	get_doppler_tracking                     gdunsafe.Method `hash:"1702418664"`
+	set_stream_paused                        gdunsafe.Method `hash:"2586408642"`
+	get_stream_paused                        gdunsafe.Method `hash:"36873697"`
+	set_max_polyphony                        gdunsafe.Method `hash:"1286410249"`
+	get_max_polyphony                        gdunsafe.Method `hash:"3905245786"`
+	set_panning_strength                     gdunsafe.Method `hash:"373806689"`
+	get_panning_strength                     gdunsafe.Method `hash:"1740695150"`
+	has_stream_playback                      gdunsafe.Method `hash:"2240911060"`
+	get_stream_playback                      gdunsafe.Method `hash:"210135309"`
+	set_playback_type                        gdunsafe.Method `hash:"725473817"`
+	get_playback_type                        gdunsafe.Method `hash:"4011264623"`
 }
 
 func init() {
@@ -628,302 +628,302 @@ func (self Instance) SetDopplerTracking(value DopplerTracking) Instance { //gd:A
 
 func (self class) SetStream(stream [1]gdclass.AudioStream) { //gd:AudioStreamPlayer3D.set_stream
 	r_args := struct{ stream gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stream), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stream, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) GetStream() [1]gdclass.AudioStream { //gd:AudioStreamPlayer3D.get_stream
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_stream), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_stream, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetVolumeDb(volume_db float64) { //gd:AudioStreamPlayer3D.set_volume_db
 	r_args := struct{ volume_db float64 }{volume_db}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_volume_db), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeDb() float64 { //gd:AudioStreamPlayer3D.get_volume_db
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_volume_db), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_volume_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVolumeLinear(volume_linear float64) { //gd:AudioStreamPlayer3D.set_volume_linear
 	r_args := struct{ volume_linear float64 }{volume_linear}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_volume_linear), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeLinear() float64 { //gd:AudioStreamPlayer3D.get_volume_linear
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_volume_linear), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_volume_linear, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUnitSize(unit_size float64) { //gd:AudioStreamPlayer3D.set_unit_size
 	r_args := struct{ unit_size float64 }{unit_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_unit_size), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_unit_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnitSize() float64 { //gd:AudioStreamPlayer3D.get_unit_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_unit_size), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_unit_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxDb(max_db float64) { //gd:AudioStreamPlayer3D.set_max_db
 	r_args := struct{ max_db float64 }{max_db}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_max_db), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_max_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDb() float64 { //gd:AudioStreamPlayer3D.get_max_db
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_db), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPitchScale(pitch_scale float64) { //gd:AudioStreamPlayer3D.set_pitch_scale
 	r_args := struct{ pitch_scale float64 }{pitch_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pitch_scale), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPitchScale() float64 { //gd:AudioStreamPlayer3D.get_pitch_scale
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_pitch_scale), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_pitch_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Play(from_position float64) { //gd:AudioStreamPlayer3D.play
 	r_args := struct{ from_position float64 }{from_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.play), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.play, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekTo(to_position float64) { //gd:AudioStreamPlayer3D.seek
 	r_args := struct{ to_position float64 }{to_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.seek), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:AudioStreamPlayer3D.stop
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPlaying() bool { //gd:AudioStreamPlayer3D.is_playing
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_playing), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_playing, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlaybackPosition() float64 { //gd:AudioStreamPlayer3D.get_playback_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_playback_position), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_playback_position, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBus(bus String.Name) { //gd:AudioStreamPlayer3D.set_bus
 	r_args := struct{ bus gdunsafe.StringName }{pointers.Get(gd.InternalStringName(bus))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bus), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bus, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bus)
 }
 func (self class) GetBus() String.Name { //gd:AudioStreamPlayer3D.get_bus
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_bus), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_bus, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetAutoplay(enable bool) { //gd:AudioStreamPlayer3D.set_autoplay
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_autoplay), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_autoplay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoplayEnabled() bool { //gd:AudioStreamPlayer3D.is_autoplay_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_autoplay_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_autoplay_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlaying(enable bool) { //gd:AudioStreamPlayer3D.set_playing
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_playing), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_playing, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMaxDistance(meters float64) { //gd:AudioStreamPlayer3D.set_max_distance
 	r_args := struct{ meters float64 }{meters}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_max_distance), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDistance() float64 { //gd:AudioStreamPlayer3D.get_max_distance
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_distance), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAreaMask(mask int64) { //gd:AudioStreamPlayer3D.set_area_mask
 	r_args := struct{ mask int64 }{mask}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_area_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_area_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAreaMask() int64 { //gd:AudioStreamPlayer3D.get_area_mask
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_area_mask), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_area_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionAngle(degrees float64) { //gd:AudioStreamPlayer3D.set_emission_angle
 	r_args := struct{ degrees float64 }{degrees}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_emission_angle), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_emission_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionAngle() float64 { //gd:AudioStreamPlayer3D.get_emission_angle
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_emission_angle), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_emission_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionAngleEnabled(enabled bool) { //gd:AudioStreamPlayer3D.set_emission_angle_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_emission_angle_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_emission_angle_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmissionAngleEnabled() bool { //gd:AudioStreamPlayer3D.is_emission_angle_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_emission_angle_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_emission_angle_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionAngleFilterAttenuationDb(db float64) { //gd:AudioStreamPlayer3D.set_emission_angle_filter_attenuation_db
 	r_args := struct{ db float64 }{db}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_emission_angle_filter_attenuation_db), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_emission_angle_filter_attenuation_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionAngleFilterAttenuationDb() float64 { //gd:AudioStreamPlayer3D.get_emission_angle_filter_attenuation_db
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_emission_angle_filter_attenuation_db), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_emission_angle_filter_attenuation_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAttenuationFilterCutoffHz(degrees float64) { //gd:AudioStreamPlayer3D.set_attenuation_filter_cutoff_hz
 	r_args := struct{ degrees float64 }{degrees}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_attenuation_filter_cutoff_hz), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_attenuation_filter_cutoff_hz, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAttenuationFilterCutoffHz() float64 { //gd:AudioStreamPlayer3D.get_attenuation_filter_cutoff_hz
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_attenuation_filter_cutoff_hz), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_attenuation_filter_cutoff_hz, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAttenuationFilterDb(db float64) { //gd:AudioStreamPlayer3D.set_attenuation_filter_db
 	r_args := struct{ db float64 }{db}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_attenuation_filter_db), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_attenuation_filter_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAttenuationFilterDb() float64 { //gd:AudioStreamPlayer3D.get_attenuation_filter_db
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_attenuation_filter_db), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_attenuation_filter_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAttenuationModel(model AttenuationModel) { //gd:AudioStreamPlayer3D.set_attenuation_model
 	r_args := struct{ model AttenuationModel }{model}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_attenuation_model), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_attenuation_model, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAttenuationModel() AttenuationModel { //gd:AudioStreamPlayer3D.get_attenuation_model
 	r_args := struct{}{}
-	var r_ret = gdcast.To[AttenuationModel](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_attenuation_model), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[AttenuationModel](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_attenuation_model, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDopplerTracking(mode DopplerTracking) { //gd:AudioStreamPlayer3D.set_doppler_tracking
 	r_args := struct{ mode DopplerTracking }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_doppler_tracking), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDopplerTracking() DopplerTracking { //gd:AudioStreamPlayer3D.get_doppler_tracking
 	r_args := struct{}{}
-	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_doppler_tracking), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_doppler_tracking, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStreamPaused(pause bool) { //gd:AudioStreamPlayer3D.set_stream_paused
 	r_args := struct{ pause bool }{pause}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stream_paused), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stream_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamPaused() bool { //gd:AudioStreamPlayer3D.get_stream_paused
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_stream_paused), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_stream_paused, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxPolyphony(max_polyphony int64) { //gd:AudioStreamPlayer3D.set_max_polyphony
 	r_args := struct{ max_polyphony int64 }{max_polyphony}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_max_polyphony), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_max_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxPolyphony() int64 { //gd:AudioStreamPlayer3D.get_max_polyphony
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_polyphony), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_polyphony, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPanningStrength(panning_strength float64) { //gd:AudioStreamPlayer3D.set_panning_strength
 	r_args := struct{ panning_strength float64 }{panning_strength}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_panning_strength), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_panning_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPanningStrength() float64 { //gd:AudioStreamPlayer3D.get_panning_strength
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_panning_strength), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_panning_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasStreamPlayback() bool { //gd:AudioStreamPlayer3D.has_stream_playback
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_stream_playback), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_stream_playback, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStreamPlayback() [1]gdclass.AudioStreamPlayback { //gd:AudioStreamPlayer3D.get_stream_playback
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_stream_playback), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_stream_playback, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioStreamPlayback{gdclass.NewAudioStreamPlayback(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetPlaybackType(playback_type AudioServer.PlaybackType) { //gd:AudioStreamPlayer3D.set_playback_type
 	r_args := struct{ playback_type AudioServer.PlaybackType }{playback_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_playback_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_playback_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlaybackType() AudioServer.PlaybackType { //gd:AudioStreamPlayer3D.get_playback_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[AudioServer.PlaybackType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_playback_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[AudioServer.PlaybackType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_playback_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

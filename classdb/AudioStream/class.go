@@ -112,12 +112,12 @@ type Instance [1]gdclass.AudioStream
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_length           gdextension.MethodForClass `hash:"1740695150"`
-	is_monophonic        gdextension.MethodForClass `hash:"36873697"`
-	instantiate_playback gdextension.MethodForClass `hash:"210135309"`
-	can_be_sampled       gdextension.MethodForClass `hash:"36873697"`
-	generate_sample      gdextension.MethodForClass `hash:"2646048999"`
-	is_meta_stream       gdextension.MethodForClass `hash:"36873697"`
+	get_length           gdunsafe.Method `hash:"1740695150"`
+	is_monophonic        gdunsafe.Method `hash:"36873697"`
+	instantiate_playback gdunsafe.Method `hash:"210135309"`
+	can_be_sampled       gdunsafe.Method `hash:"36873697"`
+	generate_sample      gdunsafe.Method `hash:"2646048999"`
+	is_meta_stream       gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -546,42 +546,42 @@ func (class) _get_bar_beats(impl func(ptr gdclass.Receiver) int64) (cb gd.Extens
 
 func (self class) GetLength() float64 { //gd:AudioStream.get_length
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsMonophonic() bool { //gd:AudioStream.is_monophonic
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_monophonic), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_monophonic, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) InstantiatePlayback() [1]gdclass.AudioStreamPlayback { //gd:AudioStream.instantiate_playback
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.instantiate_playback), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.instantiate_playback, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioStreamPlayback{gdclass.NewAudioStreamPlayback(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CanBeSampled() bool { //gd:AudioStream.can_be_sampled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.can_be_sampled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.can_be_sampled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GenerateSample() [1]gdclass.AudioSample { //gd:AudioStream.generate_sample
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.generate_sample), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.generate_sample, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioSample{gdclass.NewAudioSample(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsMetaStream() bool { //gd:AudioStream.is_meta_stream
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_meta_stream), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_meta_stream, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -111,8 +111,8 @@ type Instance [1]gdclass.GDExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_library_open                          gdextension.MethodForClass `hash:"36873697"`
-	get_minimum_library_initialization_level gdextension.MethodForClass `hash:"964858755"`
+	is_library_open                          gdunsafe.Method `hash:"36873697"`
+	get_minimum_library_initialization_level gdunsafe.Method `hash:"964858755"`
 }
 
 func init() {
@@ -193,14 +193,14 @@ func New() Instance {
 
 func (self class) IsLibraryOpen() bool { //gd:GDExtension.is_library_open
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_library_open), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_library_open, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMinimumLibraryInitializationLevel() InitializationLevel { //gd:GDExtension.get_minimum_library_initialization_level
 	r_args := struct{}{}
-	var r_ret = gdcast.To[InitializationLevel](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_minimum_library_initialization_level), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[InitializationLevel](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_minimum_library_initialization_level, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

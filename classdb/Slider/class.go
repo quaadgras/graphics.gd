@@ -111,16 +111,16 @@ type Instance [1]gdclass.Slider
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_ticks            gdextension.MethodForClass `hash:"1286410249"`
-	get_ticks            gdextension.MethodForClass `hash:"3905245786"`
-	get_ticks_on_borders gdextension.MethodForClass `hash:"36873697"`
-	set_ticks_on_borders gdextension.MethodForClass `hash:"2586408642"`
-	get_ticks_position   gdextension.MethodForClass `hash:"3567635531"`
-	set_ticks_position   gdextension.MethodForClass `hash:"2952822224"`
-	set_editable         gdextension.MethodForClass `hash:"2586408642"`
-	is_editable          gdextension.MethodForClass `hash:"36873697"`
-	set_scrollable       gdextension.MethodForClass `hash:"2586408642"`
-	is_scrollable        gdextension.MethodForClass `hash:"36873697"`
+	set_ticks            gdunsafe.Method `hash:"1286410249"`
+	get_ticks            gdunsafe.Method `hash:"3905245786"`
+	get_ticks_on_borders gdunsafe.Method `hash:"36873697"`
+	set_ticks_on_borders gdunsafe.Method `hash:"2586408642"`
+	get_ticks_position   gdunsafe.Method `hash:"3567635531"`
+	set_ticks_position   gdunsafe.Method `hash:"2952822224"`
+	set_editable         gdunsafe.Method `hash:"2586408642"`
+	is_editable          gdunsafe.Method `hash:"36873697"`
+	set_scrollable       gdunsafe.Method `hash:"2586408642"`
+	is_scrollable        gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -252,60 +252,60 @@ func (self Instance) SetTicksPosition(value TickPosition) Instance { //gd:Slider
 
 func (self class) SetTicks(count int64) { //gd:Slider.set_ticks
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_ticks), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_ticks, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTicks() int64 { //gd:Slider.get_ticks
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_ticks), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_ticks, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTicksOnBorders() bool { //gd:Slider.get_ticks_on_borders
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_ticks_on_borders), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_ticks_on_borders, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTicksOnBorders(ticks_on_border bool) { //gd:Slider.set_ticks_on_borders
 	r_args := struct{ ticks_on_border bool }{ticks_on_border}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_ticks_on_borders), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_ticks_on_borders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTicksPosition() TickPosition { //gd:Slider.get_ticks_position
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TickPosition](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_ticks_position), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TickPosition](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_ticks_position, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTicksPosition(ticks_on_border TickPosition) { //gd:Slider.set_ticks_position
 	r_args := struct{ ticks_on_border TickPosition }{ticks_on_border}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_ticks_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_ticks_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEditable(editable bool) { //gd:Slider.set_editable
 	r_args := struct{ editable bool }{editable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_editable), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditable() bool { //gd:Slider.is_editable
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_editable), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_editable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollable(scrollable bool) { //gd:Slider.set_scrollable
 	r_args := struct{ scrollable bool }{scrollable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_scrollable), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_scrollable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollable() bool { //gd:Slider.is_scrollable
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_scrollable), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_scrollable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -210,29 +210,29 @@ type Instance [1]gdclass.RDPipelineColorBlendStateAttachment
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_as_mix                 gdextension.MethodForClass `hash:"3218959716"`
-	set_enable_blend           gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_blend           gdextension.MethodForClass `hash:"36873697"`
-	set_src_color_blend_factor gdextension.MethodForClass `hash:"2251019273"`
-	get_src_color_blend_factor gdextension.MethodForClass `hash:"3691288359"`
-	set_dst_color_blend_factor gdextension.MethodForClass `hash:"2251019273"`
-	get_dst_color_blend_factor gdextension.MethodForClass `hash:"3691288359"`
-	set_color_blend_op         gdextension.MethodForClass `hash:"3073022720"`
-	get_color_blend_op         gdextension.MethodForClass `hash:"1385093561"`
-	set_src_alpha_blend_factor gdextension.MethodForClass `hash:"2251019273"`
-	get_src_alpha_blend_factor gdextension.MethodForClass `hash:"3691288359"`
-	set_dst_alpha_blend_factor gdextension.MethodForClass `hash:"2251019273"`
-	get_dst_alpha_blend_factor gdextension.MethodForClass `hash:"3691288359"`
-	set_alpha_blend_op         gdextension.MethodForClass `hash:"3073022720"`
-	get_alpha_blend_op         gdextension.MethodForClass `hash:"1385093561"`
-	set_write_r                gdextension.MethodForClass `hash:"2586408642"`
-	get_write_r                gdextension.MethodForClass `hash:"36873697"`
-	set_write_g                gdextension.MethodForClass `hash:"2586408642"`
-	get_write_g                gdextension.MethodForClass `hash:"36873697"`
-	set_write_b                gdextension.MethodForClass `hash:"2586408642"`
-	get_write_b                gdextension.MethodForClass `hash:"36873697"`
-	set_write_a                gdextension.MethodForClass `hash:"2586408642"`
-	get_write_a                gdextension.MethodForClass `hash:"36873697"`
+	set_as_mix                 gdunsafe.Method `hash:"3218959716"`
+	set_enable_blend           gdunsafe.Method `hash:"2586408642"`
+	get_enable_blend           gdunsafe.Method `hash:"36873697"`
+	set_src_color_blend_factor gdunsafe.Method `hash:"2251019273"`
+	get_src_color_blend_factor gdunsafe.Method `hash:"3691288359"`
+	set_dst_color_blend_factor gdunsafe.Method `hash:"2251019273"`
+	get_dst_color_blend_factor gdunsafe.Method `hash:"3691288359"`
+	set_color_blend_op         gdunsafe.Method `hash:"3073022720"`
+	get_color_blend_op         gdunsafe.Method `hash:"1385093561"`
+	set_src_alpha_blend_factor gdunsafe.Method `hash:"2251019273"`
+	get_src_alpha_blend_factor gdunsafe.Method `hash:"3691288359"`
+	set_dst_alpha_blend_factor gdunsafe.Method `hash:"2251019273"`
+	get_dst_alpha_blend_factor gdunsafe.Method `hash:"3691288359"`
+	set_alpha_blend_op         gdunsafe.Method `hash:"3073022720"`
+	get_alpha_blend_op         gdunsafe.Method `hash:"1385093561"`
+	set_write_r                gdunsafe.Method `hash:"2586408642"`
+	get_write_r                gdunsafe.Method `hash:"36873697"`
+	set_write_g                gdunsafe.Method `hash:"2586408642"`
+	get_write_g                gdunsafe.Method `hash:"36873697"`
+	set_write_b                gdunsafe.Method `hash:"2586408642"`
+	get_write_b                gdunsafe.Method `hash:"36873697"`
+	set_write_a                gdunsafe.Method `hash:"2586408642"`
+	get_write_a                gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -469,137 +469,137 @@ func (self Instance) SetWriteA(value bool) Instance { //gd:RDPipelineColorBlendS
 
 func (self class) SetAsMix() { //gd:RDPipelineColorBlendStateAttachment.set_as_mix
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_as_mix), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_as_mix, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEnableBlend(p_member bool) { //gd:RDPipelineColorBlendStateAttachment.set_enable_blend
 	r_args := struct{ p_member bool }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_enable_blend), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_enable_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableBlend() bool { //gd:RDPipelineColorBlendStateAttachment.get_enable_blend
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_enable_blend), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_enable_blend, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSrcColorBlendFactor(p_member Rendering.BlendFactor) { //gd:RDPipelineColorBlendStateAttachment.set_src_color_blend_factor
 	r_args := struct{ p_member Rendering.BlendFactor }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_src_color_blend_factor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_src_color_blend_factor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSrcColorBlendFactor() Rendering.BlendFactor { //gd:RDPipelineColorBlendStateAttachment.get_src_color_blend_factor
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_src_color_blend_factor), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_src_color_blend_factor, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDstColorBlendFactor(p_member Rendering.BlendFactor) { //gd:RDPipelineColorBlendStateAttachment.set_dst_color_blend_factor
 	r_args := struct{ p_member Rendering.BlendFactor }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_dst_color_blend_factor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_dst_color_blend_factor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDstColorBlendFactor() Rendering.BlendFactor { //gd:RDPipelineColorBlendStateAttachment.get_dst_color_blend_factor
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_dst_color_blend_factor), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_dst_color_blend_factor, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColorBlendOp(p_member Rendering.BlendOperation) { //gd:RDPipelineColorBlendStateAttachment.set_color_blend_op
 	r_args := struct{ p_member Rendering.BlendOperation }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_color_blend_op), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_color_blend_op, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColorBlendOp() Rendering.BlendOperation { //gd:RDPipelineColorBlendStateAttachment.get_color_blend_op
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendOperation](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_color_blend_op), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendOperation](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_color_blend_op, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSrcAlphaBlendFactor(p_member Rendering.BlendFactor) { //gd:RDPipelineColorBlendStateAttachment.set_src_alpha_blend_factor
 	r_args := struct{ p_member Rendering.BlendFactor }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_src_alpha_blend_factor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_src_alpha_blend_factor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSrcAlphaBlendFactor() Rendering.BlendFactor { //gd:RDPipelineColorBlendStateAttachment.get_src_alpha_blend_factor
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_src_alpha_blend_factor), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_src_alpha_blend_factor, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDstAlphaBlendFactor(p_member Rendering.BlendFactor) { //gd:RDPipelineColorBlendStateAttachment.set_dst_alpha_blend_factor
 	r_args := struct{ p_member Rendering.BlendFactor }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_dst_alpha_blend_factor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_dst_alpha_blend_factor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDstAlphaBlendFactor() Rendering.BlendFactor { //gd:RDPipelineColorBlendStateAttachment.get_dst_alpha_blend_factor
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_dst_alpha_blend_factor), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendFactor](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_dst_alpha_blend_factor, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaBlendOp(p_member Rendering.BlendOperation) { //gd:RDPipelineColorBlendStateAttachment.set_alpha_blend_op
 	r_args := struct{ p_member Rendering.BlendOperation }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_alpha_blend_op), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_alpha_blend_op, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaBlendOp() Rendering.BlendOperation { //gd:RDPipelineColorBlendStateAttachment.get_alpha_blend_op
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.BlendOperation](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_alpha_blend_op), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.BlendOperation](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_alpha_blend_op, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWriteR(p_member bool) { //gd:RDPipelineColorBlendStateAttachment.set_write_r
 	r_args := struct{ p_member bool }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_write_r), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_write_r, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWriteR() bool { //gd:RDPipelineColorBlendStateAttachment.get_write_r
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_write_r), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_write_r, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWriteG(p_member bool) { //gd:RDPipelineColorBlendStateAttachment.set_write_g
 	r_args := struct{ p_member bool }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_write_g), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_write_g, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWriteG() bool { //gd:RDPipelineColorBlendStateAttachment.get_write_g
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_write_g), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_write_g, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWriteB(p_member bool) { //gd:RDPipelineColorBlendStateAttachment.set_write_b
 	r_args := struct{ p_member bool }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_write_b), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_write_b, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWriteB() bool { //gd:RDPipelineColorBlendStateAttachment.get_write_b
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_write_b), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_write_b, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWriteA(p_member bool) { //gd:RDPipelineColorBlendStateAttachment.set_write_a
 	r_args := struct{ p_member bool }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_write_a), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_write_a, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWriteA() bool { //gd:RDPipelineColorBlendStateAttachment.get_write_a
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_write_a), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_write_a, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

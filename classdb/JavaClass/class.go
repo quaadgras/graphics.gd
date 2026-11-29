@@ -112,10 +112,10 @@ type Instance [1]gdclass.JavaClass
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_java_class_name   gdextension.MethodForClass `hash:"201670096"`
-	get_java_method_list  gdextension.MethodForClass `hash:"3995934104"`
-	get_java_parent_class gdextension.MethodForClass `hash:"541536347"`
-	has_java_method       gdextension.MethodForClass `hash:"2619796661"`
+	get_java_class_name   gdunsafe.Method `hash:"201670096"`
+	get_java_method_list  gdunsafe.Method `hash:"3995934104"`
+	get_java_parent_class gdunsafe.Method `hash:"541536347"`
+	has_java_method       gdunsafe.Method `hash:"2619796661"`
 }
 
 func init() {
@@ -214,28 +214,28 @@ func New() Instance {
 
 func (self class) GetJavaClassName() String.Readable { //gd:JavaClass.get_java_class_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_java_class_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_java_class_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJavaMethodList() Array.Contains[Dictionary.Any] { //gd:JavaClass.get_java_method_list
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_java_method_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_java_method_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetJavaParentClass() [1]gdclass.JavaClass { //gd:JavaClass.get_java_parent_class
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_java_parent_class), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_java_parent_class, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.JavaClass{gdclass.NewJavaClass(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) HasJavaMethod(method String.Name) bool { //gd:JavaClass.has_java_method
 	r_args := struct{ method gdunsafe.StringName }{pointers.Get(gd.InternalStringName(method))}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.has_java_method), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.has_java_method, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
 	var ret = r_ret

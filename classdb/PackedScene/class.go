@@ -162,10 +162,10 @@ type Instance [1]gdclass.PackedScene
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	pack            gdextension.MethodForClass `hash:"2584678054"`
-	instantiate     gdextension.MethodForClass `hash:"2628778455"`
-	can_instantiate gdextension.MethodForClass `hash:"36873697"`
-	get_state       gdextension.MethodForClass `hash:"3479783971"`
+	pack            gdunsafe.Method `hash:"2584678054"`
+	instantiate     gdunsafe.Method `hash:"2628778455"`
+	can_instantiate gdunsafe.Method `hash:"36873697"`
+	get_state       gdunsafe.Method `hash:"3479783971"`
 }
 
 func init() {
@@ -270,7 +270,7 @@ func New() Instance {
 
 func (self class) Pack(path [1]gdclass.Node) Error.Code { //gd:PackedScene.pack
 	r_args := struct{ path gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(path[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.pack), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.pack, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path[0].Anchor())
 	var ret = Error.Code(r_ret)
@@ -278,21 +278,21 @@ func (self class) Pack(path [1]gdclass.Node) Error.Code { //gd:PackedScene.pack
 }
 func (self class) Instantiate(edit_state GenEditState) [1]gdclass.Node { //gd:PackedScene.instantiate
 	r_args := struct{ edit_state GenEditState }{edit_state}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.instantiate), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.instantiate, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CanInstantiate() bool { //gd:PackedScene.can_instantiate
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.can_instantiate), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.can_instantiate, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetState() [1]gdclass.SceneState { //gd:PackedScene.get_state
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_state), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_state, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SceneState{gdclass.NewSceneState(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -115,10 +115,10 @@ type Instance [1]gdclass.EditorExportPlatformExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_config_error             gdextension.MethodForClass `hash:"3089850668"`
-	get_config_error             gdextension.MethodForClass `hash:"201670096"`
-	set_config_missing_templates gdextension.MethodForClass `hash:"1695273946"`
-	get_config_missing_templates gdextension.MethodForClass `hash:"36873697"`
+	set_config_error             gdunsafe.Method `hash:"3089850668"`
+	get_config_error             gdunsafe.Method `hash:"201670096"`
+	set_config_missing_templates gdunsafe.Method `hash:"1695273946"`
+	get_config_missing_templates gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -1399,25 +1399,25 @@ func (class) _initialize(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassC
 
 func (self class) SetConfigError(error_text String.Readable) { //gd:EditorExportPlatformExtension.set_config_error
 	r_args := struct{ error_text gdunsafe.String }{pointers.Get(gd.InternalString(error_text))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_config_error), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_config_error, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(error_text)
 }
 func (self class) GetConfigError() String.Readable { //gd:EditorExportPlatformExtension.get_config_error
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_config_error), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_config_error, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetConfigMissingTemplates(missing_templates bool) { //gd:EditorExportPlatformExtension.set_config_missing_templates
 	r_args := struct{ missing_templates bool }{missing_templates}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_config_missing_templates), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_config_missing_templates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConfigMissingTemplates() bool { //gd:EditorExportPlatformExtension.get_config_missing_templates
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_config_missing_templates), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_config_missing_templates, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -114,8 +114,8 @@ type Instance [1]gdclass.WorldBoundaryShape3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_plane gdextension.MethodForClass `hash:"3505987427"`
-	get_plane gdextension.MethodForClass `hash:"2753500971"`
+	set_plane gdunsafe.Method `hash:"3505987427"`
+	get_plane gdunsafe.Method `hash:"2753500971"`
 }
 
 func init() {
@@ -198,12 +198,12 @@ func (self Instance) SetPlane(value Plane.NormalD) Instance { //gd:WorldBoundary
 
 func (self class) SetPlane(plane Plane.NormalD) { //gd:WorldBoundaryShape3D.set_plane
 	r_args := struct{ plane Plane.NormalD }{plane}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_plane), gdunsafe.Shape(0|(gdextension.SizePlane<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_plane, gdunsafe.Shape(0|(gdunsafe.ShapePlane<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlane() Plane.NormalD { //gd:WorldBoundaryShape3D.get_plane
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Plane.NormalD](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_plane), gdunsafe.Shape(gdextension.SizePlane), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Plane.NormalD](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_plane, gdunsafe.Shape(gdunsafe.ShapePlane), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

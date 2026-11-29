@@ -132,9 +132,9 @@ type Instance [1]gdclass.HashingContext
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	start  gdextension.MethodForClass `hash:"3940338335"`
-	update gdextension.MethodForClass `hash:"680677267"`
-	finish gdextension.MethodForClass `hash:"2115431945"`
+	start  gdunsafe.Method `hash:"3940338335"`
+	update gdunsafe.Method `hash:"680677267"`
+	finish gdunsafe.Method `hash:"2115431945"`
 }
 
 func init() {
@@ -222,14 +222,14 @@ func New() Instance {
 
 func (self class) Start(atype HashType) Error.Code { //gd:HashingContext.start
 	r_args := struct{ atype HashType }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Update(chunk Packed.Bytes) Error.Code { //gd:HashingContext.update
 	r_args := struct{ chunk gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](chunk.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.update, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(chunk)
 	var ret = Error.Code(r_ret)
@@ -237,7 +237,7 @@ func (self class) Update(chunk Packed.Bytes) Error.Code { //gd:HashingContext.up
 }
 func (self class) Finish() Packed.Bytes { //gd:HashingContext.finish
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.finish), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.finish, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret

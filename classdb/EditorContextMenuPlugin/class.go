@@ -112,10 +112,10 @@ type Instance [1]gdclass.EditorContextMenuPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_menu_shortcut                   gdextension.MethodForClass `hash:"851596305"`
-	add_context_menu_item               gdextension.MethodForClass `hash:"2748336951"`
-	add_context_menu_item_from_shortcut gdextension.MethodForClass `hash:"3799546916"`
-	add_context_submenu_item            gdextension.MethodForClass `hash:"1994674995"`
+	add_menu_shortcut                   gdunsafe.Method `hash:"851596305"`
+	add_context_menu_item               gdunsafe.Method `hash:"2748336951"`
+	add_context_menu_item_from_shortcut gdunsafe.Method `hash:"3799546916"`
+	add_context_submenu_item            gdunsafe.Method `hash:"1994674995"`
 }
 
 func init() {
@@ -322,7 +322,7 @@ func (self class) AddMenuShortcut(shortcut [1]gdclass.Shortcut, callback Callabl
 		shortcut gdextension.Object
 		callback gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0])), pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_menu_shortcut), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_menu_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shortcut[0].Anchor())
 	runtime.KeepAlive(callback)
@@ -333,7 +333,7 @@ func (self class) AddContextMenuItem(name String.Readable, callback Callable.Fun
 		callback gdunsafe.Callable
 		icon     gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(callback)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_context_menu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_context_menu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(callback)
@@ -345,7 +345,7 @@ func (self class) AddContextMenuItemFromShortcut(name String.Readable, shortcut 
 		shortcut gdextension.Object
 		icon     gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_context_menu_item_from_shortcut), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_context_menu_item_from_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(shortcut[0].Anchor())
@@ -357,7 +357,7 @@ func (self class) AddContextSubmenuItem(name String.Readable, menu [1]gdclass.Po
 		menu gdextension.Object
 		icon gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gdreference.GetObject(gdclass.GetPopupMenu(menu[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_context_submenu_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_context_submenu_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(menu[0].Anchor())

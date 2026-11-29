@@ -107,9 +107,9 @@ type Instance [1]gdclass.OpenXRSpatialQueryResultData
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_capacity     gdextension.MethodForClass `hash:"3905245786"`
-	get_entity_id    gdextension.MethodForClass `hash:"923996154"`
-	get_entity_state gdextension.MethodForClass `hash:"1411962015"`
+	get_capacity     gdunsafe.Method `hash:"3905245786"`
+	get_entity_id    gdunsafe.Method `hash:"923996154"`
+	get_entity_state gdunsafe.Method `hash:"1411962015"`
 }
 
 func init() {
@@ -197,21 +197,21 @@ func New() Instance {
 
 func (self class) GetCapacity() int64 { //gd:OpenXRSpatialQueryResultData.get_capacity
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_capacity), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_capacity, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEntityId(index int64) int64 { //gd:OpenXRSpatialQueryResultData.get_entity_id
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_entity_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_entity_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEntityState(index int64) OpenXRSpatialEntityTracker.EntityTrackingState { //gd:OpenXRSpatialQueryResultData.get_entity_state
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[OpenXRSpatialEntityTracker.EntityTrackingState](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_entity_state), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OpenXRSpatialEntityTracker.EntityTrackingState](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_entity_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

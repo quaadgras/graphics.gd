@@ -109,16 +109,16 @@ type Instance [1]gdclass.AudioEffectPhaser
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_range_min_hz gdextension.MethodForClass `hash:"373806689"`
-	get_range_min_hz gdextension.MethodForClass `hash:"1740695150"`
-	set_range_max_hz gdextension.MethodForClass `hash:"373806689"`
-	get_range_max_hz gdextension.MethodForClass `hash:"1740695150"`
-	set_rate_hz      gdextension.MethodForClass `hash:"373806689"`
-	get_rate_hz      gdextension.MethodForClass `hash:"1740695150"`
-	set_feedback     gdextension.MethodForClass `hash:"373806689"`
-	get_feedback     gdextension.MethodForClass `hash:"1740695150"`
-	set_depth        gdextension.MethodForClass `hash:"373806689"`
-	get_depth        gdextension.MethodForClass `hash:"1740695150"`
+	set_range_min_hz gdunsafe.Method `hash:"373806689"`
+	get_range_min_hz gdunsafe.Method `hash:"1740695150"`
+	set_range_max_hz gdunsafe.Method `hash:"373806689"`
+	get_range_max_hz gdunsafe.Method `hash:"1740695150"`
+	set_rate_hz      gdunsafe.Method `hash:"373806689"`
+	get_rate_hz      gdunsafe.Method `hash:"1740695150"`
+	set_feedback     gdunsafe.Method `hash:"373806689"`
+	get_feedback     gdunsafe.Method `hash:"1740695150"`
+	set_depth        gdunsafe.Method `hash:"373806689"`
+	get_depth        gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -250,60 +250,60 @@ func (self Instance) SetDepth(value Float.X) Instance { //gd:AudioEffectPhaser.d
 
 func (self class) SetRangeMinHz(hz float64) { //gd:AudioEffectPhaser.set_range_min_hz
 	r_args := struct{ hz float64 }{hz}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_range_min_hz), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_range_min_hz, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRangeMinHz() float64 { //gd:AudioEffectPhaser.get_range_min_hz
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_range_min_hz), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_range_min_hz, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRangeMaxHz(hz float64) { //gd:AudioEffectPhaser.set_range_max_hz
 	r_args := struct{ hz float64 }{hz}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_range_max_hz), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_range_max_hz, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRangeMaxHz() float64 { //gd:AudioEffectPhaser.get_range_max_hz
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_range_max_hz), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_range_max_hz, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRateHz(hz float64) { //gd:AudioEffectPhaser.set_rate_hz
 	r_args := struct{ hz float64 }{hz}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_rate_hz), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_rate_hz, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRateHz() float64 { //gd:AudioEffectPhaser.get_rate_hz
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rate_hz), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rate_hz, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeedback(fbk float64) { //gd:AudioEffectPhaser.set_feedback
 	r_args := struct{ fbk float64 }{fbk}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_feedback), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_feedback, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFeedback() float64 { //gd:AudioEffectPhaser.get_feedback
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_feedback), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_feedback, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepth(depth float64) { //gd:AudioEffectPhaser.set_depth
 	r_args := struct{ depth float64 }{depth}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_depth), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() float64 { //gd:AudioEffectPhaser.get_depth
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_depth), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -113,10 +113,10 @@ type Instance [1]gdclass.OpenXRRenderModelManager
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_tracker            gdextension.MethodForClass `hash:"2456466356"`
-	set_tracker            gdextension.MethodForClass `hash:"2814627380"`
-	get_make_local_to_pose gdextension.MethodForClass `hash:"201670096"`
-	set_make_local_to_pose gdextension.MethodForClass `hash:"83702148"`
+	get_tracker            gdunsafe.Method `hash:"2456466356"`
+	set_tracker            gdunsafe.Method `hash:"2814627380"`
+	get_make_local_to_pose gdunsafe.Method `hash:"201670096"`
+	set_make_local_to_pose gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
@@ -209,26 +209,26 @@ func (self Instance) SetMakeLocalToPose(value string) Instance { //gd:OpenXRRend
 
 func (self class) GetTracker() RenderModelTracker { //gd:OpenXRRenderModelManager.get_tracker
 	r_args := struct{}{}
-	var r_ret = gdcast.To[RenderModelTracker](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tracker), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[RenderModelTracker](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_tracker, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTracker(tracker RenderModelTracker) { //gd:OpenXRRenderModelManager.set_tracker
 	r_args := struct{ tracker RenderModelTracker }{tracker}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMakeLocalToPose() String.Readable { //gd:OpenXRRenderModelManager.get_make_local_to_pose
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_make_local_to_pose), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_make_local_to_pose, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetMakeLocalToPose(make_local_to_pose String.Readable) { //gd:OpenXRRenderModelManager.set_make_local_to_pose
 	r_args := struct{ make_local_to_pose gdunsafe.String }{pointers.Get(gd.InternalString(make_local_to_pose))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_make_local_to_pose), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_make_local_to_pose, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(make_local_to_pose)
 }

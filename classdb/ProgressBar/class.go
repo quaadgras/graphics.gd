@@ -111,14 +111,14 @@ type Instance [1]gdclass.ProgressBar
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_fill_mode                           gdextension.MethodForClass `hash:"1286410249"`
-	get_fill_mode                           gdextension.MethodForClass `hash:"2455072627"`
-	set_show_percentage                     gdextension.MethodForClass `hash:"2586408642"`
-	is_percentage_shown                     gdextension.MethodForClass `hash:"36873697"`
-	set_indeterminate                       gdextension.MethodForClass `hash:"2586408642"`
-	is_indeterminate                        gdextension.MethodForClass `hash:"36873697"`
-	set_editor_preview_indeterminate        gdextension.MethodForClass `hash:"2586408642"`
-	is_editor_preview_indeterminate_enabled gdextension.MethodForClass `hash:"36873697"`
+	set_fill_mode                           gdunsafe.Method `hash:"1286410249"`
+	get_fill_mode                           gdunsafe.Method `hash:"2455072627"`
+	set_show_percentage                     gdunsafe.Method `hash:"2586408642"`
+	is_percentage_shown                     gdunsafe.Method `hash:"36873697"`
+	set_indeterminate                       gdunsafe.Method `hash:"2586408642"`
+	is_indeterminate                        gdunsafe.Method `hash:"36873697"`
+	set_editor_preview_indeterminate        gdunsafe.Method `hash:"2586408642"`
+	is_editor_preview_indeterminate_enabled gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -239,48 +239,48 @@ func (self Instance) SetEditorPreviewIndeterminate(value bool) Instance { //gd:P
 
 func (self class) SetFillMode(mode int64) { //gd:ProgressBar.set_fill_mode
 	r_args := struct{ mode int64 }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fill_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fill_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillMode() int64 { //gd:ProgressBar.get_fill_mode
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_fill_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_fill_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowPercentage(visible bool) { //gd:ProgressBar.set_show_percentage
 	r_args := struct{ visible bool }{visible}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_percentage), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_percentage, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPercentageShown() bool { //gd:ProgressBar.is_percentage_shown
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_percentage_shown), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_percentage_shown, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIndeterminate(indeterminate bool) { //gd:ProgressBar.set_indeterminate
 	r_args := struct{ indeterminate bool }{indeterminate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_indeterminate), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_indeterminate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIndeterminate() bool { //gd:ProgressBar.is_indeterminate
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_indeterminate), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_indeterminate, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEditorPreviewIndeterminate(preview_indeterminate bool) { //gd:ProgressBar.set_editor_preview_indeterminate
 	r_args := struct{ preview_indeterminate bool }{preview_indeterminate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_editor_preview_indeterminate), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_editor_preview_indeterminate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditorPreviewIndeterminateEnabled() bool { //gd:ProgressBar.is_editor_preview_indeterminate_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_editor_preview_indeterminate_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_editor_preview_indeterminate_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -107,7 +107,7 @@ type Instance [1]gdclass.OpenXRSpatialComponentAnchorList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_entity_pose gdextension.MethodForClass `hash:"1965739696"`
+	get_entity_pose gdunsafe.Method `hash:"1965739696"`
 }
 
 func init() {
@@ -181,7 +181,7 @@ func New() Instance {
 
 func (self class) GetEntityPose(index int64) Transform3D.BasisOrigin { //gd:OpenXRSpatialComponentAnchorList.get_entity_pose
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_entity_pose), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_entity_pose, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret

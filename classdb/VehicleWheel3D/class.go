@@ -113,40 +113,40 @@ type Instance [1]gdclass.VehicleWheel3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_radius                 gdextension.MethodForClass `hash:"373806689"`
-	get_radius                 gdextension.MethodForClass `hash:"1740695150"`
-	set_suspension_rest_length gdextension.MethodForClass `hash:"373806689"`
-	get_suspension_rest_length gdextension.MethodForClass `hash:"1740695150"`
-	set_suspension_travel      gdextension.MethodForClass `hash:"373806689"`
-	get_suspension_travel      gdextension.MethodForClass `hash:"1740695150"`
-	set_suspension_stiffness   gdextension.MethodForClass `hash:"373806689"`
-	get_suspension_stiffness   gdextension.MethodForClass `hash:"1740695150"`
-	set_suspension_max_force   gdextension.MethodForClass `hash:"373806689"`
-	get_suspension_max_force   gdextension.MethodForClass `hash:"1740695150"`
-	set_damping_compression    gdextension.MethodForClass `hash:"373806689"`
-	get_damping_compression    gdextension.MethodForClass `hash:"1740695150"`
-	set_damping_relaxation     gdextension.MethodForClass `hash:"373806689"`
-	get_damping_relaxation     gdextension.MethodForClass `hash:"1740695150"`
-	set_use_as_traction        gdextension.MethodForClass `hash:"2586408642"`
-	is_used_as_traction        gdextension.MethodForClass `hash:"36873697"`
-	set_use_as_steering        gdextension.MethodForClass `hash:"2586408642"`
-	is_used_as_steering        gdextension.MethodForClass `hash:"36873697"`
-	set_friction_slip          gdextension.MethodForClass `hash:"373806689"`
-	get_friction_slip          gdextension.MethodForClass `hash:"1740695150"`
-	is_in_contact              gdextension.MethodForClass `hash:"36873697"`
-	get_contact_body           gdextension.MethodForClass `hash:"151077316"`
-	get_contact_point          gdextension.MethodForClass `hash:"3360562783"`
-	get_contact_normal         gdextension.MethodForClass `hash:"3360562783"`
-	set_roll_influence         gdextension.MethodForClass `hash:"373806689"`
-	get_roll_influence         gdextension.MethodForClass `hash:"1740695150"`
-	get_skidinfo               gdextension.MethodForClass `hash:"1740695150"`
-	get_rpm                    gdextension.MethodForClass `hash:"1740695150"`
-	set_engine_force           gdextension.MethodForClass `hash:"373806689"`
-	get_engine_force           gdextension.MethodForClass `hash:"1740695150"`
-	set_brake                  gdextension.MethodForClass `hash:"373806689"`
-	get_brake                  gdextension.MethodForClass `hash:"1740695150"`
-	set_steering               gdextension.MethodForClass `hash:"373806689"`
-	get_steering               gdextension.MethodForClass `hash:"1740695150"`
+	set_radius                 gdunsafe.Method `hash:"373806689"`
+	get_radius                 gdunsafe.Method `hash:"1740695150"`
+	set_suspension_rest_length gdunsafe.Method `hash:"373806689"`
+	get_suspension_rest_length gdunsafe.Method `hash:"1740695150"`
+	set_suspension_travel      gdunsafe.Method `hash:"373806689"`
+	get_suspension_travel      gdunsafe.Method `hash:"1740695150"`
+	set_suspension_stiffness   gdunsafe.Method `hash:"373806689"`
+	get_suspension_stiffness   gdunsafe.Method `hash:"1740695150"`
+	set_suspension_max_force   gdunsafe.Method `hash:"373806689"`
+	get_suspension_max_force   gdunsafe.Method `hash:"1740695150"`
+	set_damping_compression    gdunsafe.Method `hash:"373806689"`
+	get_damping_compression    gdunsafe.Method `hash:"1740695150"`
+	set_damping_relaxation     gdunsafe.Method `hash:"373806689"`
+	get_damping_relaxation     gdunsafe.Method `hash:"1740695150"`
+	set_use_as_traction        gdunsafe.Method `hash:"2586408642"`
+	is_used_as_traction        gdunsafe.Method `hash:"36873697"`
+	set_use_as_steering        gdunsafe.Method `hash:"2586408642"`
+	is_used_as_steering        gdunsafe.Method `hash:"36873697"`
+	set_friction_slip          gdunsafe.Method `hash:"373806689"`
+	get_friction_slip          gdunsafe.Method `hash:"1740695150"`
+	is_in_contact              gdunsafe.Method `hash:"36873697"`
+	get_contact_body           gdunsafe.Method `hash:"151077316"`
+	get_contact_point          gdunsafe.Method `hash:"3360562783"`
+	get_contact_normal         gdunsafe.Method `hash:"3360562783"`
+	set_roll_influence         gdunsafe.Method `hash:"373806689"`
+	get_roll_influence         gdunsafe.Method `hash:"1740695150"`
+	get_skidinfo               gdunsafe.Method `hash:"1740695150"`
+	get_rpm                    gdunsafe.Method `hash:"1740695150"`
+	set_engine_force           gdunsafe.Method `hash:"373806689"`
+	get_engine_force           gdunsafe.Method `hash:"1740695150"`
+	set_brake                  gdunsafe.Method `hash:"373806689"`
+	get_brake                  gdunsafe.Method `hash:"1740695150"`
+	set_steering               gdunsafe.Method `hash:"373806689"`
+	get_steering               gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -464,210 +464,210 @@ func (self Instance) SetDampingRelaxation(value Float.X) Instance { //gd:Vehicle
 
 func (self class) SetRadius(length float64) { //gd:VehicleWheel3D.set_radius
 	r_args := struct{ length float64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_radius), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:VehicleWheel3D.get_radius
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_radius), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSuspensionRestLength(length float64) { //gd:VehicleWheel3D.set_suspension_rest_length
 	r_args := struct{ length float64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_suspension_rest_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_suspension_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSuspensionRestLength() float64 { //gd:VehicleWheel3D.get_suspension_rest_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_suspension_rest_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_suspension_rest_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSuspensionTravel(length float64) { //gd:VehicleWheel3D.set_suspension_travel
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_suspension_travel), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_suspension_travel, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSuspensionTravel() float64 { //gd:VehicleWheel3D.get_suspension_travel
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_suspension_travel), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_suspension_travel, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSuspensionStiffness(length float64) { //gd:VehicleWheel3D.set_suspension_stiffness
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_suspension_stiffness), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_suspension_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSuspensionStiffness() float64 { //gd:VehicleWheel3D.get_suspension_stiffness
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_suspension_stiffness), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_suspension_stiffness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSuspensionMaxForce(length float64) { //gd:VehicleWheel3D.set_suspension_max_force
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_suspension_max_force), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_suspension_max_force, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSuspensionMaxForce() float64 { //gd:VehicleWheel3D.get_suspension_max_force
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_suspension_max_force), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_suspension_max_force, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDampingCompression(length float64) { //gd:VehicleWheel3D.set_damping_compression
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_damping_compression), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_damping_compression, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDampingCompression() float64 { //gd:VehicleWheel3D.get_damping_compression
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_damping_compression), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_damping_compression, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDampingRelaxation(length float64) { //gd:VehicleWheel3D.set_damping_relaxation
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_damping_relaxation), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_damping_relaxation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDampingRelaxation() float64 { //gd:VehicleWheel3D.get_damping_relaxation
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_damping_relaxation), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_damping_relaxation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseAsTraction(enable bool) { //gd:VehicleWheel3D.set_use_as_traction
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_use_as_traction), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_use_as_traction, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsedAsTraction() bool { //gd:VehicleWheel3D.is_used_as_traction
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_used_as_traction), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_used_as_traction, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseAsSteering(enable bool) { //gd:VehicleWheel3D.set_use_as_steering
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_use_as_steering), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_use_as_steering, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsedAsSteering() bool { //gd:VehicleWheel3D.is_used_as_steering
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_used_as_steering), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_used_as_steering, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrictionSlip(length float64) { //gd:VehicleWheel3D.set_friction_slip
 	r_args := struct{ length float64 }{length}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_friction_slip), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_friction_slip, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrictionSlip() float64 { //gd:VehicleWheel3D.get_friction_slip
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_friction_slip), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_friction_slip, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInContact() bool { //gd:VehicleWheel3D.is_in_contact
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_in_contact), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_in_contact, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetContactBody() [1]gdclass.Node3D { //gd:VehicleWheel3D.get_contact_body
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_contact_body), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_contact_body, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node3D{gdclass.NewNode3D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetContactPoint() Vector3.XYZ { //gd:VehicleWheel3D.get_contact_point
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_contact_point), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_contact_point, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetContactNormal() Vector3.XYZ { //gd:VehicleWheel3D.get_contact_normal
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_contact_normal), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_contact_normal, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRollInfluence(roll_influence float64) { //gd:VehicleWheel3D.set_roll_influence
 	r_args := struct{ roll_influence float64 }{roll_influence}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_roll_influence), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_roll_influence, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRollInfluence() float64 { //gd:VehicleWheel3D.get_roll_influence
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_roll_influence), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_roll_influence, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSkidinfo() float64 { //gd:VehicleWheel3D.get_skidinfo
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_skidinfo), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_skidinfo, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRpm() float64 { //gd:VehicleWheel3D.get_rpm
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rpm), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rpm, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEngineForce(engine_force float64) { //gd:VehicleWheel3D.set_engine_force
 	r_args := struct{ engine_force float64 }{engine_force}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_engine_force), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_engine_force, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEngineForce() float64 { //gd:VehicleWheel3D.get_engine_force
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_engine_force), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_engine_force, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBrake(brake float64) { //gd:VehicleWheel3D.set_brake
 	r_args := struct{ brake float64 }{brake}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_brake), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_brake, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBrake() float64 { //gd:VehicleWheel3D.get_brake
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_brake), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_brake, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSteering(steering float64) { //gd:VehicleWheel3D.set_steering
 	r_args := struct{ steering float64 }{steering}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_steering), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_steering, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSteering() float64 { //gd:VehicleWheel3D.get_steering
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_steering), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_steering, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

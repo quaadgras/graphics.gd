@@ -4,15 +4,20 @@
 
 package Viewport
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/InputEvent"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/InputEvent"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+)
 
 /*
 Triggers the given 'event' in this [Viewport]. This can be used to pass an [InputEvent] between viewports, or to locally apply inputs that were sent over the network or saved to a file.
@@ -94,7 +99,7 @@ func (self class) PushUnhandledInput(event [1]gdclass.InputEvent, in_local_coord
 		event           gdextension.Object
 		in_local_coords bool
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), in_local_coords}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_unhandled_input), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.push_unhandled_input, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(event[0].Anchor())
 }

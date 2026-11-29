@@ -151,10 +151,10 @@ type Instance [1]gdclass.AESContext
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	start        gdextension.MethodForClass `hash:"3122411423"`
-	update       gdextension.MethodForClass `hash:"527836100"`
-	get_iv_state gdextension.MethodForClass `hash:"2115431945"`
-	finish       gdextension.MethodForClass `hash:"3218959716"`
+	start        gdunsafe.Method `hash:"3122411423"`
+	update       gdunsafe.Method `hash:"527836100"`
+	get_iv_state gdunsafe.Method `hash:"2115431945"`
+	finish       gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -277,7 +277,7 @@ func (self class) Start(mode Mode, key Packed.Bytes, iv Packed.Bytes) Error.Code
 		key  gdunsafe.PackedArray[byte]
 		iv   gdunsafe.PackedArray[byte]
 	}{mode, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](key.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](iv.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	runtime.KeepAlive(iv)
@@ -286,7 +286,7 @@ func (self class) Start(mode Mode, key Packed.Bytes, iv Packed.Bytes) Error.Code
 }
 func (self class) Update(src Packed.Bytes) Packed.Bytes { //gd:AESContext.update
 	r_args := struct{ src gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](src.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.update), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.update, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src)
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
@@ -294,14 +294,14 @@ func (self class) Update(src Packed.Bytes) Packed.Bytes { //gd:AESContext.update
 }
 func (self class) GetIvState() Packed.Bytes { //gd:AESContext.get_iv_state
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_iv_state), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_iv_state, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) Finish() { //gd:AESContext.finish
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.finish), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.finish, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsAESContext() Advanced         { return Advanced(o) }

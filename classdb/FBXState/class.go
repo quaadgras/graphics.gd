@@ -107,8 +107,8 @@ type Instance [1]gdclass.FBXState
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_allow_geometry_helper_nodes gdextension.MethodForClass `hash:"2240911060"`
-	set_allow_geometry_helper_nodes gdextension.MethodForClass `hash:"2586408642"`
+	get_allow_geometry_helper_nodes gdunsafe.Method `hash:"2240911060"`
+	set_allow_geometry_helper_nodes gdunsafe.Method `hash:"2586408642"`
 }
 
 func init() {
@@ -188,14 +188,14 @@ func (self Instance) SetAllowGeometryHelperNodes(value bool) Instance { //gd:FBX
 
 func (self class) GetAllowGeometryHelperNodes() bool { //gd:FBXState.get_allow_geometry_helper_nodes
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_allow_geometry_helper_nodes), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_allow_geometry_helper_nodes, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowGeometryHelperNodes(allow bool) { //gd:FBXState.set_allow_geometry_helper_nodes
 	r_args := struct{ allow bool }{allow}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_allow_geometry_helper_nodes), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_allow_geometry_helper_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsFBXState() Advanced                    { return Advanced(o) }

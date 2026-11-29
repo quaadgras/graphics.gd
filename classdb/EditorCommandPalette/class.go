@@ -126,8 +126,8 @@ type Instance [1]gdclass.EditorCommandPalette
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_command    gdextension.MethodForClass `hash:"864043298"`
-	remove_command gdextension.MethodForClass `hash:"83702148"`
+	add_command    gdunsafe.Method `hash:"864043298"`
+	remove_command gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
@@ -245,7 +245,7 @@ func (self class) AddCommand(command_name String.Readable, key_name String.Reada
 		binded_callable gdunsafe.Callable
 		shortcut_text   gdunsafe.String
 	}{pointers.Get(gd.InternalString(command_name)), pointers.Get(gd.InternalString(key_name)), pointers.Get(gd.InternalCallable(binded_callable)), pointers.Get(gd.InternalString(shortcut_text))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_command), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_command, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(command_name)
 	runtime.KeepAlive(key_name)
@@ -254,7 +254,7 @@ func (self class) AddCommand(command_name String.Readable, key_name String.Reada
 }
 func (self class) RemoveCommand(key_name String.Readable) { //gd:EditorCommandPalette.remove_command
 	r_args := struct{ key_name gdunsafe.String }{pointers.Get(gd.InternalString(key_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_command), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_command, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key_name)
 }

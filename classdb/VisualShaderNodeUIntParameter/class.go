@@ -110,10 +110,10 @@ type Instance [1]gdclass.VisualShaderNodeUIntParameter
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_default_value_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_default_value_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_default_value         gdextension.MethodForClass `hash:"1286410249"`
-	get_default_value         gdextension.MethodForClass `hash:"3905245786"`
+	set_default_value_enabled gdunsafe.Method `hash:"2586408642"`
+	is_default_value_enabled  gdunsafe.Method `hash:"36873697"`
+	set_default_value         gdunsafe.Method `hash:"1286410249"`
+	get_default_value         gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -208,24 +208,24 @@ func (self Instance) SetDefaultValue(value int) Instance { //gd:VisualShaderNode
 
 func (self class) SetDefaultValueEnabled(enabled bool) { //gd:VisualShaderNodeUIntParameter.set_default_value_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_value_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_value_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDefaultValueEnabled() bool { //gd:VisualShaderNodeUIntParameter.is_default_value_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_default_value_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_default_value_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultValue(value int64) { //gd:VisualShaderNodeUIntParameter.set_default_value
 	r_args := struct{ value int64 }{value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultValue() int64 { //gd:VisualShaderNodeUIntParameter.get_default_value
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_default_value), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_default_value, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

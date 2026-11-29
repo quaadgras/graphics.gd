@@ -111,10 +111,10 @@ type Instance [1]gdclass.X509Certificate
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	save             gdextension.MethodForClass `hash:"166001499"`
-	load             gdextension.MethodForClass `hash:"166001499"`
-	save_to_string   gdextension.MethodForClass `hash:"2841200299"`
-	load_from_string gdextension.MethodForClass `hash:"166001499"`
+	save             gdunsafe.Method `hash:"166001499"`
+	load             gdunsafe.Method `hash:"166001499"`
+	save_to_string   gdunsafe.Method `hash:"2841200299"`
+	load_from_string gdunsafe.Method `hash:"166001499"`
 }
 
 func init() {
@@ -209,7 +209,7 @@ func New() Instance {
 
 func (self class) Save(path String.Readable) Error.Code { //gd:X509Certificate.save
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.save), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.save, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -217,7 +217,7 @@ func (self class) Save(path String.Readable) Error.Code { //gd:X509Certificate.s
 }
 func (self class) Load(path String.Readable) Error.Code { //gd:X509Certificate.load
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -225,14 +225,14 @@ func (self class) Load(path String.Readable) Error.Code { //gd:X509Certificate.l
 }
 func (self class) SaveToString() String.Readable { //gd:X509Certificate.save_to_string
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.save_to_string), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.save_to_string, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) LoadFromString(s String.Readable) Error.Code { //gd:X509Certificate.load_from_string
 	r_args := struct{ s gdunsafe.String }{pointers.Get(gd.InternalString(s))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load_from_string), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load_from_string, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(s)
 	var ret = Error.Code(r_ret)

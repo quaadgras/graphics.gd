@@ -121,20 +121,20 @@ type Instance [1]gdclass.GradientTexture2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_gradient  gdextension.MethodForClass `hash:"2756054477"`
-	get_gradient  gdextension.MethodForClass `hash:"132272999"`
-	set_width     gdextension.MethodForClass `hash:"1286410249"`
-	set_height    gdextension.MethodForClass `hash:"1286410249"`
-	set_use_hdr   gdextension.MethodForClass `hash:"2586408642"`
-	is_using_hdr  gdextension.MethodForClass `hash:"36873697"`
-	set_fill      gdextension.MethodForClass `hash:"3623927636"`
-	get_fill      gdextension.MethodForClass `hash:"1876227217"`
-	set_fill_from gdextension.MethodForClass `hash:"743155724"`
-	get_fill_from gdextension.MethodForClass `hash:"3341600327"`
-	set_fill_to   gdextension.MethodForClass `hash:"743155724"`
-	get_fill_to   gdextension.MethodForClass `hash:"3341600327"`
-	set_repeat    gdextension.MethodForClass `hash:"1357597002"`
-	get_repeat    gdextension.MethodForClass `hash:"3351758665"`
+	set_gradient  gdunsafe.Method `hash:"2756054477"`
+	get_gradient  gdunsafe.Method `hash:"132272999"`
+	set_width     gdunsafe.Method `hash:"1286410249"`
+	set_height    gdunsafe.Method `hash:"1286410249"`
+	set_use_hdr   gdunsafe.Method `hash:"2586408642"`
+	is_using_hdr  gdunsafe.Method `hash:"36873697"`
+	set_fill      gdunsafe.Method `hash:"3623927636"`
+	get_fill      gdunsafe.Method `hash:"1876227217"`
+	set_fill_from gdunsafe.Method `hash:"743155724"`
+	get_fill_from gdunsafe.Method `hash:"3341600327"`
+	set_fill_to   gdunsafe.Method `hash:"743155724"`
+	get_fill_to   gdunsafe.Method `hash:"3341600327"`
+	set_repeat    gdunsafe.Method `hash:"1357597002"`
+	get_repeat    gdunsafe.Method `hash:"3351758665"`
 }
 
 func init() {
@@ -305,83 +305,83 @@ func (self Instance) SetRepeat(value Repeat) Instance { //gd:GradientTexture2D.r
 
 func (self class) SetGradient(gradient [1]gdclass.Gradient) { //gd:GradientTexture2D.set_gradient
 	r_args := struct{ gradient gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGradient(gradient[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_gradient), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_gradient, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(gradient[0].Anchor())
 }
 func (self class) GetGradient() [1]gdclass.Gradient { //gd:GradientTexture2D.get_gradient
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_gradient), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_gradient, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Gradient{gdclass.NewGradient(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetWidth(width int64) { //gd:GradientTexture2D.set_width
 	r_args := struct{ width int64 }{width}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_width), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHeight(height int64) { //gd:GradientTexture2D.set_height
 	r_args := struct{ height int64 }{height}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_height), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseHdr(enabled bool) { //gd:GradientTexture2D.set_use_hdr
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_hdr), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_hdr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingHdr() bool { //gd:GradientTexture2D.is_using_hdr
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_using_hdr), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_using_hdr, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFill(fill Fill) { //gd:GradientTexture2D.set_fill
 	r_args := struct{ fill Fill }{fill}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fill), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fill, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFill() Fill { //gd:GradientTexture2D.get_fill
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Fill](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_fill), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Fill](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_fill, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFillFrom(fill_from Vector2.XY) { //gd:GradientTexture2D.set_fill_from
 	r_args := struct{ fill_from Vector2.XY }{fill_from}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fill_from), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fill_from, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillFrom() Vector2.XY { //gd:GradientTexture2D.get_fill_from
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_fill_from), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_fill_from, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFillTo(fill_to Vector2.XY) { //gd:GradientTexture2D.set_fill_to
 	r_args := struct{ fill_to Vector2.XY }{fill_to}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fill_to), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fill_to, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillTo() Vector2.XY { //gd:GradientTexture2D.get_fill_to
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_fill_to), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_fill_to, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRepeat(repeat Repeat) { //gd:GradientTexture2D.set_repeat
 	r_args := struct{ repeat Repeat }{repeat}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_repeat), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeat() Repeat { //gd:GradientTexture2D.get_repeat
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Repeat](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_repeat), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Repeat](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_repeat, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -118,55 +118,55 @@ type Instance [1]gdclass.Camera3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	project_ray_normal       gdextension.MethodForClass `hash:"1718073306"`
-	project_local_ray_normal gdextension.MethodForClass `hash:"1718073306"`
-	project_ray_origin       gdextension.MethodForClass `hash:"1718073306"`
-	unproject_position       gdextension.MethodForClass `hash:"3758901831"`
-	is_position_behind       gdextension.MethodForClass `hash:"3108956480"`
-	project_position         gdextension.MethodForClass `hash:"2171975744"`
-	set_perspective          gdextension.MethodForClass `hash:"2385087082"`
-	set_orthogonal           gdextension.MethodForClass `hash:"2385087082"`
-	set_frustum              gdextension.MethodForClass `hash:"354890663"`
-	make_current             gdextension.MethodForClass `hash:"3218959716"`
-	clear_current            gdextension.MethodForClass `hash:"3216645846"`
-	set_current              gdextension.MethodForClass `hash:"2586408642"`
-	is_current               gdextension.MethodForClass `hash:"36873697"`
-	get_camera_transform     gdextension.MethodForClass `hash:"3229777777"`
-	get_camera_projection    gdextension.MethodForClass `hash:"2910717950"`
-	get_fov                  gdextension.MethodForClass `hash:"1740695150"`
-	get_frustum_offset       gdextension.MethodForClass `hash:"3341600327"`
-	get_size                 gdextension.MethodForClass `hash:"1740695150"`
-	get_far                  gdextension.MethodForClass `hash:"1740695150"`
-	get_near                 gdextension.MethodForClass `hash:"1740695150"`
-	set_fov                  gdextension.MethodForClass `hash:"373806689"`
-	set_frustum_offset       gdextension.MethodForClass `hash:"743155724"`
-	set_size                 gdextension.MethodForClass `hash:"373806689"`
-	set_far                  gdextension.MethodForClass `hash:"373806689"`
-	set_near                 gdextension.MethodForClass `hash:"373806689"`
-	get_projection           gdextension.MethodForClass `hash:"2624185235"`
-	set_projection           gdextension.MethodForClass `hash:"4218540108"`
-	set_h_offset             gdextension.MethodForClass `hash:"373806689"`
-	get_h_offset             gdextension.MethodForClass `hash:"1740695150"`
-	set_v_offset             gdextension.MethodForClass `hash:"373806689"`
-	get_v_offset             gdextension.MethodForClass `hash:"1740695150"`
-	set_cull_mask            gdextension.MethodForClass `hash:"1286410249"`
-	get_cull_mask            gdextension.MethodForClass `hash:"3905245786"`
-	set_environment          gdextension.MethodForClass `hash:"4143518816"`
-	get_environment          gdextension.MethodForClass `hash:"3082064660"`
-	set_attributes           gdextension.MethodForClass `hash:"2817810567"`
-	get_attributes           gdextension.MethodForClass `hash:"3921283215"`
-	set_compositor           gdextension.MethodForClass `hash:"1586754307"`
-	get_compositor           gdextension.MethodForClass `hash:"3647707413"`
-	set_keep_aspect_mode     gdextension.MethodForClass `hash:"1740651252"`
-	get_keep_aspect_mode     gdextension.MethodForClass `hash:"2790278316"`
-	set_doppler_tracking     gdextension.MethodForClass `hash:"3109431270"`
-	get_doppler_tracking     gdextension.MethodForClass `hash:"1584483649"`
-	get_frustum              gdextension.MethodForClass `hash:"3995934104"`
-	is_position_in_frustum   gdextension.MethodForClass `hash:"3108956480"`
-	get_camera_rid           gdextension.MethodForClass `hash:"2944877500"`
-	get_pyramid_shape_rid    gdextension.MethodForClass `hash:"529393457"`
-	set_cull_mask_value      gdextension.MethodForClass `hash:"300928843"`
-	get_cull_mask_value      gdextension.MethodForClass `hash:"1116898809"`
+	project_ray_normal       gdunsafe.Method `hash:"1718073306"`
+	project_local_ray_normal gdunsafe.Method `hash:"1718073306"`
+	project_ray_origin       gdunsafe.Method `hash:"1718073306"`
+	unproject_position       gdunsafe.Method `hash:"3758901831"`
+	is_position_behind       gdunsafe.Method `hash:"3108956480"`
+	project_position         gdunsafe.Method `hash:"2171975744"`
+	set_perspective          gdunsafe.Method `hash:"2385087082"`
+	set_orthogonal           gdunsafe.Method `hash:"2385087082"`
+	set_frustum              gdunsafe.Method `hash:"354890663"`
+	make_current             gdunsafe.Method `hash:"3218959716"`
+	clear_current            gdunsafe.Method `hash:"3216645846"`
+	set_current              gdunsafe.Method `hash:"2586408642"`
+	is_current               gdunsafe.Method `hash:"36873697"`
+	get_camera_transform     gdunsafe.Method `hash:"3229777777"`
+	get_camera_projection    gdunsafe.Method `hash:"2910717950"`
+	get_fov                  gdunsafe.Method `hash:"1740695150"`
+	get_frustum_offset       gdunsafe.Method `hash:"3341600327"`
+	get_size                 gdunsafe.Method `hash:"1740695150"`
+	get_far                  gdunsafe.Method `hash:"1740695150"`
+	get_near                 gdunsafe.Method `hash:"1740695150"`
+	set_fov                  gdunsafe.Method `hash:"373806689"`
+	set_frustum_offset       gdunsafe.Method `hash:"743155724"`
+	set_size                 gdunsafe.Method `hash:"373806689"`
+	set_far                  gdunsafe.Method `hash:"373806689"`
+	set_near                 gdunsafe.Method `hash:"373806689"`
+	get_projection           gdunsafe.Method `hash:"2624185235"`
+	set_projection           gdunsafe.Method `hash:"4218540108"`
+	set_h_offset             gdunsafe.Method `hash:"373806689"`
+	get_h_offset             gdunsafe.Method `hash:"1740695150"`
+	set_v_offset             gdunsafe.Method `hash:"373806689"`
+	get_v_offset             gdunsafe.Method `hash:"1740695150"`
+	set_cull_mask            gdunsafe.Method `hash:"1286410249"`
+	get_cull_mask            gdunsafe.Method `hash:"3905245786"`
+	set_environment          gdunsafe.Method `hash:"4143518816"`
+	get_environment          gdunsafe.Method `hash:"3082064660"`
+	set_attributes           gdunsafe.Method `hash:"2817810567"`
+	get_attributes           gdunsafe.Method `hash:"3921283215"`
+	set_compositor           gdunsafe.Method `hash:"1586754307"`
+	get_compositor           gdunsafe.Method `hash:"3647707413"`
+	set_keep_aspect_mode     gdunsafe.Method `hash:"1740651252"`
+	get_keep_aspect_mode     gdunsafe.Method `hash:"2790278316"`
+	set_doppler_tracking     gdunsafe.Method `hash:"3109431270"`
+	get_doppler_tracking     gdunsafe.Method `hash:"1584483649"`
+	get_frustum              gdunsafe.Method `hash:"3995934104"`
+	is_position_in_frustum   gdunsafe.Method `hash:"3108956480"`
+	get_camera_rid           gdunsafe.Method `hash:"2944877500"`
+	get_pyramid_shape_rid    gdunsafe.Method `hash:"529393457"`
+	set_cull_mask_value      gdunsafe.Method `hash:"300928843"`
+	get_cull_mask_value      gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
@@ -687,35 +687,35 @@ func (self Instance) SetFar(value Float.X) Instance { //gd:Camera3D.far
 
 func (self class) ProjectRayNormal(screen_point Vector2.XY) Vector3.XYZ { //gd:Camera3D.project_ray_normal
 	r_args := struct{ screen_point Vector2.XY }{screen_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.project_ray_normal), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.project_ray_normal, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ProjectLocalRayNormal(screen_point Vector2.XY) Vector3.XYZ { //gd:Camera3D.project_local_ray_normal
 	r_args := struct{ screen_point Vector2.XY }{screen_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.project_local_ray_normal), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.project_local_ray_normal, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ProjectRayOrigin(screen_point Vector2.XY) Vector3.XYZ { //gd:Camera3D.project_ray_origin
 	r_args := struct{ screen_point Vector2.XY }{screen_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.project_ray_origin), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.project_ray_origin, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) UnprojectPosition(world_point Vector3.XYZ) Vector2.XY { //gd:Camera3D.unproject_position
 	r_args := struct{ world_point Vector3.XYZ }{world_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.unproject_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.unproject_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsPositionBehind(world_point Vector3.XYZ) bool { //gd:Camera3D.is_position_behind
 	r_args := struct{ world_point Vector3.XYZ }{world_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_position_behind), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_position_behind, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -725,7 +725,7 @@ func (self class) ProjectPosition(screen_point Vector2.XY, z_depth float64) Vect
 		screen_point Vector2.XY
 		z_depth      float64
 	}{screen_point, z_depth}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.project_position), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeVector2<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.project_position, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -736,7 +736,7 @@ func (self class) SetPerspective(fov float64, z_near float64, z_far float64) { /
 		z_near float64
 		z_far  float64
 	}{fov, z_near, z_far}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_perspective), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_perspective, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOrthogonal(size float64, z_near float64, z_far float64) { //gd:Camera3D.set_orthogonal
@@ -745,7 +745,7 @@ func (self class) SetOrthogonal(size float64, z_near float64, z_far float64) { /
 		z_near float64
 		z_far  float64
 	}{size, z_near, z_far}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_orthogonal), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_orthogonal, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFrustum(size float64, offset Vector2.XY, z_near float64, z_far float64) { //gd:Camera3D.set_frustum
@@ -755,240 +755,240 @@ func (self class) SetFrustum(size float64, offset Vector2.XY, z_near float64, z_
 		z_near float64
 		z_far  float64
 	}{size, offset, z_near, z_far}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_frustum), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_frustum, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MakeCurrent() { //gd:Camera3D.make_current
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.make_current), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.make_current, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearCurrent(enable_next bool) { //gd:Camera3D.clear_current
 	r_args := struct{ enable_next bool }{enable_next}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_current), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCurrent(enabled bool) { //gd:Camera3D.set_current
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_current), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:Camera3D.is_current
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_current), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_current, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCameraTransform() Transform3D.BasisOrigin { //gd:Camera3D.get_camera_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_camera_transform), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_camera_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetCameraProjection() Projection.XYZW { //gd:Camera3D.get_camera_projection
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](gdcast.Method(methods.get_camera_projection), gdunsafe.Shape(gdextension.SizeProjection), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](methods.get_camera_projection, gdunsafe.Shape(gdunsafe.ShapeProjection), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFov() float64 { //gd:Camera3D.get_fov
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_fov), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_fov, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFrustumOffset() Vector2.XY { //gd:Camera3D.get_frustum_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_frustum_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_frustum_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSize() float64 { //gd:Camera3D.get_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFar() float64 { //gd:Camera3D.get_far
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_far), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_far, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNear() float64 { //gd:Camera3D.get_near
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_near), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_near, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFov(fov float64) { //gd:Camera3D.set_fov
 	r_args := struct{ fov float64 }{fov}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fov), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fov, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFrustumOffset(offset Vector2.XY) { //gd:Camera3D.set_frustum_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_frustum_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_frustum_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSize(size float64) { //gd:Camera3D.set_size
 	r_args := struct{ size float64 }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFar(far float64) { //gd:Camera3D.set_far
 	r_args := struct{ far float64 }{far}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_far), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_far, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNear(near float64) { //gd:Camera3D.set_near
 	r_args := struct{ near float64 }{near}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_near), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_near, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProjection() ProjectionType { //gd:Camera3D.get_projection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ProjectionType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_projection), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ProjectionType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_projection, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProjection(mode ProjectionType) { //gd:Camera3D.set_projection
 	r_args := struct{ mode ProjectionType }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_projection), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_projection, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHOffset(offset float64) { //gd:Camera3D.set_h_offset
 	r_args := struct{ offset float64 }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_h_offset), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_h_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHOffset() float64 { //gd:Camera3D.get_h_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_h_offset), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_h_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVOffset(offset float64) { //gd:Camera3D.set_v_offset
 	r_args := struct{ offset float64 }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_v_offset), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_v_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVOffset() float64 { //gd:Camera3D.get_v_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_v_offset), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_v_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCullMask(mask int64) { //gd:Camera3D.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cull_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:Camera3D.get_cull_mask
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_cull_mask), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_cull_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnvironment(env [1]gdclass.Environment) { //gd:Camera3D.set_environment
 	r_args := struct{ env gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEnvironment(env[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_environment), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_environment, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(env[0].Anchor())
 }
 func (self class) GetEnvironment() [1]gdclass.Environment { //gd:Camera3D.get_environment
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_environment), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_environment, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Environment{gdclass.NewEnvironment(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetAttributes(env [1]gdclass.CameraAttributes) { //gd:Camera3D.set_attributes
 	r_args := struct{ env gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCameraAttributes(env[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_attributes), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_attributes, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(env[0].Anchor())
 }
 func (self class) GetAttributes() [1]gdclass.CameraAttributes { //gd:Camera3D.get_attributes
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_attributes), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_attributes, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CameraAttributes{gdclass.NewCameraAttributes(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetCompositor(compositor [1]gdclass.Compositor) { //gd:Camera3D.set_compositor
 	r_args := struct{ compositor gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCompositor(compositor[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_compositor), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_compositor, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(compositor[0].Anchor())
 }
 func (self class) GetCompositor() [1]gdclass.Compositor { //gd:Camera3D.get_compositor
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_compositor), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_compositor, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Compositor{gdclass.NewCompositor(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetKeepAspectMode(mode KeepAspect) { //gd:Camera3D.set_keep_aspect_mode
 	r_args := struct{ mode KeepAspect }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_keep_aspect_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_keep_aspect_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepAspectMode() KeepAspect { //gd:Camera3D.get_keep_aspect_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[KeepAspect](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_keep_aspect_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[KeepAspect](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_keep_aspect_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDopplerTracking(mode DopplerTracking) { //gd:Camera3D.set_doppler_tracking
 	r_args := struct{ mode DopplerTracking }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_doppler_tracking), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDopplerTracking() DopplerTracking { //gd:Camera3D.get_doppler_tracking
 	r_args := struct{}{}
-	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_doppler_tracking), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_doppler_tracking, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFrustum() Array.Contains[Plane.NormalD] { //gd:Camera3D.get_frustum
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_frustum), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_frustum, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Plane.NormalD](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) IsPositionInFrustum(world_point Vector3.XYZ) bool { //gd:Camera3D.is_position_in_frustum
 	r_args := struct{ world_point Vector3.XYZ }{world_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_position_in_frustum), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_position_in_frustum, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCameraRid() RID.Any { //gd:Camera3D.get_camera_rid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_camera_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_camera_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPyramidShapeRid() RID.Any { //gd:Camera3D.get_pyramid_shape_rid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_pyramid_shape_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_pyramid_shape_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -998,12 +998,12 @@ func (self class) SetCullMaskValue(layer_number int64, value bool) { //gd:Camera
 		layer_number int64
 		value        bool
 	}{layer_number, value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cull_mask_value), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cull_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMaskValue(layer_number int64) bool { //gd:Camera3D.get_cull_mask_value
 	r_args := struct{ layer_number int64 }{layer_number}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_cull_mask_value), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_cull_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

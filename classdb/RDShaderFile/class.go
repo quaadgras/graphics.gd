@@ -114,11 +114,11 @@ type Instance [1]gdclass.RDShaderFile
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_bytecode     gdextension.MethodForClass `hash:"1526857008"`
-	get_spirv        gdextension.MethodForClass `hash:"2689310080"`
-	get_version_list gdextension.MethodForClass `hash:"3995934104"`
-	set_base_error   gdextension.MethodForClass `hash:"83702148"`
-	get_base_error   gdextension.MethodForClass `hash:"201670096"`
+	set_bytecode     gdunsafe.Method `hash:"1526857008"`
+	get_spirv        gdunsafe.Method `hash:"2689310080"`
+	get_version_list gdunsafe.Method `hash:"3995934104"`
+	set_base_error   gdunsafe.Method `hash:"83702148"`
+	get_base_error   gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -251,14 +251,14 @@ func (self class) SetBytecode(bytecode [1]gdclass.RDShaderSPIRV, version String.
 		bytecode gdextension.Object
 		version  gdunsafe.StringName
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(bytecode[0])[0])), pointers.Get(gd.InternalStringName(version))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bytecode), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bytecode, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bytecode[0].Anchor())
 	runtime.KeepAlive(version)
 }
 func (self class) GetSpirv(version String.Name) [1]gdclass.RDShaderSPIRV { //gd:RDShaderFile.get_spirv
 	r_args := struct{ version gdunsafe.StringName }{pointers.Get(gd.InternalStringName(version))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_spirv), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_spirv, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(version)
 	var ret = [1]gdclass.RDShaderSPIRV{gdclass.NewRDShaderSPIRV(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -266,20 +266,20 @@ func (self class) GetSpirv(version String.Name) [1]gdclass.RDShaderSPIRV { //gd:
 }
 func (self class) GetVersionList() Array.Contains[String.Name] { //gd:RDShaderFile.get_version_list
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_version_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_version_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetBaseError(error String.Readable) { //gd:RDShaderFile.set_base_error
 	r_args := struct{ error gdunsafe.String }{pointers.Get(gd.InternalString(error))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_base_error), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_base_error, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(error)
 }
 func (self class) GetBaseError() String.Readable { //gd:RDShaderFile.get_base_error
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_base_error), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_base_error, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

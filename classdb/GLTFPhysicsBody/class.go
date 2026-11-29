@@ -110,26 +110,26 @@ type Instance [1]gdclass.GLTFPhysicsBody
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	from_node               gdextension.MethodForClass `hash:"420544174"`
-	to_node                 gdextension.MethodForClass `hash:"3224013656"`
-	from_dictionary         gdextension.MethodForClass `hash:"1177544336"`
-	to_dictionary           gdextension.MethodForClass `hash:"3102165223"`
-	get_body_type           gdextension.MethodForClass `hash:"201670096"`
-	set_body_type           gdextension.MethodForClass `hash:"83702148"`
-	get_mass                gdextension.MethodForClass `hash:"1740695150"`
-	set_mass                gdextension.MethodForClass `hash:"373806689"`
-	get_linear_velocity     gdextension.MethodForClass `hash:"3360562783"`
-	set_linear_velocity     gdextension.MethodForClass `hash:"3460891852"`
-	get_angular_velocity    gdextension.MethodForClass `hash:"3360562783"`
-	set_angular_velocity    gdextension.MethodForClass `hash:"3460891852"`
-	get_center_of_mass      gdextension.MethodForClass `hash:"3360562783"`
-	set_center_of_mass      gdextension.MethodForClass `hash:"3460891852"`
-	get_inertia_diagonal    gdextension.MethodForClass `hash:"3360562783"`
-	set_inertia_diagonal    gdextension.MethodForClass `hash:"3460891852"`
-	get_inertia_orientation gdextension.MethodForClass `hash:"1222331677"`
-	set_inertia_orientation gdextension.MethodForClass `hash:"1727505552"`
-	get_inertia_tensor      gdextension.MethodForClass `hash:"2716978435"`
-	set_inertia_tensor      gdextension.MethodForClass `hash:"1055510324"`
+	from_node               gdunsafe.Method `hash:"420544174"`
+	to_node                 gdunsafe.Method `hash:"3224013656"`
+	from_dictionary         gdunsafe.Method `hash:"1177544336"`
+	to_dictionary           gdunsafe.Method `hash:"3102165223"`
+	get_body_type           gdunsafe.Method `hash:"201670096"`
+	set_body_type           gdunsafe.Method `hash:"83702148"`
+	get_mass                gdunsafe.Method `hash:"1740695150"`
+	set_mass                gdunsafe.Method `hash:"373806689"`
+	get_linear_velocity     gdunsafe.Method `hash:"3360562783"`
+	set_linear_velocity     gdunsafe.Method `hash:"3460891852"`
+	get_angular_velocity    gdunsafe.Method `hash:"3360562783"`
+	set_angular_velocity    gdunsafe.Method `hash:"3460891852"`
+	get_center_of_mass      gdunsafe.Method `hash:"3360562783"`
+	set_center_of_mass      gdunsafe.Method `hash:"3460891852"`
+	get_inertia_diagonal    gdunsafe.Method `hash:"3360562783"`
+	set_inertia_diagonal    gdunsafe.Method `hash:"3460891852"`
+	get_inertia_orientation gdunsafe.Method `hash:"1222331677"`
+	set_inertia_orientation gdunsafe.Method `hash:"1727505552"`
+	get_inertia_tensor      gdunsafe.Method `hash:"2716978435"`
+	set_inertia_tensor      gdunsafe.Method `hash:"1055510324"`
 }
 
 func init() {
@@ -333,127 +333,127 @@ func (self Instance) SetInertiaOrientation(value Quaternion.IJKX) Instance { //g
 
 func (self class) FromNode(body_node [1]gdclass.CollisionObject3D) [1]gdclass.GLTFPhysicsBody { //gd:GLTFPhysicsBody.from_node
 	r_args := struct{ body_node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCollisionObject3D(body_node[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.from_node), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.from_node, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(body_node[0].Anchor())
 	var ret = [1]gdclass.GLTFPhysicsBody{gdclass.NewGLTFPhysicsBody(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ToNode() [1]gdclass.CollisionObject3D { //gd:GLTFPhysicsBody.to_node
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.to_node), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.to_node, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CollisionObject3D{gdclass.NewCollisionObject3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) FromDictionary(dictionary Dictionary.Any) [1]gdclass.GLTFPhysicsBody { //gd:GLTFPhysicsBody.from_dictionary
 	r_args := struct{ dictionary gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(dictionary))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.from_dictionary), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.from_dictionary, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(dictionary)
 	var ret = [1]gdclass.GLTFPhysicsBody{gdclass.NewGLTFPhysicsBody(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ToDictionary() Dictionary.Any { //gd:GLTFPhysicsBody.to_dictionary
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.to_dictionary), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.to_dictionary, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetBodyType() String.Readable { //gd:GLTFPhysicsBody.get_body_type
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_body_type), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_body_type, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetBodyType(body_type String.Readable) { //gd:GLTFPhysicsBody.set_body_type
 	r_args := struct{ body_type gdunsafe.String }{pointers.Get(gd.InternalString(body_type))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_body_type), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_body_type, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(body_type)
 }
 func (self class) GetMass() float64 { //gd:GLTFPhysicsBody.get_mass
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mass), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mass, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMass(mass float64) { //gd:GLTFPhysicsBody.set_mass
 	r_args := struct{ mass float64 }{mass}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_mass), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearVelocity() Vector3.XYZ { //gd:GLTFPhysicsBody.get_linear_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_linear_velocity), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_linear_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLinearVelocity(linear_velocity Vector3.XYZ) { //gd:GLTFPhysicsBody.set_linear_velocity
 	r_args := struct{ linear_velocity Vector3.XYZ }{linear_velocity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_linear_velocity), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularVelocity() Vector3.XYZ { //gd:GLTFPhysicsBody.get_angular_velocity
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_angular_velocity), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAngularVelocity(angular_velocity Vector3.XYZ) { //gd:GLTFPhysicsBody.set_angular_velocity
 	r_args := struct{ angular_velocity Vector3.XYZ }{angular_velocity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_angular_velocity), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterOfMass() Vector3.XYZ { //gd:GLTFPhysicsBody.get_center_of_mass
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_center_of_mass), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_center_of_mass, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCenterOfMass(center_of_mass Vector3.XYZ) { //gd:GLTFPhysicsBody.set_center_of_mass
 	r_args := struct{ center_of_mass Vector3.XYZ }{center_of_mass}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_center_of_mass), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_center_of_mass, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInertiaDiagonal() Vector3.XYZ { //gd:GLTFPhysicsBody.get_inertia_diagonal
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_inertia_diagonal), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_inertia_diagonal, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInertiaDiagonal(inertia_diagonal Vector3.XYZ) { //gd:GLTFPhysicsBody.set_inertia_diagonal
 	r_args := struct{ inertia_diagonal Vector3.XYZ }{inertia_diagonal}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_inertia_diagonal), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_inertia_diagonal, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInertiaOrientation() Quaternion.IJKX { //gd:GLTFPhysicsBody.get_inertia_orientation
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Quaternion.IJKX](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_inertia_orientation), gdunsafe.Shape(gdextension.SizeQuaternion), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Quaternion.IJKX](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_inertia_orientation, gdunsafe.Shape(gdunsafe.ShapeQuaternion), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInertiaOrientation(inertia_orientation Quaternion.IJKX) { //gd:GLTFPhysicsBody.set_inertia_orientation
 	r_args := struct{ inertia_orientation Quaternion.IJKX }{inertia_orientation}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_inertia_orientation), gdunsafe.Shape(0|(gdextension.SizeQuaternion<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_inertia_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeQuaternion<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInertiaTensor() Basis.XYZ { //gd:GLTFPhysicsBody.get_inertia_tensor
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Basis.XYZ](gdcast.Method(methods.get_inertia_tensor), gdunsafe.Shape(gdextension.SizeBasis), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Basis.XYZ](methods.get_inertia_tensor, gdunsafe.Shape(gdunsafe.ShapeBasis), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Basis.Transposed(r_ret)
 	return ret
 }
 func (self class) SetInertiaTensor(inertia_tensor Basis.XYZ) { //gd:GLTFPhysicsBody.set_inertia_tensor
 	r_args := struct{ inertia_tensor Basis.XYZ }{Basis.Transposed(inertia_tensor)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_inertia_tensor), gdunsafe.Shape(0|(gdextension.SizeBasis<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_inertia_tensor, gdunsafe.Shape(0|(gdunsafe.ShapeBasis<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsGLTFPhysicsBody() Advanced           { return Advanced(o) }

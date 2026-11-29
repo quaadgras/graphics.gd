@@ -114,68 +114,68 @@ type Instance [1]gdclass.TextParagraph
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	clear                        gdextension.MethodForClass `hash:"3218959716"`
-	duplicate                    gdextension.MethodForClass `hash:"3607706709"`
-	set_direction                gdextension.MethodForClass `hash:"1418190634"`
-	get_direction                gdextension.MethodForClass `hash:"2516697328"`
-	get_inferred_direction       gdextension.MethodForClass `hash:"2516697328"`
-	set_custom_punctuation       gdextension.MethodForClass `hash:"83702148"`
-	get_custom_punctuation       gdextension.MethodForClass `hash:"201670096"`
-	set_orientation              gdextension.MethodForClass `hash:"42823726"`
-	get_orientation              gdextension.MethodForClass `hash:"175768116"`
-	set_preserve_invalid         gdextension.MethodForClass `hash:"2586408642"`
-	get_preserve_invalid         gdextension.MethodForClass `hash:"36873697"`
-	set_preserve_control         gdextension.MethodForClass `hash:"2586408642"`
-	get_preserve_control         gdextension.MethodForClass `hash:"36873697"`
-	set_bidi_override            gdextension.MethodForClass `hash:"381264803"`
-	set_dropcap                  gdextension.MethodForClass `hash:"2498990330"`
-	clear_dropcap                gdextension.MethodForClass `hash:"3218959716"`
-	add_string                   gdextension.MethodForClass `hash:"621426851"`
-	add_object                   gdextension.MethodForClass `hash:"1316529304"`
-	resize_object                gdextension.MethodForClass `hash:"2095776372"`
-	has_object                   gdextension.MethodForClass `hash:"77467830"`
-	set_alignment                gdextension.MethodForClass `hash:"2312603777"`
-	get_alignment                gdextension.MethodForClass `hash:"341400642"`
-	tab_align                    gdextension.MethodForClass `hash:"2899603908"`
-	set_break_flags              gdextension.MethodForClass `hash:"2809697122"`
-	get_break_flags              gdextension.MethodForClass `hash:"2340632602"`
-	set_justification_flags      gdextension.MethodForClass `hash:"2877345813"`
-	get_justification_flags      gdextension.MethodForClass `hash:"1583363614"`
-	set_text_overrun_behavior    gdextension.MethodForClass `hash:"1008890932"`
-	get_text_overrun_behavior    gdextension.MethodForClass `hash:"3779142101"`
-	set_ellipsis_char            gdextension.MethodForClass `hash:"83702148"`
-	get_ellipsis_char            gdextension.MethodForClass `hash:"201670096"`
-	set_width                    gdextension.MethodForClass `hash:"373806689"`
-	get_width                    gdextension.MethodForClass `hash:"1740695150"`
-	get_non_wrapped_size         gdextension.MethodForClass `hash:"3341600327"`
-	get_size                     gdextension.MethodForClass `hash:"3341600327"`
-	get_rid                      gdextension.MethodForClass `hash:"2944877500"`
-	get_line_rid                 gdextension.MethodForClass `hash:"495598643"`
-	get_dropcap_rid              gdextension.MethodForClass `hash:"2944877500"`
-	get_range                    gdextension.MethodForClass `hash:"3690982128"`
-	get_line_count               gdextension.MethodForClass `hash:"3905245786"`
-	set_max_lines_visible        gdextension.MethodForClass `hash:"1286410249"`
-	get_max_lines_visible        gdextension.MethodForClass `hash:"3905245786"`
-	set_line_spacing             gdextension.MethodForClass `hash:"373806689"`
-	get_line_spacing             gdextension.MethodForClass `hash:"1740695150"`
-	get_line_objects             gdextension.MethodForClass `hash:"663333327"`
-	get_line_object_rect         gdextension.MethodForClass `hash:"204315017"`
-	get_line_size                gdextension.MethodForClass `hash:"2299179447"`
-	get_line_range               gdextension.MethodForClass `hash:"880721226"`
-	get_line_ascent              gdextension.MethodForClass `hash:"2339986948"`
-	get_line_descent             gdextension.MethodForClass `hash:"2339986948"`
-	get_line_width               gdextension.MethodForClass `hash:"2339986948"`
-	get_line_underline_position  gdextension.MethodForClass `hash:"2339986948"`
-	get_line_underline_thickness gdextension.MethodForClass `hash:"2339986948"`
-	get_dropcap_size             gdextension.MethodForClass `hash:"3341600327"`
-	get_dropcap_lines            gdextension.MethodForClass `hash:"3905245786"`
-	draw                         gdextension.MethodForClass `hash:"1492808103"`
-	draw_outline                 gdextension.MethodForClass `hash:"3820500590"`
-	draw_line                    gdextension.MethodForClass `hash:"828033758"`
-	draw_line_outline            gdextension.MethodForClass `hash:"2822696703"`
-	draw_dropcap                 gdextension.MethodForClass `hash:"3625105422"`
-	draw_dropcap_outline         gdextension.MethodForClass `hash:"2592177763"`
-	hit_test                     gdextension.MethodForClass `hash:"3820158470"`
+	clear                        gdunsafe.Method `hash:"3218959716"`
+	duplicate                    gdunsafe.Method `hash:"3607706709"`
+	set_direction                gdunsafe.Method `hash:"1418190634"`
+	get_direction                gdunsafe.Method `hash:"2516697328"`
+	get_inferred_direction       gdunsafe.Method `hash:"2516697328"`
+	set_custom_punctuation       gdunsafe.Method `hash:"83702148"`
+	get_custom_punctuation       gdunsafe.Method `hash:"201670096"`
+	set_orientation              gdunsafe.Method `hash:"42823726"`
+	get_orientation              gdunsafe.Method `hash:"175768116"`
+	set_preserve_invalid         gdunsafe.Method `hash:"2586408642"`
+	get_preserve_invalid         gdunsafe.Method `hash:"36873697"`
+	set_preserve_control         gdunsafe.Method `hash:"2586408642"`
+	get_preserve_control         gdunsafe.Method `hash:"36873697"`
+	set_bidi_override            gdunsafe.Method `hash:"381264803"`
+	set_dropcap                  gdunsafe.Method `hash:"2498990330"`
+	clear_dropcap                gdunsafe.Method `hash:"3218959716"`
+	add_string                   gdunsafe.Method `hash:"621426851"`
+	add_object                   gdunsafe.Method `hash:"1316529304"`
+	resize_object                gdunsafe.Method `hash:"2095776372"`
+	has_object                   gdunsafe.Method `hash:"77467830"`
+	set_alignment                gdunsafe.Method `hash:"2312603777"`
+	get_alignment                gdunsafe.Method `hash:"341400642"`
+	tab_align                    gdunsafe.Method `hash:"2899603908"`
+	set_break_flags              gdunsafe.Method `hash:"2809697122"`
+	get_break_flags              gdunsafe.Method `hash:"2340632602"`
+	set_justification_flags      gdunsafe.Method `hash:"2877345813"`
+	get_justification_flags      gdunsafe.Method `hash:"1583363614"`
+	set_text_overrun_behavior    gdunsafe.Method `hash:"1008890932"`
+	get_text_overrun_behavior    gdunsafe.Method `hash:"3779142101"`
+	set_ellipsis_char            gdunsafe.Method `hash:"83702148"`
+	get_ellipsis_char            gdunsafe.Method `hash:"201670096"`
+	set_width                    gdunsafe.Method `hash:"373806689"`
+	get_width                    gdunsafe.Method `hash:"1740695150"`
+	get_non_wrapped_size         gdunsafe.Method `hash:"3341600327"`
+	get_size                     gdunsafe.Method `hash:"3341600327"`
+	get_rid                      gdunsafe.Method `hash:"2944877500"`
+	get_line_rid                 gdunsafe.Method `hash:"495598643"`
+	get_dropcap_rid              gdunsafe.Method `hash:"2944877500"`
+	get_range                    gdunsafe.Method `hash:"3690982128"`
+	get_line_count               gdunsafe.Method `hash:"3905245786"`
+	set_max_lines_visible        gdunsafe.Method `hash:"1286410249"`
+	get_max_lines_visible        gdunsafe.Method `hash:"3905245786"`
+	set_line_spacing             gdunsafe.Method `hash:"373806689"`
+	get_line_spacing             gdunsafe.Method `hash:"1740695150"`
+	get_line_objects             gdunsafe.Method `hash:"663333327"`
+	get_line_object_rect         gdunsafe.Method `hash:"204315017"`
+	get_line_size                gdunsafe.Method `hash:"2299179447"`
+	get_line_range               gdunsafe.Method `hash:"880721226"`
+	get_line_ascent              gdunsafe.Method `hash:"2339986948"`
+	get_line_descent             gdunsafe.Method `hash:"2339986948"`
+	get_line_width               gdunsafe.Method `hash:"2339986948"`
+	get_line_underline_position  gdunsafe.Method `hash:"2339986948"`
+	get_line_underline_thickness gdunsafe.Method `hash:"2339986948"`
+	get_dropcap_size             gdunsafe.Method `hash:"3341600327"`
+	get_dropcap_lines            gdunsafe.Method `hash:"3905245786"`
+	draw                         gdunsafe.Method `hash:"1492808103"`
+	draw_outline                 gdunsafe.Method `hash:"3820500590"`
+	draw_line                    gdunsafe.Method `hash:"828033758"`
+	draw_line_outline            gdunsafe.Method `hash:"2822696703"`
+	draw_dropcap                 gdunsafe.Method `hash:"3625105422"`
+	draw_dropcap_outline         gdunsafe.Method `hash:"2592177763"`
+	hit_test                     gdunsafe.Method `hash:"3820158470"`
 }
 
 func init() {
@@ -749,87 +749,87 @@ func (self Instance) SetLineSpacing(value Float.X) Instance { //gd:TextParagraph
 
 func (self class) Clear() { //gd:TextParagraph.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Duplicate() [1]gdclass.TextParagraph { //gd:TextParagraph.duplicate
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.duplicate), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.duplicate, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TextParagraph{gdclass.NewTextParagraph(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetDirection(direction TextServer.Direction) { //gd:TextParagraph.set_direction
 	r_args := struct{ direction TextServer.Direction }{direction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_direction), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDirection() TextServer.Direction { //gd:TextParagraph.get_direction
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.Direction](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_direction), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.Direction](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInferredDirection() TextServer.Direction { //gd:TextParagraph.get_inferred_direction
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.Direction](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_inferred_direction), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.Direction](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_inferred_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomPunctuation(custom_punctuation String.Readable) { //gd:TextParagraph.set_custom_punctuation
 	r_args := struct{ custom_punctuation gdunsafe.String }{pointers.Get(gd.InternalString(custom_punctuation))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_punctuation), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_punctuation, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_punctuation)
 }
 func (self class) GetCustomPunctuation() String.Readable { //gd:TextParagraph.get_custom_punctuation
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_custom_punctuation), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_custom_punctuation, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOrientation(orientation TextServer.Orientation) { //gd:TextParagraph.set_orientation
 	r_args := struct{ orientation TextServer.Orientation }{orientation}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_orientation), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOrientation() TextServer.Orientation { //gd:TextParagraph.get_orientation
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.Orientation](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_orientation), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.Orientation](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_orientation, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPreserveInvalid(enabled bool) { //gd:TextParagraph.set_preserve_invalid
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_preserve_invalid), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_preserve_invalid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveInvalid() bool { //gd:TextParagraph.get_preserve_invalid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_preserve_invalid), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_preserve_invalid, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPreserveControl(enabled bool) { //gd:TextParagraph.set_preserve_control
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_preserve_control), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_preserve_control, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveControl() bool { //gd:TextParagraph.get_preserve_control
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_preserve_control), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_preserve_control, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBidiOverride(override Array.Any) { //gd:TextParagraph.set_bidi_override
 	r_args := struct{ override gdunsafe.Array }{pointers.Get(gd.InternalArray(override))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bidi_override), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(override)
 }
@@ -841,7 +841,7 @@ func (self class) SetDropcap(text String.Readable, font [1]gdclass.Font, font_si
 		dropcap_margins Rect2.PositionSize
 		language        gdunsafe.String
 	}{pointers.Get(gd.InternalString(text)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), font_size, dropcap_margins, pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.set_dropcap), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRect2<<16)|(gdextension.SizeString<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.set_dropcap, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRect2<<16)|(gdunsafe.ShapeString<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(font[0].Anchor())
@@ -851,7 +851,7 @@ func (self class) SetDropcap(text String.Readable, font [1]gdclass.Font, font_si
 }
 func (self class) ClearDropcap() { //gd:TextParagraph.clear_dropcap
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_dropcap), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_dropcap, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddString(text String.Readable, font [1]gdclass.Font, font_size int64, language String.Readable, meta variant.Any) bool { //gd:TextParagraph.add_string
@@ -862,7 +862,7 @@ func (self class) AddString(text String.Readable, font [1]gdclass.Font, font_siz
 		language  gdunsafe.String
 		meta      gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(text)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0])), font_size, pointers.Get(gd.InternalString(language)), pointers.Get(gd.InternalVariant(meta))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.add_string), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeString<<16)|(gdextension.SizeVariant<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.add_string, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeVariant<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(font[0].Anchor())
@@ -879,7 +879,7 @@ func (self class) AddObject(key variant.Any, size Vector2.XY, inline_align GUI.I
 		length       int64
 		baseline     float64
 	}{pointers.Get(gd.InternalVariant(key)), size, inline_align, length, baseline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.add_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.add_object, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	var ret = r_ret
@@ -892,7 +892,7 @@ func (self class) ResizeObject(key variant.Any, size Vector2.XY, inline_align GU
 		inline_align GUI.InlineAlignment
 		baseline     float64
 	}{pointers.Get(gd.InternalVariant(key)), size, inline_align, baseline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.resize_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.resize_object, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	var ret = r_ret
@@ -900,7 +900,7 @@ func (self class) ResizeObject(key variant.Any, size Vector2.XY, inline_align GU
 }
 func (self class) HasObject(key variant.Any) bool { //gd:TextParagraph.has_object
 	r_args := struct{ key gdunsafe.Variant }{pointers.Get(gd.InternalVariant(key))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_object, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	var ret = r_ret
@@ -908,159 +908,159 @@ func (self class) HasObject(key variant.Any) bool { //gd:TextParagraph.has_objec
 }
 func (self class) SetAlignment(alignment GUI.HorizontalAlignment) { //gd:TextParagraph.set_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_alignment), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlignment() GUI.HorizontalAlignment { //gd:TextParagraph.get_alignment
 	r_args := struct{}{}
-	var r_ret = gdcast.To[GUI.HorizontalAlignment](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_alignment), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[GUI.HorizontalAlignment](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TabAlign(tab_stops Packed.Array[float32]) { //gd:TextParagraph.tab_align
 	r_args := struct{ tab_stops gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](tab_stops))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.tab_align), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.tab_align, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tab_stops)
 }
 func (self class) SetBreakFlags(flags TextServer.LineBreakFlag) { //gd:TextParagraph.set_break_flags
 	r_args := struct{ flags TextServer.LineBreakFlag }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_break_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_break_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBreakFlags() TextServer.LineBreakFlag { //gd:TextParagraph.get_break_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.LineBreakFlag](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_break_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.LineBreakFlag](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_break_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJustificationFlags(flags TextServer.JustificationFlag) { //gd:TextParagraph.set_justification_flags
 	r_args := struct{ flags TextServer.JustificationFlag }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_justification_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:TextParagraph.get_justification_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.JustificationFlag](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_justification_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.JustificationFlag](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_justification_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:TextParagraph.set_text_overrun_behavior
 	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_text_overrun_behavior), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:TextParagraph.get_text_overrun_behavior
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.OverrunBehavior](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_text_overrun_behavior), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.OverrunBehavior](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_text_overrun_behavior, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEllipsisChar(char String.Readable) { //gd:TextParagraph.set_ellipsis_char
 	r_args := struct{ char gdunsafe.String }{pointers.Get(gd.InternalString(char))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_ellipsis_char), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_ellipsis_char, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(char)
 }
 func (self class) GetEllipsisChar() String.Readable { //gd:TextParagraph.get_ellipsis_char
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_ellipsis_char), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_ellipsis_char, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetWidth(width float64) { //gd:TextParagraph.set_width
 	r_args := struct{ width float64 }{width}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_width), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:TextParagraph.get_width
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_width), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_width, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNonWrappedSize() Vector2.XY { //gd:TextParagraph.get_non_wrapped_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_non_wrapped_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_non_wrapped_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSize() Vector2.XY { //gd:TextParagraph.get_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRid() RID.Any { //gd:TextParagraph.get_rid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineRid(line int64) RID.Any { //gd:TextParagraph.get_line_rid
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_line_rid), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_line_rid, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDropcapRid() RID.Any { //gd:TextParagraph.get_dropcap_rid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_dropcap_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_dropcap_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRange() Vector2i.XY { //gd:TextParagraph.get_range
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](gdcast.Method(methods.get_range), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](methods.get_range, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineCount() int64 { //gd:TextParagraph.get_line_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_line_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_line_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxLinesVisible(max_lines_visible int64) { //gd:TextParagraph.set_max_lines_visible
 	r_args := struct{ max_lines_visible int64 }{max_lines_visible}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_max_lines_visible), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_max_lines_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLinesVisible() int64 { //gd:TextParagraph.get_max_lines_visible
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_lines_visible), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_lines_visible, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineSpacing(line_spacing float64) { //gd:TextParagraph.set_line_spacing
 	r_args := struct{ line_spacing float64 }{line_spacing}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_line_spacing), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineSpacing() float64 { //gd:TextParagraph.get_line_spacing
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_line_spacing), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_line_spacing, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineObjects(line int64) Array.Any { //gd:TextParagraph.get_line_objects
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_line_objects), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_line_objects, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -1070,7 +1070,7 @@ func (self class) GetLineObjectRect(line int64, key variant.Any) Rect2.PositionS
 		line int64
 		key  gdunsafe.Variant
 	}{line, pointers.Get(gd.InternalVariant(key))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.get_line_object_rect), gdunsafe.Shape(gdextension.SizeRect2|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_line_object_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	var ret = r_ret
@@ -1078,63 +1078,63 @@ func (self class) GetLineObjectRect(line int64, key variant.Any) Rect2.PositionS
 }
 func (self class) GetLineSize(line int64) Vector2.XY { //gd:TextParagraph.get_line_size
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_line_size), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_line_size, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineRange(line int64) Vector2i.XY { //gd:TextParagraph.get_line_range
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](gdcast.Method(methods.get_line_range), gdunsafe.Shape(gdextension.SizeVector2i|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](methods.get_line_range, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineAscent(line int64) float64 { //gd:TextParagraph.get_line_ascent
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_line_ascent), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_line_ascent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineDescent(line int64) float64 { //gd:TextParagraph.get_line_descent
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_line_descent), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_line_descent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineWidth(line int64) float64 { //gd:TextParagraph.get_line_width
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_line_width), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_line_width, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineUnderlinePosition(line int64) float64 { //gd:TextParagraph.get_line_underline_position
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_line_underline_position), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_line_underline_position, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineUnderlineThickness(line int64) float64 { //gd:TextParagraph.get_line_underline_thickness
 	r_args := struct{ line int64 }{line}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_line_underline_thickness), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_line_underline_thickness, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDropcapSize() Vector2.XY { //gd:TextParagraph.get_dropcap_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_dropcap_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_dropcap_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDropcapLines() int64 { //gd:TextParagraph.get_dropcap_lines
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_dropcap_lines), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_dropcap_lines, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1147,7 +1147,7 @@ func (self class) Draw(canvas RID.Any, pos Vector2.XY, color Color.RGBA, dc_colo
 		dc_color     Color.RGBA
 		oversampling float64
 	}{canvas, pos, color, dc_color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawOutline(canvas RID.Any, pos Vector2.XY, outline_size int64, color Color.RGBA, dc_color Color.RGBA, oversampling float64) { //gd:TextParagraph.draw_outline
@@ -1159,7 +1159,7 @@ func (self class) DrawOutline(canvas RID.Any, pos Vector2.XY, outline_size int64
 		dc_color     Color.RGBA
 		oversampling float64
 	}{canvas, pos, outline_size, color, dc_color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_outline), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_outline, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeColor<<20)|(gdunsafe.ShapeFloat<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawLine(canvas RID.Any, pos Vector2.XY, line int64, color Color.RGBA, oversampling float64) { //gd:TextParagraph.draw_line
@@ -1170,7 +1170,7 @@ func (self class) DrawLine(canvas RID.Any, pos Vector2.XY, line int64, color Col
 		color        Color.RGBA
 		oversampling float64
 	}{canvas, pos, line, color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawLineOutline(canvas RID.Any, pos Vector2.XY, line int64, outline_size int64, color Color.RGBA, oversampling float64) { //gd:TextParagraph.draw_line_outline
@@ -1182,7 +1182,7 @@ func (self class) DrawLineOutline(canvas RID.Any, pos Vector2.XY, line int64, ou
 		color        Color.RGBA
 		oversampling float64
 	}{canvas, pos, line, outline_size, color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_line_outline), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeColor<<20)|(gdextension.SizeFloat<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_line_outline, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeColor<<20)|(gdunsafe.ShapeFloat<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawDropcap(canvas RID.Any, pos Vector2.XY, color Color.RGBA, oversampling float64) { //gd:TextParagraph.draw_dropcap
@@ -1192,7 +1192,7 @@ func (self class) DrawDropcap(canvas RID.Any, pos Vector2.XY, color Color.RGBA, 
 		color        Color.RGBA
 		oversampling float64
 	}{canvas, pos, color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_dropcap), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_dropcap, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawDropcapOutline(canvas RID.Any, pos Vector2.XY, outline_size int64, color Color.RGBA, oversampling float64) { //gd:TextParagraph.draw_dropcap_outline
@@ -1203,12 +1203,12 @@ func (self class) DrawDropcapOutline(canvas RID.Any, pos Vector2.XY, outline_siz
 		color        Color.RGBA
 		oversampling float64
 	}{canvas, pos, outline_size, color, oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_dropcap_outline), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeColor<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_dropcap_outline, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeColor<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HitTest(coords Vector2.XY) int64 { //gd:TextParagraph.hit_test
 	r_args := struct{ coords Vector2.XY }{coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_test), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.hit_test, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

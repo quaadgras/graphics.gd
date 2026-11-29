@@ -113,17 +113,17 @@ type Instance [1]gdclass.OpenXRPlaneTracker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_bounds_size     gdextension.MethodForClass `hash:"743155724"`
-	get_bounds_size     gdextension.MethodForClass `hash:"3341600327"`
-	set_plane_alignment gdextension.MethodForClass `hash:"1214382230"`
-	get_plane_alignment gdextension.MethodForClass `hash:"845541441"`
-	set_plane_label     gdextension.MethodForClass `hash:"83702148"`
-	get_plane_label     gdextension.MethodForClass `hash:"201670096"`
-	set_mesh_data       gdextension.MethodForClass `hash:"1877193149"`
-	clear_mesh_data     gdextension.MethodForClass `hash:"3218959716"`
-	get_mesh_offset     gdextension.MethodForClass `hash:"3229777777"`
-	get_mesh            gdextension.MethodForClass `hash:"4081188045"`
-	get_shape           gdextension.MethodForClass `hash:"3358509884"`
+	set_bounds_size     gdunsafe.Method `hash:"743155724"`
+	get_bounds_size     gdunsafe.Method `hash:"3341600327"`
+	set_plane_alignment gdunsafe.Method `hash:"1214382230"`
+	get_plane_alignment gdunsafe.Method `hash:"845541441"`
+	set_plane_label     gdunsafe.Method `hash:"83702148"`
+	get_plane_label     gdunsafe.Method `hash:"201670096"`
+	set_mesh_data       gdunsafe.Method `hash:"1877193149"`
+	clear_mesh_data     gdunsafe.Method `hash:"3218959716"`
+	get_mesh_offset     gdunsafe.Method `hash:"3229777777"`
+	get_mesh            gdunsafe.Method `hash:"4081188045"`
+	get_shape           gdunsafe.Method `hash:"3358509884"`
 }
 
 func init() {
@@ -291,12 +291,12 @@ func (self Instance) SetPlaneLabel(value string) Instance { //gd:OpenXRPlaneTrac
 
 func (self class) SetBoundsSize(bounds_size Vector2.XY) { //gd:OpenXRPlaneTracker.set_bounds_size
 	r_args := struct{ bounds_size Vector2.XY }{bounds_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bounds_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bounds_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoundsSize() Vector2.XY { //gd:OpenXRPlaneTracker.get_bounds_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bounds_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bounds_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -305,25 +305,25 @@ func (self class) SetPlaneAlignment(plane_alignment OpenXRSpatialComponentPlaneA
 	r_args := struct {
 		plane_alignment OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment
 	}{plane_alignment}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_plane_alignment), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_plane_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlaneAlignment() OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment { //gd:OpenXRPlaneTracker.get_plane_alignment
 	r_args := struct{}{}
-	var r_ret = gdcast.To[OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_plane_alignment), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_plane_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlaneLabel(plane_label String.Readable) { //gd:OpenXRPlaneTracker.set_plane_label
 	r_args := struct{ plane_label gdunsafe.String }{pointers.Get(gd.InternalString(plane_label))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_plane_label), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_plane_label, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plane_label)
 }
 func (self class) GetPlaneLabel() String.Readable { //gd:OpenXRPlaneTracker.get_plane_label
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_plane_label), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_plane_label, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -334,33 +334,33 @@ func (self class) SetMeshData(origin Transform3D.BasisOrigin, vertices Packed.Ar
 		vertices gdunsafe.PackedArray[Vector2.XY]
 		indices  gdunsafe.PackedArray[int32]
 	}{gd.Transposed(origin), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](indices))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mesh_data), gdunsafe.Shape(0|(gdextension.SizeTransform3D<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mesh_data, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertices)
 	runtime.KeepAlive(indices)
 }
 func (self class) ClearMeshData() { //gd:OpenXRPlaneTracker.clear_mesh_data
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_mesh_data), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_mesh_data, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshOffset() Transform3D.BasisOrigin { //gd:OpenXRPlaneTracker.get_mesh_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_mesh_offset), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_mesh_offset, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetMesh() [1]gdclass.Mesh { //gd:OpenXRPlaneTracker.get_mesh
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_mesh), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetShape(thickness float64) [1]gdclass.Shape3D { //gd:OpenXRPlaneTracker.get_shape
 	r_args := struct{ thickness float64 }{thickness}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_shape), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_shape, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Shape3D{gdclass.NewShape3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

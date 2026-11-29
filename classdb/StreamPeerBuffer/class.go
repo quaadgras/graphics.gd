@@ -111,14 +111,14 @@ type Instance [1]gdclass.StreamPeerBuffer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	seek           gdextension.MethodForClass `hash:"1286410249"`
-	get_size       gdextension.MethodForClass `hash:"3905245786"`
-	get_position   gdextension.MethodForClass `hash:"3905245786"`
-	resize         gdextension.MethodForClass `hash:"1286410249"`
-	set_data_array gdextension.MethodForClass `hash:"2971499966"`
-	get_data_array gdextension.MethodForClass `hash:"2362200018"`
-	clear          gdextension.MethodForClass `hash:"3218959716"`
-	duplicate      gdextension.MethodForClass `hash:"2474064677"`
+	seek           gdunsafe.Method `hash:"1286410249"`
+	get_size       gdunsafe.Method `hash:"3905245786"`
+	get_position   gdunsafe.Method `hash:"3905245786"`
+	resize         gdunsafe.Method `hash:"1286410249"`
+	set_data_array gdunsafe.Method `hash:"2971499966"`
+	get_data_array gdunsafe.Method `hash:"2362200018"`
+	clear          gdunsafe.Method `hash:"3218959716"`
+	duplicate      gdunsafe.Method `hash:"2474064677"`
 }
 
 func init() {
@@ -251,49 +251,49 @@ func (self Instance) SetDataArray(value []byte) Instance { //gd:StreamPeerBuffer
 
 func (self class) SeekTo(position int64) { //gd:StreamPeerBuffer.seek
 	r_args := struct{ position int64 }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.seek), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() int64 { //gd:StreamPeerBuffer.get_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPosition() int64 { //gd:StreamPeerBuffer.get_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_position), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_position, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Resize(size int64) { //gd:StreamPeerBuffer.resize
 	r_args := struct{ size int64 }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.resize), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDataArray(data Packed.Bytes) { //gd:StreamPeerBuffer.set_data_array
 	r_args := struct{ data gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_data_array), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_data_array, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) GetDataArray() Packed.Bytes { //gd:StreamPeerBuffer.get_data_array
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_data_array), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_data_array, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) Clear() { //gd:StreamPeerBuffer.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Duplicate() [1]gdclass.StreamPeerBuffer { //gd:StreamPeerBuffer.duplicate
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.duplicate), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.duplicate, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeerBuffer{gdclass.NewStreamPeerBuffer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

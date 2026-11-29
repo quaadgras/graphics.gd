@@ -162,187 +162,187 @@ type Instance [1]gdclass.Control
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	accept_event                         gdextension.MethodForClass `hash:"3218959716"`
-	get_maximum_size                     gdextension.MethodForClass `hash:"3341600327"`
-	get_combined_maximum_size            gdextension.MethodForClass `hash:"3341600327"`
-	get_minimum_size                     gdextension.MethodForClass `hash:"3341600327"`
-	get_combined_minimum_size            gdextension.MethodForClass `hash:"3341600327"`
-	set_propagate_maximum_size           gdextension.MethodForClass `hash:"2586408642"`
-	is_propagating_maximum_size          gdextension.MethodForClass `hash:"2240911060"`
-	get_bound_minimum_size               gdextension.MethodForClass `hash:"3341600327"`
-	set_anchors_preset                   gdextension.MethodForClass `hash:"509135270"`
-	set_offsets_preset                   gdextension.MethodForClass `hash:"3724524307"`
-	set_anchors_and_offsets_preset       gdextension.MethodForClass `hash:"3724524307"`
-	set_anchor                           gdextension.MethodForClass `hash:"2302782885"`
-	get_anchor                           gdextension.MethodForClass `hash:"2869120046"`
-	set_offset                           gdextension.MethodForClass `hash:"4290182280"`
-	get_offset                           gdextension.MethodForClass `hash:"2869120046"`
-	set_anchor_and_offset                gdextension.MethodForClass `hash:"4031722181"`
-	set_begin                            gdextension.MethodForClass `hash:"743155724"`
-	set_end                              gdextension.MethodForClass `hash:"743155724"`
-	set_position                         gdextension.MethodForClass `hash:"2436320129"`
-	set_size                             gdextension.MethodForClass `hash:"2436320129"`
-	reset_size                           gdextension.MethodForClass `hash:"3218959716"`
-	set_custom_maximum_size              gdextension.MethodForClass `hash:"743155724"`
-	set_custom_minimum_size              gdextension.MethodForClass `hash:"743155724"`
-	set_global_position                  gdextension.MethodForClass `hash:"2436320129"`
-	set_rotation                         gdextension.MethodForClass `hash:"373806689"`
-	set_rotation_degrees                 gdextension.MethodForClass `hash:"373806689"`
-	set_scale                            gdextension.MethodForClass `hash:"743155724"`
-	set_pivot_offset                     gdextension.MethodForClass `hash:"743155724"`
-	set_pivot_offset_ratio               gdextension.MethodForClass `hash:"743155724"`
-	get_begin                            gdextension.MethodForClass `hash:"3341600327"`
-	get_end                              gdextension.MethodForClass `hash:"3341600327"`
-	get_position                         gdextension.MethodForClass `hash:"3341600327"`
-	get_size                             gdextension.MethodForClass `hash:"3341600327"`
-	get_rotation                         gdextension.MethodForClass `hash:"1740695150"`
-	get_rotation_degrees                 gdextension.MethodForClass `hash:"1740695150"`
-	get_scale                            gdextension.MethodForClass `hash:"3341600327"`
-	get_pivot_offset                     gdextension.MethodForClass `hash:"3341600327"`
-	get_pivot_offset_ratio               gdextension.MethodForClass `hash:"3341600327"`
-	get_combined_pivot_offset            gdextension.MethodForClass `hash:"3341600327"`
-	get_custom_maximum_size              gdextension.MethodForClass `hash:"3341600327"`
-	get_custom_minimum_size              gdextension.MethodForClass `hash:"3341600327"`
-	get_parent_area_size                 gdextension.MethodForClass `hash:"3341600327"`
-	get_global_position                  gdextension.MethodForClass `hash:"3341600327"`
-	get_screen_position                  gdextension.MethodForClass `hash:"3341600327"`
-	get_rect                             gdextension.MethodForClass `hash:"1639390495"`
-	get_global_rect                      gdextension.MethodForClass `hash:"1639390495"`
-	set_focus_mode                       gdextension.MethodForClass `hash:"3232914922"`
-	get_focus_mode                       gdextension.MethodForClass `hash:"2132829277"`
-	get_focus_mode_with_override         gdextension.MethodForClass `hash:"2132829277"`
-	set_focus_behavior_recursive         gdextension.MethodForClass `hash:"4256832521"`
-	get_focus_behavior_recursive         gdextension.MethodForClass `hash:"2435707181"`
-	has_focus                            gdextension.MethodForClass `hash:"3302206351"`
-	grab_focus                           gdextension.MethodForClass `hash:"107499316"`
-	release_focus                        gdextension.MethodForClass `hash:"3218959716"`
-	find_prev_valid_focus                gdextension.MethodForClass `hash:"2783021301"`
-	find_next_valid_focus                gdextension.MethodForClass `hash:"2783021301"`
-	find_valid_focus_neighbor            gdextension.MethodForClass `hash:"1543910170"`
-	set_h_size_flags                     gdextension.MethodForClass `hash:"394851643"`
-	get_h_size_flags                     gdextension.MethodForClass `hash:"3781367401"`
-	set_stretch_ratio                    gdextension.MethodForClass `hash:"373806689"`
-	get_stretch_ratio                    gdextension.MethodForClass `hash:"1740695150"`
-	set_v_size_flags                     gdextension.MethodForClass `hash:"394851643"`
-	get_v_size_flags                     gdextension.MethodForClass `hash:"3781367401"`
-	set_offset_transform_enabled         gdextension.MethodForClass `hash:"2586408642"`
-	is_offset_transform_enabled          gdextension.MethodForClass `hash:"36873697"`
-	set_offset_transform_position        gdextension.MethodForClass `hash:"743155724"`
-	get_offset_transform_position        gdextension.MethodForClass `hash:"3341600327"`
-	set_offset_transform_position_ratio  gdextension.MethodForClass `hash:"743155724"`
-	get_offset_transform_position_ratio  gdextension.MethodForClass `hash:"3341600327"`
-	set_offset_transform_scale           gdextension.MethodForClass `hash:"743155724"`
-	get_offset_transform_scale           gdextension.MethodForClass `hash:"3341600327"`
-	set_offset_transform_rotation        gdextension.MethodForClass `hash:"373806689"`
-	get_offset_transform_rotation        gdextension.MethodForClass `hash:"1740695150"`
-	set_offset_transform_pivot           gdextension.MethodForClass `hash:"743155724"`
-	get_offset_transform_pivot           gdextension.MethodForClass `hash:"3341600327"`
-	set_offset_transform_pivot_ratio     gdextension.MethodForClass `hash:"743155724"`
-	get_offset_transform_pivot_ratio     gdextension.MethodForClass `hash:"3341600327"`
-	set_offset_transform_visual_only     gdextension.MethodForClass `hash:"2586408642"`
-	is_offset_transform_visual_only      gdextension.MethodForClass `hash:"36873697"`
-	set_theme                            gdextension.MethodForClass `hash:"2326690814"`
-	get_theme                            gdextension.MethodForClass `hash:"3846893731"`
-	set_theme_type_variation             gdextension.MethodForClass `hash:"3304788590"`
-	get_theme_type_variation             gdextension.MethodForClass `hash:"2002593661"`
-	begin_bulk_theme_override            gdextension.MethodForClass `hash:"3218959716"`
-	end_bulk_theme_override              gdextension.MethodForClass `hash:"3218959716"`
-	add_theme_icon_override              gdextension.MethodForClass `hash:"1373065600"`
-	add_theme_stylebox_override          gdextension.MethodForClass `hash:"4188838905"`
-	add_theme_font_override              gdextension.MethodForClass `hash:"3518018674"`
-	add_theme_font_size_override         gdextension.MethodForClass `hash:"2415702435"`
-	add_theme_color_override             gdextension.MethodForClass `hash:"4260178595"`
-	add_theme_constant_override          gdextension.MethodForClass `hash:"2415702435"`
-	remove_theme_icon_override           gdextension.MethodForClass `hash:"3304788590"`
-	remove_theme_stylebox_override       gdextension.MethodForClass `hash:"3304788590"`
-	remove_theme_font_override           gdextension.MethodForClass `hash:"3304788590"`
-	remove_theme_font_size_override      gdextension.MethodForClass `hash:"3304788590"`
-	remove_theme_color_override          gdextension.MethodForClass `hash:"3304788590"`
-	remove_theme_constant_override       gdextension.MethodForClass `hash:"3304788590"`
-	get_theme_icon                       gdextension.MethodForClass `hash:"3163973443"`
-	get_theme_stylebox                   gdextension.MethodForClass `hash:"604739069"`
-	get_theme_font                       gdextension.MethodForClass `hash:"2826986490"`
-	get_theme_font_size                  gdextension.MethodForClass `hash:"1327056374"`
-	get_theme_color                      gdextension.MethodForClass `hash:"2798751242"`
-	get_theme_constant                   gdextension.MethodForClass `hash:"1327056374"`
-	has_theme_icon_override              gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_stylebox_override          gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_font_override              gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_font_size_override         gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_color_override             gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_constant_override          gdextension.MethodForClass `hash:"2619796661"`
-	has_theme_icon                       gdextension.MethodForClass `hash:"866386512"`
-	has_theme_stylebox                   gdextension.MethodForClass `hash:"866386512"`
-	has_theme_font                       gdextension.MethodForClass `hash:"866386512"`
-	has_theme_font_size                  gdextension.MethodForClass `hash:"866386512"`
-	has_theme_color                      gdextension.MethodForClass `hash:"866386512"`
-	has_theme_constant                   gdextension.MethodForClass `hash:"866386512"`
-	get_theme_default_base_scale         gdextension.MethodForClass `hash:"1740695150"`
-	get_theme_default_font               gdextension.MethodForClass `hash:"3229501585"`
-	get_theme_default_font_size          gdextension.MethodForClass `hash:"3905245786"`
-	get_parent_control                   gdextension.MethodForClass `hash:"2783021301"`
-	set_h_grow_direction                 gdextension.MethodForClass `hash:"2022385301"`
-	get_h_grow_direction                 gdextension.MethodForClass `hash:"3635610155"`
-	set_v_grow_direction                 gdextension.MethodForClass `hash:"2022385301"`
-	get_v_grow_direction                 gdextension.MethodForClass `hash:"3635610155"`
-	set_tooltip_auto_translate_mode      gdextension.MethodForClass `hash:"776149714"`
-	get_tooltip_auto_translate_mode      gdextension.MethodForClass `hash:"2498906432"`
-	set_tooltip_text                     gdextension.MethodForClass `hash:"83702148"`
-	get_tooltip_text                     gdextension.MethodForClass `hash:"201670096"`
-	get_tooltip                          gdextension.MethodForClass `hash:"2895288280"`
-	set_translation_context              gdextension.MethodForClass `hash:"3304788590"`
-	get_translation_context              gdextension.MethodForClass `hash:"2002593661"`
-	set_default_cursor_shape             gdextension.MethodForClass `hash:"217062046"`
-	get_default_cursor_shape             gdextension.MethodForClass `hash:"2359535750"`
-	get_cursor_shape                     gdextension.MethodForClass `hash:"1395773853"`
-	set_focus_neighbor                   gdextension.MethodForClass `hash:"2024461774"`
-	get_focus_neighbor                   gdextension.MethodForClass `hash:"2757935761"`
-	set_focus_next                       gdextension.MethodForClass `hash:"1348162250"`
-	get_focus_next                       gdextension.MethodForClass `hash:"4075236667"`
-	set_focus_previous                   gdextension.MethodForClass `hash:"1348162250"`
-	get_focus_previous                   gdextension.MethodForClass `hash:"4075236667"`
-	force_drag                           gdextension.MethodForClass `hash:"3191844692"`
-	accessibility_drag                   gdextension.MethodForClass `hash:"3218959716"`
-	accessibility_drop                   gdextension.MethodForClass `hash:"3218959716"`
-	set_accessibility_name               gdextension.MethodForClass `hash:"83702148"`
-	get_accessibility_name               gdextension.MethodForClass `hash:"201670096"`
-	set_accessibility_description        gdextension.MethodForClass `hash:"83702148"`
-	get_accessibility_description        gdextension.MethodForClass `hash:"201670096"`
-	set_accessibility_live               gdextension.MethodForClass `hash:"353443434"`
-	get_accessibility_live               gdextension.MethodForClass `hash:"2858591811"`
-	set_accessibility_controls_nodes     gdextension.MethodForClass `hash:"381264803"`
-	get_accessibility_controls_nodes     gdextension.MethodForClass `hash:"3995934104"`
-	set_accessibility_described_by_nodes gdextension.MethodForClass `hash:"381264803"`
-	get_accessibility_described_by_nodes gdextension.MethodForClass `hash:"3995934104"`
-	set_accessibility_labeled_by_nodes   gdextension.MethodForClass `hash:"381264803"`
-	get_accessibility_labeled_by_nodes   gdextension.MethodForClass `hash:"3995934104"`
-	set_accessibility_flow_to_nodes      gdextension.MethodForClass `hash:"381264803"`
-	get_accessibility_flow_to_nodes      gdextension.MethodForClass `hash:"3995934104"`
-	set_mouse_filter                     gdextension.MethodForClass `hash:"3891156122"`
-	get_mouse_filter                     gdextension.MethodForClass `hash:"1572545674"`
-	get_mouse_filter_with_override       gdextension.MethodForClass `hash:"1572545674"`
-	set_mouse_behavior_recursive         gdextension.MethodForClass `hash:"849284636"`
-	get_mouse_behavior_recursive         gdextension.MethodForClass `hash:"3779367402"`
-	set_force_pass_scroll_events         gdextension.MethodForClass `hash:"2586408642"`
-	is_force_pass_scroll_events          gdextension.MethodForClass `hash:"36873697"`
-	set_clip_contents                    gdextension.MethodForClass `hash:"2586408642"`
-	is_clipping_contents                 gdextension.MethodForClass `hash:"2240911060"`
-	grab_click_focus                     gdextension.MethodForClass `hash:"3218959716"`
-	set_drag_forwarding                  gdextension.MethodForClass `hash:"1076571380"`
-	set_drag_preview                     gdextension.MethodForClass `hash:"1496901182"`
-	is_drag_successful                   gdextension.MethodForClass `hash:"36873697"`
-	warp_mouse                           gdextension.MethodForClass `hash:"743155724"`
-	set_shortcut_context                 gdextension.MethodForClass `hash:"1078189570"`
-	get_shortcut_context                 gdextension.MethodForClass `hash:"3160264692"`
-	update_maximum_size                  gdextension.MethodForClass `hash:"3218959716"`
-	update_minimum_size                  gdextension.MethodForClass `hash:"3218959716"`
-	set_layout_direction                 gdextension.MethodForClass `hash:"3310692370"`
-	get_layout_direction                 gdextension.MethodForClass `hash:"1546772008"`
-	is_layout_rtl                        gdextension.MethodForClass `hash:"36873697"`
-	set_auto_translate                   gdextension.MethodForClass `hash:"2586408642"`
-	is_auto_translating                  gdextension.MethodForClass `hash:"36873697"`
-	set_localize_numeral_system          gdextension.MethodForClass `hash:"2586408642"`
-	is_localizing_numeral_system         gdextension.MethodForClass `hash:"36873697"`
+	accept_event                         gdunsafe.Method `hash:"3218959716"`
+	get_maximum_size                     gdunsafe.Method `hash:"3341600327"`
+	get_combined_maximum_size            gdunsafe.Method `hash:"3341600327"`
+	get_minimum_size                     gdunsafe.Method `hash:"3341600327"`
+	get_combined_minimum_size            gdunsafe.Method `hash:"3341600327"`
+	set_propagate_maximum_size           gdunsafe.Method `hash:"2586408642"`
+	is_propagating_maximum_size          gdunsafe.Method `hash:"2240911060"`
+	get_bound_minimum_size               gdunsafe.Method `hash:"3341600327"`
+	set_anchors_preset                   gdunsafe.Method `hash:"509135270"`
+	set_offsets_preset                   gdunsafe.Method `hash:"3724524307"`
+	set_anchors_and_offsets_preset       gdunsafe.Method `hash:"3724524307"`
+	set_anchor                           gdunsafe.Method `hash:"2302782885"`
+	get_anchor                           gdunsafe.Method `hash:"2869120046"`
+	set_offset                           gdunsafe.Method `hash:"4290182280"`
+	get_offset                           gdunsafe.Method `hash:"2869120046"`
+	set_anchor_and_offset                gdunsafe.Method `hash:"4031722181"`
+	set_begin                            gdunsafe.Method `hash:"743155724"`
+	set_end                              gdunsafe.Method `hash:"743155724"`
+	set_position                         gdunsafe.Method `hash:"2436320129"`
+	set_size                             gdunsafe.Method `hash:"2436320129"`
+	reset_size                           gdunsafe.Method `hash:"3218959716"`
+	set_custom_maximum_size              gdunsafe.Method `hash:"743155724"`
+	set_custom_minimum_size              gdunsafe.Method `hash:"743155724"`
+	set_global_position                  gdunsafe.Method `hash:"2436320129"`
+	set_rotation                         gdunsafe.Method `hash:"373806689"`
+	set_rotation_degrees                 gdunsafe.Method `hash:"373806689"`
+	set_scale                            gdunsafe.Method `hash:"743155724"`
+	set_pivot_offset                     gdunsafe.Method `hash:"743155724"`
+	set_pivot_offset_ratio               gdunsafe.Method `hash:"743155724"`
+	get_begin                            gdunsafe.Method `hash:"3341600327"`
+	get_end                              gdunsafe.Method `hash:"3341600327"`
+	get_position                         gdunsafe.Method `hash:"3341600327"`
+	get_size                             gdunsafe.Method `hash:"3341600327"`
+	get_rotation                         gdunsafe.Method `hash:"1740695150"`
+	get_rotation_degrees                 gdunsafe.Method `hash:"1740695150"`
+	get_scale                            gdunsafe.Method `hash:"3341600327"`
+	get_pivot_offset                     gdunsafe.Method `hash:"3341600327"`
+	get_pivot_offset_ratio               gdunsafe.Method `hash:"3341600327"`
+	get_combined_pivot_offset            gdunsafe.Method `hash:"3341600327"`
+	get_custom_maximum_size              gdunsafe.Method `hash:"3341600327"`
+	get_custom_minimum_size              gdunsafe.Method `hash:"3341600327"`
+	get_parent_area_size                 gdunsafe.Method `hash:"3341600327"`
+	get_global_position                  gdunsafe.Method `hash:"3341600327"`
+	get_screen_position                  gdunsafe.Method `hash:"3341600327"`
+	get_rect                             gdunsafe.Method `hash:"1639390495"`
+	get_global_rect                      gdunsafe.Method `hash:"1639390495"`
+	set_focus_mode                       gdunsafe.Method `hash:"3232914922"`
+	get_focus_mode                       gdunsafe.Method `hash:"2132829277"`
+	get_focus_mode_with_override         gdunsafe.Method `hash:"2132829277"`
+	set_focus_behavior_recursive         gdunsafe.Method `hash:"4256832521"`
+	get_focus_behavior_recursive         gdunsafe.Method `hash:"2435707181"`
+	has_focus                            gdunsafe.Method `hash:"3302206351"`
+	grab_focus                           gdunsafe.Method `hash:"107499316"`
+	release_focus                        gdunsafe.Method `hash:"3218959716"`
+	find_prev_valid_focus                gdunsafe.Method `hash:"2783021301"`
+	find_next_valid_focus                gdunsafe.Method `hash:"2783021301"`
+	find_valid_focus_neighbor            gdunsafe.Method `hash:"1543910170"`
+	set_h_size_flags                     gdunsafe.Method `hash:"394851643"`
+	get_h_size_flags                     gdunsafe.Method `hash:"3781367401"`
+	set_stretch_ratio                    gdunsafe.Method `hash:"373806689"`
+	get_stretch_ratio                    gdunsafe.Method `hash:"1740695150"`
+	set_v_size_flags                     gdunsafe.Method `hash:"394851643"`
+	get_v_size_flags                     gdunsafe.Method `hash:"3781367401"`
+	set_offset_transform_enabled         gdunsafe.Method `hash:"2586408642"`
+	is_offset_transform_enabled          gdunsafe.Method `hash:"36873697"`
+	set_offset_transform_position        gdunsafe.Method `hash:"743155724"`
+	get_offset_transform_position        gdunsafe.Method `hash:"3341600327"`
+	set_offset_transform_position_ratio  gdunsafe.Method `hash:"743155724"`
+	get_offset_transform_position_ratio  gdunsafe.Method `hash:"3341600327"`
+	set_offset_transform_scale           gdunsafe.Method `hash:"743155724"`
+	get_offset_transform_scale           gdunsafe.Method `hash:"3341600327"`
+	set_offset_transform_rotation        gdunsafe.Method `hash:"373806689"`
+	get_offset_transform_rotation        gdunsafe.Method `hash:"1740695150"`
+	set_offset_transform_pivot           gdunsafe.Method `hash:"743155724"`
+	get_offset_transform_pivot           gdunsafe.Method `hash:"3341600327"`
+	set_offset_transform_pivot_ratio     gdunsafe.Method `hash:"743155724"`
+	get_offset_transform_pivot_ratio     gdunsafe.Method `hash:"3341600327"`
+	set_offset_transform_visual_only     gdunsafe.Method `hash:"2586408642"`
+	is_offset_transform_visual_only      gdunsafe.Method `hash:"36873697"`
+	set_theme                            gdunsafe.Method `hash:"2326690814"`
+	get_theme                            gdunsafe.Method `hash:"3846893731"`
+	set_theme_type_variation             gdunsafe.Method `hash:"3304788590"`
+	get_theme_type_variation             gdunsafe.Method `hash:"2002593661"`
+	begin_bulk_theme_override            gdunsafe.Method `hash:"3218959716"`
+	end_bulk_theme_override              gdunsafe.Method `hash:"3218959716"`
+	add_theme_icon_override              gdunsafe.Method `hash:"1373065600"`
+	add_theme_stylebox_override          gdunsafe.Method `hash:"4188838905"`
+	add_theme_font_override              gdunsafe.Method `hash:"3518018674"`
+	add_theme_font_size_override         gdunsafe.Method `hash:"2415702435"`
+	add_theme_color_override             gdunsafe.Method `hash:"4260178595"`
+	add_theme_constant_override          gdunsafe.Method `hash:"2415702435"`
+	remove_theme_icon_override           gdunsafe.Method `hash:"3304788590"`
+	remove_theme_stylebox_override       gdunsafe.Method `hash:"3304788590"`
+	remove_theme_font_override           gdunsafe.Method `hash:"3304788590"`
+	remove_theme_font_size_override      gdunsafe.Method `hash:"3304788590"`
+	remove_theme_color_override          gdunsafe.Method `hash:"3304788590"`
+	remove_theme_constant_override       gdunsafe.Method `hash:"3304788590"`
+	get_theme_icon                       gdunsafe.Method `hash:"3163973443"`
+	get_theme_stylebox                   gdunsafe.Method `hash:"604739069"`
+	get_theme_font                       gdunsafe.Method `hash:"2826986490"`
+	get_theme_font_size                  gdunsafe.Method `hash:"1327056374"`
+	get_theme_color                      gdunsafe.Method `hash:"2798751242"`
+	get_theme_constant                   gdunsafe.Method `hash:"1327056374"`
+	has_theme_icon_override              gdunsafe.Method `hash:"2619796661"`
+	has_theme_stylebox_override          gdunsafe.Method `hash:"2619796661"`
+	has_theme_font_override              gdunsafe.Method `hash:"2619796661"`
+	has_theme_font_size_override         gdunsafe.Method `hash:"2619796661"`
+	has_theme_color_override             gdunsafe.Method `hash:"2619796661"`
+	has_theme_constant_override          gdunsafe.Method `hash:"2619796661"`
+	has_theme_icon                       gdunsafe.Method `hash:"866386512"`
+	has_theme_stylebox                   gdunsafe.Method `hash:"866386512"`
+	has_theme_font                       gdunsafe.Method `hash:"866386512"`
+	has_theme_font_size                  gdunsafe.Method `hash:"866386512"`
+	has_theme_color                      gdunsafe.Method `hash:"866386512"`
+	has_theme_constant                   gdunsafe.Method `hash:"866386512"`
+	get_theme_default_base_scale         gdunsafe.Method `hash:"1740695150"`
+	get_theme_default_font               gdunsafe.Method `hash:"3229501585"`
+	get_theme_default_font_size          gdunsafe.Method `hash:"3905245786"`
+	get_parent_control                   gdunsafe.Method `hash:"2783021301"`
+	set_h_grow_direction                 gdunsafe.Method `hash:"2022385301"`
+	get_h_grow_direction                 gdunsafe.Method `hash:"3635610155"`
+	set_v_grow_direction                 gdunsafe.Method `hash:"2022385301"`
+	get_v_grow_direction                 gdunsafe.Method `hash:"3635610155"`
+	set_tooltip_auto_translate_mode      gdunsafe.Method `hash:"776149714"`
+	get_tooltip_auto_translate_mode      gdunsafe.Method `hash:"2498906432"`
+	set_tooltip_text                     gdunsafe.Method `hash:"83702148"`
+	get_tooltip_text                     gdunsafe.Method `hash:"201670096"`
+	get_tooltip                          gdunsafe.Method `hash:"2895288280"`
+	set_translation_context              gdunsafe.Method `hash:"3304788590"`
+	get_translation_context              gdunsafe.Method `hash:"2002593661"`
+	set_default_cursor_shape             gdunsafe.Method `hash:"217062046"`
+	get_default_cursor_shape             gdunsafe.Method `hash:"2359535750"`
+	get_cursor_shape                     gdunsafe.Method `hash:"1395773853"`
+	set_focus_neighbor                   gdunsafe.Method `hash:"2024461774"`
+	get_focus_neighbor                   gdunsafe.Method `hash:"2757935761"`
+	set_focus_next                       gdunsafe.Method `hash:"1348162250"`
+	get_focus_next                       gdunsafe.Method `hash:"4075236667"`
+	set_focus_previous                   gdunsafe.Method `hash:"1348162250"`
+	get_focus_previous                   gdunsafe.Method `hash:"4075236667"`
+	force_drag                           gdunsafe.Method `hash:"3191844692"`
+	accessibility_drag                   gdunsafe.Method `hash:"3218959716"`
+	accessibility_drop                   gdunsafe.Method `hash:"3218959716"`
+	set_accessibility_name               gdunsafe.Method `hash:"83702148"`
+	get_accessibility_name               gdunsafe.Method `hash:"201670096"`
+	set_accessibility_description        gdunsafe.Method `hash:"83702148"`
+	get_accessibility_description        gdunsafe.Method `hash:"201670096"`
+	set_accessibility_live               gdunsafe.Method `hash:"353443434"`
+	get_accessibility_live               gdunsafe.Method `hash:"2858591811"`
+	set_accessibility_controls_nodes     gdunsafe.Method `hash:"381264803"`
+	get_accessibility_controls_nodes     gdunsafe.Method `hash:"3995934104"`
+	set_accessibility_described_by_nodes gdunsafe.Method `hash:"381264803"`
+	get_accessibility_described_by_nodes gdunsafe.Method `hash:"3995934104"`
+	set_accessibility_labeled_by_nodes   gdunsafe.Method `hash:"381264803"`
+	get_accessibility_labeled_by_nodes   gdunsafe.Method `hash:"3995934104"`
+	set_accessibility_flow_to_nodes      gdunsafe.Method `hash:"381264803"`
+	get_accessibility_flow_to_nodes      gdunsafe.Method `hash:"3995934104"`
+	set_mouse_filter                     gdunsafe.Method `hash:"3891156122"`
+	get_mouse_filter                     gdunsafe.Method `hash:"1572545674"`
+	get_mouse_filter_with_override       gdunsafe.Method `hash:"1572545674"`
+	set_mouse_behavior_recursive         gdunsafe.Method `hash:"849284636"`
+	get_mouse_behavior_recursive         gdunsafe.Method `hash:"3779367402"`
+	set_force_pass_scroll_events         gdunsafe.Method `hash:"2586408642"`
+	is_force_pass_scroll_events          gdunsafe.Method `hash:"36873697"`
+	set_clip_contents                    gdunsafe.Method `hash:"2586408642"`
+	is_clipping_contents                 gdunsafe.Method `hash:"2240911060"`
+	grab_click_focus                     gdunsafe.Method `hash:"3218959716"`
+	set_drag_forwarding                  gdunsafe.Method `hash:"1076571380"`
+	set_drag_preview                     gdunsafe.Method `hash:"1496901182"`
+	is_drag_successful                   gdunsafe.Method `hash:"36873697"`
+	warp_mouse                           gdunsafe.Method `hash:"743155724"`
+	set_shortcut_context                 gdunsafe.Method `hash:"1078189570"`
+	get_shortcut_context                 gdunsafe.Method `hash:"3160264692"`
+	update_maximum_size                  gdunsafe.Method `hash:"3218959716"`
+	update_minimum_size                  gdunsafe.Method `hash:"3218959716"`
+	set_layout_direction                 gdunsafe.Method `hash:"3310692370"`
+	get_layout_direction                 gdunsafe.Method `hash:"1546772008"`
+	is_layout_rtl                        gdunsafe.Method `hash:"36873697"`
+	set_auto_translate                   gdunsafe.Method `hash:"2586408642"`
+	is_auto_translating                  gdunsafe.Method `hash:"36873697"`
+	set_localize_numeral_system          gdunsafe.Method `hash:"2586408642"`
+	is_localizing_numeral_system         gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -3652,52 +3652,52 @@ func (class) _gui_input(impl func(ptr gdclass.Receiver, event [1]gdclass.InputEv
 
 func (self class) AcceptEvent() { //gd:Control.accept_event
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.accept_event), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.accept_event, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaximumSize() Vector2.XY { //gd:Control.get_maximum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_maximum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_maximum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCombinedMaximumSize() Vector2.XY { //gd:Control.get_combined_maximum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_combined_maximum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_combined_maximum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMinimumSize() Vector2.XY { //gd:Control.get_minimum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_minimum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_minimum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCombinedMinimumSize() Vector2.XY { //gd:Control.get_combined_minimum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_combined_minimum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_combined_minimum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPropagateMaximumSize(enable bool) { //gd:Control.set_propagate_maximum_size
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_propagate_maximum_size), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_propagate_maximum_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPropagatingMaximumSize() bool { //gd:Control.is_propagating_maximum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_propagating_maximum_size), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_propagating_maximum_size, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBoundMinimumSize() Vector2.XY { //gd:Control.get_bound_minimum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_bound_minimum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_bound_minimum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3707,7 +3707,7 @@ func (self class) SetAnchorsPreset(preset LayoutPreset, keep_offsets bool) { //g
 		preset       LayoutPreset
 		keep_offsets bool
 	}{preset, keep_offsets}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_anchors_preset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_anchors_preset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOffsetsPreset(preset LayoutPreset, resize_mode LayoutPresetMode, margin int64) { //gd:Control.set_offsets_preset
@@ -3716,7 +3716,7 @@ func (self class) SetOffsetsPreset(preset LayoutPreset, resize_mode LayoutPreset
 		resize_mode LayoutPresetMode
 		margin      int64
 	}{preset, resize_mode, margin}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offsets_preset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offsets_preset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAnchorsAndOffsetsPreset(preset LayoutPreset, resize_mode LayoutPresetMode, margin int64) { //gd:Control.set_anchors_and_offsets_preset
@@ -3725,7 +3725,7 @@ func (self class) SetAnchorsAndOffsetsPreset(preset LayoutPreset, resize_mode La
 		resize_mode LayoutPresetMode
 		margin      int64
 	}{preset, resize_mode, margin}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_anchors_and_offsets_preset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_anchors_and_offsets_preset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAnchor(side Rect2.Side, anchor float64, keep_offset bool, push_opposite_anchor bool) { //gd:Control.set_anchor
@@ -3735,12 +3735,12 @@ func (self class) SetAnchor(side Rect2.Side, anchor float64, keep_offset bool, p
 		keep_offset          bool
 		push_opposite_anchor bool
 	}{side, anchor, keep_offset, push_opposite_anchor}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_anchor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_anchor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnchor(side Rect2.Side) float64 { //gd:Control.get_anchor
 	r_args := struct{ side Rect2.Side }{side}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_anchor), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_anchor, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3750,12 +3750,12 @@ func (self class) SetOffset(side Rect2.Side, offset float64) { //gd:Control.set_
 		side   Rect2.Side
 		offset float64
 	}{side, offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset(offset Rect2.Side) float64 { //gd:Control.get_offset
 	r_args := struct{ offset Rect2.Side }{offset}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_offset), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3767,17 +3767,17 @@ func (self class) SetAnchorAndOffset(side Rect2.Side, anchor float64, offset flo
 		offset               float64
 		push_opposite_anchor bool
 	}{side, anchor, offset, push_opposite_anchor}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_anchor_and_offset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_anchor_and_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBegin(position Vector2.XY) { //gd:Control.set_begin
 	r_args := struct{ position Vector2.XY }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_begin), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_begin, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEnd(position Vector2.XY) { //gd:Control.set_end
 	r_args := struct{ position Vector2.XY }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_end), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_end, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPosition(position Vector2.XY, keep_offsets bool) { //gd:Control.set_position
@@ -3785,7 +3785,7 @@ func (self class) SetPosition(position Vector2.XY, keep_offsets bool) { //gd:Con
 		position     Vector2.XY
 		keep_offsets bool
 	}{position, keep_offsets}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_position), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSize(size Vector2.XY, keep_offsets bool) { //gd:Control.set_size
@@ -3793,22 +3793,22 @@ func (self class) SetSize(size Vector2.XY, keep_offsets bool) { //gd:Control.set
 		size         Vector2.XY
 		keep_offsets bool
 	}{size, keep_offsets}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ResetSize() { //gd:Control.reset_size
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.reset_size), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.reset_size, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomMaximumSize(size Vector2.XY) { //gd:Control.set_custom_maximum_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_maximum_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_maximum_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomMinimumSize(size Vector2.XY) { //gd:Control.set_custom_minimum_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_custom_minimum_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_custom_minimum_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGlobalPosition(position Vector2.XY, keep_offsets bool) { //gd:Control.set_global_position
@@ -3816,388 +3816,388 @@ func (self class) SetGlobalPosition(position Vector2.XY, keep_offsets bool) { //
 		position     Vector2.XY
 		keep_offsets bool
 	}{position, keep_offsets}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_global_position), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_global_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRotation(radians float64) { //gd:Control.set_rotation
 	r_args := struct{ radians float64 }{radians}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rotation), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRotationDegrees(degrees float64) { //gd:Control.set_rotation_degrees
 	r_args := struct{ degrees float64 }{degrees}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rotation_degrees), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetScale(scale Vector2.XY) { //gd:Control.set_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_scale), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPivotOffset(pivot_offset Vector2.XY) { //gd:Control.set_pivot_offset
 	r_args := struct{ pivot_offset Vector2.XY }{pivot_offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pivot_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_pivot_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPivotOffsetRatio(ratio Vector2.XY) { //gd:Control.set_pivot_offset_ratio
 	r_args := struct{ ratio Vector2.XY }{ratio}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pivot_offset_ratio), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_pivot_offset_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBegin() Vector2.XY { //gd:Control.get_begin
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_begin), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_begin, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEnd() Vector2.XY { //gd:Control.get_end
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_end), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_end, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPosition() Vector2.XY { //gd:Control.get_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSize() Vector2.XY { //gd:Control.get_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRotation() float64 { //gd:Control.get_rotation
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_rotation), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_rotation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRotationDegrees() float64 { //gd:Control.get_rotation_degrees
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_rotation_degrees), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_rotation_degrees, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScale() Vector2.XY { //gd:Control.get_scale
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_scale), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_scale, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPivotOffset() Vector2.XY { //gd:Control.get_pivot_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_pivot_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_pivot_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPivotOffsetRatio() Vector2.XY { //gd:Control.get_pivot_offset_ratio
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_pivot_offset_ratio), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_pivot_offset_ratio, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCombinedPivotOffset() Vector2.XY { //gd:Control.get_combined_pivot_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_combined_pivot_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_combined_pivot_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomMaximumSize() Vector2.XY { //gd:Control.get_custom_maximum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_custom_maximum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_custom_maximum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomMinimumSize() Vector2.XY { //gd:Control.get_custom_minimum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_custom_minimum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_custom_minimum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetParentAreaSize() Vector2.XY { //gd:Control.get_parent_area_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_parent_area_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_parent_area_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGlobalPosition() Vector2.XY { //gd:Control.get_global_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_global_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_global_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenPosition() Vector2.XY { //gd:Control.get_screen_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_screen_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_screen_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRect() Rect2.PositionSize { //gd:Control.get_rect
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.get_rect), gdunsafe.Shape(gdextension.SizeRect2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGlobalRect() Rect2.PositionSize { //gd:Control.get_global_rect
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.get_global_rect), gdunsafe.Shape(gdextension.SizeRect2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_global_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFocusMode(mode FocusMode) { //gd:Control.set_focus_mode
 	r_args := struct{ mode FocusMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_focus_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusMode() FocusMode { //gd:Control.get_focus_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[FocusMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_focus_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[FocusMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_focus_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFocusModeWithOverride() FocusMode { //gd:Control.get_focus_mode_with_override
 	r_args := struct{}{}
-	var r_ret = gdcast.To[FocusMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_focus_mode_with_override), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[FocusMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_focus_mode_with_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFocusBehaviorRecursive(focus_behavior_recursive FocusBehaviorRecursive) { //gd:Control.set_focus_behavior_recursive
 	r_args := struct{ focus_behavior_recursive FocusBehaviorRecursive }{focus_behavior_recursive}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_focus_behavior_recursive), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_focus_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusBehaviorRecursive() FocusBehaviorRecursive { //gd:Control.get_focus_behavior_recursive
 	r_args := struct{}{}
-	var r_ret = gdcast.To[FocusBehaviorRecursive](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_focus_behavior_recursive), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[FocusBehaviorRecursive](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_focus_behavior_recursive, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasFocus(ignore_hidden_focus bool) bool { //gd:Control.has_focus
 	r_args := struct{ ignore_hidden_focus bool }{ignore_hidden_focus}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_focus), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_focus, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GrabFocus(hide_focus bool) { //gd:Control.grab_focus
 	r_args := struct{ hide_focus bool }{hide_focus}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.grab_focus), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.grab_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ReleaseFocus() { //gd:Control.release_focus
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.release_focus), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.release_focus, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FindPrevValidFocus() [1]gdclass.Control { //gd:Control.find_prev_valid_focus
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.find_prev_valid_focus), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.find_prev_valid_focus, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) FindNextValidFocus() [1]gdclass.Control { //gd:Control.find_next_valid_focus
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.find_next_valid_focus), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.find_next_valid_focus, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) FindValidFocusNeighbor(side Rect2.Side) [1]gdclass.Control { //gd:Control.find_valid_focus_neighbor
 	r_args := struct{ side Rect2.Side }{side}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.find_valid_focus_neighbor), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.find_valid_focus_neighbor, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetHSizeFlags(flags SizeFlags) { //gd:Control.set_h_size_flags
 	r_args := struct{ flags SizeFlags }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_h_size_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_h_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHSizeFlags() SizeFlags { //gd:Control.get_h_size_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[SizeFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_h_size_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[SizeFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_h_size_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStretchRatio(ratio float64) { //gd:Control.set_stretch_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stretch_ratio), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stretch_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchRatio() float64 { //gd:Control.get_stretch_ratio
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_stretch_ratio), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_stretch_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVSizeFlags(flags SizeFlags) { //gd:Control.set_v_size_flags
 	r_args := struct{ flags SizeFlags }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_v_size_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_v_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVSizeFlags() SizeFlags { //gd:Control.get_v_size_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[SizeFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_v_size_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[SizeFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_v_size_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformEnabled(enabled bool) { //gd:Control.set_offset_transform_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOffsetTransformEnabled() bool { //gd:Control.is_offset_transform_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_offset_transform_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_offset_transform_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformPosition(offset Vector2.XY) { //gd:Control.set_offset_transform_position
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_position), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPosition() Vector2.XY { //gd:Control.get_offset_transform_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset_transform_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset_transform_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformPositionRatio(offset Vector2.XY) { //gd:Control.set_offset_transform_position_ratio
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_position_ratio), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_position_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPositionRatio() Vector2.XY { //gd:Control.get_offset_transform_position_ratio
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset_transform_position_ratio), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset_transform_position_ratio, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformScale(scale Vector2.XY) { //gd:Control.set_offset_transform_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_scale), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformScale() Vector2.XY { //gd:Control.get_offset_transform_scale
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset_transform_scale), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset_transform_scale, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformRotation(rotation float64) { //gd:Control.set_offset_transform_rotation
 	r_args := struct{ rotation float64 }{rotation}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_rotation), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformRotation() float64 { //gd:Control.get_offset_transform_rotation
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_offset_transform_rotation), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_offset_transform_rotation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformPivot(pivot Vector2.XY) { //gd:Control.set_offset_transform_pivot
 	r_args := struct{ pivot Vector2.XY }{pivot}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_pivot), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_pivot, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPivot() Vector2.XY { //gd:Control.get_offset_transform_pivot
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset_transform_pivot), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset_transform_pivot, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformPivotRatio(pivot Vector2.XY) { //gd:Control.set_offset_transform_pivot_ratio
 	r_args := struct{ pivot Vector2.XY }{pivot}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_pivot_ratio), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_pivot_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPivotRatio() Vector2.XY { //gd:Control.get_offset_transform_pivot_ratio
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset_transform_pivot_ratio), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset_transform_pivot_ratio, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffsetTransformVisualOnly(enabled bool) { //gd:Control.set_offset_transform_visual_only
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset_transform_visual_only), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset_transform_visual_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOffsetTransformVisualOnly() bool { //gd:Control.is_offset_transform_visual_only
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_offset_transform_visual_only), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_offset_transform_visual_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTheme(theme [1]gdclass.Theme) { //gd:Control.set_theme
 	r_args := struct{ theme gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTheme(theme[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_theme), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_theme, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme[0].Anchor())
 }
 func (self class) GetTheme() [1]gdclass.Theme { //gd:Control.get_theme
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_theme, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Theme{gdclass.NewTheme(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetThemeTypeVariation(theme_type String.Name) { //gd:Control.set_theme_type_variation
 	r_args := struct{ theme_type gdunsafe.StringName }{pointers.Get(gd.InternalStringName(theme_type))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_theme_type_variation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_theme_type_variation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(theme_type)
 }
 func (self class) GetThemeTypeVariation() String.Name { //gd:Control.get_theme_type_variation
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_theme_type_variation), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_theme_type_variation, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) BeginBulkThemeOverride() { //gd:Control.begin_bulk_theme_override
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.begin_bulk_theme_override), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.begin_bulk_theme_override, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) EndBulkThemeOverride() { //gd:Control.end_bulk_theme_override
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.end_bulk_theme_override), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.end_bulk_theme_override, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddThemeIconOverride(name String.Name, texture [1]gdclass.Texture2D) { //gd:Control.add_theme_icon_override
@@ -4205,7 +4205,7 @@ func (self class) AddThemeIconOverride(name String.Name, texture [1]gdclass.Text
 		name    gdunsafe.StringName
 		texture gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_icon_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_icon_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -4215,7 +4215,7 @@ func (self class) AddThemeStyleboxOverride(name String.Name, stylebox [1]gdclass
 		name     gdunsafe.StringName
 		stylebox gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetStyleBox(stylebox[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_stylebox_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_stylebox_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(stylebox[0].Anchor())
@@ -4225,7 +4225,7 @@ func (self class) AddThemeFontOverride(name String.Name, font [1]gdclass.Font) {
 		name gdunsafe.StringName
 		font gdextension.Object
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_font_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_font_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(font[0].Anchor())
@@ -4235,7 +4235,7 @@ func (self class) AddThemeFontSizeOverride(name String.Name, font_size int64) { 
 		name      gdunsafe.StringName
 		font_size int64
 	}{pointers.Get(gd.InternalStringName(name)), font_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_font_size_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_font_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -4244,7 +4244,7 @@ func (self class) AddThemeColorOverride(name String.Name, color Color.RGBA) { //
 		name  gdunsafe.StringName
 		color Color.RGBA
 	}{pointers.Get(gd.InternalStringName(name)), color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_color_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_color_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -4253,43 +4253,43 @@ func (self class) AddThemeConstantOverride(name String.Name, constant int64) { /
 		name     gdunsafe.StringName
 		constant int64
 	}{pointers.Get(gd.InternalStringName(name)), constant}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_theme_constant_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_theme_constant_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeIconOverride(name String.Name) { //gd:Control.remove_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_icon_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_icon_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeStyleboxOverride(name String.Name) { //gd:Control.remove_theme_stylebox_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_stylebox_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_stylebox_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeFontOverride(name String.Name) { //gd:Control.remove_theme_font_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_font_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_font_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeFontSizeOverride(name String.Name) { //gd:Control.remove_theme_font_size_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_font_size_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_font_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeColorOverride(name String.Name) { //gd:Control.remove_theme_color_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_color_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_color_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveThemeConstantOverride(name String.Name) { //gd:Control.remove_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_theme_constant_override), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_theme_constant_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -4298,7 +4298,7 @@ func (self class) GetThemeIcon(name String.Name, theme_type String.Name) [1]gdcl
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_theme_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4310,7 +4310,7 @@ func (self class) GetThemeStylebox(name String.Name, theme_type String.Name) [1]
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_stylebox), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_theme_stylebox, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4322,7 +4322,7 @@ func (self class) GetThemeFont(name String.Name, theme_type String.Name) [1]gdcl
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_font), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_theme_font, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4334,7 +4334,7 @@ func (self class) GetThemeFontSize(name String.Name, theme_type String.Name) int
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_theme_font_size), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_theme_font_size, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4346,7 +4346,7 @@ func (self class) GetThemeColor(name String.Name, theme_type String.Name) Color.
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](gdcast.Method(methods.get_theme_color), gdunsafe.Shape(gdextension.SizeColor|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Color.RGBA](methods.get_theme_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4358,7 +4358,7 @@ func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_theme_constant), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_theme_constant, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4367,7 +4367,7 @@ func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int
 }
 func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Control.has_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_icon_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_icon_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4375,7 +4375,7 @@ func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Control.has
 }
 func (self class) HasThemeStyleboxOverride(name String.Name) bool { //gd:Control.has_theme_stylebox_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_stylebox_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_stylebox_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4383,7 +4383,7 @@ func (self class) HasThemeStyleboxOverride(name String.Name) bool { //gd:Control
 }
 func (self class) HasThemeFontOverride(name String.Name) bool { //gd:Control.has_theme_font_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_font_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4391,7 +4391,7 @@ func (self class) HasThemeFontOverride(name String.Name) bool { //gd:Control.has
 }
 func (self class) HasThemeFontSizeOverride(name String.Name) bool { //gd:Control.has_theme_font_size_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_size_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_font_size_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4399,7 +4399,7 @@ func (self class) HasThemeFontSizeOverride(name String.Name) bool { //gd:Control
 }
 func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Control.has_theme_color_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_color_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_color_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4407,7 +4407,7 @@ func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Control.ha
 }
 func (self class) HasThemeConstantOverride(name String.Name) bool { //gd:Control.has_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_constant_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_constant_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4418,7 +4418,7 @@ func (self class) HasThemeIcon(name String.Name, theme_type String.Name) bool { 
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_icon), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_icon, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4430,7 +4430,7 @@ func (self class) HasThemeStylebox(name String.Name, theme_type String.Name) boo
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_stylebox), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_stylebox, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4442,7 +4442,7 @@ func (self class) HasThemeFont(name String.Name, theme_type String.Name) bool { 
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_font, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4454,7 +4454,7 @@ func (self class) HasThemeFontSize(name String.Name, theme_type String.Name) boo
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_font_size), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_font_size, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4466,7 +4466,7 @@ func (self class) HasThemeColor(name String.Name, theme_type String.Name) bool {
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_color), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_color, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4478,7 +4478,7 @@ func (self class) HasThemeConstant(name String.Name, theme_type String.Name) boo
 		name       gdunsafe.StringName
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_theme_constant), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_theme_constant, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -4487,116 +4487,116 @@ func (self class) HasThemeConstant(name String.Name, theme_type String.Name) boo
 }
 func (self class) GetThemeDefaultBaseScale() float64 { //gd:Control.get_theme_default_base_scale
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_theme_default_base_scale), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_theme_default_base_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetThemeDefaultFont() [1]gdclass.Font { //gd:Control.get_theme_default_font
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_theme_default_font), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_theme_default_font, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Font{gdclass.NewFont(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetThemeDefaultFontSize() int64 { //gd:Control.get_theme_default_font_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_theme_default_font_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_theme_default_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetParentControl() [1]gdclass.Control { //gd:Control.get_parent_control
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_parent_control), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_parent_control, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetHGrowDirection(direction GrowDirection) { //gd:Control.set_h_grow_direction
 	r_args := struct{ direction GrowDirection }{direction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_h_grow_direction), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_h_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHGrowDirection() GrowDirection { //gd:Control.get_h_grow_direction
 	r_args := struct{}{}
-	var r_ret = gdcast.To[GrowDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_h_grow_direction), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[GrowDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_h_grow_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVGrowDirection(direction GrowDirection) { //gd:Control.set_v_grow_direction
 	r_args := struct{ direction GrowDirection }{direction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_v_grow_direction), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_v_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVGrowDirection() GrowDirection { //gd:Control.get_v_grow_direction
 	r_args := struct{}{}
-	var r_ret = gdcast.To[GrowDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_v_grow_direction), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[GrowDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_v_grow_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTooltipAutoTranslateMode(mode Node.AutoTranslateMode) { //gd:Control.set_tooltip_auto_translate_mode
 	r_args := struct{ mode Node.AutoTranslateMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tooltip_auto_translate_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tooltip_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTooltipAutoTranslateMode() Node.AutoTranslateMode { //gd:Control.get_tooltip_auto_translate_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Node.AutoTranslateMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_tooltip_auto_translate_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Node.AutoTranslateMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tooltip_auto_translate_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTooltipText(hint String.Readable) { //gd:Control.set_tooltip_text
 	r_args := struct{ hint gdunsafe.String }{pointers.Get(gd.InternalString(hint))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tooltip_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tooltip_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hint)
 }
 func (self class) GetTooltipText() String.Readable { //gd:Control.get_tooltip_text
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tooltip_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_tooltip_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTooltip(at_position Vector2.XY) String.Readable { //gd:Control.get_tooltip
 	r_args := struct{ at_position Vector2.XY }{at_position}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTranslationContext(context String.Name) { //gd:Control.set_translation_context
 	r_args := struct{ context gdunsafe.StringName }{pointers.Get(gd.InternalStringName(context))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_translation_context), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_translation_context, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 }
 func (self class) GetTranslationContext() String.Name { //gd:Control.get_translation_context
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_translation_context), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_translation_context, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetDefaultCursorShape(shape CursorShape) { //gd:Control.set_default_cursor_shape
 	r_args := struct{ shape CursorShape }{shape}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_cursor_shape), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_cursor_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCursorShape() CursorShape { //gd:Control.get_default_cursor_shape
 	r_args := struct{}{}
-	var r_ret = gdcast.To[CursorShape](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_default_cursor_shape), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CursorShape](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_default_cursor_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCursorShape(at_position Vector2.XY) CursorShape { //gd:Control.get_cursor_shape
 	r_args := struct{ at_position Vector2.XY }{at_position}
-	var r_ret = gdcast.To[CursorShape](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_cursor_shape), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CursorShape](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_cursor_shape, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -4606,39 +4606,39 @@ func (self class) SetFocusNeighbor(side Rect2.Side, neighbor Path.ToNode) { //gd
 		side     Rect2.Side
 		neighbor gdunsafe.NodePath
 	}{side, pointers.Get(gd.InternalNodePath(neighbor))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_focus_neighbor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_focus_neighbor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(neighbor)
 }
 func (self class) GetFocusNeighbor(side Rect2.Side) Path.ToNode { //gd:Control.get_focus_neighbor
 	r_args := struct{ side Rect2.Side }{side}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_focus_neighbor), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_focus_neighbor, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetFocusNext(next Path.ToNode) { //gd:Control.set_focus_next
 	r_args := struct{ next gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(next))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_focus_next), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_focus_next, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(next)
 }
 func (self class) GetFocusNext() Path.ToNode { //gd:Control.get_focus_next
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_focus_next), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_focus_next, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetFocusPrevious(previous Path.ToNode) { //gd:Control.set_focus_previous
 	r_args := struct{ previous gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(previous))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_focus_previous), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_focus_previous, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(previous)
 }
 func (self class) GetFocusPrevious() Path.ToNode { //gd:Control.get_focus_previous
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_focus_previous), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_focus_previous, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
@@ -4648,43 +4648,43 @@ func (self class) ForceDrag(data variant.Any, preview [1]gdclass.Control) { //gd
 		data    gdunsafe.Variant
 		preview gdextension.Object
 	}{pointers.Get(gd.InternalVariant(data)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(preview[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.force_drag), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.force_drag, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	runtime.KeepAlive(preview[0].Anchor())
 }
 func (self class) AccessibilityDrag() { //gd:Control.accessibility_drag
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.accessibility_drag), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.accessibility_drag, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AccessibilityDrop() { //gd:Control.accessibility_drop
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.accessibility_drop), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.accessibility_drop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAccessibilityName(name String.Readable) { //gd:Control.set_accessibility_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetAccessibilityName() String.Readable { //gd:Control.get_accessibility_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_accessibility_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetAccessibilityDescription(description String.Readable) { //gd:Control.set_accessibility_description
 	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_description), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_description, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }
 func (self class) GetAccessibilityDescription() String.Readable { //gd:Control.get_accessibility_description
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_accessibility_description), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_accessibility_description, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -4693,126 +4693,126 @@ func (self class) SetAccessibilityLive(mode AccessibilityServer.AccessibilityLiv
 	r_args := struct {
 		mode AccessibilityServer.AccessibilityLiveMode
 	}{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_live), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_live, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAccessibilityLive() AccessibilityServer.AccessibilityLiveMode { //gd:Control.get_accessibility_live
 	r_args := struct{}{}
-	var r_ret = gdcast.To[AccessibilityServer.AccessibilityLiveMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_accessibility_live), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[AccessibilityServer.AccessibilityLiveMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_accessibility_live, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAccessibilityControlsNodes(node_path Array.Contains[Path.ToNode]) { //gd:Control.set_accessibility_controls_nodes
 	r_args := struct{ node_path gdunsafe.Array }{pointers.Get(gd.InternalArray(node_path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_controls_nodes), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_controls_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 }
 func (self class) GetAccessibilityControlsNodes() Array.Contains[Path.ToNode] { //gd:Control.get_accessibility_controls_nodes
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_accessibility_controls_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_accessibility_controls_nodes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAccessibilityDescribedByNodes(node_path Array.Contains[Path.ToNode]) { //gd:Control.set_accessibility_described_by_nodes
 	r_args := struct{ node_path gdunsafe.Array }{pointers.Get(gd.InternalArray(node_path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_described_by_nodes), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_described_by_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 }
 func (self class) GetAccessibilityDescribedByNodes() Array.Contains[Path.ToNode] { //gd:Control.get_accessibility_described_by_nodes
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_accessibility_described_by_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_accessibility_described_by_nodes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAccessibilityLabeledByNodes(node_path Array.Contains[Path.ToNode]) { //gd:Control.set_accessibility_labeled_by_nodes
 	r_args := struct{ node_path gdunsafe.Array }{pointers.Get(gd.InternalArray(node_path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_labeled_by_nodes), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_labeled_by_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 }
 func (self class) GetAccessibilityLabeledByNodes() Array.Contains[Path.ToNode] { //gd:Control.get_accessibility_labeled_by_nodes
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_accessibility_labeled_by_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_accessibility_labeled_by_nodes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAccessibilityFlowToNodes(node_path Array.Contains[Path.ToNode]) { //gd:Control.set_accessibility_flow_to_nodes
 	r_args := struct{ node_path gdunsafe.Array }{pointers.Get(gd.InternalArray(node_path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_flow_to_nodes), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_flow_to_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 }
 func (self class) GetAccessibilityFlowToNodes() Array.Contains[Path.ToNode] { //gd:Control.get_accessibility_flow_to_nodes
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_accessibility_flow_to_nodes), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_accessibility_flow_to_nodes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetMouseFilter(filter MouseFilter) { //gd:Control.set_mouse_filter
 	r_args := struct{ filter MouseFilter }{filter}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mouse_filter), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mouse_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMouseFilter() MouseFilter { //gd:Control.get_mouse_filter
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MouseFilter](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_mouse_filter), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MouseFilter](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_mouse_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMouseFilterWithOverride() MouseFilter { //gd:Control.get_mouse_filter_with_override
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MouseFilter](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_mouse_filter_with_override), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MouseFilter](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_mouse_filter_with_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMouseBehaviorRecursive(mouse_behavior_recursive MouseBehaviorRecursive) { //gd:Control.set_mouse_behavior_recursive
 	r_args := struct{ mouse_behavior_recursive MouseBehaviorRecursive }{mouse_behavior_recursive}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mouse_behavior_recursive), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mouse_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMouseBehaviorRecursive() MouseBehaviorRecursive { //gd:Control.get_mouse_behavior_recursive
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MouseBehaviorRecursive](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_mouse_behavior_recursive), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MouseBehaviorRecursive](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_mouse_behavior_recursive, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetForcePassScrollEvents(force_pass_scroll_events bool) { //gd:Control.set_force_pass_scroll_events
 	r_args := struct{ force_pass_scroll_events bool }{force_pass_scroll_events}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_force_pass_scroll_events), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_force_pass_scroll_events, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsForcePassScrollEvents() bool { //gd:Control.is_force_pass_scroll_events
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_force_pass_scroll_events), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_force_pass_scroll_events, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClipContents(enable bool) { //gd:Control.set_clip_contents
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_clip_contents), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_clip_contents, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClippingContents() bool { //gd:Control.is_clipping_contents
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_clipping_contents), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_clipping_contents, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GrabClickFocus() { //gd:Control.grab_click_focus
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.grab_click_focus), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.grab_click_focus, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDragForwarding(drag_func Callable.Function, can_drop_func Callable.Function, drop_func Callable.Function) { //gd:Control.set_drag_forwarding
@@ -4821,7 +4821,7 @@ func (self class) SetDragForwarding(drag_func Callable.Function, can_drop_func C
 		can_drop_func gdunsafe.Callable
 		drop_func     gdunsafe.Callable
 	}{pointers.Get(gd.InternalCallable(drag_func)), pointers.Get(gd.InternalCallable(can_drop_func)), pointers.Get(gd.InternalCallable(drop_func))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_drag_forwarding), gdunsafe.Shape(0|(gdextension.SizeCallable<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_drag_forwarding, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(drag_func)
 	runtime.KeepAlive(can_drop_func)
@@ -4829,84 +4829,84 @@ func (self class) SetDragForwarding(drag_func Callable.Function, can_drop_func C
 }
 func (self class) SetDragPreview(control [1]gdclass.Control) { //gd:Control.set_drag_preview
 	r_args := struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_drag_preview), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_drag_preview, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) IsDragSuccessful() bool { //gd:Control.is_drag_successful
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_drag_successful), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_drag_successful, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) WarpMouse(position Vector2.XY) { //gd:Control.warp_mouse
 	r_args := struct{ position Vector2.XY }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.warp_mouse), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetShortcutContext(node [1]gdclass.Node) { //gd:Control.set_shortcut_context
 	r_args := struct{ node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(node[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_shortcut_context), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_shortcut_context, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }
 func (self class) GetShortcutContext() [1]gdclass.Node { //gd:Control.get_shortcut_context
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_shortcut_context), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_shortcut_context, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) UpdateMaximumSize() { //gd:Control.update_maximum_size
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update_maximum_size), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.update_maximum_size, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) UpdateMinimumSize() { //gd:Control.update_minimum_size
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update_minimum_size), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.update_minimum_size, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLayoutDirection(direction LayoutDirection) { //gd:Control.set_layout_direction
 	r_args := struct{ direction LayoutDirection }{direction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_layout_direction), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_layout_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayoutDirection() LayoutDirection { //gd:Control.get_layout_direction
 	r_args := struct{}{}
-	var r_ret = gdcast.To[LayoutDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_layout_direction), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[LayoutDirection](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_layout_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsLayoutRtl() bool { //gd:Control.is_layout_rtl
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_layout_rtl), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_layout_rtl, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutoTranslate(enable bool) { //gd:Control.set_auto_translate
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_auto_translate), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_auto_translate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoTranslating() bool { //gd:Control.is_auto_translating
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_auto_translating), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_auto_translating, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLocalizeNumeralSystem(enable bool) { //gd:Control.set_localize_numeral_system
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_localize_numeral_system), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_localize_numeral_system, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalizingNumeralSystem() bool { //gd:Control.is_localizing_numeral_system
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_localizing_numeral_system), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_localizing_numeral_system, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

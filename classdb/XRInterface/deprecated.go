@@ -4,12 +4,16 @@
 
 package XRInterface
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+)
 
 /*
 Returns true if this interface supports passthrough.
@@ -62,7 +66,7 @@ func (self Instance) StopPassthrough() { //gd:XRInterface.stop_passthrough
 // [GetSupportedEnvironmentBlendModes]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.GetSupportedEnvironmentBlendModes
 func (self class) IsPassthroughSupported() bool { //gd:XRInterface.is_passthrough_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_passthrough_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_passthrough_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -73,7 +77,7 @@ func (self class) IsPassthroughSupported() bool { //gd:XRInterface.is_passthroug
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) IsPassthroughEnabled() bool { //gd:XRInterface.is_passthrough_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_passthrough_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_passthrough_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -84,7 +88,7 @@ func (self class) IsPassthroughEnabled() bool { //gd:XRInterface.is_passthrough_
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) StartPassthrough() bool { //gd:XRInterface.start_passthrough
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.start_passthrough), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.start_passthrough, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -95,6 +99,6 @@ func (self class) StartPassthrough() bool { //gd:XRInterface.start_passthrough
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) StopPassthrough() { //gd:XRInterface.stop_passthrough
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop_passthrough), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop_passthrough, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

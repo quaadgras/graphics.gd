@@ -107,12 +107,12 @@ type Instance [1]gdclass.OpenXRSpatialMarkerTrackingCapability
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_qrcode_supported       gdextension.MethodForClass `hash:"2240911060"`
-	is_micro_qrcode_supported gdextension.MethodForClass `hash:"2240911060"`
-	is_aruco_supported        gdextension.MethodForClass `hash:"2240911060"`
-	is_april_tag_supported    gdextension.MethodForClass `hash:"2240911060"`
-	start_entity_discovery    gdextension.MethodForClass `hash:"3452714169"`
-	do_entity_update          gdextension.MethodForClass `hash:"3138044275"`
+	is_qrcode_supported       gdunsafe.Method `hash:"2240911060"`
+	is_micro_qrcode_supported gdunsafe.Method `hash:"2240911060"`
+	is_aruco_supported        gdunsafe.Method `hash:"2240911060"`
+	is_april_tag_supported    gdunsafe.Method `hash:"2240911060"`
+	start_entity_discovery    gdunsafe.Method `hash:"3452714169"`
+	do_entity_update          gdunsafe.Method `hash:"3138044275"`
 }
 
 func init() {
@@ -294,28 +294,28 @@ func New() Instance {
 
 func (self class) IsQrcodeSupported() bool { //gd:OpenXRSpatialMarkerTrackingCapability.is_qrcode_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_qrcode_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_qrcode_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsMicroQrcodeSupported() bool { //gd:OpenXRSpatialMarkerTrackingCapability.is_micro_qrcode_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_micro_qrcode_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_micro_qrcode_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsArucoSupported() bool { //gd:OpenXRSpatialMarkerTrackingCapability.is_aruco_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_aruco_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_aruco_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsAprilTagSupported() bool { //gd:OpenXRSpatialMarkerTrackingCapability.is_april_tag_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_april_tag_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_april_tag_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -328,7 +328,7 @@ func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data A
 		next_snapshot_query  gdextension.Object
 		user_callback        gdunsafe.Callable
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.start_entity_discovery), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.start_entity_discovery, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)|(gdunsafe.ShapeCallable<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())
@@ -344,7 +344,7 @@ func (self class) DoEntityUpdate(spatial_context RID.Any, component_data Array.C
 		next_snapshot_create gdextension.Object
 		next_snapshot_query  gdextension.Object
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.do_entity_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.do_entity_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())

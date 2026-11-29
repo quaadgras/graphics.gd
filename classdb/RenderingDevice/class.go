@@ -143,141 +143,141 @@ type Instance [1]gdclass.RenderingDevice
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	texture_create                           gdextension.MethodForClass `hash:"3709173589"`
-	texture_create_shared                    gdextension.MethodForClass `hash:"3178156134"`
-	texture_create_shared_from_slice         gdextension.MethodForClass `hash:"1808971279"`
-	texture_create_from_extension            gdextension.MethodForClass `hash:"3732868568"`
-	texture_update                           gdextension.MethodForClass `hash:"1349464008"`
-	texture_get_data                         gdextension.MethodForClass `hash:"1859412099"`
-	texture_get_data_async                   gdextension.MethodForClass `hash:"498832090"`
-	texture_is_format_supported_for_usage    gdextension.MethodForClass `hash:"2592520478"`
-	texture_is_shared                        gdextension.MethodForClass `hash:"3521089500"`
-	texture_is_valid                         gdextension.MethodForClass `hash:"3521089500"`
-	texture_set_discardable                  gdextension.MethodForClass `hash:"1265174801"`
-	texture_is_discardable                   gdextension.MethodForClass `hash:"3521089500"`
-	texture_copy                             gdextension.MethodForClass `hash:"2859522160"`
-	texture_clear                            gdextension.MethodForClass `hash:"3477703247"`
-	texture_resolve_multisample              gdextension.MethodForClass `hash:"3181288260"`
-	texture_get_format                       gdextension.MethodForClass `hash:"1374471690"`
-	texture_get_native_handle                gdextension.MethodForClass `hash:"3917799429"`
-	framebuffer_format_create                gdextension.MethodForClass `hash:"697032759"`
-	framebuffer_format_create_multipass      gdextension.MethodForClass `hash:"2647479094"`
-	framebuffer_format_create_empty          gdextension.MethodForClass `hash:"555930169"`
-	framebuffer_format_get_texture_samples   gdextension.MethodForClass `hash:"4223391010"`
-	framebuffer_create                       gdextension.MethodForClass `hash:"3284231055"`
-	framebuffer_create_multipass             gdextension.MethodForClass `hash:"1750306695"`
-	framebuffer_create_empty                 gdextension.MethodForClass `hash:"3058360618"`
-	framebuffer_get_format                   gdextension.MethodForClass `hash:"3917799429"`
-	framebuffer_is_valid                     gdextension.MethodForClass `hash:"4155700596"`
-	sampler_create                           gdextension.MethodForClass `hash:"2327892535"`
-	sampler_is_format_supported_for_filter   gdextension.MethodForClass `hash:"2247922238"`
-	vertex_buffer_create                     gdextension.MethodForClass `hash:"2089548973"`
-	vertex_format_create                     gdextension.MethodForClass `hash:"1242678479"`
-	vertex_array_create                      gdextension.MethodForClass `hash:"3799816279"`
-	index_buffer_create                      gdextension.MethodForClass `hash:"2368684885"`
-	index_array_create                       gdextension.MethodForClass `hash:"2256026069"`
-	shader_compile_spirv_from_source         gdextension.MethodForClass `hash:"1178973306"`
-	shader_compile_binary_from_spirv         gdextension.MethodForClass `hash:"134910450"`
-	shader_create_from_spirv                 gdextension.MethodForClass `hash:"342949005"`
-	shader_create_from_bytecode              gdextension.MethodForClass `hash:"1687031350"`
-	shader_create_placeholder                gdextension.MethodForClass `hash:"529393457"`
-	shader_get_vertex_input_attribute_mask   gdextension.MethodForClass `hash:"3917799429"`
-	uniform_buffer_create                    gdextension.MethodForClass `hash:"2089548973"`
-	storage_buffer_create                    gdextension.MethodForClass `hash:"1609052553"`
-	texture_buffer_create                    gdextension.MethodForClass `hash:"1470338698"`
-	uniform_set_create                       gdextension.MethodForClass `hash:"2280795797"`
-	uniform_set_is_valid                     gdextension.MethodForClass `hash:"3521089500"`
-	buffer_copy                              gdextension.MethodForClass `hash:"864257779"`
-	buffer_update                            gdextension.MethodForClass `hash:"3454956949"`
-	buffer_clear                             gdextension.MethodForClass `hash:"2452320800"`
-	buffer_get_data                          gdextension.MethodForClass `hash:"3101830688"`
-	buffer_get_data_async                    gdextension.MethodForClass `hash:"2370287848"`
-	buffer_get_device_address                gdextension.MethodForClass `hash:"3917799429"`
-	render_pipeline_create                   gdextension.MethodForClass `hash:"2385451958"`
-	render_pipeline_is_valid                 gdextension.MethodForClass `hash:"3521089500"`
-	compute_pipeline_create                  gdextension.MethodForClass `hash:"1448838280"`
-	compute_pipeline_is_valid                gdextension.MethodForClass `hash:"3521089500"`
-	raytracing_pipeline_create               gdextension.MethodForClass `hash:"1489129684"`
-	raytracing_pipeline_is_valid             gdextension.MethodForClass `hash:"3521089500"`
-	blas_create                              gdextension.MethodForClass `hash:"1010940044"`
-	tlas_create                              gdextension.MethodForClass `hash:"592780330"`
-	blas_build                               gdextension.MethodForClass `hash:"813180755"`
-	tlas_build                               gdextension.MethodForClass `hash:"261981775"`
-	hit_sbt_create                           gdextension.MethodForClass `hash:"2233757277"`
-	hit_sbt_set_pipeline                     gdextension.MethodForClass `hash:"3181288260"`
-	hit_sbt_range_alloc                      gdextension.MethodForClass `hash:"2722015314"`
-	hit_sbt_range_free                       gdextension.MethodForClass `hash:"3804025326"`
-	hit_sbt_range_update                     gdextension.MethodForClass `hash:"1332346675"`
-	screen_get_width                         gdextension.MethodForClass `hash:"1591665591"`
-	screen_get_height                        gdextension.MethodForClass `hash:"1591665591"`
-	screen_get_framebuffer_format            gdextension.MethodForClass `hash:"1591665591"`
-	draw_list_begin_for_screen               gdextension.MethodForClass `hash:"3988079995"`
-	draw_list_begin                          gdextension.MethodForClass `hash:"1317926357"`
-	draw_list_begin_split                    gdextension.MethodForClass `hash:"2406300660"`
-	draw_list_set_blend_constants            gdextension.MethodForClass `hash:"2878471219"`
-	draw_list_bind_render_pipeline           gdextension.MethodForClass `hash:"4040184819"`
-	draw_list_bind_uniform_set               gdextension.MethodForClass `hash:"749655778"`
-	draw_list_bind_vertex_array              gdextension.MethodForClass `hash:"4040184819"`
-	draw_list_bind_vertex_buffers_format     gdextension.MethodForClass `hash:"2008628980"`
-	draw_list_bind_index_array               gdextension.MethodForClass `hash:"4040184819"`
-	draw_list_set_push_constant              gdextension.MethodForClass `hash:"2772371345"`
-	draw_list_draw                           gdextension.MethodForClass `hash:"4230067973"`
-	draw_list_draw_indirect                  gdextension.MethodForClass `hash:"1092133571"`
-	draw_list_enable_scissor                 gdextension.MethodForClass `hash:"244650101"`
-	draw_list_disable_scissor                gdextension.MethodForClass `hash:"1286410249"`
-	draw_list_switch_to_next_pass            gdextension.MethodForClass `hash:"2455072627"`
-	draw_list_switch_to_next_pass_split      gdextension.MethodForClass `hash:"2865087369"`
-	draw_list_end                            gdextension.MethodForClass `hash:"3218959716"`
-	compute_list_begin                       gdextension.MethodForClass `hash:"2455072627"`
-	compute_list_bind_compute_pipeline       gdextension.MethodForClass `hash:"4040184819"`
-	compute_list_set_push_constant           gdextension.MethodForClass `hash:"2772371345"`
-	compute_list_bind_uniform_set            gdextension.MethodForClass `hash:"749655778"`
-	compute_list_dispatch                    gdextension.MethodForClass `hash:"4275841770"`
-	compute_list_dispatch_indirect           gdextension.MethodForClass `hash:"749655778"`
-	compute_list_add_barrier                 gdextension.MethodForClass `hash:"1286410249"`
-	compute_list_end                         gdextension.MethodForClass `hash:"3218959716"`
-	raytracing_list_begin                    gdextension.MethodForClass `hash:"2455072627"`
-	raytracing_list_bind_raytracing_pipeline gdextension.MethodForClass `hash:"4040184819"`
-	raytracing_list_set_push_constant        gdextension.MethodForClass `hash:"2772371345"`
-	raytracing_list_bind_uniform_set         gdextension.MethodForClass `hash:"749655778"`
-	raytracing_list_trace_rays               gdextension.MethodForClass `hash:"2559472681"`
-	raytracing_list_end                      gdextension.MethodForClass `hash:"3218959716"`
-	free_rid                                 gdextension.MethodForClass `hash:"2722037293"`
-	capture_timestamp                        gdextension.MethodForClass `hash:"83702148"`
-	get_captured_timestamps_count            gdextension.MethodForClass `hash:"3905245786"`
-	get_captured_timestamps_frame            gdextension.MethodForClass `hash:"3905245786"`
-	get_captured_timestamp_gpu_time          gdextension.MethodForClass `hash:"923996154"`
-	get_captured_timestamp_cpu_time          gdextension.MethodForClass `hash:"923996154"`
-	get_captured_timestamp_name              gdextension.MethodForClass `hash:"844755477"`
-	has_feature                              gdextension.MethodForClass `hash:"1772728326"`
-	limit_get                                gdextension.MethodForClass `hash:"1559202131"`
-	get_frame_delay                          gdextension.MethodForClass `hash:"3905245786"`
-	submit                                   gdextension.MethodForClass `hash:"3218959716"`
-	sync                                     gdextension.MethodForClass `hash:"3218959716"`
-	barrier                                  gdextension.MethodForClass `hash:"3718155691"`
-	full_barrier                             gdextension.MethodForClass `hash:"3218959716"`
-	create_local_device                      gdextension.MethodForClass `hash:"2846302423"`
-	set_resource_name                        gdextension.MethodForClass `hash:"2726140452"`
-	draw_command_begin_label                 gdextension.MethodForClass `hash:"1636512886"`
-	draw_command_insert_label                gdextension.MethodForClass `hash:"1636512886"`
-	draw_command_end_label                   gdextension.MethodForClass `hash:"3218959716"`
-	get_device_vendor_name                   gdextension.MethodForClass `hash:"201670096"`
-	get_device_name                          gdextension.MethodForClass `hash:"201670096"`
-	get_device_pipeline_cache_uuid           gdextension.MethodForClass `hash:"201670096"`
-	get_memory_usage                         gdextension.MethodForClass `hash:"251690689"`
-	get_driver_resource                      gdextension.MethodForClass `hash:"501815484"`
-	get_perf_report                          gdextension.MethodForClass `hash:"201670096"`
-	get_driver_and_device_memory_report      gdextension.MethodForClass `hash:"201670096"`
-	get_tracked_object_name                  gdextension.MethodForClass `hash:"844755477"`
-	get_tracked_object_type_count            gdextension.MethodForClass `hash:"3905245786"`
-	get_driver_total_memory                  gdextension.MethodForClass `hash:"3905245786"`
-	get_driver_allocation_count              gdextension.MethodForClass `hash:"3905245786"`
-	get_driver_memory_by_object_type         gdextension.MethodForClass `hash:"923996154"`
-	get_driver_allocs_by_object_type         gdextension.MethodForClass `hash:"923996154"`
-	get_device_total_memory                  gdextension.MethodForClass `hash:"3905245786"`
-	get_device_allocation_count              gdextension.MethodForClass `hash:"3905245786"`
-	get_device_memory_by_object_type         gdextension.MethodForClass `hash:"923996154"`
-	get_device_allocs_by_object_type         gdextension.MethodForClass `hash:"923996154"`
+	texture_create                           gdunsafe.Method `hash:"3709173589"`
+	texture_create_shared                    gdunsafe.Method `hash:"3178156134"`
+	texture_create_shared_from_slice         gdunsafe.Method `hash:"1808971279"`
+	texture_create_from_extension            gdunsafe.Method `hash:"3732868568"`
+	texture_update                           gdunsafe.Method `hash:"1349464008"`
+	texture_get_data                         gdunsafe.Method `hash:"1859412099"`
+	texture_get_data_async                   gdunsafe.Method `hash:"498832090"`
+	texture_is_format_supported_for_usage    gdunsafe.Method `hash:"2592520478"`
+	texture_is_shared                        gdunsafe.Method `hash:"3521089500"`
+	texture_is_valid                         gdunsafe.Method `hash:"3521089500"`
+	texture_set_discardable                  gdunsafe.Method `hash:"1265174801"`
+	texture_is_discardable                   gdunsafe.Method `hash:"3521089500"`
+	texture_copy                             gdunsafe.Method `hash:"2859522160"`
+	texture_clear                            gdunsafe.Method `hash:"3477703247"`
+	texture_resolve_multisample              gdunsafe.Method `hash:"3181288260"`
+	texture_get_format                       gdunsafe.Method `hash:"1374471690"`
+	texture_get_native_handle                gdunsafe.Method `hash:"3917799429"`
+	framebuffer_format_create                gdunsafe.Method `hash:"697032759"`
+	framebuffer_format_create_multipass      gdunsafe.Method `hash:"2647479094"`
+	framebuffer_format_create_empty          gdunsafe.Method `hash:"555930169"`
+	framebuffer_format_get_texture_samples   gdunsafe.Method `hash:"4223391010"`
+	framebuffer_create                       gdunsafe.Method `hash:"3284231055"`
+	framebuffer_create_multipass             gdunsafe.Method `hash:"1750306695"`
+	framebuffer_create_empty                 gdunsafe.Method `hash:"3058360618"`
+	framebuffer_get_format                   gdunsafe.Method `hash:"3917799429"`
+	framebuffer_is_valid                     gdunsafe.Method `hash:"4155700596"`
+	sampler_create                           gdunsafe.Method `hash:"2327892535"`
+	sampler_is_format_supported_for_filter   gdunsafe.Method `hash:"2247922238"`
+	vertex_buffer_create                     gdunsafe.Method `hash:"2089548973"`
+	vertex_format_create                     gdunsafe.Method `hash:"1242678479"`
+	vertex_array_create                      gdunsafe.Method `hash:"3799816279"`
+	index_buffer_create                      gdunsafe.Method `hash:"2368684885"`
+	index_array_create                       gdunsafe.Method `hash:"2256026069"`
+	shader_compile_spirv_from_source         gdunsafe.Method `hash:"1178973306"`
+	shader_compile_binary_from_spirv         gdunsafe.Method `hash:"134910450"`
+	shader_create_from_spirv                 gdunsafe.Method `hash:"342949005"`
+	shader_create_from_bytecode              gdunsafe.Method `hash:"1687031350"`
+	shader_create_placeholder                gdunsafe.Method `hash:"529393457"`
+	shader_get_vertex_input_attribute_mask   gdunsafe.Method `hash:"3917799429"`
+	uniform_buffer_create                    gdunsafe.Method `hash:"2089548973"`
+	storage_buffer_create                    gdunsafe.Method `hash:"1609052553"`
+	texture_buffer_create                    gdunsafe.Method `hash:"1470338698"`
+	uniform_set_create                       gdunsafe.Method `hash:"2280795797"`
+	uniform_set_is_valid                     gdunsafe.Method `hash:"3521089500"`
+	buffer_copy                              gdunsafe.Method `hash:"864257779"`
+	buffer_update                            gdunsafe.Method `hash:"3454956949"`
+	buffer_clear                             gdunsafe.Method `hash:"2452320800"`
+	buffer_get_data                          gdunsafe.Method `hash:"3101830688"`
+	buffer_get_data_async                    gdunsafe.Method `hash:"2370287848"`
+	buffer_get_device_address                gdunsafe.Method `hash:"3917799429"`
+	render_pipeline_create                   gdunsafe.Method `hash:"2385451958"`
+	render_pipeline_is_valid                 gdunsafe.Method `hash:"3521089500"`
+	compute_pipeline_create                  gdunsafe.Method `hash:"1448838280"`
+	compute_pipeline_is_valid                gdunsafe.Method `hash:"3521089500"`
+	raytracing_pipeline_create               gdunsafe.Method `hash:"1489129684"`
+	raytracing_pipeline_is_valid             gdunsafe.Method `hash:"3521089500"`
+	blas_create                              gdunsafe.Method `hash:"1010940044"`
+	tlas_create                              gdunsafe.Method `hash:"592780330"`
+	blas_build                               gdunsafe.Method `hash:"813180755"`
+	tlas_build                               gdunsafe.Method `hash:"261981775"`
+	hit_sbt_create                           gdunsafe.Method `hash:"2233757277"`
+	hit_sbt_set_pipeline                     gdunsafe.Method `hash:"3181288260"`
+	hit_sbt_range_alloc                      gdunsafe.Method `hash:"2722015314"`
+	hit_sbt_range_free                       gdunsafe.Method `hash:"3804025326"`
+	hit_sbt_range_update                     gdunsafe.Method `hash:"1332346675"`
+	screen_get_width                         gdunsafe.Method `hash:"1591665591"`
+	screen_get_height                        gdunsafe.Method `hash:"1591665591"`
+	screen_get_framebuffer_format            gdunsafe.Method `hash:"1591665591"`
+	draw_list_begin_for_screen               gdunsafe.Method `hash:"3988079995"`
+	draw_list_begin                          gdunsafe.Method `hash:"1317926357"`
+	draw_list_begin_split                    gdunsafe.Method `hash:"2406300660"`
+	draw_list_set_blend_constants            gdunsafe.Method `hash:"2878471219"`
+	draw_list_bind_render_pipeline           gdunsafe.Method `hash:"4040184819"`
+	draw_list_bind_uniform_set               gdunsafe.Method `hash:"749655778"`
+	draw_list_bind_vertex_array              gdunsafe.Method `hash:"4040184819"`
+	draw_list_bind_vertex_buffers_format     gdunsafe.Method `hash:"2008628980"`
+	draw_list_bind_index_array               gdunsafe.Method `hash:"4040184819"`
+	draw_list_set_push_constant              gdunsafe.Method `hash:"2772371345"`
+	draw_list_draw                           gdunsafe.Method `hash:"4230067973"`
+	draw_list_draw_indirect                  gdunsafe.Method `hash:"1092133571"`
+	draw_list_enable_scissor                 gdunsafe.Method `hash:"244650101"`
+	draw_list_disable_scissor                gdunsafe.Method `hash:"1286410249"`
+	draw_list_switch_to_next_pass            gdunsafe.Method `hash:"2455072627"`
+	draw_list_switch_to_next_pass_split      gdunsafe.Method `hash:"2865087369"`
+	draw_list_end                            gdunsafe.Method `hash:"3218959716"`
+	compute_list_begin                       gdunsafe.Method `hash:"2455072627"`
+	compute_list_bind_compute_pipeline       gdunsafe.Method `hash:"4040184819"`
+	compute_list_set_push_constant           gdunsafe.Method `hash:"2772371345"`
+	compute_list_bind_uniform_set            gdunsafe.Method `hash:"749655778"`
+	compute_list_dispatch                    gdunsafe.Method `hash:"4275841770"`
+	compute_list_dispatch_indirect           gdunsafe.Method `hash:"749655778"`
+	compute_list_add_barrier                 gdunsafe.Method `hash:"1286410249"`
+	compute_list_end                         gdunsafe.Method `hash:"3218959716"`
+	raytracing_list_begin                    gdunsafe.Method `hash:"2455072627"`
+	raytracing_list_bind_raytracing_pipeline gdunsafe.Method `hash:"4040184819"`
+	raytracing_list_set_push_constant        gdunsafe.Method `hash:"2772371345"`
+	raytracing_list_bind_uniform_set         gdunsafe.Method `hash:"749655778"`
+	raytracing_list_trace_rays               gdunsafe.Method `hash:"2559472681"`
+	raytracing_list_end                      gdunsafe.Method `hash:"3218959716"`
+	free_rid                                 gdunsafe.Method `hash:"2722037293"`
+	capture_timestamp                        gdunsafe.Method `hash:"83702148"`
+	get_captured_timestamps_count            gdunsafe.Method `hash:"3905245786"`
+	get_captured_timestamps_frame            gdunsafe.Method `hash:"3905245786"`
+	get_captured_timestamp_gpu_time          gdunsafe.Method `hash:"923996154"`
+	get_captured_timestamp_cpu_time          gdunsafe.Method `hash:"923996154"`
+	get_captured_timestamp_name              gdunsafe.Method `hash:"844755477"`
+	has_feature                              gdunsafe.Method `hash:"1772728326"`
+	limit_get                                gdunsafe.Method `hash:"1559202131"`
+	get_frame_delay                          gdunsafe.Method `hash:"3905245786"`
+	submit                                   gdunsafe.Method `hash:"3218959716"`
+	sync                                     gdunsafe.Method `hash:"3218959716"`
+	barrier                                  gdunsafe.Method `hash:"3718155691"`
+	full_barrier                             gdunsafe.Method `hash:"3218959716"`
+	create_local_device                      gdunsafe.Method `hash:"2846302423"`
+	set_resource_name                        gdunsafe.Method `hash:"2726140452"`
+	draw_command_begin_label                 gdunsafe.Method `hash:"1636512886"`
+	draw_command_insert_label                gdunsafe.Method `hash:"1636512886"`
+	draw_command_end_label                   gdunsafe.Method `hash:"3218959716"`
+	get_device_vendor_name                   gdunsafe.Method `hash:"201670096"`
+	get_device_name                          gdunsafe.Method `hash:"201670096"`
+	get_device_pipeline_cache_uuid           gdunsafe.Method `hash:"201670096"`
+	get_memory_usage                         gdunsafe.Method `hash:"251690689"`
+	get_driver_resource                      gdunsafe.Method `hash:"501815484"`
+	get_perf_report                          gdunsafe.Method `hash:"201670096"`
+	get_driver_and_device_memory_report      gdunsafe.Method `hash:"201670096"`
+	get_tracked_object_name                  gdunsafe.Method `hash:"844755477"`
+	get_tracked_object_type_count            gdunsafe.Method `hash:"3905245786"`
+	get_driver_total_memory                  gdunsafe.Method `hash:"3905245786"`
+	get_driver_allocation_count              gdunsafe.Method `hash:"3905245786"`
+	get_driver_memory_by_object_type         gdunsafe.Method `hash:"923996154"`
+	get_driver_allocs_by_object_type         gdunsafe.Method `hash:"923996154"`
+	get_device_total_memory                  gdunsafe.Method `hash:"3905245786"`
+	get_device_allocation_count              gdunsafe.Method `hash:"3905245786"`
+	get_device_memory_by_object_type         gdunsafe.Method `hash:"923996154"`
+	get_device_allocs_by_object_type         gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
@@ -2307,7 +2307,7 @@ func (self class) TextureCreate(format [1]gdclass.RDTextureFormat, view [1]gdcla
 		view   gdextension.Object
 		data   gdunsafe.Array
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureFormat(format[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])), pointers.Get(gd.InternalArray(data))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.texture_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(format[0].Anchor())
 	runtime.KeepAlive(view[0].Anchor())
@@ -2320,7 +2320,7 @@ func (self class) TextureCreateShared(view [1]gdclass.RDTextureView, with_textur
 		view         gdextension.Object
 		with_texture RID.Any
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])), with_texture}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_create_shared), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.texture_create_shared, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(view[0].Anchor())
 	var ret = r_ret
@@ -2335,7 +2335,7 @@ func (self class) TextureCreateSharedFromSlice(view [1]gdclass.RDTextureView, wi
 		mipmaps      int64
 		slice_type   Rendering.TextureSliceType
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])), with_texture, layer, mipmap, mipmaps, slice_type}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_create_shared_from_slice), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.texture_create_shared_from_slice, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(view[0].Anchor())
 	var ret = r_ret
@@ -2354,7 +2354,7 @@ func (self class) TextureCreateFromExtension(atype Rendering.TextureType, format
 		layers      int64
 		mipmaps     int64
 	}{atype, format, samples, usage_flags, image, width, height, depth, layers, mipmaps}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_create_from_extension), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeInt<<40)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.texture_create_from_extension, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2365,7 +2365,7 @@ func (self class) TextureUpdate(texture RID.Any, layer int64, data Packed.Bytes)
 		layer   int64
 		data    gdunsafe.PackedArray[byte]
 	}{texture, layer, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.texture_update, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = Error.Code(r_ret)
@@ -2376,7 +2376,7 @@ func (self class) TextureGetData(texture RID.Any, layer int64) Packed.Bytes { //
 		texture RID.Any
 		layer   int64
 	}{texture, layer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.texture_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.texture_get_data, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -2387,7 +2387,7 @@ func (self class) TextureGetDataAsync(texture RID.Any, layer int64, callback Cal
 		layer    int64
 		callback gdunsafe.Callable
 	}{texture, layer, pointers.Get(gd.InternalCallable(callback))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_get_data_async), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.texture_get_data_async, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callback)
 	var ret = Error.Code(r_ret)
@@ -2398,21 +2398,21 @@ func (self class) TextureIsFormatSupportedForUsage(format Rendering.DataFormat, 
 		format      Rendering.DataFormat
 		usage_flags Rendering.TextureUsageBits
 	}{format, usage_flags}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.texture_is_format_supported_for_usage), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.texture_is_format_supported_for_usage, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureIsShared(texture RID.Any) bool { //gd:RenderingDevice.texture_is_shared
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.texture_is_shared), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.texture_is_shared, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TextureIsValid(texture RID.Any) bool { //gd:RenderingDevice.texture_is_valid
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.texture_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.texture_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2422,12 +2422,12 @@ func (self class) TextureSetDiscardable(texture RID.Any, discardable bool) { //g
 		texture     RID.Any
 		discardable bool
 	}{texture, discardable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.texture_set_discardable), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.texture_set_discardable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TextureIsDiscardable(texture RID.Any) bool { //gd:RenderingDevice.texture_is_discardable
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.texture_is_discardable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.texture_is_discardable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2444,7 +2444,7 @@ func (self class) TextureCopy(from_texture RID.Any, to_texture RID.Any, from_pos
 		src_layer    int64
 		dst_layer    int64
 	}{from_texture, to_texture, from_pos, to_pos, size, src_mipmap, dst_mipmap, src_layer, dst_layer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_copy), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeVector3<<16)|(gdextension.SizeVector3<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.texture_copy, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeVector3<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2458,7 +2458,7 @@ func (self class) TextureClear(texture RID.Any, color Color.RGBA, base_mipmap in
 		base_layer   int64
 		layer_count  int64
 	}{texture, color, base_mipmap, mipmap_count, base_layer, layer_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_clear), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.texture_clear, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2468,14 +2468,14 @@ func (self class) TextureResolveMultisample(from_texture RID.Any, to_texture RID
 		from_texture RID.Any
 		to_texture   RID.Any
 	}{from_texture, to_texture}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.texture_resolve_multisample), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.texture_resolve_multisample, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) TextureGetFormat(texture RID.Any) [1]gdclass.RDTextureFormat { //gd:RenderingDevice.texture_get_format
 	r_args := struct{ texture RID.Any }{texture}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.texture_get_format), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.texture_get_format, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RDTextureFormat{gdclass.NewRDTextureFormat(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -2485,7 +2485,7 @@ func (self class) FramebufferFormatCreate(attachments Array.Contains[[1]gdclass.
 		attachments gdunsafe.Array
 		view_count  int64
 	}{pointers.Get(gd.InternalArray(attachments)), view_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_create), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.framebuffer_format_create, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(attachments)
 	var ret = r_ret
@@ -2497,7 +2497,7 @@ func (self class) FramebufferFormatCreateMultipass(attachments Array.Contains[[1
 		passes      gdunsafe.Array
 		view_count  int64
 	}{pointers.Get(gd.InternalArray(attachments)), pointers.Get(gd.InternalArray(passes)), view_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_create_multipass), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.framebuffer_format_create_multipass, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(attachments)
 	runtime.KeepAlive(passes)
@@ -2506,7 +2506,7 @@ func (self class) FramebufferFormatCreateMultipass(attachments Array.Contains[[1
 }
 func (self class) FramebufferFormatCreateEmpty(samples Rendering.TextureSamples) int64 { //gd:RenderingDevice.framebuffer_format_create_empty
 	r_args := struct{ samples Rendering.TextureSamples }{samples}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_create_empty), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.framebuffer_format_create_empty, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2516,7 +2516,7 @@ func (self class) FramebufferFormatGetTextureSamples(format int64, render_pass i
 		format      int64
 		render_pass int64
 	}{format, render_pass}
-	var r_ret = gdcast.To[Rendering.TextureSamples](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_format_get_texture_samples), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.TextureSamples](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.framebuffer_format_get_texture_samples, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2527,7 +2527,7 @@ func (self class) FramebufferCreate(textures Array.Contains[RID.Any], validate_w
 		validate_with_format int64
 		view_count           int64
 	}{pointers.Get(gd.InternalArray(textures)), validate_with_format, view_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.framebuffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.framebuffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(textures)
 	var ret = r_ret
@@ -2540,7 +2540,7 @@ func (self class) FramebufferCreateMultipass(textures Array.Contains[RID.Any], p
 		validate_with_format int64
 		view_count           int64
 	}{pointers.Get(gd.InternalArray(textures)), pointers.Get(gd.InternalArray(passes)), validate_with_format, view_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.framebuffer_create_multipass), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.framebuffer_create_multipass, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(textures)
 	runtime.KeepAlive(passes)
@@ -2553,28 +2553,28 @@ func (self class) FramebufferCreateEmpty(size Vector2i.XY, samples Rendering.Tex
 		samples              Rendering.TextureSamples
 		validate_with_format int64
 	}{size, samples, validate_with_format}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.framebuffer_create_empty), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.framebuffer_create_empty, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FramebufferGetFormat(framebuffer RID.Any) int64 { //gd:RenderingDevice.framebuffer_get_format
 	r_args := struct{ framebuffer RID.Any }{framebuffer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.framebuffer_get_format), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.framebuffer_get_format, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FramebufferIsValid(framebuffer RID.Any) bool { //gd:RenderingDevice.framebuffer_is_valid
 	r_args := struct{ framebuffer RID.Any }{framebuffer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.framebuffer_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.framebuffer_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SamplerCreate(state [1]gdclass.RDSamplerState) RID.Any { //gd:RenderingDevice.sampler_create
 	r_args := struct{ state gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetRDSamplerState(state[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.sampler_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.sampler_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(state[0].Anchor())
 	var ret = r_ret
@@ -2585,7 +2585,7 @@ func (self class) SamplerIsFormatSupportedForFilter(format Rendering.DataFormat,
 		format         Rendering.DataFormat
 		sampler_filter Rendering.SamplerFilter
 	}{format, sampler_filter}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.sampler_is_format_supported_for_filter), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.sampler_is_format_supported_for_filter, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2596,7 +2596,7 @@ func (self class) VertexBufferCreate(size_bytes int64, data Packed.Bytes, creati
 		data          gdunsafe.PackedArray[byte]
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), creation_bits}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.vertex_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.vertex_buffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
@@ -2604,7 +2604,7 @@ func (self class) VertexBufferCreate(size_bytes int64, data Packed.Bytes, creati
 }
 func (self class) VertexFormatCreate(vertex_descriptions Array.Contains[[1]gdclass.RDVertexAttribute]) int64 { //gd:RenderingDevice.vertex_format_create
 	r_args := struct{ vertex_descriptions gdunsafe.Array }{pointers.Get(gd.InternalArray(vertex_descriptions))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.vertex_format_create), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.vertex_format_create, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertex_descriptions)
 	var ret = r_ret
@@ -2617,7 +2617,7 @@ func (self class) VertexArrayCreate(vertex_count int64, vertex_format int64, src
 		src_buffers   gdunsafe.Array
 		offsets       gdunsafe.PackedArray[int64]
 	}{vertex_count, vertex_format, pointers.Get(gd.InternalArray(src_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.vertex_array_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.vertex_array_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_buffers)
 	runtime.KeepAlive(offsets)
@@ -2632,7 +2632,7 @@ func (self class) IndexBufferCreate(size_indices int64, format Rendering.IndexBu
 		use_restart_indices bool
 		creation_bits       Rendering.BufferCreationBits
 	}{size_indices, format, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), use_restart_indices, creation_bits}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.index_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.index_buffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
@@ -2644,7 +2644,7 @@ func (self class) IndexArrayCreate(index_buffer RID.Any, index_offset int64, ind
 		index_offset int64
 		index_count  int64
 	}{index_buffer, index_offset, index_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.index_array_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.index_array_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2654,7 +2654,7 @@ func (self class) ShaderCompileSpirvFromSource(shader_source [1]gdclass.RDShader
 		shader_source gdextension.Object
 		allow_cache   bool
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSource(shader_source[0])[0])), allow_cache}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.shader_compile_spirv_from_source), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.shader_compile_spirv_from_source, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shader_source[0].Anchor())
 	var ret = [1]gdclass.RDShaderSPIRV{gdclass.NewRDShaderSPIRV(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -2665,7 +2665,7 @@ func (self class) ShaderCompileBinaryFromSpirv(spirv_data [1]gdclass.RDShaderSPI
 		spirv_data gdextension.Object
 		name       gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(spirv_data[0])[0])), pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.shader_compile_binary_from_spirv), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.shader_compile_binary_from_spirv, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(spirv_data[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2677,7 +2677,7 @@ func (self class) ShaderCreateFromSpirv(spirv_data [1]gdclass.RDShaderSPIRV, nam
 		spirv_data gdextension.Object
 		name       gdunsafe.String
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetRDShaderSPIRV(spirv_data[0])[0])), pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.shader_create_from_spirv), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.shader_create_from_spirv, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(spirv_data[0].Anchor())
 	runtime.KeepAlive(name)
@@ -2689,7 +2689,7 @@ func (self class) ShaderCreateFromBytecode(binary_data Packed.Bytes, placeholder
 		binary_data     gdunsafe.PackedArray[byte]
 		placeholder_rid RID.Any
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](binary_data.Array))), placeholder_rid}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.shader_create_from_bytecode), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizePackedArray<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.shader_create_from_bytecode, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(binary_data)
 	var ret = r_ret
@@ -2697,14 +2697,14 @@ func (self class) ShaderCreateFromBytecode(binary_data Packed.Bytes, placeholder
 }
 func (self class) ShaderCreatePlaceholder() RID.Any { //gd:RenderingDevice.shader_create_placeholder
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.shader_create_placeholder), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.shader_create_placeholder, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShaderGetVertexInputAttributeMask(shader RID.Any) int64 { //gd:RenderingDevice.shader_get_vertex_input_attribute_mask
 	r_args := struct{ shader RID.Any }{shader}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.shader_get_vertex_input_attribute_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.shader_get_vertex_input_attribute_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2715,7 +2715,7 @@ func (self class) UniformBufferCreate(size_bytes int64, data Packed.Bytes, creat
 		data          gdunsafe.PackedArray[byte]
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), creation_bits}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.uniform_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.uniform_buffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
@@ -2728,7 +2728,7 @@ func (self class) StorageBufferCreate(size_bytes int64, data Packed.Bytes, usage
 		usage         Rendering.StorageBufferUsage
 		creation_bits Rendering.BufferCreationBits
 	}{size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), usage, creation_bits}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.storage_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.storage_buffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
@@ -2740,7 +2740,7 @@ func (self class) TextureBufferCreate(size_bytes int64, format Rendering.DataFor
 		format     Rendering.DataFormat
 		data       gdunsafe.PackedArray[byte]
 	}{size_bytes, format, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.texture_buffer_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.texture_buffer_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
@@ -2752,7 +2752,7 @@ func (self class) UniformSetCreate(uniforms Array.Contains[[1]gdclass.RDUniform]
 		shader     RID.Any
 		shader_set int64
 	}{pointers.Get(gd.InternalArray(uniforms)), shader, shader_set}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.uniform_set_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.uniform_set_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(uniforms)
 	var ret = r_ret
@@ -2760,7 +2760,7 @@ func (self class) UniformSetCreate(uniforms Array.Contains[[1]gdclass.RDUniform]
 }
 func (self class) UniformSetIsValid(uniform_set RID.Any) bool { //gd:RenderingDevice.uniform_set_is_valid
 	r_args := struct{ uniform_set RID.Any }{uniform_set}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.uniform_set_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.uniform_set_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2773,7 +2773,7 @@ func (self class) BufferCopy(src_buffer RID.Any, dst_buffer RID.Any, src_offset 
 		dst_offset int64
 		size       int64
 	}{src_buffer, dst_buffer, src_offset, dst_offset, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_copy), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.buffer_copy, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2785,7 +2785,7 @@ func (self class) BufferUpdate(buffer RID.Any, offset int64, size_bytes int64, d
 		size_bytes int64
 		data       gdunsafe.PackedArray[byte]
 	}{buffer, offset, size_bytes, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.buffer_update, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = Error.Code(r_ret)
@@ -2797,7 +2797,7 @@ func (self class) BufferClear(buffer RID.Any, offset int64, size_bytes int64) Er
 		offset     int64
 		size_bytes int64
 	}{buffer, offset, size_bytes}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_clear), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.buffer_clear, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2808,7 +2808,7 @@ func (self class) BufferGetData(buffer RID.Any, offset_bytes int64, size_bytes i
 		offset_bytes int64
 		size_bytes   int64
 	}{buffer, offset_bytes, size_bytes}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.buffer_get_data), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.buffer_get_data, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -2820,7 +2820,7 @@ func (self class) BufferGetDataAsync(buffer RID.Any, callback Callable.Function,
 		offset_bytes int64
 		size_bytes   int64
 	}{buffer, pointers.Get(gd.InternalCallable(callback)), offset_bytes, size_bytes}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_get_data_async), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.buffer_get_data_async, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callback)
 	var ret = Error.Code(r_ret)
@@ -2828,7 +2828,7 @@ func (self class) BufferGetDataAsync(buffer RID.Any, callback Callable.Function,
 }
 func (self class) BufferGetDeviceAddress(buffer RID.Any) int64 { //gd:RenderingDevice.buffer_get_device_address
 	r_args := struct{ buffer RID.Any }{buffer}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.buffer_get_device_address), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.buffer_get_device_address, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2847,7 +2847,7 @@ func (self class) RenderPipelineCreate(shader RID.Any, framebuffer_format int64,
 		for_render_pass          int64
 		specialization_constants gdunsafe.Array
 	}{shader, framebuffer_format, vertex_format, primitive, gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineRasterizationState(rasterization_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineMultisampleState(multisample_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineDepthStencilState(stencil_state[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineColorBlendState(color_blend_state[0])[0])), dynamic_state_flags, for_render_pass, pointers.Get(gd.InternalArray(specialization_constants))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.render_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeObject<<20)|(gdextension.SizeObject<<24)|(gdextension.SizeObject<<28)|(gdextension.SizeObject<<32)|(gdextension.SizeInt<<36)|(gdextension.SizeInt<<40)|(gdextension.SizeArray<<44)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.render_pipeline_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeObject<<20)|(gdunsafe.ShapeObject<<24)|(gdunsafe.ShapeObject<<28)|(gdunsafe.ShapeObject<<32)|(gdunsafe.ShapeInt<<36)|(gdunsafe.ShapeInt<<40)|(gdunsafe.ShapeArray<<44)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(rasterization_state[0].Anchor())
 	runtime.KeepAlive(multisample_state[0].Anchor())
@@ -2859,7 +2859,7 @@ func (self class) RenderPipelineCreate(shader RID.Any, framebuffer_format int64,
 }
 func (self class) RenderPipelineIsValid(render_pipeline RID.Any) bool { //gd:RenderingDevice.render_pipeline_is_valid
 	r_args := struct{ render_pipeline RID.Any }{render_pipeline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.render_pipeline_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.render_pipeline_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2869,7 +2869,7 @@ func (self class) ComputePipelineCreate(shader RID.Any, specialization_constants
 		shader                   RID.Any
 		specialization_constants gdunsafe.Array
 	}{shader, pointers.Get(gd.InternalArray(specialization_constants))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.compute_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.compute_pipeline_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(specialization_constants)
 	var ret = r_ret
@@ -2877,7 +2877,7 @@ func (self class) ComputePipelineCreate(shader RID.Any, specialization_constants
 }
 func (self class) ComputePipelineIsValid(compute_pipeline RID.Any) bool { //gd:RenderingDevice.compute_pipeline_is_valid
 	r_args := struct{ compute_pipeline RID.Any }{compute_pipeline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.compute_pipeline_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.compute_pipeline_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2889,7 +2889,7 @@ func (self class) RaytracingPipelineCreate(raygen_shaders Array.Contains[[1]gdcl
 		hit_groups                gdunsafe.Array
 		max_trace_recursion_depth int64
 	}{pointers.Get(gd.InternalArray(raygen_shaders)), pointers.Get(gd.InternalArray(miss_shaders)), pointers.Get(gd.InternalArray(hit_groups)), max_trace_recursion_depth}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.raytracing_pipeline_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.raytracing_pipeline_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(raygen_shaders)
 	runtime.KeepAlive(miss_shaders)
@@ -2899,7 +2899,7 @@ func (self class) RaytracingPipelineCreate(raygen_shaders Array.Contains[[1]gdcl
 }
 func (self class) RaytracingPipelineIsValid(raytracing_pipeline RID.Any) bool { //gd:RenderingDevice.raytracing_pipeline_is_valid
 	r_args := struct{ raytracing_pipeline RID.Any }{raytracing_pipeline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.raytracing_pipeline_is_valid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.raytracing_pipeline_is_valid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2909,7 +2909,7 @@ func (self class) BlasCreate(geometries Array.Contains[[1]gdclass.RDAcceleration
 		geometries gdunsafe.Array
 		flags      Rendering.AccelerationStructureFlagBits
 	}{pointers.Get(gd.InternalArray(geometries)), flags}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.blas_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.blas_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(geometries)
 	var ret = r_ret
@@ -2920,14 +2920,14 @@ func (self class) TlasCreate(max_instance_count int64, flags Rendering.Accelerat
 		max_instance_count int64
 		flags              Rendering.AccelerationStructureFlagBits
 	}{max_instance_count, flags}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.tlas_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.tlas_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BlasBuild(blas RID.Any) Error.Code { //gd:RenderingDevice.blas_build
 	r_args := struct{ blas RID.Any }{blas}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.blas_build), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.blas_build, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2937,7 +2937,7 @@ func (self class) TlasBuild(tlas RID.Any, instances Array.Contains[[1]gdclass.RD
 		tlas      RID.Any
 		instances gdunsafe.Array
 	}{tlas, pointers.Get(gd.InternalArray(instances))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.tlas_build), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.tlas_build, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(instances)
 	var ret = Error.Code(r_ret)
@@ -2948,7 +2948,7 @@ func (self class) HitSbtCreate(raytracing_pipeline RID.Any, initial_hit_group_ca
 		raytracing_pipeline        RID.Any
 		initial_hit_group_capacity int64
 	}{raytracing_pipeline, initial_hit_group_capacity}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.hit_sbt_create), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.hit_sbt_create, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2958,7 +2958,7 @@ func (self class) HitSbtSetPipeline(hit_sbt RID.Any, raytracing_pipeline RID.Any
 		hit_sbt             RID.Any
 		raytracing_pipeline RID.Any
 	}{hit_sbt, raytracing_pipeline}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_sbt_set_pipeline), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.hit_sbt_set_pipeline, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2968,7 +2968,7 @@ func (self class) HitSbtRangeAlloc(hit_sbt RID.Any, hit_group_count int64) int64
 		hit_sbt         RID.Any
 		hit_group_count int64
 	}{hit_sbt, hit_group_count}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_sbt_range_alloc), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.hit_sbt_range_alloc, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -2978,7 +2978,7 @@ func (self class) HitSbtRangeFree(hit_sbt RID.Any, arange int64) Error.Code { //
 		hit_sbt RID.Any
 		arange  int64
 	}{hit_sbt, arange}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_sbt_range_free), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.hit_sbt_range_free, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2990,7 +2990,7 @@ func (self class) HitSbtRangeUpdate(hit_sbt RID.Any, arange int64, offset int64,
 		offset            int64
 		hit_group_indices gdunsafe.PackedArray[int32]
 	}{hit_sbt, arange, offset, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](hit_group_indices))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.hit_sbt_range_update), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.hit_sbt_range_update, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hit_group_indices)
 	var ret = Error.Code(r_ret)
@@ -2998,21 +2998,21 @@ func (self class) HitSbtRangeUpdate(hit_sbt RID.Any, arange int64, offset int64,
 }
 func (self class) ScreenGetWidth(screen int64) int64 { //gd:RenderingDevice.screen_get_width
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.screen_get_width), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.screen_get_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetHeight(screen int64) int64 { //gd:RenderingDevice.screen_get_height
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.screen_get_height), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.screen_get_height, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetFramebufferFormat(screen int64) int64 { //gd:RenderingDevice.screen_get_framebuffer_format
 	r_args := struct{ screen int64 }{screen}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.screen_get_framebuffer_format), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.screen_get_framebuffer_format, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3022,7 +3022,7 @@ func (self class) DrawListBeginForScreen(screen int64, clear_color Color.RGBA) i
 		screen      int64
 		clear_color Color.RGBA
 	}{screen, clear_color}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.draw_list_begin_for_screen), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.draw_list_begin_for_screen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3037,7 +3037,7 @@ func (self class) DrawListBegin(framebuffer RID.Any, draw_flags Rendering.DrawFl
 		region              Rect2.PositionSize
 		breadcrumb          int64
 	}{framebuffer, draw_flags, pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](clear_color_values)), clear_depth_value, clear_stencil_value, region, breadcrumb}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.draw_list_begin), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeRect2<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.draw_list_begin, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeRect2<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(clear_color_values)
 	var ret = r_ret
@@ -3048,7 +3048,7 @@ func (self class) DrawListSetBlendConstants(draw_list int64, color Color.RGBA) {
 		draw_list int64
 		color     Color.RGBA
 	}{draw_list, color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_set_blend_constants), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_set_blend_constants, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListBindRenderPipeline(draw_list int64, render_pipeline RID.Any) { //gd:RenderingDevice.draw_list_bind_render_pipeline
@@ -3056,7 +3056,7 @@ func (self class) DrawListBindRenderPipeline(draw_list int64, render_pipeline RI
 		draw_list       int64
 		render_pipeline RID.Any
 	}{draw_list, render_pipeline}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_render_pipeline), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_bind_render_pipeline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListBindUniformSet(draw_list int64, uniform_set RID.Any, set_index int64) { //gd:RenderingDevice.draw_list_bind_uniform_set
@@ -3065,7 +3065,7 @@ func (self class) DrawListBindUniformSet(draw_list int64, uniform_set RID.Any, s
 		uniform_set RID.Any
 		set_index   int64
 	}{draw_list, uniform_set, set_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_uniform_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_bind_uniform_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListBindVertexArray(draw_list int64, vertex_array RID.Any) { //gd:RenderingDevice.draw_list_bind_vertex_array
@@ -3073,7 +3073,7 @@ func (self class) DrawListBindVertexArray(draw_list int64, vertex_array RID.Any)
 		draw_list    int64
 		vertex_array RID.Any
 	}{draw_list, vertex_array}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_vertex_array), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_bind_vertex_array, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListBindVertexBuffersFormat(draw_list int64, vertex_format int64, vertex_count int64, vertex_buffers Array.Contains[RID.Any], offsets Packed.Array[int64]) { //gd:RenderingDevice.draw_list_bind_vertex_buffers_format
@@ -3084,7 +3084,7 @@ func (self class) DrawListBindVertexBuffersFormat(draw_list int64, vertex_format
 		vertex_buffers gdunsafe.Array
 		offsets        gdunsafe.PackedArray[int64]
 	}{draw_list, vertex_format, vertex_count, pointers.Get(gd.InternalArray(vertex_buffers)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](offsets))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_vertex_buffers_format), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeArray<<16)|(gdextension.SizePackedArray<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_bind_vertex_buffers_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeArray<<16)|(gdunsafe.ShapePackedArray<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertex_buffers)
 	runtime.KeepAlive(offsets)
@@ -3094,7 +3094,7 @@ func (self class) DrawListBindIndexArray(draw_list int64, index_array RID.Any) {
 		draw_list   int64
 		index_array RID.Any
 	}{draw_list, index_array}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_bind_index_array), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_bind_index_array, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListSetPushConstant(draw_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.draw_list_set_push_constant
@@ -3103,7 +3103,7 @@ func (self class) DrawListSetPushConstant(draw_list int64, buffer Packed.Bytes, 
 		buffer     gdunsafe.PackedArray[byte]
 		size_bytes int64
 	}{draw_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_set_push_constant, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 }
@@ -3114,7 +3114,7 @@ func (self class) DrawListDraw(draw_list int64, use_indices bool, instances int6
 		instances               int64
 		procedural_vertex_count int64
 	}{draw_list, use_indices, instances, procedural_vertex_count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_draw), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListDrawIndirect(draw_list int64, use_indices bool, buffer RID.Any, offset int64, draw_count int64, stride int64) { //gd:RenderingDevice.draw_list_draw_indirect
@@ -3126,7 +3126,7 @@ func (self class) DrawListDrawIndirect(draw_list int64, use_indices bool, buffer
 		draw_count  int64
 		stride      int64
 	}{draw_list, use_indices, buffer, offset, draw_count, stride}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_draw_indirect), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_draw_indirect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListEnableScissor(draw_list int64, rect Rect2.PositionSize) { //gd:RenderingDevice.draw_list_enable_scissor
@@ -3134,29 +3134,29 @@ func (self class) DrawListEnableScissor(draw_list int64, rect Rect2.PositionSize
 		draw_list int64
 		rect      Rect2.PositionSize
 	}{draw_list, rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_enable_scissor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_enable_scissor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListDisableScissor(draw_list int64) { //gd:RenderingDevice.draw_list_disable_scissor
 	r_args := struct{ draw_list int64 }{draw_list}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_disable_scissor), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_disable_scissor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListSwitchToNextPass() int64 { //gd:RenderingDevice.draw_list_switch_to_next_pass
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.draw_list_switch_to_next_pass), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.draw_list_switch_to_next_pass, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DrawListEnd() { //gd:RenderingDevice.draw_list_end
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_list_end), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_list_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListBegin() int64 { //gd:RenderingDevice.compute_list_begin
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.compute_list_begin), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.compute_list_begin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3166,7 +3166,7 @@ func (self class) ComputeListBindComputePipeline(compute_list int64, compute_pip
 		compute_list     int64
 		compute_pipeline RID.Any
 	}{compute_list, compute_pipeline}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_bind_compute_pipeline), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_bind_compute_pipeline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListSetPushConstant(compute_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.compute_list_set_push_constant
@@ -3175,7 +3175,7 @@ func (self class) ComputeListSetPushConstant(compute_list int64, buffer Packed.B
 		buffer       gdunsafe.PackedArray[byte]
 		size_bytes   int64
 	}{compute_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_set_push_constant, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 }
@@ -3185,7 +3185,7 @@ func (self class) ComputeListBindUniformSet(compute_list int64, uniform_set RID.
 		uniform_set  RID.Any
 		set_index    int64
 	}{compute_list, uniform_set, set_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_bind_uniform_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_bind_uniform_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListDispatch(compute_list int64, x_groups int64, y_groups int64, z_groups int64) { //gd:RenderingDevice.compute_list_dispatch
@@ -3195,7 +3195,7 @@ func (self class) ComputeListDispatch(compute_list int64, x_groups int64, y_grou
 		y_groups     int64
 		z_groups     int64
 	}{compute_list, x_groups, y_groups, z_groups}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_dispatch), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_dispatch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListDispatchIndirect(compute_list int64, buffer RID.Any, offset int64) { //gd:RenderingDevice.compute_list_dispatch_indirect
@@ -3204,22 +3204,22 @@ func (self class) ComputeListDispatchIndirect(compute_list int64, buffer RID.Any
 		buffer       RID.Any
 		offset       int64
 	}{compute_list, buffer, offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_dispatch_indirect), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_dispatch_indirect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListAddBarrier(compute_list int64) { //gd:RenderingDevice.compute_list_add_barrier
 	r_args := struct{ compute_list int64 }{compute_list}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_add_barrier), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_add_barrier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListEnd() { //gd:RenderingDevice.compute_list_end
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.compute_list_end), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.compute_list_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RaytracingListBegin() int64 { //gd:RenderingDevice.raytracing_list_begin
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.raytracing_list_begin), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.raytracing_list_begin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3229,7 +3229,7 @@ func (self class) RaytracingListBindRaytracingPipeline(raytracing_list int64, ra
 		raytracing_list     int64
 		raytracing_pipeline RID.Any
 	}{raytracing_list, raytracing_pipeline}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_bind_raytracing_pipeline), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.raytracing_list_bind_raytracing_pipeline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RaytracingListSetPushConstant(raytracing_list int64, buffer Packed.Bytes, size_bytes int64) { //gd:RenderingDevice.raytracing_list_set_push_constant
@@ -3238,7 +3238,7 @@ func (self class) RaytracingListSetPushConstant(raytracing_list int64, buffer Pa
 		buffer          gdunsafe.PackedArray[byte]
 		size_bytes      int64
 	}{raytracing_list, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), size_bytes}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_set_push_constant), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.raytracing_list_set_push_constant, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 }
@@ -3248,7 +3248,7 @@ func (self class) RaytracingListBindUniformSet(raytracing_list int64, uniform_se
 		uniform_set     RID.Any
 		set_index       int64
 	}{raytracing_list, uniform_set, set_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_bind_uniform_set), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.raytracing_list_bind_uniform_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RaytracingListTraceRays(raytracing_list int64, raygen_shader_index int64, hit_sbt RID.Any, width int64, height int64, depth int64) { //gd:RenderingDevice.raytracing_list_trace_rays
@@ -3260,94 +3260,94 @@ func (self class) RaytracingListTraceRays(raytracing_list int64, raygen_shader_i
 		height              int64
 		depth               int64
 	}{raytracing_list, raygen_shader_index, hit_sbt, width, height, depth}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_trace_rays), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.raytracing_list_trace_rays, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RaytracingListEnd() { //gd:RenderingDevice.raytracing_list_end
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.raytracing_list_end), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.raytracing_list_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FreeRid(rid RID.Any) { //gd:RenderingDevice.free_rid
 	r_args := struct{ rid RID.Any }{rid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.free_rid), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.free_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CaptureTimestamp(name String.Readable) { //gd:RenderingDevice.capture_timestamp
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.capture_timestamp), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.capture_timestamp, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetCapturedTimestampsCount() int64 { //gd:RenderingDevice.get_captured_timestamps_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_captured_timestamps_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_captured_timestamps_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCapturedTimestampsFrame() int64 { //gd:RenderingDevice.get_captured_timestamps_frame
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_captured_timestamps_frame), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_captured_timestamps_frame, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCapturedTimestampGpuTime(index int64) int64 { //gd:RenderingDevice.get_captured_timestamp_gpu_time
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_captured_timestamp_gpu_time), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_captured_timestamp_gpu_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCapturedTimestampCpuTime(index int64) int64 { //gd:RenderingDevice.get_captured_timestamp_cpu_time
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_captured_timestamp_cpu_time), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_captured_timestamp_cpu_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCapturedTimestampName(index int64) String.Readable { //gd:RenderingDevice.get_captured_timestamp_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_captured_timestamp_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_captured_timestamp_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) HasFeature(feature Rendering.Features) bool { //gd:RenderingDevice.has_feature
 	r_args := struct{ feature Rendering.Features }{feature}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_feature), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) LimitGet(limit Rendering.Limit) int64 { //gd:RenderingDevice.limit_get
 	r_args := struct{ limit Rendering.Limit }{limit}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.limit_get), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.limit_get, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFrameDelay() int64 { //gd:RenderingDevice.get_frame_delay
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_frame_delay), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_frame_delay, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Submit() { //gd:RenderingDevice.submit
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.submit), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.submit, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Sync() { //gd:RenderingDevice.sync
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.sync), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.sync, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CreateLocalDevice() [1]gdclass.RenderingDevice { //gd:RenderingDevice.create_local_device
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_local_device), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_local_device, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RenderingDevice{gdclass.NewRenderingDevice(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -3357,7 +3357,7 @@ func (self class) SetResourceName(id RID.Any, name String.Readable) { //gd:Rende
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_resource_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_resource_name, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -3366,39 +3366,39 @@ func (self class) DrawCommandBeginLabel(name String.Readable, color Color.RGBA) 
 		name  gdunsafe.String
 		color Color.RGBA
 	}{pointers.Get(gd.InternalString(name)), color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_command_begin_label), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_command_begin_label, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) DrawCommandEndLabel() { //gd:RenderingDevice.draw_command_end_label
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw_command_end_label), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw_command_end_label, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeviceVendorName() String.Readable { //gd:RenderingDevice.get_device_vendor_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_vendor_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_device_vendor_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDeviceName() String.Readable { //gd:RenderingDevice.get_device_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_device_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDevicePipelineCacheUuid() String.Readable { //gd:RenderingDevice.get_device_pipeline_cache_uuid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_device_pipeline_cache_uuid), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_device_pipeline_cache_uuid, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetMemoryUsage(atype Rendering.MemoryType) int64 { //gd:RenderingDevice.get_memory_usage
 	r_args := struct{ atype Rendering.MemoryType }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_memory_usage), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_memory_usage, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -3409,91 +3409,91 @@ func (self class) GetDriverResource(resource Rendering.DriverResource, rid RID.A
 		rid      RID.Any
 		index    int64
 	}{resource, rid, index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_driver_resource), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_driver_resource, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPerfReport() String.Readable { //gd:RenderingDevice.get_perf_report
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_perf_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_perf_report, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDriverAndDeviceMemoryReport() String.Readable { //gd:RenderingDevice.get_driver_and_device_memory_report
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_driver_and_device_memory_report), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_driver_and_device_memory_report, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTrackedObjectName(type_index int64) String.Readable { //gd:RenderingDevice.get_tracked_object_name
 	r_args := struct{ type_index int64 }{type_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tracked_object_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_tracked_object_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTrackedObjectTypeCount() int64 { //gd:RenderingDevice.get_tracked_object_type_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_tracked_object_type_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tracked_object_type_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriverTotalMemory() int64 { //gd:RenderingDevice.get_driver_total_memory
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_driver_total_memory), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_driver_total_memory, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriverAllocationCount() int64 { //gd:RenderingDevice.get_driver_allocation_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_driver_allocation_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_driver_allocation_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriverMemoryByObjectType(atype int64) int64 { //gd:RenderingDevice.get_driver_memory_by_object_type
 	r_args := struct{ atype int64 }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_driver_memory_by_object_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_driver_memory_by_object_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriverAllocsByObjectType(atype int64) int64 { //gd:RenderingDevice.get_driver_allocs_by_object_type
 	r_args := struct{ atype int64 }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_driver_allocs_by_object_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_driver_allocs_by_object_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDeviceTotalMemory() int64 { //gd:RenderingDevice.get_device_total_memory
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_device_total_memory), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_device_total_memory, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDeviceAllocationCount() int64 { //gd:RenderingDevice.get_device_allocation_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_device_allocation_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_device_allocation_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDeviceMemoryByObjectType(atype int64) int64 { //gd:RenderingDevice.get_device_memory_by_object_type
 	r_args := struct{ atype int64 }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_device_memory_by_object_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_device_memory_by_object_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDeviceAllocsByObjectType(atype int64) int64 { //gd:RenderingDevice.get_device_allocs_by_object_type
 	r_args := struct{ atype int64 }{atype}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_device_allocs_by_object_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_device_allocs_by_object_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -110,12 +110,12 @@ type Instance [1]gdclass.IKModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_setting_count     gdextension.MethodForClass `hash:"1286410249"`
-	get_setting_count     gdextension.MethodForClass `hash:"3905245786"`
-	clear_settings        gdextension.MethodForClass `hash:"3218959716"`
-	set_mutable_bone_axes gdextension.MethodForClass `hash:"2586408642"`
-	are_bone_axes_mutable gdextension.MethodForClass `hash:"36873697"`
-	reset                 gdextension.MethodForClass `hash:"3218959716"`
+	set_setting_count     gdunsafe.Method `hash:"1286410249"`
+	get_setting_count     gdunsafe.Method `hash:"3905245786"`
+	clear_settings        gdunsafe.Method `hash:"3218959716"`
+	set_mutable_bone_axes gdunsafe.Method `hash:"2586408642"`
+	are_bone_axes_mutable gdunsafe.Method `hash:"36873697"`
+	reset                 gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -230,36 +230,36 @@ func (self Instance) SetMutableBoneAxes(value bool) Instance { //gd:IKModifier3D
 
 func (self class) SetSettingCount(count int64) { //gd:IKModifier3D.set_setting_count
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_setting_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingCount() int64 { //gd:IKModifier3D.get_setting_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_setting_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_setting_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearSettings() { //gd:IKModifier3D.clear_settings
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_settings), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_settings, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMutableBoneAxes(enabled bool) { //gd:IKModifier3D.set_mutable_bone_axes
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mutable_bone_axes), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mutable_bone_axes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreBoneAxesMutable() bool { //gd:IKModifier3D.are_bone_axes_mutable
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.are_bone_axes_mutable), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.are_bone_axes_mutable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Reset() { //gd:IKModifier3D.reset
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.reset), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.reset, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsIKModifier3D() Advanced         { return Advanced(o) }

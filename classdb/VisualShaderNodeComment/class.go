@@ -116,8 +116,8 @@ type Instance [1]gdclass.VisualShaderNodeComment
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_description gdextension.MethodForClass `hash:"83702148"`
-	get_description gdextension.MethodForClass `hash:"201670096"`
+	set_description gdunsafe.Method `hash:"83702148"`
+	get_description gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -197,13 +197,13 @@ func (self Instance) SetDescription(value string) Instance { //gd:VisualShaderNo
 
 func (self class) SetDescription(description String.Readable) { //gd:VisualShaderNodeComment.set_description
 	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_description), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_description, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }
 func (self class) GetDescription() String.Readable { //gd:VisualShaderNodeComment.get_description
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_description), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_description, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

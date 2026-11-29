@@ -114,12 +114,12 @@ type Instance [1]gdclass.OpenXRAction
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_localized_name gdextension.MethodForClass `hash:"83702148"`
-	get_localized_name gdextension.MethodForClass `hash:"201670096"`
-	set_action_type    gdextension.MethodForClass `hash:"1675238366"`
-	get_action_type    gdextension.MethodForClass `hash:"3536542431"`
-	set_toplevel_paths gdextension.MethodForClass `hash:"4015028928"`
-	get_toplevel_paths gdextension.MethodForClass `hash:"1139954409"`
+	set_localized_name gdunsafe.Method `hash:"83702148"`
+	get_localized_name gdunsafe.Method `hash:"201670096"`
+	set_action_type    gdunsafe.Method `hash:"1675238366"`
+	get_action_type    gdunsafe.Method `hash:"3536542431"`
+	set_toplevel_paths gdunsafe.Method `hash:"4015028928"`
+	get_toplevel_paths gdunsafe.Method `hash:"1139954409"`
 }
 
 func init() {
@@ -225,25 +225,25 @@ func (self Instance) SetToplevelPaths(value []string) Instance { //gd:OpenXRActi
 
 func (self class) SetLocalizedName(localized_name String.Readable) { //gd:OpenXRAction.set_localized_name
 	r_args := struct{ localized_name gdunsafe.String }{pointers.Get(gd.InternalString(localized_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_localized_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_localized_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(localized_name)
 }
 func (self class) GetLocalizedName() String.Readable { //gd:OpenXRAction.get_localized_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_localized_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_localized_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetActionType(action_type ActionType) { //gd:OpenXRAction.set_action_type
 	r_args := struct{ action_type ActionType }{action_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_action_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_action_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetActionType() ActionType { //gd:OpenXRAction.get_action_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ActionType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_action_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ActionType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_action_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -252,13 +252,13 @@ func (self class) SetToplevelPaths(toplevel_paths Packed.Strings) { //gd:OpenXRA
 	r_args := struct {
 		toplevel_paths gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(toplevel_paths))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_toplevel_paths), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_toplevel_paths, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(toplevel_paths)
 }
 func (self class) GetToplevelPaths() Packed.Strings { //gd:OpenXRAction.get_toplevel_paths
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_toplevel_paths), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_toplevel_paths, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

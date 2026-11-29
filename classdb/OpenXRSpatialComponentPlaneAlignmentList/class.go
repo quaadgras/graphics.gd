@@ -106,7 +106,7 @@ type Instance [1]gdclass.OpenXRSpatialComponentPlaneAlignmentList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_plane_alignment gdextension.MethodForClass `hash:"3340200270"`
+	get_plane_alignment gdunsafe.Method `hash:"3340200270"`
 }
 
 func init() {
@@ -180,7 +180,7 @@ func New() Instance {
 
 func (self class) GetPlaneAlignment(index int64) PlaneAlignment { //gd:OpenXRSpatialComponentPlaneAlignmentList.get_plane_alignment
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[PlaneAlignment](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_plane_alignment), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PlaneAlignment](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_plane_alignment, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

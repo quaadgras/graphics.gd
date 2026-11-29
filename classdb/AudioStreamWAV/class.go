@@ -114,25 +114,25 @@ type Instance [1]gdclass.AudioStreamWAV
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	load_from_buffer gdextension.MethodForClass `hash:"4266838938"`
-	load_from_file   gdextension.MethodForClass `hash:"4015802384"`
-	set_data         gdextension.MethodForClass `hash:"2971499966"`
-	get_data         gdextension.MethodForClass `hash:"2362200018"`
-	set_format       gdextension.MethodForClass `hash:"60648488"`
-	get_format       gdextension.MethodForClass `hash:"3151724922"`
-	set_loop_mode    gdextension.MethodForClass `hash:"2444882972"`
-	get_loop_mode    gdextension.MethodForClass `hash:"393560655"`
-	set_loop_begin   gdextension.MethodForClass `hash:"1286410249"`
-	get_loop_begin   gdextension.MethodForClass `hash:"3905245786"`
-	set_loop_end     gdextension.MethodForClass `hash:"1286410249"`
-	get_loop_end     gdextension.MethodForClass `hash:"3905245786"`
-	set_mix_rate     gdextension.MethodForClass `hash:"1286410249"`
-	get_mix_rate     gdextension.MethodForClass `hash:"3905245786"`
-	set_stereo       gdextension.MethodForClass `hash:"2586408642"`
-	is_stereo        gdextension.MethodForClass `hash:"36873697"`
-	set_tags         gdextension.MethodForClass `hash:"4155329257"`
-	get_tags         gdextension.MethodForClass `hash:"3102165223"`
-	save_to_wav      gdextension.MethodForClass `hash:"166001499"`
+	load_from_buffer gdunsafe.Method `hash:"4266838938"`
+	load_from_file   gdunsafe.Method `hash:"4015802384"`
+	set_data         gdunsafe.Method `hash:"2971499966"`
+	get_data         gdunsafe.Method `hash:"2362200018"`
+	set_format       gdunsafe.Method `hash:"60648488"`
+	get_format       gdunsafe.Method `hash:"3151724922"`
+	set_loop_mode    gdunsafe.Method `hash:"2444882972"`
+	get_loop_mode    gdunsafe.Method `hash:"393560655"`
+	set_loop_begin   gdunsafe.Method `hash:"1286410249"`
+	get_loop_begin   gdunsafe.Method `hash:"3905245786"`
+	set_loop_end     gdunsafe.Method `hash:"1286410249"`
+	get_loop_end     gdunsafe.Method `hash:"3905245786"`
+	set_mix_rate     gdunsafe.Method `hash:"1286410249"`
+	get_mix_rate     gdunsafe.Method `hash:"3905245786"`
+	set_stereo       gdunsafe.Method `hash:"2586408642"`
+	is_stereo        gdunsafe.Method `hash:"36873697"`
+	set_tags         gdunsafe.Method `hash:"4155329257"`
+	get_tags         gdunsafe.Method `hash:"3102165223"`
+	save_to_wav      gdunsafe.Method `hash:"166001499"`
 }
 
 func init() {
@@ -391,7 +391,7 @@ func (self class) LoadFromBuffer(stream_data Packed.Bytes, options Dictionary.An
 		stream_data gdunsafe.PackedArray[byte]
 		options     gdunsafe.Dictionary
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](stream_data.Array))), pointers.Get(gd.InternalDictionary(options))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.load_from_buffer), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizePackedArray<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.load_from_buffer, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeDictionary<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(stream_data)
 	runtime.KeepAlive(options)
 	var ret = [1]gdclass.AudioStreamWAV{gdclass.NewAudioStreamWAV(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -402,7 +402,7 @@ func (self class) LoadFromFile(path String.Readable, options Dictionary.Any) [1]
 		path    gdunsafe.String
 		options gdunsafe.Dictionary
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(options))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.load_from_file), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.load_from_file, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeDictionary<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(options)
 	var ret = [1]gdclass.AudioStreamWAV{gdclass.NewAudioStreamWAV(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -410,105 +410,105 @@ func (self class) LoadFromFile(path String.Readable, options Dictionary.Any) [1]
 }
 func (self class) SetData(data Packed.Bytes) { //gd:AudioStreamWAV.set_data
 	r_args := struct{ data gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_data), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_data, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) GetData() Packed.Bytes { //gd:AudioStreamWAV.get_data
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_data), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_data, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) SetFormat(format Format) { //gd:AudioStreamWAV.set_format
 	r_args := struct{ format Format }{format}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_format), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFormat() Format { //gd:AudioStreamWAV.get_format
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Format](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_format), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Format](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoopMode(loop_mode LoopMode) { //gd:AudioStreamWAV.set_loop_mode
 	r_args := struct{ loop_mode LoopMode }{loop_mode}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_loop_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopMode() LoopMode { //gd:AudioStreamWAV.get_loop_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[LoopMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_loop_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[LoopMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_loop_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoopBegin(loop_begin int64) { //gd:AudioStreamWAV.set_loop_begin
 	r_args := struct{ loop_begin int64 }{loop_begin}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_loop_begin), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_loop_begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopBegin() int64 { //gd:AudioStreamWAV.get_loop_begin
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_loop_begin), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_loop_begin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoopEnd(loop_end int64) { //gd:AudioStreamWAV.set_loop_end
 	r_args := struct{ loop_end int64 }{loop_end}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_loop_end), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_loop_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopEnd() int64 { //gd:AudioStreamWAV.get_loop_end
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_loop_end), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_loop_end, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMixRate(mix_rate int64) { //gd:AudioStreamWAV.set_mix_rate
 	r_args := struct{ mix_rate int64 }{mix_rate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mix_rate), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mix_rate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMixRate() int64 { //gd:AudioStreamWAV.get_mix_rate
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mix_rate), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mix_rate, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStereo(stereo bool) { //gd:AudioStreamWAV.set_stereo
 	r_args := struct{ stereo bool }{stereo}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_stereo), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_stereo, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsStereo() bool { //gd:AudioStreamWAV.is_stereo
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_stereo), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_stereo, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTags(tags Dictionary.Any) { //gd:AudioStreamWAV.set_tags
 	r_args := struct{ tags gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(tags))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tags), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tags, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tags)
 }
 func (self class) GetTags() Dictionary.Any { //gd:AudioStreamWAV.get_tags
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_tags), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_tags, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SaveToWav(path String.Readable) Error.Code { //gd:AudioStreamWAV.save_to_wav
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.save_to_wav), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.save_to_wav, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)

@@ -109,8 +109,8 @@ type Instance [1]gdclass.AnimationNodeSync
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_use_sync  gdextension.MethodForClass `hash:"2586408642"`
-	is_using_sync gdextension.MethodForClass `hash:"36873697"`
+	set_use_sync  gdunsafe.Method `hash:"2586408642"`
+	is_using_sync gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -192,12 +192,12 @@ func (self Instance) SetSync(value bool) Instance { //gd:AnimationNodeSync.sync
 
 func (self class) SetUseSync(enable bool) { //gd:AnimationNodeSync.set_use_sync
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_use_sync), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_use_sync, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingSync() bool { //gd:AnimationNodeSync.is_using_sync
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_using_sync), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_using_sync, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -113,17 +113,17 @@ type Instance [1]gdclass.RemoteTransform2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_remote_node            gdextension.MethodForClass `hash:"1348162250"`
-	get_remote_node            gdextension.MethodForClass `hash:"4075236667"`
-	force_update_cache         gdextension.MethodForClass `hash:"3218959716"`
-	set_use_global_coordinates gdextension.MethodForClass `hash:"2586408642"`
-	get_use_global_coordinates gdextension.MethodForClass `hash:"36873697"`
-	set_update_position        gdextension.MethodForClass `hash:"2586408642"`
-	get_update_position        gdextension.MethodForClass `hash:"36873697"`
-	set_update_rotation        gdextension.MethodForClass `hash:"2586408642"`
-	get_update_rotation        gdextension.MethodForClass `hash:"36873697"`
-	set_update_scale           gdextension.MethodForClass `hash:"2586408642"`
-	get_update_scale           gdextension.MethodForClass `hash:"36873697"`
+	set_remote_node            gdunsafe.Method `hash:"1348162250"`
+	get_remote_node            gdunsafe.Method `hash:"4075236667"`
+	force_update_cache         gdunsafe.Method `hash:"3218959716"`
+	set_use_global_coordinates gdunsafe.Method `hash:"2586408642"`
+	get_use_global_coordinates gdunsafe.Method `hash:"36873697"`
+	set_update_position        gdunsafe.Method `hash:"2586408642"`
+	get_update_position        gdunsafe.Method `hash:"36873697"`
+	set_update_rotation        gdunsafe.Method `hash:"2586408642"`
+	get_update_rotation        gdunsafe.Method `hash:"36873697"`
+	set_update_scale           gdunsafe.Method `hash:"2586408642"`
+	get_update_scale           gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -265,66 +265,66 @@ func (self Instance) SetUpdateScale(value bool) Instance { //gd:RemoteTransform2
 
 func (self class) SetRemoteNode(path Path.ToNode) { //gd:RemoteTransform2D.set_remote_node
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_remote_node), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_remote_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetRemoteNode() Path.ToNode { //gd:RemoteTransform2D.get_remote_node
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_remote_node), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_remote_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) ForceUpdateCache() { //gd:RemoteTransform2D.force_update_cache
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.force_update_cache), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.force_update_cache, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseGlobalCoordinates(use_global_coordinates bool) { //gd:RemoteTransform2D.set_use_global_coordinates
 	r_args := struct{ use_global_coordinates bool }{use_global_coordinates}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_global_coordinates), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_global_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseGlobalCoordinates() bool { //gd:RemoteTransform2D.get_use_global_coordinates
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_use_global_coordinates), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_use_global_coordinates, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpdatePosition(update_remote_position bool) { //gd:RemoteTransform2D.set_update_position
 	r_args := struct{ update_remote_position bool }{update_remote_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_update_position), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_update_position, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdatePosition() bool { //gd:RemoteTransform2D.get_update_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_update_position), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_update_position, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpdateRotation(update_remote_rotation bool) { //gd:RemoteTransform2D.set_update_rotation
 	r_args := struct{ update_remote_rotation bool }{update_remote_rotation}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_update_rotation), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_update_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateRotation() bool { //gd:RemoteTransform2D.get_update_rotation
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_update_rotation), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_update_rotation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpdateScale(update_remote_scale bool) { //gd:RemoteTransform2D.set_update_scale
 	r_args := struct{ update_remote_scale bool }{update_remote_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_update_scale), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_update_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateScale() bool { //gd:RemoteTransform2D.get_update_scale
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_update_scale), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_update_scale, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

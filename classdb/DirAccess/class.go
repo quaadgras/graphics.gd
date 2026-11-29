@@ -152,48 +152,48 @@ type Instance [1]gdclass.DirAccess
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	open                        gdextension.MethodForClass `hash:"1923528528"`
-	get_open_error              gdextension.MethodForClass `hash:"166280745"`
-	create_temp                 gdextension.MethodForClass `hash:"812913566"`
-	list_dir_begin              gdextension.MethodForClass `hash:"166280745"`
-	get_next                    gdextension.MethodForClass `hash:"2841200299"`
-	current_is_dir              gdextension.MethodForClass `hash:"36873697"`
-	list_dir_end                gdextension.MethodForClass `hash:"3218959716"`
-	get_files                   gdextension.MethodForClass `hash:"2981934095"`
-	get_files_at                gdextension.MethodForClass `hash:"3538744774"`
-	get_directories             gdextension.MethodForClass `hash:"2981934095"`
-	get_directories_at          gdextension.MethodForClass `hash:"3538744774"`
-	get_drive_count             gdextension.MethodForClass `hash:"2455072627"`
-	get_drive_name              gdextension.MethodForClass `hash:"990163283"`
-	get_drive_label             gdextension.MethodForClass `hash:"990163283"`
-	get_current_drive           gdextension.MethodForClass `hash:"2455072627"`
-	change_dir                  gdextension.MethodForClass `hash:"166001499"`
-	get_current_dir             gdextension.MethodForClass `hash:"1287308131"`
-	make_dir                    gdextension.MethodForClass `hash:"166001499"`
-	make_dir_absolute           gdextension.MethodForClass `hash:"166001499"`
-	make_dir_recursive          gdextension.MethodForClass `hash:"166001499"`
-	make_dir_recursive_absolute gdextension.MethodForClass `hash:"166001499"`
-	file_exists                 gdextension.MethodForClass `hash:"2323990056"`
-	dir_exists                  gdextension.MethodForClass `hash:"2323990056"`
-	dir_exists_absolute         gdextension.MethodForClass `hash:"2323990056"`
-	get_space_left              gdextension.MethodForClass `hash:"2455072627"`
-	copy                        gdextension.MethodForClass `hash:"1063198817"`
-	copy_absolute               gdextension.MethodForClass `hash:"1063198817"`
-	rename                      gdextension.MethodForClass `hash:"852856452"`
-	rename_absolute             gdextension.MethodForClass `hash:"852856452"`
-	remove                      gdextension.MethodForClass `hash:"166001499"`
-	remove_absolute             gdextension.MethodForClass `hash:"166001499"`
-	is_link                     gdextension.MethodForClass `hash:"2323990056"`
-	read_link                   gdextension.MethodForClass `hash:"1703090593"`
-	create_link                 gdextension.MethodForClass `hash:"852856452"`
-	is_bundle                   gdextension.MethodForClass `hash:"3927539163"`
-	set_include_navigational    gdextension.MethodForClass `hash:"2586408642"`
-	get_include_navigational    gdextension.MethodForClass `hash:"36873697"`
-	set_include_hidden          gdextension.MethodForClass `hash:"2586408642"`
-	get_include_hidden          gdextension.MethodForClass `hash:"36873697"`
-	get_filesystem_type         gdextension.MethodForClass `hash:"201670096"`
-	is_case_sensitive           gdextension.MethodForClass `hash:"3927539163"`
-	is_equivalent               gdextension.MethodForClass `hash:"820780508"`
+	open                        gdunsafe.Method `hash:"1923528528"`
+	get_open_error              gdunsafe.Method `hash:"166280745"`
+	create_temp                 gdunsafe.Method `hash:"812913566"`
+	list_dir_begin              gdunsafe.Method `hash:"166280745"`
+	get_next                    gdunsafe.Method `hash:"2841200299"`
+	current_is_dir              gdunsafe.Method `hash:"36873697"`
+	list_dir_end                gdunsafe.Method `hash:"3218959716"`
+	get_files                   gdunsafe.Method `hash:"2981934095"`
+	get_files_at                gdunsafe.Method `hash:"3538744774"`
+	get_directories             gdunsafe.Method `hash:"2981934095"`
+	get_directories_at          gdunsafe.Method `hash:"3538744774"`
+	get_drive_count             gdunsafe.Method `hash:"2455072627"`
+	get_drive_name              gdunsafe.Method `hash:"990163283"`
+	get_drive_label             gdunsafe.Method `hash:"990163283"`
+	get_current_drive           gdunsafe.Method `hash:"2455072627"`
+	change_dir                  gdunsafe.Method `hash:"166001499"`
+	get_current_dir             gdunsafe.Method `hash:"1287308131"`
+	make_dir                    gdunsafe.Method `hash:"166001499"`
+	make_dir_absolute           gdunsafe.Method `hash:"166001499"`
+	make_dir_recursive          gdunsafe.Method `hash:"166001499"`
+	make_dir_recursive_absolute gdunsafe.Method `hash:"166001499"`
+	file_exists                 gdunsafe.Method `hash:"2323990056"`
+	dir_exists                  gdunsafe.Method `hash:"2323990056"`
+	dir_exists_absolute         gdunsafe.Method `hash:"2323990056"`
+	get_space_left              gdunsafe.Method `hash:"2455072627"`
+	copy                        gdunsafe.Method `hash:"1063198817"`
+	copy_absolute               gdunsafe.Method `hash:"1063198817"`
+	rename                      gdunsafe.Method `hash:"852856452"`
+	rename_absolute             gdunsafe.Method `hash:"852856452"`
+	remove                      gdunsafe.Method `hash:"166001499"`
+	remove_absolute             gdunsafe.Method `hash:"166001499"`
+	is_link                     gdunsafe.Method `hash:"2323990056"`
+	read_link                   gdunsafe.Method `hash:"1703090593"`
+	create_link                 gdunsafe.Method `hash:"852856452"`
+	is_bundle                   gdunsafe.Method `hash:"3927539163"`
+	set_include_navigational    gdunsafe.Method `hash:"2586408642"`
+	get_include_navigational    gdunsafe.Method `hash:"36873697"`
+	set_include_hidden          gdunsafe.Method `hash:"2586408642"`
+	get_include_hidden          gdunsafe.Method `hash:"36873697"`
+	get_filesystem_type         gdunsafe.Method `hash:"201670096"`
+	is_case_sensitive           gdunsafe.Method `hash:"3927539163"`
+	is_equivalent               gdunsafe.Method `hash:"820780508"`
 }
 
 func init() {
@@ -748,14 +748,14 @@ func (self Instance) SetIncludeHidden(value bool) Instance { //gd:DirAccess.incl
 
 func (self class) Open(path String.Readable) [1]gdclass.DirAccess { //gd:DirAccess.open
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.open), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.open, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.DirAccess{gdclass.NewDirAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetOpenError() Error.Code { //gd:DirAccess.get_open_error
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(0), gdcast.Method(methods.get_open_error), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(0), methods.get_open_error, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
@@ -764,93 +764,93 @@ func (self class) CreateTemp(prefix String.Readable, keep bool) [1]gdclass.DirAc
 		prefix gdunsafe.String
 		keep   bool
 	}{pointers.Get(gd.InternalString(prefix)), keep}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_temp), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.create_temp, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(prefix)
 	var ret = [1]gdclass.DirAccess{gdclass.NewDirAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ListDirBegin() Error.Code { //gd:DirAccess.list_dir_begin
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.list_dir_begin), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.list_dir_begin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetNext() String.Readable { //gd:DirAccess.get_next
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_next), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_next, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) CurrentIsDir() bool { //gd:DirAccess.current_is_dir
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.current_is_dir), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.current_is_dir, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ListDirEnd() { //gd:DirAccess.list_dir_end
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.list_dir_end), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.list_dir_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFiles() Packed.Strings { //gd:DirAccess.get_files
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_files), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_files, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetFilesAt(path String.Readable) Packed.Strings { //gd:DirAccess.get_files_at
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_files_at), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_files_at, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetDirectories() Packed.Strings { //gd:DirAccess.get_directories
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_directories), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_directories, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetDirectoriesAt(path String.Readable) Packed.Strings { //gd:DirAccess.get_directories_at
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_directories_at), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_directories_at, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetDriveCount() int64 { //gd:DirAccess.get_drive_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.get_drive_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.get_drive_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriveName(idx int64) String.Readable { //gd:DirAccess.get_drive_name
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_drive_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_drive_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDriveLabel(idx int64) String.Readable { //gd:DirAccess.get_drive_label
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_drive_label), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_drive_label, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentDrive() int64 { //gd:DirAccess.get_current_drive
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_current_drive), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_current_drive, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ChangeDir(to_dir String.Readable) Error.Code { //gd:DirAccess.change_dir
 	r_args := struct{ to_dir gdunsafe.String }{pointers.Get(gd.InternalString(to_dir))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.change_dir), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.change_dir, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(to_dir)
 	var ret = Error.Code(r_ret)
@@ -858,14 +858,14 @@ func (self class) ChangeDir(to_dir String.Readable) Error.Code { //gd:DirAccess.
 }
 func (self class) GetCurrentDir(include_drive bool) String.Readable { //gd:DirAccess.get_current_dir
 	r_args := struct{ include_drive bool }{include_drive}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_current_dir), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_current_dir, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) MakeDir(path String.Readable) Error.Code { //gd:DirAccess.make_dir
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.make_dir), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.make_dir, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -873,14 +873,14 @@ func (self class) MakeDir(path String.Readable) Error.Code { //gd:DirAccess.make
 }
 func (self class) MakeDirAbsolute(path String.Readable) Error.Code { //gd:DirAccess.make_dir_absolute
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.make_dir_absolute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.make_dir_absolute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) MakeDirRecursive(path String.Readable) Error.Code { //gd:DirAccess.make_dir_recursive
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.make_dir_recursive), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.make_dir_recursive, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -888,14 +888,14 @@ func (self class) MakeDirRecursive(path String.Readable) Error.Code { //gd:DirAc
 }
 func (self class) MakeDirRecursiveAbsolute(path String.Readable) Error.Code { //gd:DirAccess.make_dir_recursive_absolute
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.make_dir_recursive_absolute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.make_dir_recursive_absolute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) FileExists(path String.Readable) bool { //gd:DirAccess.file_exists
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.file_exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.file_exists, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -903,7 +903,7 @@ func (self class) FileExists(path String.Readable) bool { //gd:DirAccess.file_ex
 }
 func (self class) DirExists(path String.Readable) bool { //gd:DirAccess.dir_exists
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.dir_exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.dir_exists, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -911,14 +911,14 @@ func (self class) DirExists(path String.Readable) bool { //gd:DirAccess.dir_exis
 }
 func (self class) DirExistsAbsolute(path String.Readable) bool { //gd:DirAccess.dir_exists_absolute
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.dir_exists_absolute), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.dir_exists_absolute, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSpaceLeft() int64 { //gd:DirAccess.get_space_left
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_space_left), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_space_left, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -929,7 +929,7 @@ func (self class) Copy(from String.Readable, to String.Readable, chmod_flags int
 		to          gdunsafe.String
 		chmod_flags int64
 	}{pointers.Get(gd.InternalString(from)), pointers.Get(gd.InternalString(to)), chmod_flags}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.copy), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.copy, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from)
 	runtime.KeepAlive(to)
@@ -942,7 +942,7 @@ func (self class) CopyAbsolute(from String.Readable, to String.Readable, chmod_f
 		to          gdunsafe.String
 		chmod_flags int64
 	}{pointers.Get(gd.InternalString(from)), pointers.Get(gd.InternalString(to)), chmod_flags}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.copy_absolute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.copy_absolute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(from)
 	runtime.KeepAlive(to)
 	var ret = Error.Code(r_ret)
@@ -953,7 +953,7 @@ func (self class) Rename(from String.Readable, to String.Readable) Error.Code { 
 		from gdunsafe.String
 		to   gdunsafe.String
 	}{pointers.Get(gd.InternalString(from)), pointers.Get(gd.InternalString(to))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.rename), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.rename, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from)
 	runtime.KeepAlive(to)
@@ -965,7 +965,7 @@ func (self class) RenameAbsolute(from String.Readable, to String.Readable) Error
 		from gdunsafe.String
 		to   gdunsafe.String
 	}{pointers.Get(gd.InternalString(from)), pointers.Get(gd.InternalString(to))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.rename_absolute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.rename_absolute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(from)
 	runtime.KeepAlive(to)
 	var ret = Error.Code(r_ret)
@@ -973,7 +973,7 @@ func (self class) RenameAbsolute(from String.Readable, to String.Readable) Error
 }
 func (self class) Remove(path String.Readable) Error.Code { //gd:DirAccess.remove
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.remove), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.remove, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -981,14 +981,14 @@ func (self class) Remove(path String.Readable) Error.Code { //gd:DirAccess.remov
 }
 func (self class) RemoveAbsolute(path String.Readable) Error.Code { //gd:DirAccess.remove_absolute
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.remove_absolute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.remove_absolute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) IsLink(path String.Readable) bool { //gd:DirAccess.is_link
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_link), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_link, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -996,7 +996,7 @@ func (self class) IsLink(path String.Readable) bool { //gd:DirAccess.is_link
 }
 func (self class) ReadLink(path String.Readable) String.Readable { //gd:DirAccess.read_link
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.read_link), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.read_link, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -1007,7 +1007,7 @@ func (self class) CreateLink(source String.Readable, target String.Readable) Err
 		source gdunsafe.String
 		target gdunsafe.String
 	}{pointers.Get(gd.InternalString(source)), pointers.Get(gd.InternalString(target))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_link), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.create_link, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(source)
 	runtime.KeepAlive(target)
@@ -1016,7 +1016,7 @@ func (self class) CreateLink(source String.Readable, target String.Readable) Err
 }
 func (self class) IsBundle(path String.Readable) bool { //gd:DirAccess.is_bundle
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_bundle), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_bundle, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -1024,38 +1024,38 @@ func (self class) IsBundle(path String.Readable) bool { //gd:DirAccess.is_bundle
 }
 func (self class) SetIncludeNavigational(enable bool) { //gd:DirAccess.set_include_navigational
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_include_navigational), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_include_navigational, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIncludeNavigational() bool { //gd:DirAccess.get_include_navigational
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_include_navigational), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_include_navigational, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIncludeHidden(enable bool) { //gd:DirAccess.set_include_hidden
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_include_hidden), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_include_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIncludeHidden() bool { //gd:DirAccess.get_include_hidden
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_include_hidden), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_include_hidden, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFilesystemType() String.Readable { //gd:DirAccess.get_filesystem_type
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_filesystem_type), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_filesystem_type, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsCaseSensitive(path String.Readable) bool { //gd:DirAccess.is_case_sensitive
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_case_sensitive), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_case_sensitive, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -1066,7 +1066,7 @@ func (self class) IsEquivalent(path_a String.Readable, path_b String.Readable) b
 		path_a gdunsafe.String
 		path_b gdunsafe.String
 	}{pointers.Get(gd.InternalString(path_a)), pointers.Get(gd.InternalString(path_b))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_equivalent), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_equivalent, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path_a)
 	runtime.KeepAlive(path_b)

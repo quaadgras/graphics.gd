@@ -105,8 +105,8 @@ type Instance [1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	has_valid_configuration gdextension.MethodForClass `hash:"36873697"`
-	get_configuration       gdextension.MethodForClass `hash:"2455072627"`
+	has_valid_configuration gdunsafe.Method `hash:"36873697"`
+	get_configuration       gdunsafe.Method `hash:"2455072627"`
 }
 
 func init() {
@@ -250,14 +250,14 @@ func (class) _get_configuration(impl func(ptr gdclass.Receiver) int64) (cb gd.Ex
 
 func (self class) HasValidConfiguration() bool { //gd:OpenXRSpatialCapabilityConfigurationBaseHeader.has_valid_configuration
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_valid_configuration), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_valid_configuration, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetConfiguration() int64 { //gd:OpenXRSpatialCapabilityConfigurationBaseHeader.get_configuration
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_configuration), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_configuration, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

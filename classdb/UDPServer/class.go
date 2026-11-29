@@ -186,15 +186,15 @@ type Instance [1]gdclass.UDPServer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	listen                      gdextension.MethodForClass `hash:"3167955072"`
-	poll                        gdextension.MethodForClass `hash:"166280745"`
-	is_connection_available     gdextension.MethodForClass `hash:"36873697"`
-	get_local_port              gdextension.MethodForClass `hash:"3905245786"`
-	is_listening                gdextension.MethodForClass `hash:"36873697"`
-	take_connection             gdextension.MethodForClass `hash:"808734560"`
-	stop                        gdextension.MethodForClass `hash:"3218959716"`
-	set_max_pending_connections gdextension.MethodForClass `hash:"1286410249"`
-	get_max_pending_connections gdextension.MethodForClass `hash:"3905245786"`
+	listen                      gdunsafe.Method `hash:"3167955072"`
+	poll                        gdunsafe.Method `hash:"166280745"`
+	is_connection_available     gdunsafe.Method `hash:"36873697"`
+	get_local_port              gdunsafe.Method `hash:"3905245786"`
+	is_listening                gdunsafe.Method `hash:"36873697"`
+	take_connection             gdunsafe.Method `hash:"808734560"`
+	stop                        gdunsafe.Method `hash:"3218959716"`
+	set_max_pending_connections gdunsafe.Method `hash:"1286410249"`
+	get_max_pending_connections gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -358,7 +358,7 @@ func (self class) Listen(port int64, bind_address String.Readable) Error.Code { 
 		port         int64
 		bind_address gdunsafe.String
 	}{port, pointers.Get(gd.InternalString(bind_address))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.listen), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.listen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bind_address)
 	var ret = Error.Code(r_ret)
@@ -366,52 +366,52 @@ func (self class) Listen(port int64, bind_address String.Readable) Error.Code { 
 }
 func (self class) Poll() Error.Code { //gd:UDPServer.poll
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.poll), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.poll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) IsConnectionAvailable() bool { //gd:UDPServer.is_connection_available
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_connection_available), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_connection_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalPort() int64 { //gd:UDPServer.get_local_port
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_local_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_local_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsListening() bool { //gd:UDPServer.is_listening
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_listening), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_listening, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TakeConnection() [1]gdclass.PacketPeerUDP { //gd:UDPServer.take_connection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.take_connection), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.take_connection, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PacketPeerUDP{gdclass.NewPacketPeerUDP(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Stop() { //gd:UDPServer.stop
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMaxPendingConnections(max_pending_connections int64) { //gd:UDPServer.set_max_pending_connections
 	r_args := struct{ max_pending_connections int64 }{max_pending_connections}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_max_pending_connections), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_max_pending_connections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxPendingConnections() int64 { //gd:UDPServer.get_max_pending_connections
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_pending_connections), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_pending_connections, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

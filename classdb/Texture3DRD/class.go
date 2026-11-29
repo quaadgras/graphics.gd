@@ -114,8 +114,8 @@ type Instance [1]gdclass.Texture3DRD
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_texture_rd_rid gdextension.MethodForClass `hash:"2722037293"`
-	get_texture_rd_rid gdextension.MethodForClass `hash:"2944877500"`
+	set_texture_rd_rid gdunsafe.Method `hash:"2722037293"`
+	get_texture_rd_rid gdunsafe.Method `hash:"2944877500"`
 }
 
 func init() {
@@ -197,12 +197,12 @@ func (self Instance) SetTextureRdRid(value RID.Texture) Instance { //gd:Texture3
 
 func (self class) SetTextureRdRid(texture_rd_rid RID.Any) { //gd:Texture3DRD.set_texture_rd_rid
 	r_args := struct{ texture_rd_rid RID.Any }{texture_rd_rid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_texture_rd_rid), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_rd_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRdRid() RID.Any { //gd:Texture3DRD.get_texture_rd_rid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_texture_rd_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_texture_rd_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

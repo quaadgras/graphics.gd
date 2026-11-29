@@ -111,8 +111,8 @@ type Instance [1]gdclass.VisualShaderNodeTransformConstant
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_constant gdextension.MethodForClass `hash:"2952846383"`
-	get_constant gdextension.MethodForClass `hash:"3229777777"`
+	set_constant gdunsafe.Method `hash:"2952846383"`
+	get_constant gdunsafe.Method `hash:"3229777777"`
 }
 
 func init() {
@@ -194,12 +194,12 @@ func (self Instance) SetConstant(value Transform3D.BasisOrigin) Instance { //gd:
 
 func (self class) SetConstant(constant Transform3D.BasisOrigin) { //gd:VisualShaderNodeTransformConstant.set_constant
 	r_args := struct{ constant Transform3D.BasisOrigin }{gd.Transposed(constant)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_constant), gdunsafe.Shape(0|(gdextension.SizeTransform3D<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstant() Transform3D.BasisOrigin { //gd:VisualShaderNodeTransformConstant.get_constant
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_constant), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_constant, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret

@@ -111,8 +111,8 @@ type Instance [1]gdclass.EncodedObjectAsID
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_object_id gdextension.MethodForClass `hash:"1286410249"`
-	get_object_id gdextension.MethodForClass `hash:"3905245786"`
+	set_object_id gdunsafe.Method `hash:"1286410249"`
+	get_object_id gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -196,12 +196,12 @@ func (self Instance) SetObjectId(value int) Instance { //gd:EncodedObjectAsID.ob
 
 func (self class) SetObjectId(id int64) { //gd:EncodedObjectAsID.set_object_id
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_object_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_object_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetObjectId() int64 { //gd:EncodedObjectAsID.get_object_id
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_object_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_object_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

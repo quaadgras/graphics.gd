@@ -173,10 +173,10 @@ type Instance [1]gdclass.ImageTexture
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_from_image gdextension.MethodForClass `hash:"2775144163"`
-	set_image         gdextension.MethodForClass `hash:"532598488"`
-	update            gdextension.MethodForClass `hash:"532598488"`
-	set_size_override gdextension.MethodForClass `hash:"1130785943"`
+	create_from_image gdunsafe.Method `hash:"2775144163"`
+	set_image         gdunsafe.Method `hash:"532598488"`
+	update            gdunsafe.Method `hash:"532598488"`
+	set_size_override gdunsafe.Method `hash:"1130785943"`
 }
 
 func init() {
@@ -293,26 +293,26 @@ func New() Instance {
 
 func (self class) CreateFromImage(image [1]gdclass.Image) [1]gdclass.ImageTexture { //gd:ImageTexture.create_from_image
 	r_args := struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_from_image), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.create_from_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(image[0].Anchor())
 	var ret = [1]gdclass.ImageTexture{gdclass.NewImageTexture(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetImage(image [1]gdclass.Image) { //gd:ImageTexture.set_image
 	r_args := struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_image), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) Update(image [1]gdclass.Image) { //gd:ImageTexture.update
 	r_args := struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.update, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) SetSizeOverride(size Vector2i.XY) { //gd:ImageTexture.set_size_override
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size_override), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsImageTexture() Advanced                { return Advanced(o) }

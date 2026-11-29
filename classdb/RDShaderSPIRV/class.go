@@ -112,10 +112,10 @@ type Instance [1]gdclass.RDShaderSPIRV
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_stage_bytecode      gdextension.MethodForClass `hash:"3514097977"`
-	get_stage_bytecode      gdextension.MethodForClass `hash:"3816765404"`
-	set_stage_compile_error gdextension.MethodForClass `hash:"620821314"`
-	get_stage_compile_error gdextension.MethodForClass `hash:"3354920045"`
+	set_stage_bytecode      gdunsafe.Method `hash:"3514097977"`
+	get_stage_bytecode      gdunsafe.Method `hash:"3816765404"`
+	set_stage_compile_error gdunsafe.Method `hash:"620821314"`
+	get_stage_compile_error gdunsafe.Method `hash:"3354920045"`
 }
 
 func init() {
@@ -445,13 +445,13 @@ func (self class) SetStageBytecode(stage Rendering.ShaderStage, bytecode Packed.
 		stage    Rendering.ShaderStage
 		bytecode gdunsafe.PackedArray[byte]
 	}{stage, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](bytecode.Array)))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stage_bytecode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stage_bytecode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bytecode)
 }
 func (self class) GetStageBytecode(stage Rendering.ShaderStage) Packed.Bytes { //gd:RDShaderSPIRV.get_stage_bytecode
 	r_args := struct{ stage Rendering.ShaderStage }{stage}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_stage_bytecode), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_stage_bytecode, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -461,13 +461,13 @@ func (self class) SetStageCompileError(stage Rendering.ShaderStage, compile_erro
 		stage         Rendering.ShaderStage
 		compile_error gdunsafe.String
 	}{stage, pointers.Get(gd.InternalString(compile_error))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stage_compile_error), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stage_compile_error, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(compile_error)
 }
 func (self class) GetStageCompileError(stage Rendering.ShaderStage) String.Readable { //gd:RDShaderSPIRV.get_stage_compile_error
 	r_args := struct{ stage Rendering.ShaderStage }{stage}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_stage_compile_error), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_stage_compile_error, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

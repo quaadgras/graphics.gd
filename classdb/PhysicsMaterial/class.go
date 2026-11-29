@@ -106,14 +106,14 @@ type Instance [1]gdclass.PhysicsMaterial
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_friction  gdextension.MethodForClass `hash:"373806689"`
-	get_friction  gdextension.MethodForClass `hash:"1740695150"`
-	set_rough     gdextension.MethodForClass `hash:"2586408642"`
-	is_rough      gdextension.MethodForClass `hash:"36873697"`
-	set_bounce    gdextension.MethodForClass `hash:"373806689"`
-	get_bounce    gdextension.MethodForClass `hash:"1740695150"`
-	set_absorbent gdextension.MethodForClass `hash:"2586408642"`
-	is_absorbent  gdextension.MethodForClass `hash:"36873697"`
+	set_friction  gdunsafe.Method `hash:"373806689"`
+	get_friction  gdunsafe.Method `hash:"1740695150"`
+	set_rough     gdunsafe.Method `hash:"2586408642"`
+	is_rough      gdunsafe.Method `hash:"36873697"`
+	set_bounce    gdunsafe.Method `hash:"373806689"`
+	get_bounce    gdunsafe.Method `hash:"1740695150"`
+	set_absorbent gdunsafe.Method `hash:"2586408642"`
+	is_absorbent  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -236,48 +236,48 @@ func (self Instance) SetAbsorbent(value bool) Instance { //gd:PhysicsMaterial.ab
 
 func (self class) SetFriction(friction float64) { //gd:PhysicsMaterial.set_friction
 	r_args := struct{ friction float64 }{friction}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_friction), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFriction() float64 { //gd:PhysicsMaterial.get_friction
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_friction), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_friction, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRough(rough bool) { //gd:PhysicsMaterial.set_rough
 	r_args := struct{ rough bool }{rough}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rough), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rough, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRough() bool { //gd:PhysicsMaterial.is_rough
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_rough), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_rough, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBounce(bounce float64) { //gd:PhysicsMaterial.set_bounce
 	r_args := struct{ bounce float64 }{bounce}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bounce), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounce() float64 { //gd:PhysicsMaterial.get_bounce
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bounce), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bounce, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAbsorbent(absorbent bool) { //gd:PhysicsMaterial.set_absorbent
 	r_args := struct{ absorbent bool }{absorbent}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_absorbent), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_absorbent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAbsorbent() bool { //gd:PhysicsMaterial.is_absorbent
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_absorbent), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_absorbent, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

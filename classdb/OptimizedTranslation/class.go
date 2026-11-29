@@ -110,7 +110,7 @@ type Instance [1]gdclass.OptimizedTranslation
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	generate gdextension.MethodForClass `hash:"2141509306"`
+	generate gdunsafe.Method `hash:"2141509306"`
 }
 
 func init() {
@@ -190,7 +190,7 @@ func New() Instance {
 
 func (self class) Generate(from [1]gdclass.Translation) bool { //gd:OptimizedTranslation.generate
 	r_args := struct{ from gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTranslation(from[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.generate), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.generate, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from[0].Anchor())
 	var ret = r_ret

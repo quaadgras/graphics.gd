@@ -113,16 +113,16 @@ type Instance [1]gdclass.AimModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_forward_axis            gdextension.MethodForClass `hash:"2496831085"`
-	get_forward_axis            gdextension.MethodForClass `hash:"3949866735"`
-	set_use_euler               gdextension.MethodForClass `hash:"300928843"`
-	is_using_euler              gdextension.MethodForClass `hash:"1116898809"`
-	set_primary_rotation_axis   gdextension.MethodForClass `hash:"776736805"`
-	get_primary_rotation_axis   gdextension.MethodForClass `hash:"4131134770"`
-	set_use_secondary_rotation  gdextension.MethodForClass `hash:"300928843"`
-	is_using_secondary_rotation gdextension.MethodForClass `hash:"1116898809"`
-	set_relative                gdextension.MethodForClass `hash:"300928843"`
-	is_relative                 gdextension.MethodForClass `hash:"1116898809"`
+	set_forward_axis            gdunsafe.Method `hash:"2496831085"`
+	get_forward_axis            gdunsafe.Method `hash:"3949866735"`
+	set_use_euler               gdunsafe.Method `hash:"300928843"`
+	is_using_euler              gdunsafe.Method `hash:"1116898809"`
+	set_primary_rotation_axis   gdunsafe.Method `hash:"776736805"`
+	get_primary_rotation_axis   gdunsafe.Method `hash:"4131134770"`
+	set_use_secondary_rotation  gdunsafe.Method `hash:"300928843"`
+	is_using_secondary_rotation gdunsafe.Method `hash:"1116898809"`
+	set_relative                gdunsafe.Method `hash:"300928843"`
+	is_relative                 gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
@@ -293,12 +293,12 @@ func (self class) SetForwardAxis(index int64, axis SkeletonModifier3D.BoneAxis) 
 		index int64
 		axis  SkeletonModifier3D.BoneAxis
 	}{index, axis}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_forward_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_forward_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForwardAxis(index int64) SkeletonModifier3D.BoneAxis { //gd:AimModifier3D.get_forward_axis
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[SkeletonModifier3D.BoneAxis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_forward_axis), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[SkeletonModifier3D.BoneAxis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_forward_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -308,12 +308,12 @@ func (self class) SetUseEuler(index int64, enabled bool) { //gd:AimModifier3D.se
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_euler), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_euler, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingEuler(index int64) bool { //gd:AimModifier3D.is_using_euler
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_using_euler), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_using_euler, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -323,12 +323,12 @@ func (self class) SetPrimaryRotationAxis(index int64, axis Vector3.Axis) { //gd:
 		index int64
 		axis  Vector3.Axis
 	}{index, axis}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_primary_rotation_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_primary_rotation_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryRotationAxis(index int64) Vector3.Axis { //gd:AimModifier3D.get_primary_rotation_axis
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_primary_rotation_axis), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_primary_rotation_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -338,12 +338,12 @@ func (self class) SetUseSecondaryRotation(index int64, enabled bool) { //gd:AimM
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_secondary_rotation), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_secondary_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingSecondaryRotation(index int64) bool { //gd:AimModifier3D.is_using_secondary_rotation
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_using_secondary_rotation), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_using_secondary_rotation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -353,12 +353,12 @@ func (self class) SetRelative(index int64, enabled bool) { //gd:AimModifier3D.se
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_relative), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRelative(index int64) bool { //gd:AimModifier3D.is_relative
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_relative), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_relative, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

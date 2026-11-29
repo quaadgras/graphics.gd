@@ -112,8 +112,8 @@ type Instance [1]gdclass.VideoStream
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_file gdextension.MethodForClass `hash:"83702148"`
-	get_file gdextension.MethodForClass `hash:"2841200299"`
+	set_file gdunsafe.Method `hash:"83702148"`
+	get_file gdunsafe.Method `hash:"2841200299"`
 }
 
 func init() {
@@ -234,13 +234,13 @@ func (class) _instantiate_playback(impl func(ptr gdclass.Receiver) [1]gdclass.Vi
 
 func (self class) SetFile(file String.Readable) { //gd:VideoStream.set_file
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_file), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(file)
 }
 func (self class) GetFile() String.Readable { //gd:VideoStream.get_file
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_file), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_file, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

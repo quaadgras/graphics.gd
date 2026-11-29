@@ -106,8 +106,8 @@ type Instance [1]gdclass.OpenXRSpatialComponentPersistenceList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_persistent_uuid  gdextension.MethodForClass `hash:"844755477"`
-	get_persistent_state gdextension.MethodForClass `hash:"923996154"`
+	get_persistent_uuid  gdunsafe.Method `hash:"844755477"`
+	get_persistent_state gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
@@ -188,14 +188,14 @@ func New() Instance {
 
 func (self class) GetPersistentUuid(index int64) String.Readable { //gd:OpenXRSpatialComponentPersistenceList.get_persistent_uuid
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_persistent_uuid), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_persistent_uuid, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetPersistentState(index int64) int64 { //gd:OpenXRSpatialComponentPersistenceList.get_persistent_state
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_persistent_state), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_persistent_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

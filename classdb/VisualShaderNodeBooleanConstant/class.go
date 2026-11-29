@@ -110,8 +110,8 @@ type Instance [1]gdclass.VisualShaderNodeBooleanConstant
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_constant gdextension.MethodForClass `hash:"2586408642"`
-	get_constant gdextension.MethodForClass `hash:"36873697"`
+	set_constant gdunsafe.Method `hash:"2586408642"`
+	get_constant gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -191,12 +191,12 @@ func (self Instance) SetConstant(value bool) Instance { //gd:VisualShaderNodeBoo
 
 func (self class) SetConstant(constant bool) { //gd:VisualShaderNodeBooleanConstant.set_constant
 	r_args := struct{ constant bool }{constant}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_constant), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstant() bool { //gd:VisualShaderNodeBooleanConstant.get_constant
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_constant), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_constant, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

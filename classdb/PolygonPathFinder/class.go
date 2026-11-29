@@ -105,14 +105,14 @@ type Instance [1]gdclass.PolygonPathFinder
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	setup             gdextension.MethodForClass `hash:"3251786936"`
-	find_path         gdextension.MethodForClass `hash:"1562168077"`
-	get_intersections gdextension.MethodForClass `hash:"3932192302"`
-	get_closest_point gdextension.MethodForClass `hash:"2656412154"`
-	is_point_inside   gdextension.MethodForClass `hash:"556197845"`
-	set_point_penalty gdextension.MethodForClass `hash:"1602489585"`
-	get_point_penalty gdextension.MethodForClass `hash:"2339986948"`
-	get_bounds        gdextension.MethodForClass `hash:"1639390495"`
+	setup             gdunsafe.Method `hash:"3251786936"`
+	find_path         gdunsafe.Method `hash:"1562168077"`
+	get_intersections gdunsafe.Method `hash:"3932192302"`
+	get_closest_point gdunsafe.Method `hash:"2656412154"`
+	is_point_inside   gdunsafe.Method `hash:"556197845"`
+	set_point_penalty gdunsafe.Method `hash:"1602489585"`
+	get_point_penalty gdunsafe.Method `hash:"2339986948"`
+	get_bounds        gdunsafe.Method `hash:"1639390495"`
 }
 
 func init() {
@@ -231,7 +231,7 @@ func (self class) Setup(points Packed.Array[Vector2.XY], connections Packed.Arra
 		points      gdunsafe.PackedArray[Vector2.XY]
 		connections gdunsafe.PackedArray[int32]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points)), pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](connections))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.setup), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 	runtime.KeepAlive(connections)
@@ -241,7 +241,7 @@ func (self class) FindPath(from Vector2.XY, to Vector2.XY) Packed.Array[Vector2.
 		from Vector2.XY
 		to   Vector2.XY
 	}{from, to}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.find_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.find_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -251,21 +251,21 @@ func (self class) GetIntersections(from Vector2.XY, to Vector2.XY) Packed.Array[
 		from Vector2.XY
 		to   Vector2.XY
 	}{from, to}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_intersections), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_intersections, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) GetClosestPoint(point Vector2.XY) Vector2.XY { //gd:PolygonPathFinder.get_closest_point
 	r_args := struct{ point Vector2.XY }{point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_closest_point), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_closest_point, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsPointInside(point Vector2.XY) bool { //gd:PolygonPathFinder.is_point_inside
 	r_args := struct{ point Vector2.XY }{point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_point_inside), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_point_inside, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -275,19 +275,19 @@ func (self class) SetPointPenalty(idx int64, penalty float64) { //gd:PolygonPath
 		idx     int64
 		penalty float64
 	}{idx, penalty}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_penalty), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_penalty, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPenalty(idx int64) float64 { //gd:PolygonPathFinder.get_point_penalty
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_point_penalty), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_point_penalty, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBounds() Rect2.PositionSize { //gd:PolygonPathFinder.get_bounds
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Rect2.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bounds), gdunsafe.Shape(gdextension.SizeRect2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Rect2.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bounds, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

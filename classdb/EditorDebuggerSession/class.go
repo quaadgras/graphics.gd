@@ -112,14 +112,14 @@ type Instance [1]gdclass.EditorDebuggerSession
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	send_message       gdextension.MethodForClass `hash:"85656714"`
-	toggle_profiler    gdextension.MethodForClass `hash:"1198443697"`
-	is_breaked         gdextension.MethodForClass `hash:"2240911060"`
-	is_debuggable      gdextension.MethodForClass `hash:"2240911060"`
-	is_active          gdextension.MethodForClass `hash:"2240911060"`
-	add_session_tab    gdextension.MethodForClass `hash:"1496901182"`
-	remove_session_tab gdextension.MethodForClass `hash:"1496901182"`
-	set_breakpoint     gdextension.MethodForClass `hash:"4108344793"`
+	send_message       gdunsafe.Method `hash:"85656714"`
+	toggle_profiler    gdunsafe.Method `hash:"1198443697"`
+	is_breaked         gdunsafe.Method `hash:"2240911060"`
+	is_debuggable      gdunsafe.Method `hash:"2240911060"`
+	is_active          gdunsafe.Method `hash:"2240911060"`
+	add_session_tab    gdunsafe.Method `hash:"1496901182"`
+	remove_session_tab gdunsafe.Method `hash:"1496901182"`
+	set_breakpoint     gdunsafe.Method `hash:"4108344793"`
 }
 
 func init() {
@@ -277,7 +277,7 @@ func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:Ed
 		message gdunsafe.String
 		data    gdunsafe.Array
 	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.send_message), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.send_message, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(data)
@@ -288,41 +288,41 @@ func (self class) ToggleProfiler(profiler String.Readable, enable bool, data Arr
 		enable   bool
 		data     gdunsafe.Array
 	}{pointers.Get(gd.InternalString(profiler)), enable, pointers.Get(gd.InternalArray(data))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.toggle_profiler), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.toggle_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(profiler)
 	runtime.KeepAlive(data)
 }
 func (self class) IsBreaked() bool { //gd:EditorDebuggerSession.is_breaked
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_breaked), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_breaked, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDebuggable() bool { //gd:EditorDebuggerSession.is_debuggable
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_debuggable), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_debuggable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActive() bool { //gd:EditorDebuggerSession.is_active
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_active), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSessionTab(control [1]gdclass.Control) { //gd:EditorDebuggerSession.add_session_tab
 	r_args := struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_session_tab), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_session_tab, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) RemoveSessionTab(control [1]gdclass.Control) { //gd:EditorDebuggerSession.remove_session_tab
 	r_args := struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_session_tab), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_session_tab, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
@@ -332,7 +332,7 @@ func (self class) SetBreakpoint(path String.Readable, line int64, enabled bool) 
 		line    int64
 		enabled bool
 	}{pointers.Get(gd.InternalString(path)), line, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_breakpoint), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }

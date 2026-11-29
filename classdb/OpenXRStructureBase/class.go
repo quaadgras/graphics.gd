@@ -107,9 +107,9 @@ type Instance [1]gdclass.OpenXRStructureBase
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_structure_type gdextension.MethodForClass `hash:"2455072627"`
-	set_next           gdextension.MethodForClass `hash:"334698771"`
-	get_next           gdextension.MethodForClass `hash:"2798796760"`
+	get_structure_type gdunsafe.Method `hash:"2455072627"`
+	set_next           gdunsafe.Method `hash:"334698771"`
+	get_next           gdunsafe.Method `hash:"2798796760"`
 }
 
 func init() {
@@ -225,20 +225,20 @@ func (class) _get_header(impl func(ptr gdclass.Receiver, next int64) int64) (cb 
 
 func (self class) GetStructureType() int64 { //gd:OpenXRStructureBase.get_structure_type
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_structure_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_structure_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNext(entity [1]gdclass.OpenXRStructureBase) { //gd:OpenXRStructureBase.set_next
 	r_args := struct{ entity gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(entity[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_next), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_next, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(entity[0].Anchor())
 }
 func (self class) GetNext() [1]gdclass.OpenXRStructureBase { //gd:OpenXRStructureBase.get_next
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_next), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_next, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRStructureBase{gdclass.NewOpenXRStructureBase(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

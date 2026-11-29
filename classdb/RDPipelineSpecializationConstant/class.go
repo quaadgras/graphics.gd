@@ -109,10 +109,10 @@ type Instance [1]gdclass.RDPipelineSpecializationConstant
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_value       gdextension.MethodForClass `hash:"1114965689"`
-	get_value       gdextension.MethodForClass `hash:"1214101251"`
-	set_constant_id gdextension.MethodForClass `hash:"1286410249"`
-	get_constant_id gdextension.MethodForClass `hash:"3905245786"`
+	set_value       gdunsafe.Method `hash:"1114965689"`
+	get_value       gdunsafe.Method `hash:"1214101251"`
+	set_constant_id gdunsafe.Method `hash:"1286410249"`
+	get_constant_id gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -207,25 +207,25 @@ func (self Instance) SetConstantId(value int) Instance { //gd:RDPipelineSpeciali
 
 func (self class) SetValue(value variant.Any) { //gd:RDPipelineSpecializationConstant.set_value
 	r_args := struct{ value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_value), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_value, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetValue() variant.Any { //gd:RDPipelineSpecializationConstant.get_value
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_value), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_value, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetConstantId(constant_id int64) { //gd:RDPipelineSpecializationConstant.set_constant_id
 	r_args := struct{ constant_id int64 }{constant_id}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_constant_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_constant_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantId() int64 { //gd:RDPipelineSpecializationConstant.get_constant_id
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_constant_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_constant_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -111,32 +111,32 @@ type Instance [1]gdclass.CharFXTransform
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_transform      gdextension.MethodForClass `hash:"3761352769"`
-	set_transform      gdextension.MethodForClass `hash:"2761652528"`
-	get_range          gdextension.MethodForClass `hash:"2741790807"`
-	set_range          gdextension.MethodForClass `hash:"1130785943"`
-	get_elapsed_time   gdextension.MethodForClass `hash:"191475506"`
-	set_elapsed_time   gdextension.MethodForClass `hash:"373806689"`
-	is_visible         gdextension.MethodForClass `hash:"2240911060"`
-	set_visibility     gdextension.MethodForClass `hash:"2586408642"`
-	is_outline         gdextension.MethodForClass `hash:"2240911060"`
-	set_outline        gdextension.MethodForClass `hash:"2586408642"`
-	get_offset         gdextension.MethodForClass `hash:"1497962370"`
-	set_offset         gdextension.MethodForClass `hash:"743155724"`
-	get_color          gdextension.MethodForClass `hash:"3200896285"`
-	set_color          gdextension.MethodForClass `hash:"2920490490"`
-	get_environment    gdextension.MethodForClass `hash:"2382534195"`
-	set_environment    gdextension.MethodForClass `hash:"4155329257"`
-	get_glyph_index    gdextension.MethodForClass `hash:"3905245786"`
-	set_glyph_index    gdextension.MethodForClass `hash:"1286410249"`
-	get_relative_index gdextension.MethodForClass `hash:"3905245786"`
-	set_relative_index gdextension.MethodForClass `hash:"1286410249"`
-	get_glyph_count    gdextension.MethodForClass `hash:"3905245786"`
-	set_glyph_count    gdextension.MethodForClass `hash:"1286410249"`
-	get_glyph_flags    gdextension.MethodForClass `hash:"3905245786"`
-	set_glyph_flags    gdextension.MethodForClass `hash:"1286410249"`
-	get_font           gdextension.MethodForClass `hash:"2944877500"`
-	set_font           gdextension.MethodForClass `hash:"2722037293"`
+	get_transform      gdunsafe.Method `hash:"3761352769"`
+	set_transform      gdunsafe.Method `hash:"2761652528"`
+	get_range          gdunsafe.Method `hash:"2741790807"`
+	set_range          gdunsafe.Method `hash:"1130785943"`
+	get_elapsed_time   gdunsafe.Method `hash:"191475506"`
+	set_elapsed_time   gdunsafe.Method `hash:"373806689"`
+	is_visible         gdunsafe.Method `hash:"2240911060"`
+	set_visibility     gdunsafe.Method `hash:"2586408642"`
+	is_outline         gdunsafe.Method `hash:"2240911060"`
+	set_outline        gdunsafe.Method `hash:"2586408642"`
+	get_offset         gdunsafe.Method `hash:"1497962370"`
+	set_offset         gdunsafe.Method `hash:"743155724"`
+	get_color          gdunsafe.Method `hash:"3200896285"`
+	set_color          gdunsafe.Method `hash:"2920490490"`
+	get_environment    gdunsafe.Method `hash:"2382534195"`
+	set_environment    gdunsafe.Method `hash:"4155329257"`
+	get_glyph_index    gdunsafe.Method `hash:"3905245786"`
+	set_glyph_index    gdunsafe.Method `hash:"1286410249"`
+	get_relative_index gdunsafe.Method `hash:"3905245786"`
+	set_relative_index gdunsafe.Method `hash:"1286410249"`
+	get_glyph_count    gdunsafe.Method `hash:"3905245786"`
+	set_glyph_count    gdunsafe.Method `hash:"1286410249"`
+	get_glyph_flags    gdunsafe.Method `hash:"3905245786"`
+	set_glyph_flags    gdunsafe.Method `hash:"1286410249"`
+	get_font           gdunsafe.Method `hash:"2944877500"`
+	set_font           gdunsafe.Method `hash:"2722037293"`
 }
 
 func init() {
@@ -403,159 +403,159 @@ func (self Instance) SetFont(value RID.Font) Instance { //gd:CharFXTransform.fon
 
 func (self class) GetTransform() Transform2D.OriginXY { //gd:CharFXTransform.get_transform
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Transform2D.OriginXY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_transform), gdunsafe.Shape(gdextension.SizeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Transform2D.OriginXY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransform(transform Transform2D.OriginXY) { //gd:CharFXTransform.set_transform
 	r_args := struct{ transform Transform2D.OriginXY }{transform}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_transform), gdunsafe.Shape(0|(gdextension.SizeTransform2D<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRange() Vector2i.XY { //gd:CharFXTransform.get_range
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_range), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_range, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRange(arange Vector2i.XY) { //gd:CharFXTransform.set_range
 	r_args := struct{ arange Vector2i.XY }{arange}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_range), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_range, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetElapsedTime() float64 { //gd:CharFXTransform.get_elapsed_time
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_elapsed_time), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_elapsed_time, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetElapsedTime(time float64) { //gd:CharFXTransform.set_elapsed_time
 	r_args := struct{ time float64 }{time}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_elapsed_time), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_elapsed_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:CharFXTransform.is_visible
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_visible), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVisibility(visibility bool) { //gd:CharFXTransform.set_visibility
 	r_args := struct{ visibility bool }{visibility}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_visibility), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOutline() bool { //gd:CharFXTransform.is_outline
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_outline), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_outline, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutline(outline bool) { //gd:CharFXTransform.set_outline
 	r_args := struct{ outline bool }{outline}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_outline), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_outline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:CharFXTransform.get_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:CharFXTransform.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColor() Color.RGBA { //gd:CharFXTransform.get_color
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Color.RGBA](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_color), gdunsafe.Shape(gdextension.SizeColor), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Color.RGBA](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColor(color Color.RGBA) { //gd:CharFXTransform.set_color
 	r_args := struct{ color Color.RGBA }{color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_color), gdunsafe.Shape(0|(gdextension.SizeColor<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnvironment() Dictionary.Any { //gd:CharFXTransform.get_environment
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_environment), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_environment, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetEnvironment(environment Dictionary.Any) { //gd:CharFXTransform.set_environment
 	r_args := struct{ environment gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(environment))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_environment), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_environment, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(environment)
 }
 func (self class) GetGlyphIndex() int64 { //gd:CharFXTransform.get_glyph_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_glyph_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_glyph_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlyphIndex(glyph_index int64) { //gd:CharFXTransform.set_glyph_index
 	r_args := struct{ glyph_index int64 }{glyph_index}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_glyph_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_glyph_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRelativeIndex() int64 { //gd:CharFXTransform.get_relative_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_relative_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_relative_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRelativeIndex(relative_index int64) { //gd:CharFXTransform.set_relative_index
 	r_args := struct{ relative_index int64 }{relative_index}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_relative_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_relative_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphCount() int64 { //gd:CharFXTransform.get_glyph_count
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_glyph_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_glyph_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlyphCount(glyph_count int64) { //gd:CharFXTransform.set_glyph_count
 	r_args := struct{ glyph_count int64 }{glyph_count}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_glyph_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_glyph_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphFlags() int64 { //gd:CharFXTransform.get_glyph_flags
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_glyph_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_glyph_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlyphFlags(glyph_flags int64) { //gd:CharFXTransform.set_glyph_flags
 	r_args := struct{ glyph_flags int64 }{glyph_flags}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_glyph_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_glyph_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFont() RID.Any { //gd:CharFXTransform.get_font
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_font), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_font, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFont(font RID.Any) { //gd:CharFXTransform.set_font
 	r_args := struct{ font RID.Any }{font}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsCharFXTransform() Advanced         { return Advanced(o) }

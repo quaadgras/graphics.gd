@@ -103,10 +103,10 @@ type Instance [1]gdclass.GLTFTexture
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_src_image gdextension.MethodForClass `hash:"3905245786"`
-	set_src_image gdextension.MethodForClass `hash:"1286410249"`
-	get_sampler   gdextension.MethodForClass `hash:"3905245786"`
-	set_sampler   gdextension.MethodForClass `hash:"1286410249"`
+	get_src_image gdunsafe.Method `hash:"3905245786"`
+	set_src_image gdunsafe.Method `hash:"1286410249"`
+	get_sampler   gdunsafe.Method `hash:"3905245786"`
+	set_sampler   gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
@@ -201,26 +201,26 @@ func (self Instance) SetSampler(value int) Instance { //gd:GLTFTexture.sampler
 
 func (self class) GetSrcImage() int64 { //gd:GLTFTexture.get_src_image
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_src_image), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_src_image, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSrcImage(src_image int64) { //gd:GLTFTexture.set_src_image
 	r_args := struct{ src_image int64 }{src_image}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_src_image), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_src_image, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSampler() int64 { //gd:GLTFTexture.get_sampler
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_sampler), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_sampler, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSampler(sampler int64) { //gd:GLTFTexture.set_sampler
 	r_args := struct{ sampler int64 }{sampler}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_sampler), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_sampler, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsGLTFTexture() Advanced               { return Advanced(o) }

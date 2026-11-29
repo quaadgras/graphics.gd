@@ -4,11 +4,16 @@
 
 package Resource
 
-import "runtime"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+)
 
 /*
 Calls [SetupLocalToScene]. If [ResourceLocalToScene] is set to true, this method is automatically called from [PackedScene.Instantiate] by the newly duplicated resource within the scene instance.
@@ -26,6 +31,6 @@ func (self Instance) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
 // Deprecated: This method should only be called internally.
 func (self class) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.setup_local_to_scene), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup_local_to_scene, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

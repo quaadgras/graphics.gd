@@ -26,9 +26,9 @@ func variantValue[T any](vtype gdextension.VariantType, v gdunsafe.Variant) (val
 }
 
 // makeValue constructs a T with a builtin constructor from the arguments at
-// ptr, packed as size says.
-func makeValue[T any](constructor gdextension.FunctionID, size gdextension.Shape, ptr unsafe.Pointer) (value T) {
-	gdcast.To[gdunsafe.DynamicConstructor](constructor).CallShaped(gdunsafe.Shape(gdextension.SizeOf[T]()|size), ptr, unsafe.Pointer(&value))
+// ptr, packed as shape (which includes the result) says.
+func makeValue[T any](constructor gdextension.FunctionID, shape gdunsafe.Shape, ptr unsafe.Pointer) (value T) {
+	gdcast.To[gdunsafe.DynamicConstructor](constructor).CallShaped(shape, ptr, unsafe.Pointer(&value))
 	return value
 }
 
@@ -47,4 +47,13 @@ func free[T gdunsafe.Freeable](value T) {
 func isZero[T comparable](v T) bool {
 	var zero T
 	return v == zero
+}
+
+// ShapeVariants is the shape of count variant arguments, with no result.
+func ShapeVariants(count int) gdunsafe.Shape {
+	var shape gdunsafe.Shape
+	for range count {
+		shape = shape.With(gdunsafe.ShapeVariant)
+	}
+	return shape
 }

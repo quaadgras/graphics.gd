@@ -111,16 +111,16 @@ type Instance [1]gdclass.TileMapPattern
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_cell                  gdextension.MethodForClass `hash:"2224802556"`
-	has_cell                  gdextension.MethodForClass `hash:"3900751641"`
-	remove_cell               gdextension.MethodForClass `hash:"4153096796"`
-	get_cell_source_id        gdextension.MethodForClass `hash:"2485466453"`
-	get_cell_atlas_coords     gdextension.MethodForClass `hash:"3050897911"`
-	get_cell_alternative_tile gdextension.MethodForClass `hash:"2485466453"`
-	get_used_cells            gdextension.MethodForClass `hash:"3995934104"`
-	get_size                  gdextension.MethodForClass `hash:"3690982128"`
-	set_size                  gdextension.MethodForClass `hash:"1130785943"`
-	is_empty                  gdextension.MethodForClass `hash:"36873697"`
+	set_cell                  gdunsafe.Method `hash:"2224802556"`
+	has_cell                  gdunsafe.Method `hash:"3900751641"`
+	remove_cell               gdunsafe.Method `hash:"4153096796"`
+	get_cell_source_id        gdunsafe.Method `hash:"2485466453"`
+	get_cell_atlas_coords     gdunsafe.Method `hash:"3050897911"`
+	get_cell_alternative_tile gdunsafe.Method `hash:"2485466453"`
+	get_used_cells            gdunsafe.Method `hash:"3995934104"`
+	get_size                  gdunsafe.Method `hash:"3690982128"`
+	set_size                  gdunsafe.Method `hash:"1130785943"`
+	is_empty                  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -289,12 +289,12 @@ func (self class) SetCell(coords Vector2i.XY, source_id int64, atlas_coords Vect
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
 	}{coords, source_id, atlas_coords, alternative_tile}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cell), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cell, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2i<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasCell(coords Vector2i.XY) bool { //gd:TileMapPattern.has_cell
 	r_args := struct{ coords Vector2i.XY }{coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_cell), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_cell, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -304,52 +304,52 @@ func (self class) RemoveCell(coords Vector2i.XY, update_size bool) { //gd:TileMa
 		coords      Vector2i.XY
 		update_size bool
 	}{coords, update_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_cell), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_cell, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSourceId(coords Vector2i.XY) int64 { //gd:TileMapPattern.get_cell_source_id
 	r_args := struct{ coords Vector2i.XY }{coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_cell_source_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_cell_source_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCellAtlasCoords(coords Vector2i.XY) Vector2i.XY { //gd:TileMapPattern.get_cell_atlas_coords
 	r_args := struct{ coords Vector2i.XY }{coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](gdcast.Method(methods.get_cell_atlas_coords), gdunsafe.Shape(gdextension.SizeVector2i|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2i.XY](methods.get_cell_atlas_coords, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCellAlternativeTile(coords Vector2i.XY) int64 { //gd:TileMapPattern.get_cell_alternative_tile
 	r_args := struct{ coords Vector2i.XY }{coords}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_cell_alternative_tile), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_cell_alternative_tile, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUsedCells() Array.Contains[Vector2i.XY] { //gd:TileMapPattern.get_used_cells
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_used_cells), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_used_cells, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetSize() Vector2i.XY { //gd:TileMapPattern.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSize(size Vector2i.XY) { //gd:TileMapPattern.set_size
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmpty() bool { //gd:TileMapPattern.is_empty
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_empty), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_empty, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -124,15 +124,15 @@ type Instance [1]gdclass.SpringBoneCollision3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_skeleton        gdextension.MethodForClass `hash:"1488626673"`
-	set_bone_name       gdextension.MethodForClass `hash:"83702148"`
-	get_bone_name       gdextension.MethodForClass `hash:"201670096"`
-	set_bone            gdextension.MethodForClass `hash:"1286410249"`
-	get_bone            gdextension.MethodForClass `hash:"3905245786"`
-	set_position_offset gdextension.MethodForClass `hash:"3460891852"`
-	get_position_offset gdextension.MethodForClass `hash:"3360562783"`
-	set_rotation_offset gdextension.MethodForClass `hash:"1727505552"`
-	get_rotation_offset gdextension.MethodForClass `hash:"1222331677"`
+	get_skeleton        gdunsafe.Method `hash:"1488626673"`
+	set_bone_name       gdunsafe.Method `hash:"83702148"`
+	get_bone_name       gdunsafe.Method `hash:"201670096"`
+	set_bone            gdunsafe.Method `hash:"1286410249"`
+	get_bone            gdunsafe.Method `hash:"3905245786"`
+	set_position_offset gdunsafe.Method `hash:"3460891852"`
+	get_position_offset gdunsafe.Method `hash:"3360562783"`
+	set_rotation_offset gdunsafe.Method `hash:"1727505552"`
+	get_rotation_offset gdunsafe.Method `hash:"1222331677"`
 }
 
 func init() {
@@ -267,56 +267,56 @@ func (self Instance) SetRotationOffset(value Quaternion.IJKX) Instance { //gd:Sp
 
 func (self class) GetSkeleton() [1]gdclass.Skeleton3D { //gd:SpringBoneCollision3D.get_skeleton
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_skeleton), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_skeleton, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Skeleton3D{gdclass.NewSkeleton3D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetBoneName(bone_name String.Readable) { //gd:SpringBoneCollision3D.set_bone_name
 	r_args := struct{ bone_name gdunsafe.String }{pointers.Get(gd.InternalString(bone_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetBoneName() String.Readable { //gd:SpringBoneCollision3D.get_bone_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_bone_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_bone_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetBone(bone int64) { //gd:SpringBoneCollision3D.set_bone
 	r_args := struct{ bone int64 }{bone}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone() int64 { //gd:SpringBoneCollision3D.get_bone
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bone), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bone, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPositionOffset(offset Vector3.XYZ) { //gd:SpringBoneCollision3D.set_position_offset
 	r_args := struct{ offset Vector3.XYZ }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_position_offset), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_position_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionOffset() Vector3.XYZ { //gd:SpringBoneCollision3D.get_position_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_position_offset), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_position_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationOffset(offset Quaternion.IJKX) { //gd:SpringBoneCollision3D.set_rotation_offset
 	r_args := struct{ offset Quaternion.IJKX }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rotation_offset), gdunsafe.Shape(0|(gdextension.SizeQuaternion<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rotation_offset, gdunsafe.Shape(0|(gdunsafe.ShapeQuaternion<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationOffset() Quaternion.IJKX { //gd:SpringBoneCollision3D.get_rotation_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Quaternion.IJKX](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rotation_offset), gdunsafe.Shape(gdextension.SizeQuaternion), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Quaternion.IJKX](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rotation_offset, gdunsafe.Shape(gdunsafe.ShapeQuaternion), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

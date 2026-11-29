@@ -106,9 +106,9 @@ type Instance [1]gdclass.OpenXRSpatialContextPersistenceConfig
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_persistence_context    gdextension.MethodForClass `hash:"2722037293"`
-	remove_persistence_context gdextension.MethodForClass `hash:"2722037293"`
-	get_persistence_contexts   gdextension.MethodForClass `hash:"3995934104"`
+	add_persistence_context    gdunsafe.Method `hash:"2722037293"`
+	remove_persistence_context gdunsafe.Method `hash:"2722037293"`
+	get_persistence_contexts   gdunsafe.Method `hash:"3995934104"`
 }
 
 func init() {
@@ -201,17 +201,17 @@ func New() Instance {
 
 func (self class) AddPersistenceContext(persistence_context RID.Any) { //gd:OpenXRSpatialContextPersistenceConfig.add_persistence_context
 	r_args := struct{ persistence_context RID.Any }{persistence_context}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_persistence_context), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_persistence_context, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemovePersistenceContext(persistence_context RID.Any) { //gd:OpenXRSpatialContextPersistenceConfig.remove_persistence_context
 	r_args := struct{ persistence_context RID.Any }{persistence_context}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_persistence_context), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_persistence_context, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPersistenceContexts() Array.Any { //gd:OpenXRSpatialContextPersistenceConfig.get_persistence_contexts
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_persistence_contexts), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_persistence_contexts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

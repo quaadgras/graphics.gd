@@ -103,9 +103,9 @@ type Instance [1]gdclass.ShaderIncludeDB
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	list_built_in_include_files gdextension.MethodForClass `hash:"2981934095"`
-	has_built_in_include_file   gdextension.MethodForClass `hash:"2323990056"`
-	get_built_in_include_file   gdextension.MethodForClass `hash:"1703090593"`
+	list_built_in_include_files gdunsafe.Method `hash:"2981934095"`
+	has_built_in_include_file   gdunsafe.Method `hash:"2323990056"`
+	get_built_in_include_file   gdunsafe.Method `hash:"1703090593"`
 }
 
 func init() {
@@ -196,20 +196,20 @@ func New() Instance {
 
 func (self class) ListBuiltInIncludeFiles() Packed.Strings { //gd:ShaderIncludeDB.list_built_in_include_files
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.list_built_in_include_files), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.list_built_in_include_files, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) HasBuiltInIncludeFile(filename String.Readable) bool { //gd:ShaderIncludeDB.has_built_in_include_file
 	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.has_built_in_include_file), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.has_built_in_include_file, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filename)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBuiltInIncludeFile(filename String.Readable) String.Readable { //gd:ShaderIncludeDB.get_built_in_include_file
 	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_built_in_include_file), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_built_in_include_file, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filename)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

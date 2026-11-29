@@ -123,50 +123,50 @@ type Instance [1]gdclass.OptionButton
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_item                               gdextension.MethodForClass `hash:"2697778442"`
-	add_icon_item                          gdextension.MethodForClass `hash:"3781678508"`
-	set_item_text                          gdextension.MethodForClass `hash:"501894301"`
-	set_item_icon                          gdextension.MethodForClass `hash:"666127730"`
-	set_item_disabled                      gdextension.MethodForClass `hash:"300928843"`
-	set_item_id                            gdextension.MethodForClass `hash:"3937882851"`
-	set_item_metadata                      gdextension.MethodForClass `hash:"2152698145"`
-	set_item_tooltip                       gdextension.MethodForClass `hash:"501894301"`
-	set_item_auto_translate_mode           gdextension.MethodForClass `hash:"287402019"`
-	set_search_bar_enabled                 gdextension.MethodForClass `hash:"2586408642"`
-	set_search_bar_min_item_count          gdextension.MethodForClass `hash:"1286410249"`
-	get_search_bar_min_item_count          gdextension.MethodForClass `hash:"3905245786"`
-	set_search_bar_fuzzy_search_enabled    gdextension.MethodForClass `hash:"2586408642"`
-	is_search_bar_fuzzy_search_enabled     gdextension.MethodForClass `hash:"36873697"`
-	set_search_bar_fuzzy_search_max_misses gdextension.MethodForClass `hash:"1286410249"`
-	get_search_bar_fuzzy_search_max_misses gdextension.MethodForClass `hash:"3905245786"`
-	get_item_text                          gdextension.MethodForClass `hash:"844755477"`
-	get_item_icon                          gdextension.MethodForClass `hash:"3536238170"`
-	get_item_id                            gdextension.MethodForClass `hash:"923996154"`
-	get_item_index                         gdextension.MethodForClass `hash:"923996154"`
-	get_item_metadata                      gdextension.MethodForClass `hash:"4227898402"`
-	get_item_tooltip                       gdextension.MethodForClass `hash:"844755477"`
-	get_item_auto_translate_mode           gdextension.MethodForClass `hash:"906302372"`
-	is_item_disabled                       gdextension.MethodForClass `hash:"1116898809"`
-	is_item_separator                      gdextension.MethodForClass `hash:"1116898809"`
-	is_search_bar_enabled                  gdextension.MethodForClass `hash:"36873697"`
-	add_separator                          gdextension.MethodForClass `hash:"3005725572"`
-	clear                                  gdextension.MethodForClass `hash:"3218959716"`
-	select_                                gdextension.MethodForClass `hash:"1286410249"`
-	get_selected                           gdextension.MethodForClass `hash:"3905245786"`
-	get_selected_id                        gdextension.MethodForClass `hash:"3905245786"`
-	get_selected_metadata                  gdextension.MethodForClass `hash:"1214101251"`
-	remove_item                            gdextension.MethodForClass `hash:"1286410249"`
-	get_popup                              gdextension.MethodForClass `hash:"229722558"`
-	show_popup                             gdextension.MethodForClass `hash:"3218959716"`
-	set_item_count                         gdextension.MethodForClass `hash:"1286410249"`
-	get_item_count                         gdextension.MethodForClass `hash:"3905245786"`
-	has_selectable_items                   gdextension.MethodForClass `hash:"36873697"`
-	get_selectable_item                    gdextension.MethodForClass `hash:"894402480"`
-	set_fit_to_longest_item                gdextension.MethodForClass `hash:"2586408642"`
-	is_fit_to_longest_item                 gdextension.MethodForClass `hash:"36873697"`
-	set_allow_reselect                     gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_reselect                     gdextension.MethodForClass `hash:"36873697"`
-	set_disable_shortcuts                  gdextension.MethodForClass `hash:"2586408642"`
+	add_item                               gdunsafe.Method `hash:"2697778442"`
+	add_icon_item                          gdunsafe.Method `hash:"3781678508"`
+	set_item_text                          gdunsafe.Method `hash:"501894301"`
+	set_item_icon                          gdunsafe.Method `hash:"666127730"`
+	set_item_disabled                      gdunsafe.Method `hash:"300928843"`
+	set_item_id                            gdunsafe.Method `hash:"3937882851"`
+	set_item_metadata                      gdunsafe.Method `hash:"2152698145"`
+	set_item_tooltip                       gdunsafe.Method `hash:"501894301"`
+	set_item_auto_translate_mode           gdunsafe.Method `hash:"287402019"`
+	set_search_bar_enabled                 gdunsafe.Method `hash:"2586408642"`
+	set_search_bar_min_item_count          gdunsafe.Method `hash:"1286410249"`
+	get_search_bar_min_item_count          gdunsafe.Method `hash:"3905245786"`
+	set_search_bar_fuzzy_search_enabled    gdunsafe.Method `hash:"2586408642"`
+	is_search_bar_fuzzy_search_enabled     gdunsafe.Method `hash:"36873697"`
+	set_search_bar_fuzzy_search_max_misses gdunsafe.Method `hash:"1286410249"`
+	get_search_bar_fuzzy_search_max_misses gdunsafe.Method `hash:"3905245786"`
+	get_item_text                          gdunsafe.Method `hash:"844755477"`
+	get_item_icon                          gdunsafe.Method `hash:"3536238170"`
+	get_item_id                            gdunsafe.Method `hash:"923996154"`
+	get_item_index                         gdunsafe.Method `hash:"923996154"`
+	get_item_metadata                      gdunsafe.Method `hash:"4227898402"`
+	get_item_tooltip                       gdunsafe.Method `hash:"844755477"`
+	get_item_auto_translate_mode           gdunsafe.Method `hash:"906302372"`
+	is_item_disabled                       gdunsafe.Method `hash:"1116898809"`
+	is_item_separator                      gdunsafe.Method `hash:"1116898809"`
+	is_search_bar_enabled                  gdunsafe.Method `hash:"36873697"`
+	add_separator                          gdunsafe.Method `hash:"3005725572"`
+	clear                                  gdunsafe.Method `hash:"3218959716"`
+	select_                                gdunsafe.Method `hash:"1286410249"`
+	get_selected                           gdunsafe.Method `hash:"3905245786"`
+	get_selected_id                        gdunsafe.Method `hash:"3905245786"`
+	get_selected_metadata                  gdunsafe.Method `hash:"1214101251"`
+	remove_item                            gdunsafe.Method `hash:"1286410249"`
+	get_popup                              gdunsafe.Method `hash:"229722558"`
+	show_popup                             gdunsafe.Method `hash:"3218959716"`
+	set_item_count                         gdunsafe.Method `hash:"1286410249"`
+	get_item_count                         gdunsafe.Method `hash:"3905245786"`
+	has_selectable_items                   gdunsafe.Method `hash:"36873697"`
+	get_selectable_item                    gdunsafe.Method `hash:"894402480"`
+	set_fit_to_longest_item                gdunsafe.Method `hash:"2586408642"`
+	is_fit_to_longest_item                 gdunsafe.Method `hash:"36873697"`
+	set_allow_reselect                     gdunsafe.Method `hash:"2586408642"`
+	get_allow_reselect                     gdunsafe.Method `hash:"36873697"`
+	set_disable_shortcuts                  gdunsafe.Method `hash:"2586408642"`
 }
 
 func init() {
@@ -643,7 +643,7 @@ func (self class) AddItem(label String.Readable, id int64) { //gd:OptionButton.a
 		label gdunsafe.String
 		id    int64
 	}{pointers.Get(gd.InternalString(label)), id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(label)
 }
@@ -653,7 +653,7 @@ func (self class) AddIconItem(texture [1]gdclass.Texture2D, label String.Readabl
 		label   gdunsafe.String
 		id      int64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), pointers.Get(gd.InternalString(label)), id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_icon_item), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_icon_item, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 	runtime.KeepAlive(label)
@@ -663,7 +663,7 @@ func (self class) SetItemText(idx int64, text String.Readable) { //gd:OptionButt
 		idx  int64
 		text gdunsafe.String
 	}{idx, pointers.Get(gd.InternalString(text))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_text), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
@@ -672,7 +672,7 @@ func (self class) SetItemIcon(idx int64, texture [1]gdclass.Texture2D) { //gd:Op
 		idx     int64
 		texture gdextension.Object
 	}{idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_icon), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
@@ -681,7 +681,7 @@ func (self class) SetItemDisabled(idx int64, disabled bool) { //gd:OptionButton.
 		idx      int64
 		disabled bool
 	}{idx, disabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_disabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemId(idx int64, id int64) { //gd:OptionButton.set_item_id
@@ -689,7 +689,7 @@ func (self class) SetItemId(idx int64, id int64) { //gd:OptionButton.set_item_id
 		idx int64
 		id  int64
 	}{idx, id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemMetadata(idx int64, metadata variant.Any) { //gd:OptionButton.set_item_metadata
@@ -697,7 +697,7 @@ func (self class) SetItemMetadata(idx int64, metadata variant.Any) { //gd:Option
 		idx      int64
 		metadata gdunsafe.Variant
 	}{idx, pointers.Get(gd.InternalVariant(metadata))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_metadata), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_metadata, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
 }
@@ -706,7 +706,7 @@ func (self class) SetItemTooltip(idx int64, tooltip String.Readable) { //gd:Opti
 		idx     int64
 		tooltip gdunsafe.String
 	}{idx, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_tooltip), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tooltip)
 }
@@ -715,227 +715,227 @@ func (self class) SetItemAutoTranslateMode(idx int64, mode Node.AutoTranslateMod
 		idx  int64
 		mode Node.AutoTranslateMode
 	}{idx, mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_auto_translate_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSearchBarEnabled(enabled bool) { //gd:OptionButton.set_search_bar_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_search_bar_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_search_bar_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSearchBarMinItemCount(count int64) { //gd:OptionButton.set_search_bar_min_item_count
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_search_bar_min_item_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_search_bar_min_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarMinItemCount() int64 { //gd:OptionButton.get_search_bar_min_item_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_search_bar_min_item_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_search_bar_min_item_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSearchBarFuzzySearchEnabled(enabled bool) { //gd:OptionButton.set_search_bar_fuzzy_search_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_search_bar_fuzzy_search_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSearchBarFuzzySearchEnabled() bool { //gd:OptionButton.is_search_bar_fuzzy_search_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_search_bar_fuzzy_search_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_search_bar_fuzzy_search_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSearchBarFuzzySearchMaxMisses(max_misses int64) { //gd:OptionButton.set_search_bar_fuzzy_search_max_misses
 	r_args := struct{ max_misses int64 }{max_misses}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_search_bar_fuzzy_search_max_misses), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarFuzzySearchMaxMisses() int64 { //gd:OptionButton.get_search_bar_fuzzy_search_max_misses
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_search_bar_fuzzy_search_max_misses), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemText(idx int64) String.Readable { //gd:OptionButton.get_item_text
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetItemIcon(idx int64) [1]gdclass.Texture2D { //gd:OptionButton.get_item_icon
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_item_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetItemId(idx int64) int64 { //gd:OptionButton.get_item_id
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemIndex(id int64) int64 { //gd:OptionButton.get_item_index
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemMetadata(idx int64) variant.Any { //gd:OptionButton.get_item_metadata
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_item_metadata), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_item_metadata, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) GetItemTooltip(idx int64) String.Readable { //gd:OptionButton.get_item_tooltip
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetItemAutoTranslateMode(idx int64) Node.AutoTranslateMode { //gd:OptionButton.get_item_auto_translate_mode
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.To[Node.AutoTranslateMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_auto_translate_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Node.AutoTranslateMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_auto_translate_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemDisabled(idx int64) bool { //gd:OptionButton.is_item_disabled
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_item_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemSeparator(idx int64) bool { //gd:OptionButton.is_item_separator
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_item_separator), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_item_separator, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsSearchBarEnabled() bool { //gd:OptionButton.is_search_bar_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_search_bar_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_search_bar_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSeparator(text String.Readable) { //gd:OptionButton.add_separator
 	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_separator), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_separator, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) Clear() { //gd:OptionButton.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Select(idx int64) { //gd:OptionButton.select_
 	r_args := struct{ idx int64 }{idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.select_), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelected() int64 { //gd:OptionButton.get_selected
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_selected), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_selected, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedId() int64 { //gd:OptionButton.get_selected_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_selected_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_selected_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedMetadata() variant.Any { //gd:OptionButton.get_selected_metadata
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_selected_metadata), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_selected_metadata, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) RemoveItem(idx int64) { //gd:OptionButton.remove_item
 	r_args := struct{ idx int64 }{idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPopup() [1]gdclass.PopupMenu { //gd:OptionButton.get_popup
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_popup), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_popup, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PopupMenu{gdclass.NewPopupMenu(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) ShowPopup() { //gd:OptionButton.show_popup
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.show_popup), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.show_popup, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemCount(count int64) { //gd:OptionButton.set_item_count
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCount() int64 { //gd:OptionButton.get_item_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSelectableItems() bool { //gd:OptionButton.has_selectable_items
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_selectable_items), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_selectable_items, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectableItem(from_last bool) int64 { //gd:OptionButton.get_selectable_item
 	r_args := struct{ from_last bool }{from_last}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_selectable_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_selectable_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFitToLongestItem(fit bool) { //gd:OptionButton.set_fit_to_longest_item
 	r_args := struct{ fit bool }{fit}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fit_to_longest_item), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fit_to_longest_item, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFitToLongestItem() bool { //gd:OptionButton.is_fit_to_longest_item
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_fit_to_longest_item), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_fit_to_longest_item, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowReselect(allow bool) { //gd:OptionButton.set_allow_reselect
 	r_args := struct{ allow bool }{allow}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_allow_reselect), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_allow_reselect, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowReselect() bool { //gd:OptionButton.get_allow_reselect
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_allow_reselect), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_allow_reselect, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableShortcuts(disabled bool) { //gd:OptionButton.set_disable_shortcuts
 	r_args := struct{ disabled bool }{disabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_disable_shortcuts), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_disable_shortcuts, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

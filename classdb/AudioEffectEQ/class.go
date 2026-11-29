@@ -107,9 +107,9 @@ type Instance [1]gdclass.AudioEffectEQ
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_band_gain_db gdextension.MethodForClass `hash:"1602489585"`
-	get_band_gain_db gdextension.MethodForClass `hash:"2339986948"`
-	get_band_count   gdextension.MethodForClass `hash:"3905245786"`
+	set_band_gain_db gdunsafe.Method `hash:"1602489585"`
+	get_band_gain_db gdunsafe.Method `hash:"2339986948"`
+	get_band_count   gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -203,19 +203,19 @@ func (self class) SetBandGainDb(band_idx int64, volume_db float64) { //gd:AudioE
 		band_idx  int64
 		volume_db float64
 	}{band_idx, volume_db}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_band_gain_db), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_band_gain_db, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBandGainDb(band_idx int64) float64 { //gd:AudioEffectEQ.get_band_gain_db
 	r_args := struct{ band_idx int64 }{band_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_band_gain_db), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_band_gain_db, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBandCount() int64 { //gd:AudioEffectEQ.get_band_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_band_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_band_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

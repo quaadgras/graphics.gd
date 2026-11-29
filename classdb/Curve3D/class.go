@@ -112,38 +112,38 @@ type Instance [1]gdclass.Curve3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_point_count            gdextension.MethodForClass `hash:"3905245786"`
-	set_point_count            gdextension.MethodForClass `hash:"1286410249"`
-	add_point                  gdextension.MethodForClass `hash:"2931053748"`
-	set_point_position         gdextension.MethodForClass `hash:"1530502735"`
-	get_point_position         gdextension.MethodForClass `hash:"711720468"`
-	set_point_tilt             gdextension.MethodForClass `hash:"1602489585"`
-	get_point_tilt             gdextension.MethodForClass `hash:"2339986948"`
-	set_point_in               gdextension.MethodForClass `hash:"1530502735"`
-	get_point_in               gdextension.MethodForClass `hash:"711720468"`
-	set_point_out              gdextension.MethodForClass `hash:"1530502735"`
-	get_point_out              gdextension.MethodForClass `hash:"711720468"`
-	remove_point               gdextension.MethodForClass `hash:"1286410249"`
-	clear_points               gdextension.MethodForClass `hash:"3218959716"`
-	sample                     gdextension.MethodForClass `hash:"3285246857"`
-	samplef                    gdextension.MethodForClass `hash:"2553580215"`
-	set_closed                 gdextension.MethodForClass `hash:"2586408642"`
-	is_closed                  gdextension.MethodForClass `hash:"36873697"`
-	set_bake_interval          gdextension.MethodForClass `hash:"373806689"`
-	get_bake_interval          gdextension.MethodForClass `hash:"1740695150"`
-	set_up_vector_enabled      gdextension.MethodForClass `hash:"2586408642"`
-	is_up_vector_enabled       gdextension.MethodForClass `hash:"36873697"`
-	get_baked_length           gdextension.MethodForClass `hash:"1740695150"`
-	sample_baked               gdextension.MethodForClass `hash:"1350085894"`
-	sample_baked_with_rotation gdextension.MethodForClass `hash:"1939359131"`
-	sample_baked_up_vector     gdextension.MethodForClass `hash:"1362627031"`
-	get_baked_points           gdextension.MethodForClass `hash:"497664490"`
-	get_baked_tilts            gdextension.MethodForClass `hash:"675695659"`
-	get_baked_up_vectors       gdextension.MethodForClass `hash:"497664490"`
-	get_closest_point          gdextension.MethodForClass `hash:"192990374"`
-	get_closest_offset         gdextension.MethodForClass `hash:"1109078154"`
-	tessellate                 gdextension.MethodForClass `hash:"1519759391"`
-	tessellate_even_length     gdextension.MethodForClass `hash:"133237049"`
+	get_point_count            gdunsafe.Method `hash:"3905245786"`
+	set_point_count            gdunsafe.Method `hash:"1286410249"`
+	add_point                  gdunsafe.Method `hash:"2931053748"`
+	set_point_position         gdunsafe.Method `hash:"1530502735"`
+	get_point_position         gdunsafe.Method `hash:"711720468"`
+	set_point_tilt             gdunsafe.Method `hash:"1602489585"`
+	get_point_tilt             gdunsafe.Method `hash:"2339986948"`
+	set_point_in               gdunsafe.Method `hash:"1530502735"`
+	get_point_in               gdunsafe.Method `hash:"711720468"`
+	set_point_out              gdunsafe.Method `hash:"1530502735"`
+	get_point_out              gdunsafe.Method `hash:"711720468"`
+	remove_point               gdunsafe.Method `hash:"1286410249"`
+	clear_points               gdunsafe.Method `hash:"3218959716"`
+	sample                     gdunsafe.Method `hash:"3285246857"`
+	samplef                    gdunsafe.Method `hash:"2553580215"`
+	set_closed                 gdunsafe.Method `hash:"2586408642"`
+	is_closed                  gdunsafe.Method `hash:"36873697"`
+	set_bake_interval          gdunsafe.Method `hash:"373806689"`
+	get_bake_interval          gdunsafe.Method `hash:"1740695150"`
+	set_up_vector_enabled      gdunsafe.Method `hash:"2586408642"`
+	is_up_vector_enabled       gdunsafe.Method `hash:"36873697"`
+	get_baked_length           gdunsafe.Method `hash:"1740695150"`
+	sample_baked               gdunsafe.Method `hash:"1350085894"`
+	sample_baked_with_rotation gdunsafe.Method `hash:"1939359131"`
+	sample_baked_up_vector     gdunsafe.Method `hash:"1362627031"`
+	get_baked_points           gdunsafe.Method `hash:"497664490"`
+	get_baked_tilts            gdunsafe.Method `hash:"675695659"`
+	get_baked_up_vectors       gdunsafe.Method `hash:"497664490"`
+	get_closest_point          gdunsafe.Method `hash:"192990374"`
+	get_closest_offset         gdunsafe.Method `hash:"1109078154"`
+	tessellate                 gdunsafe.Method `hash:"1519759391"`
+	tessellate_even_length     gdunsafe.Method `hash:"133237049"`
 }
 
 func init() {
@@ -558,14 +558,14 @@ func (self Instance) SetUpVectorEnabled(value bool) Instance { //gd:Curve3D.up_v
 
 func (self class) GetPointCount() int64 { //gd:Curve3D.get_point_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_point_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_point_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPointCount(count int64) { //gd:Curve3D.set_point_count
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPoint(position Vector3.XYZ, in Vector3.XYZ, out Vector3.XYZ, index int64) { //gd:Curve3D.add_point
@@ -575,7 +575,7 @@ func (self class) AddPoint(position Vector3.XYZ, in Vector3.XYZ, out Vector3.XYZ
 		out      Vector3.XYZ
 		index    int64
 	}{position, in, out, index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_point), gdunsafe.Shape(0|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_point, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPointPosition(idx int64, position Vector3.XYZ) { //gd:Curve3D.set_point_position
@@ -583,12 +583,12 @@ func (self class) SetPointPosition(idx int64, position Vector3.XYZ) { //gd:Curve
 		idx      int64
 		position Vector3.XYZ
 	}{idx, position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPosition(idx int64) Vector3.XYZ { //gd:Curve3D.get_point_position
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_point_position), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_point_position, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -598,12 +598,12 @@ func (self class) SetPointTilt(idx int64, tilt float64) { //gd:Curve3D.set_point
 		idx  int64
 		tilt float64
 	}{idx, tilt}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_tilt), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_tilt, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointTilt(idx int64) float64 { //gd:Curve3D.get_point_tilt
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_point_tilt), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_point_tilt, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -613,12 +613,12 @@ func (self class) SetPointIn(idx int64, position Vector3.XYZ) { //gd:Curve3D.set
 		idx      int64
 		position Vector3.XYZ
 	}{idx, position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_in), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_in, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointIn(idx int64) Vector3.XYZ { //gd:Curve3D.get_point_in
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_point_in), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_point_in, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -628,24 +628,24 @@ func (self class) SetPointOut(idx int64, position Vector3.XYZ) { //gd:Curve3D.se
 		idx      int64
 		position Vector3.XYZ
 	}{idx, position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_out), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_out, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointOut(idx int64) Vector3.XYZ { //gd:Curve3D.get_point_out
 	r_args := struct{ idx int64 }{idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_point_out), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_point_out, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemovePoint(idx int64) { //gd:Curve3D.remove_point
 	r_args := struct{ idx int64 }{idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_point), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Curve3D.clear_points
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_points), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_points, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Sample(idx int64, t float64) Vector3.XYZ { //gd:Curve3D.sample
@@ -653,57 +653,57 @@ func (self class) Sample(idx int64, t float64) Vector3.XYZ { //gd:Curve3D.sample
 		idx int64
 		t   float64
 	}{idx, t}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.sample), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.sample, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Samplef(fofs float64) Vector3.XYZ { //gd:Curve3D.samplef
 	r_args := struct{ fofs float64 }{fofs}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.samplef), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.samplef, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClosed(closed bool) { //gd:Curve3D.set_closed
 	r_args := struct{ closed bool }{closed}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_closed), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosed() bool { //gd:Curve3D.is_closed
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_closed), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_closed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakeInterval(distance float64) { //gd:Curve3D.set_bake_interval
 	r_args := struct{ distance float64 }{distance}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bake_interval), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bake_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeInterval() float64 { //gd:Curve3D.get_bake_interval
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bake_interval), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bake_interval, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpVectorEnabled(enable bool) { //gd:Curve3D.set_up_vector_enabled
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_up_vector_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_up_vector_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUpVectorEnabled() bool { //gd:Curve3D.is_up_vector_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_up_vector_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_up_vector_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBakedLength() float64 { //gd:Curve3D.get_baked_length
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_baked_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_baked_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -713,7 +713,7 @@ func (self class) SampleBaked(offset float64, cubic bool) Vector3.XYZ { //gd:Cur
 		offset float64
 		cubic  bool
 	}{offset, cubic}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.sample_baked), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeFloat<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.sample_baked, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -724,7 +724,7 @@ func (self class) SampleBakedWithRotation(offset float64, cubic bool, apply_tilt
 		cubic      bool
 		apply_tilt bool
 	}{offset, cubic, apply_tilt}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.sample_baked_with_rotation), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeFloat<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.sample_baked_with_rotation, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
@@ -734,42 +734,42 @@ func (self class) SampleBakedUpVector(offset float64, apply_tilt bool) Vector3.X
 		offset     float64
 		apply_tilt bool
 	}{offset, apply_tilt}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.sample_baked_up_vector), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeFloat<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.sample_baked_up_vector, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBakedPoints() Packed.Array[Vector3.XYZ] { //gd:Curve3D.get_baked_points
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.get_baked_points), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_baked_points, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) GetBakedTilts() Packed.Array[float32] { //gd:Curve3D.get_baked_tilts
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[float32]](gdcast.Method(methods.get_baked_tilts), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[float32]](methods.get_baked_tilts, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
 func (self class) GetBakedUpVectors() Packed.Array[Vector3.XYZ] { //gd:Curve3D.get_baked_up_vectors
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.get_baked_up_vectors), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_baked_up_vectors, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) GetClosestPoint(to_point Vector3.XYZ) Vector3.XYZ { //gd:Curve3D.get_closest_point
 	r_args := struct{ to_point Vector3.XYZ }{to_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_closest_point), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_closest_point, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetClosestOffset(to_point Vector3.XYZ) float64 { //gd:Curve3D.get_closest_offset
 	r_args := struct{ to_point Vector3.XYZ }{to_point}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_closest_offset), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_closest_offset, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -779,7 +779,7 @@ func (self class) Tessellate(max_stages int64, tolerance_degrees float64) Packed
 		max_stages        int64
 		tolerance_degrees float64
 	}{max_stages, tolerance_degrees}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.tessellate), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.tessellate, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
@@ -789,7 +789,7 @@ func (self class) TessellateEvenLength(max_stages int64, tolerance_length float6
 		max_stages       int64
 		tolerance_length float64
 	}{max_stages, tolerance_length}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](gdcast.Method(methods.tessellate_even_length), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.tessellate_even_length, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret

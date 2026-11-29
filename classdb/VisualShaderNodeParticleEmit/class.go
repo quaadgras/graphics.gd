@@ -107,8 +107,8 @@ type Instance [1]gdclass.VisualShaderNodeParticleEmit
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_flags gdextension.MethodForClass `hash:"3960756792"`
-	get_flags gdextension.MethodForClass `hash:"171277835"`
+	set_flags gdunsafe.Method `hash:"3960756792"`
+	get_flags gdunsafe.Method `hash:"171277835"`
 }
 
 func init() {
@@ -188,12 +188,12 @@ func (self Instance) SetFlags(value EmitFlags) Instance { //gd:VisualShaderNodeP
 
 func (self class) SetFlags(flags EmitFlags) { //gd:VisualShaderNodeParticleEmit.set_flags
 	r_args := struct{ flags EmitFlags }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() EmitFlags { //gd:VisualShaderNodeParticleEmit.get_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[EmitFlags](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[EmitFlags](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

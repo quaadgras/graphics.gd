@@ -110,23 +110,23 @@ type Instance [1]gdclass.MultiplayerPeer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_transfer_channel        gdextension.MethodForClass `hash:"1286410249"`
-	get_transfer_channel        gdextension.MethodForClass `hash:"3905245786"`
-	set_transfer_mode           gdextension.MethodForClass `hash:"950411049"`
-	get_transfer_mode           gdextension.MethodForClass `hash:"3369852622"`
-	set_target_peer             gdextension.MethodForClass `hash:"1286410249"`
-	get_packet_peer             gdextension.MethodForClass `hash:"3905245786"`
-	get_packet_channel          gdextension.MethodForClass `hash:"3905245786"`
-	get_packet_mode             gdextension.MethodForClass `hash:"3369852622"`
-	poll                        gdextension.MethodForClass `hash:"3218959716"`
-	close                       gdextension.MethodForClass `hash:"3218959716"`
-	disconnect_peer             gdextension.MethodForClass `hash:"4023243586"`
-	get_connection_status       gdextension.MethodForClass `hash:"2147374275"`
-	get_unique_id               gdextension.MethodForClass `hash:"3905245786"`
-	generate_unique_id          gdextension.MethodForClass `hash:"3905245786"`
-	set_refuse_new_connections  gdextension.MethodForClass `hash:"2586408642"`
-	is_refusing_new_connections gdextension.MethodForClass `hash:"36873697"`
-	is_server_relay_supported   gdextension.MethodForClass `hash:"36873697"`
+	set_transfer_channel        gdunsafe.Method `hash:"1286410249"`
+	get_transfer_channel        gdunsafe.Method `hash:"3905245786"`
+	set_transfer_mode           gdunsafe.Method `hash:"950411049"`
+	get_transfer_mode           gdunsafe.Method `hash:"3369852622"`
+	set_target_peer             gdunsafe.Method `hash:"1286410249"`
+	get_packet_peer             gdunsafe.Method `hash:"3905245786"`
+	get_packet_channel          gdunsafe.Method `hash:"3905245786"`
+	get_packet_mode             gdunsafe.Method `hash:"3369852622"`
+	poll                        gdunsafe.Method `hash:"3218959716"`
+	close                       gdunsafe.Method `hash:"3218959716"`
+	disconnect_peer             gdunsafe.Method `hash:"4023243586"`
+	get_connection_status       gdunsafe.Method `hash:"2147374275"`
+	get_unique_id               gdunsafe.Method `hash:"3905245786"`
+	generate_unique_id          gdunsafe.Method `hash:"3905245786"`
+	set_refuse_new_connections  gdunsafe.Method `hash:"2586408642"`
+	is_refusing_new_connections gdunsafe.Method `hash:"36873697"`
+	is_server_relay_supported   gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -351,62 +351,62 @@ func (self Instance) SetTransferChannel(value int) Instance { //gd:MultiplayerPe
 
 func (self class) SetTransferChannel(channel int64) { //gd:MultiplayerPeer.set_transfer_channel
 	r_args := struct{ channel int64 }{channel}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_transfer_channel), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_transfer_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransferChannel() int64 { //gd:MultiplayerPeer.get_transfer_channel
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_transfer_channel), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_transfer_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransferMode(mode TransferMode) { //gd:MultiplayerPeer.set_transfer_mode
 	r_args := struct{ mode TransferMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_transfer_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_transfer_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransferMode() TransferMode { //gd:MultiplayerPeer.get_transfer_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TransferMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_transfer_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TransferMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_transfer_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetPeer(id int64) { //gd:MultiplayerPeer.set_target_peer
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target_peer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_target_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPacketPeer() int64 { //gd:MultiplayerPeer.get_packet_peer
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_packet_peer), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_packet_peer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPacketChannel() int64 { //gd:MultiplayerPeer.get_packet_channel
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_packet_channel), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_packet_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPacketMode() TransferMode { //gd:MultiplayerPeer.get_packet_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TransferMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_packet_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TransferMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_packet_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Poll() { //gd:MultiplayerPeer.poll
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.poll), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Close() { //gd:MultiplayerPeer.close
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.close), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.close, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DisconnectPeer(peer int64, force bool) { //gd:MultiplayerPeer.disconnect_peer
@@ -414,45 +414,45 @@ func (self class) DisconnectPeer(peer int64, force bool) { //gd:MultiplayerPeer.
 		peer  int64
 		force bool
 	}{peer, force}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_peer), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConnectionStatus() ConnectionStatus { //gd:MultiplayerPeer.get_connection_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ConnectionStatus](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_connection_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ConnectionStatus](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_connection_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUniqueId() int64 { //gd:MultiplayerPeer.get_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_unique_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_unique_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GenerateUniqueId() int64 { //gd:MultiplayerPeer.generate_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.generate_unique_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.generate_unique_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRefuseNewConnections(enable bool) { //gd:MultiplayerPeer.set_refuse_new_connections
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_refuse_new_connections), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRefusingNewConnections() bool { //gd:MultiplayerPeer.is_refusing_new_connections
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_refusing_new_connections), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_refusing_new_connections, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsServerRelaySupported() bool { //gd:MultiplayerPeer.is_server_relay_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_server_relay_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_server_relay_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

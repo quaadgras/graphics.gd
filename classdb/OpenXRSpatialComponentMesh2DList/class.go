@@ -108,9 +108,9 @@ type Instance [1]gdclass.OpenXRSpatialComponentMesh2DList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_transform gdextension.MethodForClass `hash:"1965739696"`
-	get_vertices  gdextension.MethodForClass `hash:"110850971"`
-	get_indices   gdextension.MethodForClass `hash:"3393655756"`
+	get_transform gdunsafe.Method `hash:"1965739696"`
+	get_vertices  gdunsafe.Method `hash:"110850971"`
+	get_indices   gdunsafe.Method `hash:"3393655756"`
 }
 
 func init() {
@@ -198,7 +198,7 @@ func New() Instance {
 
 func (self class) GetTransform(index int64) Transform3D.BasisOrigin { //gd:OpenXRSpatialComponentMesh2DList.get_transform
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
@@ -208,7 +208,7 @@ func (self class) GetVertices(snapshot RID.Any, index int64) Packed.Array[Vector
 		snapshot RID.Any
 		index    int64
 	}{snapshot, index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_vertices), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_vertices, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -218,7 +218,7 @@ func (self class) GetIndices(snapshot RID.Any, index int64) Packed.Array[int32] 
 		snapshot RID.Any
 		index    int64
 	}{snapshot, index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_indices), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_indices, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

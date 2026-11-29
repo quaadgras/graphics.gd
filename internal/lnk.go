@@ -109,7 +109,7 @@ func LinkMethods(className gdunsafe.StringName, methods any, editor bool) {
 			panic("gdextension.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 		}
 		// 0 for a method that the engine was built without.
-		*(direct.Interface().(*gdextension.MethodForClass)) = gdcast.MethodWord(gdcast.Class(className).MethodByName(method.Name, hash))
+		*(direct.Interface().(*gdunsafe.Method)) = gdcast.Class(className).MethodByName(method.Name, hash)
 	}
 }
 

@@ -117,47 +117,47 @@ type Instance [1]gdclass.OpenXRCompositionLayer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_layer_viewport       gdextension.MethodForClass `hash:"3888077664"`
-	get_layer_viewport       gdextension.MethodForClass `hash:"3750751911"`
-	set_use_android_surface  gdextension.MethodForClass `hash:"2586408642"`
-	get_use_android_surface  gdextension.MethodForClass `hash:"36873697"`
-	set_android_surface_size gdextension.MethodForClass `hash:"1130785943"`
-	get_android_surface_size gdextension.MethodForClass `hash:"3690982128"`
-	set_enable_hole_punch    gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_hole_punch    gdextension.MethodForClass `hash:"36873697"`
-	set_sort_order           gdextension.MethodForClass `hash:"1286410249"`
-	get_sort_order           gdextension.MethodForClass `hash:"3905245786"`
-	set_alpha_blend          gdextension.MethodForClass `hash:"2586408642"`
-	get_alpha_blend          gdextension.MethodForClass `hash:"36873697"`
-	get_android_surface      gdextension.MethodForClass `hash:"3277089691"`
-	is_natively_supported    gdextension.MethodForClass `hash:"36873697"`
-	is_protected_content     gdextension.MethodForClass `hash:"36873697"`
-	set_protected_content    gdextension.MethodForClass `hash:"2586408642"`
-	set_min_filter           gdextension.MethodForClass `hash:"3653437593"`
-	get_min_filter           gdextension.MethodForClass `hash:"845677307"`
-	set_mag_filter           gdextension.MethodForClass `hash:"3653437593"`
-	get_mag_filter           gdextension.MethodForClass `hash:"845677307"`
-	set_mipmap_mode          gdextension.MethodForClass `hash:"3271133183"`
-	get_mipmap_mode          gdextension.MethodForClass `hash:"3962697095"`
-	set_horizontal_wrap      gdextension.MethodForClass `hash:"15634990"`
-	get_horizontal_wrap      gdextension.MethodForClass `hash:"2798816834"`
-	set_vertical_wrap        gdextension.MethodForClass `hash:"15634990"`
-	get_vertical_wrap        gdextension.MethodForClass `hash:"2798816834"`
-	set_red_swizzle          gdextension.MethodForClass `hash:"741598951"`
-	get_red_swizzle          gdextension.MethodForClass `hash:"2334776767"`
-	set_green_swizzle        gdextension.MethodForClass `hash:"741598951"`
-	get_green_swizzle        gdextension.MethodForClass `hash:"2334776767"`
-	set_blue_swizzle         gdextension.MethodForClass `hash:"741598951"`
-	get_blue_swizzle         gdextension.MethodForClass `hash:"2334776767"`
-	set_alpha_swizzle        gdextension.MethodForClass `hash:"741598951"`
-	get_alpha_swizzle        gdextension.MethodForClass `hash:"2334776767"`
-	set_max_anisotropy       gdextension.MethodForClass `hash:"373806689"`
-	get_max_anisotropy       gdextension.MethodForClass `hash:"1740695150"`
-	set_border_color         gdextension.MethodForClass `hash:"2920490490"`
-	get_border_color         gdextension.MethodForClass `hash:"3444240500"`
-	set_eye_visibility       gdextension.MethodForClass `hash:"156391336"`
-	get_eye_visibility       gdextension.MethodForClass `hash:"467669000"`
-	intersects_ray           gdextension.MethodForClass `hash:"1091262597"`
+	set_layer_viewport       gdunsafe.Method `hash:"3888077664"`
+	get_layer_viewport       gdunsafe.Method `hash:"3750751911"`
+	set_use_android_surface  gdunsafe.Method `hash:"2586408642"`
+	get_use_android_surface  gdunsafe.Method `hash:"36873697"`
+	set_android_surface_size gdunsafe.Method `hash:"1130785943"`
+	get_android_surface_size gdunsafe.Method `hash:"3690982128"`
+	set_enable_hole_punch    gdunsafe.Method `hash:"2586408642"`
+	get_enable_hole_punch    gdunsafe.Method `hash:"36873697"`
+	set_sort_order           gdunsafe.Method `hash:"1286410249"`
+	get_sort_order           gdunsafe.Method `hash:"3905245786"`
+	set_alpha_blend          gdunsafe.Method `hash:"2586408642"`
+	get_alpha_blend          gdunsafe.Method `hash:"36873697"`
+	get_android_surface      gdunsafe.Method `hash:"3277089691"`
+	is_natively_supported    gdunsafe.Method `hash:"36873697"`
+	is_protected_content     gdunsafe.Method `hash:"36873697"`
+	set_protected_content    gdunsafe.Method `hash:"2586408642"`
+	set_min_filter           gdunsafe.Method `hash:"3653437593"`
+	get_min_filter           gdunsafe.Method `hash:"845677307"`
+	set_mag_filter           gdunsafe.Method `hash:"3653437593"`
+	get_mag_filter           gdunsafe.Method `hash:"845677307"`
+	set_mipmap_mode          gdunsafe.Method `hash:"3271133183"`
+	get_mipmap_mode          gdunsafe.Method `hash:"3962697095"`
+	set_horizontal_wrap      gdunsafe.Method `hash:"15634990"`
+	get_horizontal_wrap      gdunsafe.Method `hash:"2798816834"`
+	set_vertical_wrap        gdunsafe.Method `hash:"15634990"`
+	get_vertical_wrap        gdunsafe.Method `hash:"2798816834"`
+	set_red_swizzle          gdunsafe.Method `hash:"741598951"`
+	get_red_swizzle          gdunsafe.Method `hash:"2334776767"`
+	set_green_swizzle        gdunsafe.Method `hash:"741598951"`
+	get_green_swizzle        gdunsafe.Method `hash:"2334776767"`
+	set_blue_swizzle         gdunsafe.Method `hash:"741598951"`
+	get_blue_swizzle         gdunsafe.Method `hash:"2334776767"`
+	set_alpha_swizzle        gdunsafe.Method `hash:"741598951"`
+	get_alpha_swizzle        gdunsafe.Method `hash:"2334776767"`
+	set_max_anisotropy       gdunsafe.Method `hash:"373806689"`
+	get_max_anisotropy       gdunsafe.Method `hash:"1740695150"`
+	set_border_color         gdunsafe.Method `hash:"2920490490"`
+	get_border_color         gdunsafe.Method `hash:"3444240500"`
+	set_eye_visibility       gdunsafe.Method `hash:"156391336"`
+	get_eye_visibility       gdunsafe.Method `hash:"467669000"`
+	intersects_ray           gdunsafe.Method `hash:"1091262597"`
 }
 
 func init() {
@@ -549,243 +549,243 @@ func (self Instance) SetSwapchainStateBorderColor(value Color.RGBA) Instance { /
 
 func (self class) SetLayerViewport(viewport [1]gdclass.SubViewport) { //gd:OpenXRCompositionLayer.set_layer_viewport
 	r_args := struct{ viewport gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetSubViewport(viewport[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_layer_viewport), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_layer_viewport, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(viewport[0].Anchor())
 }
 func (self class) GetLayerViewport() [1]gdclass.SubViewport { //gd:OpenXRCompositionLayer.get_layer_viewport
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_layer_viewport), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_layer_viewport, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SubViewport{gdclass.NewSubViewport(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetUseAndroidSurface(enable bool) { //gd:OpenXRCompositionLayer.set_use_android_surface
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_android_surface), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_android_surface, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseAndroidSurface() bool { //gd:OpenXRCompositionLayer.get_use_android_surface
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_use_android_surface), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_use_android_surface, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAndroidSurfaceSize(size Vector2i.XY) { //gd:OpenXRCompositionLayer.set_android_surface_size
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_android_surface_size), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_android_surface_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAndroidSurfaceSize() Vector2i.XY { //gd:OpenXRCompositionLayer.get_android_surface_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_android_surface_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_android_surface_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableHolePunch(enable bool) { //gd:OpenXRCompositionLayer.set_enable_hole_punch
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_enable_hole_punch), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_enable_hole_punch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableHolePunch() bool { //gd:OpenXRCompositionLayer.get_enable_hole_punch
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_enable_hole_punch), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_enable_hole_punch, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSortOrder(order int64) { //gd:OpenXRCompositionLayer.set_sort_order
 	r_args := struct{ order int64 }{order}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_sort_order), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_sort_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSortOrder() int64 { //gd:OpenXRCompositionLayer.get_sort_order
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_sort_order), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_sort_order, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaBlend(enabled bool) { //gd:OpenXRCompositionLayer.set_alpha_blend
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_alpha_blend), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaBlend() bool { //gd:OpenXRCompositionLayer.get_alpha_blend
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_alpha_blend), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_alpha_blend, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAndroidSurface() [1]gdclass.JavaObject { //gd:OpenXRCompositionLayer.get_android_surface
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_android_surface), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_android_surface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.JavaObject{gdclass.NewJavaObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsNativelySupported() bool { //gd:OpenXRCompositionLayer.is_natively_supported
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_natively_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_natively_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsProtectedContent() bool { //gd:OpenXRCompositionLayer.is_protected_content
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_protected_content), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_protected_content, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProtectedContent(protected_content bool) { //gd:OpenXRCompositionLayer.set_protected_content
 	r_args := struct{ protected_content bool }{protected_content}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_protected_content), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_protected_content, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMinFilter(mode Filter) { //gd:OpenXRCompositionLayer.set_min_filter
 	r_args := struct{ mode Filter }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_min_filter), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_min_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinFilter() Filter { //gd:OpenXRCompositionLayer.get_min_filter
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Filter](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_min_filter), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Filter](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_min_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMagFilter(mode Filter) { //gd:OpenXRCompositionLayer.set_mag_filter
 	r_args := struct{ mode Filter }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mag_filter), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mag_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMagFilter() Filter { //gd:OpenXRCompositionLayer.get_mag_filter
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Filter](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mag_filter), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Filter](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mag_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMipmapMode(mode MipmapMode) { //gd:OpenXRCompositionLayer.set_mipmap_mode
 	r_args := struct{ mode MipmapMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mipmap_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mipmap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMipmapMode() MipmapMode { //gd:OpenXRCompositionLayer.get_mipmap_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[MipmapMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mipmap_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MipmapMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mipmap_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHorizontalWrap(mode Wrap) { //gd:OpenXRCompositionLayer.set_horizontal_wrap
 	r_args := struct{ mode Wrap }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_horizontal_wrap), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_horizontal_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalWrap() Wrap { //gd:OpenXRCompositionLayer.get_horizontal_wrap
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Wrap](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_horizontal_wrap), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Wrap](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_horizontal_wrap, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVerticalWrap(mode Wrap) { //gd:OpenXRCompositionLayer.set_vertical_wrap
 	r_args := struct{ mode Wrap }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vertical_wrap), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_vertical_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalWrap() Wrap { //gd:OpenXRCompositionLayer.get_vertical_wrap
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Wrap](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_vertical_wrap), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Wrap](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_vertical_wrap, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRedSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_red_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_red_swizzle), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_red_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRedSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_red_swizzle
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_red_swizzle), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_red_swizzle, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGreenSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_green_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_green_swizzle), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_green_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGreenSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_green_swizzle
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_green_swizzle), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_green_swizzle, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlueSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_blue_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_blue_swizzle), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_blue_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlueSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_blue_swizzle
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_blue_swizzle), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_blue_swizzle, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_alpha_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_alpha_swizzle), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_alpha_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_alpha_swizzle
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_alpha_swizzle), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Swizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_alpha_swizzle, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxAnisotropy(value float64) { //gd:OpenXRCompositionLayer.set_max_anisotropy
 	r_args := struct{ value float64 }{value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_max_anisotropy), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_max_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxAnisotropy() float64 { //gd:OpenXRCompositionLayer.get_max_anisotropy
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_anisotropy), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_anisotropy, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderColor(color Color.RGBA) { //gd:OpenXRCompositionLayer.set_border_color
 	r_args := struct{ color Color.RGBA }{color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_border_color), gdunsafe.Shape(0|(gdextension.SizeColor<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_border_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderColor() Color.RGBA { //gd:OpenXRCompositionLayer.get_border_color
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Color.RGBA](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_border_color), gdunsafe.Shape(gdextension.SizeColor), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Color.RGBA](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_border_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEyeVisibility(eye_visibility EyeVisibility) { //gd:OpenXRCompositionLayer.set_eye_visibility
 	r_args := struct{ eye_visibility EyeVisibility }{eye_visibility}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_eye_visibility), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_eye_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEyeVisibility() EyeVisibility { //gd:OpenXRCompositionLayer.get_eye_visibility
 	r_args := struct{}{}
-	var r_ret = gdcast.To[EyeVisibility](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_eye_visibility), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[EyeVisibility](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_eye_visibility, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -795,7 +795,7 @@ func (self class) IntersectsRay(origin Vector3.XYZ, direction Vector3.XYZ) Vecto
 		origin    Vector3.XYZ
 		direction Vector3.XYZ
 	}{origin, direction}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.intersects_ray), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.intersects_ray, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

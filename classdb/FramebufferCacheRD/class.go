@@ -106,7 +106,7 @@ type Instance [1]gdclass.FramebufferCacheRD
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_cache_multipass gdextension.MethodForClass `hash:"3437881813"`
+	get_cache_multipass gdunsafe.Method `hash:"3437881813"`
 }
 
 func init() {
@@ -185,7 +185,7 @@ func (self class) GetCacheMultipass(textures Array.Contains[RID.Any], passes Arr
 		passes   gdunsafe.Array
 		views    int64
 	}{pointers.Get(gd.InternalArray(textures)), pointers.Get(gd.InternalArray(passes)), views}
-	var r_ret = gdcast.Object(0).CallShaped[RID.Any](gdcast.Method(methods.get_cache_multipass), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeArray<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[RID.Any](methods.get_cache_multipass, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(textures)
 	runtime.KeepAlive(passes)
 	var ret = r_ret

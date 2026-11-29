@@ -116,10 +116,10 @@ type Instance [1]gdclass.XROrigin3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_world_scale gdextension.MethodForClass `hash:"373806689"`
-	get_world_scale gdextension.MethodForClass `hash:"1740695150"`
-	set_current     gdextension.MethodForClass `hash:"2586408642"`
-	is_current      gdextension.MethodForClass `hash:"36873697"`
+	set_world_scale gdunsafe.Method `hash:"373806689"`
+	get_world_scale gdunsafe.Method `hash:"1740695150"`
+	set_current     gdunsafe.Method `hash:"2586408642"`
+	is_current      gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -216,24 +216,24 @@ func (self Instance) SetCurrent(value bool) Instance { //gd:XROrigin3D.current
 
 func (self class) SetWorldScale(world_scale float64) { //gd:XROrigin3D.set_world_scale
 	r_args := struct{ world_scale float64 }{world_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_world_scale), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_world_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWorldScale() float64 { //gd:XROrigin3D.get_world_scale
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_world_scale), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_world_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCurrent(enabled bool) { //gd:XROrigin3D.set_current
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_current), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:XROrigin3D.is_current
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_current), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_current, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

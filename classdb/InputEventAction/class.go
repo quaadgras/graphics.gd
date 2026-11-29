@@ -116,13 +116,13 @@ type Instance [1]gdclass.InputEventAction
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_action      gdextension.MethodForClass `hash:"3304788590"`
-	get_action      gdextension.MethodForClass `hash:"2002593661"`
-	set_pressed     gdextension.MethodForClass `hash:"2586408642"`
-	set_strength    gdextension.MethodForClass `hash:"373806689"`
-	get_strength    gdextension.MethodForClass `hash:"1740695150"`
-	set_event_index gdextension.MethodForClass `hash:"1286410249"`
-	get_event_index gdextension.MethodForClass `hash:"3905245786"`
+	set_action      gdunsafe.Method `hash:"3304788590"`
+	get_action      gdunsafe.Method `hash:"2002593661"`
+	set_pressed     gdunsafe.Method `hash:"2586408642"`
+	set_strength    gdunsafe.Method `hash:"373806689"`
+	get_strength    gdunsafe.Method `hash:"1740695150"`
+	set_event_index gdunsafe.Method `hash:"1286410249"`
+	get_event_index gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -242,42 +242,42 @@ func (self Instance) SetEventIndex(value int) Instance { //gd:InputEventAction.e
 
 func (self class) SetAction(action String.Name) { //gd:InputEventAction.set_action
 	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_action), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_action, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 }
 func (self class) GetAction() String.Name { //gd:InputEventAction.get_action
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_action), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_action, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetPressed(pressed bool) { //gd:InputEventAction.set_pressed
 	r_args := struct{ pressed bool }{pressed}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_pressed), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStrength(strength float64) { //gd:InputEventAction.set_strength
 	r_args := struct{ strength float64 }{strength}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_strength), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStrength() float64 { //gd:InputEventAction.get_strength
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_strength), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEventIndex(index int64) { //gd:InputEventAction.set_event_index
 	r_args := struct{ index int64 }{index}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_event_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_event_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEventIndex() int64 { //gd:InputEventAction.get_event_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_event_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_event_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -154,8 +154,8 @@ type Instance [1]gdclass.PackedDataContainer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	pack gdextension.MethodForClass `hash:"966674026"`
-	size gdextension.MethodForClass `hash:"3905245786"`
+	pack gdunsafe.Method `hash:"966674026"`
+	size gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -241,7 +241,7 @@ func New() Instance {
 
 func (self class) Pack(value variant.Any) Error.Code { //gd:PackedDataContainer.pack
 	r_args := struct{ value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(value))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.pack), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.pack, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 	var ret = Error.Code(r_ret)
@@ -249,7 +249,7 @@ func (self class) Pack(value variant.Any) Error.Code { //gd:PackedDataContainer.
 }
 func (self class) Size() int64 { //gd:PackedDataContainer.size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

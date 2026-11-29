@@ -117,11 +117,11 @@ type Instance [1]gdclass.XRController3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_button_pressed gdextension.MethodForClass `hash:"2619796661"`
-	get_input         gdextension.MethodForClass `hash:"2760726917"`
-	get_float         gdextension.MethodForClass `hash:"2349060816"`
-	get_vector2       gdextension.MethodForClass `hash:"3100822709"`
-	get_tracker_hand  gdextension.MethodForClass `hash:"4181770860"`
+	is_button_pressed gdunsafe.Method `hash:"2619796661"`
+	get_input         gdunsafe.Method `hash:"2760726917"`
+	get_float         gdunsafe.Method `hash:"2349060816"`
+	get_vector2       gdunsafe.Method `hash:"3100822709"`
+	get_tracker_hand  gdunsafe.Method `hash:"4181770860"`
 }
 
 func init() {
@@ -240,7 +240,7 @@ func New() Instance {
 
 func (self class) IsButtonPressed(name String.Name) bool { //gd:XRController3D.is_button_pressed
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_button_pressed), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_button_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -248,7 +248,7 @@ func (self class) IsButtonPressed(name String.Name) bool { //gd:XRController3D.i
 }
 func (self class) GetInput(name String.Name) variant.Any { //gd:XRController3D.get_input
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_input), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_input, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -256,7 +256,7 @@ func (self class) GetInput(name String.Name) variant.Any { //gd:XRController3D.g
 }
 func (self class) GetFloat(name String.Name) float64 { //gd:XRController3D.get_float
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_float), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_float, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -264,7 +264,7 @@ func (self class) GetFloat(name String.Name) float64 { //gd:XRController3D.get_f
 }
 func (self class) GetVector2(name String.Name) Vector2.XY { //gd:XRController3D.get_vector2
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_vector2), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_vector2, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -272,7 +272,7 @@ func (self class) GetVector2(name String.Name) Vector2.XY { //gd:XRController3D.
 }
 func (self class) GetTrackerHand() XRPositionalTracker.TrackerHand { //gd:XRController3D.get_tracker_hand
 	r_args := struct{}{}
-	var r_ret = gdcast.To[XRPositionalTracker.TrackerHand](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_tracker_hand), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[XRPositionalTracker.TrackerHand](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tracker_hand, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

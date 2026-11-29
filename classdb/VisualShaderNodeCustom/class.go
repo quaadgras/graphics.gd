@@ -122,7 +122,7 @@ type Instance [1]gdclass.VisualShaderNodeCustom
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_option_index gdextension.MethodForClass `hash:"923996154"`
+	get_option_index gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
@@ -965,7 +965,7 @@ func (class) _is_available(impl func(ptr gdclass.Receiver, mode Shader.Mode, aty
 
 func (self class) GetOptionIndex(option int64) int64 { //gd:VisualShaderNodeCustom.get_option_index
 	r_args := struct{ option int64 }{option}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_option_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_option_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

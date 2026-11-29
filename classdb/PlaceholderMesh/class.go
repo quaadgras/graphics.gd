@@ -112,7 +112,7 @@ type Instance [1]gdclass.PlaceholderMesh
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_aabb gdextension.MethodForClass `hash:"259215842"`
+	set_aabb gdunsafe.Method `hash:"259215842"`
 }
 
 func init() {
@@ -190,7 +190,7 @@ func (self Instance) SetAabb(value AABB.PositionSize) Instance { //gd:Placeholde
 
 func (self class) SetAabb(aabb AABB.PositionSize) { //gd:PlaceholderMesh.set_aabb
 	r_args := struct{ aabb AABB.PositionSize }{aabb}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_aabb), gdunsafe.Shape(0|(gdextension.SizeAABB<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPlaceholderMesh() Advanced           { return Advanced(o) }

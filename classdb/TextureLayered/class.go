@@ -123,13 +123,13 @@ type Instance [1]gdclass.TextureLayered
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_format       gdextension.MethodForClass `hash:"3847873762"`
-	get_layered_type gdextension.MethodForClass `hash:"518123893"`
-	get_width        gdextension.MethodForClass `hash:"3905245786"`
-	get_height       gdextension.MethodForClass `hash:"3905245786"`
-	get_layers       gdextension.MethodForClass `hash:"3905245786"`
-	has_mipmaps      gdextension.MethodForClass `hash:"36873697"`
-	get_layer_data   gdextension.MethodForClass `hash:"3655284255"`
+	get_format       gdunsafe.Method `hash:"3847873762"`
+	get_layered_type gdunsafe.Method `hash:"518123893"`
+	get_width        gdunsafe.Method `hash:"3905245786"`
+	get_height       gdunsafe.Method `hash:"3905245786"`
+	get_layers       gdunsafe.Method `hash:"3905245786"`
+	has_mipmaps      gdunsafe.Method `hash:"36873697"`
+	get_layer_data   gdunsafe.Method `hash:"3655284255"`
 }
 
 func init() {
@@ -451,49 +451,49 @@ func (class) _get_layer_data(impl func(ptr gdclass.Receiver, layer_index int64) 
 
 func (self class) GetFormat() Image.Format { //gd:TextureLayered.get_format
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Image.Format](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_format), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Image.Format](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLayeredType() LayeredType { //gd:TextureLayered.get_layered_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[LayeredType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_layered_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[LayeredType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_layered_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWidth() int64 { //gd:TextureLayered.get_width
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_width), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetHeight() int64 { //gd:TextureLayered.get_height
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_height), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLayers() int64 { //gd:TextureLayered.get_layers
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_layers), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasMipmaps() bool { //gd:TextureLayered.has_mipmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_mipmaps), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_mipmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLayerData(layer int64) [1]gdclass.Image { //gd:TextureLayered.get_layer_data
 	r_args := struct{ layer int64 }{layer}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_layer_data), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_layer_data, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

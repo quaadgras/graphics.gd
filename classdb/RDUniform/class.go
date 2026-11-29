@@ -108,13 +108,13 @@ type Instance [1]gdclass.RDUniform
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_uniform_type gdextension.MethodForClass `hash:"1664894931"`
-	get_uniform_type gdextension.MethodForClass `hash:"475470040"`
-	set_binding      gdextension.MethodForClass `hash:"1286410249"`
-	get_binding      gdextension.MethodForClass `hash:"3905245786"`
-	add_id           gdextension.MethodForClass `hash:"2722037293"`
-	clear_ids        gdextension.MethodForClass `hash:"3218959716"`
-	get_ids          gdextension.MethodForClass `hash:"3995934104"`
+	set_uniform_type gdunsafe.Method `hash:"1664894931"`
+	get_uniform_type gdunsafe.Method `hash:"475470040"`
+	set_binding      gdunsafe.Method `hash:"1286410249"`
+	get_binding      gdunsafe.Method `hash:"3905245786"`
+	add_id           gdunsafe.Method `hash:"2722037293"`
+	clear_ids        gdunsafe.Method `hash:"3218959716"`
+	get_ids          gdunsafe.Method `hash:"3995934104"`
 }
 
 func init() {
@@ -228,41 +228,41 @@ func (self Instance) SetBinding(value int) Instance { //gd:RDUniform.binding
 
 func (self class) SetUniformType(p_member Rendering.UniformType) { //gd:RDUniform.set_uniform_type
 	r_args := struct{ p_member Rendering.UniformType }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_uniform_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_uniform_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUniformType() Rendering.UniformType { //gd:RDUniform.get_uniform_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.UniformType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_uniform_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.UniformType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_uniform_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBinding(p_member int64) { //gd:RDUniform.set_binding
 	r_args := struct{ p_member int64 }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_binding), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_binding, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBinding() int64 { //gd:RDUniform.get_binding
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_binding), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_binding, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddId(id RID.Any) { //gd:RDUniform.add_id
 	r_args := struct{ id RID.Any }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearIds() { //gd:RDUniform.clear_ids
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_ids), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_ids, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIds() Array.Contains[RID.Any] { //gd:RDUniform.get_ids
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_ids), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_ids, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret

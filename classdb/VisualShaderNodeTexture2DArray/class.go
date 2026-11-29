@@ -109,8 +109,8 @@ type Instance [1]gdclass.VisualShaderNodeTexture2DArray
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_texture_array gdextension.MethodForClass `hash:"1278366092"`
-	get_texture_array gdextension.MethodForClass `hash:"3984243839"`
+	set_texture_array gdunsafe.Method `hash:"1278366092"`
+	get_texture_array gdunsafe.Method `hash:"3984243839"`
 }
 
 func init() {
@@ -192,13 +192,13 @@ func (self Instance) SetTextureArray(value TextureLayered.Instance) Instance { /
 
 func (self class) SetTextureArray(value [1]gdclass.TextureLayered) { //gd:VisualShaderNodeTexture2DArray.set_texture_array
 	r_args := struct{ value gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTextureLayered(value[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_texture_array), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_array, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value[0].Anchor())
 }
 func (self class) GetTextureArray() [1]gdclass.TextureLayered { //gd:VisualShaderNodeTexture2DArray.get_texture_array
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_texture_array), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_texture_array, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TextureLayered{gdclass.NewTextureLayered(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

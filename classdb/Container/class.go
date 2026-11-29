@@ -111,10 +111,10 @@ type Instance [1]gdclass.Container
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	queue_sort               gdextension.MethodForClass `hash:"3218959716"`
-	fit_child_in_rect        gdextension.MethodForClass `hash:"1993438598"`
-	set_accessibility_region gdextension.MethodForClass `hash:"2586408642"`
-	is_accessibility_region  gdextension.MethodForClass `hash:"36873697"`
+	queue_sort               gdunsafe.Method `hash:"3218959716"`
+	fit_child_in_rect        gdunsafe.Method `hash:"1993438598"`
+	set_accessibility_region gdunsafe.Method `hash:"2586408642"`
+	is_accessibility_region  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -293,7 +293,7 @@ func (class) _get_allowed_size_flags_vertical(impl func(ptr gdclass.Receiver) Pa
 
 func (self class) QueueSort() { //gd:Container.queue_sort
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.queue_sort), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.queue_sort, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FitChildInRect(child [1]gdclass.Control, rect Rect2.PositionSize) { //gd:Container.fit_child_in_rect
@@ -301,18 +301,18 @@ func (self class) FitChildInRect(child [1]gdclass.Control, rect Rect2.PositionSi
 		child gdextension.Object
 		rect  Rect2.PositionSize
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetControl(child[0])[0])), rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.fit_child_in_rect), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.fit_child_in_rect, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(child[0].Anchor())
 }
 func (self class) SetAccessibilityRegion(region bool) { //gd:Container.set_accessibility_region
 	r_args := struct{ region bool }{region}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_accessibility_region), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_accessibility_region, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAccessibilityRegion() bool { //gd:Container.is_accessibility_region
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_accessibility_region), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_accessibility_region, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

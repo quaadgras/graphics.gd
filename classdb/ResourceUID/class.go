@@ -109,18 +109,18 @@ type Instance [1]gdclass.ResourceUID
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	id_to_text         gdextension.MethodForClass `hash:"844755477"`
-	text_to_id         gdextension.MethodForClass `hash:"1321353865"`
-	create_id          gdextension.MethodForClass `hash:"2455072627"`
-	create_id_for_path gdextension.MethodForClass `hash:"1597066294"`
-	has_id             gdextension.MethodForClass `hash:"1116898809"`
-	add_id             gdextension.MethodForClass `hash:"501894301"`
-	set_id             gdextension.MethodForClass `hash:"501894301"`
-	get_id_path        gdextension.MethodForClass `hash:"844755477"`
-	remove_id          gdextension.MethodForClass `hash:"1286410249"`
-	uid_to_path        gdextension.MethodForClass `hash:"1703090593"`
-	path_to_uid        gdextension.MethodForClass `hash:"1703090593"`
-	ensure_path        gdextension.MethodForClass `hash:"1703090593"`
+	id_to_text         gdunsafe.Method `hash:"844755477"`
+	text_to_id         gdunsafe.Method `hash:"1321353865"`
+	create_id          gdunsafe.Method `hash:"2455072627"`
+	create_id_for_path gdunsafe.Method `hash:"1597066294"`
+	has_id             gdunsafe.Method `hash:"1116898809"`
+	add_id             gdunsafe.Method `hash:"501894301"`
+	set_id             gdunsafe.Method `hash:"501894301"`
+	get_id_path        gdunsafe.Method `hash:"844755477"`
+	remove_id          gdunsafe.Method `hash:"1286410249"`
+	uid_to_path        gdunsafe.Method `hash:"1703090593"`
+	path_to_uid        gdunsafe.Method `hash:"1703090593"`
+	ensure_path        gdunsafe.Method `hash:"1703090593"`
 }
 
 func init() {
@@ -262,14 +262,14 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) IdToText(id int64) String.Readable { //gd:ResourceUID.id_to_text
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.id_to_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.id_to_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TextToId(text_id String.Readable) int64 { //gd:ResourceUID.text_to_id
 	once.Do(singleton)
 	r_args := struct{ text_id gdunsafe.String }{pointers.Get(gd.InternalString(text_id))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.text_to_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.text_to_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text_id)
 	var ret = r_ret
 	return ret
@@ -277,14 +277,14 @@ func (self class) TextToId(text_id String.Readable) int64 { //gd:ResourceUID.tex
 func (self class) CreateId() int64 { //gd:ResourceUID.create_id
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.create_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.create_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateIdForPath(path String.Readable) int64 { //gd:ResourceUID.create_id_for_path
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.create_id_for_path), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.create_id_for_path, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
@@ -292,7 +292,7 @@ func (self class) CreateIdForPath(path String.Readable) int64 { //gd:ResourceUID
 func (self class) HasId(id int64) bool { //gd:ResourceUID.has_id
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_id), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_id, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -302,7 +302,7 @@ func (self class) AddId(id int64, path String.Readable) { //gd:ResourceUID.add_i
 		id   int64
 		path gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.add_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.add_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 }
 func (self class) SetId(id int64, path String.Readable) { //gd:ResourceUID.set_id
@@ -311,25 +311,25 @@ func (self class) SetId(id int64, path String.Readable) { //gd:ResourceUID.set_i
 		id   int64
 		path gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 }
 func (self class) GetIdPath(id int64) String.Readable { //gd:ResourceUID.get_id_path
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_id_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_id_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) RemoveId(id int64) { //gd:ResourceUID.remove_id
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.remove_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.remove_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) UidToPath(uid String.Readable) String.Readable { //gd:ResourceUID.uid_to_path
 	once.Do(singleton)
 	r_args := struct{ uid gdunsafe.String }{pointers.Get(gd.InternalString(uid))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.uid_to_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.uid_to_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(uid)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -337,7 +337,7 @@ func (self class) UidToPath(uid String.Readable) String.Readable { //gd:Resource
 func (self class) PathToUid(path String.Readable) String.Readable { //gd:ResourceUID.path_to_uid
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.path_to_uid), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.path_to_uid, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -345,7 +345,7 @@ func (self class) PathToUid(path String.Readable) String.Readable { //gd:Resourc
 func (self class) EnsurePath(path_or_uid String.Readable) String.Readable { //gd:ResourceUID.ensure_path
 	once.Do(singleton)
 	r_args := struct{ path_or_uid gdunsafe.String }{pointers.Get(gd.InternalString(path_or_uid))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.ensure_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.ensure_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path_or_uid)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

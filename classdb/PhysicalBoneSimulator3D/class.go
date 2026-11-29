@@ -111,11 +111,11 @@ type Instance [1]gdclass.PhysicalBoneSimulator3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_simulating_physics                     gdextension.MethodForClass `hash:"36873697"`
-	physical_bones_stop_simulation            gdextension.MethodForClass `hash:"3218959716"`
-	physical_bones_start_simulation           gdextension.MethodForClass `hash:"2787316981"`
-	physical_bones_add_collision_exception    gdextension.MethodForClass `hash:"2722037293"`
-	physical_bones_remove_collision_exception gdextension.MethodForClass `hash:"2722037293"`
+	is_simulating_physics                     gdunsafe.Method `hash:"36873697"`
+	physical_bones_stop_simulation            gdunsafe.Method `hash:"3218959716"`
+	physical_bones_start_simulation           gdunsafe.Method `hash:"2787316981"`
+	physical_bones_add_collision_exception    gdunsafe.Method `hash:"2722037293"`
+	physical_bones_remove_collision_exception gdunsafe.Method `hash:"2722037293"`
 }
 
 func init() {
@@ -251,30 +251,30 @@ func New() Instance {
 
 func (self class) IsSimulatingPhysics() bool { //gd:PhysicalBoneSimulator3D.is_simulating_physics
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_simulating_physics), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_simulating_physics, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) PhysicalBonesStopSimulation() { //gd:PhysicalBoneSimulator3D.physical_bones_stop_simulation
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.physical_bones_stop_simulation), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.physical_bones_stop_simulation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PhysicalBonesStartSimulation(bones Array.Contains[String.Name]) { //gd:PhysicalBoneSimulator3D.physical_bones_start_simulation
 	r_args := struct{ bones gdunsafe.Array }{pointers.Get(gd.InternalArray(bones))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.physical_bones_start_simulation), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.physical_bones_start_simulation, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bones)
 }
 func (self class) PhysicalBonesAddCollisionException(exception RID.Any) { //gd:PhysicalBoneSimulator3D.physical_bones_add_collision_exception
 	r_args := struct{ exception RID.Any }{exception}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.physical_bones_add_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.physical_bones_add_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PhysicalBonesRemoveCollisionException(exception RID.Any) { //gd:PhysicalBoneSimulator3D.physical_bones_remove_collision_exception
 	r_args := struct{ exception RID.Any }{exception}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.physical_bones_remove_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.physical_bones_remove_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPhysicalBoneSimulator3D() Advanced         { return Advanced(o) }

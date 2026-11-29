@@ -111,8 +111,8 @@ type Instance [1]gdclass.AnimationNodeExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_looping         gdextension.MethodForClass `hash:"2035584311"`
-	get_remaining_time gdextension.MethodForClass `hash:"2851904656"`
+	is_looping         gdunsafe.Method `hash:"2035584311"`
+	get_remaining_time gdunsafe.Method `hash:"2851904656"`
 }
 
 func init() {
@@ -255,7 +255,7 @@ func (class) _process_animation_node(impl func(ptr gdclass.Receiver, playback_in
 
 func (self class) IsLooping(node_info Packed.Array[float32]) bool { //gd:AnimationNodeExtension.is_looping
 	r_args := struct{ node_info gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](node_info))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.is_looping), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.is_looping, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(node_info)
 	var ret = r_ret
 	return ret
@@ -265,7 +265,7 @@ func (self class) GetRemainingTime(node_info Packed.Array[float32], break_loop b
 		node_info  gdunsafe.PackedArray[float32]
 		break_loop bool
 	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](node_info)), break_loop}
-	var r_ret = gdcast.Object(0).CallShaped[float64](gdcast.Method(methods.get_remaining_time), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizePackedArray<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[float64](methods.get_remaining_time, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(node_info)
 	var ret = r_ret
 	return ret

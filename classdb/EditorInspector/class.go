@@ -128,14 +128,14 @@ type Instance [1]gdclass.EditorInspector
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	edit                        gdextension.MethodForClass `hash:"3975164845"`
-	get_selected_path           gdextension.MethodForClass `hash:"201670096"`
-	get_edited_object           gdextension.MethodForClass `hash:"2050059866"`
-	collapse_all_folding        gdextension.MethodForClass `hash:"3218959716"`
-	expand_all_folding          gdextension.MethodForClass `hash:"3218959716"`
-	expand_revertable           gdextension.MethodForClass `hash:"3218959716"`
-	instantiate_property_editor gdextension.MethodForClass `hash:"1429914152"`
-	create_default_inspector    gdextension.MethodForClass `hash:"2419746798"`
+	edit                        gdunsafe.Method `hash:"3975164845"`
+	get_selected_path           gdunsafe.Method `hash:"201670096"`
+	get_edited_object           gdunsafe.Method `hash:"2050059866"`
+	collapse_all_folding        gdunsafe.Method `hash:"3218959716"`
+	expand_all_folding          gdunsafe.Method `hash:"3218959716"`
+	expand_revertable           gdunsafe.Method `hash:"3218959716"`
+	instantiate_property_editor gdunsafe.Method `hash:"1429914152"`
+	create_default_inspector    gdunsafe.Method `hash:"2419746798"`
 }
 
 func init() {
@@ -268,37 +268,37 @@ func New() Instance {
 
 func (self class) Edit(obj [1]gdreference.Object) { //gd:EditorInspector.edit
 	r_args := struct{ obj gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.edit), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.edit, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) GetSelectedPath() String.Readable { //gd:EditorInspector.get_selected_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_selected_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_selected_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetEditedObject() [1]gdreference.Object { //gd:EditorInspector.get_edited_object
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_edited_object), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_edited_object, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdreference.Object{gdreference.LetObject(r_ret)}
 	return ret
 }
 func (self class) CollapseAllFolding() { //gd:EditorInspector.collapse_all_folding
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.collapse_all_folding), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.collapse_all_folding, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ExpandAllFolding() { //gd:EditorInspector.expand_all_folding
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.expand_all_folding), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.expand_all_folding, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ExpandRevertable() { //gd:EditorInspector.expand_revertable
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.expand_revertable), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.expand_revertable, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) InstantiatePropertyEditor(obj [1]gdreference.Object, atype variant.Type, path String.Readable, hint ClassDB.PropertyHint, hint_text String.Readable, usage int64, wide bool) [1]gdclass.EditorProperty { //gd:EditorInspector.instantiate_property_editor
@@ -311,7 +311,7 @@ func (self class) InstantiatePropertyEditor(obj [1]gdreference.Object, atype var
 		usage     int64
 		wide      bool
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), atype, pointers.Get(gd.InternalString(path)), hint, pointers.Get(gd.InternalString(hint_text)), usage, wide}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.instantiate_property_editor), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeBool<<28)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.instantiate_property_editor, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeString<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(hint_text)
@@ -320,7 +320,7 @@ func (self class) InstantiatePropertyEditor(obj [1]gdreference.Object, atype var
 }
 func (self class) CreateDefaultInspector(filter_line_edit [1]gdclass.LineEdit) [1]gdclass.EditorInspector { //gd:EditorInspector.create_default_inspector
 	r_args := struct{ filter_line_edit gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetLineEdit(filter_line_edit[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_default_inspector), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.create_default_inspector, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(filter_line_edit[0].Anchor())
 	var ret = [1]gdclass.EditorInspector{gdclass.NewEditorInspector(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

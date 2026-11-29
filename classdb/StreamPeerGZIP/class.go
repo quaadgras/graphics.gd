@@ -113,10 +113,10 @@ type Instance [1]gdclass.StreamPeerGZIP
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	start_compression   gdextension.MethodForClass `hash:"781582770"`
-	start_decompression gdextension.MethodForClass `hash:"781582770"`
-	finish              gdextension.MethodForClass `hash:"166280745"`
-	clear               gdextension.MethodForClass `hash:"3218959716"`
+	start_compression   gdunsafe.Method `hash:"781582770"`
+	start_decompression gdunsafe.Method `hash:"781582770"`
+	finish              gdunsafe.Method `hash:"166280745"`
+	clear               gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -237,7 +237,7 @@ func (self class) StartCompression(use_deflate bool, buffer_size int64) Error.Co
 		use_deflate bool
 		buffer_size int64
 	}{use_deflate, buffer_size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start_compression), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start_compression, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -247,21 +247,21 @@ func (self class) StartDecompression(use_deflate bool, buffer_size int64) Error.
 		use_deflate bool
 		buffer_size int64
 	}{use_deflate, buffer_size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start_decompression), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start_decompression, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Finish() Error.Code { //gd:StreamPeerGZIP.finish
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.finish), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.finish, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Clear() { //gd:StreamPeerGZIP.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsStreamPeerGZIP() Advanced                { return Advanced(o) }

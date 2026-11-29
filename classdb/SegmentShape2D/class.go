@@ -110,10 +110,10 @@ type Instance [1]gdclass.SegmentShape2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_a gdextension.MethodForClass `hash:"743155724"`
-	get_a gdextension.MethodForClass `hash:"3341600327"`
-	set_b gdextension.MethodForClass `hash:"743155724"`
-	get_b gdextension.MethodForClass `hash:"3341600327"`
+	set_a gdunsafe.Method `hash:"743155724"`
+	get_a gdunsafe.Method `hash:"3341600327"`
+	set_b gdunsafe.Method `hash:"743155724"`
+	get_b gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
@@ -206,24 +206,24 @@ func (self Instance) SetB(value Vector2.XY) Instance { //gd:SegmentShape2D.b
 
 func (self class) SetA(a Vector2.XY) { //gd:SegmentShape2D.set_a
 	r_args := struct{ a Vector2.XY }{a}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_a), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_a, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetA() Vector2.XY { //gd:SegmentShape2D.get_a
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_a), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_a, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetB(b Vector2.XY) { //gd:SegmentShape2D.set_b
 	r_args := struct{ b Vector2.XY }{b}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_b), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_b, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetB() Vector2.XY { //gd:SegmentShape2D.get_b
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_b), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_b, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

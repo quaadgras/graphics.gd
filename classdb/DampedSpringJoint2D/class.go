@@ -109,14 +109,14 @@ type Instance [1]gdclass.DampedSpringJoint2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_length      gdextension.MethodForClass `hash:"373806689"`
-	get_length      gdextension.MethodForClass `hash:"1740695150"`
-	set_rest_length gdextension.MethodForClass `hash:"373806689"`
-	get_rest_length gdextension.MethodForClass `hash:"1740695150"`
-	set_stiffness   gdextension.MethodForClass `hash:"373806689"`
-	get_stiffness   gdextension.MethodForClass `hash:"1740695150"`
-	set_damping     gdextension.MethodForClass `hash:"373806689"`
-	get_damping     gdextension.MethodForClass `hash:"1740695150"`
+	set_length      gdunsafe.Method `hash:"373806689"`
+	get_length      gdunsafe.Method `hash:"1740695150"`
+	set_rest_length gdunsafe.Method `hash:"373806689"`
+	get_rest_length gdunsafe.Method `hash:"1740695150"`
+	set_stiffness   gdunsafe.Method `hash:"373806689"`
+	get_stiffness   gdunsafe.Method `hash:"1740695150"`
+	set_damping     gdunsafe.Method `hash:"373806689"`
+	get_damping     gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -237,48 +237,48 @@ func (self Instance) SetDamping(value Float.X) Instance { //gd:DampedSpringJoint
 
 func (self class) SetLength(length float64) { //gd:DampedSpringJoint2D.set_length
 	r_args := struct{ length float64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:DampedSpringJoint2D.get_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRestLength(rest_length float64) { //gd:DampedSpringJoint2D.set_rest_length
 	r_args := struct{ rest_length float64 }{rest_length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rest_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRestLength() float64 { //gd:DampedSpringJoint2D.get_rest_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rest_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rest_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStiffness(stiffness float64) { //gd:DampedSpringJoint2D.set_stiffness
 	r_args := struct{ stiffness float64 }{stiffness}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stiffness), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStiffness() float64 { //gd:DampedSpringJoint2D.get_stiffness
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_stiffness), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_stiffness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDamping(damping float64) { //gd:DampedSpringJoint2D.set_damping
 	r_args := struct{ damping float64 }{damping}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_damping), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDamping() float64 { //gd:DampedSpringJoint2D.get_damping
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_damping), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_damping, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

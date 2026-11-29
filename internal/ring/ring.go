@@ -3,17 +3,15 @@ package ring
 import (
 	"structs"
 	"unsafe"
-
-	"graphics.gd/internal/gdextension"
 )
 
 type Entry struct {
 	_      structs.HostLayout
-	Object uintptr // gdextension.Object
+	Object uintptr // the engine's object
 	_      pad     // (the engine reads these two as 8-byte words: see pad)
-	Method uintptr // gdextension.MethodForClass
+	Method uintptr // the engine's method bind
 	_      pad
-	Shape  uint64     // gdextension.Shape
+	Shape  uint64     // gd_shape
 	Args   [256]byte  // copied packed args
 	Result [64]byte   // result slot (for future phases)
 	Refs   [16]uint16 // intra-buffer references (for future phases)
@@ -69,7 +67,7 @@ func (r *Ring) Buffer(object, method uintptr, shape uint64, args unsafe.Pointer,
 	e.Object = object
 	e.Method = method
 	e.Shape = shape
-	n := gdextension.Shape(shape).SizeArguments()
+	n := sizeArguments(shape)
 	if n > 0 && args != nil {
 		copyArgs(&e.Args, args, n)
 	}
@@ -101,7 +99,7 @@ func (r *Ring) full(object, method uintptr, shape uint64, args unsafe.Pointer, p
 	e.Object = object
 	e.Method = method
 	e.Shape = shape
-	if n := gdextension.Shape(shape).SizeArguments(); n > 0 && args != nil {
+	if n := sizeArguments(shape); n > 0 && args != nil {
 		copyArgs(&e.Args, args, n)
 	}
 	e.PC = pc

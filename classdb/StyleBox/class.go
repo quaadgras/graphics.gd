@@ -115,15 +115,15 @@ type Instance [1]gdclass.StyleBox
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_minimum_size       gdextension.MethodForClass `hash:"3341600327"`
-	set_content_margin     gdextension.MethodForClass `hash:"4290182280"`
-	set_content_margin_all gdextension.MethodForClass `hash:"373806689"`
-	get_content_margin     gdextension.MethodForClass `hash:"2869120046"`
-	get_margin             gdextension.MethodForClass `hash:"2869120046"`
-	get_offset             gdextension.MethodForClass `hash:"3341600327"`
-	draw                   gdextension.MethodForClass `hash:"2275962004"`
-	get_current_item_drawn gdextension.MethodForClass `hash:"3213695180"`
-	test_mask              gdextension.MethodForClass `hash:"3735564539"`
+	get_minimum_size       gdunsafe.Method `hash:"3341600327"`
+	set_content_margin     gdunsafe.Method `hash:"4290182280"`
+	set_content_margin_all gdunsafe.Method `hash:"373806689"`
+	get_content_margin     gdunsafe.Method `hash:"2869120046"`
+	get_margin             gdunsafe.Method `hash:"2869120046"`
+	get_offset             gdunsafe.Method `hash:"3341600327"`
+	draw                   gdunsafe.Method `hash:"2275962004"`
+	get_current_item_drawn gdunsafe.Method `hash:"3213695180"`
+	test_mask              gdunsafe.Method `hash:"3735564539"`
 }
 
 func init() {
@@ -422,7 +422,7 @@ func (class) _test_mask(impl func(ptr gdclass.Receiver, point Vector2.XY, rect R
 
 func (self class) GetMinimumSize() Vector2.XY { //gd:StyleBox.get_minimum_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_minimum_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_minimum_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -432,31 +432,31 @@ func (self class) SetContentMargin(margin Rect2.Side, offset float64) { //gd:Sty
 		margin Rect2.Side
 		offset float64
 	}{margin, offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_content_margin), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_content_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetContentMarginAll(offset float64) { //gd:StyleBox.set_content_margin_all
 	r_args := struct{ offset float64 }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_content_margin_all), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_content_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentMargin(margin Rect2.Side) float64 { //gd:StyleBox.get_content_margin
 	r_args := struct{ margin Rect2.Side }{margin}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_content_margin), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_content_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMargin(margin Rect2.Side) float64 { //gd:StyleBox.get_margin
 	r_args := struct{ margin Rect2.Side }{margin}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_margin), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOffset() Vector2.XY { //gd:StyleBox.get_offset
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -466,12 +466,12 @@ func (self class) Draw(canvas_item RID.Any, rect Rect2.PositionSize) { //gd:Styl
 		canvas_item RID.Any
 		rect        Rect2.PositionSize
 	}{canvas_item, rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.draw), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.draw, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentItemDrawn() [1]gdclass.CanvasItem { //gd:StyleBox.get_current_item_drawn
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_current_item_drawn), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_current_item_drawn, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CanvasItem{gdclass.NewCanvasItem(gdreference.LetObject(r_ret))}
 	return ret
@@ -481,7 +481,7 @@ func (self class) TestMask(point Vector2.XY, rect Rect2.PositionSize) bool { //g
 		point Vector2.XY
 		rect  Rect2.PositionSize
 	}{point, rect}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.test_mask), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.test_mask, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

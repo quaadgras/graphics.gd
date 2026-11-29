@@ -111,10 +111,10 @@ type Instance [1]gdclass.InputEventJoypadMotion
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_axis       gdextension.MethodForClass `hash:"1332685170"`
-	get_axis       gdextension.MethodForClass `hash:"4019121683"`
-	set_axis_value gdextension.MethodForClass `hash:"373806689"`
-	get_axis_value gdextension.MethodForClass `hash:"1740695150"`
+	set_axis       gdunsafe.Method `hash:"1332685170"`
+	get_axis       gdunsafe.Method `hash:"4019121683"`
+	set_axis_value gdunsafe.Method `hash:"373806689"`
+	get_axis_value gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -207,24 +207,24 @@ func (self Instance) SetAxisValue(value Float.X) Instance { //gd:InputEventJoypa
 
 func (self class) SetAxis(axis Input.JoyAxis) { //gd:InputEventJoypadMotion.set_axis
 	r_args := struct{ axis Input.JoyAxis }{axis}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxis() Input.JoyAxis { //gd:InputEventJoypadMotion.get_axis
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Input.JoyAxis](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_axis), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.JoyAxis](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_axis, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAxisValue(axis_value float64) { //gd:InputEventJoypadMotion.set_axis_value
 	r_args := struct{ axis_value float64 }{axis_value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_axis_value), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_axis_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxisValue() float64 { //gd:InputEventJoypadMotion.get_axis_value
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_axis_value), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_axis_value, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

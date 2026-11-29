@@ -117,13 +117,13 @@ type Instance [1]gdclass.Thread
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	start                            gdextension.MethodForClass `hash:"1327203254"`
-	get_id                           gdextension.MethodForClass `hash:"201670096"`
-	is_started                       gdextension.MethodForClass `hash:"36873697"`
-	is_alive                         gdextension.MethodForClass `hash:"36873697"`
-	wait_to_finish                   gdextension.MethodForClass `hash:"1460262497"`
-	set_thread_safety_checks_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_main_thread                   gdextension.MethodForClass `hash:"2240911060"`
+	start                            gdunsafe.Method `hash:"1327203254"`
+	get_id                           gdunsafe.Method `hash:"201670096"`
+	is_started                       gdunsafe.Method `hash:"36873697"`
+	is_alive                         gdunsafe.Method `hash:"36873697"`
+	wait_to_finish                   gdunsafe.Method `hash:"1460262497"`
+	set_thread_safety_checks_enabled gdunsafe.Method `hash:"2586408642"`
+	is_main_thread                   gdunsafe.Method `hash:"2240911060"`
 }
 
 func init() {
@@ -318,7 +318,7 @@ func (self class) Start(callable Callable.Function, priority Priority) Error.Cod
 		callable gdunsafe.Callable
 		priority Priority
 	}{pointers.Get(gd.InternalCallable(callable)), priority}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callable)
 	var ret = Error.Code(r_ret)
@@ -326,39 +326,39 @@ func (self class) Start(callable Callable.Function, priority Priority) Error.Cod
 }
 func (self class) GetId() String.Readable { //gd:Thread.get_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_id, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsStarted() bool { //gd:Thread.is_started
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_started), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_started, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsAlive() bool { //gd:Thread.is_alive
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_alive), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_alive, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) WaitToFinish() variant.Any { //gd:Thread.wait_to_finish
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.wait_to_finish), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.wait_to_finish, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetThreadSafetyChecksEnabled(enabled bool) { //gd:Thread.set_thread_safety_checks_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.set_thread_safety_checks_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(0).CallShaped[struct{}](methods.set_thread_safety_checks_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsMainThread() bool { //gd:Thread.is_main_thread
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.is_main_thread), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.is_main_thread, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

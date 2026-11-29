@@ -14,7 +14,7 @@ import (
 	"graphics.gd/internal/threadcheck"
 )
 
-func callBuiltinMethod[T any](self unsafe.Pointer, method gdextension.MethodForBuiltinType, shape gdextension.Shape, args unsafe.Pointer) T {
+func callBuiltinMethod[T any](self unsafe.Pointer, method gdextension.MethodForBuiltinType, shape gdunsafe.Shape, args unsafe.Pointer) T {
 	// ring.Main is a main-thread-only batch buffer; a non-main caller (e.g. the
 	// dedicated resource-loading thread, via a ResourceFormatLoader callback that
 	// performs String operations) must not touch it, or it races the main thread.
@@ -132,12 +132,12 @@ var builtin struct {
 
 func (a Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Array.size, gdextension.SizeInt|gdextension.SizeArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Array.size, gdunsafe.ShapeInt|gdunsafe.ShapeArray<<4, nil)
 }
 
 func (a Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Array.resize, 0|gdextension.SizeArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Array.resize, 0|gdunsafe.ShapeArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -145,24 +145,24 @@ func (a Array) Resize(size Int) Int {
 }
 func (a Array) IsReadOnly() bool {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Array.is_read_only, gdextension.SizeBool|gdextension.SizeArray<<4, nil)
+	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Array.is_read_only, gdunsafe.ShapeBool|gdunsafe.ShapeArray<<4, nil)
 }
 func (a Array) MakeReadOnly() {
 	var ptr = pointers.Get(a)
-	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Array.make_read_only, 0|gdextension.SizeArray<<4, nil)
+	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Array.make_read_only, 0|gdunsafe.ShapeArray<<4, nil)
 }
 
 func (c Callable) GetMethod() StringName {
 	var ptr = pointers.Get(c)
-	return pointers.New[StringName](callBuiltinMethod[gdunsafe.StringName](unsafe.Pointer(&ptr), builtin.Callable.get_method, gdextension.SizeStringName|gdextension.SizeCallable<<4, nil))
+	return pointers.New[StringName](callBuiltinMethod[gdunsafe.StringName](unsafe.Pointer(&ptr), builtin.Callable.get_method, gdunsafe.ShapeStringName|gdunsafe.ShapeCallable<<4, nil))
 }
 func (c Callable) GetBoundArguments() Array {
 	var ptr = pointers.Get(c)
-	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Callable.get_bound_arguments, gdextension.SizeArray|gdextension.SizeCallable<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Callable.get_bound_arguments, gdunsafe.ShapeArray|gdunsafe.ShapeCallable<<4, nil))
 }
 func (c Callable) GetArgumentCount() int64 {
 	var ptr = pointers.Get(c)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Callable.get_argument_count, gdextension.SizeInt|gdextension.SizeCallable<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Callable.get_argument_count, gdunsafe.ShapeInt|gdunsafe.ShapeCallable<<4, nil)
 }
 func (c Callable) Call(args ...Variant) Variant {
 	var values = make([]gdunsafe.Variant, len(args))
@@ -177,7 +177,7 @@ func (c Callable) Call(args ...Variant) Variant {
 }
 func (c Callable) CallDeferred() Variant {
 	var ptr = pointers.Get(c)
-	return pointers.New[Variant]([3]uint64(callBuiltinMethod[gdunsafe.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdextension.SizeVariant|gdextension.SizeCallable<<4, nil)))
+	return pointers.New[Variant]([3]uint64(callBuiltinMethod[gdunsafe.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdunsafe.ShapeVariant|gdunsafe.ShapeCallable<<4, nil)))
 }
 func (c Callable) Bind(args ...Variant) Callable {
 	var ptr = pointers.Get(c)
@@ -187,7 +187,7 @@ func (c Callable) Bind(args ...Variant) Callable {
 		array.SetIndex(int64(i), arg)
 	}
 	defer array.Free()
-	return pointers.New[Callable](callBuiltinMethod[gdunsafe.Callable](unsafe.Pointer(&ptr), builtin.Callable.bindv, gdextension.SizeCallable|gdextension.SizeCallable<<4|gdextension.SizeArray<<8, unsafe.Pointer(&struct {
+	return pointers.New[Callable](callBuiltinMethod[gdunsafe.Callable](unsafe.Pointer(&ptr), builtin.Callable.bindv, gdunsafe.ShapeCallable|gdunsafe.ShapeCallable<<4|gdunsafe.ShapeArray<<8, unsafe.Pointer(&struct {
 		gdunsafe.Array
 	}{
 		pointers.Get(array),
@@ -196,11 +196,11 @@ func (c Callable) Bind(args ...Variant) Callable {
 
 func (d Dictionary) Keys() Array {
 	var ptr = pointers.Get(d)
-	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Dictionary.keys, gdextension.SizeArray|gdextension.SizeDictionary<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Dictionary.keys, gdunsafe.ShapeArray|gdunsafe.ShapeDictionary<<4, nil))
 }
 func (d Dictionary) Has(key Variant) bool {
 	var ptr = pointers.Get(d)
-	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.has, gdextension.SizeBool|gdextension.SizeDictionary<<4|gdextension.SizeVariant<<8, unsafe.Pointer(&struct {
+	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.has, gdunsafe.ShapeBool|gdunsafe.ShapeDictionary<<4|gdunsafe.ShapeVariant<<8, unsafe.Pointer(&struct {
 		gdunsafe.Variant
 	}{
 		pointers.Get(key),
@@ -208,15 +208,15 @@ func (d Dictionary) Has(key Variant) bool {
 }
 func (d Dictionary) Clear() {
 	var ptr = pointers.Get(d)
-	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.clear, 0|gdextension.SizeDictionary<<4, nil)
+	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.clear, 0|gdunsafe.ShapeDictionary<<4, nil)
 }
 func (d Dictionary) Sort() {
 	var ptr = pointers.Get(d)
-	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.sort, 0|gdextension.SizeDictionary<<4, nil)
+	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.sort, 0|gdunsafe.ShapeDictionary<<4, nil)
 }
 func (d Dictionary) Erase(key Variant) bool {
 	var ptr = pointers.Get(d)
-	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.erase, gdextension.SizeBool|gdextension.SizeDictionary<<4|gdextension.SizeVariant<<8, unsafe.Pointer(&struct {
+	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.erase, gdunsafe.ShapeBool|gdunsafe.ShapeDictionary<<4|gdunsafe.ShapeVariant<<8, unsafe.Pointer(&struct {
 		gdunsafe.Variant
 	}{
 		pointers.Get(key),
@@ -224,25 +224,25 @@ func (d Dictionary) Erase(key Variant) bool {
 }
 func (d Dictionary) Hash() int64 {
 	var ptr = pointers.Get(d)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Dictionary.hash, gdextension.SizeInt|gdextension.SizeDictionary<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Dictionary.hash, gdunsafe.ShapeInt|gdunsafe.ShapeDictionary<<4, nil)
 }
 func (d Dictionary) Size() int64 {
 	var ptr = pointers.Get(d)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Dictionary.size, gdextension.SizeInt|gdextension.SizeDictionary<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Dictionary.size, gdunsafe.ShapeInt|gdunsafe.ShapeDictionary<<4, nil)
 }
 func (d Dictionary) IsReadOnly() bool {
 	var ptr = pointers.Get(d)
-	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.is_read_only, gdextension.SizeBool|gdextension.SizeDictionary<<4, nil)
+	return callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.is_read_only, gdunsafe.ShapeBool|gdunsafe.ShapeDictionary<<4, nil)
 }
 func (d Dictionary) MakeReadOnly() {
 	var ptr = pointers.Get(d)
-	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.make_read_only, 0|gdextension.SizeDictionary<<4, nil)
+	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Dictionary.make_read_only, 0|gdunsafe.ShapeDictionary<<4, nil)
 }
 
 func (a PackedByteArray) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedByteArray.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedByteArray.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -250,16 +250,16 @@ func (a PackedByteArray) Resize(size Int) Int {
 }
 func (a PackedByteArray) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedByteArray.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedByteArray.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedByteArray) Duplicate() PackedByteArray {
 	var ptr = pointers.Get(a)
-	return pointers.New[PackedByteArray](callBuiltinMethod[gdunsafe.PackedArray[byte]](unsafe.Pointer(&ptr), builtin.PackedByteArray.duplicate, gdextension.SizePackedArray|gdextension.SizePackedArray<<4, nil))
+	return pointers.New[PackedByteArray](callBuiltinMethod[gdunsafe.PackedArray[byte]](unsafe.Pointer(&ptr), builtin.PackedByteArray.duplicate, gdunsafe.ShapePackedArray|gdunsafe.ShapePackedArray<<4, nil))
 }
 func (a PackedColorArray) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedColorArray.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedColorArray.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -267,12 +267,12 @@ func (a PackedColorArray) Resize(size Int) Int {
 }
 func (a PackedColorArray) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedColorArray.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedColorArray.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedFloat32Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat32Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat32Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -280,12 +280,12 @@ func (a PackedFloat32Array) Resize(size Int) Int {
 }
 func (a PackedFloat32Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat32Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat32Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedFloat64Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat64Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat64Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -293,12 +293,12 @@ func (a PackedFloat64Array) Resize(size Int) Int {
 }
 func (a PackedFloat64Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat64Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedFloat64Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedInt32Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt32Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt32Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -306,12 +306,12 @@ func (a PackedInt32Array) Resize(size Int) Int {
 }
 func (a PackedInt32Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt32Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt32Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedStringArray) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedStringArray.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedStringArray.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -319,12 +319,12 @@ func (a PackedStringArray) Resize(size Int) Int {
 }
 func (a PackedStringArray) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedStringArray.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedStringArray.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedVector2Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector2Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector2Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -332,12 +332,12 @@ func (a PackedVector2Array) Resize(size Int) Int {
 }
 func (a PackedVector2Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector2Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector2Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedVector3Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector3Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector3Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -345,12 +345,12 @@ func (a PackedVector3Array) Resize(size Int) Int {
 }
 func (a PackedVector3Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector3Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector3Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedVector4Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector4Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector4Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -358,12 +358,12 @@ func (a PackedVector4Array) Resize(size Int) Int {
 }
 func (a PackedVector4Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector4Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedVector4Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 func (a PackedInt64Array) Resize(size Int) Int {
 	var ptr = pointers.Get(a)
 	defer func() { pointers.Set(a, ptr) }()
-	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt64Array.resize, 0|gdextension.SizePackedArray<<4|gdextension.SizeInt<<8, unsafe.Pointer(&struct {
+	return Int(callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt64Array.resize, 0|gdunsafe.ShapePackedArray<<4|gdunsafe.ShapeInt<<8, unsafe.Pointer(&struct {
 		Size int64
 	}{
 		int64(size),
@@ -371,7 +371,7 @@ func (a PackedInt64Array) Resize(size Int) Int {
 }
 func (a PackedInt64Array) Size() int64 {
 	var ptr = pointers.Get(a)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt64Array.size, gdextension.SizeInt|gdextension.SizePackedArray<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.PackedInt64Array.size, gdunsafe.ShapeInt|gdunsafe.ShapePackedArray<<4, nil)
 }
 
 func (s Signal) Emit(args ...Variant) {
@@ -380,12 +380,12 @@ func (s Signal) Emit(args ...Variant) {
 	for i, arg := range args {
 		converted[i] = pointers.Get(arg)
 	}
-	callBuiltinMethod[struct{}](unsafe.Pointer(&ptr), builtin.Signal.emit, gdextension.SizeSignal<<4|gdextension.ShapeVariants(len(args))<<4, unsafe.Pointer(unsafe.SliceData(converted)))
+	callBuiltinMethod[struct{}](unsafe.Pointer(&ptr), builtin.Signal.emit, gdunsafe.ShapeSignal<<4|ShapeVariants(len(args))<<4, unsafe.Pointer(unsafe.SliceData(converted)))
 }
 
 func (s Signal) Connect(callable Callable, flags int64) int64 {
 	var ptr = pointers.Get(s)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Signal.connect, gdextension.SizeInt|gdextension.SizeSignal<<4|gdextension.SizeCallable<<8|gdextension.SizeInt<<12, unsafe.Pointer(&struct {
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.Signal.connect, gdunsafe.ShapeInt|gdunsafe.ShapeSignal<<4|gdunsafe.ShapeCallable<<8|gdunsafe.ShapeInt<<12, unsafe.Pointer(&struct {
 		gdunsafe.Callable
 		Flags int64
 	}{
@@ -394,7 +394,7 @@ func (s Signal) Connect(callable Callable, flags int64) int64 {
 }
 func (s Signal) Disconnect(callable Callable) {
 	var ptr = pointers.Get(s)
-	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Signal.disconnect, 0|gdextension.SizeSignal<<4|gdextension.SizeCallable<<8, unsafe.Pointer(&struct {
+	callBuiltinMethod[bool](unsafe.Pointer(&ptr), builtin.Signal.disconnect, 0|gdunsafe.ShapeSignal<<4|gdunsafe.ShapeCallable<<8, unsafe.Pointer(&struct {
 		gdunsafe.Callable
 	}{
 		pointers.Get(callable),
@@ -402,23 +402,23 @@ func (s Signal) Disconnect(callable Callable) {
 }
 func (s Signal) GetName() StringName {
 	var ptr = pointers.Get(s)
-	return pointers.New[StringName](callBuiltinMethod[gdunsafe.StringName](unsafe.Pointer(&ptr), builtin.Signal.get_name, gdextension.SizeStringName|gdextension.SizeSignal<<4, nil))
+	return pointers.New[StringName](callBuiltinMethod[gdunsafe.StringName](unsafe.Pointer(&ptr), builtin.Signal.get_name, gdunsafe.ShapeStringName|gdunsafe.ShapeSignal<<4, nil))
 }
 func (s Signal) GetConnections() Array {
 	var ptr = pointers.Get(s)
-	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Signal.get_connections, gdextension.SizeArray|gdextension.SizeSignal<<4, nil))
+	return pointers.New[Array](callBuiltinMethod[gdunsafe.Array](unsafe.Pointer(&ptr), builtin.Signal.get_connections, gdunsafe.ShapeArray|gdunsafe.ShapeSignal<<4, nil))
 }
 func (s Signal) GetObject() gdreference.Object {
 	var ptr = pointers.Get(s)
-	return gdreference.OwnObject(callBuiltinMethod[gdextension.Object](unsafe.Pointer(&ptr), builtin.Signal.get_object, gdextension.SizeObject|gdextension.SizeSignal<<4, nil), Free)
+	return gdreference.OwnObject(callBuiltinMethod[gdextension.Object](unsafe.Pointer(&ptr), builtin.Signal.get_object, gdunsafe.ShapeObject|gdunsafe.ShapeSignal<<4, nil), Free)
 }
 func (s String) Length() int64 {
 	var ptr = pointers.Get(s)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.String.length, gdextension.SizeInt|gdextension.SizeString<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.String.length, gdunsafe.ShapeInt|gdunsafe.ShapeString<<4, nil)
 }
 func (s String) Substr(begin, end int64) String {
 	var ptr = pointers.Get(s)
-	return pointers.New[String](callBuiltinMethod[gdunsafe.String](unsafe.Pointer(&ptr), builtin.String.substr, gdextension.SizeString|gdextension.SizeString<<4|gdextension.SizeInt<<8|gdextension.SizeInt<<12, unsafe.Pointer(&struct {
+	return pointers.New[String](callBuiltinMethod[gdunsafe.String](unsafe.Pointer(&ptr), builtin.String.substr, gdunsafe.ShapeString|gdunsafe.ShapeString<<4|gdunsafe.ShapeInt<<8|gdunsafe.ShapeInt<<12, unsafe.Pointer(&struct {
 		Begin int64
 		End   int64
 	}{
@@ -427,7 +427,7 @@ func (s String) Substr(begin, end int64) String {
 }
 func (s String) CasecmpTo(other String) int64 {
 	var ptr = pointers.Get(s)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.String.casecmp_to, gdextension.SizeInt|gdextension.SizeString<<4|gdextension.SizeString<<8, unsafe.Pointer(&struct {
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.String.casecmp_to, gdunsafe.ShapeInt|gdunsafe.ShapeString<<4|gdunsafe.ShapeString<<8, unsafe.Pointer(&struct {
 		Other gdunsafe.String
 	}{
 		pointers.Get(other),
@@ -435,11 +435,11 @@ func (s String) CasecmpTo(other String) int64 {
 }
 func (s StringName) Length() int64 {
 	var ptr = pointers.Get(s)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.StringName.length, gdextension.SizeInt|gdextension.SizeStringName<<4, nil)
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.StringName.length, gdunsafe.ShapeInt|gdunsafe.ShapeStringName<<4, nil)
 }
 func (s StringName) Substr(begin, end int64) String {
 	var ptr = pointers.Get(s)
-	return pointers.New[String](callBuiltinMethod[gdunsafe.String](unsafe.Pointer(&ptr), builtin.StringName.substr, gdextension.SizeString|gdextension.SizeStringName<<4|gdextension.SizeInt<<8|gdextension.SizeInt<<12, unsafe.Pointer(&struct {
+	return pointers.New[String](callBuiltinMethod[gdunsafe.String](unsafe.Pointer(&ptr), builtin.StringName.substr, gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeInt<<8|gdunsafe.ShapeInt<<12, unsafe.Pointer(&struct {
 		Begin int64
 		End   int64
 	}{
@@ -448,7 +448,7 @@ func (s StringName) Substr(begin, end int64) String {
 }
 func (s StringName) CasecmpTo(other String) int64 {
 	var ptr = pointers.Get(s)
-	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.StringName.casecmp_to, gdextension.SizeInt|gdextension.SizeStringName<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
+	return callBuiltinMethod[int64](unsafe.Pointer(&ptr), builtin.StringName.casecmp_to, gdunsafe.ShapeInt|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeStringName<<8, unsafe.Pointer(&struct {
 		Other gdunsafe.String
 	}{
 		pointers.Get(other),
@@ -456,62 +456,62 @@ func (s StringName) CasecmpTo(other String) int64 {
 }
 
 var object_methods struct {
-	get_class                    gdextension.MethodForClass `hash:"201670096"`
-	is_class                     gdextension.MethodForClass `hash:"2619796661"`
-	set                          gdextension.MethodForClass `hash:"3776071444"`
-	get                          gdextension.MethodForClass `hash:"2760726917"`
-	set_indexed                  gdextension.MethodForClass `hash:"3500910842"`
-	get_indexed                  gdextension.MethodForClass `hash:"4006125091"`
-	get_property_list            gdextension.MethodForClass `hash:"3995934104"`
-	get_method_list              gdextension.MethodForClass `hash:"3995934104"`
-	property_can_revert          gdextension.MethodForClass `hash:"2619796661"`
-	property_get_revert          gdextension.MethodForClass `hash:"2760726917"`
-	notification                 gdextension.MethodForClass `hash:"4023243586"`
-	to_string                    gdextension.MethodForClass `hash:"2841200299"`
-	get_instance_id              gdextension.MethodForClass `hash:"3905245786"`
-	set_script                   gdextension.MethodForClass `hash:"1114965689"`
-	get_script                   gdextension.MethodForClass `hash:"1214101251"`
-	set_meta                     gdextension.MethodForClass `hash:"3776071444"`
-	remove_meta                  gdextension.MethodForClass `hash:"3304788590"`
-	get_meta                     gdextension.MethodForClass `hash:"3990617847"`
-	has_meta                     gdextension.MethodForClass `hash:"2619796661"`
-	get_meta_list                gdextension.MethodForClass `hash:"3995934104"`
-	add_user_signal              gdextension.MethodForClass `hash:"85656714"`
-	has_user_signal              gdextension.MethodForClass `hash:"2619796661"`
-	remove_user_signal           gdextension.MethodForClass `hash:"3304788590"`
-	emit_signal                  gdextension.MethodForClass `hash:"4047867050"`
-	call                         gdextension.MethodForClass `hash:"3400424181"`
-	call_deferred                gdextension.MethodForClass `hash:"3400424181"`
-	set_deferred                 gdextension.MethodForClass `hash:"3776071444"`
-	callv                        gdextension.MethodForClass `hash:"1260104456"`
-	has_method                   gdextension.MethodForClass `hash:"2619796661"`
-	get_method_argument_count    gdextension.MethodForClass `hash:"2458036349"`
-	has_signal                   gdextension.MethodForClass `hash:"2619796661"`
-	get_signal_list              gdextension.MethodForClass `hash:"3995934104"`
-	get_signal_connection_list   gdextension.MethodForClass `hash:"3147814860"`
-	get_incoming_connections     gdextension.MethodForClass `hash:"3995934104"`
-	connect                      gdextension.MethodForClass `hash:"1518946055"`
-	disconnect                   gdextension.MethodForClass `hash:"1874754934"`
-	is_connected                 gdextension.MethodForClass `hash:"768136979"`
-	has_connections              gdextension.MethodForClass `hash:"2619796661"`
-	set_block_signals            gdextension.MethodForClass `hash:"2586408642"`
-	is_blocking_signals          gdextension.MethodForClass `hash:"36873697"`
-	notify_property_list_changed gdextension.MethodForClass `hash:"3218959716"`
-	set_message_translation      gdextension.MethodForClass `hash:"2586408642"`
-	can_translate_messages       gdextension.MethodForClass `hash:"36873697"`
-	tr                           gdextension.MethodForClass `hash:"1195764410"`
-	tr_n                         gdextension.MethodForClass `hash:"162698058"`
-	get_translation_domain       gdextension.MethodForClass `hash:"2002593661"`
-	set_translation_domain       gdextension.MethodForClass `hash:"3304788590"`
-	is_queued_for_deletion       gdextension.MethodForClass `hash:"36873697"`
-	cancel_free                  gdextension.MethodForClass `hash:"3218959716"`
+	get_class                    gdunsafe.Method `hash:"201670096"`
+	is_class                     gdunsafe.Method `hash:"2619796661"`
+	set                          gdunsafe.Method `hash:"3776071444"`
+	get                          gdunsafe.Method `hash:"2760726917"`
+	set_indexed                  gdunsafe.Method `hash:"3500910842"`
+	get_indexed                  gdunsafe.Method `hash:"4006125091"`
+	get_property_list            gdunsafe.Method `hash:"3995934104"`
+	get_method_list              gdunsafe.Method `hash:"3995934104"`
+	property_can_revert          gdunsafe.Method `hash:"2619796661"`
+	property_get_revert          gdunsafe.Method `hash:"2760726917"`
+	notification                 gdunsafe.Method `hash:"4023243586"`
+	to_string                    gdunsafe.Method `hash:"2841200299"`
+	get_instance_id              gdunsafe.Method `hash:"3905245786"`
+	set_script                   gdunsafe.Method `hash:"1114965689"`
+	get_script                   gdunsafe.Method `hash:"1214101251"`
+	set_meta                     gdunsafe.Method `hash:"3776071444"`
+	remove_meta                  gdunsafe.Method `hash:"3304788590"`
+	get_meta                     gdunsafe.Method `hash:"3990617847"`
+	has_meta                     gdunsafe.Method `hash:"2619796661"`
+	get_meta_list                gdunsafe.Method `hash:"3995934104"`
+	add_user_signal              gdunsafe.Method `hash:"85656714"`
+	has_user_signal              gdunsafe.Method `hash:"2619796661"`
+	remove_user_signal           gdunsafe.Method `hash:"3304788590"`
+	emit_signal                  gdunsafe.Method `hash:"4047867050"`
+	call                         gdunsafe.Method `hash:"3400424181"`
+	call_deferred                gdunsafe.Method `hash:"3400424181"`
+	set_deferred                 gdunsafe.Method `hash:"3776071444"`
+	callv                        gdunsafe.Method `hash:"1260104456"`
+	has_method                   gdunsafe.Method `hash:"2619796661"`
+	get_method_argument_count    gdunsafe.Method `hash:"2458036349"`
+	has_signal                   gdunsafe.Method `hash:"2619796661"`
+	get_signal_list              gdunsafe.Method `hash:"3995934104"`
+	get_signal_connection_list   gdunsafe.Method `hash:"3147814860"`
+	get_incoming_connections     gdunsafe.Method `hash:"3995934104"`
+	connect                      gdunsafe.Method `hash:"1518946055"`
+	disconnect                   gdunsafe.Method `hash:"1874754934"`
+	is_connected                 gdunsafe.Method `hash:"768136979"`
+	has_connections              gdunsafe.Method `hash:"2619796661"`
+	set_block_signals            gdunsafe.Method `hash:"2586408642"`
+	is_blocking_signals          gdunsafe.Method `hash:"36873697"`
+	notify_property_list_changed gdunsafe.Method `hash:"3218959716"`
+	set_message_translation      gdunsafe.Method `hash:"2586408642"`
+	can_translate_messages       gdunsafe.Method `hash:"36873697"`
+	tr                           gdunsafe.Method `hash:"1195764410"`
+	tr_n                         gdunsafe.Method `hash:"162698058"`
+	get_translation_domain       gdunsafe.Method `hash:"2002593661"`
+	set_translation_domain       gdunsafe.Method `hash:"3304788590"`
+	is_queued_for_deletion       gdunsafe.Method `hash:"36873697"`
+	cancel_free                  gdunsafe.Method `hash:"3218959716"`
 }
 
 var refcounted_methods struct {
-	init_ref            gdextension.MethodForClass `hash:"2240911060"`
-	reference           gdextension.MethodForClass `hash:"2240911060"`
-	unreference         gdextension.MethodForClass `hash:"2240911060"`
-	get_reference_count gdextension.MethodForClass `hash:"3905245786"`
+	init_ref            gdunsafe.Method `hash:"2240911060"`
+	reference           gdunsafe.Method `hash:"2240911060"`
+	unreference         gdunsafe.Method `hash:"2240911060"`
+	get_reference_count gdunsafe.Method `hash:"3905245786"`
 }
 
 // Each of the calls below takes raw pointers out of its object and its
@@ -523,7 +523,7 @@ var refcounted_methods struct {
 // call with [runtime.KeepAlive] — see [gdreference.Object.Anchor].
 
 func ObjectGet(o gdreference.Object, name StringName) Variant {
-	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](object_methods.get, gdunsafe.Shape(gdunsafe.ShapeVariant|gdunsafe.ShapeStringName<<4), unsafe.Pointer(&struct {
 		Name gdunsafe.StringName
 	}{
 		pointers.Get(name),
@@ -533,7 +533,7 @@ func ObjectGet(o gdreference.Object, name StringName) Variant {
 	return pointers.New[Variant]([3]uint64(ret))
 }
 func ObjectSet(o gdreference.Object, name StringName, value Variant) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set), gdunsafe.Shape(0|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.set, gdunsafe.Shape(0|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
 		Name  gdunsafe.StringName
 		Value gdunsafe.Variant
 	}{
@@ -548,7 +548,7 @@ func ObjectGetMeta(o gdreference.Object, name StringName) Variant {
 	// get_meta takes a default too, returned when there is no such entry:
 	// left out, the engine read whatever followed the name as a Variant
 	// and crashed on a name it did not have. A zero Variant is null.
-	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_meta), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](object_methods.get_meta, gdunsafe.Shape(gdunsafe.ShapeVariant|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
 		Name    gdunsafe.StringName
 		Default gdunsafe.Variant
 	}{
@@ -559,7 +559,7 @@ func ObjectGetMeta(o gdreference.Object, name StringName) Variant {
 	return pointers.New[Variant]([3]uint64(ret))
 }
 func ObjectSetMeta(o gdreference.Object, name StringName, value Variant) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_meta), gdunsafe.Shape(0|gdextension.SizeStringName<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.set_meta, gdunsafe.Shape(0|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
 		Name  gdunsafe.StringName
 		Value gdunsafe.Variant
 	}{
@@ -571,7 +571,7 @@ func ObjectSetMeta(o gdreference.Object, name StringName, value Variant) {
 }
 
 func ObjectHasMeta(o gdreference.Object, name StringName) bool {
-	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](gdcast.Method(object_methods.has_meta), gdunsafe.Shape(gdextension.SizeBool|gdextension.SizeStringName<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](object_methods.has_meta, gdunsafe.Shape(gdunsafe.ShapeBool|gdunsafe.ShapeStringName<<4), unsafe.Pointer(&struct {
 		Name gdunsafe.StringName
 	}{
 		pointers.Get(name),
@@ -582,7 +582,7 @@ func ObjectHasMeta(o gdreference.Object, name StringName) bool {
 }
 
 func ObjectHasMethod(o gdreference.Object, name StringName) bool {
-	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](gdcast.Method(object_methods.has_method), gdunsafe.Shape(gdextension.SizeBool|gdextension.SizeStringName<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](object_methods.has_method, gdunsafe.Shape(gdunsafe.ShapeBool|gdunsafe.ShapeStringName<<4), unsafe.Pointer(&struct {
 		Name gdunsafe.StringName
 	}{
 		pointers.Get(name),
@@ -645,21 +645,21 @@ func objectCallRaw(o gdreference.Object, method StringName, args []Variant) (gdu
 }
 
 func ObjectCanTranslateMessages(o gdreference.Object) bool {
-	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), gdcast.Method(object_methods.can_translate_messages), gdunsafe.Shape(gdextension.SizeBool), nil)
+	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), object_methods.can_translate_messages, gdunsafe.Shape(gdunsafe.ShapeBool), nil)
 	runtime.KeepAlive(o.Anchor())
 	return ret
 }
 func ObjectGetScript(o gdreference.Object) Variant {
-	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_script), gdunsafe.Shape(gdextension.SizeVariant), nil))
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](object_methods.get_script, gdunsafe.Shape(gdunsafe.ShapeVariant), nil))
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[Variant]([3]uint64(ret))
 }
 func ObjectNotifyPropertyListChanged(o gdreference.Object) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.notify_property_list_changed), gdunsafe.Shape(0), nil)
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.notify_property_list_changed, gdunsafe.Shape(0), nil)
 	runtime.KeepAlive(o.Anchor())
 }
 func ObjectSetBlockSignals(o gdreference.Object, blocking bool) {
-	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(o)), gdcast.Method(object_methods.set_block_signals), gdunsafe.Shape(0|gdextension.SizeBool<<4), unsafe.Pointer(&struct {
+	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(o)), object_methods.set_block_signals, gdunsafe.Shape(0|gdunsafe.ShapeBool<<4), unsafe.Pointer(&struct {
 		Blocking bool
 	}{
 		blocking,
@@ -667,7 +667,7 @@ func ObjectSetBlockSignals(o gdreference.Object, blocking bool) {
 	runtime.KeepAlive(o.Anchor())
 }
 func ObjectSetScript(o gdreference.Object, script Variant) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_script), gdunsafe.Shape(0|gdextension.SizeVariant<<4), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.set_script, gdunsafe.Shape(0|gdunsafe.ShapeVariant<<4), unsafe.Pointer(&struct {
 		Script gdunsafe.Variant
 	}{
 		pointers.Get(script),
@@ -676,12 +676,12 @@ func ObjectSetScript(o gdreference.Object, script Variant) {
 	runtime.KeepAlive(script)
 }
 func ObjectToString(o gdreference.Object) String {
-	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](gdcast.Method(object_methods.to_string), gdunsafe.Shape(gdextension.SizeString), nil))
+	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](object_methods.to_string, gdunsafe.Shape(gdunsafe.ShapeString), nil))
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[String](ret)
 }
 func ObjectTr(o gdreference.Object, message StringName, context StringName) String {
-	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](gdcast.Method(object_methods.tr), gdunsafe.Shape(gdextension.SizeString|gdextension.SizeStringName<<4|gdextension.SizeStringName<<8), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](object_methods.tr, gdunsafe.Shape(gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeStringName<<8), unsafe.Pointer(&struct {
 		Message gdunsafe.StringName
 		Context gdunsafe.StringName
 	}{
@@ -693,7 +693,7 @@ func ObjectTr(o gdreference.Object, message StringName, context StringName) Stri
 	return pointers.New[String](ret)
 }
 func ObjectTrN(o gdreference.Object, message StringName, plural StringName, n int64, context StringName) String {
-	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](gdcast.Method(object_methods.tr_n), gdunsafe.Shape(gdextension.SizeString|gdextension.SizeStringName<<4|gdextension.SizeStringName<<8|gdextension.SizeInt<<12|gdextension.SizeStringName<<16), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](object_methods.tr_n, gdunsafe.Shape(gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeStringName<<8|gdunsafe.ShapeInt<<12|gdunsafe.ShapeStringName<<16), unsafe.Pointer(&struct {
 		Message gdunsafe.StringName
 		Plural  gdunsafe.StringName
 		N       int64
@@ -708,7 +708,7 @@ func ObjectTrN(o gdreference.Object, message StringName, plural StringName, n in
 	return pointers.New[String](ret)
 }
 func ObjectSetMessageTranslation(o gdreference.Object, enable bool) {
-	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(o)), gdcast.Method(object_methods.set_message_translation), gdunsafe.Shape(0|gdextension.SizeBool<<4), unsafe.Pointer(&struct {
+	jumponly.Call[struct{}](gdcast.Object(gdreference.GetObject(o)), object_methods.set_message_translation, gdunsafe.Shape(0|gdunsafe.ShapeBool<<4), unsafe.Pointer(&struct {
 		Enable bool
 	}{
 		enable,
@@ -716,17 +716,17 @@ func ObjectSetMessageTranslation(o gdreference.Object, enable bool) {
 	runtime.KeepAlive(o.Anchor())
 }
 func ObjectIsBlockingSignals(o gdreference.Object) bool {
-	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), gdcast.Method(object_methods.is_blocking_signals), gdunsafe.Shape(gdextension.SizeBool), nil)
+	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), object_methods.is_blocking_signals, gdunsafe.Shape(gdunsafe.ShapeBool), nil)
 	runtime.KeepAlive(o.Anchor())
 	return ret
 }
 func ObjectGetClass(o gdreference.Object) String {
-	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](gdcast.Method(object_methods.get_class), gdunsafe.Shape(gdextension.SizeString), nil))
+	var ret = gdcast.To[gdunsafe.String](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.String](object_methods.get_class, gdunsafe.Shape(gdunsafe.ShapeString), nil))
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[String](ret)
 }
 func ObjectConnect(o gdreference.Object, signal StringName, callable Callable, flags int64) int64 {
-	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[int64](gdcast.Method(object_methods.connect), gdunsafe.Shape(gdextension.SizeInt|gdextension.SizeStringName<<4|gdextension.SizeCallable<<8|gdextension.SizeInt<<12), unsafe.Pointer(&struct {
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[int64](object_methods.connect, gdunsafe.Shape(gdunsafe.ShapeInt|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeCallable<<8|gdunsafe.ShapeInt<<12), unsafe.Pointer(&struct {
 		Signal   gdunsafe.StringName
 		Callable gdunsafe.Callable
 		Flags    int64
@@ -739,7 +739,7 @@ func ObjectConnect(o gdreference.Object, signal StringName, callable Callable, f
 	return ret
 }
 func ObjectIsConnected(o gdreference.Object, signal StringName, callable Callable) bool {
-	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](gdcast.Method(object_methods.is_connected), gdunsafe.Shape(gdextension.SizeBool|gdextension.SizeStringName<<4|gdextension.SizeCallable<<8), unsafe.Pointer(&struct {
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[bool](object_methods.is_connected, gdunsafe.Shape(gdunsafe.ShapeBool|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeCallable<<8), unsafe.Pointer(&struct {
 		Signal   gdunsafe.StringName
 		Callable gdunsafe.Callable
 	}{
@@ -751,7 +751,7 @@ func ObjectIsConnected(o gdreference.Object, signal StringName, callable Callabl
 	return ret
 }
 func ObjectDisconnect(o gdreference.Object, signal StringName, callable Callable) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.disconnect), gdunsafe.Shape(0|gdextension.SizeStringName<<4|gdextension.SizeCallable<<8), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.disconnect, gdunsafe.Shape(0|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeCallable<<8), unsafe.Pointer(&struct {
 		Signal   gdunsafe.StringName
 		Callable gdunsafe.Callable
 	}{
@@ -762,12 +762,12 @@ func ObjectDisconnect(o gdreference.Object, signal StringName, callable Callable
 	runtime.KeepAlive(callable)
 }
 func ObjectIsQueuedForDeletion(o gdreference.Object) bool {
-	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), gdcast.Method(object_methods.is_queued_for_deletion), gdunsafe.Shape(gdextension.SizeBool), nil)
+	var ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(o)), object_methods.is_queued_for_deletion, gdunsafe.Shape(gdunsafe.ShapeBool), nil)
 	runtime.KeepAlive(o.Anchor())
 	return ret
 }
 func ObjectNotification(o gdreference.Object, what Int, reversed bool) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.notification), gdunsafe.Shape(0|gdextension.SizeInt<<4|gdextension.SizeBool<<8), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.notification, gdunsafe.Shape(0|gdunsafe.ShapeInt<<4|gdunsafe.ShapeBool<<8), unsafe.Pointer(&struct {
 		What     int64
 		Reversed bool
 	}{
@@ -776,13 +776,13 @@ func ObjectNotification(o gdreference.Object, what Int, reversed bool) {
 	runtime.KeepAlive(o.Anchor())
 }
 func ObjectGetPropertyList(o gdreference.Object) Array {
-	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Array](gdcast.Method(object_methods.get_property_list), gdunsafe.Shape(gdextension.SizeArray), nil)
+	var ret = gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Array](object_methods.get_property_list, gdunsafe.Shape(gdunsafe.ShapeArray), nil)
 	runtime.KeepAlive(o.Anchor())
 	return pointers.New[Array](ret)
 }
 
 func ObjectSetIndex(o gdreference.Object, i int, v Variant) {
-	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](gdcast.Method(object_methods.set_indexed), gdunsafe.Shape(0|gdextension.SizeInt<<4|gdextension.SizeVariant<<8), unsafe.Pointer(&struct {
+	gdcast.Object(gdreference.GetObject(o)).CallShaped[struct{}](object_methods.set_indexed, gdunsafe.Shape(0|gdunsafe.ShapeInt<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
 		Index   int64
 		Element gdunsafe.Variant
 	}{
@@ -793,7 +793,7 @@ func ObjectSetIndex(o gdreference.Object, i int, v Variant) {
 }
 
 func ObjectGetIndex(o gdreference.Object, i int) Variant {
-	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](gdcast.Method(object_methods.get_indexed), gdunsafe.Shape(gdextension.SizeVariant|gdextension.SizeInt<<4), unsafe.Pointer(&struct {
+	var ret = gdcast.To[gdunsafe.Variant](gdcast.Object(gdreference.GetObject(o)).CallShaped[gdunsafe.Variant](object_methods.get_indexed, gdunsafe.Shape(gdunsafe.ShapeVariant|gdunsafe.ShapeInt<<4), unsafe.Pointer(&struct {
 		Index int64
 	}{
 		int64(i),
@@ -803,7 +803,7 @@ func ObjectGetIndex(o gdreference.Object, i int) Variant {
 }
 
 func (rc RefCounted) Reference() {
-	gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[struct{}](gdcast.Method(refcounted_methods.reference), gdunsafe.Shape(0), nil)
+	gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[struct{}](refcounted_methods.reference, gdunsafe.Shape(0), nil)
 	runtime.KeepAlive(rc.AsObject()[0].Anchor())
 }
 func (rc RefCounted) Unreference() bool {
@@ -811,18 +811,18 @@ func (rc RefCounted) Unreference() bool {
 	if raw == 0 {
 		return false
 	}
-	var ret = gdcast.Object(raw).CallShaped[bool](gdcast.Method(refcounted_methods.unreference), gdunsafe.Shape(gdextension.SizeBool), nil)
+	var ret = gdcast.Object(raw).CallShaped[bool](refcounted_methods.unreference, gdunsafe.Shape(gdunsafe.ShapeBool), nil)
 	runtime.KeepAlive(rc.AsObject()[0].Anchor())
 	return ret
 }
 func (rc RefCounted) InitRef() bool {
-	var ret = gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[bool](gdcast.Method(refcounted_methods.init_ref), gdunsafe.Shape(gdextension.SizeBool), nil)
+	var ret = gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[bool](refcounted_methods.init_ref, gdunsafe.Shape(gdunsafe.ShapeBool), nil)
 	runtime.KeepAlive(rc.AsObject()[0].Anchor())
 	return ret
 }
 
 func (rc RefCounted) GetReferenceCount() int {
-	var ret = gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[int64](gdcast.Method(refcounted_methods.get_reference_count), gdunsafe.Shape(gdextension.SizeInt), nil)
+	var ret = gdcast.Object(ObjectChecked(rc.AsObject())).CallShaped[int64](refcounted_methods.get_reference_count, gdunsafe.Shape(gdunsafe.ShapeInt), nil)
 	runtime.KeepAlive(rc.AsObject()[0].Anchor())
 	return int(ret)
 }

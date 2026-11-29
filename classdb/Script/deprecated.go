@@ -4,15 +4,20 @@
 
 package Script
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/variant/Object"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/Object"
+)
 
 /*
 Returns true if 'base_object' is an instance of this script.
@@ -30,7 +35,7 @@ func (self Instance) InstanceHas(base_object Object.Instance) bool { //gd:Script
 // [Object.GetScript]: https://pkg.go.dev/graphics.gd/variant/Object#GetScript
 func (self class) InstanceHas(base_object [1]gdreference.Object) bool { //gd:Script.instance_has
 	r_args := struct{ base_object gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(base_object[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.instance_has), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.instance_has, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(base_object[0].Anchor())
 	var ret = r_ret

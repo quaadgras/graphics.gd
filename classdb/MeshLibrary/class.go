@@ -113,31 +113,31 @@ type Instance [1]gdclass.MeshLibrary
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_item                        gdextension.MethodForClass `hash:"1286410249"`
-	set_item_name                      gdextension.MethodForClass `hash:"501894301"`
-	set_item_mesh                      gdextension.MethodForClass `hash:"969122797"`
-	set_item_mesh_transform            gdextension.MethodForClass `hash:"3616898986"`
-	set_item_mesh_cast_shadow          gdextension.MethodForClass `hash:"3923400443"`
-	set_item_navigation_mesh           gdextension.MethodForClass `hash:"3483353960"`
-	set_item_navigation_mesh_transform gdextension.MethodForClass `hash:"3616898986"`
-	set_item_navigation_layers         gdextension.MethodForClass `hash:"3937882851"`
-	set_item_shapes                    gdextension.MethodForClass `hash:"537221740"`
-	set_item_preview                   gdextension.MethodForClass `hash:"666127730"`
-	get_item_name                      gdextension.MethodForClass `hash:"844755477"`
-	get_item_mesh                      gdextension.MethodForClass `hash:"1576363275"`
-	get_item_mesh_transform            gdextension.MethodForClass `hash:"1965739696"`
-	get_item_mesh_cast_shadow          gdextension.MethodForClass `hash:"1841766007"`
-	get_item_navigation_mesh           gdextension.MethodForClass `hash:"2729647406"`
-	get_item_navigation_mesh_transform gdextension.MethodForClass `hash:"1965739696"`
-	get_item_navigation_layers         gdextension.MethodForClass `hash:"923996154"`
-	get_item_shapes                    gdextension.MethodForClass `hash:"663333327"`
-	get_item_preview                   gdextension.MethodForClass `hash:"3536238170"`
-	remove_item                        gdextension.MethodForClass `hash:"1286410249"`
-	find_item_by_name                  gdextension.MethodForClass `hash:"1321353865"`
-	clear                              gdextension.MethodForClass `hash:"3218959716"`
-	get_item_list                      gdextension.MethodForClass `hash:"1930428628"`
-	get_item_count                     gdextension.MethodForClass `hash:"3905245786"`
-	get_last_unused_item_id            gdextension.MethodForClass `hash:"3905245786"`
+	create_item                        gdunsafe.Method `hash:"1286410249"`
+	set_item_name                      gdunsafe.Method `hash:"501894301"`
+	set_item_mesh                      gdunsafe.Method `hash:"969122797"`
+	set_item_mesh_transform            gdunsafe.Method `hash:"3616898986"`
+	set_item_mesh_cast_shadow          gdunsafe.Method `hash:"3923400443"`
+	set_item_navigation_mesh           gdunsafe.Method `hash:"3483353960"`
+	set_item_navigation_mesh_transform gdunsafe.Method `hash:"3616898986"`
+	set_item_navigation_layers         gdunsafe.Method `hash:"3937882851"`
+	set_item_shapes                    gdunsafe.Method `hash:"537221740"`
+	set_item_preview                   gdunsafe.Method `hash:"666127730"`
+	get_item_name                      gdunsafe.Method `hash:"844755477"`
+	get_item_mesh                      gdunsafe.Method `hash:"1576363275"`
+	get_item_mesh_transform            gdunsafe.Method `hash:"1965739696"`
+	get_item_mesh_cast_shadow          gdunsafe.Method `hash:"1841766007"`
+	get_item_navigation_mesh           gdunsafe.Method `hash:"2729647406"`
+	get_item_navigation_mesh_transform gdunsafe.Method `hash:"1965739696"`
+	get_item_navigation_layers         gdunsafe.Method `hash:"923996154"`
+	get_item_shapes                    gdunsafe.Method `hash:"663333327"`
+	get_item_preview                   gdunsafe.Method `hash:"3536238170"`
+	remove_item                        gdunsafe.Method `hash:"1286410249"`
+	find_item_by_name                  gdunsafe.Method `hash:"1321353865"`
+	clear                              gdunsafe.Method `hash:"3218959716"`
+	get_item_list                      gdunsafe.Method `hash:"1930428628"`
+	get_item_count                     gdunsafe.Method `hash:"3905245786"`
+	get_last_unused_item_id            gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -427,7 +427,7 @@ func New() Instance {
 
 func (self class) CreateItem(id int64) { //gd:MeshLibrary.create_item
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemName(id int64, name String.Readable) { //gd:MeshLibrary.set_item_name
@@ -435,7 +435,7 @@ func (self class) SetItemName(id int64, name String.Readable) { //gd:MeshLibrary
 		id   int64
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -444,7 +444,7 @@ func (self class) SetItemMesh(id int64, mesh [1]gdclass.Mesh) { //gd:MeshLibrary
 		id   int64
 		mesh gdextension.Object
 	}{id, gdextension.Object(gdreference.GetObject(gdclass.GetMesh(mesh[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_mesh), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 }
@@ -453,7 +453,7 @@ func (self class) SetItemMeshTransform(id int64, mesh_transform Transform3D.Basi
 		id             int64
 		mesh_transform Transform3D.BasisOrigin
 	}{id, gd.Transposed(mesh_transform)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_mesh_transform), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_mesh_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemMeshCastShadow(id int64, shadow_casting_setting RenderingServer.ShadowCastingSetting) { //gd:MeshLibrary.set_item_mesh_cast_shadow
@@ -461,7 +461,7 @@ func (self class) SetItemMeshCastShadow(id int64, shadow_casting_setting Renderi
 		id                     int64
 		shadow_casting_setting RenderingServer.ShadowCastingSetting
 	}{id, shadow_casting_setting}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_mesh_cast_shadow), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_mesh_cast_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemNavigationMesh(id int64, navigation_mesh [1]gdclass.NavigationMesh) { //gd:MeshLibrary.set_item_navigation_mesh
@@ -469,7 +469,7 @@ func (self class) SetItemNavigationMesh(id int64, navigation_mesh [1]gdclass.Nav
 		id              int64
 		navigation_mesh gdextension.Object
 	}{id, gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_navigation_mesh), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_navigation_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 }
@@ -478,7 +478,7 @@ func (self class) SetItemNavigationMeshTransform(id int64, navigation_mesh Trans
 		id              int64
 		navigation_mesh Transform3D.BasisOrigin
 	}{id, gd.Transposed(navigation_mesh)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_navigation_mesh_transform), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_navigation_mesh_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemNavigationLayers(id int64, navigation_layers int64) { //gd:MeshLibrary.set_item_navigation_layers
@@ -486,7 +486,7 @@ func (self class) SetItemNavigationLayers(id int64, navigation_layers int64) { /
 		id                int64
 		navigation_layers int64
 	}{id, navigation_layers}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_navigation_layers), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemShapes(id int64, shapes Array.Any) { //gd:MeshLibrary.set_item_shapes
@@ -494,7 +494,7 @@ func (self class) SetItemShapes(id int64, shapes Array.Any) { //gd:MeshLibrary.s
 		id     int64
 		shapes gdunsafe.Array
 	}{id, pointers.Get(gd.InternalArray(shapes))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_shapes), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shapes)
 }
@@ -503,81 +503,81 @@ func (self class) SetItemPreview(id int64, texture [1]gdclass.Texture2D) { //gd:
 		id      int64
 		texture gdextension.Object
 	}{id, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_item_preview), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_item_preview, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetItemName(id int64) String.Readable { //gd:MeshLibrary.get_item_name
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_item_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_item_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetItemMesh(id int64) [1]gdclass.Mesh { //gd:MeshLibrary.get_item_mesh
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_item_mesh), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_item_mesh, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetItemMeshTransform(id int64) Transform3D.BasisOrigin { //gd:MeshLibrary.get_item_mesh_transform
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_item_mesh_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_item_mesh_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetItemMeshCastShadow(id int64) RenderingServer.ShadowCastingSetting { //gd:MeshLibrary.get_item_mesh_cast_shadow
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[RenderingServer.ShadowCastingSetting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_mesh_cast_shadow), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[RenderingServer.ShadowCastingSetting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_mesh_cast_shadow, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemNavigationMesh(id int64) [1]gdclass.NavigationMesh { //gd:MeshLibrary.get_item_navigation_mesh
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_item_navigation_mesh), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_item_navigation_mesh, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.NavigationMesh{gdclass.NewNavigationMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetItemNavigationMeshTransform(id int64) Transform3D.BasisOrigin { //gd:MeshLibrary.get_item_navigation_mesh_transform
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_item_navigation_mesh_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_item_navigation_mesh_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetItemNavigationLayers(id int64) int64 { //gd:MeshLibrary.get_item_navigation_layers
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_navigation_layers), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_navigation_layers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemShapes(id int64) Array.Any { //gd:MeshLibrary.get_item_shapes
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_item_shapes), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_item_shapes, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetItemPreview(id int64) [1]gdclass.Texture2D { //gd:MeshLibrary.get_item_preview
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_item_preview), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_item_preview, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RemoveItem(id int64) { //gd:MeshLibrary.remove_item
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FindItemByName(name String.Readable) int64 { //gd:MeshLibrary.find_item_by_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.find_item_by_name), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.find_item_by_name, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -585,26 +585,26 @@ func (self class) FindItemByName(name String.Readable) int64 { //gd:MeshLibrary.
 }
 func (self class) Clear() { //gd:MeshLibrary.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemList() Packed.Array[int32] { //gd:MeshLibrary.get_item_list
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_item_list), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_item_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetItemCount() int64 { //gd:MeshLibrary.get_item_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_item_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastUnusedItemId() int64 { //gd:MeshLibrary.get_last_unused_item_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_last_unused_item_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_last_unused_item_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

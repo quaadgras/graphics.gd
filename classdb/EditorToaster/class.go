@@ -113,7 +113,7 @@ type Instance [1]gdclass.EditorToaster
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	push_toast gdextension.MethodForClass `hash:"1813923476"`
+	push_toast gdunsafe.Method `hash:"1813923476"`
 }
 
 func init() {
@@ -205,7 +205,7 @@ func (self class) PushToast(message String.Readable, severity Severity, tooltip 
 		severity Severity
 		tooltip  gdunsafe.String
 	}{pointers.Get(gd.InternalString(message)), severity, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.push_toast), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.push_toast, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(tooltip)

@@ -30,7 +30,7 @@ func (d Dictionary) Free() {
 }
 
 func NewDictionary() Dictionary {
-	return pointers.New[Dictionary](makeValue[gdunsafe.Dictionary](builtin.creation.Dictionary[0], 0, nil))
+	return pointers.New[Dictionary](makeValue[gdunsafe.Dictionary](builtin.creation.Dictionary[0], gdunsafe.ShapeDictionary, nil))
 }
 
 func InternalDictionary[K comparable, V any](dict DictionaryType.Map[K, V]) Dictionary {

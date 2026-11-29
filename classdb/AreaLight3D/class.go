@@ -124,12 +124,12 @@ type Instance [1]gdclass.AreaLight3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_area_texture           gdextension.MethodForClass `hash:"4051416890"`
-	get_area_texture           gdextension.MethodForClass `hash:"3635182373"`
-	set_area_size              gdextension.MethodForClass `hash:"743155724"`
-	get_area_size              gdextension.MethodForClass `hash:"3341600327"`
-	set_area_normalize_energy  gdextension.MethodForClass `hash:"2586408642"`
-	is_area_normalizing_energy gdextension.MethodForClass `hash:"36873697"`
+	set_area_texture           gdunsafe.Method `hash:"4051416890"`
+	get_area_texture           gdunsafe.Method `hash:"3635182373"`
+	set_area_size              gdunsafe.Method `hash:"743155724"`
+	get_area_size              gdunsafe.Method `hash:"3341600327"`
+	set_area_normalize_energy  gdunsafe.Method `hash:"2586408642"`
+	is_area_normalizing_energy gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -239,37 +239,37 @@ func (self Instance) SetAreaTexture(value Texture2D.Instance) Instance { //gd:Ar
 
 func (self class) SetAreaTexture(texture [1]gdclass.Texture2D) { //gd:AreaLight3D.set_area_texture
 	r_args := struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_texture), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_area_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetAreaTexture() [1]gdclass.Texture2D { //gd:AreaLight3D.get_area_texture
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_area_texture), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_area_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetAreaSize(area_size Vector2.XY) { //gd:AreaLight3D.set_area_size
 	r_args := struct{ area_size Vector2.XY }{area_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_area_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAreaSize() Vector2.XY { //gd:AreaLight3D.get_area_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_area_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_area_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAreaNormalizeEnergy(enable bool) { //gd:AreaLight3D.set_area_normalize_energy
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_area_normalize_energy), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_area_normalize_energy, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAreaNormalizingEnergy() bool { //gd:AreaLight3D.is_area_normalizing_energy
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_area_normalizing_energy), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_area_normalizing_energy, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

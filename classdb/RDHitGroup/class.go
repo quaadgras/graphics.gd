@@ -111,12 +111,12 @@ type Instance [1]gdclass.RDHitGroup
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_closest_hit_shader  gdextension.MethodForClass `hash:"2556777288"`
-	get_closest_hit_shader  gdextension.MethodForClass `hash:"2937716847"`
-	set_any_hit_shader      gdextension.MethodForClass `hash:"2556777288"`
-	get_any_hit_shader      gdextension.MethodForClass `hash:"2937716847"`
-	set_intersection_shader gdextension.MethodForClass `hash:"2556777288"`
-	get_intersection_shader gdextension.MethodForClass `hash:"2937716847"`
+	set_closest_hit_shader  gdunsafe.Method `hash:"2556777288"`
+	get_closest_hit_shader  gdunsafe.Method `hash:"2937716847"`
+	set_any_hit_shader      gdunsafe.Method `hash:"2556777288"`
+	get_any_hit_shader      gdunsafe.Method `hash:"2937716847"`
+	set_intersection_shader gdunsafe.Method `hash:"2556777288"`
+	get_intersection_shader gdunsafe.Method `hash:"2937716847"`
 }
 
 func init() {
@@ -222,39 +222,39 @@ func (self Instance) SetIntersectionShader(value RDPipelineShader.Instance) Inst
 
 func (self class) SetClosestHitShader(p_member [1]gdclass.RDPipelineShader) { //gd:RDHitGroup.set_closest_hit_shader
 	r_args := struct{ p_member gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineShader(p_member[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_closest_hit_shader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_closest_hit_shader, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member[0].Anchor())
 }
 func (self class) GetClosestHitShader() [1]gdclass.RDPipelineShader { //gd:RDHitGroup.get_closest_hit_shader
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_closest_hit_shader), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_closest_hit_shader, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RDPipelineShader{gdclass.NewRDPipelineShader(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetAnyHitShader(p_member [1]gdclass.RDPipelineShader) { //gd:RDHitGroup.set_any_hit_shader
 	r_args := struct{ p_member gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineShader(p_member[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_any_hit_shader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_any_hit_shader, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member[0].Anchor())
 }
 func (self class) GetAnyHitShader() [1]gdclass.RDPipelineShader { //gd:RDHitGroup.get_any_hit_shader
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_any_hit_shader), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_any_hit_shader, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RDPipelineShader{gdclass.NewRDPipelineShader(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetIntersectionShader(p_member [1]gdclass.RDPipelineShader) { //gd:RDHitGroup.set_intersection_shader
 	r_args := struct{ p_member gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetRDPipelineShader(p_member[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_intersection_shader), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_intersection_shader, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(p_member[0].Anchor())
 }
 func (self class) GetIntersectionShader() [1]gdclass.RDPipelineShader { //gd:RDHitGroup.get_intersection_shader
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_intersection_shader), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_intersection_shader, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RDPipelineShader{gdclass.NewRDPipelineShader(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

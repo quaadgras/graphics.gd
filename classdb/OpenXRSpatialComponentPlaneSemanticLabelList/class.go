@@ -106,7 +106,7 @@ type Instance [1]gdclass.OpenXRSpatialComponentPlaneSemanticLabelList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_plane_semantic_label gdextension.MethodForClass `hash:"1889332427"`
+	get_plane_semantic_label gdunsafe.Method `hash:"1889332427"`
 }
 
 func init() {
@@ -180,7 +180,7 @@ func New() Instance {
 
 func (self class) GetPlaneSemanticLabel(index int64) PlaneSemanticLabel { //gd:OpenXRSpatialComponentPlaneSemanticLabelList.get_plane_semantic_label
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[PlaneSemanticLabel](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_plane_semantic_label), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PlaneSemanticLabel](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_plane_semantic_label, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

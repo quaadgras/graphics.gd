@@ -114,28 +114,28 @@ type Instance [1]gdclass.Resource
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_path                 gdextension.MethodForClass `hash:"83702148"`
-	take_over_path           gdextension.MethodForClass `hash:"83702148"`
-	get_path                 gdextension.MethodForClass `hash:"201670096"`
-	set_path_cache           gdextension.MethodForClass `hash:"83702148"`
-	set_name                 gdextension.MethodForClass `hash:"83702148"`
-	get_name                 gdextension.MethodForClass `hash:"201670096"`
-	get_rid                  gdextension.MethodForClass `hash:"2944877500"`
-	set_local_to_scene       gdextension.MethodForClass `hash:"2586408642"`
-	is_local_to_scene        gdextension.MethodForClass `hash:"36873697"`
-	get_local_scene          gdextension.MethodForClass `hash:"3160264692"`
-	setup_local_to_scene     gdextension.MethodForClass `hash:"3218959716"`
-	reset_state              gdextension.MethodForClass `hash:"3218959716"`
-	set_id_for_path          gdextension.MethodForClass `hash:"3186203200"`
-	get_id_for_path          gdextension.MethodForClass `hash:"3135753539"`
-	is_built_in              gdextension.MethodForClass `hash:"36873697"`
-	generate_scene_unique_id gdextension.MethodForClass `hash:"2841200299"`
-	set_scene_unique_id      gdextension.MethodForClass `hash:"83702148"`
-	get_scene_unique_id      gdextension.MethodForClass `hash:"201670096"`
-	emit_changed             gdextension.MethodForClass `hash:"3218959716"`
-	duplicate                gdextension.MethodForClass `hash:"482882304"`
-	duplicate_deep           gdextension.MethodForClass `hash:"905779109"`
-	copy_from_resource       gdextension.MethodForClass `hash:"3338311164"`
+	set_path                 gdunsafe.Method `hash:"83702148"`
+	take_over_path           gdunsafe.Method `hash:"83702148"`
+	get_path                 gdunsafe.Method `hash:"201670096"`
+	set_path_cache           gdunsafe.Method `hash:"83702148"`
+	set_name                 gdunsafe.Method `hash:"83702148"`
+	get_name                 gdunsafe.Method `hash:"201670096"`
+	get_rid                  gdunsafe.Method `hash:"2944877500"`
+	set_local_to_scene       gdunsafe.Method `hash:"2586408642"`
+	is_local_to_scene        gdunsafe.Method `hash:"36873697"`
+	get_local_scene          gdunsafe.Method `hash:"3160264692"`
+	setup_local_to_scene     gdunsafe.Method `hash:"3218959716"`
+	reset_state              gdunsafe.Method `hash:"3218959716"`
+	set_id_for_path          gdunsafe.Method `hash:"3186203200"`
+	get_id_for_path          gdunsafe.Method `hash:"3135753539"`
+	is_built_in              gdunsafe.Method `hash:"36873697"`
+	generate_scene_unique_id gdunsafe.Method `hash:"2841200299"`
+	set_scene_unique_id      gdunsafe.Method `hash:"83702148"`
+	get_scene_unique_id      gdunsafe.Method `hash:"201670096"`
+	emit_changed             gdunsafe.Method `hash:"3218959716"`
+	duplicate                gdunsafe.Method `hash:"482882304"`
+	duplicate_deep           gdunsafe.Method `hash:"905779109"`
+	copy_from_resource       gdunsafe.Method `hash:"3338311164"`
 }
 
 func init() {
@@ -630,71 +630,71 @@ func (class) _set_path_cache(impl func(ptr gdclass.Receiver, path String.Readabl
 
 func (self class) SetPath(path String.Readable) { //gd:Resource.set_path
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) TakeOverPath(path String.Readable) { //gd:Resource.take_over_path
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.take_over_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.take_over_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetPath() String.Readable { //gd:Resource.get_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetPathCache(path String.Readable) { //gd:Resource.set_path_cache
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_cache), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path_cache, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) SetName(name String.Readable) { //gd:Resource.set_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetName() String.Readable { //gd:Resource.get_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetRid() RID.Any { //gd:Resource.get_rid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLocalToScene(enable bool) { //gd:Resource.set_local_to_scene
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_local_to_scene), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_local_to_scene, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalToScene() bool { //gd:Resource.is_local_to_scene
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_local_to_scene), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_local_to_scene, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalScene() [1]gdclass.Node { //gd:Resource.get_local_scene
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_local_scene), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_local_scene, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) ResetState() { //gd:Resource.reset_state
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.reset_state), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.reset_state, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetIdForPath(path String.Readable, id String.Readable) { //gd:Resource.set_id_for_path
@@ -702,14 +702,14 @@ func (self class) SetIdForPath(path String.Readable, id String.Readable) { //gd:
 		path gdunsafe.String
 		id   gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(id))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_id_for_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_id_for_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(id)
 }
 func (self class) GetIdForPath(path String.Readable) String.Readable { //gd:Resource.get_id_for_path
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_id_for_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_id_for_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -717,52 +717,52 @@ func (self class) GetIdForPath(path String.Readable) String.Readable { //gd:Reso
 }
 func (self class) IsBuiltIn() bool { //gd:Resource.is_built_in
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_built_in), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_built_in, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GenerateSceneUniqueId() String.Readable { //gd:Resource.generate_scene_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.generate_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.generate_scene_unique_id, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSceneUniqueId(id String.Readable) { //gd:Resource.set_scene_unique_id
 	r_args := struct{ id gdunsafe.String }{pointers.Get(gd.InternalString(id))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_scene_unique_id), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_scene_unique_id, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(id)
 }
 func (self class) GetSceneUniqueId() String.Readable { //gd:Resource.get_scene_unique_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_scene_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_scene_unique_id, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) EmitChanged() { //gd:Resource.emit_changed
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.emit_changed), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.emit_changed, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Duplicate(deep bool) [1]gdclass.Resource { //gd:Resource.duplicate
 	r_args := struct{ deep bool }{deep}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.duplicate), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.duplicate, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) DuplicateDeep(deep_subresources_mode DeepDuplicateMode) [1]gdclass.Resource { //gd:Resource.duplicate_deep
 	r_args := struct{ deep_subresources_mode DeepDuplicateMode }{deep_subresources_mode}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.duplicate_deep), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.duplicate_deep, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CopyFromResource(resource [1]gdclass.Resource) Error.Code { //gd:Resource.copy_from_resource
 	r_args := struct{ resource gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.copy_from_resource), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.copy_from_resource, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(resource[0].Anchor())
 	var ret = Error.Code(r_ret)

@@ -149,112 +149,112 @@ type Instance [1]gdclass.FontFile
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	load_bitmap_font                       gdextension.MethodForClass `hash:"166001499"`
-	load_dynamic_font                      gdextension.MethodForClass `hash:"166001499"`
-	set_data                               gdextension.MethodForClass `hash:"2971499966"`
-	get_data                               gdextension.MethodForClass `hash:"2362200018"`
-	set_font_name                          gdextension.MethodForClass `hash:"83702148"`
-	set_font_style_name                    gdextension.MethodForClass `hash:"83702148"`
-	set_font_style                         gdextension.MethodForClass `hash:"918070724"`
-	set_font_weight                        gdextension.MethodForClass `hash:"1286410249"`
-	set_font_stretch                       gdextension.MethodForClass `hash:"1286410249"`
-	set_antialiasing                       gdextension.MethodForClass `hash:"1669900"`
-	get_antialiasing                       gdextension.MethodForClass `hash:"4262718649"`
-	set_disable_embedded_bitmaps           gdextension.MethodForClass `hash:"2586408642"`
-	get_disable_embedded_bitmaps           gdextension.MethodForClass `hash:"36873697"`
-	set_generate_mipmaps                   gdextension.MethodForClass `hash:"2586408642"`
-	get_generate_mipmaps                   gdextension.MethodForClass `hash:"36873697"`
-	set_multichannel_signed_distance_field gdextension.MethodForClass `hash:"2586408642"`
-	is_multichannel_signed_distance_field  gdextension.MethodForClass `hash:"36873697"`
-	set_msdf_pixel_range                   gdextension.MethodForClass `hash:"1286410249"`
-	get_msdf_pixel_range                   gdextension.MethodForClass `hash:"3905245786"`
-	set_msdf_size                          gdextension.MethodForClass `hash:"1286410249"`
-	get_msdf_size                          gdextension.MethodForClass `hash:"3905245786"`
-	set_fixed_size                         gdextension.MethodForClass `hash:"1286410249"`
-	get_fixed_size                         gdextension.MethodForClass `hash:"3905245786"`
-	set_fixed_size_scale_mode              gdextension.MethodForClass `hash:"1660989956"`
-	get_fixed_size_scale_mode              gdextension.MethodForClass `hash:"753873478"`
-	set_allow_system_fallback              gdextension.MethodForClass `hash:"2586408642"`
-	is_allow_system_fallback               gdextension.MethodForClass `hash:"36873697"`
-	set_force_autohinter                   gdextension.MethodForClass `hash:"2586408642"`
-	is_force_autohinter                    gdextension.MethodForClass `hash:"36873697"`
-	set_modulate_color_glyphs              gdextension.MethodForClass `hash:"2586408642"`
-	is_modulate_color_glyphs               gdextension.MethodForClass `hash:"36873697"`
-	set_hinting                            gdextension.MethodForClass `hash:"1827459492"`
-	get_hinting                            gdextension.MethodForClass `hash:"3683214614"`
-	set_subpixel_positioning               gdextension.MethodForClass `hash:"4225742182"`
-	get_subpixel_positioning               gdextension.MethodForClass `hash:"1069238588"`
-	set_keep_rounding_remainders           gdextension.MethodForClass `hash:"2586408642"`
-	get_keep_rounding_remainders           gdextension.MethodForClass `hash:"36873697"`
-	set_oversampling                       gdextension.MethodForClass `hash:"373806689"`
-	get_oversampling                       gdextension.MethodForClass `hash:"1740695150"`
-	get_cache_count                        gdextension.MethodForClass `hash:"3905245786"`
-	clear_cache                            gdextension.MethodForClass `hash:"3218959716"`
-	remove_cache                           gdextension.MethodForClass `hash:"1286410249"`
-	get_size_cache_list                    gdextension.MethodForClass `hash:"663333327"`
-	clear_size_cache                       gdextension.MethodForClass `hash:"1286410249"`
-	remove_size_cache                      gdextension.MethodForClass `hash:"2311374912"`
-	set_variation_coordinates              gdextension.MethodForClass `hash:"64545446"`
-	get_variation_coordinates              gdextension.MethodForClass `hash:"3485342025"`
-	set_embolden                           gdextension.MethodForClass `hash:"1602489585"`
-	get_embolden                           gdextension.MethodForClass `hash:"2339986948"`
-	set_transform                          gdextension.MethodForClass `hash:"30160968"`
-	get_transform                          gdextension.MethodForClass `hash:"3836996910"`
-	set_extra_spacing                      gdextension.MethodForClass `hash:"62942285"`
-	get_extra_spacing                      gdextension.MethodForClass `hash:"1924257185"`
-	set_extra_baseline_offset              gdextension.MethodForClass `hash:"1602489585"`
-	get_extra_baseline_offset              gdextension.MethodForClass `hash:"2339986948"`
-	set_face_index                         gdextension.MethodForClass `hash:"3937882851"`
-	get_face_index                         gdextension.MethodForClass `hash:"923996154"`
-	set_cache_ascent                       gdextension.MethodForClass `hash:"3506521499"`
-	get_cache_ascent                       gdextension.MethodForClass `hash:"3085491603"`
-	set_cache_descent                      gdextension.MethodForClass `hash:"3506521499"`
-	get_cache_descent                      gdextension.MethodForClass `hash:"3085491603"`
-	set_cache_underline_position           gdextension.MethodForClass `hash:"3506521499"`
-	get_cache_underline_position           gdextension.MethodForClass `hash:"3085491603"`
-	set_cache_underline_thickness          gdextension.MethodForClass `hash:"3506521499"`
-	get_cache_underline_thickness          gdextension.MethodForClass `hash:"3085491603"`
-	set_cache_scale                        gdextension.MethodForClass `hash:"3506521499"`
-	get_cache_scale                        gdextension.MethodForClass `hash:"3085491603"`
-	get_texture_count                      gdextension.MethodForClass `hash:"1987661582"`
-	clear_textures                         gdextension.MethodForClass `hash:"2311374912"`
-	remove_texture                         gdextension.MethodForClass `hash:"2328951467"`
-	set_texture_image                      gdextension.MethodForClass `hash:"4157974066"`
-	get_texture_image                      gdextension.MethodForClass `hash:"3878418953"`
-	set_texture_offsets                    gdextension.MethodForClass `hash:"2849993437"`
-	get_texture_offsets                    gdextension.MethodForClass `hash:"3703444828"`
-	get_glyph_list                         gdextension.MethodForClass `hash:"681709689"`
-	clear_glyphs                           gdextension.MethodForClass `hash:"2311374912"`
-	remove_glyph                           gdextension.MethodForClass `hash:"2328951467"`
-	set_glyph_advance                      gdextension.MethodForClass `hash:"947991729"`
-	get_glyph_advance                      gdextension.MethodForClass `hash:"1601573536"`
-	set_glyph_offset                       gdextension.MethodForClass `hash:"921719850"`
-	get_glyph_offset                       gdextension.MethodForClass `hash:"3205412300"`
-	set_glyph_size                         gdextension.MethodForClass `hash:"921719850"`
-	get_glyph_size                         gdextension.MethodForClass `hash:"3205412300"`
-	set_glyph_uv_rect                      gdextension.MethodForClass `hash:"3821620992"`
-	get_glyph_uv_rect                      gdextension.MethodForClass `hash:"3927917900"`
-	set_glyph_texture_idx                  gdextension.MethodForClass `hash:"355564111"`
-	get_glyph_texture_idx                  gdextension.MethodForClass `hash:"1629411054"`
-	get_kerning_list                       gdextension.MethodForClass `hash:"2345056839"`
-	clear_kerning_map                      gdextension.MethodForClass `hash:"3937882851"`
-	remove_kerning                         gdextension.MethodForClass `hash:"3930204747"`
-	set_kerning                            gdextension.MethodForClass `hash:"3182200918"`
-	get_kerning                            gdextension.MethodForClass `hash:"1611912865"`
-	render_range                           gdextension.MethodForClass `hash:"355564111"`
-	render_glyph                           gdextension.MethodForClass `hash:"2328951467"`
-	set_language_support_override          gdextension.MethodForClass `hash:"2678287736"`
-	get_language_support_override          gdextension.MethodForClass `hash:"3927539163"`
-	remove_language_support_override       gdextension.MethodForClass `hash:"83702148"`
-	get_language_support_overrides         gdextension.MethodForClass `hash:"1139954409"`
-	set_script_support_override            gdextension.MethodForClass `hash:"2678287736"`
-	get_script_support_override            gdextension.MethodForClass `hash:"3927539163"`
-	remove_script_support_override         gdextension.MethodForClass `hash:"83702148"`
-	get_script_support_overrides           gdextension.MethodForClass `hash:"1139954409"`
-	set_opentype_feature_overrides         gdextension.MethodForClass `hash:"4155329257"`
-	get_opentype_feature_overrides         gdextension.MethodForClass `hash:"3102165223"`
-	get_glyph_index                        gdextension.MethodForClass `hash:"864943070"`
-	get_char_from_glyph_index              gdextension.MethodForClass `hash:"3175239445"`
+	load_bitmap_font                       gdunsafe.Method `hash:"166001499"`
+	load_dynamic_font                      gdunsafe.Method `hash:"166001499"`
+	set_data                               gdunsafe.Method `hash:"2971499966"`
+	get_data                               gdunsafe.Method `hash:"2362200018"`
+	set_font_name                          gdunsafe.Method `hash:"83702148"`
+	set_font_style_name                    gdunsafe.Method `hash:"83702148"`
+	set_font_style                         gdunsafe.Method `hash:"918070724"`
+	set_font_weight                        gdunsafe.Method `hash:"1286410249"`
+	set_font_stretch                       gdunsafe.Method `hash:"1286410249"`
+	set_antialiasing                       gdunsafe.Method `hash:"1669900"`
+	get_antialiasing                       gdunsafe.Method `hash:"4262718649"`
+	set_disable_embedded_bitmaps           gdunsafe.Method `hash:"2586408642"`
+	get_disable_embedded_bitmaps           gdunsafe.Method `hash:"36873697"`
+	set_generate_mipmaps                   gdunsafe.Method `hash:"2586408642"`
+	get_generate_mipmaps                   gdunsafe.Method `hash:"36873697"`
+	set_multichannel_signed_distance_field gdunsafe.Method `hash:"2586408642"`
+	is_multichannel_signed_distance_field  gdunsafe.Method `hash:"36873697"`
+	set_msdf_pixel_range                   gdunsafe.Method `hash:"1286410249"`
+	get_msdf_pixel_range                   gdunsafe.Method `hash:"3905245786"`
+	set_msdf_size                          gdunsafe.Method `hash:"1286410249"`
+	get_msdf_size                          gdunsafe.Method `hash:"3905245786"`
+	set_fixed_size                         gdunsafe.Method `hash:"1286410249"`
+	get_fixed_size                         gdunsafe.Method `hash:"3905245786"`
+	set_fixed_size_scale_mode              gdunsafe.Method `hash:"1660989956"`
+	get_fixed_size_scale_mode              gdunsafe.Method `hash:"753873478"`
+	set_allow_system_fallback              gdunsafe.Method `hash:"2586408642"`
+	is_allow_system_fallback               gdunsafe.Method `hash:"36873697"`
+	set_force_autohinter                   gdunsafe.Method `hash:"2586408642"`
+	is_force_autohinter                    gdunsafe.Method `hash:"36873697"`
+	set_modulate_color_glyphs              gdunsafe.Method `hash:"2586408642"`
+	is_modulate_color_glyphs               gdunsafe.Method `hash:"36873697"`
+	set_hinting                            gdunsafe.Method `hash:"1827459492"`
+	get_hinting                            gdunsafe.Method `hash:"3683214614"`
+	set_subpixel_positioning               gdunsafe.Method `hash:"4225742182"`
+	get_subpixel_positioning               gdunsafe.Method `hash:"1069238588"`
+	set_keep_rounding_remainders           gdunsafe.Method `hash:"2586408642"`
+	get_keep_rounding_remainders           gdunsafe.Method `hash:"36873697"`
+	set_oversampling                       gdunsafe.Method `hash:"373806689"`
+	get_oversampling                       gdunsafe.Method `hash:"1740695150"`
+	get_cache_count                        gdunsafe.Method `hash:"3905245786"`
+	clear_cache                            gdunsafe.Method `hash:"3218959716"`
+	remove_cache                           gdunsafe.Method `hash:"1286410249"`
+	get_size_cache_list                    gdunsafe.Method `hash:"663333327"`
+	clear_size_cache                       gdunsafe.Method `hash:"1286410249"`
+	remove_size_cache                      gdunsafe.Method `hash:"2311374912"`
+	set_variation_coordinates              gdunsafe.Method `hash:"64545446"`
+	get_variation_coordinates              gdunsafe.Method `hash:"3485342025"`
+	set_embolden                           gdunsafe.Method `hash:"1602489585"`
+	get_embolden                           gdunsafe.Method `hash:"2339986948"`
+	set_transform                          gdunsafe.Method `hash:"30160968"`
+	get_transform                          gdunsafe.Method `hash:"3836996910"`
+	set_extra_spacing                      gdunsafe.Method `hash:"62942285"`
+	get_extra_spacing                      gdunsafe.Method `hash:"1924257185"`
+	set_extra_baseline_offset              gdunsafe.Method `hash:"1602489585"`
+	get_extra_baseline_offset              gdunsafe.Method `hash:"2339986948"`
+	set_face_index                         gdunsafe.Method `hash:"3937882851"`
+	get_face_index                         gdunsafe.Method `hash:"923996154"`
+	set_cache_ascent                       gdunsafe.Method `hash:"3506521499"`
+	get_cache_ascent                       gdunsafe.Method `hash:"3085491603"`
+	set_cache_descent                      gdunsafe.Method `hash:"3506521499"`
+	get_cache_descent                      gdunsafe.Method `hash:"3085491603"`
+	set_cache_underline_position           gdunsafe.Method `hash:"3506521499"`
+	get_cache_underline_position           gdunsafe.Method `hash:"3085491603"`
+	set_cache_underline_thickness          gdunsafe.Method `hash:"3506521499"`
+	get_cache_underline_thickness          gdunsafe.Method `hash:"3085491603"`
+	set_cache_scale                        gdunsafe.Method `hash:"3506521499"`
+	get_cache_scale                        gdunsafe.Method `hash:"3085491603"`
+	get_texture_count                      gdunsafe.Method `hash:"1987661582"`
+	clear_textures                         gdunsafe.Method `hash:"2311374912"`
+	remove_texture                         gdunsafe.Method `hash:"2328951467"`
+	set_texture_image                      gdunsafe.Method `hash:"4157974066"`
+	get_texture_image                      gdunsafe.Method `hash:"3878418953"`
+	set_texture_offsets                    gdunsafe.Method `hash:"2849993437"`
+	get_texture_offsets                    gdunsafe.Method `hash:"3703444828"`
+	get_glyph_list                         gdunsafe.Method `hash:"681709689"`
+	clear_glyphs                           gdunsafe.Method `hash:"2311374912"`
+	remove_glyph                           gdunsafe.Method `hash:"2328951467"`
+	set_glyph_advance                      gdunsafe.Method `hash:"947991729"`
+	get_glyph_advance                      gdunsafe.Method `hash:"1601573536"`
+	set_glyph_offset                       gdunsafe.Method `hash:"921719850"`
+	get_glyph_offset                       gdunsafe.Method `hash:"3205412300"`
+	set_glyph_size                         gdunsafe.Method `hash:"921719850"`
+	get_glyph_size                         gdunsafe.Method `hash:"3205412300"`
+	set_glyph_uv_rect                      gdunsafe.Method `hash:"3821620992"`
+	get_glyph_uv_rect                      gdunsafe.Method `hash:"3927917900"`
+	set_glyph_texture_idx                  gdunsafe.Method `hash:"355564111"`
+	get_glyph_texture_idx                  gdunsafe.Method `hash:"1629411054"`
+	get_kerning_list                       gdunsafe.Method `hash:"2345056839"`
+	clear_kerning_map                      gdunsafe.Method `hash:"3937882851"`
+	remove_kerning                         gdunsafe.Method `hash:"3930204747"`
+	set_kerning                            gdunsafe.Method `hash:"3182200918"`
+	get_kerning                            gdunsafe.Method `hash:"1611912865"`
+	render_range                           gdunsafe.Method `hash:"355564111"`
+	render_glyph                           gdunsafe.Method `hash:"2328951467"`
+	set_language_support_override          gdunsafe.Method `hash:"2678287736"`
+	get_language_support_override          gdunsafe.Method `hash:"3927539163"`
+	remove_language_support_override       gdunsafe.Method `hash:"83702148"`
+	get_language_support_overrides         gdunsafe.Method `hash:"1139954409"`
+	set_script_support_override            gdunsafe.Method `hash:"2678287736"`
+	get_script_support_override            gdunsafe.Method `hash:"3927539163"`
+	remove_script_support_override         gdunsafe.Method `hash:"83702148"`
+	get_script_support_overrides           gdunsafe.Method `hash:"1139954409"`
+	set_opentype_feature_overrides         gdunsafe.Method `hash:"4155329257"`
+	get_opentype_feature_overrides         gdunsafe.Method `hash:"3102165223"`
+	get_glyph_index                        gdunsafe.Method `hash:"864943070"`
+	get_char_from_glyph_index              gdunsafe.Method `hash:"3175239445"`
 }
 
 func init() {
@@ -1169,7 +1169,7 @@ func (self Instance) SetOversampling(value Float.X) Instance { //gd:FontFile.ove
 
 func (self class) LoadBitmapFont(path String.Readable) Error.Code { //gd:FontFile.load_bitmap_font
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load_bitmap_font), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load_bitmap_font, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -1177,7 +1177,7 @@ func (self class) LoadBitmapFont(path String.Readable) Error.Code { //gd:FontFil
 }
 func (self class) LoadDynamicFont(path String.Readable) Error.Code { //gd:FontFile.load_dynamic_font
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load_dynamic_font), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load_dynamic_font, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -1185,184 +1185,184 @@ func (self class) LoadDynamicFont(path String.Readable) Error.Code { //gd:FontFi
 }
 func (self class) SetData(data Packed.Bytes) { //gd:FontFile.set_data
 	r_args := struct{ data gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_data), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_data, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) GetData() Packed.Bytes { //gd:FontFile.get_data
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_data), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_data, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) SetFontName(name String.Readable) { //gd:FontFile.set_font_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetFontStyleName(name String.Readable) { //gd:FontFile.set_font_style_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_style_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_style_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetFontStyle(style TextServer.FontStyle) { //gd:FontFile.set_font_style
 	r_args := struct{ style TextServer.FontStyle }{style}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_style), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_style, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontWeight(weight int64) { //gd:FontFile.set_font_weight
 	r_args := struct{ weight int64 }{weight}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_weight), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_weight, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontStretch(stretch int64) { //gd:FontFile.set_font_stretch
 	r_args := struct{ stretch int64 }{stretch}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_stretch), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAntialiasing(antialiasing TextServer.FontAntialiasing) { //gd:FontFile.set_antialiasing
 	r_args := struct{ antialiasing TextServer.FontAntialiasing }{antialiasing}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_antialiasing), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiasing() TextServer.FontAntialiasing { //gd:FontFile.get_antialiasing
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.FontAntialiasing](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_antialiasing), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.FontAntialiasing](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_antialiasing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableEmbeddedBitmaps(disable_embedded_bitmaps bool) { //gd:FontFile.set_disable_embedded_bitmaps
 	r_args := struct{ disable_embedded_bitmaps bool }{disable_embedded_bitmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_embedded_bitmaps), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_disable_embedded_bitmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableEmbeddedBitmaps() bool { //gd:FontFile.get_disable_embedded_bitmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_disable_embedded_bitmaps), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_disable_embedded_bitmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGenerateMipmaps(generate_mipmaps bool) { //gd:FontFile.set_generate_mipmaps
 	r_args := struct{ generate_mipmaps bool }{generate_mipmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_generate_mipmaps), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_generate_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGenerateMipmaps() bool { //gd:FontFile.get_generate_mipmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_generate_mipmaps), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_generate_mipmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMultichannelSignedDistanceField(msdf bool) { //gd:FontFile.set_multichannel_signed_distance_field
 	r_args := struct{ msdf bool }{msdf}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_multichannel_signed_distance_field), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_multichannel_signed_distance_field, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMultichannelSignedDistanceField() bool { //gd:FontFile.is_multichannel_signed_distance_field
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_multichannel_signed_distance_field), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_multichannel_signed_distance_field, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfPixelRange(msdf_pixel_range int64) { //gd:FontFile.set_msdf_pixel_range
 	r_args := struct{ msdf_pixel_range int64 }{msdf_pixel_range}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_msdf_pixel_range), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_msdf_pixel_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfPixelRange() int64 { //gd:FontFile.get_msdf_pixel_range
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_msdf_pixel_range), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_msdf_pixel_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfSize(msdf_size int64) { //gd:FontFile.set_msdf_size
 	r_args := struct{ msdf_size int64 }{msdf_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_msdf_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_msdf_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfSize() int64 { //gd:FontFile.get_msdf_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_msdf_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_msdf_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFixedSize(fixed_size int64) { //gd:FontFile.set_fixed_size
 	r_args := struct{ fixed_size int64 }{fixed_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fixed_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fixed_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedSize() int64 { //gd:FontFile.get_fixed_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fixed_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_fixed_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFixedSizeScaleMode(fixed_size_scale_mode TextServer.FixedSizeScaleMode) { //gd:FontFile.set_fixed_size_scale_mode
 	r_args := struct{ fixed_size_scale_mode TextServer.FixedSizeScaleMode }{fixed_size_scale_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fixed_size_scale_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fixed_size_scale_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedSizeScaleMode() TextServer.FixedSizeScaleMode { //gd:FontFile.get_fixed_size_scale_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.FixedSizeScaleMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fixed_size_scale_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.FixedSizeScaleMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_fixed_size_scale_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowSystemFallback(allow_system_fallback bool) { //gd:FontFile.set_allow_system_fallback
 	r_args := struct{ allow_system_fallback bool }{allow_system_fallback}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_allow_system_fallback), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_allow_system_fallback, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllowSystemFallback() bool { //gd:FontFile.is_allow_system_fallback
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_allow_system_fallback), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_allow_system_fallback, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetForceAutohinter(force_autohinter bool) { //gd:FontFile.set_force_autohinter
 	r_args := struct{ force_autohinter bool }{force_autohinter}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_force_autohinter), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_force_autohinter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsForceAutohinter() bool { //gd:FontFile.is_force_autohinter
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_force_autohinter), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_force_autohinter, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModulateColorGlyphs(modulate bool) { //gd:FontFile.set_modulate_color_glyphs
 	r_args := struct{ modulate bool }{modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_modulate_color_glyphs), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_modulate_color_glyphs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsModulateColorGlyphs() bool { //gd:FontFile.is_modulate_color_glyphs
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_modulate_color_glyphs), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_modulate_color_glyphs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHinting(hinting TextServer.Hinting) { //gd:FontFile.set_hinting
 	r_args := struct{ hinting TextServer.Hinting }{hinting}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_hinting), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_hinting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHinting() TextServer.Hinting { //gd:FontFile.get_hinting
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.Hinting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_hinting), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.Hinting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_hinting, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1371,67 +1371,67 @@ func (self class) SetSubpixelPositioning(subpixel_positioning TextServer.Subpixe
 	r_args := struct {
 		subpixel_positioning TextServer.SubpixelPositioning
 	}{subpixel_positioning}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_subpixel_positioning), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_subpixel_positioning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubpixelPositioning() TextServer.SubpixelPositioning { //gd:FontFile.get_subpixel_positioning
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.SubpixelPositioning](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_subpixel_positioning), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.SubpixelPositioning](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_subpixel_positioning, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeepRoundingRemainders(keep_rounding_remainders bool) { //gd:FontFile.set_keep_rounding_remainders
 	r_args := struct{ keep_rounding_remainders bool }{keep_rounding_remainders}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_keep_rounding_remainders), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_keep_rounding_remainders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepRoundingRemainders() bool { //gd:FontFile.get_keep_rounding_remainders
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_keep_rounding_remainders), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_keep_rounding_remainders, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOversampling(oversampling float64) { //gd:FontFile.set_oversampling
 	r_args := struct{ oversampling float64 }{oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_oversampling), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversampling() float64 { //gd:FontFile.get_oversampling
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_oversampling), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_oversampling, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCacheCount() int64 { //gd:FontFile.get_cache_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_cache_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_cache_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearCache() { //gd:FontFile.clear_cache
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_cache), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_cache, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveCache(cache_index int64) { //gd:FontFile.remove_cache
 	r_args := struct{ cache_index int64 }{cache_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_cache), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSizeCacheList(cache_index int64) Array.Contains[Vector2i.XY] { //gd:FontFile.get_size_cache_list
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_size_cache_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_size_cache_list, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClearSizeCache(cache_index int64) { //gd:FontFile.clear_size_cache
 	r_args := struct{ cache_index int64 }{cache_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_size_cache), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_size_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveSizeCache(cache_index int64, size Vector2i.XY) { //gd:FontFile.remove_size_cache
@@ -1439,7 +1439,7 @@ func (self class) RemoveSizeCache(cache_index int64, size Vector2i.XY) { //gd:Fo
 		cache_index int64
 		size        Vector2i.XY
 	}{cache_index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_size_cache), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_size_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVariationCoordinates(cache_index int64, variation_coordinates Dictionary.Any) { //gd:FontFile.set_variation_coordinates
@@ -1447,13 +1447,13 @@ func (self class) SetVariationCoordinates(cache_index int64, variation_coordinat
 		cache_index           int64
 		variation_coordinates gdunsafe.Dictionary
 	}{cache_index, pointers.Get(gd.InternalDictionary(variation_coordinates))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_variation_coordinates), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeDictionary<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_variation_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(variation_coordinates)
 }
 func (self class) GetVariationCoordinates(cache_index int64) Dictionary.Any { //gd:FontFile.get_variation_coordinates
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_variation_coordinates), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_variation_coordinates, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -1463,12 +1463,12 @@ func (self class) SetEmbolden(cache_index int64, strength float64) { //gd:FontFi
 		cache_index int64
 		strength    float64
 	}{cache_index, strength}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_embolden), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_embolden, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmbolden(cache_index int64) float64 { //gd:FontFile.get_embolden
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_embolden), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_embolden, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1478,12 +1478,12 @@ func (self class) SetTransform(cache_index int64, transform Transform2D.OriginXY
 		cache_index int64
 		transform   Transform2D.OriginXY
 	}{cache_index, transform}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_transform), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform(cache_index int64) Transform2D.OriginXY { //gd:FontFile.get_transform
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](gdcast.Method(methods.get_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1494,7 +1494,7 @@ func (self class) SetExtraSpacing(cache_index int64, spacing TextServer.SpacingT
 		spacing     TextServer.SpacingType
 		value       int64
 	}{cache_index, spacing, value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_extra_spacing), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_extra_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExtraSpacing(cache_index int64, spacing TextServer.SpacingType) int64 { //gd:FontFile.get_extra_spacing
@@ -1502,7 +1502,7 @@ func (self class) GetExtraSpacing(cache_index int64, spacing TextServer.SpacingT
 		cache_index int64
 		spacing     TextServer.SpacingType
 	}{cache_index, spacing}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_extra_spacing), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_extra_spacing, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1512,12 +1512,12 @@ func (self class) SetExtraBaselineOffset(cache_index int64, baseline_offset floa
 		cache_index     int64
 		baseline_offset float64
 	}{cache_index, baseline_offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_extra_baseline_offset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_extra_baseline_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExtraBaselineOffset(cache_index int64) float64 { //gd:FontFile.get_extra_baseline_offset
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_extra_baseline_offset), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_extra_baseline_offset, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1527,12 +1527,12 @@ func (self class) SetFaceIndex(cache_index int64, face_index int64) { //gd:FontF
 		cache_index int64
 		face_index  int64
 	}{cache_index, face_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_face_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_face_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFaceIndex(cache_index int64) int64 { //gd:FontFile.get_face_index
 	r_args := struct{ cache_index int64 }{cache_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_face_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_face_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1543,7 +1543,7 @@ func (self class) SetCacheAscent(cache_index int64, size int64, ascent float64) 
 		size        int64
 		ascent      float64
 	}{cache_index, size, ascent}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cache_ascent), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cache_ascent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCacheAscent(cache_index int64, size int64) float64 { //gd:FontFile.get_cache_ascent
@@ -1551,7 +1551,7 @@ func (self class) GetCacheAscent(cache_index int64, size int64) float64 { //gd:F
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_cache_ascent), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_cache_ascent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1562,7 +1562,7 @@ func (self class) SetCacheDescent(cache_index int64, size int64, descent float64
 		size        int64
 		descent     float64
 	}{cache_index, size, descent}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cache_descent), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cache_descent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCacheDescent(cache_index int64, size int64) float64 { //gd:FontFile.get_cache_descent
@@ -1570,7 +1570,7 @@ func (self class) GetCacheDescent(cache_index int64, size int64) float64 { //gd:
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_cache_descent), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_cache_descent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1581,7 +1581,7 @@ func (self class) SetCacheUnderlinePosition(cache_index int64, size int64, under
 		size               int64
 		underline_position float64
 	}{cache_index, size, underline_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cache_underline_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cache_underline_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCacheUnderlinePosition(cache_index int64, size int64) float64 { //gd:FontFile.get_cache_underline_position
@@ -1589,7 +1589,7 @@ func (self class) GetCacheUnderlinePosition(cache_index int64, size int64) float
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_cache_underline_position), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_cache_underline_position, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1600,7 +1600,7 @@ func (self class) SetCacheUnderlineThickness(cache_index int64, size int64, unde
 		size                int64
 		underline_thickness float64
 	}{cache_index, size, underline_thickness}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cache_underline_thickness), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cache_underline_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCacheUnderlineThickness(cache_index int64, size int64) float64 { //gd:FontFile.get_cache_underline_thickness
@@ -1608,7 +1608,7 @@ func (self class) GetCacheUnderlineThickness(cache_index int64, size int64) floa
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_cache_underline_thickness), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_cache_underline_thickness, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1619,7 +1619,7 @@ func (self class) SetCacheScale(cache_index int64, size int64, scale float64) { 
 		size        int64
 		scale       float64
 	}{cache_index, size, scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cache_scale), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cache_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCacheScale(cache_index int64, size int64) float64 { //gd:FontFile.get_cache_scale
@@ -1627,7 +1627,7 @@ func (self class) GetCacheScale(cache_index int64, size int64) float64 { //gd:Fo
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_cache_scale), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_cache_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1637,7 +1637,7 @@ func (self class) GetTextureCount(cache_index int64, size Vector2i.XY) int64 { /
 		cache_index int64
 		size        Vector2i.XY
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_texture_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_texture_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1647,7 +1647,7 @@ func (self class) ClearTextures(cache_index int64, size Vector2i.XY) { //gd:Font
 		cache_index int64
 		size        Vector2i.XY
 	}{cache_index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_textures), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_textures, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveTexture(cache_index int64, size Vector2i.XY, texture_index int64) { //gd:FontFile.remove_texture
@@ -1656,7 +1656,7 @@ func (self class) RemoveTexture(cache_index int64, size Vector2i.XY, texture_ind
 		size          Vector2i.XY
 		texture_index int64
 	}{cache_index, size, texture_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_texture), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_texture, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTextureImage(cache_index int64, size Vector2i.XY, texture_index int64, image [1]gdclass.Image) { //gd:FontFile.set_texture_image
@@ -1666,7 +1666,7 @@ func (self class) SetTextureImage(cache_index int64, size Vector2i.XY, texture_i
 		texture_index int64
 		image         gdextension.Object
 	}{cache_index, size, texture_index, gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_texture_image), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeObject<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_image, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }
@@ -1676,7 +1676,7 @@ func (self class) GetTextureImage(cache_index int64, size Vector2i.XY, texture_i
 		size          Vector2i.XY
 		texture_index int64
 	}{cache_index, size, texture_index}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_texture_image), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_texture_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -1688,7 +1688,7 @@ func (self class) SetTextureOffsets(cache_index int64, size Vector2i.XY, texture
 		texture_index int64
 		offset        gdunsafe.PackedArray[int32]
 	}{cache_index, size, texture_index, pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](offset))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_texture_offsets), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_offsets, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(offset)
 }
@@ -1698,7 +1698,7 @@ func (self class) GetTextureOffsets(cache_index int64, size Vector2i.XY, texture
 		size          Vector2i.XY
 		texture_index int64
 	}{cache_index, size, texture_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_texture_offsets), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_texture_offsets, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -1708,7 +1708,7 @@ func (self class) GetGlyphList(cache_index int64, size Vector2i.XY) Packed.Array
 		cache_index int64
 		size        Vector2i.XY
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_glyph_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_glyph_list, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -1718,7 +1718,7 @@ func (self class) ClearGlyphs(cache_index int64, size Vector2i.XY) { //gd:FontFi
 		cache_index int64
 		size        Vector2i.XY
 	}{cache_index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_glyphs), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_glyphs, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveGlyph(cache_index int64, size Vector2i.XY, glyph int64) { //gd:FontFile.remove_glyph
@@ -1727,7 +1727,7 @@ func (self class) RemoveGlyph(cache_index int64, size Vector2i.XY, glyph int64) 
 		size        Vector2i.XY
 		glyph       int64
 	}{cache_index, size, glyph}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_glyph), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_glyph, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGlyphAdvance(cache_index int64, size int64, glyph int64, advance Vector2.XY) { //gd:FontFile.set_glyph_advance
@@ -1737,7 +1737,7 @@ func (self class) SetGlyphAdvance(cache_index int64, size int64, glyph int64, ad
 		glyph       int64
 		advance     Vector2.XY
 	}{cache_index, size, glyph, advance}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_glyph_advance), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_glyph_advance, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphAdvance(cache_index int64, size int64, glyph int64) Vector2.XY { //gd:FontFile.get_glyph_advance
@@ -1746,7 +1746,7 @@ func (self class) GetGlyphAdvance(cache_index int64, size int64, glyph int64) Ve
 		size        int64
 		glyph       int64
 	}{cache_index, size, glyph}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_glyph_advance), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_glyph_advance, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1758,7 +1758,7 @@ func (self class) SetGlyphOffset(cache_index int64, size Vector2i.XY, glyph int6
 		glyph       int64
 		offset      Vector2.XY
 	}{cache_index, size, glyph, offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_glyph_offset), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_glyph_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphOffset(cache_index int64, size Vector2i.XY, glyph int64) Vector2.XY { //gd:FontFile.get_glyph_offset
@@ -1767,7 +1767,7 @@ func (self class) GetGlyphOffset(cache_index int64, size Vector2i.XY, glyph int6
 		size        Vector2i.XY
 		glyph       int64
 	}{cache_index, size, glyph}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_glyph_offset), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_glyph_offset, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1779,7 +1779,7 @@ func (self class) SetGlyphSize(cache_index int64, size Vector2i.XY, glyph int64,
 		glyph       int64
 		gl_size     Vector2.XY
 	}{cache_index, size, glyph, gl_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_glyph_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_glyph_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphSize(cache_index int64, size Vector2i.XY, glyph int64) Vector2.XY { //gd:FontFile.get_glyph_size
@@ -1788,7 +1788,7 @@ func (self class) GetGlyphSize(cache_index int64, size Vector2i.XY, glyph int64)
 		size        Vector2i.XY
 		glyph       int64
 	}{cache_index, size, glyph}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_glyph_size), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_glyph_size, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1800,7 +1800,7 @@ func (self class) SetGlyphUvRect(cache_index int64, size Vector2i.XY, glyph int6
 		glyph       int64
 		uv_rect     Rect2.PositionSize
 	}{cache_index, size, glyph, uv_rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_glyph_uv_rect), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRect2<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_glyph_uv_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRect2<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphUvRect(cache_index int64, size Vector2i.XY, glyph int64) Rect2.PositionSize { //gd:FontFile.get_glyph_uv_rect
@@ -1809,7 +1809,7 @@ func (self class) GetGlyphUvRect(cache_index int64, size Vector2i.XY, glyph int6
 		size        Vector2i.XY
 		glyph       int64
 	}{cache_index, size, glyph}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](gdcast.Method(methods.get_glyph_uv_rect), gdunsafe.Shape(gdextension.SizeRect2|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Rect2.PositionSize](methods.get_glyph_uv_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1821,7 +1821,7 @@ func (self class) SetGlyphTextureIdx(cache_index int64, size Vector2i.XY, glyph 
 		glyph       int64
 		texture_idx int64
 	}{cache_index, size, glyph, texture_idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_glyph_texture_idx), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_glyph_texture_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlyphTextureIdx(cache_index int64, size Vector2i.XY, glyph int64) int64 { //gd:FontFile.get_glyph_texture_idx
@@ -1830,7 +1830,7 @@ func (self class) GetGlyphTextureIdx(cache_index int64, size Vector2i.XY, glyph 
 		size        Vector2i.XY
 		glyph       int64
 	}{cache_index, size, glyph}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_glyph_texture_idx), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_glyph_texture_idx, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1840,7 +1840,7 @@ func (self class) GetKerningList(cache_index int64, size int64) Array.Contains[V
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_kerning_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_kerning_list, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -1850,7 +1850,7 @@ func (self class) ClearKerningMap(cache_index int64, size int64) { //gd:FontFile
 		cache_index int64
 		size        int64
 	}{cache_index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_kerning_map), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_kerning_map, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveKerning(cache_index int64, size int64, glyph_pair Vector2i.XY) { //gd:FontFile.remove_kerning
@@ -1859,7 +1859,7 @@ func (self class) RemoveKerning(cache_index int64, size int64, glyph_pair Vector
 		size        int64
 		glyph_pair  Vector2i.XY
 	}{cache_index, size, glyph_pair}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_kerning), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_kerning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2i<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetKerning(cache_index int64, size int64, glyph_pair Vector2i.XY, kerning Vector2.XY) { //gd:FontFile.set_kerning
@@ -1869,7 +1869,7 @@ func (self class) SetKerning(cache_index int64, size int64, glyph_pair Vector2i.
 		glyph_pair  Vector2i.XY
 		kerning     Vector2.XY
 	}{cache_index, size, glyph_pair, kerning}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_kerning), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_kerning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2i<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKerning(cache_index int64, size int64, glyph_pair Vector2i.XY) Vector2.XY { //gd:FontFile.get_kerning
@@ -1878,7 +1878,7 @@ func (self class) GetKerning(cache_index int64, size int64, glyph_pair Vector2i.
 		size        int64
 		glyph_pair  Vector2i.XY
 	}{cache_index, size, glyph_pair}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_kerning), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2i<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_kerning, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2i<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1890,7 +1890,7 @@ func (self class) RenderRange(cache_index int64, size Vector2i.XY, start int64, 
 		start       int64
 		end         int64
 	}{cache_index, size, start, end}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.render_range), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.render_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RenderGlyph(cache_index int64, size Vector2i.XY, index int64) { //gd:FontFile.render_glyph
@@ -1899,7 +1899,7 @@ func (self class) RenderGlyph(cache_index int64, size Vector2i.XY, index int64) 
 		size        Vector2i.XY
 		index       int64
 	}{cache_index, size, index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.render_glyph), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.render_glyph, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLanguageSupportOverride(language String.Readable, supported bool) { //gd:FontFile.set_language_support_override
@@ -1907,13 +1907,13 @@ func (self class) SetLanguageSupportOverride(language String.Readable, supported
 		language  gdunsafe.String
 		supported bool
 	}{pointers.Get(gd.InternalString(language)), supported}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_language_support_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_language_support_override, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguageSupportOverride(language String.Readable) bool { //gd:FontFile.get_language_support_override
 	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_language_support_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_language_support_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 	var ret = r_ret
@@ -1921,13 +1921,13 @@ func (self class) GetLanguageSupportOverride(language String.Readable) bool { //
 }
 func (self class) RemoveLanguageSupportOverride(language String.Readable) { //gd:FontFile.remove_language_support_override
 	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_language_support_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_language_support_override, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguageSupportOverrides() Packed.Strings { //gd:FontFile.get_language_support_overrides
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_language_support_overrides), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_language_support_overrides, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -1937,13 +1937,13 @@ func (self class) SetScriptSupportOverride(script String.Readable, supported boo
 		script    gdunsafe.String
 		supported bool
 	}{pointers.Get(gd.InternalString(script)), supported}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_script_support_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_script_support_override, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script)
 }
 func (self class) GetScriptSupportOverride(script String.Readable) bool { //gd:FontFile.get_script_support_override
 	r_args := struct{ script gdunsafe.String }{pointers.Get(gd.InternalString(script))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_script_support_override), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_script_support_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script)
 	var ret = r_ret
@@ -1951,26 +1951,26 @@ func (self class) GetScriptSupportOverride(script String.Readable) bool { //gd:F
 }
 func (self class) RemoveScriptSupportOverride(script String.Readable) { //gd:FontFile.remove_script_support_override
 	r_args := struct{ script gdunsafe.String }{pointers.Get(gd.InternalString(script))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_script_support_override), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_script_support_override, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script)
 }
 func (self class) GetScriptSupportOverrides() Packed.Strings { //gd:FontFile.get_script_support_overrides
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_script_support_overrides), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_script_support_overrides, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetOpentypeFeatureOverrides(overrides Dictionary.Any) { //gd:FontFile.set_opentype_feature_overrides
 	r_args := struct{ overrides gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(overrides))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_opentype_feature_overrides), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_opentype_feature_overrides, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(overrides)
 }
 func (self class) GetOpentypeFeatureOverrides() Dictionary.Any { //gd:FontFile.get_opentype_feature_overrides
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_opentype_feature_overrides), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_opentype_feature_overrides, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -1981,7 +1981,7 @@ func (self class) GetGlyphIndex(size int64, char int64, variation_selector int64
 		char               int64
 		variation_selector int64
 	}{size, char, variation_selector}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_glyph_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_glyph_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1991,7 +1991,7 @@ func (self class) GetCharFromGlyphIndex(size int64, glyph_index int64) int64 { /
 		size        int64
 		glyph_index int64
 	}{size, glyph_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_char_from_glyph_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_char_from_glyph_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -127,8 +127,8 @@ type Instance [1]gdclass.OpenXRExtensionWrapper
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_openxr_api             gdextension.MethodForClass `hash:"1637791613"`
-	register_extension_wrapper gdextension.MethodForClass `hash:"3218959716"`
+	get_openxr_api             gdunsafe.Method `hash:"1637791613"`
+	register_extension_wrapper gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -1542,14 +1542,14 @@ func (class) _set_android_surface_swapchain_create_info_and_get_next_pointer(imp
 
 func (self class) GetOpenxrApi() [1]gdclass.OpenXRAPIExtension { //gd:OpenXRExtensionWrapper.get_openxr_api
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_openxr_api), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_openxr_api, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRAPIExtension{gdclass.NewOpenXRAPIExtension(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RegisterExtensionWrapper() { //gd:OpenXRExtensionWrapper.register_extension_wrapper
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.register_extension_wrapper), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.register_extension_wrapper, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRExtensionWrapper() Advanced         { return Advanced(o) }

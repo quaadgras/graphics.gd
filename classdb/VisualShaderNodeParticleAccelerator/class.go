@@ -107,8 +107,8 @@ type Instance [1]gdclass.VisualShaderNodeParticleAccelerator
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_mode gdextension.MethodForClass `hash:"3457585749"`
-	get_mode gdextension.MethodForClass `hash:"2660365633"`
+	set_mode gdunsafe.Method `hash:"3457585749"`
+	get_mode gdunsafe.Method `hash:"2660365633"`
 }
 
 func init() {
@@ -188,12 +188,12 @@ func (self Instance) SetMode(value Mode) Instance { //gd:VisualShaderNodeParticl
 
 func (self class) SetMode(mode Mode) { //gd:VisualShaderNodeParticleAccelerator.set_mode
 	r_args := struct{ mode Mode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMode() Mode { //gd:VisualShaderNodeParticleAccelerator.get_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Mode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Mode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

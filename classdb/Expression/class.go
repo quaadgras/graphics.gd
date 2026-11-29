@@ -141,10 +141,10 @@ type Instance [1]gdclass.Expression
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	parse              gdextension.MethodForClass `hash:"3069722906"`
-	execute            gdextension.MethodForClass `hash:"3712471238"`
-	has_execute_failed gdextension.MethodForClass `hash:"36873697"`
-	get_error_text     gdextension.MethodForClass `hash:"201670096"`
+	parse              gdunsafe.Method `hash:"3069722906"`
+	execute            gdunsafe.Method `hash:"3712471238"`
+	has_execute_failed gdunsafe.Method `hash:"36873697"`
+	get_error_text     gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -282,7 +282,7 @@ func (self class) Parse(expression String.Readable, input_names Packed.Strings) 
 		expression  gdunsafe.String
 		input_names gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalString(expression)), pointers.Get(gd.InternalPackedStrings(input_names))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.parse), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.parse, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(expression)
 	runtime.KeepAlive(input_names)
@@ -296,7 +296,7 @@ func (self class) Execute(inputs Array.Any, base_instance [1]gdreference.Object,
 		show_error       bool
 		const_calls_only bool
 	}{pointers.Get(gd.InternalArray(inputs)), gdextension.Object(gdreference.GetObject(gdclass.GetObject(base_instance[0])[0])), show_error, const_calls_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.execute), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeArray<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.execute, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(inputs)
 	runtime.KeepAlive(base_instance[0].Anchor())
@@ -305,14 +305,14 @@ func (self class) Execute(inputs Array.Any, base_instance [1]gdreference.Object,
 }
 func (self class) HasExecuteFailed() bool { //gd:Expression.has_execute_failed
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.has_execute_failed), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.has_execute_failed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetErrorText() String.Readable { //gd:Expression.get_error_text
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_error_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_error_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

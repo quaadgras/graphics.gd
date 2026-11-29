@@ -125,81 +125,81 @@ type Instance [1]gdclass.GraphEdit
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	connect_node                           gdextension.MethodForClass `hash:"1376144231"`
-	is_node_connected                      gdextension.MethodForClass `hash:"4216241294"`
-	disconnect_node                        gdextension.MethodForClass `hash:"1933654315"`
-	set_connection_activity                gdextension.MethodForClass `hash:"1141899943"`
-	set_connections                        gdextension.MethodForClass `hash:"381264803"`
-	get_connection_list                    gdextension.MethodForClass `hash:"3995934104"`
-	get_connection_count                   gdextension.MethodForClass `hash:"861718734"`
-	get_closest_connection_at_point        gdextension.MethodForClass `hash:"453879819"`
-	get_connection_list_from_node          gdextension.MethodForClass `hash:"3147814860"`
-	get_connections_intersecting_with_rect gdextension.MethodForClass `hash:"2709748719"`
-	clear_connections                      gdextension.MethodForClass `hash:"3218959716"`
-	force_connection_drag_end              gdextension.MethodForClass `hash:"3218959716"`
-	get_scroll_offset                      gdextension.MethodForClass `hash:"3341600327"`
-	set_scroll_offset                      gdextension.MethodForClass `hash:"743155724"`
-	add_valid_right_disconnect_type        gdextension.MethodForClass `hash:"1286410249"`
-	remove_valid_right_disconnect_type     gdextension.MethodForClass `hash:"1286410249"`
-	add_valid_left_disconnect_type         gdextension.MethodForClass `hash:"1286410249"`
-	remove_valid_left_disconnect_type      gdextension.MethodForClass `hash:"1286410249"`
-	add_valid_connection_type              gdextension.MethodForClass `hash:"3937882851"`
-	remove_valid_connection_type           gdextension.MethodForClass `hash:"3937882851"`
-	is_valid_connection_type               gdextension.MethodForClass `hash:"2522259332"`
-	get_connection_line                    gdextension.MethodForClass `hash:"3932192302"`
-	attach_graph_element_to_frame          gdextension.MethodForClass `hash:"3740211285"`
-	detach_graph_element_from_frame        gdextension.MethodForClass `hash:"3304788590"`
-	get_element_frame                      gdextension.MethodForClass `hash:"988084372"`
-	get_attached_nodes_of_frame            gdextension.MethodForClass `hash:"689397652"`
-	set_panning_scheme                     gdextension.MethodForClass `hash:"18893313"`
-	get_panning_scheme                     gdextension.MethodForClass `hash:"549924446"`
-	set_zoom                               gdextension.MethodForClass `hash:"373806689"`
-	get_zoom                               gdextension.MethodForClass `hash:"1740695150"`
-	set_zoom_min                           gdextension.MethodForClass `hash:"373806689"`
-	get_zoom_min                           gdextension.MethodForClass `hash:"1740695150"`
-	set_zoom_max                           gdextension.MethodForClass `hash:"373806689"`
-	get_zoom_max                           gdextension.MethodForClass `hash:"1740695150"`
-	set_zoom_step                          gdextension.MethodForClass `hash:"373806689"`
-	get_zoom_step                          gdextension.MethodForClass `hash:"1740695150"`
-	set_show_grid                          gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_grid                        gdextension.MethodForClass `hash:"36873697"`
-	set_grid_pattern                       gdextension.MethodForClass `hash:"1074098205"`
-	get_grid_pattern                       gdextension.MethodForClass `hash:"1286127528"`
-	set_snapping_enabled                   gdextension.MethodForClass `hash:"2586408642"`
-	is_snapping_enabled                    gdextension.MethodForClass `hash:"36873697"`
-	set_snapping_distance                  gdextension.MethodForClass `hash:"1286410249"`
-	get_snapping_distance                  gdextension.MethodForClass `hash:"3905245786"`
-	set_connection_lines_curvature         gdextension.MethodForClass `hash:"373806689"`
-	get_connection_lines_curvature         gdextension.MethodForClass `hash:"1740695150"`
-	set_connection_lines_thickness         gdextension.MethodForClass `hash:"373806689"`
-	get_connection_lines_thickness         gdextension.MethodForClass `hash:"1740695150"`
-	set_connection_lines_antialiased       gdextension.MethodForClass `hash:"2586408642"`
-	is_connection_lines_antialiased        gdextension.MethodForClass `hash:"36873697"`
-	set_minimap_size                       gdextension.MethodForClass `hash:"743155724"`
-	get_minimap_size                       gdextension.MethodForClass `hash:"3341600327"`
-	set_minimap_opacity                    gdextension.MethodForClass `hash:"373806689"`
-	get_minimap_opacity                    gdextension.MethodForClass `hash:"1740695150"`
-	set_minimap_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_minimap_enabled                     gdextension.MethodForClass `hash:"36873697"`
-	set_show_menu                          gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_menu                        gdextension.MethodForClass `hash:"36873697"`
-	set_show_zoom_label                    gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_zoom_label                  gdextension.MethodForClass `hash:"36873697"`
-	set_show_grid_buttons                  gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_grid_buttons                gdextension.MethodForClass `hash:"36873697"`
-	set_show_zoom_buttons                  gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_zoom_buttons                gdextension.MethodForClass `hash:"36873697"`
-	set_show_minimap_button                gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_minimap_button              gdextension.MethodForClass `hash:"36873697"`
-	set_show_arrange_button                gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_arrange_button              gdextension.MethodForClass `hash:"36873697"`
-	set_right_disconnects                  gdextension.MethodForClass `hash:"2586408642"`
-	is_right_disconnects_enabled           gdextension.MethodForClass `hash:"36873697"`
-	set_type_names                         gdextension.MethodForClass `hash:"4155329257"`
-	get_type_names                         gdextension.MethodForClass `hash:"3102165223"`
-	get_menu_hbox                          gdextension.MethodForClass `hash:"3590609951"`
-	arrange_nodes                          gdextension.MethodForClass `hash:"3218959716"`
-	set_selected                           gdextension.MethodForClass `hash:"1078189570"`
+	connect_node                           gdunsafe.Method `hash:"1376144231"`
+	is_node_connected                      gdunsafe.Method `hash:"4216241294"`
+	disconnect_node                        gdunsafe.Method `hash:"1933654315"`
+	set_connection_activity                gdunsafe.Method `hash:"1141899943"`
+	set_connections                        gdunsafe.Method `hash:"381264803"`
+	get_connection_list                    gdunsafe.Method `hash:"3995934104"`
+	get_connection_count                   gdunsafe.Method `hash:"861718734"`
+	get_closest_connection_at_point        gdunsafe.Method `hash:"453879819"`
+	get_connection_list_from_node          gdunsafe.Method `hash:"3147814860"`
+	get_connections_intersecting_with_rect gdunsafe.Method `hash:"2709748719"`
+	clear_connections                      gdunsafe.Method `hash:"3218959716"`
+	force_connection_drag_end              gdunsafe.Method `hash:"3218959716"`
+	get_scroll_offset                      gdunsafe.Method `hash:"3341600327"`
+	set_scroll_offset                      gdunsafe.Method `hash:"743155724"`
+	add_valid_right_disconnect_type        gdunsafe.Method `hash:"1286410249"`
+	remove_valid_right_disconnect_type     gdunsafe.Method `hash:"1286410249"`
+	add_valid_left_disconnect_type         gdunsafe.Method `hash:"1286410249"`
+	remove_valid_left_disconnect_type      gdunsafe.Method `hash:"1286410249"`
+	add_valid_connection_type              gdunsafe.Method `hash:"3937882851"`
+	remove_valid_connection_type           gdunsafe.Method `hash:"3937882851"`
+	is_valid_connection_type               gdunsafe.Method `hash:"2522259332"`
+	get_connection_line                    gdunsafe.Method `hash:"3932192302"`
+	attach_graph_element_to_frame          gdunsafe.Method `hash:"3740211285"`
+	detach_graph_element_from_frame        gdunsafe.Method `hash:"3304788590"`
+	get_element_frame                      gdunsafe.Method `hash:"988084372"`
+	get_attached_nodes_of_frame            gdunsafe.Method `hash:"689397652"`
+	set_panning_scheme                     gdunsafe.Method `hash:"18893313"`
+	get_panning_scheme                     gdunsafe.Method `hash:"549924446"`
+	set_zoom                               gdunsafe.Method `hash:"373806689"`
+	get_zoom                               gdunsafe.Method `hash:"1740695150"`
+	set_zoom_min                           gdunsafe.Method `hash:"373806689"`
+	get_zoom_min                           gdunsafe.Method `hash:"1740695150"`
+	set_zoom_max                           gdunsafe.Method `hash:"373806689"`
+	get_zoom_max                           gdunsafe.Method `hash:"1740695150"`
+	set_zoom_step                          gdunsafe.Method `hash:"373806689"`
+	get_zoom_step                          gdunsafe.Method `hash:"1740695150"`
+	set_show_grid                          gdunsafe.Method `hash:"2586408642"`
+	is_showing_grid                        gdunsafe.Method `hash:"36873697"`
+	set_grid_pattern                       gdunsafe.Method `hash:"1074098205"`
+	get_grid_pattern                       gdunsafe.Method `hash:"1286127528"`
+	set_snapping_enabled                   gdunsafe.Method `hash:"2586408642"`
+	is_snapping_enabled                    gdunsafe.Method `hash:"36873697"`
+	set_snapping_distance                  gdunsafe.Method `hash:"1286410249"`
+	get_snapping_distance                  gdunsafe.Method `hash:"3905245786"`
+	set_connection_lines_curvature         gdunsafe.Method `hash:"373806689"`
+	get_connection_lines_curvature         gdunsafe.Method `hash:"1740695150"`
+	set_connection_lines_thickness         gdunsafe.Method `hash:"373806689"`
+	get_connection_lines_thickness         gdunsafe.Method `hash:"1740695150"`
+	set_connection_lines_antialiased       gdunsafe.Method `hash:"2586408642"`
+	is_connection_lines_antialiased        gdunsafe.Method `hash:"36873697"`
+	set_minimap_size                       gdunsafe.Method `hash:"743155724"`
+	get_minimap_size                       gdunsafe.Method `hash:"3341600327"`
+	set_minimap_opacity                    gdunsafe.Method `hash:"373806689"`
+	get_minimap_opacity                    gdunsafe.Method `hash:"1740695150"`
+	set_minimap_enabled                    gdunsafe.Method `hash:"2586408642"`
+	is_minimap_enabled                     gdunsafe.Method `hash:"36873697"`
+	set_show_menu                          gdunsafe.Method `hash:"2586408642"`
+	is_showing_menu                        gdunsafe.Method `hash:"36873697"`
+	set_show_zoom_label                    gdunsafe.Method `hash:"2586408642"`
+	is_showing_zoom_label                  gdunsafe.Method `hash:"36873697"`
+	set_show_grid_buttons                  gdunsafe.Method `hash:"2586408642"`
+	is_showing_grid_buttons                gdunsafe.Method `hash:"36873697"`
+	set_show_zoom_buttons                  gdunsafe.Method `hash:"2586408642"`
+	is_showing_zoom_buttons                gdunsafe.Method `hash:"36873697"`
+	set_show_minimap_button                gdunsafe.Method `hash:"2586408642"`
+	is_showing_minimap_button              gdunsafe.Method `hash:"36873697"`
+	set_show_arrange_button                gdunsafe.Method `hash:"2586408642"`
+	is_showing_arrange_button              gdunsafe.Method `hash:"36873697"`
+	set_right_disconnects                  gdunsafe.Method `hash:"2586408642"`
+	is_right_disconnects_enabled           gdunsafe.Method `hash:"36873697"`
+	set_type_names                         gdunsafe.Method `hash:"4155329257"`
+	get_type_names                         gdunsafe.Method `hash:"3102165223"`
+	get_menu_hbox                          gdunsafe.Method `hash:"3590609951"`
+	arrange_nodes                          gdunsafe.Method `hash:"3218959716"`
+	set_selected                           gdunsafe.Method `hash:"1078189570"`
 }
 
 func init() {
@@ -1212,7 +1212,7 @@ func (self class) ConnectNode(from_node String.Name, from_port int64, to_node St
 		to_port    int64
 		keep_alive bool
 	}{pointers.Get(gd.InternalStringName(from_node)), from_port, pointers.Get(gd.InternalStringName(to_node)), to_port, keep_alive}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_node), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_node, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from_node)
 	runtime.KeepAlive(to_node)
@@ -1226,7 +1226,7 @@ func (self class) IsNodeConnected(from_node String.Name, from_port int64, to_nod
 		to_node   gdunsafe.StringName
 		to_port   int64
 	}{pointers.Get(gd.InternalStringName(from_node)), from_port, pointers.Get(gd.InternalStringName(to_node)), to_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_node_connected), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_node_connected, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from_node)
 	runtime.KeepAlive(to_node)
@@ -1240,7 +1240,7 @@ func (self class) DisconnectNode(from_node String.Name, from_port int64, to_node
 		to_node   gdunsafe.StringName
 		to_port   int64
 	}{pointers.Get(gd.InternalStringName(from_node)), from_port, pointers.Get(gd.InternalStringName(to_node)), to_port}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_node), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from_node)
 	runtime.KeepAlive(to_node)
@@ -1253,20 +1253,20 @@ func (self class) SetConnectionActivity(from_node String.Name, from_port int64, 
 		to_port   int64
 		amount    float64
 	}{pointers.Get(gd.InternalStringName(from_node)), from_port, pointers.Get(gd.InternalStringName(to_node)), to_port, amount}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_connection_activity), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeFloat<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_connection_activity, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from_node)
 	runtime.KeepAlive(to_node)
 }
 func (self class) SetConnections(connections Array.Contains[Dictionary.Any]) { //gd:GraphEdit.set_connections
 	r_args := struct{ connections gdunsafe.Array }{pointers.Get(gd.InternalArray(connections))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_connections), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_connections, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(connections)
 }
 func (self class) GetConnectionList() Array.Contains[Dictionary.Any] { //gd:GraphEdit.get_connection_list
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_connection_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_connection_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -1276,7 +1276,7 @@ func (self class) GetConnectionCount(from_node String.Name, from_port int64) int
 		from_node gdunsafe.StringName
 		from_port int64
 	}{pointers.Get(gd.InternalStringName(from_node)), from_port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_connection_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_connection_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from_node)
 	var ret = r_ret
@@ -1287,14 +1287,14 @@ func (self class) GetClosestConnectionAtPoint(point Vector2.XY, max_distance flo
 		point        Vector2.XY
 		max_distance float64
 	}{point, max_distance}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_closest_connection_at_point), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeVector2<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_closest_connection_at_point, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetConnectionListFromNode(node String.Name) Array.Contains[Dictionary.Any] { //gd:GraphEdit.get_connection_list_from_node
 	r_args := struct{ node gdunsafe.StringName }{pointers.Get(gd.InternalStringName(node))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_connection_list_from_node), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_connection_list_from_node, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node)
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
@@ -1302,51 +1302,51 @@ func (self class) GetConnectionListFromNode(node String.Name) Array.Contains[Dic
 }
 func (self class) GetConnectionsIntersectingWithRect(rect Rect2.PositionSize) Array.Contains[Dictionary.Any] { //gd:GraphEdit.get_connections_intersecting_with_rect
 	r_args := struct{ rect Rect2.PositionSize }{rect}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_connections_intersecting_with_rect), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRect2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_connections_intersecting_with_rect, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClearConnections() { //gd:GraphEdit.clear_connections
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_connections), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_connections, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ForceConnectionDragEnd() { //gd:GraphEdit.force_connection_drag_end
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.force_connection_drag_end), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.force_connection_drag_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollOffset() Vector2.XY { //gd:GraphEdit.get_scroll_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_scroll_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_scroll_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollOffset(offset Vector2.XY) { //gd:GraphEdit.set_scroll_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_scroll_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_scroll_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidRightDisconnectType(atype int64) { //gd:GraphEdit.add_valid_right_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_valid_right_disconnect_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveValidRightDisconnectType(atype int64) { //gd:GraphEdit.remove_valid_right_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_valid_right_disconnect_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidLeftDisconnectType(atype int64) { //gd:GraphEdit.add_valid_left_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_valid_left_disconnect_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveValidLeftDisconnectType(atype int64) { //gd:GraphEdit.remove_valid_left_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_valid_left_disconnect_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidConnectionType(from_type int64, to_type int64) { //gd:GraphEdit.add_valid_connection_type
@@ -1354,7 +1354,7 @@ func (self class) AddValidConnectionType(from_type int64, to_type int64) { //gd:
 		from_type int64
 		to_type   int64
 	}{from_type, to_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_valid_connection_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_valid_connection_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveValidConnectionType(from_type int64, to_type int64) { //gd:GraphEdit.remove_valid_connection_type
@@ -1362,7 +1362,7 @@ func (self class) RemoveValidConnectionType(from_type int64, to_type int64) { //
 		from_type int64
 		to_type   int64
 	}{from_type, to_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_valid_connection_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_valid_connection_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsValidConnectionType(from_type int64, to_type int64) bool { //gd:GraphEdit.is_valid_connection_type
@@ -1370,7 +1370,7 @@ func (self class) IsValidConnectionType(from_type int64, to_type int64) bool { /
 		from_type int64
 		to_type   int64
 	}{from_type, to_type}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_valid_connection_type), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_valid_connection_type, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1380,7 +1380,7 @@ func (self class) GetConnectionLine(from_node Vector2.XY, to_node Vector2.XY) Pa
 		from_node Vector2.XY
 		to_node   Vector2.XY
 	}{from_node, to_node}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_connection_line), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_connection_line, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -1390,20 +1390,20 @@ func (self class) AttachGraphElementToFrame(element String.Name, frame_ String.N
 		element gdunsafe.StringName
 		frame_  gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(element)), pointers.Get(gd.InternalStringName(frame_))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.attach_graph_element_to_frame), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.attach_graph_element_to_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(element)
 	runtime.KeepAlive(frame_)
 }
 func (self class) DetachGraphElementFromFrame(element String.Name) { //gd:GraphEdit.detach_graph_element_from_frame
 	r_args := struct{ element gdunsafe.StringName }{pointers.Get(gd.InternalStringName(element))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.detach_graph_element_from_frame), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.detach_graph_element_from_frame, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(element)
 }
 func (self class) GetElementFrame(element String.Name) [1]gdclass.GraphFrame { //gd:GraphEdit.get_element_frame
 	r_args := struct{ element gdunsafe.StringName }{pointers.Get(gd.InternalStringName(element))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_element_frame), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_element_frame, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(element)
 	var ret = [1]gdclass.GraphFrame{gdclass.NewGraphFrame(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
@@ -1411,7 +1411,7 @@ func (self class) GetElementFrame(element String.Name) [1]gdclass.GraphFrame { /
 }
 func (self class) GetAttachedNodesOfFrame(frame_ String.Name) Array.Contains[String.Name] { //gd:GraphEdit.get_attached_nodes_of_frame
 	r_args := struct{ frame_ gdunsafe.StringName }{pointers.Get(gd.InternalStringName(frame_))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_attached_nodes_of_frame), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_attached_nodes_of_frame, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(frame_)
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
@@ -1419,296 +1419,296 @@ func (self class) GetAttachedNodesOfFrame(frame_ String.Name) Array.Contains[Str
 }
 func (self class) SetPanningScheme(scheme PanningScheme) { //gd:GraphEdit.set_panning_scheme
 	r_args := struct{ scheme PanningScheme }{scheme}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_panning_scheme), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_panning_scheme, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPanningScheme() PanningScheme { //gd:GraphEdit.get_panning_scheme
 	r_args := struct{}{}
-	var r_ret = gdcast.To[PanningScheme](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_panning_scheme), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PanningScheme](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_panning_scheme, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZoom(zoom float64) { //gd:GraphEdit.set_zoom
 	r_args := struct{ zoom float64 }{zoom}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_zoom), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_zoom, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoom() float64 { //gd:GraphEdit.get_zoom
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_zoom), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_zoom, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZoomMin(zoom_min float64) { //gd:GraphEdit.set_zoom_min
 	r_args := struct{ zoom_min float64 }{zoom_min}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_zoom_min), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_zoom_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomMin() float64 { //gd:GraphEdit.get_zoom_min
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_zoom_min), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_zoom_min, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZoomMax(zoom_max float64) { //gd:GraphEdit.set_zoom_max
 	r_args := struct{ zoom_max float64 }{zoom_max}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_zoom_max), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_zoom_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomMax() float64 { //gd:GraphEdit.get_zoom_max
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_zoom_max), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_zoom_max, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZoomStep(zoom_step float64) { //gd:GraphEdit.set_zoom_step
 	r_args := struct{ zoom_step float64 }{zoom_step}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_zoom_step), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_zoom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomStep() float64 { //gd:GraphEdit.get_zoom_step
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_zoom_step), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_zoom_step, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowGrid(enable bool) { //gd:GraphEdit.set_show_grid
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_grid), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_grid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingGrid() bool { //gd:GraphEdit.is_showing_grid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_grid), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_grid, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGridPattern(pattern GridPattern) { //gd:GraphEdit.set_grid_pattern
 	r_args := struct{ pattern GridPattern }{pattern}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_grid_pattern), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_grid_pattern, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGridPattern() GridPattern { //gd:GraphEdit.get_grid_pattern
 	r_args := struct{}{}
-	var r_ret = gdcast.To[GridPattern](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_grid_pattern), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[GridPattern](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_grid_pattern, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSnappingEnabled(enable bool) { //gd:GraphEdit.set_snapping_enabled
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_snapping_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_snapping_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnappingEnabled() bool { //gd:GraphEdit.is_snapping_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_snapping_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_snapping_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSnappingDistance(pixels int64) { //gd:GraphEdit.set_snapping_distance
 	r_args := struct{ pixels int64 }{pixels}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_snapping_distance), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_snapping_distance, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSnappingDistance() int64 { //gd:GraphEdit.get_snapping_distance
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_snapping_distance), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_snapping_distance, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetConnectionLinesCurvature(curvature float64) { //gd:GraphEdit.set_connection_lines_curvature
 	r_args := struct{ curvature float64 }{curvature}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_connection_lines_curvature), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_connection_lines_curvature, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConnectionLinesCurvature() float64 { //gd:GraphEdit.get_connection_lines_curvature
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_connection_lines_curvature), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_connection_lines_curvature, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetConnectionLinesThickness(pixels float64) { //gd:GraphEdit.set_connection_lines_thickness
 	r_args := struct{ pixels float64 }{pixels}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_connection_lines_thickness), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_connection_lines_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConnectionLinesThickness() float64 { //gd:GraphEdit.get_connection_lines_thickness
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_connection_lines_thickness), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_connection_lines_thickness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetConnectionLinesAntialiased(pixels bool) { //gd:GraphEdit.set_connection_lines_antialiased
 	r_args := struct{ pixels bool }{pixels}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_connection_lines_antialiased), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_connection_lines_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsConnectionLinesAntialiased() bool { //gd:GraphEdit.is_connection_lines_antialiased
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_connection_lines_antialiased), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_connection_lines_antialiased, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinimapSize(size Vector2.XY) { //gd:GraphEdit.set_minimap_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_minimap_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_minimap_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimapSize() Vector2.XY { //gd:GraphEdit.get_minimap_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_minimap_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_minimap_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinimapOpacity(opacity float64) { //gd:GraphEdit.set_minimap_opacity
 	r_args := struct{ opacity float64 }{opacity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_minimap_opacity), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_minimap_opacity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimapOpacity() float64 { //gd:GraphEdit.get_minimap_opacity
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_minimap_opacity), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_minimap_opacity, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinimapEnabled(enable bool) { //gd:GraphEdit.set_minimap_enabled
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_minimap_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_minimap_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMinimapEnabled() bool { //gd:GraphEdit.is_minimap_enabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_minimap_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_minimap_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowMenu(hidden bool) { //gd:GraphEdit.set_show_menu
 	r_args := struct{ hidden bool }{hidden}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_menu), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingMenu() bool { //gd:GraphEdit.is_showing_menu
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_menu), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_menu, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowZoomLabel(enable bool) { //gd:GraphEdit.set_show_zoom_label
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_zoom_label), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_zoom_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingZoomLabel() bool { //gd:GraphEdit.is_showing_zoom_label
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_zoom_label), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_zoom_label, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowGridButtons(hidden bool) { //gd:GraphEdit.set_show_grid_buttons
 	r_args := struct{ hidden bool }{hidden}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_grid_buttons), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_grid_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingGridButtons() bool { //gd:GraphEdit.is_showing_grid_buttons
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_grid_buttons), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_grid_buttons, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowZoomButtons(hidden bool) { //gd:GraphEdit.set_show_zoom_buttons
 	r_args := struct{ hidden bool }{hidden}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_zoom_buttons), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_zoom_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingZoomButtons() bool { //gd:GraphEdit.is_showing_zoom_buttons
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_zoom_buttons), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_zoom_buttons, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowMinimapButton(hidden bool) { //gd:GraphEdit.set_show_minimap_button
 	r_args := struct{ hidden bool }{hidden}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_minimap_button), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_minimap_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingMinimapButton() bool { //gd:GraphEdit.is_showing_minimap_button
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_minimap_button), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_minimap_button, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShowArrangeButton(hidden bool) { //gd:GraphEdit.set_show_arrange_button
 	r_args := struct{ hidden bool }{hidden}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_show_arrange_button), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_show_arrange_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingArrangeButton() bool { //gd:GraphEdit.is_showing_arrange_button
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_showing_arrange_button), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_showing_arrange_button, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRightDisconnects(enable bool) { //gd:GraphEdit.set_right_disconnects
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_right_disconnects), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_right_disconnects, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRightDisconnectsEnabled() bool { //gd:GraphEdit.is_right_disconnects_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_right_disconnects_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_right_disconnects_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTypeNames(type_names Dictionary.Any) { //gd:GraphEdit.set_type_names
 	r_args := struct{ type_names gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(type_names))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_type_names), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_type_names, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(type_names)
 }
 func (self class) GetTypeNames() Dictionary.Any { //gd:GraphEdit.get_type_names
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_type_names), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_type_names, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetMenuHbox() [1]gdclass.HBoxContainer { //gd:GraphEdit.get_menu_hbox
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_menu_hbox), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_menu_hbox, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.HBoxContainer{gdclass.NewHBoxContainer(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) ArrangeNodes() { //gd:GraphEdit.arrange_nodes
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.arrange_nodes), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.arrange_nodes, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSelected(node [1]gdclass.Node) { //gd:GraphEdit.set_selected
 	r_args := struct{ node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(node[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_selected), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_selected, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 }

@@ -108,18 +108,18 @@ type Instance [1]gdclass.RDAccelerationStructureInstance
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_transform     gdextension.MethodForClass `hash:"2952846383"`
-	get_transform     gdextension.MethodForClass `hash:"3229777777"`
-	set_id            gdextension.MethodForClass `hash:"1286410249"`
-	get_id            gdextension.MethodForClass `hash:"3905245786"`
-	set_mask          gdextension.MethodForClass `hash:"1286410249"`
-	get_mask          gdextension.MethodForClass `hash:"3905245786"`
-	set_hit_sbt_range gdextension.MethodForClass `hash:"1286410249"`
-	get_hit_sbt_range gdextension.MethodForClass `hash:"3905245786"`
-	set_flags         gdextension.MethodForClass `hash:"2971840141"`
-	get_flags         gdextension.MethodForClass `hash:"2410182637"`
-	set_blas          gdextension.MethodForClass `hash:"2722037293"`
-	get_blas          gdextension.MethodForClass `hash:"2944877500"`
+	set_transform     gdunsafe.Method `hash:"2952846383"`
+	get_transform     gdunsafe.Method `hash:"3229777777"`
+	set_id            gdunsafe.Method `hash:"1286410249"`
+	get_id            gdunsafe.Method `hash:"3905245786"`
+	set_mask          gdunsafe.Method `hash:"1286410249"`
+	get_mask          gdunsafe.Method `hash:"3905245786"`
+	set_hit_sbt_range gdunsafe.Method `hash:"1286410249"`
+	get_hit_sbt_range gdunsafe.Method `hash:"3905245786"`
+	set_flags         gdunsafe.Method `hash:"2971840141"`
+	get_flags         gdunsafe.Method `hash:"2410182637"`
+	set_blas          gdunsafe.Method `hash:"2722037293"`
+	get_blas          gdunsafe.Method `hash:"2944877500"`
 }
 
 func init() {
@@ -266,48 +266,48 @@ func (self Instance) SetBlas(value RID.Any) Instance { //gd:RDAccelerationStruct
 
 func (self class) SetTransform(p_member Transform3D.BasisOrigin) { //gd:RDAccelerationStructureInstance.set_transform
 	r_args := struct{ p_member Transform3D.BasisOrigin }{gd.Transposed(p_member)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_transform), gdunsafe.Shape(0|(gdextension.SizeTransform3D<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform() Transform3D.BasisOrigin { //gd:RDAccelerationStructureInstance.get_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_transform), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetId(p_member int64) { //gd:RDAccelerationStructureInstance.set_id
 	r_args := struct{ p_member int64 }{p_member}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetId() int64 { //gd:RDAccelerationStructureInstance.get_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMask(p_member int64) { //gd:RDAccelerationStructureInstance.set_mask
 	r_args := struct{ p_member int64 }{p_member}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMask() int64 { //gd:RDAccelerationStructureInstance.get_mask
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_mask), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHitSbtRange(p_member int64) { //gd:RDAccelerationStructureInstance.set_hit_sbt_range
 	r_args := struct{ p_member int64 }{p_member}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_hit_sbt_range), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_hit_sbt_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHitSbtRange() int64 { //gd:RDAccelerationStructureInstance.get_hit_sbt_range
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_hit_sbt_range), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_hit_sbt_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -316,24 +316,24 @@ func (self class) SetFlags(p_member Rendering.AccelerationStructureInstanceFlagB
 	r_args := struct {
 		p_member Rendering.AccelerationStructureInstanceFlagBits
 	}{p_member}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() Rendering.AccelerationStructureInstanceFlagBits { //gd:RDAccelerationStructureInstance.get_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.AccelerationStructureInstanceFlagBits](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.AccelerationStructureInstanceFlagBits](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlas(p_member RID.Any) { //gd:RDAccelerationStructureInstance.set_blas
 	r_args := struct{ p_member RID.Any }{p_member}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_blas), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_blas, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlas() RID.Any { //gd:RDAccelerationStructureInstance.get_blas
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_blas), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_blas, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

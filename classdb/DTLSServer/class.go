@@ -205,8 +205,8 @@ type Instance [1]gdclass.DTLSServer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	setup           gdextension.MethodForClass `hash:"1262296096"`
-	take_connection gdextension.MethodForClass `hash:"3946580474"`
+	setup           gdunsafe.Method `hash:"1262296096"`
+	take_connection gdunsafe.Method `hash:"3946580474"`
 }
 
 func init() {
@@ -293,7 +293,7 @@ func New() Instance {
 
 func (self class) Setup(server_options [1]gdclass.TLSOptions) Error.Code { //gd:DTLSServer.setup
 	r_args := struct{ server_options gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(server_options[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.setup), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.setup, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(server_options[0].Anchor())
 	var ret = Error.Code(r_ret)
@@ -301,7 +301,7 @@ func (self class) Setup(server_options [1]gdclass.TLSOptions) Error.Code { //gd:
 }
 func (self class) TakeConnection(udp_peer [1]gdclass.PacketPeerUDP) [1]gdclass.PacketPeerDTLS { //gd:DTLSServer.take_connection
 	r_args := struct{ udp_peer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetPacketPeerUDP(udp_peer[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.take_connection), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.take_connection, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(udp_peer[0].Anchor())
 	var ret = [1]gdclass.PacketPeerDTLS{gdclass.NewPacketPeerDTLS(gd.PointerWithOwnershipTransferredToGo(r_ret))}

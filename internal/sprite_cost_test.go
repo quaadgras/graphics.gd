@@ -42,7 +42,7 @@ type setPositionArgs struct {
 }
 
 const (
-	shapeSetPosition = gdextension.Shape(0 | gdextension.SizeVector2<<4)
+	shapeSetPosition = gdunsafe.Shape(0 | gdunsafe.ShapeVector2<<4)
 	setPositionHash  = 743155724
 )
 
@@ -107,15 +107,15 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 				class, method := gd.NewStringName("Node2D"), gd.NewStringName("set_position")
 				defer class.Free()
 				defer method.Free()
-				bind := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).MethodByName(method.String(), setPositionHash))
-				if bind == 0 {
+				bind := gdcast.Class(pointers.Get(class)).MethodByName(method.String(), setPositionHash)
+				if bind == (gdunsafe.Method{}) {
 					B.Fatal("Node2D.set_position method bind not found: the hash has drifted from this engine build")
 				}
 				args := setPositionArgs{position: Vector2.New(1, 2)}
 				B.ReportAllocs()
 				B.ResetTimer()
 				for i := 0; B.Loop(); i++ {
-					gdcast.Object(objects[i%len(objects)]).CallShaped[struct{}](gdcast.Method(bind), gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
+					gdcast.Object(objects[i%len(objects)]).CallShaped[struct{}](bind, gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
 				}
 				B.StopTimer()
 				gd.Flush()

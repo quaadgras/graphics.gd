@@ -37,7 +37,7 @@ var (
 func AllocateID() ID { //gd:rid_allocate_id
 	rid_allocate_id_setup()
 	var id int64
-	gdcast.To[gdunsafe.Utility](rid_allocate_id).CallShaped(gdunsafe.Shape(gdextension.SizeInt), nil, unsafe.Pointer(&id))
+	gdcast.To[gdunsafe.Utility](rid_allocate_id).CallShaped(gdunsafe.Shape(gdunsafe.ShapeInt), nil, unsafe.Pointer(&id))
 	return Int64(id)
 }
 
@@ -103,7 +103,7 @@ func Load[T Any, P string | Path.ToResource](path_to_resource P) T {
 
 var loader_sname gdunsafe.StringName
 var loader_methods struct {
-	load gdextension.MethodForClass `hash:"3358495409"`
+	load gdunsafe.Method `hash:"3358495409"`
 }
 
 func init() {
@@ -125,7 +125,7 @@ func singleton() {
 
 func load(path String.Unicode, type_hint String.Unicode, cache_mode int) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdextension.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0])))).CallShaped[gdunsafe.Object](gdcast.Method(loader_methods.load), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&struct {
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdextension.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0])))).CallShaped[gdunsafe.Object](loader_methods.load, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&struct {
 		path       gdunsafe.String
 		type_hint  gdunsafe.String
 		cache_mode int64

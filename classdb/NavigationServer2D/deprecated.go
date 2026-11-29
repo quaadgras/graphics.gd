@@ -4,12 +4,15 @@
 
 package NavigationServer2D
 
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/variant/RID"
+import (
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdreference"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/variant/RID"
+)
 
 /*
 This function immediately forces synchronization of the specified navigation 'map' [Resource.ID]. By default navigation maps are only synchronized at the end of each physics frame. This function can be used to immediately (re)calculate all the navigation meshes and region connections of the navigation map. This makes it possible to query a navigation path for a changed map immediately and in the same frame (multiple times if needed).
@@ -32,5 +35,5 @@ func MapForceUpdate(map_ RID.NavigationMap2D) { //gd:NavigationServer2D.map_forc
 func (self class) MapForceUpdate(mapping RID.Any) { //gd:NavigationServer2D.map_force_update
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.map_force_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.map_force_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }

@@ -112,15 +112,15 @@ type Instance [1]gdclass.AudioStreamPlayback
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_sample_playback   gdextension.MethodForClass `hash:"3195455091"`
-	get_sample_playback   gdextension.MethodForClass `hash:"3482738536"`
-	mix_audio             gdextension.MethodForClass `hash:"3341291446"`
-	start                 gdextension.MethodForClass `hash:"1958160172"`
-	seek                  gdextension.MethodForClass `hash:"1958160172"`
-	stop                  gdextension.MethodForClass `hash:"3218959716"`
-	get_loop_count        gdextension.MethodForClass `hash:"3905245786"`
-	get_playback_position gdextension.MethodForClass `hash:"1740695150"`
-	is_playing            gdextension.MethodForClass `hash:"36873697"`
+	set_sample_playback   gdunsafe.Method `hash:"3195455091"`
+	get_sample_playback   gdunsafe.Method `hash:"3482738536"`
+	mix_audio             gdunsafe.Method `hash:"3341291446"`
+	start                 gdunsafe.Method `hash:"1958160172"`
+	seek                  gdunsafe.Method `hash:"1958160172"`
+	stop                  gdunsafe.Method `hash:"3218959716"`
+	get_loop_count        gdunsafe.Method `hash:"3905245786"`
+	get_playback_position gdunsafe.Method `hash:"1740695150"`
+	is_playing            gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -572,13 +572,13 @@ func (class) _get_parameter(impl func(ptr gdclass.Receiver, name String.Name) va
 
 func (self class) SetSamplePlayback(playback_sample [1]gdclass.AudioSamplePlayback) { //gd:AudioStreamPlayback.set_sample_playback
 	r_args := struct{ playback_sample gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetAudioSamplePlayback(playback_sample[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_sample_playback), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_sample_playback, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(playback_sample[0].Anchor())
 }
 func (self class) GetSamplePlayback() [1]gdclass.AudioSamplePlayback { //gd:AudioStreamPlayback.get_sample_playback
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_sample_playback), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_sample_playback, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioSamplePlayback{gdclass.NewAudioSamplePlayback(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -588,43 +588,43 @@ func (self class) MixAudio(rate_scale float64, frames int64) Packed.Array[Vector
 		rate_scale float64
 		frames     int64
 	}{rate_scale, frames}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.mix_audio), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.mix_audio, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) Start(from_pos float64) { //gd:AudioStreamPlayback.start
 	r_args := struct{ from_pos float64 }{from_pos}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.start), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekTo(time float64) { //gd:AudioStreamPlayback.seek
 	r_args := struct{ time float64 }{time}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.seek), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:AudioStreamPlayback.stop
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.stop), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopCount() int64 { //gd:AudioStreamPlayback.get_loop_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_loop_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_loop_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlaybackPosition() float64 { //gd:AudioStreamPlayback.get_playback_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_playback_position), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_playback_position, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsPlaying() bool { //gd:AudioStreamPlayback.is_playing
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_playing), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_playing, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

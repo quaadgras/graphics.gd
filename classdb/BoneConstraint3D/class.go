@@ -112,23 +112,23 @@ type Instance [1]gdclass.BoneConstraint3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_amount              gdextension.MethodForClass `hash:"1602489585"`
-	get_amount              gdextension.MethodForClass `hash:"2339986948"`
-	set_apply_bone_name     gdextension.MethodForClass `hash:"501894301"`
-	get_apply_bone_name     gdextension.MethodForClass `hash:"844755477"`
-	set_apply_bone          gdextension.MethodForClass `hash:"3937882851"`
-	get_apply_bone          gdextension.MethodForClass `hash:"923996154"`
-	set_reference_type      gdextension.MethodForClass `hash:"1830520418"`
-	get_reference_type      gdextension.MethodForClass `hash:"3456416152"`
-	set_reference_bone_name gdextension.MethodForClass `hash:"501894301"`
-	get_reference_bone_name gdextension.MethodForClass `hash:"844755477"`
-	set_reference_bone      gdextension.MethodForClass `hash:"3937882851"`
-	get_reference_bone      gdextension.MethodForClass `hash:"923996154"`
-	set_reference_node      gdextension.MethodForClass `hash:"2761262315"`
-	get_reference_node      gdextension.MethodForClass `hash:"408788394"`
-	set_setting_count       gdextension.MethodForClass `hash:"1286410249"`
-	get_setting_count       gdextension.MethodForClass `hash:"3905245786"`
-	clear_setting           gdextension.MethodForClass `hash:"3218959716"`
+	set_amount              gdunsafe.Method `hash:"1602489585"`
+	get_amount              gdunsafe.Method `hash:"2339986948"`
+	set_apply_bone_name     gdunsafe.Method `hash:"501894301"`
+	get_apply_bone_name     gdunsafe.Method `hash:"844755477"`
+	set_apply_bone          gdunsafe.Method `hash:"3937882851"`
+	get_apply_bone          gdunsafe.Method `hash:"923996154"`
+	set_reference_type      gdunsafe.Method `hash:"1830520418"`
+	get_reference_type      gdunsafe.Method `hash:"3456416152"`
+	set_reference_bone_name gdunsafe.Method `hash:"501894301"`
+	get_reference_bone_name gdunsafe.Method `hash:"844755477"`
+	set_reference_bone      gdunsafe.Method `hash:"3937882851"`
+	get_reference_bone      gdunsafe.Method `hash:"923996154"`
+	set_reference_node      gdunsafe.Method `hash:"2761262315"`
+	get_reference_node      gdunsafe.Method `hash:"408788394"`
+	set_setting_count       gdunsafe.Method `hash:"1286410249"`
+	get_setting_count       gdunsafe.Method `hash:"3905245786"`
+	clear_setting           gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -353,12 +353,12 @@ func (self class) SetAmount(index int64, amount float64) { //gd:BoneConstraint3D
 		index  int64
 		amount float64
 	}{index, amount}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_amount), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmount(index int64) float64 { //gd:BoneConstraint3D.get_amount
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_amount), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_amount, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -368,13 +368,13 @@ func (self class) SetApplyBoneName(index int64, bone_name String.Readable) { //g
 		index     int64
 		bone_name gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(bone_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_bone_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetApplyBoneName(index int64) String.Readable { //gd:BoneConstraint3D.get_apply_bone_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_apply_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_apply_bone_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -384,12 +384,12 @@ func (self class) SetApplyBone(index int64, bone int64) { //gd:BoneConstraint3D.
 		index int64
 		bone  int64
 	}{index, bone}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_bone), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetApplyBone(index int64) int64 { //gd:BoneConstraint3D.get_apply_bone
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_apply_bone), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_apply_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -399,12 +399,12 @@ func (self class) SetReferenceType(index int64, atype ReferenceType) { //gd:Bone
 		index int64
 		atype ReferenceType
 	}{index, atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceType(index int64) ReferenceType { //gd:BoneConstraint3D.get_reference_type
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[ReferenceType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_reference_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ReferenceType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_reference_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -414,13 +414,13 @@ func (self class) SetReferenceBoneName(index int64, bone_name String.Readable) {
 		index     int64
 		bone_name gdunsafe.String
 	}{index, pointers.Get(gd.InternalString(bone_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_bone_name), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetReferenceBoneName(index int64) String.Readable { //gd:BoneConstraint3D.get_reference_bone_name
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_reference_bone_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_reference_bone_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -430,12 +430,12 @@ func (self class) SetReferenceBone(index int64, bone int64) { //gd:BoneConstrain
 		index int64
 		bone  int64
 	}{index, bone}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_bone), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceBone(index int64) int64 { //gd:BoneConstraint3D.get_reference_bone
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_reference_bone), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_reference_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -445,32 +445,32 @@ func (self class) SetReferenceNode(index int64, node Path.ToNode) { //gd:BoneCon
 		index int64
 		node  gdunsafe.NodePath
 	}{index, pointers.Get(gd.InternalNodePath(node))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node)
 }
 func (self class) GetReferenceNode(index int64) Path.ToNode { //gd:BoneConstraint3D.get_reference_node
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_reference_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_reference_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetSettingCount(count int64) { //gd:BoneConstraint3D.set_setting_count
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_setting_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingCount() int64 { //gd:BoneConstraint3D.get_setting_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_setting_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_setting_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearSetting() { //gd:BoneConstraint3D.clear_setting
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_setting), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_setting, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsBoneConstraint3D() Advanced         { return Advanced(o) }

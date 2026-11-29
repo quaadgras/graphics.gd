@@ -117,8 +117,8 @@ type Instance [1]gdclass.AnimatableBody3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_sync_to_physics        gdextension.MethodForClass `hash:"2586408642"`
-	is_sync_to_physics_enabled gdextension.MethodForClass `hash:"36873697"`
+	set_sync_to_physics        gdunsafe.Method `hash:"2586408642"`
+	is_sync_to_physics_enabled gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -201,12 +201,12 @@ func (self Instance) SetSyncToPhysics(value bool) Instance { //gd:AnimatableBody
 
 func (self class) SetSyncToPhysics(enable bool) { //gd:AnimatableBody3D.set_sync_to_physics
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_sync_to_physics), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_sync_to_physics, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSyncToPhysicsEnabled() bool { //gd:AnimatableBody3D.is_sync_to_physics_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_sync_to_physics_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_sync_to_physics_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

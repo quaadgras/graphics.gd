@@ -51,8 +51,8 @@ func TestVirtualPanic(t *testing.T) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdcast.MethodWord(gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash))
-		if notify == 0 {
+		notify := gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash)
+		if notify == (gdunsafe.Method{}) {
 			t.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}
 		args := notifyArgs{what: int64(Node.NotificationProcess)}
@@ -66,9 +66,9 @@ func TestVirtualPanic(t *testing.T) {
 			var got string
 			func() {
 				defer func() { reached = recover() }()
-				gdcast.Object(object).CallShaped[struct{}](gdcast.Method(notify), gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
-				marker.SetName(want)                                                                                                        // queued behind it
-				got = marker.Name()                                                                                                         // runs the batch
+				gdcast.Object(object).CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
+				marker.SetName(want)                                                                                         // queued behind it
+				got = marker.Name()                                                                                          // runs the batch
 			}()
 			if reached != nil {
 				t.Fatalf("round %d: the panic unwound through the engine: %v", round, reached)

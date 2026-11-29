@@ -4,14 +4,19 @@
 
 package SplitContainer
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/Control"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/Control"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+)
 
 /*
 Returns the drag area [Control]. For example, you can move a pre-configured button into the drag area [Control] so that it rides along with the split bar. Try setting the [Button] anchors to center prior to the reparent() call.
@@ -57,7 +62,7 @@ func (self Instance) SetSplitOffset(value int) Instance { //gd:SplitContainer.sp
 // [GetDragAreaControls]: https://pkg.go.dev/graphics.gd/classdb/SplitContainer#Instance.GetDragAreaControls
 func (self class) GetDragAreaControl() [1]gdclass.Control { //gd:SplitContainer.get_drag_area_control
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_drag_area_control), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_drag_area_control, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret

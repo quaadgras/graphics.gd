@@ -104,9 +104,9 @@ type Instance [1]gdclass.PhysicsServer3DRenderingServerHandler
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_vertex gdextension.MethodForClass `hash:"1530502735"`
-	set_normal gdextension.MethodForClass `hash:"1530502735"`
-	set_aabb   gdextension.MethodForClass `hash:"259215842"`
+	set_vertex gdunsafe.Method `hash:"1530502735"`
+	set_normal gdunsafe.Method `hash:"1530502735"`
+	set_aabb   gdunsafe.Method `hash:"259215842"`
 }
 
 func init() {
@@ -317,7 +317,7 @@ func (self class) SetVertex(vertex_id int64, vertex Vector3.XYZ) { //gd:PhysicsS
 		vertex_id int64
 		vertex    Vector3.XYZ
 	}{vertex_id, vertex}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vertex), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_vertex, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNormal(vertex_id int64, normal Vector3.XYZ) { //gd:PhysicsServer3DRenderingServerHandler.set_normal
@@ -325,12 +325,12 @@ func (self class) SetNormal(vertex_id int64, normal Vector3.XYZ) { //gd:PhysicsS
 		vertex_id int64
 		normal    Vector3.XYZ
 	}{vertex_id, normal}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_normal), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_normal, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAabb(aabb AABB.PositionSize) { //gd:PhysicsServer3DRenderingServerHandler.set_aabb
 	r_args := struct{ aabb AABB.PositionSize }{aabb}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_aabb), gdunsafe.Shape(0|(gdextension.SizeAABB<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPhysicsServer3DRenderingServerHandler() Advanced         { return Advanced(o) }

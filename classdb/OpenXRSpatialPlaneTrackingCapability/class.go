@@ -109,8 +109,8 @@ type Instance [1]gdclass.OpenXRSpatialPlaneTrackingCapability
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_supported           gdextension.MethodForClass `hash:"2240911060"`
-	start_entity_discovery gdextension.MethodForClass `hash:"3452714169"`
+	is_supported           gdunsafe.Method `hash:"2240911060"`
+	start_entity_discovery gdunsafe.Method `hash:"3452714169"`
 }
 
 func init() {
@@ -237,7 +237,7 @@ func New() Instance {
 
 func (self class) IsSupported() bool { //gd:OpenXRSpatialPlaneTrackingCapability.is_supported
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_supported), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -250,7 +250,7 @@ func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data A
 		next_snapshot_query  gdextension.Object
 		user_callback        gdunsafe.Callable
 	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.start_entity_discovery), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.start_entity_discovery, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)|(gdunsafe.ShapeCallable<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())

@@ -106,7 +106,7 @@ type Instance [1]gdclass.OpenXRSpatialComponentParentList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_parent gdextension.MethodForClass `hash:"495598643"`
+	get_parent gdunsafe.Method `hash:"495598643"`
 }
 
 func init() {
@@ -180,7 +180,7 @@ func New() Instance {
 
 func (self class) GetParent(index int64) RID.Any { //gd:OpenXRSpatialComponentParentList.get_parent
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_parent), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_parent, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

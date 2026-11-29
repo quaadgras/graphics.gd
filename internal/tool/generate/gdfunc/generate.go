@@ -370,7 +370,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		if callSelf == "" {
 			callSelf = "0"
 		}
-		fmt.Fprintf(w, "\tret, failure := gdcast.Object(%s).Call(gdcast.Method(methods.%v), packed...)\n", callSelf, method.Name)
+		fmt.Fprintf(w, "\tret, failure := gdcast.Object(%s).Call(methods.%v, packed...)\n", callSelf, method.Name)
 		fmt.Fprintf(w, "\terr := gdcast.ErrorWord(failure).Err()\n")
 		keepalives(w, classDB, method, singleton)
 		fmt.Fprintln(w, "\truntime.KeepAlive(fixed)")
@@ -429,7 +429,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 	}
 	args.WriteString("}")
 	call := func(fn string) string {
-		return fmt.Sprintf("%s[%s](gdcast.Method(methods.%v), gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", fn, unsafeResult, method.Name, shapeOf(class, method))
+		return fmt.Sprintf("%s[%s](methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", fn, unsafeResult, method.Name, shapeOf(class, method))
 	}
 	fmt.Fprintf(w, "r_args := %s\n", args.String())
 	var made string
@@ -450,7 +450,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 			made = "r_made"
 		}
 	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") {
-		made = fmt.Sprintf("jumponly.Call[%s](gdcast.Object(%s), gdcast.Method(methods.%v), gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
+		made = fmt.Sprintf("jumponly.Call[%s](gdcast.Object(%s), methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
 	} else {
 		made = "gdcast.Object(" + callSelf + ")." + call("CallShaped")
 	}
@@ -541,28 +541,28 @@ func shapeOf(class gdjson.Class, method gdjson.Method) string {
 
 func sizeOf(name, meta, gdType string) string {
 	if strings.HasPrefix(gdType, "typedarray::") {
-		return "gdextension.SizeArray"
+		return "gdunsafe.ShapeArray"
 	}
 	switch gdType {
 	case "int", "Int":
-		return "gdextension.SizeInt"
+		return "gdunsafe.ShapeInt"
 	case "float", "Float":
-		return "gdextension.SizeFloat"
+		return "gdunsafe.ShapeFloat"
 	case "bool", "Bool":
-		return "gdextension.SizeBool"
+		return "gdunsafe.ShapeBool"
 	case "StringName", "Vector2", "Vector2i", "Rect2", "Rect2i", "Vector3", "Vector3i", "Transform2D",
 		"Vector4", "Vector4i", "Plane", "Quaternion", "AABB", "Basis", "Transform3D", "Projection", "Color", "RID",
 		"NodePath", "Signal", "Array", "Dictionary", "String", "Callable", "Variant", "Object":
-		return "gdextension.Size" + gdType
+		return "gdunsafe.Shape" + gdType
 	case "PackedInt32Array", "PackedInt64Array", "PackedFloat32Array", "PackedFloat64Array", "PackedVector2Array", "PackedVector3Array", "PackedVector4Array", "PackedColorArray", "PackedStringArray", "PackedByteArray":
-		return "gdextension.SizePackedArray"
+		return "gdunsafe.ShapePackedArray"
 	// strange C++ cases
 	case "const uint8_t **", "const void*", "const uint8_t*", "const uint8_t *", "float*", "int32_t*", "void*", "uint8_t*":
-		return "gdextension.SizePointer"
+		return "gdunsafe.ShapePointer"
 	default:
 		if strings.HasPrefix(gdType, "enum::") || strings.HasPrefix(gdType, "bitfield::") {
-			return "gdextension.SizeInt"
+			return "gdunsafe.ShapeInt"
 		}
-		return "gdextension.SizeObject"
+		return "gdunsafe.ShapeObject"
 	}
 }

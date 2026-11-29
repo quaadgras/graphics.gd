@@ -105,7 +105,7 @@ type Instance [1]gdclass.JNISingleton
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	has_java_method gdextension.MethodForClass `hash:"2619796661"`
+	has_java_method gdunsafe.Method `hash:"2619796661"`
 }
 
 func init() {
@@ -179,7 +179,7 @@ func New() Instance {
 
 func (self class) HasJavaMethod(method String.Name) bool { //gd:JNISingleton.has_java_method
 	r_args := struct{ method gdunsafe.StringName }{pointers.Get(gd.InternalStringName(method))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_java_method), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_java_method, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
 	var ret = r_ret

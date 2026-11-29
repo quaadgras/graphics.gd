@@ -1855,7 +1855,7 @@ func (self class) GlobalMenuSetPopupCallbacks(menu_root String.Readable, open_ca
 		open_callback  gdunsafe.Callable
 		close_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalCallable(open_callback)), pointers.Get(gd.InternalCallable(close_callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_popup_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_popup_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(open_callback)
 	runtime.KeepAlive(close_callback)
@@ -1873,7 +1873,7 @@ func (self class) GlobalMenuAddSubmenuItem(menu_root String.Readable, label Stri
 		submenu   gdunsafe.String
 		index     int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalString(submenu)), index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_submenu_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_submenu_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(submenu)
@@ -1896,7 +1896,7 @@ func (self class) GlobalMenuAddItem(menu_root String.Readable, label String.Read
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1921,7 +1921,7 @@ func (self class) GlobalMenuAddCheckItem(menu_root String.Readable, label String
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1947,7 +1947,7 @@ func (self class) GlobalMenuAddIconItem(menu_root String.Readable, icon [1]gdcla
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_icon_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -1974,7 +1974,7 @@ func (self class) GlobalMenuAddIconCheckItem(menu_root String.Readable, icon [1]
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_icon_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -2000,7 +2000,7 @@ func (self class) GlobalMenuAddRadioCheckItem(menu_root String.Readable, label S
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_radio_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -2026,7 +2026,7 @@ func (self class) GlobalMenuAddIconRadioCheckItem(menu_root String.Readable, ico
 		accelerator  Input.Key
 		index        int64
 	}{pointers.Get(gd.InternalString(menu_root)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_icon_radio_check_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_icon_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
@@ -2054,7 +2054,7 @@ func (self class) GlobalMenuAddMultistateItem(menu_root String.Readable, label S
 		accelerator   Input.Key
 		index         int64
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_multistate_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeCallable<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_multistate_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeCallable<<24)|(gdunsafe.ShapeVariant<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -2074,7 +2074,7 @@ func (self class) GlobalMenuAddSeparator(menu_root String.Readable, index int64)
 		menu_root gdunsafe.String
 		index     int64
 	}{pointers.Get(gd.InternalString(menu_root)), index}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_add_separator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_add_separator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2090,7 +2090,7 @@ func (self class) GlobalMenuGetItemIndexFromText(menu_root String.Readable, text
 		menu_root gdunsafe.String
 		text      gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalString(text))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_text), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_index_from_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(text)
 	var ret = r_ret
@@ -2107,7 +2107,7 @@ func (self class) GlobalMenuGetItemIndexFromTag(menu_root String.Readable, tag v
 		menu_root gdunsafe.String
 		tag       gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(menu_root)), pointers.Get(gd.InternalVariant(tag))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_index_from_tag), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_index_from_tag, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tag)
 	var ret = r_ret
@@ -2124,7 +2124,7 @@ func (self class) GlobalMenuIsItemChecked(menu_root String.Readable, idx int64) 
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checked), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.global_menu_is_item_checked, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2140,7 +2140,7 @@ func (self class) GlobalMenuIsItemCheckable(menu_root String.Readable, idx int64
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.global_menu_is_item_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2156,7 +2156,7 @@ func (self class) GlobalMenuIsItemRadioCheckable(menu_root String.Readable, idx 
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_radio_checkable), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.global_menu_is_item_radio_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2172,7 +2172,7 @@ func (self class) GlobalMenuGetItemCallback(menu_root String.Readable, idx int64
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.global_menu_get_item_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2188,7 +2188,7 @@ func (self class) GlobalMenuGetItemKeyCallback(menu_root String.Readable, idx in
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](gdcast.Method(methods.global_menu_get_item_key_callback), gdunsafe.Shape(gdextension.SizeCallable|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Callable](methods.global_menu_get_item_key_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
@@ -2204,7 +2204,7 @@ func (self class) GlobalMenuGetItemTag(menu_root String.Readable, idx int64) var
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.global_menu_get_item_tag), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.global_menu_get_item_tag, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -2220,7 +2220,7 @@ func (self class) GlobalMenuGetItemText(menu_root String.Readable, idx int64) St
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_text), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.global_menu_get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2236,7 +2236,7 @@ func (self class) GlobalMenuGetItemSubmenu(menu_root String.Readable, idx int64)
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_submenu), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.global_menu_get_item_submenu, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2252,7 +2252,7 @@ func (self class) GlobalMenuGetItemAccelerator(menu_root String.Readable, idx in
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_accelerator), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_accelerator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2268,7 +2268,7 @@ func (self class) GlobalMenuIsItemDisabled(menu_root String.Readable, idx int64)
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.global_menu_is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2284,7 +2284,7 @@ func (self class) GlobalMenuIsItemHidden(menu_root String.Readable, idx int64) b
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.global_menu_is_item_hidden), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.global_menu_is_item_hidden, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2300,7 +2300,7 @@ func (self class) GlobalMenuGetItemTooltip(menu_root String.Readable, idx int64)
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.global_menu_get_item_tooltip), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.global_menu_get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -2316,7 +2316,7 @@ func (self class) GlobalMenuGetItemState(menu_root String.Readable, idx int64) i
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_state), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2332,7 +2332,7 @@ func (self class) GlobalMenuGetItemMaxStates(menu_root String.Readable, idx int6
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_max_states), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_max_states, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2348,7 +2348,7 @@ func (self class) GlobalMenuGetItemIcon(menu_root String.Readable, idx int64) [1
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.global_menu_get_item_icon), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.global_menu_get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(menu_root)
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -2364,7 +2364,7 @@ func (self class) GlobalMenuGetItemIndentationLevel(menu_root String.Readable, i
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_indentation_level), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_indentation_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2381,7 +2381,7 @@ func (self class) GlobalMenuSetItemChecked(menu_root String.Readable, idx int64,
 		idx       int64
 		checked   bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checked}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_checked), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2396,7 +2396,7 @@ func (self class) GlobalMenuSetItemCheckable(menu_root String.Readable, idx int6
 		idx       int64
 		checkable bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_checkable), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2411,7 +2411,7 @@ func (self class) GlobalMenuSetItemRadioCheckable(menu_root String.Readable, idx
 		idx       int64
 		checkable bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, checkable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_radio_checkable), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_radio_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2426,7 +2426,7 @@ func (self class) GlobalMenuSetItemCallback(menu_root String.Readable, idx int64
 		idx       int64
 		callback  gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_callback, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(callback)
 }
@@ -2442,7 +2442,7 @@ func (self class) GlobalMenuSetItemHoverCallbacks(menu_root String.Readable, idx
 		idx       int64
 		callback  gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_hover_callbacks), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_hover_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(callback)
 }
@@ -2458,7 +2458,7 @@ func (self class) GlobalMenuSetItemKeyCallback(menu_root String.Readable, idx in
 		idx          int64
 		key_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalCallable(key_callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_key_callback), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_key_callback, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(key_callback)
 }
@@ -2474,7 +2474,7 @@ func (self class) GlobalMenuSetItemTag(menu_root String.Readable, idx int64, tag
 		idx       int64
 		tag       gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalVariant(tag))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_tag), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_tag, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tag)
 }
@@ -2490,7 +2490,7 @@ func (self class) GlobalMenuSetItemText(menu_root String.Readable, idx int64, te
 		idx       int64
 		text      gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(text))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_text), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(text)
 }
@@ -2506,7 +2506,7 @@ func (self class) GlobalMenuSetItemSubmenu(menu_root String.Readable, idx int64,
 		idx       int64
 		submenu   gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(submenu))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_submenu), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_submenu, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(submenu)
 }
@@ -2522,7 +2522,7 @@ func (self class) GlobalMenuSetItemAccelerator(menu_root String.Readable, idx in
 		idx       int64
 		keycode   Input.Key
 	}{pointers.Get(gd.InternalString(menu_root)), idx, keycode}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_accelerator), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_accelerator, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2537,7 +2537,7 @@ func (self class) GlobalMenuSetItemDisabled(menu_root String.Readable, idx int64
 		idx       int64
 		disabled  bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, disabled}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_disabled), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2552,7 +2552,7 @@ func (self class) GlobalMenuSetItemHidden(menu_root String.Readable, idx int64, 
 		idx       int64
 		hidden    bool
 	}{pointers.Get(gd.InternalString(menu_root)), idx, hidden}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_hidden), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2567,7 +2567,7 @@ func (self class) GlobalMenuSetItemTooltip(menu_root String.Readable, idx int64,
 		idx       int64
 		tooltip   gdunsafe.String
 	}{pointers.Get(gd.InternalString(menu_root)), idx, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_tooltip), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(tooltip)
 }
@@ -2583,7 +2583,7 @@ func (self class) GlobalMenuSetItemState(menu_root String.Readable, idx int64, s
 		idx       int64
 		state     int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, state}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_state), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_state, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2598,7 +2598,7 @@ func (self class) GlobalMenuSetItemMaxStates(menu_root String.Readable, idx int6
 		idx        int64
 		max_states int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, max_states}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_max_states), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_max_states, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2613,7 +2613,7 @@ func (self class) GlobalMenuSetItemIcon(menu_root String.Readable, idx int64, ic
 		idx       int64
 		icon      gdextension.Object
 	}{pointers.Get(gd.InternalString(menu_root)), idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_icon), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	runtime.KeepAlive(icon[0].Anchor())
 }
@@ -2629,7 +2629,7 @@ func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, i
 		idx       int64
 		level     int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx, level}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_set_item_indentation_level), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_set_item_indentation_level, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2640,7 +2640,7 @@ func (self class) GlobalMenuSetItemIndentationLevel(menu_root String.Readable, i
 func (self class) GlobalMenuGetItemCount(menu_root String.Readable) int64 { //gd:DisplayServer.global_menu_get_item_count
 	once.Do(singleton)
 	r_args := struct{ menu_root gdunsafe.String }{pointers.Get(gd.InternalString(menu_root))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.global_menu_get_item_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.global_menu_get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 	var ret = r_ret
 	return ret
@@ -2656,7 +2656,7 @@ func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { /
 		menu_root gdunsafe.String
 		idx       int64
 	}{pointers.Get(gd.InternalString(menu_root)), idx}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_remove_item), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2667,7 +2667,7 @@ func (self class) GlobalMenuRemoveItem(menu_root String.Readable, idx int64) { /
 func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServer.global_menu_clear
 	once.Do(singleton)
 	r_args := struct{ menu_root gdunsafe.String }{pointers.Get(gd.InternalString(menu_root))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.global_menu_clear), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.global_menu_clear, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(menu_root)
 }
 
@@ -2678,7 +2678,7 @@ func (self class) GlobalMenuClear(menu_root String.Readable) { //gd:DisplayServe
 func (self class) GlobalMenuGetSystemMenuRoots() Dictionary.Any { //gd:DisplayServer.global_menu_get_system_menu_roots
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.global_menu_get_system_menu_roots), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](methods.global_menu_get_system_menu_roots, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
@@ -2692,7 +2692,7 @@ func (self class) AccessibilityCreateElement(window_id int64, role Accessibility
 		window_id int64
 		role      AccessibilityRole
 	}{window_id, role}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_element), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.accessibility_create_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2707,7 +2707,7 @@ func (self class) AccessibilityCreateSubElement(parent_rid RID.Any, role Accessi
 		role       AccessibilityRole
 		insert_pos int64
 	}{parent_rid, role, insert_pos}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_sub_element), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.accessibility_create_sub_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2724,7 +2724,7 @@ func (self class) AccessibilityCreateSubTextEditElements(parent_rid RID.Any, sha
 		insert_pos   int64
 		is_last_line bool
 	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_create_sub_text_edit_elements), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.accessibility_create_sub_text_edit_elements, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2735,7 +2735,7 @@ func (self class) AccessibilityCreateSubTextEditElements(parent_rid RID.Any, sha
 func (self class) AccessibilityHasElement(id RID.Any) bool { //gd:DisplayServer.accessibility_has_element
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.accessibility_has_element), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.accessibility_has_element, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2746,7 +2746,7 @@ func (self class) AccessibilityHasElement(id RID.Any) bool { //gd:DisplayServer.
 func (self class) AccessibilityFreeElement(id RID.Any) { //gd:DisplayServer.accessibility_free_element
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_free_element), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_free_element, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2758,7 +2758,7 @@ func (self class) AccessibilityElementSetMeta(id RID.Any, meta variant.Any) { //
 		id   RID.Any
 		meta gdunsafe.Variant
 	}{id, pointers.Get(gd.InternalVariant(meta))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_element_set_meta), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_element_set_meta, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meta)
 }
 
@@ -2768,7 +2768,7 @@ func (self class) AccessibilityElementSetMeta(id RID.Any, meta variant.Any) { //
 func (self class) AccessibilityElementGetMeta(id RID.Any) variant.Any { //gd:DisplayServer.accessibility_element_get_meta
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.accessibility_element_get_meta), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.accessibility_element_get_meta, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -2783,7 +2783,7 @@ func (self class) AccessibilitySetWindowRect(window_id int64, rect_out Rect2.Pos
 		rect_out  Rect2.PositionSize
 		rect_in   Rect2.PositionSize
 	}{window_id, rect_out, rect_in}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_set_window_rect), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_set_window_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2795,7 +2795,7 @@ func (self class) AccessibilitySetWindowFocused(window_id int64, focused bool) {
 		window_id int64
 		focused   bool
 	}{window_id, focused}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_set_window_focused), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_set_window_focused, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2804,7 +2804,7 @@ func (self class) AccessibilitySetWindowFocused(window_id int64, focused bool) {
 func (self class) AccessibilityUpdateSetFocus(id RID.Any) { //gd:DisplayServer.accessibility_update_set_focus
 	once.Do(singleton)
 	r_args := struct{ id RID.Any }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_focus), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_focus, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2813,7 +2813,7 @@ func (self class) AccessibilityUpdateSetFocus(id RID.Any) { //gd:DisplayServer.a
 func (self class) AccessibilityGetWindowRoot(window_id int64) RID.Any { //gd:DisplayServer.accessibility_get_window_root
 	once.Do(singleton)
 	r_args := struct{ window_id int64 }{window_id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.accessibility_get_window_root), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.accessibility_get_window_root, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -2827,7 +2827,7 @@ func (self class) AccessibilityUpdateSetRole(id RID.Any, role AccessibilityRole)
 		id   RID.Any
 		role AccessibilityRole
 	}{id, role}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_role), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_role, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2839,7 +2839,7 @@ func (self class) AccessibilityUpdateSetName(id RID.Any, name String.Readable) {
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_name), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_name, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 
@@ -2852,7 +2852,7 @@ func (self class) AccessibilityUpdateSetExtraInfo(id RID.Any, name String.Readab
 		id   RID.Any
 		name gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_extra_info), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_extra_info, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 
@@ -2865,7 +2865,7 @@ func (self class) AccessibilityUpdateSetDescription(id RID.Any, description Stri
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -2878,7 +2878,7 @@ func (self class) AccessibilityUpdateSetValue(id RID.Any, value String.Readable)
 		id    RID.Any
 		value gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(value))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
 }
 
@@ -2891,7 +2891,7 @@ func (self class) AccessibilityUpdateSetTooltip(id RID.Any, tooltip String.Reada
 		id      RID.Any
 		tooltip gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(tooltip))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_tooltip), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 
@@ -2904,7 +2904,7 @@ func (self class) AccessibilityUpdateSetBounds(id RID.Any, rect Rect2.PositionSi
 		id   RID.Any
 		rect Rect2.PositionSize
 	}{id, rect}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_bounds), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_bounds, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2916,7 +2916,7 @@ func (self class) AccessibilityUpdateSetTransform(id RID.Any, transform Transfor
 		id        RID.Any
 		transform Transform2D.OriginXY
 	}{id, transform}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2928,7 +2928,7 @@ func (self class) AccessibilityUpdateAddChild(id RID.Any, child_id RID.Any) { //
 		id       RID.Any
 		child_id RID.Any
 	}{id, child_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_child), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_child, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2940,7 +2940,7 @@ func (self class) AccessibilityUpdateAddRelatedControls(id RID.Any, related_id R
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_controls), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_controls, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2952,7 +2952,7 @@ func (self class) AccessibilityUpdateAddRelatedDetails(id RID.Any, related_id RI
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_details), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_details, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2964,7 +2964,7 @@ func (self class) AccessibilityUpdateAddRelatedDescribedBy(id RID.Any, related_i
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_described_by), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_described_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2976,7 +2976,7 @@ func (self class) AccessibilityUpdateAddRelatedFlowTo(id RID.Any, related_id RID
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_flow_to), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_flow_to, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -2988,7 +2988,7 @@ func (self class) AccessibilityUpdateAddRelatedLabeledBy(id RID.Any, related_id 
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_labeled_by), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_labeled_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3000,7 +3000,7 @@ func (self class) AccessibilityUpdateAddRelatedRadioGroup(id RID.Any, related_id
 		id         RID.Any
 		related_id RID.Any
 	}{id, related_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_related_radio_group), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_related_radio_group, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3012,7 +3012,7 @@ func (self class) AccessibilityUpdateSetActiveDescendant(id RID.Any, other_id RI
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_active_descendant), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_active_descendant, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3024,7 +3024,7 @@ func (self class) AccessibilityUpdateSetNextOnLine(id RID.Any, other_id RID.Any)
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_next_on_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_next_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3036,7 +3036,7 @@ func (self class) AccessibilityUpdateSetPreviousOnLine(id RID.Any, other_id RID.
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_previous_on_line), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_previous_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3048,7 +3048,7 @@ func (self class) AccessibilityUpdateSetMemberOf(id RID.Any, group_id RID.Any) {
 		id       RID.Any
 		group_id RID.Any
 	}{id, group_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_member_of), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_member_of, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3060,7 +3060,7 @@ func (self class) AccessibilityUpdateSetInPageLinkTarget(id RID.Any, other_id RI
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_in_page_link_target), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_in_page_link_target, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3072,7 +3072,7 @@ func (self class) AccessibilityUpdateSetErrorMessage(id RID.Any, other_id RID.An
 		id       RID.Any
 		other_id RID.Any
 	}{id, other_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_error_message), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_error_message, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3084,7 +3084,7 @@ func (self class) AccessibilityUpdateSetLive(id RID.Any, live AccessibilityLiveM
 		id   RID.Any
 		live AccessibilityLiveMode
 	}{id, live}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_live), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_live, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3097,7 +3097,7 @@ func (self class) AccessibilityUpdateAddAction(id RID.Any, action AccessibilityA
 		action   AccessibilityAction
 		callable gdunsafe.Callable
 	}{id, action, pointers.Get(gd.InternalCallable(callable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 
@@ -3111,7 +3111,7 @@ func (self class) AccessibilityUpdateAddCustomAction(id RID.Any, action_id int64
 		action_id          int64
 		action_description gdunsafe.String
 	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_add_custom_action), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_add_custom_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
 }
 
@@ -3124,7 +3124,7 @@ func (self class) AccessibilityUpdateSetTableRowCount(id RID.Any, count int64) {
 		id    RID.Any
 		count int64
 	}{id, count}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_row_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_row_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3136,7 +3136,7 @@ func (self class) AccessibilityUpdateSetTableColumnCount(id RID.Any, count int64
 		id    RID.Any
 		count int64
 	}{id, count}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_column_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_column_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3148,7 +3148,7 @@ func (self class) AccessibilityUpdateSetTableRowIndex(id RID.Any, index int64) {
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_row_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_row_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3160,7 +3160,7 @@ func (self class) AccessibilityUpdateSetTableColumnIndex(id RID.Any, index int64
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_column_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_column_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3173,7 +3173,7 @@ func (self class) AccessibilityUpdateSetTableCellPosition(id RID.Any, row_index 
 		row_index    int64
 		column_index int64
 	}{id, row_index, column_index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_cell_position), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_cell_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3186,7 +3186,7 @@ func (self class) AccessibilityUpdateSetTableCellSpan(id RID.Any, row_span int64
 		row_span    int64
 		column_span int64
 	}{id, row_span, column_span}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_table_cell_span), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_table_cell_span, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3198,7 +3198,7 @@ func (self class) AccessibilityUpdateSetListItemCount(id RID.Any, size int64) { 
 		id   RID.Any
 		size int64
 	}{id, size}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_count), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3210,7 +3210,7 @@ func (self class) AccessibilityUpdateSetListItemIndex(id RID.Any, index int64) {
 		id    RID.Any
 		index int64
 	}{id, index}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_index), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_item_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3222,7 +3222,7 @@ func (self class) AccessibilityUpdateSetListItemLevel(id RID.Any, level int64) {
 		id    RID.Any
 		level int64
 	}{id, level}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_level), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_item_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3234,7 +3234,7 @@ func (self class) AccessibilityUpdateSetListItemSelected(id RID.Any, selected bo
 		id       RID.Any
 		selected bool
 	}{id, selected}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_selected), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_item_selected, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3246,7 +3246,7 @@ func (self class) AccessibilityUpdateSetListItemExpanded(id RID.Any, expanded bo
 		id       RID.Any
 		expanded bool
 	}{id, expanded}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_item_expanded), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_item_expanded, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3258,7 +3258,7 @@ func (self class) AccessibilityUpdateSetPopupType(id RID.Any, popup Accessibilit
 		id    RID.Any
 		popup AccessibilityPopupType
 	}{id, popup}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_popup_type), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_popup_type, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3270,7 +3270,7 @@ func (self class) AccessibilityUpdateSetChecked(id RID.Any, checekd bool) { //gd
 		id      RID.Any
 		checekd bool
 	}{id, checekd}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_checked), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3282,7 +3282,7 @@ func (self class) AccessibilityUpdateSetNumValue(id RID.Any, position float64) {
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_num_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3295,7 +3295,7 @@ func (self class) AccessibilityUpdateSetNumRange(id RID.Any, min float64, max fl
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_num_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3307,7 +3307,7 @@ func (self class) AccessibilityUpdateSetNumStep(id RID.Any, step float64) { //gd
 		id   RID.Any
 		step float64
 	}{id, step}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_step), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_num_step, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3319,7 +3319,7 @@ func (self class) AccessibilityUpdateSetNumJump(id RID.Any, jump float64) { //gd
 		id   RID.Any
 		jump float64
 	}{id, jump}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_num_jump), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_num_jump, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3331,7 +3331,7 @@ func (self class) AccessibilityUpdateSetScrollX(id RID.Any, position float64) { 
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_x), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_scroll_x, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3344,7 +3344,7 @@ func (self class) AccessibilityUpdateSetScrollXRange(id RID.Any, min float64, ma
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_x_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_scroll_x_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3356,7 +3356,7 @@ func (self class) AccessibilityUpdateSetScrollY(id RID.Any, position float64) { 
 		id       RID.Any
 		position float64
 	}{id, position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_y), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_scroll_y, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3369,7 +3369,7 @@ func (self class) AccessibilityUpdateSetScrollYRange(id RID.Any, min float64, ma
 		min float64
 		max float64
 	}{id, min, max}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_scroll_y_range), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_scroll_y_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3383,7 +3383,7 @@ func (self class) AccessibilityUpdateSetTextDecorations(id RID.Any, underline bo
 		strikethrough bool
 		overline      bool
 	}{id, underline, strikethrough, overline}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_decorations), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_text_decorations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3395,7 +3395,7 @@ func (self class) AccessibilityUpdateSetTextAlign(id RID.Any, align GUI.Horizont
 		id    RID.Any
 		align GUI.HorizontalAlignment
 	}{id, align}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_align), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_text_align, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3410,7 +3410,7 @@ func (self class) AccessibilityUpdateSetTextSelection(id RID.Any, text_start_id 
 		text_end_id   RID.Any
 		end_char      int64
 	}{id, text_start_id, start_char, text_end_id, end_char}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_selection), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_text_selection, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3423,7 +3423,7 @@ func (self class) AccessibilityUpdateSetFlag(id RID.Any, flag AccessibilityFlags
 		flag  AccessibilityFlags
 		value bool
 	}{id, flag, value}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3435,7 +3435,7 @@ func (self class) AccessibilityUpdateSetClassname(id RID.Any, classname String.R
 		id        RID.Any
 		classname gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(classname))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_classname), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_classname, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
 }
 
@@ -3448,7 +3448,7 @@ func (self class) AccessibilityUpdateSetPlaceholder(id RID.Any, placeholder Stri
 		id          RID.Any
 		placeholder gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(placeholder))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_placeholder), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_placeholder, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
 }
 
@@ -3461,7 +3461,7 @@ func (self class) AccessibilityUpdateSetLanguage(id RID.Any, language String.Rea
 		id       RID.Any
 		language gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(language))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_language), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_language, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 }
 
@@ -3474,7 +3474,7 @@ func (self class) AccessibilityUpdateSetTextOrientation(id RID.Any, vertical boo
 		id       RID.Any
 		vertical bool
 	}{id, vertical}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_text_orientation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_text_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3486,7 +3486,7 @@ func (self class) AccessibilityUpdateSetListOrientation(id RID.Any, vertical boo
 		id       RID.Any
 		vertical bool
 	}{id, vertical}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_list_orientation), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_list_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3498,7 +3498,7 @@ func (self class) AccessibilityUpdateSetShortcut(id RID.Any, shortcut String.Rea
 		id       RID.Any
 		shortcut gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(shortcut))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_shortcut), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
 }
 
@@ -3511,7 +3511,7 @@ func (self class) AccessibilityUpdateSetUrl(id RID.Any, url String.Readable) { /
 		id  RID.Any
 		url gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(url))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_url), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_url, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
 }
 
@@ -3524,7 +3524,7 @@ func (self class) AccessibilityUpdateSetRoleDescription(id RID.Any, description 
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_role_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -3537,7 +3537,7 @@ func (self class) AccessibilityUpdateSetStateDescription(id RID.Any, description
 		id          RID.Any
 		description gdunsafe.String
 	}{id, pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_state_description), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_state_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 
@@ -3550,7 +3550,7 @@ func (self class) AccessibilityUpdateSetColorValue(id RID.Any, color Color.RGBA)
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_color_value), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_color_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3562,7 +3562,7 @@ func (self class) AccessibilityUpdateSetBackgroundColor(id RID.Any, color Color.
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_background_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_background_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Use [AccessibilityServer] instead.
@@ -3574,5 +3574,5 @@ func (self class) AccessibilityUpdateSetForegroundColor(id RID.Any, color Color.
 		id    RID.Any
 		color Color.RGBA
 	}{id, color}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.accessibility_update_set_foreground_color), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.accessibility_update_set_foreground_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }

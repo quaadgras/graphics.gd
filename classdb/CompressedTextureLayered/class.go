@@ -112,8 +112,8 @@ type Instance [1]gdclass.CompressedTextureLayered
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	load          gdextension.MethodForClass `hash:"166001499"`
-	get_load_path gdextension.MethodForClass `hash:"201670096"`
+	load          gdunsafe.Method `hash:"166001499"`
+	get_load_path gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -193,7 +193,7 @@ func (self Instance) SetLoadPath(value string) Instance { //gd:CompressedTexture
 
 func (self class) Load(path String.Readable) Error.Code { //gd:CompressedTextureLayered.load
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -201,7 +201,7 @@ func (self class) Load(path String.Readable) Error.Code { //gd:CompressedTexture
 }
 func (self class) GetLoadPath() String.Readable { //gd:CompressedTextureLayered.get_load_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_load_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_load_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

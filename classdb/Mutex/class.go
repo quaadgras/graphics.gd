@@ -115,9 +115,9 @@ type Instance [1]gdclass.Mutex
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	lock     gdextension.MethodForClass `hash:"3218959716"`
-	try_lock gdextension.MethodForClass `hash:"2240911060"`
-	unlock   gdextension.MethodForClass `hash:"3218959716"`
+	lock     gdunsafe.Method `hash:"3218959716"`
+	try_lock gdunsafe.Method `hash:"2240911060"`
+	unlock   gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -222,19 +222,19 @@ func New() Instance {
 
 func (self class) Lock() { //gd:Mutex.lock
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.lock), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.lock, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TryLock() bool { //gd:Mutex.try_lock
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.try_lock), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.try_lock, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Unlock() { //gd:Mutex.unlock
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.unlock), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.unlock, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsMutex() Advanced           { return Advanced(o) }

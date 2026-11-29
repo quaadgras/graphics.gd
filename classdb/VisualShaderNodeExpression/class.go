@@ -113,8 +113,8 @@ type Instance [1]gdclass.VisualShaderNodeExpression
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_expression gdextension.MethodForClass `hash:"83702148"`
-	get_expression gdextension.MethodForClass `hash:"201670096"`
+	set_expression gdunsafe.Method `hash:"83702148"`
+	get_expression gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -194,13 +194,13 @@ func (self Instance) SetExpression(value string) Instance { //gd:VisualShaderNod
 
 func (self class) SetExpression(expression String.Readable) { //gd:VisualShaderNodeExpression.set_expression
 	r_args := struct{ expression gdunsafe.String }{pointers.Get(gd.InternalString(expression))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_expression), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_expression, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(expression)
 }
 func (self class) GetExpression() String.Readable { //gd:VisualShaderNodeExpression.get_expression
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_expression), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_expression, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

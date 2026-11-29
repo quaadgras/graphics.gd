@@ -144,74 +144,74 @@ type Instance [1]gdclass.FileAccess
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	open                          gdextension.MethodForClass `hash:"1247358404"`
-	open_encrypted                gdextension.MethodForClass `hash:"788003459"`
-	open_encrypted_with_pass      gdextension.MethodForClass `hash:"790283377"`
-	open_compressed               gdextension.MethodForClass `hash:"3686439335"`
-	get_open_error                gdextension.MethodForClass `hash:"166280745"`
-	create_temp                   gdextension.MethodForClass `hash:"171914364"`
-	get_file_as_bytes             gdextension.MethodForClass `hash:"659035735"`
-	get_file_as_string            gdextension.MethodForClass `hash:"1703090593"`
-	resize                        gdextension.MethodForClass `hash:"844576869"`
-	flush                         gdextension.MethodForClass `hash:"3218959716"`
-	get_path                      gdextension.MethodForClass `hash:"201670096"`
-	get_path_absolute             gdextension.MethodForClass `hash:"201670096"`
-	is_open                       gdextension.MethodForClass `hash:"36873697"`
-	seek                          gdextension.MethodForClass `hash:"1286410249"`
-	seek_end                      gdextension.MethodForClass `hash:"1995695955"`
-	get_position                  gdextension.MethodForClass `hash:"3905245786"`
-	get_length                    gdextension.MethodForClass `hash:"3905245786"`
-	eof_reached                   gdextension.MethodForClass `hash:"36873697"`
-	get_8                         gdextension.MethodForClass `hash:"3905245786"`
-	get_16                        gdextension.MethodForClass `hash:"3905245786"`
-	get_32                        gdextension.MethodForClass `hash:"3905245786"`
-	get_64                        gdextension.MethodForClass `hash:"3905245786"`
-	get_half                      gdextension.MethodForClass `hash:"1740695150"`
-	get_float                     gdextension.MethodForClass `hash:"1740695150"`
-	get_double                    gdextension.MethodForClass `hash:"1740695150"`
-	get_real                      gdextension.MethodForClass `hash:"1740695150"`
-	get_buffer                    gdextension.MethodForClass `hash:"4131300905"`
-	get_line                      gdextension.MethodForClass `hash:"201670096"`
-	get_csv_line                  gdextension.MethodForClass `hash:"2358116058"`
-	get_as_text                   gdextension.MethodForClass `hash:"201670096"`
-	get_md5                       gdextension.MethodForClass `hash:"1703090593"`
-	get_sha256                    gdextension.MethodForClass `hash:"1703090593"`
-	is_big_endian                 gdextension.MethodForClass `hash:"36873697"`
-	set_big_endian                gdextension.MethodForClass `hash:"2586408642"`
-	get_error                     gdextension.MethodForClass `hash:"3185525595"`
-	get_var                       gdextension.MethodForClass `hash:"189129690"`
-	store_8                       gdextension.MethodForClass `hash:"3067735520"`
-	store_16                      gdextension.MethodForClass `hash:"3067735520"`
-	store_32                      gdextension.MethodForClass `hash:"3067735520"`
-	store_64                      gdextension.MethodForClass `hash:"3067735520"`
-	store_half                    gdextension.MethodForClass `hash:"330693286"`
-	store_float                   gdextension.MethodForClass `hash:"330693286"`
-	store_double                  gdextension.MethodForClass `hash:"330693286"`
-	store_real                    gdextension.MethodForClass `hash:"330693286"`
-	store_buffer                  gdextension.MethodForClass `hash:"114037665"`
-	store_line                    gdextension.MethodForClass `hash:"2323990056"`
-	store_csv_line                gdextension.MethodForClass `hash:"1611473434"`
-	store_string                  gdextension.MethodForClass `hash:"2323990056"`
-	store_var                     gdextension.MethodForClass `hash:"117357437"`
-	store_pascal_string           gdextension.MethodForClass `hash:"2323990056"`
-	get_pascal_string             gdextension.MethodForClass `hash:"2841200299"`
-	close                         gdextension.MethodForClass `hash:"3218959716"`
-	file_exists                   gdextension.MethodForClass `hash:"2323990056"`
-	get_modified_time             gdextension.MethodForClass `hash:"1597066294"`
-	get_access_time               gdextension.MethodForClass `hash:"1597066294"`
-	get_size                      gdextension.MethodForClass `hash:"1597066294"`
-	get_unix_permissions          gdextension.MethodForClass `hash:"524341837"`
-	set_unix_permissions          gdextension.MethodForClass `hash:"846038644"`
-	get_hidden_attribute          gdextension.MethodForClass `hash:"2323990056"`
-	set_hidden_attribute          gdextension.MethodForClass `hash:"2892558115"`
-	set_read_only_attribute       gdextension.MethodForClass `hash:"2892558115"`
-	get_read_only_attribute       gdextension.MethodForClass `hash:"2323990056"`
-	get_extended_attribute        gdextension.MethodForClass `hash:"955893464"`
-	get_extended_attribute_string gdextension.MethodForClass `hash:"1218461987"`
-	set_extended_attribute        gdextension.MethodForClass `hash:"2643421469"`
-	set_extended_attribute_string gdextension.MethodForClass `hash:"699024349"`
-	remove_extended_attribute     gdextension.MethodForClass `hash:"852856452"`
-	get_extended_attributes_list  gdextension.MethodForClass `hash:"3538744774"`
+	open                          gdunsafe.Method `hash:"1247358404"`
+	open_encrypted                gdunsafe.Method `hash:"788003459"`
+	open_encrypted_with_pass      gdunsafe.Method `hash:"790283377"`
+	open_compressed               gdunsafe.Method `hash:"3686439335"`
+	get_open_error                gdunsafe.Method `hash:"166280745"`
+	create_temp                   gdunsafe.Method `hash:"171914364"`
+	get_file_as_bytes             gdunsafe.Method `hash:"659035735"`
+	get_file_as_string            gdunsafe.Method `hash:"1703090593"`
+	resize                        gdunsafe.Method `hash:"844576869"`
+	flush                         gdunsafe.Method `hash:"3218959716"`
+	get_path                      gdunsafe.Method `hash:"201670096"`
+	get_path_absolute             gdunsafe.Method `hash:"201670096"`
+	is_open                       gdunsafe.Method `hash:"36873697"`
+	seek                          gdunsafe.Method `hash:"1286410249"`
+	seek_end                      gdunsafe.Method `hash:"1995695955"`
+	get_position                  gdunsafe.Method `hash:"3905245786"`
+	get_length                    gdunsafe.Method `hash:"3905245786"`
+	eof_reached                   gdunsafe.Method `hash:"36873697"`
+	get_8                         gdunsafe.Method `hash:"3905245786"`
+	get_16                        gdunsafe.Method `hash:"3905245786"`
+	get_32                        gdunsafe.Method `hash:"3905245786"`
+	get_64                        gdunsafe.Method `hash:"3905245786"`
+	get_half                      gdunsafe.Method `hash:"1740695150"`
+	get_float                     gdunsafe.Method `hash:"1740695150"`
+	get_double                    gdunsafe.Method `hash:"1740695150"`
+	get_real                      gdunsafe.Method `hash:"1740695150"`
+	get_buffer                    gdunsafe.Method `hash:"4131300905"`
+	get_line                      gdunsafe.Method `hash:"201670096"`
+	get_csv_line                  gdunsafe.Method `hash:"2358116058"`
+	get_as_text                   gdunsafe.Method `hash:"201670096"`
+	get_md5                       gdunsafe.Method `hash:"1703090593"`
+	get_sha256                    gdunsafe.Method `hash:"1703090593"`
+	is_big_endian                 gdunsafe.Method `hash:"36873697"`
+	set_big_endian                gdunsafe.Method `hash:"2586408642"`
+	get_error                     gdunsafe.Method `hash:"3185525595"`
+	get_var                       gdunsafe.Method `hash:"189129690"`
+	store_8                       gdunsafe.Method `hash:"3067735520"`
+	store_16                      gdunsafe.Method `hash:"3067735520"`
+	store_32                      gdunsafe.Method `hash:"3067735520"`
+	store_64                      gdunsafe.Method `hash:"3067735520"`
+	store_half                    gdunsafe.Method `hash:"330693286"`
+	store_float                   gdunsafe.Method `hash:"330693286"`
+	store_double                  gdunsafe.Method `hash:"330693286"`
+	store_real                    gdunsafe.Method `hash:"330693286"`
+	store_buffer                  gdunsafe.Method `hash:"114037665"`
+	store_line                    gdunsafe.Method `hash:"2323990056"`
+	store_csv_line                gdunsafe.Method `hash:"1611473434"`
+	store_string                  gdunsafe.Method `hash:"2323990056"`
+	store_var                     gdunsafe.Method `hash:"117357437"`
+	store_pascal_string           gdunsafe.Method `hash:"2323990056"`
+	get_pascal_string             gdunsafe.Method `hash:"2841200299"`
+	close                         gdunsafe.Method `hash:"3218959716"`
+	file_exists                   gdunsafe.Method `hash:"2323990056"`
+	get_modified_time             gdunsafe.Method `hash:"1597066294"`
+	get_access_time               gdunsafe.Method `hash:"1597066294"`
+	get_size                      gdunsafe.Method `hash:"1597066294"`
+	get_unix_permissions          gdunsafe.Method `hash:"524341837"`
+	set_unix_permissions          gdunsafe.Method `hash:"846038644"`
+	get_hidden_attribute          gdunsafe.Method `hash:"2323990056"`
+	set_hidden_attribute          gdunsafe.Method `hash:"2892558115"`
+	set_read_only_attribute       gdunsafe.Method `hash:"2892558115"`
+	get_read_only_attribute       gdunsafe.Method `hash:"2323990056"`
+	get_extended_attribute        gdunsafe.Method `hash:"955893464"`
+	get_extended_attribute_string gdunsafe.Method `hash:"1218461987"`
+	set_extended_attribute        gdunsafe.Method `hash:"2643421469"`
+	set_extended_attribute_string gdunsafe.Method `hash:"699024349"`
+	remove_extended_attribute     gdunsafe.Method `hash:"852856452"`
+	get_extended_attributes_list  gdunsafe.Method `hash:"3538744774"`
 }
 
 func init() {
@@ -1105,7 +1105,7 @@ func (self class) Open(path String.Readable, flags ModeFlags) [1]gdclass.FileAcc
 		path  gdunsafe.String
 		flags ModeFlags
 	}{pointers.Get(gd.InternalString(path)), flags}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.open), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.open, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.FileAccess{gdclass.NewFileAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -1117,7 +1117,7 @@ func (self class) OpenEncrypted(path String.Readable, mode_flags ModeFlags, key 
 		key        gdunsafe.PackedArray[byte]
 		iv         gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalString(path)), mode_flags, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](key.Array))), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](iv.Array)))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.open_encrypted), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.open_encrypted, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(key)
 	runtime.KeepAlive(iv)
@@ -1130,7 +1130,7 @@ func (self class) OpenEncryptedWithPass(path String.Readable, mode_flags ModeFla
 		mode_flags ModeFlags
 		pass       gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), mode_flags, pointers.Get(gd.InternalString(pass))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.open_encrypted_with_pass), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.open_encrypted_with_pass, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(pass)
 	var ret = [1]gdclass.FileAccess{gdclass.NewFileAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -1142,14 +1142,14 @@ func (self class) OpenCompressed(path String.Readable, mode_flags ModeFlags, com
 		mode_flags       ModeFlags
 		compression_mode CompressionMode
 	}{pointers.Get(gd.InternalString(path)), mode_flags, compression_mode}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.open_compressed), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.open_compressed, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
 	var ret = [1]gdclass.FileAccess{gdclass.NewFileAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetOpenError() Error.Code { //gd:FileAccess.get_open_error
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(0), gdcast.Method(methods.get_open_error), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(0), methods.get_open_error, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
@@ -1160,7 +1160,7 @@ func (self class) CreateTemp(mode_flags ModeFlags, prefix String.Readable, exten
 		extension  gdunsafe.String
 		keep       bool
 	}{mode_flags, pointers.Get(gd.InternalString(prefix)), pointers.Get(gd.InternalString(extension)), keep}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_temp), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(0).CallShaped[gdunsafe.Object](methods.create_temp, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(prefix)
 	runtime.KeepAlive(extension)
 	var ret = [1]gdclass.FileAccess{gdclass.NewFileAccess(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -1168,155 +1168,155 @@ func (self class) CreateTemp(mode_flags ModeFlags, prefix String.Readable, exten
 }
 func (self class) GetFileAsBytes(path String.Readable) Packed.Bytes { //gd:FileAccess.get_file_as_bytes
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_file_as_bytes), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](methods.get_file_as_bytes, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetFileAsString(path String.Readable) String.Readable { //gd:FileAccess.get_file_as_string
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_file_as_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_file_as_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) Resize(length int64) Error.Code { //gd:FileAccess.resize
 	r_args := struct{ length int64 }{length}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.resize), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.resize, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Flush() { //gd:FileAccess.flush
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.flush), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.flush, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPath() String.Readable { //gd:FileAccess.get_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetPathAbsolute() String.Readable { //gd:FileAccess.get_path_absolute
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_path_absolute), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_path_absolute, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsOpen() bool { //gd:FileAccess.is_open
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_open), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_open, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SeekTo(position int64) { //gd:FileAccess.seek
 	r_args := struct{ position int64 }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.seek), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekEnd(position int64) { //gd:FileAccess.seek_end
 	r_args := struct{ position int64 }{position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.seek_end), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.seek_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() int64 { //gd:FileAccess.get_position
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_position), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_position, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLength() int64 { //gd:FileAccess.get_length
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_length), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EofReached() bool { //gd:FileAccess.eof_reached
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.eof_reached), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.eof_reached, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Get8() int64 { //gd:FileAccess.get_8
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_8), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_8, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Get16() int64 { //gd:FileAccess.get_16
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_16), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_16, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Get32() int64 { //gd:FileAccess.get_32
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_32), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_32, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Get64() int64 { //gd:FileAccess.get_64
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_64), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_64, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetHalf() float64 { //gd:FileAccess.get_half
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_half), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_half, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFloat() float64 { //gd:FileAccess.get_float
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_float), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_float, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDouble() float64 { //gd:FileAccess.get_double
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_double), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_double, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetReal() float64 { //gd:FileAccess.get_real
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_real), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_real, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBuffer(length int64) Packed.Bytes { //gd:FileAccess.get_buffer
 	r_args := struct{ length int64 }{length}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_buffer), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.get_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetLine() String.Readable { //gd:FileAccess.get_line
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_line), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_line, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCsvLine(delim String.Readable) Packed.Strings { //gd:FileAccess.get_csv_line
 	r_args := struct{ delim gdunsafe.String }{pointers.Get(gd.InternalString(delim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_csv_line), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_csv_line, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(delim)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
@@ -1324,110 +1324,110 @@ func (self class) GetCsvLine(delim String.Readable) Packed.Strings { //gd:FileAc
 }
 func (self class) GetAsText() String.Readable { //gd:FileAccess.get_as_text
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_as_text), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_as_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetMd5(path String.Readable) String.Readable { //gd:FileAccess.get_md5
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_md5), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_md5, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSha256(path String.Readable) String.Readable { //gd:FileAccess.get_sha256
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_sha256), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_sha256, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsBigEndian() bool { //gd:FileAccess.is_big_endian
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_big_endian), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_big_endian, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBigEndian(big_endian bool) { //gd:FileAccess.set_big_endian
 	r_args := struct{ big_endian bool }{big_endian}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_big_endian), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_big_endian, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetError() Error.Code { //gd:FileAccess.get_error
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_error), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_error, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetVar(allow_objects bool) variant.Any { //gd:FileAccess.get_var
 	r_args := struct{ allow_objects bool }{allow_objects}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_var), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_var, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) Store8(value int64) bool { //gd:FileAccess.store_8
 	r_args := struct{ value int64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_8), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_8, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Store16(value int64) bool { //gd:FileAccess.store_16
 	r_args := struct{ value int64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_16), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_16, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Store32(value int64) bool { //gd:FileAccess.store_32
 	r_args := struct{ value int64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_32), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_32, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Store64(value int64) bool { //gd:FileAccess.store_64
 	r_args := struct{ value int64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_64), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_64, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StoreHalf(value float64) bool { //gd:FileAccess.store_half
 	r_args := struct{ value float64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_half), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_half, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StoreFloat(value float64) bool { //gd:FileAccess.store_float
 	r_args := struct{ value float64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_float), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_float, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StoreDouble(value float64) bool { //gd:FileAccess.store_double
 	r_args := struct{ value float64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_double), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_double, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StoreReal(value float64) bool { //gd:FileAccess.store_real
 	r_args := struct{ value float64 }{value}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_real), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_real, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StoreBuffer(buffer Packed.Bytes) bool { //gd:FileAccess.store_buffer
 	r_args := struct{ buffer gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_buffer), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_buffer, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 	var ret = r_ret
@@ -1435,7 +1435,7 @@ func (self class) StoreBuffer(buffer Packed.Bytes) bool { //gd:FileAccess.store_
 }
 func (self class) StoreLine(line String.Readable) bool { //gd:FileAccess.store_line
 	r_args := struct{ line gdunsafe.String }{pointers.Get(gd.InternalString(line))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_line), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_line, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(line)
 	var ret = r_ret
@@ -1446,7 +1446,7 @@ func (self class) StoreCsvLine(values Packed.Strings, delim String.Readable) boo
 		values gdunsafe.PackedArray[gdunsafe.String]
 		delim  gdunsafe.String
 	}{pointers.Get(gd.InternalPackedStrings(values)), pointers.Get(gd.InternalString(delim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_csv_line), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_csv_line, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(values)
 	runtime.KeepAlive(delim)
@@ -1455,7 +1455,7 @@ func (self class) StoreCsvLine(values Packed.Strings, delim String.Readable) boo
 }
 func (self class) StoreString(s String.Readable) bool { //gd:FileAccess.store_string
 	r_args := struct{ s gdunsafe.String }{pointers.Get(gd.InternalString(s))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_string), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_string, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(s)
 	var ret = r_ret
@@ -1466,7 +1466,7 @@ func (self class) StoreVar(value variant.Any, full_objects bool) bool { //gd:Fil
 		value        gdunsafe.Variant
 		full_objects bool
 	}{pointers.Get(gd.InternalVariant(value)), full_objects}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_var), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_var, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 	var ret = r_ret
@@ -1474,7 +1474,7 @@ func (self class) StoreVar(value variant.Any, full_objects bool) bool { //gd:Fil
 }
 func (self class) StorePascalString(s String.Readable) bool { //gd:FileAccess.store_pascal_string
 	r_args := struct{ s gdunsafe.String }{pointers.Get(gd.InternalString(s))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.store_pascal_string), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.store_pascal_string, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(s)
 	var ret = r_ret
@@ -1482,47 +1482,47 @@ func (self class) StorePascalString(s String.Readable) bool { //gd:FileAccess.st
 }
 func (self class) GetPascalString() String.Readable { //gd:FileAccess.get_pascal_string
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_pascal_string), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_pascal_string, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) Close() { //gd:FileAccess.close
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.close), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.close, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FileExists(path String.Readable) bool { //gd:FileAccess.file_exists
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.file_exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.file_exists, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetModifiedTime(file String.Readable) int64 { //gd:FileAccess.get_modified_time
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.get_modified_time), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.get_modified_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAccessTime(file String.Readable) int64 { //gd:FileAccess.get_access_time
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.get_access_time), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.get_access_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSize(file String.Readable) int64 { //gd:FileAccess.get_size
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUnixPermissions(file String.Readable) UnixPermissionFlags { //gd:FileAccess.get_unix_permissions
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.To[UnixPermissionFlags](gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.get_unix_permissions), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[UnixPermissionFlags](gdcast.Object(0).CallShaped[int64](methods.get_unix_permissions, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
@@ -1532,14 +1532,14 @@ func (self class) SetUnixPermissions(file String.Readable, permissions UnixPermi
 		file        gdunsafe.String
 		permissions UnixPermissionFlags
 	}{pointers.Get(gd.InternalString(file)), permissions}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.set_unix_permissions), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.set_unix_permissions, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetHiddenAttribute(file String.Readable) bool { //gd:FileAccess.get_hidden_attribute
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.get_hidden_attribute), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.get_hidden_attribute, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
@@ -1549,7 +1549,7 @@ func (self class) SetHiddenAttribute(file String.Readable, hidden bool) Error.Co
 		file   gdunsafe.String
 		hidden bool
 	}{pointers.Get(gd.InternalString(file)), hidden}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.set_hidden_attribute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.set_hidden_attribute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -1559,14 +1559,14 @@ func (self class) SetReadOnlyAttribute(file String.Readable, ro bool) Error.Code
 		file gdunsafe.String
 		ro   bool
 	}{pointers.Get(gd.InternalString(file)), ro}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.set_read_only_attribute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.set_read_only_attribute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetReadOnlyAttribute(file String.Readable) bool { //gd:FileAccess.get_read_only_attribute
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[bool](gdcast.Method(methods.get_read_only_attribute), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[bool](methods.get_read_only_attribute, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = r_ret
 	return ret
@@ -1576,7 +1576,7 @@ func (self class) GetExtendedAttribute(file String.Readable, attribute_name Stri
 		file           gdunsafe.String
 		attribute_name gdunsafe.String
 	}{pointers.Get(gd.InternalString(file)), pointers.Get(gd.InternalString(attribute_name))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_extended_attribute), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[byte]](methods.get_extended_attribute, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	runtime.KeepAlive(attribute_name)
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
@@ -1587,7 +1587,7 @@ func (self class) GetExtendedAttributeString(file String.Readable, attribute_nam
 		file           gdunsafe.String
 		attribute_name gdunsafe.String
 	}{pointers.Get(gd.InternalString(file)), pointers.Get(gd.InternalString(attribute_name))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](gdcast.Method(methods.get_extended_attribute_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.String](methods.get_extended_attribute_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	runtime.KeepAlive(attribute_name)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -1599,7 +1599,7 @@ func (self class) SetExtendedAttribute(file String.Readable, attribute_name Stri
 		attribute_name gdunsafe.String
 		data           gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalString(file)), pointers.Get(gd.InternalString(attribute_name)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.set_extended_attribute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.set_extended_attribute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	runtime.KeepAlive(attribute_name)
 	runtime.KeepAlive(data)
@@ -1612,7 +1612,7 @@ func (self class) SetExtendedAttributeString(file String.Readable, attribute_nam
 		attribute_name gdunsafe.String
 		data           gdunsafe.String
 	}{pointers.Get(gd.InternalString(file)), pointers.Get(gd.InternalString(attribute_name)), pointers.Get(gd.InternalString(data))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.set_extended_attribute_string), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.set_extended_attribute_string, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	runtime.KeepAlive(attribute_name)
 	runtime.KeepAlive(data)
@@ -1624,7 +1624,7 @@ func (self class) RemoveExtendedAttribute(file String.Readable, attribute_name S
 		file           gdunsafe.String
 		attribute_name gdunsafe.String
 	}{pointers.Get(gd.InternalString(file)), pointers.Get(gd.InternalString(attribute_name))}
-	var r_ret = gdcast.Object(0).CallShaped[int64](gdcast.Method(methods.remove_extended_attribute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[int64](methods.remove_extended_attribute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	runtime.KeepAlive(attribute_name)
 	var ret = Error.Code(r_ret)
@@ -1632,7 +1632,7 @@ func (self class) RemoveExtendedAttribute(file String.Readable, attribute_name S
 }
 func (self class) GetExtendedAttributesList(file String.Readable) Packed.Strings { //gd:FileAccess.get_extended_attributes_list
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_extended_attributes_list), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_extended_attributes_list, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret

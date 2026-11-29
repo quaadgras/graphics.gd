@@ -111,11 +111,11 @@ type Instance [1]gdclass.XRInterfaceExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_color_texture         gdextension.MethodForClass `hash:"529393457"`
-	get_depth_texture         gdextension.MethodForClass `hash:"529393457"`
-	get_velocity_texture      gdextension.MethodForClass `hash:"529393457"`
-	add_blit                  gdextension.MethodForClass `hash:"258596971"`
-	get_render_target_texture gdextension.MethodForClass `hash:"41030802"`
+	get_color_texture         gdunsafe.Method `hash:"529393457"`
+	get_depth_texture         gdunsafe.Method `hash:"529393457"`
+	get_velocity_texture      gdunsafe.Method `hash:"529393457"`
+	add_blit                  gdunsafe.Method `hash:"258596971"`
+	get_render_target_texture gdunsafe.Method `hash:"41030802"`
 }
 
 func init() {
@@ -1078,21 +1078,21 @@ func (class) _get_velocity_texture(impl func(ptr gdclass.Receiver) RID.Any) (cb 
 
 func (self class) GetColorTexture() RID.Any { //gd:XRInterfaceExtension.get_color_texture
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_color_texture), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_color_texture, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDepthTexture() RID.Any { //gd:XRInterfaceExtension.get_depth_texture
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_depth_texture), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_depth_texture, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVelocityTexture() RID.Any { //gd:XRInterfaceExtension.get_velocity_texture
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_velocity_texture), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_velocity_texture, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -1111,12 +1111,12 @@ func (self class) AddBlit(render_target RID.Any, src_rect Rect2.PositionSize, ds
 		upscale               float64
 		aspect_ratio          float64
 	}{render_target, src_rect, dst_rect, use_layer, layer, apply_lens_distortion, eye_center, k1, k2, upscale, aspect_ratio}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_blit), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2i<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeBool<<24)|(gdextension.SizeVector2<<28)|(gdextension.SizeFloat<<32)|(gdextension.SizeFloat<<36)|(gdextension.SizeFloat<<40)|(gdextension.SizeFloat<<44)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_blit, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2i<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeBool<<24)|(gdunsafe.ShapeVector2<<28)|(gdunsafe.ShapeFloat<<32)|(gdunsafe.ShapeFloat<<36)|(gdunsafe.ShapeFloat<<40)|(gdunsafe.ShapeFloat<<44)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderTargetTexture(render_target RID.Any) RID.Any { //gd:XRInterfaceExtension.get_render_target_texture
 	r_args := struct{ render_target RID.Any }{render_target}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_render_target_texture), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_render_target_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

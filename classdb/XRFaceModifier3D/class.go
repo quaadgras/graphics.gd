@@ -115,10 +115,10 @@ type Instance [1]gdclass.XRFaceModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_face_tracker gdextension.MethodForClass `hash:"3304788590"`
-	get_face_tracker gdextension.MethodForClass `hash:"2002593661"`
-	set_target       gdextension.MethodForClass `hash:"1348162250"`
-	get_target       gdextension.MethodForClass `hash:"4075236667"`
+	set_face_tracker gdunsafe.Method `hash:"3304788590"`
+	get_face_tracker gdunsafe.Method `hash:"2002593661"`
+	set_target       gdunsafe.Method `hash:"1348162250"`
+	get_target       gdunsafe.Method `hash:"4075236667"`
 }
 
 func init() {
@@ -215,26 +215,26 @@ func (self Instance) SetTarget(value string) Instance { //gd:XRFaceModifier3D.ta
 
 func (self class) SetFaceTracker(tracker_name String.Name) { //gd:XRFaceModifier3D.set_face_tracker
 	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_face_tracker), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_face_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tracker_name)
 }
 func (self class) GetFaceTracker() String.Name { //gd:XRFaceModifier3D.get_face_tracker
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_face_tracker), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_face_tracker, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetTarget(target Path.ToNode) { //gd:XRFaceModifier3D.set_target
 	r_args := struct{ target gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_target, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target)
 }
 func (self class) GetTarget() Path.ToNode { //gd:XRFaceModifier3D.get_target
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_target), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_target, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret

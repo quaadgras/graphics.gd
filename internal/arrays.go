@@ -50,7 +50,7 @@ func (a Array) Iter() iter.Seq2[int64, Variant] {
 }
 
 func NewArray() Array {
-	return pointers.New[Array](makeValue[gdunsafe.Array](builtin.creation.Array[0], 0, nil))
+	return pointers.New[Array](makeValue[gdunsafe.Array](builtin.creation.Array[0], gdunsafe.ShapeArray, nil))
 }
 
 func ArrayAs[S []T, T any](array Array) []T {

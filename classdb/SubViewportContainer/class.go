@@ -121,12 +121,12 @@ type Instance [1]gdclass.SubViewportContainer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_stretch             gdextension.MethodForClass `hash:"2586408642"`
-	is_stretch_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_stretch_shrink      gdextension.MethodForClass `hash:"1286410249"`
-	get_stretch_shrink      gdextension.MethodForClass `hash:"3905245786"`
-	set_mouse_target        gdextension.MethodForClass `hash:"2586408642"`
-	is_mouse_target_enabled gdextension.MethodForClass `hash:"2240911060"`
+	set_stretch             gdunsafe.Method `hash:"2586408642"`
+	is_stretch_enabled      gdunsafe.Method `hash:"36873697"`
+	set_stretch_shrink      gdunsafe.Method `hash:"1286410249"`
+	get_stretch_shrink      gdunsafe.Method `hash:"3905245786"`
+	set_mouse_target        gdunsafe.Method `hash:"2586408642"`
+	is_mouse_target_enabled gdunsafe.Method `hash:"2240911060"`
 }
 
 func init() {
@@ -293,36 +293,36 @@ func (class) _propagate_input_event(impl func(ptr gdclass.Receiver, event [1]gdc
 
 func (self class) SetStretch(enable bool) { //gd:SubViewportContainer.set_stretch
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stretch), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsStretchEnabled() bool { //gd:SubViewportContainer.is_stretch_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_stretch_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_stretch_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStretchShrink(amount int64) { //gd:SubViewportContainer.set_stretch_shrink
 	r_args := struct{ amount int64 }{amount}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_stretch_shrink), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_stretch_shrink, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchShrink() int64 { //gd:SubViewportContainer.get_stretch_shrink
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_stretch_shrink), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_stretch_shrink, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMouseTarget(amount bool) { //gd:SubViewportContainer.set_mouse_target
 	r_args := struct{ amount bool }{amount}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_mouse_target), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_mouse_target, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMouseTargetEnabled() bool { //gd:SubViewportContainer.is_mouse_target_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_mouse_target_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_mouse_target_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

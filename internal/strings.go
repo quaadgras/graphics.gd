@@ -6,7 +6,6 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/rodatacheck"
 	"graphics.gd/internal/threadcheck"
@@ -36,13 +35,13 @@ func init() {
 
 func (s String) StringName() StringName {
 	var arg = pointers.Get(s)
-	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdunsafe.ShapeStringName|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 // Copy returns a copy of the string that is owned by the provided context.
 func (s String) Copy() String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[1], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[1], gdunsafe.ShapeString|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (s String) Free() {
@@ -83,17 +82,17 @@ func (s String) String() string {
 
 func StringFromStringName(s StringName) String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdextension.SizeStringName<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4, unsafe.Pointer(&arg)))
 }
 
 func StringFromNodePath(s NodePath) String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdextension.SizeNodePath<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&arg)))
 }
 
 func NewStringNameFromString(s String) StringName {
 	var arg = pointers.Get(s)
-	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdunsafe.ShapeStringName|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (s StringName) Free() {
@@ -119,7 +118,7 @@ func (s StringName) String() string {
 	// can't be freed out from under us; we own its lifetime and free it
 	// once we've copied the bytes out.
 	arg := pointers.Get(s)
-	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdextension.SizeStringName<<4, unsafe.Pointer(&arg)))
+	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4, unsafe.Pointer(&arg)))
 	out := tmp.String()
 	raw := pointers.Get(tmp)
 	free(raw)
@@ -128,12 +127,12 @@ func (s StringName) String() string {
 
 func (s String) NodePath() NodePath {
 	var arg = pointers.Get(s)
-	return pointers.New[NodePath](makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[NodePath](makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdunsafe.ShapeNodePath|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (n NodePath) InternalString() String {
 	var ptr = pointers.Get(n)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdextension.SizeNodePath<<4, unsafe.Pointer(&ptr)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
 }
 
 func (n NodePath) String() string {
@@ -141,7 +140,7 @@ func (n NodePath) String() string {
 	// rationale as StringName.String: a tracked temp here races the
 	// main-thread Cycle when called off-thread.
 	arg := pointers.Get(n)
-	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdextension.SizeNodePath<<4, unsafe.Pointer(&arg)))
+	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&arg)))
 	out := tmp.String()
 	raw := pointers.Get(tmp)
 	free(raw)
@@ -232,7 +231,7 @@ func InternalNodePath(s Path.ToNode) NodePath {
 			return pointers.Raw[NodePath](name)
 		}
 		name := gdunsafe.UTF8.Decode(str)
-		path := makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&name))
+		path := makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdunsafe.ShapeNodePath|gdunsafe.ShapeString<<4, unsafe.Pointer(&name))
 		static_nodepaths[str] = path
 		free(name)
 		return pointers.Raw[NodePath](path)

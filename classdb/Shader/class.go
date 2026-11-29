@@ -109,13 +109,13 @@ type Instance [1]gdclass.Shader
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_mode                      gdextension.MethodForClass `hash:"3392948163"`
-	set_code                      gdextension.MethodForClass `hash:"83702148"`
-	get_code                      gdextension.MethodForClass `hash:"201670096"`
-	set_default_texture_parameter gdextension.MethodForClass `hash:"3850209648"`
-	get_default_texture_parameter gdextension.MethodForClass `hash:"4213877425"`
-	get_shader_uniform_list       gdextension.MethodForClass `hash:"1230511656"`
-	inspect_native_shader_code    gdextension.MethodForClass `hash:"3218959716"`
+	get_mode                      gdunsafe.Method `hash:"3392948163"`
+	set_code                      gdunsafe.Method `hash:"83702148"`
+	get_code                      gdunsafe.Method `hash:"201670096"`
+	set_default_texture_parameter gdunsafe.Method `hash:"3850209648"`
+	get_default_texture_parameter gdunsafe.Method `hash:"4213877425"`
+	get_shader_uniform_list       gdunsafe.Method `hash:"1230511656"`
+	inspect_native_shader_code    gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -300,20 +300,20 @@ func (self Instance) SetCode(value string) Instance { //gd:Shader.code
 
 func (self class) GetMode() Mode { //gd:Shader.get_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Mode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Mode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCode(code String.Readable) { //gd:Shader.set_code
 	r_args := struct{ code gdunsafe.String }{pointers.Get(gd.InternalString(code))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_code), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_code, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(code)
 }
 func (self class) GetCode() String.Readable { //gd:Shader.get_code
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_code), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_code, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -324,7 +324,7 @@ func (self class) SetDefaultTextureParameter(name String.Name, texture [1]gdclas
 		texture gdextension.Object
 		index   int64
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture(texture[0])[0])), index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_texture_parameter), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_texture_parameter, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -334,7 +334,7 @@ func (self class) GetDefaultTextureParameter(name String.Name, index int64) [1]g
 		name  gdunsafe.StringName
 		index int64
 	}{pointers.Get(gd.InternalStringName(name)), index}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_default_texture_parameter), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_default_texture_parameter, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.Texture{gdclass.NewTexture(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -342,14 +342,14 @@ func (self class) GetDefaultTextureParameter(name String.Name, index int64) [1]g
 }
 func (self class) GetShaderUniformList(get_groups bool) Array.Any { //gd:Shader.get_shader_uniform_list
 	r_args := struct{ get_groups bool }{get_groups}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_shader_uniform_list), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_shader_uniform_list, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) InspectNativeShaderCode() { //gd:Shader.inspect_native_shader_code
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.inspect_native_shader_code), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.inspect_native_shader_code, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsShader() Advanced                    { return Advanced(o) }

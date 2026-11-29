@@ -115,8 +115,8 @@ type Instance [1]gdclass.AudioStreamPolyphonic
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_polyphony gdextension.MethodForClass `hash:"1286410249"`
-	get_polyphony gdextension.MethodForClass `hash:"3905245786"`
+	set_polyphony gdunsafe.Method `hash:"1286410249"`
+	get_polyphony gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -196,12 +196,12 @@ func (self Instance) SetPolyphony(value int) Instance { //gd:AudioStreamPolyphon
 
 func (self class) SetPolyphony(voices int64) { //gd:AudioStreamPolyphonic.set_polyphony
 	r_args := struct{ voices int64 }{voices}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_polyphony), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPolyphony() int64 { //gd:AudioStreamPolyphonic.get_polyphony
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_polyphony), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_polyphony, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

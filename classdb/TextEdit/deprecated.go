@@ -10,7 +10,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -95,7 +94,7 @@ func (self class) AdjustCaretsAfterEdit(caret int64, from_line int64, from_col i
 		to_line   int64
 		to_col    int64
 	}{caret, from_line, from_col, to_line, to_col}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.adjust_carets_after_edit), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.adjust_carets_after_edit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -104,7 +103,7 @@ func (self class) AdjustCaretsAfterEdit(caret int64, from_line int64, from_col i
 // [GetSortedCarets]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.GetSortedCarets
 func (self class) GetCaretIndexEditOrder() Packed.Array[int32] { //gd:TextEdit.get_caret_index_edit_order
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.get_caret_index_edit_order), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int32]](methods.get_caret_index_edit_order, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -115,7 +114,7 @@ func (self class) GetCaretIndexEditOrder() Packed.Array[int32] { //gd:TextEdit.g
 // [GetSelectionOriginLine]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.GetSelectionOriginLine
 func (self class) GetSelectionLine(caret_index int64) int64 { //gd:TextEdit.get_selection_line
 	r_args := struct{ caret_index int64 }{caret_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_selection_line), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_selection_line, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -126,7 +125,7 @@ func (self class) GetSelectionLine(caret_index int64) int64 { //gd:TextEdit.get_
 // [GetSelectionOriginColumn]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.GetSelectionOriginColumn
 func (self class) GetSelectionColumn(caret_index int64) int64 { //gd:TextEdit.get_selection_column
 	r_args := struct{ caret_index int64 }{caret_index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_selection_column), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_selection_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

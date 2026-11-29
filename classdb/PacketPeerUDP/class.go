@@ -149,19 +149,19 @@ type Instance [1]gdclass.PacketPeerUDP
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	bind                  gdextension.MethodForClass `hash:"4051239242"`
-	close                 gdextension.MethodForClass `hash:"3218959716"`
-	wait                  gdextension.MethodForClass `hash:"166280745"`
-	is_bound              gdextension.MethodForClass `hash:"36873697"`
-	connect_to_host       gdextension.MethodForClass `hash:"993915709"`
-	is_socket_connected   gdextension.MethodForClass `hash:"36873697"`
-	get_packet_ip         gdextension.MethodForClass `hash:"201670096"`
-	get_packet_port       gdextension.MethodForClass `hash:"3905245786"`
-	get_local_port        gdextension.MethodForClass `hash:"3905245786"`
-	set_dest_address      gdextension.MethodForClass `hash:"993915709"`
-	set_broadcast_enabled gdextension.MethodForClass `hash:"2586408642"`
-	join_multicast_group  gdextension.MethodForClass `hash:"852856452"`
-	leave_multicast_group gdextension.MethodForClass `hash:"852856452"`
+	bind                  gdunsafe.Method `hash:"4051239242"`
+	close                 gdunsafe.Method `hash:"3218959716"`
+	wait                  gdunsafe.Method `hash:"166280745"`
+	is_bound              gdunsafe.Method `hash:"36873697"`
+	connect_to_host       gdunsafe.Method `hash:"993915709"`
+	is_socket_connected   gdunsafe.Method `hash:"36873697"`
+	get_packet_ip         gdunsafe.Method `hash:"201670096"`
+	get_packet_port       gdunsafe.Method `hash:"3905245786"`
+	get_local_port        gdunsafe.Method `hash:"3905245786"`
+	set_dest_address      gdunsafe.Method `hash:"993915709"`
+	set_broadcast_enabled gdunsafe.Method `hash:"2586408642"`
+	join_multicast_group  gdunsafe.Method `hash:"852856452"`
+	leave_multicast_group gdunsafe.Method `hash:"852856452"`
 }
 
 func init() {
@@ -410,7 +410,7 @@ func (self class) Bind(port int64, bind_address String.Readable, recv_buf_size i
 		bind_address  gdunsafe.String
 		recv_buf_size int64
 	}{port, pointers.Get(gd.InternalString(bind_address)), recv_buf_size}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.bind), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.bind, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bind_address)
 	var ret = Error.Code(r_ret)
@@ -418,19 +418,19 @@ func (self class) Bind(port int64, bind_address String.Readable, recv_buf_size i
 }
 func (self class) Close() { //gd:PacketPeerUDP.close
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.close), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.close, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Wait() Error.Code { //gd:PacketPeerUDP.wait
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.wait), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.wait, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) IsBound() bool { //gd:PacketPeerUDP.is_bound
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_bound), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_bound, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -440,7 +440,7 @@ func (self class) ConnectToHost(host String.Readable, port int64) Error.Code { /
 		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_to_host), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_to_host, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 	var ret = Error.Code(r_ret)
@@ -448,28 +448,28 @@ func (self class) ConnectToHost(host String.Readable, port int64) Error.Code { /
 }
 func (self class) IsSocketConnected() bool { //gd:PacketPeerUDP.is_socket_connected
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_socket_connected), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_socket_connected, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPacketIp() String.Readable { //gd:PacketPeerUDP.get_packet_ip
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_packet_ip), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_packet_ip, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetPacketPort() int64 { //gd:PacketPeerUDP.get_packet_port
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_packet_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_packet_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalPort() int64 { //gd:PacketPeerUDP.get_local_port
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_local_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_local_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -479,7 +479,7 @@ func (self class) SetDestAddress(host String.Readable, port int64) Error.Code { 
 		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.set_dest_address), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.set_dest_address, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 	var ret = Error.Code(r_ret)
@@ -487,7 +487,7 @@ func (self class) SetDestAddress(host String.Readable, port int64) Error.Code { 
 }
 func (self class) SetBroadcastEnabled(enabled bool) { //gd:PacketPeerUDP.set_broadcast_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_broadcast_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_broadcast_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) JoinMulticastGroup(multicast_address String.Readable, interface_name String.Readable) Error.Code { //gd:PacketPeerUDP.join_multicast_group
@@ -495,7 +495,7 @@ func (self class) JoinMulticastGroup(multicast_address String.Readable, interfac
 		multicast_address gdunsafe.String
 		interface_name    gdunsafe.String
 	}{pointers.Get(gd.InternalString(multicast_address)), pointers.Get(gd.InternalString(interface_name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.join_multicast_group), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.join_multicast_group, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(multicast_address)
 	runtime.KeepAlive(interface_name)
@@ -507,7 +507,7 @@ func (self class) LeaveMulticastGroup(multicast_address String.Readable, interfa
 		multicast_address gdunsafe.String
 		interface_name    gdunsafe.String
 	}{pointers.Get(gd.InternalString(multicast_address)), pointers.Get(gd.InternalString(interface_name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.leave_multicast_group), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.leave_multicast_group, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(multicast_address)
 	runtime.KeepAlive(interface_name)

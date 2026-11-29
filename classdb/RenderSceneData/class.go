@@ -112,12 +112,12 @@ type Instance [1]gdclass.RenderSceneData
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_cam_transform   gdextension.MethodForClass `hash:"3229777777"`
-	get_cam_projection  gdextension.MethodForClass `hash:"2910717950"`
-	get_view_count      gdextension.MethodForClass `hash:"3905245786"`
-	get_view_eye_offset gdextension.MethodForClass `hash:"711720468"`
-	get_view_projection gdextension.MethodForClass `hash:"3179846605"`
-	get_uniform_buffer  gdextension.MethodForClass `hash:"2944877500"`
+	get_cam_transform   gdunsafe.Method `hash:"3229777777"`
+	get_cam_projection  gdunsafe.Method `hash:"2910717950"`
+	get_view_count      gdunsafe.Method `hash:"3905245786"`
+	get_view_eye_offset gdunsafe.Method `hash:"711720468"`
+	get_view_projection gdunsafe.Method `hash:"3179846605"`
+	get_uniform_buffer  gdunsafe.Method `hash:"2944877500"`
 }
 
 func init() {
@@ -234,42 +234,42 @@ func New() Instance {
 
 func (self class) GetCamTransform() Transform3D.BasisOrigin { //gd:RenderSceneData.get_cam_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_cam_transform), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_cam_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetCamProjection() Projection.XYZW { //gd:RenderSceneData.get_cam_projection
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](gdcast.Method(methods.get_cam_projection), gdunsafe.Shape(gdextension.SizeProjection), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](methods.get_cam_projection, gdunsafe.Shape(gdunsafe.ShapeProjection), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewCount() int64 { //gd:RenderSceneData.get_view_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_view_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_view_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewEyeOffset(view int64) Vector3.XYZ { //gd:RenderSceneData.get_view_eye_offset
 	r_args := struct{ view int64 }{view}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_view_eye_offset), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_view_eye_offset, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewProjection(view int64) Projection.XYZW { //gd:RenderSceneData.get_view_projection
 	r_args := struct{ view int64 }{view}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](gdcast.Method(methods.get_view_projection), gdunsafe.Shape(gdextension.SizeProjection|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Projection.XYZW](methods.get_view_projection, gdunsafe.Shape(gdunsafe.ShapeProjection|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUniformBuffer() RID.Any { //gd:RenderSceneData.get_uniform_buffer
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_uniform_buffer), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_uniform_buffer, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

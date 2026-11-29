@@ -108,12 +108,12 @@ type Instance [1]gdclass.OpenXRFrameSynthesisExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_available             gdextension.MethodForClass `hash:"36873697"`
-	is_enabled               gdextension.MethodForClass `hash:"36873697"`
-	set_enabled              gdextension.MethodForClass `hash:"2586408642"`
-	get_relax_frame_interval gdextension.MethodForClass `hash:"36873697"`
-	set_relax_frame_interval gdextension.MethodForClass `hash:"2586408642"`
-	skip_next_frame          gdextension.MethodForClass `hash:"3218959716"`
+	is_available             gdunsafe.Method `hash:"36873697"`
+	is_enabled               gdunsafe.Method `hash:"36873697"`
+	set_enabled              gdunsafe.Method `hash:"2586408642"`
+	get_relax_frame_interval gdunsafe.Method `hash:"36873697"`
+	set_relax_frame_interval gdunsafe.Method `hash:"2586408642"`
+	skip_next_frame          gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -220,38 +220,38 @@ func (self Instance) SetRelaxFrameInterval(value bool) Instance { //gd:OpenXRFra
 
 func (self class) IsAvailable() bool { //gd:OpenXRFrameSynthesisExtension.is_available
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_available), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsEnabled() bool { //gd:OpenXRFrameSynthesisExtension.is_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnabled(enable bool) { //gd:OpenXRFrameSynthesisExtension.set_enabled
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRelaxFrameInterval() bool { //gd:OpenXRFrameSynthesisExtension.get_relax_frame_interval
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_relax_frame_interval), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_relax_frame_interval, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRelaxFrameInterval(relax_frame_interval bool) { //gd:OpenXRFrameSynthesisExtension.set_relax_frame_interval
 	r_args := struct{ relax_frame_interval bool }{relax_frame_interval}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_relax_frame_interval), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_relax_frame_interval, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SkipNextFrame() { //gd:OpenXRFrameSynthesisExtension.skip_next_frame
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.skip_next_frame), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.skip_next_frame, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRFrameSynthesisExtension() Advanced         { return Advanced(o) }

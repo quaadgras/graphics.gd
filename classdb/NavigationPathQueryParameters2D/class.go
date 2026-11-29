@@ -108,36 +108,36 @@ type Instance [1]gdclass.NavigationPathQueryParameters2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_pathfinding_algorithm    gdextension.MethodForClass `hash:"2783519915"`
-	get_pathfinding_algorithm    gdextension.MethodForClass `hash:"3000421146"`
-	set_path_postprocessing      gdextension.MethodForClass `hash:"2864409082"`
-	get_path_postprocessing      gdextension.MethodForClass `hash:"3798118993"`
-	set_map                      gdextension.MethodForClass `hash:"2722037293"`
-	get_map                      gdextension.MethodForClass `hash:"2944877500"`
-	set_start_position           gdextension.MethodForClass `hash:"743155724"`
-	get_start_position           gdextension.MethodForClass `hash:"3341600327"`
-	set_target_position          gdextension.MethodForClass `hash:"743155724"`
-	get_target_position          gdextension.MethodForClass `hash:"3341600327"`
-	set_navigation_layers        gdextension.MethodForClass `hash:"1286410249"`
-	get_navigation_layers        gdextension.MethodForClass `hash:"3905245786"`
-	set_metadata_flags           gdextension.MethodForClass `hash:"24274129"`
-	get_metadata_flags           gdextension.MethodForClass `hash:"488152976"`
-	set_simplify_path            gdextension.MethodForClass `hash:"2586408642"`
-	get_simplify_path            gdextension.MethodForClass `hash:"36873697"`
-	set_simplify_epsilon         gdextension.MethodForClass `hash:"373806689"`
-	get_simplify_epsilon         gdextension.MethodForClass `hash:"1740695150"`
-	set_included_regions         gdextension.MethodForClass `hash:"381264803"`
-	get_included_regions         gdextension.MethodForClass `hash:"3995934104"`
-	set_excluded_regions         gdextension.MethodForClass `hash:"381264803"`
-	get_excluded_regions         gdextension.MethodForClass `hash:"3995934104"`
-	set_path_return_max_length   gdextension.MethodForClass `hash:"373806689"`
-	get_path_return_max_length   gdextension.MethodForClass `hash:"1740695150"`
-	set_path_return_max_radius   gdextension.MethodForClass `hash:"373806689"`
-	get_path_return_max_radius   gdextension.MethodForClass `hash:"1740695150"`
-	set_path_search_max_polygons gdextension.MethodForClass `hash:"1286410249"`
-	get_path_search_max_polygons gdextension.MethodForClass `hash:"3905245786"`
-	set_path_search_max_distance gdextension.MethodForClass `hash:"373806689"`
-	get_path_search_max_distance gdextension.MethodForClass `hash:"1740695150"`
+	set_pathfinding_algorithm    gdunsafe.Method `hash:"2783519915"`
+	get_pathfinding_algorithm    gdunsafe.Method `hash:"3000421146"`
+	set_path_postprocessing      gdunsafe.Method `hash:"2864409082"`
+	get_path_postprocessing      gdunsafe.Method `hash:"3798118993"`
+	set_map                      gdunsafe.Method `hash:"2722037293"`
+	get_map                      gdunsafe.Method `hash:"2944877500"`
+	set_start_position           gdunsafe.Method `hash:"743155724"`
+	get_start_position           gdunsafe.Method `hash:"3341600327"`
+	set_target_position          gdunsafe.Method `hash:"743155724"`
+	get_target_position          gdunsafe.Method `hash:"3341600327"`
+	set_navigation_layers        gdunsafe.Method `hash:"1286410249"`
+	get_navigation_layers        gdunsafe.Method `hash:"3905245786"`
+	set_metadata_flags           gdunsafe.Method `hash:"24274129"`
+	get_metadata_flags           gdunsafe.Method `hash:"488152976"`
+	set_simplify_path            gdunsafe.Method `hash:"2586408642"`
+	get_simplify_path            gdunsafe.Method `hash:"36873697"`
+	set_simplify_epsilon         gdunsafe.Method `hash:"373806689"`
+	get_simplify_epsilon         gdunsafe.Method `hash:"1740695150"`
+	set_included_regions         gdunsafe.Method `hash:"381264803"`
+	get_included_regions         gdunsafe.Method `hash:"3995934104"`
+	set_excluded_regions         gdunsafe.Method `hash:"381264803"`
+	get_excluded_regions         gdunsafe.Method `hash:"3995934104"`
+	set_path_return_max_length   gdunsafe.Method `hash:"373806689"`
+	get_path_return_max_length   gdunsafe.Method `hash:"1740695150"`
+	set_path_return_max_radius   gdunsafe.Method `hash:"373806689"`
+	get_path_return_max_radius   gdunsafe.Method `hash:"1740695150"`
+	set_path_search_max_polygons gdunsafe.Method `hash:"1286410249"`
+	get_path_search_max_polygons gdunsafe.Method `hash:"3905245786"`
+	set_path_search_max_distance gdunsafe.Method `hash:"373806689"`
+	get_path_search_max_distance gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -421,182 +421,182 @@ func (self Instance) SetPathSearchMaxDistance(value Float.X) Instance { //gd:Nav
 
 func (self class) SetPathfindingAlgorithm(pathfinding_algorithm PathfindingAlgorithm) { //gd:NavigationPathQueryParameters2D.set_pathfinding_algorithm
 	r_args := struct{ pathfinding_algorithm PathfindingAlgorithm }{pathfinding_algorithm}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_pathfinding_algorithm), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_pathfinding_algorithm, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathfindingAlgorithm() PathfindingAlgorithm { //gd:NavigationPathQueryParameters2D.get_pathfinding_algorithm
 	r_args := struct{}{}
-	var r_ret = gdcast.To[PathfindingAlgorithm](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_pathfinding_algorithm), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PathfindingAlgorithm](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_pathfinding_algorithm, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathPostprocessing(path_postprocessing PathPostProcessing) { //gd:NavigationPathQueryParameters2D.set_path_postprocessing
 	r_args := struct{ path_postprocessing PathPostProcessing }{path_postprocessing}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_path_postprocessing), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_path_postprocessing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathPostprocessing() PathPostProcessing { //gd:NavigationPathQueryParameters2D.get_path_postprocessing
 	r_args := struct{}{}
-	var r_ret = gdcast.To[PathPostProcessing](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_path_postprocessing), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PathPostProcessing](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_path_postprocessing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMap(mapping RID.Any) { //gd:NavigationPathQueryParameters2D.set_map
 	r_args := struct{ mapping RID.Any }{mapping}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_map), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMap() RID.Any { //gd:NavigationPathQueryParameters2D.get_map
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_map), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_map, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStartPosition(start_position Vector2.XY) { //gd:NavigationPathQueryParameters2D.set_start_position
 	r_args := struct{ start_position Vector2.XY }{start_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_start_position), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_start_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStartPosition() Vector2.XY { //gd:NavigationPathQueryParameters2D.get_start_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_start_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_start_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetPosition(target_position Vector2.XY) { //gd:NavigationPathQueryParameters2D.set_target_position
 	r_args := struct{ target_position Vector2.XY }{target_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target_position), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_target_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetPosition() Vector2.XY { //gd:NavigationPathQueryParameters2D.get_target_position
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_target_position), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_target_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationLayers(navigation_layers int64) { //gd:NavigationPathQueryParameters2D.set_navigation_layers
 	r_args := struct{ navigation_layers int64 }{navigation_layers}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_navigation_layers), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayers() int64 { //gd:NavigationPathQueryParameters2D.get_navigation_layers
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_navigation_layers), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_navigation_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMetadataFlags(flags PathMetadataFlags) { //gd:NavigationPathQueryParameters2D.set_metadata_flags
 	r_args := struct{ flags PathMetadataFlags }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_metadata_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_metadata_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMetadataFlags() PathMetadataFlags { //gd:NavigationPathQueryParameters2D.get_metadata_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[PathMetadataFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_metadata_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[PathMetadataFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_metadata_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSimplifyPath(enabled bool) { //gd:NavigationPathQueryParameters2D.set_simplify_path
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_simplify_path), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_simplify_path, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimplifyPath() bool { //gd:NavigationPathQueryParameters2D.get_simplify_path
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_simplify_path), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_simplify_path, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSimplifyEpsilon(epsilon float64) { //gd:NavigationPathQueryParameters2D.set_simplify_epsilon
 	r_args := struct{ epsilon float64 }{epsilon}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_simplify_epsilon), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_simplify_epsilon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimplifyEpsilon() float64 { //gd:NavigationPathQueryParameters2D.get_simplify_epsilon
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_simplify_epsilon), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_simplify_epsilon, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIncludedRegions(regions Array.Contains[RID.Any]) { //gd:NavigationPathQueryParameters2D.set_included_regions
 	r_args := struct{ regions gdunsafe.Array }{pointers.Get(gd.InternalArray(regions))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_included_regions), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_included_regions, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(regions)
 }
 func (self class) GetIncludedRegions() Array.Contains[RID.Any] { //gd:NavigationPathQueryParameters2D.get_included_regions
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_included_regions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_included_regions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetExcludedRegions(regions Array.Contains[RID.Any]) { //gd:NavigationPathQueryParameters2D.set_excluded_regions
 	r_args := struct{ regions gdunsafe.Array }{pointers.Get(gd.InternalArray(regions))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_excluded_regions), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_excluded_regions, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(regions)
 }
 func (self class) GetExcludedRegions() Array.Contains[RID.Any] { //gd:NavigationPathQueryParameters2D.get_excluded_regions
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_excluded_regions), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_excluded_regions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetPathReturnMaxLength(length float64) { //gd:NavigationPathQueryParameters2D.set_path_return_max_length
 	r_args := struct{ length float64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_return_max_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path_return_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxLength() float64 { //gd:NavigationPathQueryParameters2D.get_path_return_max_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_path_return_max_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_path_return_max_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathReturnMaxRadius(radius float64) { //gd:NavigationPathQueryParameters2D.set_path_return_max_radius
 	r_args := struct{ radius float64 }{radius}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_return_max_radius), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path_return_max_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxRadius() float64 { //gd:NavigationPathQueryParameters2D.get_path_return_max_radius
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_path_return_max_radius), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_path_return_max_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathSearchMaxPolygons(max_polygons int64) { //gd:NavigationPathQueryParameters2D.set_path_search_max_polygons
 	r_args := struct{ max_polygons int64 }{max_polygons}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_path_search_max_polygons), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_path_search_max_polygons, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSearchMaxPolygons() int64 { //gd:NavigationPathQueryParameters2D.get_path_search_max_polygons
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_path_search_max_polygons), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_path_search_max_polygons, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathSearchMaxDistance(distance float64) { //gd:NavigationPathQueryParameters2D.set_path_search_max_distance
 	r_args := struct{ distance float64 }{distance}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_search_max_distance), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path_search_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSearchMaxDistance() float64 { //gd:NavigationPathQueryParameters2D.get_path_search_max_distance
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_path_search_max_distance), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_path_search_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

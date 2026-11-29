@@ -115,10 +115,10 @@ type Instance [1]gdclass.ModifierBoneTarget3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_bone_name gdextension.MethodForClass `hash:"83702148"`
-	get_bone_name gdextension.MethodForClass `hash:"201670096"`
-	set_bone      gdextension.MethodForClass `hash:"1286410249"`
-	get_bone      gdextension.MethodForClass `hash:"3905245786"`
+	set_bone_name gdunsafe.Method `hash:"83702148"`
+	get_bone_name gdunsafe.Method `hash:"201670096"`
+	set_bone      gdunsafe.Method `hash:"1286410249"`
+	get_bone      gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -211,25 +211,25 @@ func (self Instance) SetBone(value int) Instance { //gd:ModifierBoneTarget3D.bon
 
 func (self class) SetBoneName(bone_name String.Readable) { //gd:ModifierBoneTarget3D.set_bone_name
 	r_args := struct{ bone_name gdunsafe.String }{pointers.Get(gd.InternalString(bone_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetBoneName() String.Readable { //gd:ModifierBoneTarget3D.get_bone_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_bone_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_bone_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetBone(bone int64) { //gd:ModifierBoneTarget3D.set_bone
 	r_args := struct{ bone int64 }{bone}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone() int64 { //gd:ModifierBoneTarget3D.get_bone
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bone), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bone, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

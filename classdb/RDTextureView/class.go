@@ -108,16 +108,16 @@ type Instance [1]gdclass.RDTextureView
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_format_override gdextension.MethodForClass `hash:"565531219"`
-	get_format_override gdextension.MethodForClass `hash:"2235804183"`
-	set_swizzle_r       gdextension.MethodForClass `hash:"3833362581"`
-	get_swizzle_r       gdextension.MethodForClass `hash:"4150792614"`
-	set_swizzle_g       gdextension.MethodForClass `hash:"3833362581"`
-	get_swizzle_g       gdextension.MethodForClass `hash:"4150792614"`
-	set_swizzle_b       gdextension.MethodForClass `hash:"3833362581"`
-	get_swizzle_b       gdextension.MethodForClass `hash:"4150792614"`
-	set_swizzle_a       gdextension.MethodForClass `hash:"3833362581"`
-	get_swizzle_a       gdextension.MethodForClass `hash:"4150792614"`
+	set_format_override gdunsafe.Method `hash:"565531219"`
+	get_format_override gdunsafe.Method `hash:"2235804183"`
+	set_swizzle_r       gdunsafe.Method `hash:"3833362581"`
+	get_swizzle_r       gdunsafe.Method `hash:"4150792614"`
+	set_swizzle_g       gdunsafe.Method `hash:"3833362581"`
+	get_swizzle_g       gdunsafe.Method `hash:"4150792614"`
+	set_swizzle_b       gdunsafe.Method `hash:"3833362581"`
+	get_swizzle_b       gdunsafe.Method `hash:"4150792614"`
+	set_swizzle_a       gdunsafe.Method `hash:"3833362581"`
+	get_swizzle_a       gdunsafe.Method `hash:"4150792614"`
 }
 
 func init() {
@@ -251,60 +251,60 @@ func (self Instance) SetSwizzleA(value Rendering.TextureSwizzle) Instance { //gd
 
 func (self class) SetFormatOverride(p_member Rendering.DataFormat) { //gd:RDTextureView.set_format_override
 	r_args := struct{ p_member Rendering.DataFormat }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_format_override), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_format_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFormatOverride() Rendering.DataFormat { //gd:RDTextureView.get_format_override
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.DataFormat](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_format_override), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.DataFormat](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_format_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSwizzleR(p_member Rendering.TextureSwizzle) { //gd:RDTextureView.set_swizzle_r
 	r_args := struct{ p_member Rendering.TextureSwizzle }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_swizzle_r), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_swizzle_r, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwizzleR() Rendering.TextureSwizzle { //gd:RDTextureView.get_swizzle_r
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_swizzle_r), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_swizzle_r, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSwizzleG(p_member Rendering.TextureSwizzle) { //gd:RDTextureView.set_swizzle_g
 	r_args := struct{ p_member Rendering.TextureSwizzle }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_swizzle_g), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_swizzle_g, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwizzleG() Rendering.TextureSwizzle { //gd:RDTextureView.get_swizzle_g
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_swizzle_g), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_swizzle_g, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSwizzleB(p_member Rendering.TextureSwizzle) { //gd:RDTextureView.set_swizzle_b
 	r_args := struct{ p_member Rendering.TextureSwizzle }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_swizzle_b), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_swizzle_b, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwizzleB() Rendering.TextureSwizzle { //gd:RDTextureView.get_swizzle_b
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_swizzle_b), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_swizzle_b, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSwizzleA(p_member Rendering.TextureSwizzle) { //gd:RDTextureView.set_swizzle_a
 	r_args := struct{ p_member Rendering.TextureSwizzle }{p_member}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_swizzle_a), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_swizzle_a, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwizzleA() Rendering.TextureSwizzle { //gd:RDTextureView.get_swizzle_a
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_swizzle_a), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Rendering.TextureSwizzle](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_swizzle_a, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

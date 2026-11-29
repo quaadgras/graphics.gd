@@ -104,12 +104,12 @@ type Instance [1]gdclass.Marshalls
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	variant_to_base64 gdextension.MethodForClass `hash:"3876248563"`
-	base64_to_variant gdextension.MethodForClass `hash:"218087648"`
-	raw_to_base64     gdextension.MethodForClass `hash:"3999417757"`
-	base64_to_raw     gdextension.MethodForClass `hash:"659035735"`
-	utf8_to_base64    gdextension.MethodForClass `hash:"1703090593"`
-	base64_to_utf8    gdextension.MethodForClass `hash:"1703090593"`
+	variant_to_base64 gdunsafe.Method `hash:"3876248563"`
+	base64_to_variant gdunsafe.Method `hash:"218087648"`
+	raw_to_base64     gdunsafe.Method `hash:"3999417757"`
+	base64_to_raw     gdunsafe.Method `hash:"659035735"`
+	utf8_to_base64    gdunsafe.Method `hash:"1703090593"`
+	base64_to_utf8    gdunsafe.Method `hash:"1703090593"`
 }
 
 func init() {
@@ -212,7 +212,7 @@ func (self class) VariantToBase64(v variant.Any, full_objects bool) String.Reada
 		v            gdunsafe.Variant
 		full_objects bool
 	}{pointers.Get(gd.InternalVariant(v)), full_objects}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.variant_to_base64), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.variant_to_base64, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(v)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -223,7 +223,7 @@ func (self class) Base64ToVariant(base64_str String.Readable, allow_objects bool
 		base64_str    gdunsafe.String
 		allow_objects bool
 	}{pointers.Get(gd.InternalString(base64_str)), allow_objects}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.base64_to_variant), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.base64_to_variant, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(base64_str)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -231,7 +231,7 @@ func (self class) Base64ToVariant(base64_str String.Readable, allow_objects bool
 func (self class) RawToBase64(array Packed.Bytes) String.Readable { //gd:Marshalls.raw_to_base64
 	once.Do(singleton)
 	r_args := struct{ array gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](array.Array)))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.raw_to_base64), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.raw_to_base64, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(array)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -239,7 +239,7 @@ func (self class) RawToBase64(array Packed.Bytes) String.Readable { //gd:Marshal
 func (self class) Base64ToRaw(base64_str String.Readable) Packed.Bytes { //gd:Marshalls.base64_to_raw
 	once.Do(singleton)
 	r_args := struct{ base64_str gdunsafe.String }{pointers.Get(gd.InternalString(base64_str))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.base64_to_raw), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](methods.base64_to_raw, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(base64_str)
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
@@ -247,7 +247,7 @@ func (self class) Base64ToRaw(base64_str String.Readable) Packed.Bytes { //gd:Ma
 func (self class) Utf8ToBase64(utf8_str String.Readable) String.Readable { //gd:Marshalls.utf8_to_base64
 	once.Do(singleton)
 	r_args := struct{ utf8_str gdunsafe.String }{pointers.Get(gd.InternalString(utf8_str))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.utf8_to_base64), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.utf8_to_base64, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(utf8_str)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -255,7 +255,7 @@ func (self class) Utf8ToBase64(utf8_str String.Readable) String.Readable { //gd:
 func (self class) Base64ToUtf8(base64_str String.Readable) String.Readable { //gd:Marshalls.base64_to_utf8
 	once.Do(singleton)
 	r_args := struct{ base64_str gdunsafe.String }{pointers.Get(gd.InternalString(base64_str))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.base64_to_utf8), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.base64_to_utf8, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(base64_str)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

@@ -109,16 +109,16 @@ type Instance [1]gdclass.IP
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	resolve_hostname            gdextension.MethodForClass `hash:"4283295457"`
-	resolve_hostname_addresses  gdextension.MethodForClass `hash:"773767525"`
-	resolve_hostname_queue_item gdextension.MethodForClass `hash:"1749894742"`
-	get_resolve_item_status     gdextension.MethodForClass `hash:"3812250196"`
-	get_resolve_item_address    gdextension.MethodForClass `hash:"844755477"`
-	get_resolve_item_addresses  gdextension.MethodForClass `hash:"663333327"`
-	erase_resolve_item          gdextension.MethodForClass `hash:"1286410249"`
-	get_local_addresses         gdextension.MethodForClass `hash:"1139954409"`
-	get_local_interfaces        gdextension.MethodForClass `hash:"3995934104"`
-	clear_cache                 gdextension.MethodForClass `hash:"3005725572"`
+	resolve_hostname            gdunsafe.Method `hash:"4283295457"`
+	resolve_hostname_addresses  gdunsafe.Method `hash:"773767525"`
+	resolve_hostname_queue_item gdunsafe.Method `hash:"1749894742"`
+	get_resolve_item_status     gdunsafe.Method `hash:"3812250196"`
+	get_resolve_item_address    gdunsafe.Method `hash:"844755477"`
+	get_resolve_item_addresses  gdunsafe.Method `hash:"663333327"`
+	erase_resolve_item          gdunsafe.Method `hash:"1286410249"`
+	get_local_addresses         gdunsafe.Method `hash:"1139954409"`
+	get_local_interfaces        gdunsafe.Method `hash:"3995934104"`
+	clear_cache                 gdunsafe.Method `hash:"3005725572"`
 }
 
 func init() {
@@ -269,7 +269,7 @@ func (self class) ResolveHostname(host String.Readable, ip_type Type) String.Rea
 		host    gdunsafe.String
 		ip_type Type
 	}{pointers.Get(gd.InternalString(host)), ip_type}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.resolve_hostname), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.resolve_hostname, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(host)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -280,7 +280,7 @@ func (self class) ResolveHostnameAddresses(host String.Readable, ip_type Type) P
 		host    gdunsafe.String
 		ip_type Type
 	}{pointers.Get(gd.InternalString(host)), ip_type}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.resolve_hostname_addresses), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.resolve_hostname_addresses, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(host)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -291,7 +291,7 @@ func (self class) ResolveHostnameQueueItem(host String.Readable, ip_type Type) i
 		host    gdunsafe.String
 		ip_type Type
 	}{pointers.Get(gd.InternalString(host)), ip_type}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.resolve_hostname_queue_item), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.resolve_hostname_queue_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(host)
 	var ret = r_ret
 	return ret
@@ -299,47 +299,47 @@ func (self class) ResolveHostnameQueueItem(host String.Readable, ip_type Type) i
 func (self class) GetResolveItemStatus(id int64) ResolverStatus { //gd:IP.get_resolve_item_status
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.To[ResolverStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_resolve_item_status), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ResolverStatus](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_resolve_item_status, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetResolveItemAddress(id int64) String.Readable { //gd:IP.get_resolve_item_address
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_resolve_item_address), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_resolve_item_address, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetResolveItemAddresses(id int64) Array.Any { //gd:IP.get_resolve_item_addresses
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_resolve_item_addresses), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.get_resolve_item_addresses, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) EraseResolveItem(id int64) { //gd:IP.erase_resolve_item
 	once.Do(singleton)
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.erase_resolve_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.erase_resolve_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetLocalAddresses() Packed.Strings { //gd:IP.get_local_addresses
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_local_addresses), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_local_addresses, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetLocalInterfaces() Array.Contains[Dictionary.Any] { //gd:IP.get_local_interfaces
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_local_interfaces), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.get_local_interfaces, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClearCache(hostname String.Readable) { //gd:IP.clear_cache
 	once.Do(singleton)
 	r_args := struct{ hostname gdunsafe.String }{pointers.Get(gd.InternalString(hostname))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.clear_cache), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear_cache, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(hostname)
 }
 

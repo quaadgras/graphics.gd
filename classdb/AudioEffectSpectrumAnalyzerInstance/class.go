@@ -110,7 +110,7 @@ type Instance [1]gdclass.AudioEffectSpectrumAnalyzerInstance
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_magnitude_for_frequency_range gdextension.MethodForClass `hash:"797993915"`
+	get_magnitude_for_frequency_range gdunsafe.Method `hash:"797993915"`
 }
 
 func init() {
@@ -206,7 +206,7 @@ func (self class) GetMagnitudeForFrequencyRange(from_hz float64, to_hz float64, 
 		to_hz   float64
 		mode    MagnitudeMode
 	}{from_hz, to_hz, mode}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_magnitude_for_frequency_range), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_magnitude_for_frequency_range, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

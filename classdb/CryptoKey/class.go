@@ -111,11 +111,11 @@ type Instance [1]gdclass.CryptoKey
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	save             gdextension.MethodForClass `hash:"885841341"`
-	load             gdextension.MethodForClass `hash:"885841341"`
-	is_public_only   gdextension.MethodForClass `hash:"36873697"`
-	save_to_string   gdextension.MethodForClass `hash:"32795936"`
-	load_from_string gdextension.MethodForClass `hash:"885841341"`
+	save             gdunsafe.Method `hash:"885841341"`
+	load             gdunsafe.Method `hash:"885841341"`
+	is_public_only   gdunsafe.Method `hash:"36873697"`
+	save_to_string   gdunsafe.Method `hash:"32795936"`
+	load_from_string gdunsafe.Method `hash:"885841341"`
 }
 
 func init() {
@@ -263,7 +263,7 @@ func (self class) Save(path String.Readable, public_only bool) Error.Code { //gd
 		path        gdunsafe.String
 		public_only bool
 	}{pointers.Get(gd.InternalString(path)), public_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.save), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.save, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -274,7 +274,7 @@ func (self class) Load(path String.Readable, public_only bool) Error.Code { //gd
 		path        gdunsafe.String
 		public_only bool
 	}{pointers.Get(gd.InternalString(path)), public_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -282,14 +282,14 @@ func (self class) Load(path String.Readable, public_only bool) Error.Code { //gd
 }
 func (self class) IsPublicOnly() bool { //gd:CryptoKey.is_public_only
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_public_only), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_public_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SaveToString(public_only bool) String.Readable { //gd:CryptoKey.save_to_string
 	r_args := struct{ public_only bool }{public_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.save_to_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.save_to_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -299,7 +299,7 @@ func (self class) LoadFromString(string_key String.Readable, public_only bool) E
 		string_key  gdunsafe.String
 		public_only bool
 	}{pointers.Get(gd.InternalString(string_key)), public_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.load_from_string), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.load_from_string, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(string_key)
 	var ret = Error.Code(r_ret)

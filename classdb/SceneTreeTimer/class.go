@@ -135,8 +135,8 @@ type Instance [1]gdclass.SceneTreeTimer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_time_left gdextension.MethodForClass `hash:"373806689"`
-	get_time_left gdextension.MethodForClass `hash:"1740695150"`
+	set_time_left gdunsafe.Method `hash:"373806689"`
+	get_time_left gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -216,12 +216,12 @@ func (self Instance) SetTimeLeft(value Float.X) Instance { //gd:SceneTreeTimer.t
 
 func (self class) SetTimeLeft(time float64) { //gd:SceneTreeTimer.set_time_left
 	r_args := struct{ time float64 }{time}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_time_left), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_time_left, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimeLeft() float64 { //gd:SceneTreeTimer.get_time_left
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_time_left), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_time_left, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

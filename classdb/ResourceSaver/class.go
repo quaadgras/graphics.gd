@@ -110,12 +110,12 @@ type Instance [1]gdclass.ResourceSaver
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	save                         gdextension.MethodForClass `hash:"2983274697"`
-	set_uid                      gdextension.MethodForClass `hash:"993915709"`
-	get_recognized_extensions    gdextension.MethodForClass `hash:"4223597960"`
-	add_resource_format_saver    gdextension.MethodForClass `hash:"362894272"`
-	remove_resource_format_saver gdextension.MethodForClass `hash:"3373026878"`
-	get_resource_id_for_path     gdextension.MethodForClass `hash:"150756522"`
+	save                         gdunsafe.Method `hash:"2983274697"`
+	set_uid                      gdunsafe.Method `hash:"993915709"`
+	get_recognized_extensions    gdunsafe.Method `hash:"4223597960"`
+	add_resource_format_saver    gdunsafe.Method `hash:"362894272"`
+	remove_resource_format_saver gdunsafe.Method `hash:"3373026878"`
+	get_resource_id_for_path     gdunsafe.Method `hash:"150756522"`
 }
 
 func init() {
@@ -229,7 +229,7 @@ func (self class) Save(resource [1]gdclass.Resource, path String.Readable, flags
 		path     gdunsafe.String
 		flags    SaverFlags
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0])), pointers.Get(gd.InternalString(path)), flags}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.save), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.save, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(resource[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -241,7 +241,7 @@ func (self class) SetUid(resource String.Readable, uid int64) Error.Code { //gd:
 		resource gdunsafe.String
 		uid      int64
 	}{pointers.Get(gd.InternalString(resource)), uid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.set_uid), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.set_uid, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(resource)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -249,7 +249,7 @@ func (self class) SetUid(resource String.Readable, uid int64) Error.Code { //gd:
 func (self class) GetRecognizedExtensions(atype [1]gdclass.Resource) Packed.Strings { //gd:ResourceSaver.get_recognized_extensions
 	once.Do(singleton)
 	r_args := struct{ atype gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResource(atype[0])[0]))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_recognized_extensions), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](methods.get_recognized_extensions, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(atype[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -260,13 +260,13 @@ func (self class) AddResourceFormatSaver(format_saver [1]gdclass.ResourceFormatS
 		format_saver gdextension.Object
 		at_front     bool
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0])), at_front}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.add_resource_format_saver), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.add_resource_format_saver, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_saver[0].Anchor())
 }
 func (self class) RemoveResourceFormatSaver(format_saver [1]gdclass.ResourceFormatSaver) { //gd:ResourceSaver.remove_resource_format_saver
 	once.Do(singleton)
 	r_args := struct{ format_saver gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.remove_resource_format_saver), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.remove_resource_format_saver, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_saver[0].Anchor())
 }
 func (self class) GetResourceIdForPath(path String.Readable, generate bool) int64 { //gd:ResourceSaver.get_resource_id_for_path
@@ -275,7 +275,7 @@ func (self class) GetResourceIdForPath(path String.Readable, generate bool) int6
 		path     gdunsafe.String
 		generate bool
 	}{pointers.Get(gd.InternalString(path)), generate}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_resource_id_for_path), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.get_resource_id_for_path, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret

@@ -107,27 +107,27 @@ type Instance [1]gdclass.GDScriptTextDocument
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	show_native_symbol_in_editor gdextension.MethodForClass `hash:"83702148"`
-	didOpen                      gdextension.MethodForClass `hash:"1114965689"`
-	didClose                     gdextension.MethodForClass `hash:"1114965689"`
-	didChange                    gdextension.MethodForClass `hash:"1114965689"`
-	willSaveWaitUntil            gdextension.MethodForClass `hash:"1114965689"`
-	didSave                      gdextension.MethodForClass `hash:"1114965689"`
-	nativeSymbol                 gdextension.MethodForClass `hash:"3762224011"`
-	documentSymbol               gdextension.MethodForClass `hash:"3877611628"`
-	completion                   gdextension.MethodForClass `hash:"3877611628"`
-	resolve                      gdextension.MethodForClass `hash:"1333564645"`
-	rename                       gdextension.MethodForClass `hash:"1333564645"`
-	prepareRename                gdextension.MethodForClass `hash:"3762224011"`
-	references                   gdextension.MethodForClass `hash:"3877611628"`
-	foldingRange                 gdextension.MethodForClass `hash:"3877611628"`
-	codeLens                     gdextension.MethodForClass `hash:"3877611628"`
-	documentLink                 gdextension.MethodForClass `hash:"3877611628"`
-	colorPresentation            gdextension.MethodForClass `hash:"3877611628"`
-	hover                        gdextension.MethodForClass `hash:"3762224011"`
-	definition                   gdextension.MethodForClass `hash:"3877611628"`
-	declaration                  gdextension.MethodForClass `hash:"3762224011"`
-	signatureHelp                gdextension.MethodForClass `hash:"3762224011"`
+	show_native_symbol_in_editor gdunsafe.Method `hash:"83702148"`
+	didOpen                      gdunsafe.Method `hash:"1114965689"`
+	didClose                     gdunsafe.Method `hash:"1114965689"`
+	didChange                    gdunsafe.Method `hash:"1114965689"`
+	willSaveWaitUntil            gdunsafe.Method `hash:"1114965689"`
+	didSave                      gdunsafe.Method `hash:"1114965689"`
+	nativeSymbol                 gdunsafe.Method `hash:"3762224011"`
+	documentSymbol               gdunsafe.Method `hash:"3877611628"`
+	completion                   gdunsafe.Method `hash:"3877611628"`
+	resolve                      gdunsafe.Method `hash:"1333564645"`
+	rename                       gdunsafe.Method `hash:"1333564645"`
+	prepareRename                gdunsafe.Method `hash:"3762224011"`
+	references                   gdunsafe.Method `hash:"3877611628"`
+	foldingRange                 gdunsafe.Method `hash:"3877611628"`
+	codeLens                     gdunsafe.Method `hash:"3877611628"`
+	documentLink                 gdunsafe.Method `hash:"3877611628"`
+	colorPresentation            gdunsafe.Method `hash:"3877611628"`
+	hover                        gdunsafe.Method `hash:"3762224011"`
+	definition                   gdunsafe.Method `hash:"3877611628"`
+	declaration                  gdunsafe.Method `hash:"3762224011"`
+	signatureHelp                gdunsafe.Method `hash:"3762224011"`
 }
 
 func init() {

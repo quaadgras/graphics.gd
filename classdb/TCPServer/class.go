@@ -109,9 +109,9 @@ type Instance [1]gdclass.TCPServer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	listen          gdextension.MethodForClass `hash:"3167955072"`
-	get_local_port  gdextension.MethodForClass `hash:"3905245786"`
-	take_connection gdextension.MethodForClass `hash:"30545006"`
+	listen          gdunsafe.Method `hash:"3167955072"`
+	get_local_port  gdunsafe.Method `hash:"3905245786"`
+	take_connection gdunsafe.Method `hash:"30545006"`
 }
 
 func init() {
@@ -228,7 +228,7 @@ func (self class) Listen(port int64, bind_address String.Readable) Error.Code { 
 		port         int64
 		bind_address gdunsafe.String
 	}{port, pointers.Get(gd.InternalString(bind_address))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.listen), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.listen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bind_address)
 	var ret = Error.Code(r_ret)
@@ -236,14 +236,14 @@ func (self class) Listen(port int64, bind_address String.Readable) Error.Code { 
 }
 func (self class) GetLocalPort() int64 { //gd:TCPServer.get_local_port
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_local_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_local_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TakeConnection() [1]gdclass.StreamPeerTCP { //gd:TCPServer.take_connection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.take_connection), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.take_connection, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeerTCP{gdclass.NewStreamPeerTCP(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

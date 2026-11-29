@@ -108,7 +108,7 @@ type Instance [1]gdclass.RenderSceneBuffers
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	configure gdextension.MethodForClass `hash:"3072623270"`
+	configure gdunsafe.Method `hash:"3072623270"`
 }
 
 func init() {
@@ -182,7 +182,7 @@ func New() Instance {
 
 func (self class) Configure(config [1]gdclass.RenderSceneBuffersConfiguration) { //gd:RenderSceneBuffers.configure
 	r_args := struct{ config gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetRenderSceneBuffersConfiguration(config[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.configure), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.configure, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(config[0].Anchor())
 }

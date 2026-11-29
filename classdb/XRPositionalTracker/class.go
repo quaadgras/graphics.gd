@@ -119,16 +119,16 @@ type Instance [1]gdclass.XRPositionalTracker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_tracker_profile gdextension.MethodForClass `hash:"201670096"`
-	set_tracker_profile gdextension.MethodForClass `hash:"83702148"`
-	get_tracker_hand    gdextension.MethodForClass `hash:"4181770860"`
-	set_tracker_hand    gdextension.MethodForClass `hash:"3904108980"`
-	has_pose            gdextension.MethodForClass `hash:"2619796661"`
-	get_pose            gdextension.MethodForClass `hash:"4099720006"`
-	invalidate_pose     gdextension.MethodForClass `hash:"3304788590"`
-	set_pose            gdextension.MethodForClass `hash:"3451230163"`
-	get_input           gdextension.MethodForClass `hash:"2760726917"`
-	set_input           gdextension.MethodForClass `hash:"3776071444"`
+	get_tracker_profile gdunsafe.Method `hash:"201670096"`
+	set_tracker_profile gdunsafe.Method `hash:"83702148"`
+	get_tracker_hand    gdunsafe.Method `hash:"4181770860"`
+	set_tracker_hand    gdunsafe.Method `hash:"3904108980"`
+	has_pose            gdunsafe.Method `hash:"2619796661"`
+	get_pose            gdunsafe.Method `hash:"4099720006"`
+	invalidate_pose     gdunsafe.Method `hash:"3304788590"`
+	set_pose            gdunsafe.Method `hash:"3451230163"`
+	get_input           gdunsafe.Method `hash:"2760726917"`
+	set_input           gdunsafe.Method `hash:"3776071444"`
 }
 
 func init() {
@@ -256,32 +256,32 @@ func (self Instance) SetHand(value TrackerHand) Instance { //gd:XRPositionalTrac
 
 func (self class) GetTrackerProfile() String.Readable { //gd:XRPositionalTracker.get_tracker_profile
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tracker_profile), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_tracker_profile, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTrackerProfile(profile String.Readable) { //gd:XRPositionalTracker.set_tracker_profile
 	r_args := struct{ profile gdunsafe.String }{pointers.Get(gd.InternalString(profile))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker_profile), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker_profile, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(profile)
 }
 func (self class) GetTrackerHand() TrackerHand { //gd:XRPositionalTracker.get_tracker_hand
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TrackerHand](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tracker_hand), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TrackerHand](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_tracker_hand, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTrackerHand(hand TrackerHand) { //gd:XRPositionalTracker.set_tracker_hand
 	r_args := struct{ hand TrackerHand }{hand}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker_hand), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasPose(name String.Name) bool { //gd:XRPositionalTracker.has_pose
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_pose), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_pose, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -289,7 +289,7 @@ func (self class) HasPose(name String.Name) bool { //gd:XRPositionalTracker.has_
 }
 func (self class) GetPose(name String.Name) [1]gdclass.XRPose { //gd:XRPositionalTracker.get_pose
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_pose), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_pose, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.XRPose{gdclass.NewXRPose(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -297,7 +297,7 @@ func (self class) GetPose(name String.Name) [1]gdclass.XRPose { //gd:XRPositiona
 }
 func (self class) InvalidatePose(name String.Name) { //gd:XRPositionalTracker.invalidate_pose
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.invalidate_pose), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.invalidate_pose, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -309,7 +309,7 @@ func (self class) SetPose(name String.Name, transform Transform3D.BasisOrigin, l
 		angular_velocity    Vector3.XYZ
 		tracking_confidence XRPose.TrackingConfidence
 	}{pointers.Get(gd.InternalStringName(name)), gd.Transposed(transform), linear_velocity, angular_velocity, tracking_confidence}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pose), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeTransform3D<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeVector3<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_pose, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeTransform3D<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeVector3<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }

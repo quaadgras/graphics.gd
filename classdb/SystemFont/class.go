@@ -118,38 +118,38 @@ type Instance [1]gdclass.SystemFont
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_antialiasing                       gdextension.MethodForClass `hash:"1669900"`
-	get_antialiasing                       gdextension.MethodForClass `hash:"4262718649"`
-	set_disable_embedded_bitmaps           gdextension.MethodForClass `hash:"2586408642"`
-	get_disable_embedded_bitmaps           gdextension.MethodForClass `hash:"36873697"`
-	set_generate_mipmaps                   gdextension.MethodForClass `hash:"2586408642"`
-	get_generate_mipmaps                   gdextension.MethodForClass `hash:"36873697"`
-	set_allow_system_fallback              gdextension.MethodForClass `hash:"2586408642"`
-	is_allow_system_fallback               gdextension.MethodForClass `hash:"36873697"`
-	set_force_autohinter                   gdextension.MethodForClass `hash:"2586408642"`
-	is_force_autohinter                    gdextension.MethodForClass `hash:"36873697"`
-	set_modulate_color_glyphs              gdextension.MethodForClass `hash:"2586408642"`
-	is_modulate_color_glyphs               gdextension.MethodForClass `hash:"36873697"`
-	set_hinting                            gdextension.MethodForClass `hash:"1827459492"`
-	get_hinting                            gdextension.MethodForClass `hash:"3683214614"`
-	set_subpixel_positioning               gdextension.MethodForClass `hash:"4225742182"`
-	get_subpixel_positioning               gdextension.MethodForClass `hash:"1069238588"`
-	set_keep_rounding_remainders           gdextension.MethodForClass `hash:"2586408642"`
-	get_keep_rounding_remainders           gdextension.MethodForClass `hash:"36873697"`
-	set_multichannel_signed_distance_field gdextension.MethodForClass `hash:"2586408642"`
-	is_multichannel_signed_distance_field  gdextension.MethodForClass `hash:"36873697"`
-	set_msdf_pixel_range                   gdextension.MethodForClass `hash:"1286410249"`
-	get_msdf_pixel_range                   gdextension.MethodForClass `hash:"3905245786"`
-	set_msdf_size                          gdextension.MethodForClass `hash:"1286410249"`
-	get_msdf_size                          gdextension.MethodForClass `hash:"3905245786"`
-	set_oversampling                       gdextension.MethodForClass `hash:"373806689"`
-	get_oversampling                       gdextension.MethodForClass `hash:"1740695150"`
-	get_font_names                         gdextension.MethodForClass `hash:"1139954409"`
-	set_font_names                         gdextension.MethodForClass `hash:"4015028928"`
-	get_font_italic                        gdextension.MethodForClass `hash:"36873697"`
-	set_font_italic                        gdextension.MethodForClass `hash:"2586408642"`
-	set_font_weight                        gdextension.MethodForClass `hash:"1286410249"`
-	set_font_stretch                       gdextension.MethodForClass `hash:"1286410249"`
+	set_antialiasing                       gdunsafe.Method `hash:"1669900"`
+	get_antialiasing                       gdunsafe.Method `hash:"4262718649"`
+	set_disable_embedded_bitmaps           gdunsafe.Method `hash:"2586408642"`
+	get_disable_embedded_bitmaps           gdunsafe.Method `hash:"36873697"`
+	set_generate_mipmaps                   gdunsafe.Method `hash:"2586408642"`
+	get_generate_mipmaps                   gdunsafe.Method `hash:"36873697"`
+	set_allow_system_fallback              gdunsafe.Method `hash:"2586408642"`
+	is_allow_system_fallback               gdunsafe.Method `hash:"36873697"`
+	set_force_autohinter                   gdunsafe.Method `hash:"2586408642"`
+	is_force_autohinter                    gdunsafe.Method `hash:"36873697"`
+	set_modulate_color_glyphs              gdunsafe.Method `hash:"2586408642"`
+	is_modulate_color_glyphs               gdunsafe.Method `hash:"36873697"`
+	set_hinting                            gdunsafe.Method `hash:"1827459492"`
+	get_hinting                            gdunsafe.Method `hash:"3683214614"`
+	set_subpixel_positioning               gdunsafe.Method `hash:"4225742182"`
+	get_subpixel_positioning               gdunsafe.Method `hash:"1069238588"`
+	set_keep_rounding_remainders           gdunsafe.Method `hash:"2586408642"`
+	get_keep_rounding_remainders           gdunsafe.Method `hash:"36873697"`
+	set_multichannel_signed_distance_field gdunsafe.Method `hash:"2586408642"`
+	is_multichannel_signed_distance_field  gdunsafe.Method `hash:"36873697"`
+	set_msdf_pixel_range                   gdunsafe.Method `hash:"1286410249"`
+	get_msdf_pixel_range                   gdunsafe.Method `hash:"3905245786"`
+	set_msdf_size                          gdunsafe.Method `hash:"1286410249"`
+	get_msdf_size                          gdunsafe.Method `hash:"3905245786"`
+	set_oversampling                       gdunsafe.Method `hash:"373806689"`
+	get_oversampling                       gdunsafe.Method `hash:"1740695150"`
+	get_font_names                         gdunsafe.Method `hash:"1139954409"`
+	set_font_names                         gdunsafe.Method `hash:"4015028928"`
+	get_font_italic                        gdunsafe.Method `hash:"36873697"`
+	set_font_italic                        gdunsafe.Method `hash:"2586408642"`
+	set_font_weight                        gdunsafe.Method `hash:"1286410249"`
+	set_font_stretch                       gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
@@ -433,84 +433,84 @@ func (self Instance) SetOversampling(value Float.X) Instance { //gd:SystemFont.o
 
 func (self class) SetAntialiasing(antialiasing TextServer.FontAntialiasing) { //gd:SystemFont.set_antialiasing
 	r_args := struct{ antialiasing TextServer.FontAntialiasing }{antialiasing}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_antialiasing), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiasing() TextServer.FontAntialiasing { //gd:SystemFont.get_antialiasing
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.FontAntialiasing](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_antialiasing), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.FontAntialiasing](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_antialiasing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableEmbeddedBitmaps(disable_embedded_bitmaps bool) { //gd:SystemFont.set_disable_embedded_bitmaps
 	r_args := struct{ disable_embedded_bitmaps bool }{disable_embedded_bitmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_embedded_bitmaps), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_disable_embedded_bitmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableEmbeddedBitmaps() bool { //gd:SystemFont.get_disable_embedded_bitmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_disable_embedded_bitmaps), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_disable_embedded_bitmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGenerateMipmaps(generate_mipmaps bool) { //gd:SystemFont.set_generate_mipmaps
 	r_args := struct{ generate_mipmaps bool }{generate_mipmaps}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_generate_mipmaps), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_generate_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGenerateMipmaps() bool { //gd:SystemFont.get_generate_mipmaps
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_generate_mipmaps), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_generate_mipmaps, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowSystemFallback(allow_system_fallback bool) { //gd:SystemFont.set_allow_system_fallback
 	r_args := struct{ allow_system_fallback bool }{allow_system_fallback}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_allow_system_fallback), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_allow_system_fallback, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllowSystemFallback() bool { //gd:SystemFont.is_allow_system_fallback
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_allow_system_fallback), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_allow_system_fallback, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetForceAutohinter(force_autohinter bool) { //gd:SystemFont.set_force_autohinter
 	r_args := struct{ force_autohinter bool }{force_autohinter}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_force_autohinter), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_force_autohinter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsForceAutohinter() bool { //gd:SystemFont.is_force_autohinter
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_force_autohinter), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_force_autohinter, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModulateColorGlyphs(modulate bool) { //gd:SystemFont.set_modulate_color_glyphs
 	r_args := struct{ modulate bool }{modulate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_modulate_color_glyphs), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_modulate_color_glyphs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsModulateColorGlyphs() bool { //gd:SystemFont.is_modulate_color_glyphs
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_modulate_color_glyphs), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_modulate_color_glyphs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHinting(hinting TextServer.Hinting) { //gd:SystemFont.set_hinting
 	r_args := struct{ hinting TextServer.Hinting }{hinting}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_hinting), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_hinting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHinting() TextServer.Hinting { //gd:SystemFont.get_hinting
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.Hinting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_hinting), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.Hinting](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_hinting, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -519,79 +519,79 @@ func (self class) SetSubpixelPositioning(subpixel_positioning TextServer.Subpixe
 	r_args := struct {
 		subpixel_positioning TextServer.SubpixelPositioning
 	}{subpixel_positioning}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_subpixel_positioning), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_subpixel_positioning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubpixelPositioning() TextServer.SubpixelPositioning { //gd:SystemFont.get_subpixel_positioning
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextServer.SubpixelPositioning](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_subpixel_positioning), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextServer.SubpixelPositioning](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_subpixel_positioning, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeepRoundingRemainders(keep_rounding_remainders bool) { //gd:SystemFont.set_keep_rounding_remainders
 	r_args := struct{ keep_rounding_remainders bool }{keep_rounding_remainders}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_keep_rounding_remainders), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_keep_rounding_remainders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepRoundingRemainders() bool { //gd:SystemFont.get_keep_rounding_remainders
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_keep_rounding_remainders), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_keep_rounding_remainders, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMultichannelSignedDistanceField(msdf bool) { //gd:SystemFont.set_multichannel_signed_distance_field
 	r_args := struct{ msdf bool }{msdf}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_multichannel_signed_distance_field), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_multichannel_signed_distance_field, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMultichannelSignedDistanceField() bool { //gd:SystemFont.is_multichannel_signed_distance_field
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_multichannel_signed_distance_field), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_multichannel_signed_distance_field, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfPixelRange(msdf_pixel_range int64) { //gd:SystemFont.set_msdf_pixel_range
 	r_args := struct{ msdf_pixel_range int64 }{msdf_pixel_range}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_msdf_pixel_range), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_msdf_pixel_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfPixelRange() int64 { //gd:SystemFont.get_msdf_pixel_range
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_msdf_pixel_range), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_msdf_pixel_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfSize(msdf_size int64) { //gd:SystemFont.set_msdf_size
 	r_args := struct{ msdf_size int64 }{msdf_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_msdf_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_msdf_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfSize() int64 { //gd:SystemFont.get_msdf_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_msdf_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_msdf_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOversampling(oversampling float64) { //gd:SystemFont.set_oversampling
 	r_args := struct{ oversampling float64 }{oversampling}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_oversampling), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversampling() float64 { //gd:SystemFont.get_oversampling
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_oversampling), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_oversampling, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFontNames() Packed.Strings { //gd:SystemFont.get_font_names
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_font_names), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_font_names, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -600,30 +600,30 @@ func (self class) SetFontNames(names Packed.Strings) { //gd:SystemFont.set_font_
 	r_args := struct {
 		names gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(names))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_names), gdunsafe.Shape(0|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_names, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(names)
 }
 func (self class) GetFontItalic() bool { //gd:SystemFont.get_font_italic
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_font_italic), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_font_italic, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFontItalic(italic bool) { //gd:SystemFont.set_font_italic
 	r_args := struct{ italic bool }{italic}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_italic), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_italic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontWeight(weight int64) { //gd:SystemFont.set_font_weight
 	r_args := struct{ weight int64 }{weight}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_weight), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_weight, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontStretch(stretch int64) { //gd:SystemFont.set_font_stretch
 	r_args := struct{ stretch int64 }{stretch}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_font_stretch), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_font_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsSystemFont() Advanced                { return Advanced(o) }

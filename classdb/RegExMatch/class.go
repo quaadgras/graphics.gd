@@ -109,13 +109,13 @@ type Instance [1]gdclass.RegExMatch
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_subject     gdextension.MethodForClass `hash:"201670096"`
-	get_group_count gdextension.MethodForClass `hash:"3905245786"`
-	get_names       gdextension.MethodForClass `hash:"3102165223"`
-	get_strings     gdextension.MethodForClass `hash:"1139954409"`
-	get_string      gdextension.MethodForClass `hash:"687115856"`
-	get_start       gdextension.MethodForClass `hash:"490464691"`
-	get_end         gdextension.MethodForClass `hash:"490464691"`
+	get_subject     gdunsafe.Method `hash:"201670096"`
+	get_group_count gdunsafe.Method `hash:"3905245786"`
+	get_names       gdunsafe.Method `hash:"3102165223"`
+	get_strings     gdunsafe.Method `hash:"1139954409"`
+	get_string      gdunsafe.Method `hash:"687115856"`
+	get_start       gdunsafe.Method `hash:"490464691"`
+	get_end         gdunsafe.Method `hash:"490464691"`
 }
 
 func init() {
@@ -271,35 +271,35 @@ func (self Instance) Strings() []string { //gd:RegExMatch.strings
 
 func (self class) GetSubject() String.Readable { //gd:RegExMatch.get_subject
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_subject), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_subject, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetGroupCount() int64 { //gd:RegExMatch.get_group_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_group_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_group_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNames() Dictionary.Any { //gd:RegExMatch.get_names
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_names), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_names, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetStrings() Packed.Strings { //gd:RegExMatch.get_strings
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_strings), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_strings, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetString(name variant.Any) String.Readable { //gd:RegExMatch.get_string
 	r_args := struct{ name gdunsafe.Variant }{pointers.Get(gd.InternalVariant(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -307,7 +307,7 @@ func (self class) GetString(name variant.Any) String.Readable { //gd:RegExMatch.
 }
 func (self class) GetStart(name variant.Any) int64 { //gd:RegExMatch.get_start
 	r_args := struct{ name gdunsafe.Variant }{pointers.Get(gd.InternalVariant(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_start, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -315,7 +315,7 @@ func (self class) GetStart(name variant.Any) int64 { //gd:RegExMatch.get_start
 }
 func (self class) GetEnd(name variant.Any) int64 { //gd:RegExMatch.get_end
 	r_args := struct{ name gdunsafe.Variant }{pointers.Get(gd.InternalVariant(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_end), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_end, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret

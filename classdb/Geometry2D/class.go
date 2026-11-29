@@ -106,30 +106,30 @@ type Instance [1]gdclass.Geometry2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_point_in_circle                    gdextension.MethodForClass `hash:"2929491703"`
-	segment_intersects_circle             gdextension.MethodForClass `hash:"1356928167"`
-	segment_intersects_segment            gdextension.MethodForClass `hash:"2058025344"`
-	line_intersects_line                  gdextension.MethodForClass `hash:"2058025344"`
-	get_closest_points_between_segments   gdextension.MethodForClass `hash:"3344690961"`
-	get_closest_point_to_segment          gdextension.MethodForClass `hash:"4172901909"`
-	get_closest_point_to_segment_uncapped gdextension.MethodForClass `hash:"4172901909"`
-	point_is_inside_triangle              gdextension.MethodForClass `hash:"1025948137"`
-	is_polygon_clockwise                  gdextension.MethodForClass `hash:"1361156557"`
-	is_point_in_polygon                   gdextension.MethodForClass `hash:"738277916"`
-	triangulate_polygon                   gdextension.MethodForClass `hash:"1389921771"`
-	triangulate_delaunay                  gdextension.MethodForClass `hash:"1389921771"`
-	convex_hull                           gdextension.MethodForClass `hash:"2004331998"`
-	decompose_polygon_in_convex           gdextension.MethodForClass `hash:"3982393695"`
-	merge_polygons                        gdextension.MethodForClass `hash:"3637387053"`
-	clip_polygons                         gdextension.MethodForClass `hash:"3637387053"`
-	intersect_polygons                    gdextension.MethodForClass `hash:"3637387053"`
-	exclude_polygons                      gdextension.MethodForClass `hash:"3637387053"`
-	clip_polyline_with_polygon            gdextension.MethodForClass `hash:"3637387053"`
-	intersect_polyline_with_polygon       gdextension.MethodForClass `hash:"3637387053"`
-	offset_polygon                        gdextension.MethodForClass `hash:"1275354010"`
-	offset_polyline                       gdextension.MethodForClass `hash:"2328231778"`
-	make_atlas                            gdextension.MethodForClass `hash:"1337682371"`
-	bresenham_line                        gdextension.MethodForClass `hash:"1989391000"`
+	is_point_in_circle                    gdunsafe.Method `hash:"2929491703"`
+	segment_intersects_circle             gdunsafe.Method `hash:"1356928167"`
+	segment_intersects_segment            gdunsafe.Method `hash:"2058025344"`
+	line_intersects_line                  gdunsafe.Method `hash:"2058025344"`
+	get_closest_points_between_segments   gdunsafe.Method `hash:"3344690961"`
+	get_closest_point_to_segment          gdunsafe.Method `hash:"4172901909"`
+	get_closest_point_to_segment_uncapped gdunsafe.Method `hash:"4172901909"`
+	point_is_inside_triangle              gdunsafe.Method `hash:"1025948137"`
+	is_polygon_clockwise                  gdunsafe.Method `hash:"1361156557"`
+	is_point_in_polygon                   gdunsafe.Method `hash:"738277916"`
+	triangulate_polygon                   gdunsafe.Method `hash:"1389921771"`
+	triangulate_delaunay                  gdunsafe.Method `hash:"1389921771"`
+	convex_hull                           gdunsafe.Method `hash:"2004331998"`
+	decompose_polygon_in_convex           gdunsafe.Method `hash:"3982393695"`
+	merge_polygons                        gdunsafe.Method `hash:"3637387053"`
+	clip_polygons                         gdunsafe.Method `hash:"3637387053"`
+	intersect_polygons                    gdunsafe.Method `hash:"3637387053"`
+	exclude_polygons                      gdunsafe.Method `hash:"3637387053"`
+	clip_polyline_with_polygon            gdunsafe.Method `hash:"3637387053"`
+	intersect_polyline_with_polygon       gdunsafe.Method `hash:"3637387053"`
+	offset_polygon                        gdunsafe.Method `hash:"1275354010"`
+	offset_polyline                       gdunsafe.Method `hash:"2328231778"`
+	make_atlas                            gdunsafe.Method `hash:"1337682371"`
+	bresenham_line                        gdunsafe.Method `hash:"1989391000"`
 }
 
 func init() {
@@ -431,7 +431,7 @@ func (self class) IsPointInCircle(point Vector2.XY, circle_position Vector2.XY, 
 		circle_position Vector2.XY
 		circle_radius   float64
 	}{point, circle_position, circle_radius}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_point_in_circle), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_point_in_circle, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -443,7 +443,7 @@ func (self class) SegmentIntersectsCircle(segment_from Vector2.XY, segment_to Ve
 		circle_position Vector2.XY
 		circle_radius   float64
 	}{segment_from, segment_to, circle_position, circle_radius}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.segment_intersects_circle), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.segment_intersects_circle, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -455,7 +455,7 @@ func (self class) SegmentIntersectsSegment(from_a Vector2.XY, to_a Vector2.XY, f
 		from_b Vector2.XY
 		to_b   Vector2.XY
 	}{from_a, to_a, from_b, to_b}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.segment_intersects_segment), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.segment_intersects_segment, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -467,7 +467,7 @@ func (self class) LineIntersectsLine(from_a Vector2.XY, dir_a Vector2.XY, from_b
 		from_b Vector2.XY
 		dir_b  Vector2.XY
 	}{from_a, dir_a, from_b, dir_b}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.line_intersects_line), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.line_intersects_line, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
@@ -479,7 +479,7 @@ func (self class) GetClosestPointsBetweenSegments(p1 Vector2.XY, q1 Vector2.XY, 
 		p2 Vector2.XY
 		q2 Vector2.XY
 	}{p1, q1, p2, q2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_closest_points_between_segments), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_closest_points_between_segments, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
@@ -490,7 +490,7 @@ func (self class) GetClosestPointToSegment(point Vector2.XY, s1 Vector2.XY, s2 V
 		s1    Vector2.XY
 		s2    Vector2.XY
 	}{point, s1, s2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](gdcast.Method(methods.get_closest_point_to_segment), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](methods.get_closest_point_to_segment, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -501,7 +501,7 @@ func (self class) GetClosestPointToSegmentUncapped(point Vector2.XY, s1 Vector2.
 		s1    Vector2.XY
 		s2    Vector2.XY
 	}{point, s1, s2}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](gdcast.Method(methods.get_closest_point_to_segment_uncapped), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](methods.get_closest_point_to_segment_uncapped, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -513,7 +513,7 @@ func (self class) PointIsInsideTriangle(point Vector2.XY, a Vector2.XY, b Vector
 		b     Vector2.XY
 		c     Vector2.XY
 	}{point, a, b, c}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.point_is_inside_triangle), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.point_is_inside_triangle, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -522,7 +522,7 @@ func (self class) IsPolygonClockwise(polygon Packed.Array[Vector2.XY]) bool { //
 	r_args := struct {
 		polygon gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_polygon_clockwise), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_polygon_clockwise, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon)
 	var ret = r_ret
 	return ret
@@ -533,7 +533,7 @@ func (self class) IsPointInPolygon(point Vector2.XY, polygon Packed.Array[Vector
 		point   Vector2.XY
 		polygon gdunsafe.PackedArray[Vector2.XY]
 	}{point, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_point_in_polygon), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_point_in_polygon, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon)
 	var ret = r_ret
 	return ret
@@ -543,7 +543,7 @@ func (self class) TriangulatePolygon(polygon Packed.Array[Vector2.XY]) Packed.Ar
 	r_args := struct {
 		polygon gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.triangulate_polygon), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](methods.triangulate_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon)
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -553,7 +553,7 @@ func (self class) TriangulateDelaunay(points Packed.Array[Vector2.XY]) Packed.Ar
 	r_args := struct {
 		points gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](gdcast.Method(methods.triangulate_delaunay), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[int32]](methods.triangulate_delaunay, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
@@ -563,7 +563,7 @@ func (self class) ConvexHull(points Packed.Array[Vector2.XY]) Packed.Array[Vecto
 	r_args := struct {
 		points gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.convex_hull), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.convex_hull, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(points)
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -573,7 +573,7 @@ func (self class) DecomposePolygonInConvex(polygon Packed.Array[Vector2.XY]) Arr
 	r_args := struct {
 		polygon gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.decompose_polygon_in_convex), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.decompose_polygon_in_convex, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -584,7 +584,7 @@ func (self class) MergePolygons(polygon_a Packed.Array[Vector2.XY], polygon_b Pa
 		polygon_a gdunsafe.PackedArray[Vector2.XY]
 		polygon_b gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_a)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_b))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.merge_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.merge_polygons, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon_a)
 	runtime.KeepAlive(polygon_b)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -596,7 +596,7 @@ func (self class) ClipPolygons(polygon_a Packed.Array[Vector2.XY], polygon_b Pac
 		polygon_a gdunsafe.PackedArray[Vector2.XY]
 		polygon_b gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_a)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_b))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.clip_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.clip_polygons, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon_a)
 	runtime.KeepAlive(polygon_b)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -608,7 +608,7 @@ func (self class) IntersectPolygons(polygon_a Packed.Array[Vector2.XY], polygon_
 		polygon_a gdunsafe.PackedArray[Vector2.XY]
 		polygon_b gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_a)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_b))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.intersect_polygons, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon_a)
 	runtime.KeepAlive(polygon_b)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -620,7 +620,7 @@ func (self class) ExcludePolygons(polygon_a Packed.Array[Vector2.XY], polygon_b 
 		polygon_a gdunsafe.PackedArray[Vector2.XY]
 		polygon_b gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_a)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon_b))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.exclude_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.exclude_polygons, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon_a)
 	runtime.KeepAlive(polygon_b)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -632,7 +632,7 @@ func (self class) ClipPolylineWithPolygon(polyline Packed.Array[Vector2.XY], pol
 		polyline gdunsafe.PackedArray[Vector2.XY]
 		polygon  gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polyline)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.clip_polyline_with_polygon), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.clip_polyline_with_polygon, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polyline)
 	runtime.KeepAlive(polygon)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -644,7 +644,7 @@ func (self class) IntersectPolylineWithPolygon(polyline Packed.Array[Vector2.XY]
 		polyline gdunsafe.PackedArray[Vector2.XY]
 		polygon  gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polyline)), pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.intersect_polyline_with_polygon), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.intersect_polyline_with_polygon, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polyline)
 	runtime.KeepAlive(polygon)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
@@ -657,7 +657,7 @@ func (self class) OffsetPolygon(polygon Packed.Array[Vector2.XY], delta float64,
 		delta     float64
 		join_type PolyJoinType
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon)), delta, join_type}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.offset_polygon), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.offset_polygon, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polygon)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -670,7 +670,7 @@ func (self class) OffsetPolyline(polyline Packed.Array[Vector2.XY], delta float6
 		join_type PolyJoinType
 		end_type  PolyEndType
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polyline)), delta, join_type, end_type}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.offset_polyline), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizePackedArray<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.offset_polyline, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(polyline)
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -680,7 +680,7 @@ func (self class) MakeAtlas(sizes Packed.Array[Vector2.XY]) Dictionary.Any { //g
 	r_args := struct {
 		sizes gdunsafe.PackedArray[Vector2.XY]
 	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](sizes))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.make_atlas), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](methods.make_atlas, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(sizes)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -691,7 +691,7 @@ func (self class) BresenhamLine(from Vector2i.XY, to Vector2i.XY) Array.Contains
 		from Vector2i.XY
 		to   Vector2i.XY
 	}{from, to}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.bresenham_line), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.bresenham_line, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
 }

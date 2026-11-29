@@ -128,9 +128,9 @@ type Instance [1]gdclass.EditorInspectorPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_custom_control                          gdextension.MethodForClass `hash:"1496901182"`
-	add_property_editor                         gdextension.MethodForClass `hash:"2042698479"`
-	add_property_editor_for_multiple_properties gdextension.MethodForClass `hash:"788598683"`
+	add_custom_control                          gdunsafe.Method `hash:"1496901182"`
+	add_property_editor                         gdunsafe.Method `hash:"2042698479"`
+	add_property_editor_for_multiple_properties gdunsafe.Method `hash:"788598683"`
 }
 
 func init() {
@@ -437,7 +437,7 @@ func (class) _parse_end(impl func(ptr gdclass.Receiver, obj [1]gdreference.Objec
 
 func (self class) AddCustomControl(control [1]gdclass.Control) { //gd:EditorInspectorPlugin.add_custom_control
 	r_args := struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_custom_control), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_custom_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
@@ -448,7 +448,7 @@ func (self class) AddPropertyEditor(property String.Readable, editor [1]gdclass.
 		add_to_end bool
 		label      gdunsafe.String
 	}{pointers.Get(gd.InternalString(property)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0])), add_to_end, pointers.Get(gd.InternalString(label))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property_editor), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_property_editor, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(editor[0].Anchor())
@@ -460,7 +460,7 @@ func (self class) AddPropertyEditorForMultipleProperties(label String.Readable, 
 		properties gdunsafe.PackedArray[gdunsafe.String]
 		editor     gdextension.Object
 	}{pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalPackedStrings(properties)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property_editor_for_multiple_properties), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_property_editor_for_multiple_properties, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(properties)

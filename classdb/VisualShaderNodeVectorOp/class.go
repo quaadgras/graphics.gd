@@ -108,8 +108,8 @@ type Instance [1]gdclass.VisualShaderNodeVectorOp
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_operator gdextension.MethodForClass `hash:"3371507302"`
-	get_operator gdextension.MethodForClass `hash:"11793929"`
+	set_operator gdunsafe.Method `hash:"3371507302"`
+	get_operator gdunsafe.Method `hash:"11793929"`
 }
 
 func init() {
@@ -189,12 +189,12 @@ func (self Instance) SetOperator(value Operator) Instance { //gd:VisualShaderNod
 
 func (self class) SetOperator(op Operator) { //gd:VisualShaderNodeVectorOp.set_operator
 	r_args := struct{ op Operator }{op}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_operator), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_operator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOperator() Operator { //gd:VisualShaderNodeVectorOp.get_operator
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Operator](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_operator), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Operator](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_operator, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

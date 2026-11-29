@@ -130,10 +130,10 @@ type Instance [1]gdclass.NavigationMeshGenerator
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	bake                           gdextension.MethodForClass `hash:"1401173477"`
-	clear                          gdextension.MethodForClass `hash:"2923361153"`
-	parse_source_geometry_data     gdextension.MethodForClass `hash:"3172802542"`
-	bake_from_source_geometry_data gdextension.MethodForClass `hash:"1286748856"`
+	bake                           gdunsafe.Method `hash:"1401173477"`
+	clear                          gdunsafe.Method `hash:"2923361153"`
+	parse_source_geometry_data     gdunsafe.Method `hash:"3172802542"`
+	bake_from_source_geometry_data gdunsafe.Method `hash:"1286748856"`
 }
 
 func init() {
@@ -210,7 +210,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) Clear(navigation_mesh [1]gdclass.NavigationMesh) { //gd:NavigationMeshGenerator.clear
 	once.Do(singleton)
 	r_args := struct{ navigation_mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 }
 func (self class) ParseSourceGeometryData(navigation_mesh [1]gdclass.NavigationMesh, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData3D, root_node [1]gdclass.Node, callback Callable.Function) { //gd:NavigationMeshGenerator.parse_source_geometry_data
@@ -221,7 +221,7 @@ func (self class) ParseSourceGeometryData(navigation_mesh [1]gdclass.NavigationM
 		root_node            gdextension.Object
 		callback             gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0])), pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.parse_source_geometry_data), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.parse_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
@@ -234,7 +234,7 @@ func (self class) BakeFromSourceGeometryData(navigation_mesh [1]gdclass.Navigati
 		source_geometry_data gdextension.Object
 		callback             gdunsafe.Callable
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData3D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.bake_from_source_geometry_data), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.bake_from_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(callback)

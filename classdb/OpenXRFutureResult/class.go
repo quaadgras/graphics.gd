@@ -105,11 +105,11 @@ type Instance [1]gdclass.OpenXRFutureResult
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_status       gdextension.MethodForClass `hash:"2023607463"`
-	get_future       gdextension.MethodForClass `hash:"3905245786"`
-	cancel_future    gdextension.MethodForClass `hash:"3218959716"`
-	set_result_value gdextension.MethodForClass `hash:"1114965689"`
-	get_result_value gdextension.MethodForClass `hash:"1214101251"`
+	get_status       gdunsafe.Method `hash:"2023607463"`
+	get_future       gdunsafe.Method `hash:"3905245786"`
+	cancel_future    gdunsafe.Method `hash:"3218959716"`
+	set_result_value gdunsafe.Method `hash:"1114965689"`
+	get_result_value gdunsafe.Method `hash:"1214101251"`
 }
 
 func init() {
@@ -216,32 +216,32 @@ func New() Instance {
 
 func (self class) GetStatus() ResultStatus { //gd:OpenXRFutureResult.get_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ResultStatus](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ResultStatus](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFuture() int64 { //gd:OpenXRFutureResult.get_future
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_future), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_future, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CancelFuture() { //gd:OpenXRFutureResult.cancel_future
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.cancel_future), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.cancel_future, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetResultValue(result_value variant.Any) { //gd:OpenXRFutureResult.set_result_value
 	r_args := struct{ result_value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(result_value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_result_value), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_result_value, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(result_value)
 }
 func (self class) GetResultValue() variant.Any { //gd:OpenXRFutureResult.get_result_value
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_result_value), gdunsafe.Shape(gdextension.SizeVariant), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_result_value, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

@@ -121,11 +121,11 @@ type Instance [1]gdclass.EditorNode3DGizmoPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_material        gdextension.MethodForClass `hash:"3486012546"`
-	create_icon_material   gdextension.MethodForClass `hash:"3804976916"`
-	create_handle_material gdextension.MethodForClass `hash:"2486475223"`
-	add_material           gdextension.MethodForClass `hash:"1374068695"`
-	get_material           gdextension.MethodForClass `hash:"974464017"`
+	create_material        gdunsafe.Method `hash:"3486012546"`
+	create_icon_material   gdunsafe.Method `hash:"3804976916"`
+	create_handle_material gdunsafe.Method `hash:"2486475223"`
+	add_material           gdunsafe.Method `hash:"1374068695"`
+	get_material           gdunsafe.Method `hash:"974464017"`
 }
 
 func init() {
@@ -1034,7 +1034,7 @@ func (self class) CreateMaterial(name String.Readable, color Color.RGBA, billboa
 		on_top           bool
 		use_vertex_color bool
 	}{pointers.Get(gd.InternalString(name)), color, billboard, on_top, use_vertex_color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_material), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_material, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeColor<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -1045,7 +1045,7 @@ func (self class) CreateIconMaterial(name String.Readable, texture [1]gdclass.Te
 		on_top  bool
 		color   Color.RGBA
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), on_top, color}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_icon_material), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeColor<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_icon_material, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeColor<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -1056,7 +1056,7 @@ func (self class) CreateHandleMaterial(name String.Readable, billboard bool, tex
 		billboard bool
 		texture   gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), billboard, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_handle_material), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_handle_material, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(texture[0].Anchor())
@@ -1066,7 +1066,7 @@ func (self class) AddMaterial(name String.Readable, material [1]gdclass.Standard
 		name     gdunsafe.String
 		material gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gdreference.GetObject(gdclass.GetStandardMaterial3D(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_material), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_material, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(material[0].Anchor())
@@ -1076,7 +1076,7 @@ func (self class) GetMaterial(name String.Readable, gizmo [1]gdclass.EditorNode3
 		name  gdunsafe.String
 		gizmo gdextension.Object
 	}{pointers.Get(gd.InternalString(name)), gdextension.Object(gdreference.GetObject(gdclass.GetEditorNode3DGizmo(gizmo[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_material), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(gizmo[0].Anchor())

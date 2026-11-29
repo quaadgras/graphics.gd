@@ -108,12 +108,12 @@ type Instance [1]gdclass.VisualShaderNodeCubemap
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_source       gdextension.MethodForClass `hash:"1625400621"`
-	get_source       gdextension.MethodForClass `hash:"2222048781"`
-	set_cube_map     gdextension.MethodForClass `hash:"1278366092"`
-	get_cube_map     gdextension.MethodForClass `hash:"3984243839"`
-	set_texture_type gdextension.MethodForClass `hash:"1899718876"`
-	get_texture_type gdextension.MethodForClass `hash:"3356498888"`
+	set_source       gdunsafe.Method `hash:"1625400621"`
+	get_source       gdunsafe.Method `hash:"2222048781"`
+	set_cube_map     gdunsafe.Method `hash:"1278366092"`
+	get_cube_map     gdunsafe.Method `hash:"3984243839"`
+	set_texture_type gdunsafe.Method `hash:"1899718876"`
+	get_texture_type gdunsafe.Method `hash:"3356498888"`
 }
 
 func init() {
@@ -222,37 +222,37 @@ func (self Instance) SetTextureType(value TextureType) Instance { //gd:VisualSha
 
 func (self class) SetSource(value Source) { //gd:VisualShaderNodeCubemap.set_source
 	r_args := struct{ value Source }{value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_source), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSource() Source { //gd:VisualShaderNodeCubemap.get_source
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Source](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_source), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Source](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_source, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCubeMap(value [1]gdclass.TextureLayered) { //gd:VisualShaderNodeCubemap.set_cube_map
 	r_args := struct{ value gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTextureLayered(value[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cube_map), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cube_map, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value[0].Anchor())
 }
 func (self class) GetCubeMap() [1]gdclass.TextureLayered { //gd:VisualShaderNodeCubemap.get_cube_map
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_cube_map), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_cube_map, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TextureLayered{gdclass.NewTextureLayered(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTextureType(value TextureType) { //gd:VisualShaderNodeCubemap.set_texture_type
 	r_args := struct{ value TextureType }{value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_texture_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureType() TextureType { //gd:VisualShaderNodeCubemap.get_texture_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[TextureType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_texture_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TextureType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_texture_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

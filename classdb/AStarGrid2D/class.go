@@ -141,39 +141,39 @@ type Instance [1]gdclass.AStarGrid2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_region                     gdextension.MethodForClass `hash:"1763793166"`
-	get_region                     gdextension.MethodForClass `hash:"410525958"`
-	set_size                       gdextension.MethodForClass `hash:"1130785943"`
-	get_size                       gdextension.MethodForClass `hash:"3690982128"`
-	set_offset                     gdextension.MethodForClass `hash:"743155724"`
-	get_offset                     gdextension.MethodForClass `hash:"3341600327"`
-	set_cell_size                  gdextension.MethodForClass `hash:"743155724"`
-	get_cell_size                  gdextension.MethodForClass `hash:"3341600327"`
-	set_cell_shape                 gdextension.MethodForClass `hash:"4130591146"`
-	get_cell_shape                 gdextension.MethodForClass `hash:"3293463634"`
-	is_in_bounds                   gdextension.MethodForClass `hash:"2522259332"`
-	is_in_boundsv                  gdextension.MethodForClass `hash:"3900751641"`
-	is_dirty                       gdextension.MethodForClass `hash:"36873697"`
-	update                         gdextension.MethodForClass `hash:"3218959716"`
-	set_jumping_enabled            gdextension.MethodForClass `hash:"2586408642"`
-	is_jumping_enabled             gdextension.MethodForClass `hash:"36873697"`
-	set_diagonal_mode              gdextension.MethodForClass `hash:"1017829798"`
-	get_diagonal_mode              gdextension.MethodForClass `hash:"3129282674"`
-	set_default_compute_heuristic  gdextension.MethodForClass `hash:"1044375519"`
-	get_default_compute_heuristic  gdextension.MethodForClass `hash:"2074731422"`
-	set_default_estimate_heuristic gdextension.MethodForClass `hash:"1044375519"`
-	get_default_estimate_heuristic gdextension.MethodForClass `hash:"2074731422"`
-	set_point_solid                gdextension.MethodForClass `hash:"1765703753"`
-	is_point_solid                 gdextension.MethodForClass `hash:"3900751641"`
-	set_point_weight_scale         gdextension.MethodForClass `hash:"2262553149"`
-	get_point_weight_scale         gdextension.MethodForClass `hash:"719993801"`
-	fill_solid_region              gdextension.MethodForClass `hash:"2261970063"`
-	fill_weight_scale_region       gdextension.MethodForClass `hash:"2793244083"`
-	clear                          gdextension.MethodForClass `hash:"3218959716"`
-	get_point_position             gdextension.MethodForClass `hash:"108438297"`
-	get_point_data_in_region       gdextension.MethodForClass `hash:"3893818462"`
-	get_point_path                 gdextension.MethodForClass `hash:"1641925693"`
-	get_id_path                    gdextension.MethodForClass `hash:"1918132273"`
+	set_region                     gdunsafe.Method `hash:"1763793166"`
+	get_region                     gdunsafe.Method `hash:"410525958"`
+	set_size                       gdunsafe.Method `hash:"1130785943"`
+	get_size                       gdunsafe.Method `hash:"3690982128"`
+	set_offset                     gdunsafe.Method `hash:"743155724"`
+	get_offset                     gdunsafe.Method `hash:"3341600327"`
+	set_cell_size                  gdunsafe.Method `hash:"743155724"`
+	get_cell_size                  gdunsafe.Method `hash:"3341600327"`
+	set_cell_shape                 gdunsafe.Method `hash:"4130591146"`
+	get_cell_shape                 gdunsafe.Method `hash:"3293463634"`
+	is_in_bounds                   gdunsafe.Method `hash:"2522259332"`
+	is_in_boundsv                  gdunsafe.Method `hash:"3900751641"`
+	is_dirty                       gdunsafe.Method `hash:"36873697"`
+	update                         gdunsafe.Method `hash:"3218959716"`
+	set_jumping_enabled            gdunsafe.Method `hash:"2586408642"`
+	is_jumping_enabled             gdunsafe.Method `hash:"36873697"`
+	set_diagonal_mode              gdunsafe.Method `hash:"1017829798"`
+	get_diagonal_mode              gdunsafe.Method `hash:"3129282674"`
+	set_default_compute_heuristic  gdunsafe.Method `hash:"1044375519"`
+	get_default_compute_heuristic  gdunsafe.Method `hash:"2074731422"`
+	set_default_estimate_heuristic gdunsafe.Method `hash:"1044375519"`
+	get_default_estimate_heuristic gdunsafe.Method `hash:"2074731422"`
+	set_point_solid                gdunsafe.Method `hash:"1765703753"`
+	is_point_solid                 gdunsafe.Method `hash:"3900751641"`
+	set_point_weight_scale         gdunsafe.Method `hash:"2262553149"`
+	get_point_weight_scale         gdunsafe.Method `hash:"719993801"`
+	fill_solid_region              gdunsafe.Method `hash:"2261970063"`
+	fill_weight_scale_region       gdunsafe.Method `hash:"2793244083"`
+	clear                          gdunsafe.Method `hash:"3218959716"`
+	get_point_position             gdunsafe.Method `hash:"108438297"`
+	get_point_data_in_region       gdunsafe.Method `hash:"3893818462"`
+	get_point_path                 gdunsafe.Method `hash:"1641925693"`
+	get_id_path                    gdunsafe.Method `hash:"1918132273"`
 }
 
 func init() {
@@ -668,60 +668,60 @@ func (class) _compute_cost(impl func(ptr gdclass.Receiver, from_id Vector2i.XY, 
 
 func (self class) SetRegion(region Rect2i.PositionSize) { //gd:AStarGrid2D.set_region
 	r_args := struct{ region Rect2i.PositionSize }{region}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_region), gdunsafe.Shape(0|(gdextension.SizeRect2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_region, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRegion() Rect2i.PositionSize { //gd:AStarGrid2D.get_region
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Rect2i.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_region), gdunsafe.Shape(gdextension.SizeRect2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Rect2i.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_region, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSize(size Vector2i.XY) { //gd:AStarGrid2D.set_size
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector2i.XY { //gd:AStarGrid2D.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:AStarGrid2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_offset), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:AStarGrid2D.get_offset
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_offset), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCellSize(cell_size Vector2.XY) { //gd:AStarGrid2D.set_cell_size
 	r_args := struct{ cell_size Vector2.XY }{cell_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cell_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() Vector2.XY { //gd:AStarGrid2D.get_cell_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_cell_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_cell_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCellShape(cell_shape CellShape) { //gd:AStarGrid2D.set_cell_shape
 	r_args := struct{ cell_shape CellShape }{cell_shape}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_cell_shape), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_cell_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellShape() CellShape { //gd:AStarGrid2D.get_cell_shape
 	r_args := struct{}{}
-	var r_ret = gdcast.To[CellShape](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_cell_shape), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CellShape](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_cell_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -731,74 +731,74 @@ func (self class) IsInBounds(x int64, y int64) bool { //gd:AStarGrid2D.is_in_bou
 		x int64
 		y int64
 	}{x, y}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_in_bounds), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_in_bounds, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInBoundsv(id Vector2i.XY) bool { //gd:AStarGrid2D.is_in_boundsv
 	r_args := struct{ id Vector2i.XY }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_in_boundsv), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_in_boundsv, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDirty() bool { //gd:AStarGrid2D.is_dirty
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_dirty), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_dirty, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Update() { //gd:AStarGrid2D.update
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.update, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetJumpingEnabled(enabled bool) { //gd:AStarGrid2D.set_jumping_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_jumping_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_jumping_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsJumpingEnabled() bool { //gd:AStarGrid2D.is_jumping_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_jumping_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_jumping_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDiagonalMode(mode DiagonalMode) { //gd:AStarGrid2D.set_diagonal_mode
 	r_args := struct{ mode DiagonalMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_diagonal_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_diagonal_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDiagonalMode() DiagonalMode { //gd:AStarGrid2D.get_diagonal_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[DiagonalMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_diagonal_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[DiagonalMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_diagonal_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultComputeHeuristic(heuristic Heuristic) { //gd:AStarGrid2D.set_default_compute_heuristic
 	r_args := struct{ heuristic Heuristic }{heuristic}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_compute_heuristic), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_compute_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultComputeHeuristic() Heuristic { //gd:AStarGrid2D.get_default_compute_heuristic
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Heuristic](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_default_compute_heuristic), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Heuristic](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_default_compute_heuristic, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultEstimateHeuristic(heuristic Heuristic) { //gd:AStarGrid2D.set_default_estimate_heuristic
 	r_args := struct{ heuristic Heuristic }{heuristic}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_default_estimate_heuristic), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_default_estimate_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultEstimateHeuristic() Heuristic { //gd:AStarGrid2D.get_default_estimate_heuristic
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Heuristic](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_default_estimate_heuristic), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Heuristic](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_default_estimate_heuristic, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -808,12 +808,12 @@ func (self class) SetPointSolid(id Vector2i.XY, solid bool) { //gd:AStarGrid2D.s
 		id    Vector2i.XY
 		solid bool
 	}{id, solid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_solid), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_solid, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPointSolid(id Vector2i.XY) bool { //gd:AStarGrid2D.is_point_solid
 	r_args := struct{ id Vector2i.XY }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_point_solid), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_point_solid, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -823,12 +823,12 @@ func (self class) SetPointWeightScale(id Vector2i.XY, weight_scale float64) { //
 		id           Vector2i.XY
 		weight_scale float64
 	}{id, weight_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_weight_scale), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_weight_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointWeightScale(id Vector2i.XY) float64 { //gd:AStarGrid2D.get_point_weight_scale
 	r_args := struct{ id Vector2i.XY }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_point_weight_scale), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_point_weight_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -838,7 +838,7 @@ func (self class) FillSolidRegion(region Rect2i.PositionSize, solid bool) { //gd
 		region Rect2i.PositionSize
 		solid  bool
 	}{region, solid}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.fill_solid_region), gdunsafe.Shape(0|(gdextension.SizeRect2i<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.fill_solid_region, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FillWeightScaleRegion(region Rect2i.PositionSize, weight_scale float64) { //gd:AStarGrid2D.fill_weight_scale_region
@@ -846,24 +846,24 @@ func (self class) FillWeightScaleRegion(region Rect2i.PositionSize, weight_scale
 		region       Rect2i.PositionSize
 		weight_scale float64
 	}{region, weight_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.fill_weight_scale_region), gdunsafe.Shape(0|(gdextension.SizeRect2i<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.fill_weight_scale_region, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:AStarGrid2D.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPosition(id Vector2i.XY) Vector2.XY { //gd:AStarGrid2D.get_point_position
 	r_args := struct{ id Vector2i.XY }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_point_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_point_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointDataInRegion(region Rect2i.PositionSize) Array.Contains[Dictionary.Any] { //gd:AStarGrid2D.get_point_data_in_region
 	r_args := struct{ region Rect2i.PositionSize }{region}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_point_data_in_region), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRect2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_point_data_in_region, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -874,7 +874,7 @@ func (self class) GetPointPath(from_id Vector2i.XY, to_id Vector2i.XY, allow_par
 		to_id              Vector2i.XY
 		allow_partial_path bool
 	}{from_id, to_id, allow_partial_path}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_point_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_point_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -885,7 +885,7 @@ func (self class) GetIdPath(from_id Vector2i.XY, to_id Vector2i.XY, allow_partia
 		to_id              Vector2i.XY
 		allow_partial_path bool
 	}{from_id, to_id, allow_partial_path}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_id_path), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_id_path, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret

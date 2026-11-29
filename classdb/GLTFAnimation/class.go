@@ -103,12 +103,12 @@ type Instance [1]gdclass.GLTFAnimation
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_original_name   gdextension.MethodForClass `hash:"2841200299"`
-	set_original_name   gdextension.MethodForClass `hash:"83702148"`
-	get_loop            gdextension.MethodForClass `hash:"36873697"`
-	set_loop            gdextension.MethodForClass `hash:"2586408642"`
-	get_additional_data gdextension.MethodForClass `hash:"2138907829"`
-	set_additional_data gdextension.MethodForClass `hash:"3776071444"`
+	get_original_name   gdunsafe.Method `hash:"2841200299"`
+	set_original_name   gdunsafe.Method `hash:"83702148"`
+	get_loop            gdunsafe.Method `hash:"36873697"`
+	set_loop            gdunsafe.Method `hash:"2586408642"`
+	get_additional_data gdunsafe.Method `hash:"2138907829"`
+	set_additional_data gdunsafe.Method `hash:"3776071444"`
 }
 
 func init() {
@@ -225,32 +225,32 @@ func (self Instance) SetLoop(value bool) Instance { //gd:GLTFAnimation.loop
 
 func (self class) GetOriginalName() String.Readable { //gd:GLTFAnimation.get_original_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_original_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_original_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOriginalName(original_name String.Readable) { //gd:GLTFAnimation.set_original_name
 	r_args := struct{ original_name gdunsafe.String }{pointers.Get(gd.InternalString(original_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_original_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_original_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(original_name)
 }
 func (self class) GetLoop() bool { //gd:GLTFAnimation.get_loop
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_loop), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_loop, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoop(loop bool) { //gd:GLTFAnimation.set_loop
 	r_args := struct{ loop bool }{loop}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_loop), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_loop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAdditionalData(extension_name String.Name) variant.Any { //gd:GLTFAnimation.get_additional_data
 	r_args := struct{ extension_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(extension_name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_additional_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_additional_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension_name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -261,7 +261,7 @@ func (self class) SetAdditionalData(extension_name String.Name, additional_data 
 		extension_name  gdunsafe.StringName
 		additional_data gdunsafe.Variant
 	}{pointers.Get(gd.InternalStringName(extension_name)), pointers.Get(gd.InternalVariant(additional_data))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_additional_data), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_additional_data, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension_name)
 	runtime.KeepAlive(additional_data)

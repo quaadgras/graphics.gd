@@ -9,7 +9,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 
 	gdunsafe "graphics.gd"
@@ -53,7 +52,7 @@ func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFra
 		anim gdunsafe.StringName
 		loop bool
 	}{pointers.Get(gd.InternalStringName(anim)), loop}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_animation_loop), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_animation_loop, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 }
@@ -63,7 +62,7 @@ func (self class) SetAnimationLoop(anim String.Name, loop bool) { //gd:SpriteFra
 // [GetAnimationLoopMode]: https://pkg.go.dev/graphics.gd/classdb/SpriteFrames#Instance.GetAnimationLoopMode
 func (self class) GetAnimationLoop(anim String.Name) bool { //gd:SpriteFrames.get_animation_loop
 	r_args := struct{ anim gdunsafe.StringName }{pointers.Get(gd.InternalStringName(anim))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_animation_loop), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_animation_loop, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(anim)
 	var ret = r_ret

@@ -107,13 +107,13 @@ type Instance [1]gdclass.XRVRS
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_vrs_min_radius    gdextension.MethodForClass `hash:"1740695150"`
-	set_vrs_min_radius    gdextension.MethodForClass `hash:"373806689"`
-	get_vrs_strength      gdextension.MethodForClass `hash:"1740695150"`
-	set_vrs_strength      gdextension.MethodForClass `hash:"373806689"`
-	get_vrs_render_region gdextension.MethodForClass `hash:"410525958"`
-	set_vrs_render_region gdextension.MethodForClass `hash:"1763793166"`
-	make_vrs_texture      gdextension.MethodForClass `hash:"3647044786"`
+	get_vrs_min_radius    gdunsafe.Method `hash:"1740695150"`
+	set_vrs_min_radius    gdunsafe.Method `hash:"373806689"`
+	get_vrs_strength      gdunsafe.Method `hash:"1740695150"`
+	set_vrs_strength      gdunsafe.Method `hash:"373806689"`
+	get_vrs_render_region gdunsafe.Method `hash:"410525958"`
+	set_vrs_render_region gdunsafe.Method `hash:"1763793166"`
+	make_vrs_texture      gdunsafe.Method `hash:"3647044786"`
 }
 
 func init() {
@@ -228,38 +228,38 @@ func (self Instance) SetVrsRenderRegion(value Rect2i.PositionSize) Instance { //
 
 func (self class) GetVrsMinRadius() float64 { //gd:XRVRS.get_vrs_min_radius
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_vrs_min_radius), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_vrs_min_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsMinRadius(radius float64) { //gd:XRVRS.set_vrs_min_radius
 	r_args := struct{ radius float64 }{radius}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vrs_min_radius), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_vrs_min_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsStrength() float64 { //gd:XRVRS.get_vrs_strength
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_vrs_strength), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_vrs_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsStrength(strength float64) { //gd:XRVRS.set_vrs_strength
 	r_args := struct{ strength float64 }{strength}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vrs_strength), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_vrs_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsRenderRegion() Rect2i.PositionSize { //gd:XRVRS.get_vrs_render_region
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Rect2i.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_vrs_render_region), gdunsafe.Shape(gdextension.SizeRect2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Rect2i.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_vrs_render_region, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsRenderRegion(render_region Rect2i.PositionSize) { //gd:XRVRS.set_vrs_render_region
 	r_args := struct{ render_region Rect2i.PositionSize }{render_region}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_vrs_render_region), gdunsafe.Shape(0|(gdextension.SizeRect2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_vrs_render_region, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MakeVrsTexture(target_size Vector2.XY, eye_foci Packed.Array[Vector2.XY]) RID.Any { //gd:XRVRS.make_vrs_texture
@@ -267,7 +267,7 @@ func (self class) MakeVrsTexture(target_size Vector2.XY, eye_foci Packed.Array[V
 		target_size Vector2.XY
 		eye_foci    gdunsafe.PackedArray[Vector2.XY]
 	}{target_size, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](eye_foci))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.make_vrs_texture), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeVector2<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.make_vrs_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(eye_foci)
 	var ret = r_ret

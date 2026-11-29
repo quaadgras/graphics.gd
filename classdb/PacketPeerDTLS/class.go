@@ -112,10 +112,10 @@ type Instance [1]gdclass.PacketPeerDTLS
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	poll                 gdextension.MethodForClass `hash:"3218959716"`
-	connect_to_peer      gdextension.MethodForClass `hash:"2880188099"`
-	get_status           gdextension.MethodForClass `hash:"3248654679"`
-	disconnect_from_peer gdextension.MethodForClass `hash:"3218959716"`
+	poll                 gdunsafe.Method `hash:"3218959716"`
+	connect_to_peer      gdunsafe.Method `hash:"2880188099"`
+	get_status           gdunsafe.Method `hash:"3248654679"`
+	disconnect_from_peer gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -234,7 +234,7 @@ func New() Instance {
 
 func (self class) Poll() { //gd:PacketPeerDTLS.poll
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.poll), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ConnectToPeer(packet_peer [1]gdclass.PacketPeerUDP, hostname String.Readable, client_options [1]gdclass.TLSOptions) Error.Code { //gd:PacketPeerDTLS.connect_to_peer
@@ -243,7 +243,7 @@ func (self class) ConnectToPeer(packet_peer [1]gdclass.PacketPeerUDP, hostname S
 		hostname       gdunsafe.String
 		client_options gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetPacketPeerUDP(packet_peer[0])[0])), pointers.Get(gd.InternalString(hostname)), gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(client_options[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_to_peer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_to_peer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(packet_peer[0].Anchor())
 	runtime.KeepAlive(hostname)
@@ -253,14 +253,14 @@ func (self class) ConnectToPeer(packet_peer [1]gdclass.PacketPeerUDP, hostname S
 }
 func (self class) GetStatus() Status { //gd:PacketPeerDTLS.get_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DisconnectFromPeer() { //gd:PacketPeerDTLS.disconnect_from_peer
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_from_peer), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_from_peer, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPacketPeerDTLS() Advanced                { return Advanced(o) }

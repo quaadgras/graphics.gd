@@ -120,18 +120,18 @@ type Instance [1]gdclass.SkeletonModification2DFABRIK
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_target_node                      gdextension.MethodForClass `hash:"1348162250"`
-	get_target_node                      gdextension.MethodForClass `hash:"4075236667"`
-	set_fabrik_data_chain_length         gdextension.MethodForClass `hash:"1286410249"`
-	get_fabrik_data_chain_length         gdextension.MethodForClass `hash:"2455072627"`
-	set_fabrik_joint_bone2d_node         gdextension.MethodForClass `hash:"2761262315"`
-	get_fabrik_joint_bone2d_node         gdextension.MethodForClass `hash:"408788394"`
-	set_fabrik_joint_bone_index          gdextension.MethodForClass `hash:"3937882851"`
-	get_fabrik_joint_bone_index          gdextension.MethodForClass `hash:"923996154"`
-	set_fabrik_joint_magnet_position     gdextension.MethodForClass `hash:"163021252"`
-	get_fabrik_joint_magnet_position     gdextension.MethodForClass `hash:"2299179447"`
-	set_fabrik_joint_use_target_rotation gdextension.MethodForClass `hash:"300928843"`
-	get_fabrik_joint_use_target_rotation gdextension.MethodForClass `hash:"1116898809"`
+	set_target_node                      gdunsafe.Method `hash:"1348162250"`
+	get_target_node                      gdunsafe.Method `hash:"4075236667"`
+	set_fabrik_data_chain_length         gdunsafe.Method `hash:"1286410249"`
+	get_fabrik_data_chain_length         gdunsafe.Method `hash:"2455072627"`
+	set_fabrik_joint_bone2d_node         gdunsafe.Method `hash:"2761262315"`
+	get_fabrik_joint_bone2d_node         gdunsafe.Method `hash:"408788394"`
+	set_fabrik_joint_bone_index          gdunsafe.Method `hash:"3937882851"`
+	get_fabrik_joint_bone_index          gdunsafe.Method `hash:"923996154"`
+	set_fabrik_joint_magnet_position     gdunsafe.Method `hash:"163021252"`
+	get_fabrik_joint_magnet_position     gdunsafe.Method `hash:"2299179447"`
+	set_fabrik_joint_use_target_rotation gdunsafe.Method `hash:"300928843"`
+	get_fabrik_joint_use_target_rotation gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
@@ -300,25 +300,25 @@ func (self Instance) SetFabrikDataChainLength(value int) Instance { //gd:Skeleto
 
 func (self class) SetTargetNode(target_nodepath Path.ToNode) { //gd:SkeletonModification2DFABRIK.set_target_node
 	r_args := struct{ target_nodepath gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_target_node), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_nodepath)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DFABRIK.get_target_node
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_target_node), gdunsafe.Shape(gdextension.SizeNodePath), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetFabrikDataChainLength(length int64) { //gd:SkeletonModification2DFABRIK.set_fabrik_data_chain_length
 	r_args := struct{ length int64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_data_chain_length), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fabrik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikDataChainLength() int64 { //gd:SkeletonModification2DFABRIK.get_fabrik_data_chain_length
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fabrik_data_chain_length), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_fabrik_data_chain_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -328,13 +328,13 @@ func (self class) SetFabrikJointBone2dNode(joint_idx int64, bone2d_nodepath Path
 		joint_idx       int64
 		bone2d_nodepath gdunsafe.NodePath
 	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_nodepath))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_bone2d_node), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fabrik_joint_bone2d_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_nodepath)
 }
 func (self class) GetFabrikJointBone2dNode(joint_idx int64) Path.ToNode { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_bone2d_node
 	r_args := struct{ joint_idx int64 }{joint_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_fabrik_joint_bone2d_node), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_fabrik_joint_bone2d_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
@@ -344,12 +344,12 @@ func (self class) SetFabrikJointBoneIndex(joint_idx int64, bone_idx int64) { //g
 		joint_idx int64
 		bone_idx  int64
 	}{joint_idx, bone_idx}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_bone_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fabrik_joint_bone_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointBoneIndex(joint_idx int64) int64 { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_bone_index
 	r_args := struct{ joint_idx int64 }{joint_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_fabrik_joint_bone_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_fabrik_joint_bone_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -359,12 +359,12 @@ func (self class) SetFabrikJointMagnetPosition(joint_idx int64, magnet_position 
 		joint_idx       int64
 		magnet_position Vector2.XY
 	}{joint_idx, magnet_position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_magnet_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fabrik_joint_magnet_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointMagnetPosition(joint_idx int64) Vector2.XY { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_magnet_position
 	r_args := struct{ joint_idx int64 }{joint_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_fabrik_joint_magnet_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_fabrik_joint_magnet_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -374,12 +374,12 @@ func (self class) SetFabrikJointUseTargetRotation(joint_idx int64, use_target_ro
 		joint_idx           int64
 		use_target_rotation bool
 	}{joint_idx, use_target_rotation}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fabrik_joint_use_target_rotation), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fabrik_joint_use_target_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikJointUseTargetRotation(joint_idx int64) bool { //gd:SkeletonModification2DFABRIK.get_fabrik_joint_use_target_rotation
 	r_args := struct{ joint_idx int64 }{joint_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_fabrik_joint_use_target_rotation), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_fabrik_joint_use_target_rotation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

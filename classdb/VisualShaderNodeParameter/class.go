@@ -109,12 +109,12 @@ type Instance [1]gdclass.VisualShaderNodeParameter
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_parameter_name gdextension.MethodForClass `hash:"83702148"`
-	get_parameter_name gdextension.MethodForClass `hash:"201670096"`
-	set_qualifier      gdextension.MethodForClass `hash:"1276489447"`
-	get_qualifier      gdextension.MethodForClass `hash:"3558406205"`
-	set_instance_index gdextension.MethodForClass `hash:"1286410249"`
-	get_instance_index gdextension.MethodForClass `hash:"3905245786"`
+	set_parameter_name gdunsafe.Method `hash:"83702148"`
+	get_parameter_name gdunsafe.Method `hash:"201670096"`
+	set_qualifier      gdunsafe.Method `hash:"1276489447"`
+	get_qualifier      gdunsafe.Method `hash:"3558406205"`
+	set_instance_index gdunsafe.Method `hash:"1286410249"`
+	get_instance_index gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -222,37 +222,37 @@ func (self Instance) SetInstanceIndex(value int) Instance { //gd:VisualShaderNod
 
 func (self class) SetParameterName(name String.Readable) { //gd:VisualShaderNodeParameter.set_parameter_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_parameter_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_parameter_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetParameterName() String.Readable { //gd:VisualShaderNodeParameter.get_parameter_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_parameter_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_parameter_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetQualifier(qualifier Qualifier) { //gd:VisualShaderNodeParameter.set_qualifier
 	r_args := struct{ qualifier Qualifier }{qualifier}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_qualifier), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_qualifier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetQualifier() Qualifier { //gd:VisualShaderNodeParameter.get_qualifier
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Qualifier](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_qualifier), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Qualifier](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_qualifier, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstanceIndex(instance_index int64) { //gd:VisualShaderNodeParameter.set_instance_index
 	r_args := struct{ instance_index int64 }{instance_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_instance_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_instance_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceIndex() int64 { //gd:VisualShaderNodeParameter.get_instance_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_instance_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_instance_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

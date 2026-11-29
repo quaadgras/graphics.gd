@@ -116,8 +116,8 @@ type Instance [1]gdclass.GridContainer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_columns gdextension.MethodForClass `hash:"1286410249"`
-	get_columns gdextension.MethodForClass `hash:"3905245786"`
+	set_columns gdunsafe.Method `hash:"1286410249"`
+	get_columns gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -199,12 +199,12 @@ func (self Instance) SetColumns(value int) Instance { //gd:GridContainer.columns
 
 func (self class) SetColumns(columns int64) { //gd:GridContainer.set_columns
 	r_args := struct{ columns int64 }{columns}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_columns), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumns() int64 { //gd:GridContainer.get_columns
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_columns), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_columns, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

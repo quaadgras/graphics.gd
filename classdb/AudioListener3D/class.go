@@ -111,12 +111,12 @@ type Instance [1]gdclass.AudioListener3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	make_current           gdextension.MethodForClass `hash:"3218959716"`
-	clear_current          gdextension.MethodForClass `hash:"3218959716"`
-	is_current             gdextension.MethodForClass `hash:"36873697"`
-	get_listener_transform gdextension.MethodForClass `hash:"3229777777"`
-	set_doppler_tracking   gdextension.MethodForClass `hash:"2365921740"`
-	get_doppler_tracking   gdextension.MethodForClass `hash:"550229039"`
+	make_current           gdunsafe.Method `hash:"3218959716"`
+	clear_current          gdunsafe.Method `hash:"3218959716"`
+	is_current             gdunsafe.Method `hash:"36873697"`
+	get_listener_transform gdunsafe.Method `hash:"3229777777"`
+	set_doppler_tracking   gdunsafe.Method `hash:"2365921740"`
+	get_doppler_tracking   gdunsafe.Method `hash:"550229039"`
 }
 
 func init() {
@@ -236,36 +236,36 @@ func (self Instance) SetDopplerTracking(value DopplerTracking) Instance { //gd:A
 
 func (self class) MakeCurrent() { //gd:AudioListener3D.make_current
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.make_current), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.make_current, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearCurrent() { //gd:AudioListener3D.clear_current
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_current), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_current, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:AudioListener3D.is_current
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_current), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_current, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetListenerTransform() Transform3D.BasisOrigin { //gd:AudioListener3D.get_listener_transform
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_listener_transform), gdunsafe.Shape(gdextension.SizeTransform3D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_listener_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetDopplerTracking(mode DopplerTracking) { //gd:AudioListener3D.set_doppler_tracking
 	r_args := struct{ mode DopplerTracking }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_doppler_tracking), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDopplerTracking() DopplerTracking { //gd:AudioListener3D.get_doppler_tracking
 	r_args := struct{}{}
-	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_doppler_tracking), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[DopplerTracking](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_doppler_tracking, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

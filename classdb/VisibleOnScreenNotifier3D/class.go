@@ -120,8 +120,8 @@ type Instance [1]gdclass.VisibleOnScreenNotifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_aabb     gdextension.MethodForClass `hash:"259215842"`
-	is_on_screen gdextension.MethodForClass `hash:"36873697"`
+	set_aabb     gdunsafe.Method `hash:"259215842"`
+	is_on_screen gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -210,12 +210,12 @@ func (self Instance) SetAabb(value AABB.PositionSize) Instance { //gd:VisibleOnS
 
 func (self class) SetAabb(rect AABB.PositionSize) { //gd:VisibleOnScreenNotifier3D.set_aabb
 	r_args := struct{ rect AABB.PositionSize }{rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_aabb), gdunsafe.Shape(0|(gdextension.SizeAABB<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOnScreen() bool { //gd:VisibleOnScreenNotifier3D.is_on_screen
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_on_screen), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_on_screen, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

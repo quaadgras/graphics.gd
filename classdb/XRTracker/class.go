@@ -105,12 +105,12 @@ type Instance [1]gdclass.XRTracker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_tracker_type gdextension.MethodForClass `hash:"2784508102"`
-	set_tracker_type gdextension.MethodForClass `hash:"3055763575"`
-	get_tracker_name gdextension.MethodForClass `hash:"2002593661"`
-	set_tracker_name gdextension.MethodForClass `hash:"3304788590"`
-	get_tracker_desc gdextension.MethodForClass `hash:"201670096"`
-	set_tracker_desc gdextension.MethodForClass `hash:"83702148"`
+	get_tracker_type gdunsafe.Method `hash:"2784508102"`
+	set_tracker_type gdunsafe.Method `hash:"3055763575"`
+	get_tracker_name gdunsafe.Method `hash:"2002593661"`
+	set_tracker_name gdunsafe.Method `hash:"3304788590"`
+	get_tracker_desc gdunsafe.Method `hash:"201670096"`
+	set_tracker_desc gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
@@ -237,39 +237,39 @@ func (self Instance) SetDescription(value string) Instance { //gd:XRTracker.desc
 
 func (self class) GetTrackerType() Type { //gd:XRTracker.get_tracker_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Type](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_tracker_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Type](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_tracker_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTrackerType(atype Type) { //gd:XRTracker.set_tracker_type
 	r_args := struct{ atype Type }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrackerName() String.Name { //gd:XRTracker.get_tracker_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](gdcast.Method(methods.get_tracker_name), gdunsafe.Shape(gdextension.SizeStringName), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.StringName](methods.get_tracker_name, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetTrackerName(name String.Name) { //gd:XRTracker.set_tracker_name
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker_name), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker_name, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetTrackerDesc() String.Readable { //gd:XRTracker.get_tracker_desc
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_tracker_desc), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_tracker_desc, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTrackerDesc(description String.Readable) { //gd:XRTracker.set_tracker_desc
 	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tracker_desc), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tracker_desc, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }

@@ -108,15 +108,15 @@ type Instance [1]gdclass.GDScriptLanguageProtocol
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_text_document        gdextension.MethodForClass `hash:"770545799"`
-	get_workspace            gdextension.MethodForClass `hash:"969295246"`
-	is_smart_resolve_enabled gdextension.MethodForClass `hash:"36873697"`
-	is_initialized           gdextension.MethodForClass `hash:"36873697"`
-	initialize               gdextension.MethodForClass `hash:"3762224011"`
-	initialized              gdextension.MethodForClass `hash:"1114965689"`
-	on_client_connected      gdextension.MethodForClass `hash:"166280745"`
-	on_client_disconnected   gdextension.MethodForClass `hash:"1286410249"`
-	notify_client            gdextension.MethodForClass `hash:"2511212011"`
+	get_text_document        gdunsafe.Method `hash:"770545799"`
+	get_workspace            gdunsafe.Method `hash:"969295246"`
+	is_smart_resolve_enabled gdunsafe.Method `hash:"36873697"`
+	is_initialized           gdunsafe.Method `hash:"36873697"`
+	initialize               gdunsafe.Method `hash:"3762224011"`
+	initialized              gdunsafe.Method `hash:"1114965689"`
+	on_client_connected      gdunsafe.Method `hash:"166280745"`
+	on_client_disconnected   gdunsafe.Method `hash:"1286410249"`
+	notify_client            gdunsafe.Method `hash:"2511212011"`
 }
 
 func init() {
@@ -187,21 +187,21 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) GetWorkspace() [1]gdclass.GDScriptWorkspace { //gd:GDScriptLanguageProtocol.get_workspace
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_workspace), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.get_workspace, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.GDScriptWorkspace{gdclass.NewGDScriptWorkspace(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsSmartResolveEnabled() bool { //gd:GDScriptLanguageProtocol.is_smart_resolve_enabled
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_smart_resolve_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_smart_resolve_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInitialized() bool { //gd:GDScriptLanguageProtocol.is_initialized
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_initialized), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_initialized, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

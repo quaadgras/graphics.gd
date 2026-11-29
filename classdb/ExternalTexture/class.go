@@ -114,9 +114,9 @@ type Instance [1]gdclass.ExternalTexture
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_size                gdextension.MethodForClass `hash:"743155724"`
-	get_external_texture_id gdextension.MethodForClass `hash:"3905245786"`
-	set_external_buffer_id  gdextension.MethodForClass `hash:"1286410249"`
+	set_size                gdunsafe.Method `hash:"743155724"`
+	get_external_texture_id gdunsafe.Method `hash:"3905245786"`
+	set_external_buffer_id  gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
@@ -213,19 +213,19 @@ func (self Instance) SetSize(value Vector2.XY) Instance { //gd:ExternalTexture.s
 
 func (self class) SetSize(size Vector2.XY) { //gd:ExternalTexture.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExternalTextureId() int64 { //gd:ExternalTexture.get_external_texture_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_external_texture_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_external_texture_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetExternalBufferId(external_buffer_id int64) { //gd:ExternalTexture.set_external_buffer_id
 	r_args := struct{ external_buffer_id int64 }{external_buffer_id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_external_buffer_id), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_external_buffer_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsExternalTexture() Advanced             { return Advanced(o) }

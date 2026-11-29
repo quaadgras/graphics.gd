@@ -106,9 +106,9 @@ type Instance [1]gdclass.OpenXRSpatialComponentMarkerList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_marker_type gdextension.MethodForClass `hash:"2627847866"`
-	get_marker_id   gdextension.MethodForClass `hash:"923996154"`
-	get_marker_data gdextension.MethodForClass `hash:"4069510997"`
+	get_marker_type gdunsafe.Method `hash:"2627847866"`
+	get_marker_id   gdunsafe.Method `hash:"923996154"`
+	get_marker_data gdunsafe.Method `hash:"4069510997"`
 }
 
 func init() {
@@ -196,14 +196,14 @@ func New() Instance {
 
 func (self class) GetMarkerType(index int64) MarkerType { //gd:OpenXRSpatialComponentMarkerList.get_marker_type
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[MarkerType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_marker_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[MarkerType](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_marker_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMarkerId(index int64) int64 { //gd:OpenXRSpatialComponentMarkerList.get_marker_id
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_marker_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_marker_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -213,7 +213,7 @@ func (self class) GetMarkerData(snapshot RID.Any, index int64) variant.Any { //g
 		snapshot RID.Any
 		index    int64
 	}{snapshot, index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_marker_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_marker_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

@@ -156,12 +156,12 @@ type Instance [1]gdclass.ZIPReader
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	open                  gdextension.MethodForClass `hash:"166001499"`
-	close                 gdextension.MethodForClass `hash:"166280745"`
-	get_files             gdextension.MethodForClass `hash:"2981934095"`
-	read_file             gdextension.MethodForClass `hash:"740857591"`
-	file_exists           gdextension.MethodForClass `hash:"35364943"`
-	get_compression_level gdextension.MethodForClass `hash:"3694577386"`
+	open                  gdunsafe.Method `hash:"166001499"`
+	close                 gdunsafe.Method `hash:"166280745"`
+	get_files             gdunsafe.Method `hash:"2981934095"`
+	read_file             gdunsafe.Method `hash:"740857591"`
+	file_exists           gdunsafe.Method `hash:"35364943"`
+	get_compression_level gdunsafe.Method `hash:"3694577386"`
 }
 
 func init() {
@@ -322,7 +322,7 @@ func New() Instance {
 
 func (self class) Open(path String.Readable) Error.Code { //gd:ZIPReader.open
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.open), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.open, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -330,14 +330,14 @@ func (self class) Open(path String.Readable) Error.Code { //gd:ZIPReader.open
 }
 func (self class) Close() Error.Code { //gd:ZIPReader.close
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.close), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.close, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetFiles() Packed.Strings { //gd:ZIPReader.get_files
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_files), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_files, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
@@ -347,7 +347,7 @@ func (self class) ReadFile(path String.Readable, case_sensitive bool) Packed.Byt
 		path           gdunsafe.String
 		case_sensitive bool
 	}{pointers.Get(gd.InternalString(path)), case_sensitive}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.read_file), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[byte]](methods.read_file, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
@@ -358,7 +358,7 @@ func (self class) FileExists(path String.Readable, case_sensitive bool) bool { /
 		path           gdunsafe.String
 		case_sensitive bool
 	}{pointers.Get(gd.InternalString(path)), case_sensitive}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.file_exists), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.file_exists, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -369,7 +369,7 @@ func (self class) GetCompressionLevel(path String.Readable, case_sensitive bool)
 		path           gdunsafe.String
 		case_sensitive bool
 	}{pointers.Get(gd.InternalString(path)), case_sensitive}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_compression_level), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_compression_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret

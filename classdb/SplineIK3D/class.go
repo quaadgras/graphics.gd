@@ -127,14 +127,14 @@ type Instance [1]gdclass.SplineIK3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_path_3d       gdextension.MethodForClass `hash:"2761262315"`
-	get_path_3d       gdextension.MethodForClass `hash:"408788394"`
-	set_tilt_enabled  gdextension.MethodForClass `hash:"300928843"`
-	is_tilt_enabled   gdextension.MethodForClass `hash:"1116898809"`
-	set_tilt_fade_in  gdextension.MethodForClass `hash:"3937882851"`
-	get_tilt_fade_in  gdextension.MethodForClass `hash:"923996154"`
-	set_tilt_fade_out gdextension.MethodForClass `hash:"3937882851"`
-	get_tilt_fade_out gdextension.MethodForClass `hash:"923996154"`
+	set_path_3d       gdunsafe.Method `hash:"2761262315"`
+	get_path_3d       gdunsafe.Method `hash:"408788394"`
+	set_tilt_enabled  gdunsafe.Method `hash:"300928843"`
+	is_tilt_enabled   gdunsafe.Method `hash:"1116898809"`
+	set_tilt_fade_in  gdunsafe.Method `hash:"3937882851"`
+	get_tilt_fade_in  gdunsafe.Method `hash:"923996154"`
+	set_tilt_fade_out gdunsafe.Method `hash:"3937882851"`
+	get_tilt_fade_out gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
@@ -298,13 +298,13 @@ func (self class) SetPath3d(index int64, path_3d Path.ToNode) { //gd:SplineIK3D.
 		index   int64
 		path_3d gdunsafe.NodePath
 	}{index, pointers.Get(gd.InternalNodePath(path_3d))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_path_3d), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_path_3d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path_3d)
 }
 func (self class) GetPath3d(index int64) Path.ToNode { //gd:SplineIK3D.get_path_3d
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](gdcast.Method(methods.get_path_3d), gdunsafe.Shape(gdextension.SizeNodePath|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.NodePath](methods.get_path_3d, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
@@ -314,12 +314,12 @@ func (self class) SetTiltEnabled(index int64, enabled bool) { //gd:SplineIK3D.se
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tilt_enabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tilt_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTiltEnabled(index int64) bool { //gd:SplineIK3D.is_tilt_enabled
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_tilt_enabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_tilt_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -329,12 +329,12 @@ func (self class) SetTiltFadeIn(index int64, size int64) { //gd:SplineIK3D.set_t
 		index int64
 		size  int64
 	}{index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tilt_fade_in), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tilt_fade_in, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTiltFadeIn(index int64) int64 { //gd:SplineIK3D.get_tilt_fade_in
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_tilt_fade_in), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tilt_fade_in, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -344,12 +344,12 @@ func (self class) SetTiltFadeOut(index int64, size int64) { //gd:SplineIK3D.set_
 		index int64
 		size  int64
 	}{index, size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tilt_fade_out), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tilt_fade_out, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTiltFadeOut(index int64) int64 { //gd:SplineIK3D.get_tilt_fade_out
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_tilt_fade_out), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_tilt_fade_out, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

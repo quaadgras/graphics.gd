@@ -116,14 +116,14 @@ type Instance [1]gdclass.InputEventMouseButton
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_factor       gdextension.MethodForClass `hash:"373806689"`
-	get_factor       gdextension.MethodForClass `hash:"1740695150"`
-	set_button_index gdextension.MethodForClass `hash:"3624991109"`
-	get_button_index gdextension.MethodForClass `hash:"1132662608"`
-	set_pressed      gdextension.MethodForClass `hash:"2586408642"`
-	set_canceled     gdextension.MethodForClass `hash:"2586408642"`
-	set_double_click gdextension.MethodForClass `hash:"2586408642"`
-	is_double_click  gdextension.MethodForClass `hash:"36873697"`
+	set_factor       gdunsafe.Method `hash:"373806689"`
+	get_factor       gdunsafe.Method `hash:"1740695150"`
+	set_button_index gdunsafe.Method `hash:"3624991109"`
+	get_button_index gdunsafe.Method `hash:"1132662608"`
+	set_pressed      gdunsafe.Method `hash:"2586408642"`
+	set_canceled     gdunsafe.Method `hash:"2586408642"`
+	set_double_click gdunsafe.Method `hash:"2586408642"`
+	is_double_click  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -247,46 +247,46 @@ func (self Instance) SetDoubleClick(value bool) Instance { //gd:InputEventMouseB
 
 func (self class) SetFactor(factor float64) { //gd:InputEventMouseButton.set_factor
 	r_args := struct{ factor float64 }{factor}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_factor), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFactor() float64 { //gd:InputEventMouseButton.get_factor
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_factor), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_factor, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetButtonIndex(button_index Input.MouseButton) { //gd:InputEventMouseButton.set_button_index
 	r_args := struct{ button_index Input.MouseButton }{button_index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_button_index), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_button_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetButtonIndex() Input.MouseButton { //gd:InputEventMouseButton.get_button_index
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Input.MouseButton](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_button_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.MouseButton](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_button_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPressed(pressed bool) { //gd:InputEventMouseButton.set_pressed
 	r_args := struct{ pressed bool }{pressed}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_pressed), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCanceled(canceled bool) { //gd:InputEventMouseButton.set_canceled
 	r_args := struct{ canceled bool }{canceled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_canceled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_canceled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDoubleClick(double_click bool) { //gd:InputEventMouseButton.set_double_click
 	r_args := struct{ double_click bool }{double_click}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_double_click), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_double_click, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDoubleClick() bool { //gd:InputEventMouseButton.is_double_click
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_double_click), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_double_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

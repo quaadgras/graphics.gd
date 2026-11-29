@@ -107,8 +107,8 @@ type Instance [1]gdclass.VisualShaderNodeMix
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_op_type gdextension.MethodForClass `hash:"3397501671"`
-	get_op_type gdextension.MethodForClass `hash:"4013957297"`
+	set_op_type gdunsafe.Method `hash:"3397501671"`
+	get_op_type gdunsafe.Method `hash:"4013957297"`
 }
 
 func init() {
@@ -188,12 +188,12 @@ func (self Instance) SetOpType(value OpType) Instance { //gd:VisualShaderNodeMix
 
 func (self class) SetOpType(op_type OpType) { //gd:VisualShaderNodeMix.set_op_type
 	r_args := struct{ op_type OpType }{op_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_op_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOpType() OpType { //gd:VisualShaderNodeMix.get_op_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_op_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_op_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -137,23 +137,23 @@ type Instance [1]gdclass.AnimationNode
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_input                                 gdextension.MethodForClass `hash:"2323990056"`
-	remove_input                              gdextension.MethodForClass `hash:"1286410249"`
-	set_input_name                            gdextension.MethodForClass `hash:"215573526"`
-	get_input_name                            gdextension.MethodForClass `hash:"844755477"`
-	get_input_count                           gdextension.MethodForClass `hash:"3905245786"`
-	find_input                                gdextension.MethodForClass `hash:"1321353865"`
-	set_filter_path                           gdextension.MethodForClass `hash:"3868023870"`
-	is_path_filtered                          gdextension.MethodForClass `hash:"861721659"`
-	set_filter_enabled                        gdextension.MethodForClass `hash:"2586408642"`
-	is_filter_enabled                         gdextension.MethodForClass `hash:"36873697"`
-	get_processing_animation_tree_instance_id gdextension.MethodForClass `hash:"3905245786"`
-	is_process_testing                        gdextension.MethodForClass `hash:"36873697"`
-	blend_animation                           gdextension.MethodForClass `hash:"1630801826"`
-	blend_node                                gdextension.MethodForClass `hash:"1746075988"`
-	blend_input                               gdextension.MethodForClass `hash:"1361527350"`
-	set_parameter                             gdextension.MethodForClass `hash:"3776071444"`
-	get_parameter                             gdextension.MethodForClass `hash:"2760726917"`
+	add_input                                 gdunsafe.Method `hash:"2323990056"`
+	remove_input                              gdunsafe.Method `hash:"1286410249"`
+	set_input_name                            gdunsafe.Method `hash:"215573526"`
+	get_input_name                            gdunsafe.Method `hash:"844755477"`
+	get_input_count                           gdunsafe.Method `hash:"3905245786"`
+	find_input                                gdunsafe.Method `hash:"1321353865"`
+	set_filter_path                           gdunsafe.Method `hash:"3868023870"`
+	is_path_filtered                          gdunsafe.Method `hash:"861721659"`
+	set_filter_enabled                        gdunsafe.Method `hash:"2586408642"`
+	is_filter_enabled                         gdunsafe.Method `hash:"36873697"`
+	get_processing_animation_tree_instance_id gdunsafe.Method `hash:"3905245786"`
+	is_process_testing                        gdunsafe.Method `hash:"36873697"`
+	blend_animation                           gdunsafe.Method `hash:"1630801826"`
+	blend_node                                gdunsafe.Method `hash:"1746075988"`
+	blend_input                               gdunsafe.Method `hash:"1361527350"`
+	set_parameter                             gdunsafe.Method `hash:"3776071444"`
+	get_parameter                             gdunsafe.Method `hash:"2760726917"`
 }
 
 func init() {
@@ -702,7 +702,7 @@ func (class) _has_filter(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionC
 
 func (self class) AddInput(name String.Readable) bool { //gd:AnimationNode.add_input
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.add_input), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.add_input, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -710,7 +710,7 @@ func (self class) AddInput(name String.Readable) bool { //gd:AnimationNode.add_i
 }
 func (self class) RemoveInput(index int64) { //gd:AnimationNode.remove_input
 	r_args := struct{ index int64 }{index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_input), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_input, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInputName(input int64, name String.Readable) bool { //gd:AnimationNode.set_input_name
@@ -718,7 +718,7 @@ func (self class) SetInputName(input int64, name String.Readable) bool { //gd:An
 		input int64
 		name  gdunsafe.String
 	}{input, pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.set_input_name), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.set_input_name, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -726,21 +726,21 @@ func (self class) SetInputName(input int64, name String.Readable) bool { //gd:An
 }
 func (self class) GetInputName(input int64) String.Readable { //gd:AnimationNode.get_input_name
 	r_args := struct{ input int64 }{input}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_input_name), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_input_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetInputCount() int64 { //gd:AnimationNode.get_input_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_input_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_input_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FindInput(name String.Readable) int64 { //gd:AnimationNode.find_input
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.find_input), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.find_input, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -751,13 +751,13 @@ func (self class) SetFilterPath(path Path.ToNode, enable bool) { //gd:AnimationN
 		path   gdunsafe.NodePath
 		enable bool
 	}{pointers.Get(gd.InternalNodePath(path)), enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_filter_path), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_filter_path, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) IsPathFiltered(path Path.ToNode) bool { //gd:AnimationNode.is_path_filtered
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_path_filtered), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_path_filtered, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -765,26 +765,26 @@ func (self class) IsPathFiltered(path Path.ToNode) bool { //gd:AnimationNode.is_
 }
 func (self class) SetFilterEnabled(enable bool) { //gd:AnimationNode.set_filter_enabled
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_filter_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_filter_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFilterEnabled() bool { //gd:AnimationNode.is_filter_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_filter_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_filter_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessingAnimationTreeInstanceId() int64 { //gd:AnimationNode.get_processing_animation_tree_instance_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_processing_animation_tree_instance_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_processing_animation_tree_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsProcessTesting() bool { //gd:AnimationNode.is_process_testing
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_process_testing), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_process_testing, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -799,7 +799,7 @@ func (self class) BlendAnimation(animation String.Name, time float64, delta floa
 		blend               float64
 		looped_flag         Animation.LoopedFlag
 	}{pointers.Get(gd.InternalStringName(animation)), time, delta, seeked, is_external_seeking, blend, looped_flag}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.blend_animation), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeInt<<28)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.blend_animation, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation)
 }
@@ -815,7 +815,7 @@ func (self class) BlendNode(name String.Name, node [1]gdclass.AnimationNode, tim
 		sync                bool
 		test_only           bool
 	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetAnimationNode(node[0])[0])), time, seek, is_external_seeking, blend, filter, sync, test_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.blend_node), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeBool<<32)|(gdextension.SizeBool<<36)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.blend_node, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeBool<<32)|(gdunsafe.ShapeBool<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(node[0].Anchor())
@@ -833,7 +833,7 @@ func (self class) BlendInput(input_index int64, time float64, seek bool, is_exte
 		sync                bool
 		test_only           bool
 	}{input_index, time, seek, is_external_seeking, blend, filter, sync, test_only}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.blend_input), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeBool<<28)|(gdextension.SizeBool<<32)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.blend_input, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)|(gdunsafe.ShapeBool<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -843,14 +843,14 @@ func (self class) SetParameter(name String.Name, value variant.Any) { //gd:Anima
 		name  gdunsafe.StringName
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_parameter), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_parameter, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
 func (self class) GetParameter(name String.Name) variant.Any { //gd:AnimationNode.get_parameter
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_parameter), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_parameter, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))

@@ -107,9 +107,9 @@ type Instance [1]gdclass.StreamPeerUDS
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	bind               gdextension.MethodForClass `hash:"166001499"`
-	connect_to_host    gdextension.MethodForClass `hash:"166001499"`
-	get_connected_path gdextension.MethodForClass `hash:"201670096"`
+	bind               gdunsafe.Method `hash:"166001499"`
+	connect_to_host    gdunsafe.Method `hash:"166001499"`
+	get_connected_path gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -201,7 +201,7 @@ func New() Instance {
 
 func (self class) Bind(path String.Readable) Error.Code { //gd:StreamPeerUDS.bind
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.bind), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.bind, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -209,7 +209,7 @@ func (self class) Bind(path String.Readable) Error.Code { //gd:StreamPeerUDS.bin
 }
 func (self class) ConnectToHost(path String.Readable) Error.Code { //gd:StreamPeerUDS.connect_to_host
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_to_host), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_to_host, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -217,7 +217,7 @@ func (self class) ConnectToHost(path String.Readable) Error.Code { //gd:StreamPe
 }
 func (self class) GetConnectedPath() String.Readable { //gd:StreamPeerUDS.get_connected_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_connected_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_connected_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

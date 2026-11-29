@@ -109,10 +109,10 @@ type Instance [1]gdclass.FoldableGroup
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_expanded_container gdextension.MethodForClass `hash:"1427441056"`
-	get_containers         gdextension.MethodForClass `hash:"3995934104"`
-	set_allow_folding_all  gdextension.MethodForClass `hash:"2586408642"`
-	is_allow_folding_all   gdextension.MethodForClass `hash:"36873697"`
+	get_expanded_container gdunsafe.Method `hash:"1427441056"`
+	get_containers         gdunsafe.Method `hash:"3995934104"`
+	set_allow_folding_all  gdunsafe.Method `hash:"2586408642"`
+	is_allow_folding_all   gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -216,26 +216,26 @@ func (self Instance) SetAllowFoldingAll(value bool) Instance { //gd:FoldableGrou
 
 func (self class) GetExpandedContainer() [1]gdclass.FoldableContainer { //gd:FoldableGroup.get_expanded_container
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_expanded_container), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_expanded_container, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.FoldableContainer{gdclass.NewFoldableContainer(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetContainers() Array.Contains[[1]gdclass.FoldableContainer] { //gd:FoldableGroup.get_containers
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_containers), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_containers, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.FoldableContainer](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAllowFoldingAll(enabled bool) { //gd:FoldableGroup.set_allow_folding_all
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_allow_folding_all), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_allow_folding_all, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllowFoldingAll() bool { //gd:FoldableGroup.is_allow_folding_all
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_allow_folding_all), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_allow_folding_all, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

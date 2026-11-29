@@ -108,8 +108,8 @@ type Instance [1]gdclass.OpenXRSpatialComponentBounded3DList
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_center_pose gdextension.MethodForClass `hash:"1965739696"`
-	get_size        gdextension.MethodForClass `hash:"711720468"`
+	get_center_pose gdunsafe.Method `hash:"1965739696"`
+	get_size        gdunsafe.Method `hash:"711720468"`
 }
 
 func init() {
@@ -190,14 +190,14 @@ func New() Instance {
 
 func (self class) GetCenterPose(index int64) Transform3D.BasisOrigin { //gd:OpenXRSpatialComponentBounded3DList.get_center_pose
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_center_pose), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_center_pose, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetSize(index int64) Vector3.XYZ { //gd:OpenXRSpatialComponentBounded3DList.get_size
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector3|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector3.XYZ](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

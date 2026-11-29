@@ -108,9 +108,9 @@ type Instance [1]gdclass.EditorScenePostImportPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_option_value           gdextension.MethodForClass `hash:"2760726917"`
-	add_import_option          gdextension.MethodForClass `hash:"402577236"`
-	add_import_option_advanced gdextension.MethodForClass `hash:"3674075649"`
+	get_option_value           gdunsafe.Method `hash:"2760726917"`
+	add_import_option          gdunsafe.Method `hash:"402577236"`
+	add_import_option_advanced gdunsafe.Method `hash:"3674075649"`
 }
 
 func init() {
@@ -507,7 +507,7 @@ func (class) _post_process(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node
 
 func (self class) GetOptionValue(name String.Name) variant.Any { //gd:EditorScenePostImportPlugin.get_option_value
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_option_value), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_option_value, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -518,7 +518,7 @@ func (self class) AddImportOption(name String.Readable, value variant.Any) { //g
 		name  gdunsafe.String
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_import_option, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
@@ -532,7 +532,7 @@ func (self class) AddImportOptionAdvanced(atype variant.Type, name String.Readab
 		hint_string   gdunsafe.String
 		usage_flags   int64
 	}{atype, pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(default_value)), hint, pointers.Get(gd.InternalString(hint_string)), usage_flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option_advanced), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_import_option_advanced, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeVariant<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeString<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(default_value)

@@ -115,9 +115,9 @@ type Instance [1]gdclass.Semaphore
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	wait     gdextension.MethodForClass `hash:"3218959716"`
-	try_wait gdextension.MethodForClass `hash:"2240911060"`
-	post     gdextension.MethodForClass `hash:"1667783136"`
+	wait     gdunsafe.Method `hash:"3218959716"`
+	try_wait gdunsafe.Method `hash:"2240911060"`
+	post     gdunsafe.Method `hash:"1667783136"`
 }
 
 func init() {
@@ -227,19 +227,19 @@ func New() Instance {
 
 func (self class) Wait() { //gd:Semaphore.wait
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.wait), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.wait, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TryWait() bool { //gd:Semaphore.try_wait
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.try_wait), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.try_wait, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Post(count int64) { //gd:Semaphore.post
 	r_args := struct{ count int64 }{count}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.post), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.post, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsSemaphore() Advanced         { return Advanced(o) }

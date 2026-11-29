@@ -107,9 +107,9 @@ type Instance [1]gdclass.OpenXRFutureExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_active       gdextension.MethodForClass `hash:"36873697"`
-	register_future gdextension.MethodForClass `hash:"1038012256"`
-	cancel_future   gdextension.MethodForClass `hash:"1286410249"`
+	is_active       gdunsafe.Method `hash:"36873697"`
+	register_future gdunsafe.Method `hash:"1038012256"`
+	cancel_future   gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
@@ -239,7 +239,7 @@ func New() Instance {
 
 func (self class) IsActive() bool { //gd:OpenXRFutureExtension.is_active
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_active), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -249,7 +249,7 @@ func (self class) RegisterFuture(future int64, on_success Callable.Function) [1]
 		future     int64
 		on_success gdunsafe.Callable
 	}{future, pointers.Get(gd.InternalCallable(on_success))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.register_future), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.register_future, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(on_success)
 	var ret = [1]gdclass.OpenXRFutureResult{gdclass.NewOpenXRFutureResult(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -257,7 +257,7 @@ func (self class) RegisterFuture(future int64, on_success Callable.Function) [1]
 }
 func (self class) CancelFuture(future int64) { //gd:OpenXRFutureExtension.cancel_future
 	r_args := struct{ future int64 }{future}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.cancel_future), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.cancel_future, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRFutureExtension() Advanced         { return Advanced(o) }

@@ -107,12 +107,12 @@ type Instance [1]gdclass.StreamPeerTCP
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	bind               gdextension.MethodForClass `hash:"3167955072"`
-	connect_to_host    gdextension.MethodForClass `hash:"993915709"`
-	get_connected_host gdextension.MethodForClass `hash:"201670096"`
-	get_connected_port gdextension.MethodForClass `hash:"3905245786"`
-	get_local_port     gdextension.MethodForClass `hash:"3905245786"`
-	set_no_delay       gdextension.MethodForClass `hash:"2586408642"`
+	bind               gdunsafe.Method `hash:"3167955072"`
+	connect_to_host    gdunsafe.Method `hash:"993915709"`
+	get_connected_host gdunsafe.Method `hash:"201670096"`
+	get_connected_port gdunsafe.Method `hash:"3905245786"`
+	get_local_port     gdunsafe.Method `hash:"3905245786"`
+	set_no_delay       gdunsafe.Method `hash:"2586408642"`
 }
 
 func init() {
@@ -253,7 +253,7 @@ func (self class) Bind(port int64, host String.Readable) Error.Code { //gd:Strea
 		port int64
 		host gdunsafe.String
 	}{port, pointers.Get(gd.InternalString(host))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.bind), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.bind, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 	var ret = Error.Code(r_ret)
@@ -264,7 +264,7 @@ func (self class) ConnectToHost(host String.Readable, port int64) Error.Code { /
 		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_to_host), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_to_host, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 	var ret = Error.Code(r_ret)
@@ -272,28 +272,28 @@ func (self class) ConnectToHost(host String.Readable, port int64) Error.Code { /
 }
 func (self class) GetConnectedHost() String.Readable { //gd:StreamPeerTCP.get_connected_host
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_connected_host), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_connected_host, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetConnectedPort() int64 { //gd:StreamPeerTCP.get_connected_port
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_connected_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_connected_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalPort() int64 { //gd:StreamPeerTCP.get_local_port
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_local_port), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_local_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNoDelay(enabled bool) { //gd:StreamPeerTCP.set_no_delay
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_no_delay), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_no_delay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsStreamPeerTCP() Advanced         { return Advanced(o) }

@@ -117,9 +117,9 @@ type Instance [1]gdclass.PlaceholderTextureLayered
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_size   gdextension.MethodForClass `hash:"1130785943"`
-	get_size   gdextension.MethodForClass `hash:"3690982128"`
-	set_layers gdextension.MethodForClass `hash:"1286410249"`
+	set_size   gdunsafe.Method `hash:"1130785943"`
+	get_size   gdunsafe.Method `hash:"3690982128"`
+	set_layers gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
@@ -208,19 +208,19 @@ func (self Instance) SetLayers(value int) Instance { //gd:PlaceholderTextureLaye
 
 func (self class) SetSize(size Vector2i.XY) { //gd:PlaceholderTextureLayered.set_size
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector2i.XY { //gd:PlaceholderTextureLayered.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLayers(layers int64) { //gd:PlaceholderTextureLayered.set_layers
 	r_args := struct{ layers int64 }{layers}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_layers), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPlaceholderTextureLayered() Advanced         { return Advanced(o) }

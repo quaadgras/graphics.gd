@@ -113,7 +113,7 @@ type Instance [1]gdclass.GDScript
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	new gdextension.MethodForClass `hash:"1545262638"`
+	new gdunsafe.Method `hash:"1545262638"`
 }
 
 func init() {
@@ -207,7 +207,7 @@ func (self class) New(args ...gd.Variant) variant.Any { //gd:GDScript.new
 	for _, arg := range dynamic {
 		packed = append(packed, pointers.Get(arg))
 	}
-	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(gdcast.Method(methods.new), packed...)
+	ret, failure := gdcast.Object(gd.ObjectChecked(self.AsObject())).Call(methods.new, packed...)
 	err := gdcast.ErrorWord(failure).Err()
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fixed)

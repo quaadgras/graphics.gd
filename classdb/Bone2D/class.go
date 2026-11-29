@@ -122,17 +122,17 @@ type Instance [1]gdclass.Bone2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_rest                           gdextension.MethodForClass `hash:"2761652528"`
-	get_rest                           gdextension.MethodForClass `hash:"3814499831"`
-	apply_rest                         gdextension.MethodForClass `hash:"3218959716"`
-	get_skeleton_rest                  gdextension.MethodForClass `hash:"3814499831"`
-	get_index_in_skeleton              gdextension.MethodForClass `hash:"3905245786"`
-	set_autocalculate_length_and_angle gdextension.MethodForClass `hash:"2586408642"`
-	get_autocalculate_length_and_angle gdextension.MethodForClass `hash:"36873697"`
-	set_length                         gdextension.MethodForClass `hash:"373806689"`
-	get_length                         gdextension.MethodForClass `hash:"1740695150"`
-	set_bone_angle                     gdextension.MethodForClass `hash:"373806689"`
-	get_bone_angle                     gdextension.MethodForClass `hash:"1740695150"`
+	set_rest                           gdunsafe.Method `hash:"2761652528"`
+	get_rest                           gdunsafe.Method `hash:"3814499831"`
+	apply_rest                         gdunsafe.Method `hash:"3218959716"`
+	get_skeleton_rest                  gdunsafe.Method `hash:"3814499831"`
+	get_index_in_skeleton              gdunsafe.Method `hash:"3905245786"`
+	set_autocalculate_length_and_angle gdunsafe.Method `hash:"2586408642"`
+	get_autocalculate_length_and_angle gdunsafe.Method `hash:"36873697"`
+	set_length                         gdunsafe.Method `hash:"373806689"`
+	get_length                         gdunsafe.Method `hash:"1740695150"`
+	set_bone_angle                     gdunsafe.Method `hash:"373806689"`
+	get_bone_angle                     gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -312,67 +312,67 @@ func (self Instance) SetRest(value Transform2D.OriginXY) Instance { //gd:Bone2D.
 
 func (self class) SetRest(rest Transform2D.OriginXY) { //gd:Bone2D.set_rest
 	r_args := struct{ rest Transform2D.OriginXY }{rest}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rest), gdunsafe.Shape(0|(gdextension.SizeTransform2D<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rest, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRest() Transform2D.OriginXY { //gd:Bone2D.get_rest
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Transform2D.OriginXY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rest), gdunsafe.Shape(gdextension.SizeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Transform2D.OriginXY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rest, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ApplyRest() { //gd:Bone2D.apply_rest
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.apply_rest), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.apply_rest, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkeletonRest() Transform2D.OriginXY { //gd:Bone2D.get_skeleton_rest
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](gdcast.Method(methods.get_skeleton_rest), gdunsafe.Shape(gdextension.SizeTransform2D), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform2D.OriginXY](methods.get_skeleton_rest, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetIndexInSkeleton() int64 { //gd:Bone2D.get_index_in_skeleton
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_index_in_skeleton), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_index_in_skeleton, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutocalculateLengthAndAngle(auto_calculate bool) { //gd:Bone2D.set_autocalculate_length_and_angle
 	r_args := struct{ auto_calculate bool }{auto_calculate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_autocalculate_length_and_angle), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_autocalculate_length_and_angle, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutocalculateLengthAndAngle() bool { //gd:Bone2D.get_autocalculate_length_and_angle
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_autocalculate_length_and_angle), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_autocalculate_length_and_angle, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLength(length float64) { //gd:Bone2D.set_length
 	r_args := struct{ length float64 }{length}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:Bone2D.get_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBoneAngle(angle float64) { //gd:Bone2D.set_bone_angle
 	r_args := struct{ angle float64 }{angle}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bone_angle), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneAngle() float64 { //gd:Bone2D.get_bone_angle
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_bone_angle), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_bone_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

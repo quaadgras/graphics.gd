@@ -7,7 +7,6 @@ import (
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdcast"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 )
@@ -43,16 +42,16 @@ func Call[T gdunsafe.Returnable](object gdunsafe.Object, method gdunsafe.Method,
 	var ptrs [16]unsafe.Pointer
 	offset := uintptr(0)
 	for i := 1; i < 16; i++ {
-		code := gdextension.Shape((uint64(shape) >> (i * 4)) & 0xF)
-		if code == gdextension.ShapeEmpty {
+		code := gdunsafe.Shape((uint64(shape) >> (i * 4)) & 0xF)
+		if code == gdunsafe.ShapeEmpty {
 			break
 		}
 		align := uintptr(code.Alignment())
 		offset = (offset + align - 1) &^ (align - 1)
 		ptrs[i-1] = unsafe.Add(argptr, offset)
-		offset += uintptr(code.SizeResult())
+		offset += uintptr(code.Size())
 	}
-	call(uintptr(gdcast.MethodWord(method)), uintptr(gdcast.ObjectWord(object)), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
+	call(gdcast.To[uintptr](method), uintptr(gdcast.ObjectWord(object)), unsafe.Pointer(&ptrs[0]), unsafe.Pointer(&result))
 	return result
 }
 

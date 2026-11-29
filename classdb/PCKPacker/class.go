@@ -122,11 +122,11 @@ type Instance [1]gdclass.PCKPacker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	pck_start            gdextension.MethodForClass `hash:"508410629"`
-	add_file             gdextension.MethodForClass `hash:"2215643711"`
-	add_file_from_buffer gdextension.MethodForClass `hash:"1131482346"`
-	add_file_removal     gdextension.MethodForClass `hash:"166001499"`
-	flush                gdextension.MethodForClass `hash:"1633102583"`
+	pck_start            gdunsafe.Method `hash:"508410629"`
+	add_file             gdunsafe.Method `hash:"2215643711"`
+	add_file_from_buffer gdunsafe.Method `hash:"1131482346"`
+	add_file_removal     gdunsafe.Method `hash:"166001499"`
+	flush                gdunsafe.Method `hash:"1633102583"`
 }
 
 func init() {
@@ -276,7 +276,7 @@ func (self class) PckStart(pck_path String.Readable, alignment int64, key String
 		key               gdunsafe.String
 		encrypt_directory bool
 	}{pointers.Get(gd.InternalString(pck_path)), alignment, pointers.Get(gd.InternalString(key)), encrypt_directory}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.pck_start), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.pck_start, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(pck_path)
 	runtime.KeepAlive(key)
@@ -289,7 +289,7 @@ func (self class) AddFile(target_path String.Readable, source_path String.Readab
 		source_path gdunsafe.String
 		encrypt     bool
 	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalString(source_path)), encrypt}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_file, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	runtime.KeepAlive(source_path)
@@ -302,7 +302,7 @@ func (self class) AddFileFromBuffer(target_path String.Readable, data Packed.Byt
 		data        gdunsafe.PackedArray[byte]
 		encrypt     bool
 	}{pointers.Get(gd.InternalString(target_path)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), encrypt}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file_from_buffer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_file_from_buffer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	runtime.KeepAlive(data)
@@ -311,7 +311,7 @@ func (self class) AddFileFromBuffer(target_path String.Readable, data Packed.Byt
 }
 func (self class) AddFileRemoval(target_path String.Readable) Error.Code { //gd:PCKPacker.add_file_removal
 	r_args := struct{ target_path gdunsafe.String }{pointers.Get(gd.InternalString(target_path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_file_removal), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_file_removal, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_path)
 	var ret = Error.Code(r_ret)
@@ -319,7 +319,7 @@ func (self class) AddFileRemoval(target_path String.Readable) Error.Code { //gd:
 }
 func (self class) Flush(verbose bool) Error.Code { //gd:PCKPacker.flush
 	r_args := struct{ verbose bool }{verbose}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.flush), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.flush, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret

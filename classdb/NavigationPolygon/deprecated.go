@@ -4,11 +4,16 @@
 
 package NavigationPolygon
 
-import "runtime"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+)
 
 /*
 Creates polygons from the outlines added in the editor or by script.
@@ -28,6 +33,6 @@ func (self Instance) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_po
 // [NavigationServer2D.ParseSourceGeometryData]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer2D#ParseSourceGeometryData
 func (self class) MakePolygonsFromOutlines() { //gd:NavigationPolygon.make_polygons_from_outlines
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.make_polygons_from_outlines), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.make_polygons_from_outlines, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

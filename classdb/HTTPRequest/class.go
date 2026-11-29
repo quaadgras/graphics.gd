@@ -208,29 +208,29 @@ type Instance [1]gdclass.HTTPRequest
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	request                 gdextension.MethodForClass `hash:"3215244323"`
-	request_raw             gdextension.MethodForClass `hash:"2714829993"`
-	cancel_request          gdextension.MethodForClass `hash:"3218959716"`
-	set_tls_options         gdextension.MethodForClass `hash:"2210231844"`
-	get_http_client_status  gdextension.MethodForClass `hash:"1426656811"`
-	set_use_threads         gdextension.MethodForClass `hash:"2586408642"`
-	is_using_threads        gdextension.MethodForClass `hash:"36873697"`
-	set_accept_gzip         gdextension.MethodForClass `hash:"2586408642"`
-	is_accepting_gzip       gdextension.MethodForClass `hash:"36873697"`
-	set_body_size_limit     gdextension.MethodForClass `hash:"1286410249"`
-	get_body_size_limit     gdextension.MethodForClass `hash:"3905245786"`
-	set_max_redirects       gdextension.MethodForClass `hash:"1286410249"`
-	get_max_redirects       gdextension.MethodForClass `hash:"3905245786"`
-	set_download_file       gdextension.MethodForClass `hash:"83702148"`
-	get_download_file       gdextension.MethodForClass `hash:"201670096"`
-	get_downloaded_bytes    gdextension.MethodForClass `hash:"3905245786"`
-	get_body_size           gdextension.MethodForClass `hash:"3905245786"`
-	set_timeout             gdextension.MethodForClass `hash:"373806689"`
-	get_timeout             gdextension.MethodForClass `hash:"191475506"`
-	set_download_chunk_size gdextension.MethodForClass `hash:"1286410249"`
-	get_download_chunk_size gdextension.MethodForClass `hash:"3905245786"`
-	set_http_proxy          gdextension.MethodForClass `hash:"2956805083"`
-	set_https_proxy         gdextension.MethodForClass `hash:"2956805083"`
+	request                 gdunsafe.Method `hash:"3215244323"`
+	request_raw             gdunsafe.Method `hash:"2714829993"`
+	cancel_request          gdunsafe.Method `hash:"3218959716"`
+	set_tls_options         gdunsafe.Method `hash:"2210231844"`
+	get_http_client_status  gdunsafe.Method `hash:"1426656811"`
+	set_use_threads         gdunsafe.Method `hash:"2586408642"`
+	is_using_threads        gdunsafe.Method `hash:"36873697"`
+	set_accept_gzip         gdunsafe.Method `hash:"2586408642"`
+	is_accepting_gzip       gdunsafe.Method `hash:"36873697"`
+	set_body_size_limit     gdunsafe.Method `hash:"1286410249"`
+	get_body_size_limit     gdunsafe.Method `hash:"3905245786"`
+	set_max_redirects       gdunsafe.Method `hash:"1286410249"`
+	get_max_redirects       gdunsafe.Method `hash:"3905245786"`
+	set_download_file       gdunsafe.Method `hash:"83702148"`
+	get_download_file       gdunsafe.Method `hash:"201670096"`
+	get_downloaded_bytes    gdunsafe.Method `hash:"3905245786"`
+	get_body_size           gdunsafe.Method `hash:"3905245786"`
+	set_timeout             gdunsafe.Method `hash:"373806689"`
+	get_timeout             gdunsafe.Method `hash:"191475506"`
+	set_download_chunk_size gdunsafe.Method `hash:"1286410249"`
+	get_download_chunk_size gdunsafe.Method `hash:"3905245786"`
+	set_http_proxy          gdunsafe.Method `hash:"2956805083"`
+	set_https_proxy         gdunsafe.Method `hash:"2956805083"`
 }
 
 func init() {
@@ -551,7 +551,7 @@ func (self class) Request(url String.Readable, custom_headers Packed.Strings, me
 		method         HTTPClient.Method
 		request_data   gdunsafe.String
 	}{pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(custom_headers)), method, pointers.Get(gd.InternalString(request_data))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.request), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.request, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(url)
 	runtime.KeepAlive(custom_headers)
@@ -566,7 +566,7 @@ func (self class) RequestRaw(url String.Readable, custom_headers Packed.Strings,
 		method           HTTPClient.Method
 		request_data_raw gdunsafe.PackedArray[byte]
 	}{pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(custom_headers)), method, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](request_data_raw.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.request_raw), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)|(gdextension.SizePackedArray<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.request_raw, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(url)
 	runtime.KeepAlive(custom_headers)
@@ -576,117 +576,117 @@ func (self class) RequestRaw(url String.Readable, custom_headers Packed.Strings,
 }
 func (self class) CancelRequest() { //gd:HTTPRequest.cancel_request
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.cancel_request), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.cancel_request, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTlsOptions(client_options [1]gdclass.TLSOptions) { //gd:HTTPRequest.set_tls_options
 	r_args := struct{ client_options gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(client_options[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_tls_options), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_tls_options, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(client_options[0].Anchor())
 }
 func (self class) GetHttpClientStatus() HTTPClient.Status { //gd:HTTPRequest.get_http_client_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[HTTPClient.Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_http_client_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[HTTPClient.Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_http_client_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseThreads(enable bool) { //gd:HTTPRequest.set_use_threads
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_threads), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_threads, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingThreads() bool { //gd:HTTPRequest.is_using_threads
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_using_threads), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_using_threads, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAcceptGzip(enable bool) { //gd:HTTPRequest.set_accept_gzip
 	r_args := struct{ enable bool }{enable}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_accept_gzip), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_accept_gzip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAcceptingGzip() bool { //gd:HTTPRequest.is_accepting_gzip
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_accepting_gzip), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_accepting_gzip, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBodySizeLimit(bytes int64) { //gd:HTTPRequest.set_body_size_limit
 	r_args := struct{ bytes int64 }{bytes}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_body_size_limit), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_body_size_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodySizeLimit() int64 { //gd:HTTPRequest.get_body_size_limit
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_body_size_limit), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_body_size_limit, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxRedirects(amount int64) { //gd:HTTPRequest.set_max_redirects
 	r_args := struct{ amount int64 }{amount}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_max_redirects), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_max_redirects, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxRedirects() int64 { //gd:HTTPRequest.get_max_redirects
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_max_redirects), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_max_redirects, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDownloadFile(path String.Readable) { //gd:HTTPRequest.set_download_file
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_download_file), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_download_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetDownloadFile() String.Readable { //gd:HTTPRequest.get_download_file
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_download_file), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_download_file, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDownloadedBytes() int64 { //gd:HTTPRequest.get_downloaded_bytes
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_downloaded_bytes), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_downloaded_bytes, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBodySize() int64 { //gd:HTTPRequest.get_body_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_body_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_body_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTimeout(timeout float64) { //gd:HTTPRequest.set_timeout
 	r_args := struct{ timeout float64 }{timeout}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_timeout), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimeout() float64 { //gd:HTTPRequest.get_timeout
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_timeout), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_timeout, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDownloadChunkSize(chunk_size int64) { //gd:HTTPRequest.set_download_chunk_size
 	r_args := struct{ chunk_size int64 }{chunk_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_download_chunk_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_download_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDownloadChunkSize() int64 { //gd:HTTPRequest.get_download_chunk_size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_download_chunk_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_download_chunk_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -696,7 +696,7 @@ func (self class) SetHttpProxy(host String.Readable, port int64) { //gd:HTTPRequ
 		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_http_proxy), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_http_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 }
@@ -705,7 +705,7 @@ func (self class) SetHttpsProxy(host String.Readable, port int64) { //gd:HTTPReq
 		host gdunsafe.String
 		port int64
 	}{pointers.Get(gd.InternalString(host)), port}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_https_proxy), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_https_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 }

@@ -136,26 +136,26 @@ type Instance [1]gdclass.ConvertTransformModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_apply_transform_mode     gdextension.MethodForClass `hash:"1386463405"`
-	get_apply_transform_mode     gdextension.MethodForClass `hash:"3234663511"`
-	set_apply_axis               gdextension.MethodForClass `hash:"776736805"`
-	get_apply_axis               gdextension.MethodForClass `hash:"4131134770"`
-	set_apply_range_min          gdextension.MethodForClass `hash:"1602489585"`
-	get_apply_range_min          gdextension.MethodForClass `hash:"2339986948"`
-	set_apply_range_max          gdextension.MethodForClass `hash:"1602489585"`
-	get_apply_range_max          gdextension.MethodForClass `hash:"2339986948"`
-	set_reference_transform_mode gdextension.MethodForClass `hash:"1386463405"`
-	get_reference_transform_mode gdextension.MethodForClass `hash:"3234663511"`
-	set_reference_axis           gdextension.MethodForClass `hash:"776736805"`
-	get_reference_axis           gdextension.MethodForClass `hash:"4131134770"`
-	set_reference_range_min      gdextension.MethodForClass `hash:"1602489585"`
-	get_reference_range_min      gdextension.MethodForClass `hash:"2339986948"`
-	set_reference_range_max      gdextension.MethodForClass `hash:"1602489585"`
-	get_reference_range_max      gdextension.MethodForClass `hash:"2339986948"`
-	set_relative                 gdextension.MethodForClass `hash:"300928843"`
-	is_relative                  gdextension.MethodForClass `hash:"1116898809"`
-	set_additive                 gdextension.MethodForClass `hash:"300928843"`
-	is_additive                  gdextension.MethodForClass `hash:"1116898809"`
+	set_apply_transform_mode     gdunsafe.Method `hash:"1386463405"`
+	get_apply_transform_mode     gdunsafe.Method `hash:"3234663511"`
+	set_apply_axis               gdunsafe.Method `hash:"776736805"`
+	get_apply_axis               gdunsafe.Method `hash:"4131134770"`
+	set_apply_range_min          gdunsafe.Method `hash:"1602489585"`
+	get_apply_range_min          gdunsafe.Method `hash:"2339986948"`
+	set_apply_range_max          gdunsafe.Method `hash:"1602489585"`
+	get_apply_range_max          gdunsafe.Method `hash:"2339986948"`
+	set_reference_transform_mode gdunsafe.Method `hash:"1386463405"`
+	get_reference_transform_mode gdunsafe.Method `hash:"3234663511"`
+	set_reference_axis           gdunsafe.Method `hash:"776736805"`
+	get_reference_axis           gdunsafe.Method `hash:"4131134770"`
+	set_reference_range_min      gdunsafe.Method `hash:"1602489585"`
+	get_reference_range_min      gdunsafe.Method `hash:"2339986948"`
+	set_reference_range_max      gdunsafe.Method `hash:"1602489585"`
+	get_reference_range_max      gdunsafe.Method `hash:"2339986948"`
+	set_relative                 gdunsafe.Method `hash:"300928843"`
+	is_relative                  gdunsafe.Method `hash:"1116898809"`
+	set_additive                 gdunsafe.Method `hash:"300928843"`
+	is_additive                  gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
@@ -406,12 +406,12 @@ func (self class) SetApplyTransformMode(index int64, transform_mode TransformMod
 		index          int64
 		transform_mode TransformMode
 	}{index, transform_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_transform_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_transform_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetApplyTransformMode(index int64) TransformMode { //gd:ConvertTransformModifier3D.get_apply_transform_mode
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[TransformMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_apply_transform_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TransformMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_apply_transform_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -421,12 +421,12 @@ func (self class) SetApplyAxis(index int64, axis Vector3.Axis) { //gd:ConvertTra
 		index int64
 		axis  Vector3.Axis
 	}{index, axis}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetApplyAxis(index int64) Vector3.Axis { //gd:ConvertTransformModifier3D.get_apply_axis
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_apply_axis), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_apply_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -436,12 +436,12 @@ func (self class) SetApplyRangeMin(index int64, range_min float64) { //gd:Conver
 		index     int64
 		range_min float64
 	}{index, range_min}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_range_min), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetApplyRangeMin(index int64) float64 { //gd:ConvertTransformModifier3D.get_apply_range_min
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_apply_range_min), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_apply_range_min, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -451,12 +451,12 @@ func (self class) SetApplyRangeMax(index int64, range_max float64) { //gd:Conver
 		index     int64
 		range_max float64
 	}{index, range_max}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_apply_range_max), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_apply_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetApplyRangeMax(index int64) float64 { //gd:ConvertTransformModifier3D.get_apply_range_max
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_apply_range_max), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_apply_range_max, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -466,12 +466,12 @@ func (self class) SetReferenceTransformMode(index int64, transform_mode Transfor
 		index          int64
 		transform_mode TransformMode
 	}{index, transform_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_transform_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_transform_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceTransformMode(index int64) TransformMode { //gd:ConvertTransformModifier3D.get_reference_transform_mode
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[TransformMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_reference_transform_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[TransformMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_reference_transform_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -481,12 +481,12 @@ func (self class) SetReferenceAxis(index int64, axis Vector3.Axis) { //gd:Conver
 		index int64
 		axis  Vector3.Axis
 	}{index, axis}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_axis), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceAxis(index int64) Vector3.Axis { //gd:ConvertTransformModifier3D.get_reference_axis
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_reference_axis), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Vector3.Axis](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_reference_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -496,12 +496,12 @@ func (self class) SetReferenceRangeMin(index int64, range_min float64) { //gd:Co
 		index     int64
 		range_min float64
 	}{index, range_min}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_range_min), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceRangeMin(index int64) float64 { //gd:ConvertTransformModifier3D.get_reference_range_min
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_reference_range_min), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_reference_range_min, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -511,12 +511,12 @@ func (self class) SetReferenceRangeMax(index int64, range_max float64) { //gd:Co
 		index     int64
 		range_max float64
 	}{index, range_max}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_reference_range_max), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_reference_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReferenceRangeMax(index int64) float64 { //gd:ConvertTransformModifier3D.get_reference_range_max
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_reference_range_max), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_reference_range_max, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -526,12 +526,12 @@ func (self class) SetRelative(index int64, enabled bool) { //gd:ConvertTransform
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_relative), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRelative(index int64) bool { //gd:ConvertTransformModifier3D.is_relative
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_relative), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_relative, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -541,12 +541,12 @@ func (self class) SetAdditive(index int64, enabled bool) { //gd:ConvertTransform
 		index   int64
 		enabled bool
 	}{index, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_additive), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_additive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAdditive(index int64) bool { //gd:ConvertTransformModifier3D.is_additive
 	r_args := struct{ index int64 }{index}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_additive), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_additive, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

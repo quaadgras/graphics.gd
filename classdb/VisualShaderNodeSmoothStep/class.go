@@ -109,8 +109,8 @@ type Instance [1]gdclass.VisualShaderNodeSmoothStep
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_op_type gdextension.MethodForClass `hash:"2427426148"`
-	get_op_type gdextension.MethodForClass `hash:"359640855"`
+	set_op_type gdunsafe.Method `hash:"2427426148"`
+	get_op_type gdunsafe.Method `hash:"359640855"`
 }
 
 func init() {
@@ -190,12 +190,12 @@ func (self Instance) SetOpType(value OpType) Instance { //gd:VisualShaderNodeSmo
 
 func (self class) SetOpType(op_type OpType) { //gd:VisualShaderNodeSmoothStep.set_op_type
 	r_args := struct{ op_type OpType }{op_type}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_op_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOpType() OpType { //gd:VisualShaderNodeSmoothStep.get_op_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_op_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_op_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

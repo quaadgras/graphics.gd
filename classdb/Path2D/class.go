@@ -114,8 +114,8 @@ type Instance [1]gdclass.Path2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_curve gdextension.MethodForClass `hash:"659985499"`
-	get_curve gdextension.MethodForClass `hash:"660369445"`
+	set_curve gdunsafe.Method `hash:"659985499"`
+	get_curve gdunsafe.Method `hash:"660369445"`
 }
 
 func init() {
@@ -197,13 +197,13 @@ func (self Instance) SetCurve(value Curve2D.Instance) Instance { //gd:Path2D.cur
 
 func (self class) SetCurve(curve [1]gdclass.Curve2D) { //gd:Path2D.set_curve
 	r_args := struct{ curve gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCurve2D(curve[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_curve), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_curve, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(curve[0].Anchor())
 }
 func (self class) GetCurve() [1]gdclass.Curve2D { //gd:Path2D.get_curve
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_curve), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_curve, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve2D{gdclass.NewCurve2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -109,8 +109,8 @@ type Instance [1]gdclass.VisualShaderNodeParameterRef
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_parameter_name gdextension.MethodForClass `hash:"83702148"`
-	get_parameter_name gdextension.MethodForClass `hash:"201670096"`
+	set_parameter_name gdunsafe.Method `hash:"83702148"`
+	get_parameter_name gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -190,13 +190,13 @@ func (self Instance) SetParameterName(value string) Instance { //gd:VisualShader
 
 func (self class) SetParameterName(name String.Readable) { //gd:VisualShaderNodeParameterRef.set_parameter_name
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_parameter_name), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_parameter_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetParameterName() String.Readable { //gd:VisualShaderNodeParameterRef.get_parameter_name
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_parameter_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_parameter_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

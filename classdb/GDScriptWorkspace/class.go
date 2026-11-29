@@ -103,14 +103,14 @@ type Instance [1]gdclass.GDScriptWorkspace
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	apply_new_signal    gdextension.MethodForClass `hash:"3682583557"`
-	get_file_path       gdextension.MethodForClass `hash:"1703090593"`
-	get_file_uri        gdextension.MethodForClass `hash:"3135753539"`
-	generate_script_api gdextension.MethodForClass `hash:"2786125124"`
-	didDeleteFiles      gdextension.MethodForClass `hash:"4155329257"`
-	parse_script        gdextension.MethodForClass `hash:"852856452"`
-	parse_local_script  gdextension.MethodForClass `hash:"166001499"`
-	publish_diagnostics gdextension.MethodForClass `hash:"83702148"`
+	apply_new_signal    gdunsafe.Method `hash:"3682583557"`
+	get_file_path       gdunsafe.Method `hash:"1703090593"`
+	get_file_uri        gdunsafe.Method `hash:"3135753539"`
+	generate_script_api gdunsafe.Method `hash:"2786125124"`
+	didDeleteFiles      gdunsafe.Method `hash:"4155329257"`
+	parse_script        gdunsafe.Method `hash:"852856452"`
+	parse_local_script  gdunsafe.Method `hash:"166001499"`
+	publish_diagnostics gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
@@ -198,7 +198,7 @@ func New() Instance {
 
 func (self class) GetFilePath(uri String.Readable) String.Readable { //gd:GDScriptWorkspace.get_file_path
 	r_args := struct{ uri gdunsafe.String }{pointers.Get(gd.InternalString(uri))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_file_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_file_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(uri)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -206,7 +206,7 @@ func (self class) GetFilePath(uri String.Readable) String.Readable { //gd:GDScri
 }
 func (self class) GetFileUri(path String.Readable) String.Readable { //gd:GDScriptWorkspace.get_file_uri
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_file_uri), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_file_uri, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -214,7 +214,7 @@ func (self class) GetFileUri(path String.Readable) String.Readable { //gd:GDScri
 }
 func (self class) GenerateScriptApi(path String.Readable) Dictionary.Any { //gd:GDScriptWorkspace.generate_script_api
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.generate_script_api), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.generate_script_api, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))

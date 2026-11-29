@@ -107,12 +107,12 @@ type Instance [1]gdclass.OpenXRHapticVibration
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_duration  gdextension.MethodForClass `hash:"1286410249"`
-	get_duration  gdextension.MethodForClass `hash:"3905245786"`
-	set_frequency gdextension.MethodForClass `hash:"373806689"`
-	get_frequency gdextension.MethodForClass `hash:"1740695150"`
-	set_amplitude gdextension.MethodForClass `hash:"373806689"`
-	get_amplitude gdextension.MethodForClass `hash:"1740695150"`
+	set_duration  gdunsafe.Method `hash:"1286410249"`
+	get_duration  gdunsafe.Method `hash:"3905245786"`
+	set_frequency gdunsafe.Method `hash:"373806689"`
+	get_frequency gdunsafe.Method `hash:"1740695150"`
+	set_amplitude gdunsafe.Method `hash:"373806689"`
+	get_amplitude gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -218,36 +218,36 @@ func (self Instance) SetAmplitude(value Float.X) Instance { //gd:OpenXRHapticVib
 
 func (self class) SetDuration(duration int64) { //gd:OpenXRHapticVibration.set_duration
 	r_args := struct{ duration int64 }{duration}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_duration), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDuration() int64 { //gd:OpenXRHapticVibration.get_duration
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_duration), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_duration, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrequency(frequency float64) { //gd:OpenXRHapticVibration.set_frequency
 	r_args := struct{ frequency float64 }{frequency}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_frequency), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrequency() float64 { //gd:OpenXRHapticVibration.get_frequency
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_frequency), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_frequency, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAmplitude(amplitude float64) { //gd:OpenXRHapticVibration.set_amplitude
 	r_args := struct{ amplitude float64 }{amplitude}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_amplitude), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_amplitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmplitude() float64 { //gd:OpenXRHapticVibration.get_amplitude
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_amplitude), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_amplitude, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

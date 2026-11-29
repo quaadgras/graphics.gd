@@ -120,27 +120,27 @@ type Instance [1]gdclass.EditorExportPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_shared_object                              gdextension.MethodForClass `hash:"3098291045"`
-	add_file                                       gdextension.MethodForClass `hash:"527928637"`
-	add_apple_embedded_platform_project_static_lib gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_framework          gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_embedded_framework gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_plist_content      gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_linker_flags       gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_bundle_file        gdextension.MethodForClass `hash:"83702148"`
-	add_apple_embedded_platform_cpp_code           gdextension.MethodForClass `hash:"83702148"`
-	add_ios_project_static_lib                     gdextension.MethodForClass `hash:"83702148"`
-	add_ios_framework                              gdextension.MethodForClass `hash:"83702148"`
-	add_ios_embedded_framework                     gdextension.MethodForClass `hash:"83702148"`
-	add_ios_plist_content                          gdextension.MethodForClass `hash:"83702148"`
-	add_ios_linker_flags                           gdextension.MethodForClass `hash:"83702148"`
-	add_ios_bundle_file                            gdextension.MethodForClass `hash:"83702148"`
-	add_ios_cpp_code                               gdextension.MethodForClass `hash:"83702148"`
-	add_macos_plugin_file                          gdextension.MethodForClass `hash:"83702148"`
-	skip                                           gdextension.MethodForClass `hash:"3218959716"`
-	get_option                                     gdextension.MethodForClass `hash:"2760726917"`
-	get_export_preset                              gdextension.MethodForClass `hash:"1610607222"`
-	get_export_platform                            gdextension.MethodForClass `hash:"282254641"`
+	add_shared_object                              gdunsafe.Method `hash:"3098291045"`
+	add_file                                       gdunsafe.Method `hash:"527928637"`
+	add_apple_embedded_platform_project_static_lib gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_framework          gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_embedded_framework gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_plist_content      gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_linker_flags       gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_bundle_file        gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_cpp_code           gdunsafe.Method `hash:"83702148"`
+	add_ios_project_static_lib                     gdunsafe.Method `hash:"83702148"`
+	add_ios_framework                              gdunsafe.Method `hash:"83702148"`
+	add_ios_embedded_framework                     gdunsafe.Method `hash:"83702148"`
+	add_ios_plist_content                          gdunsafe.Method `hash:"83702148"`
+	add_ios_linker_flags                           gdunsafe.Method `hash:"83702148"`
+	add_ios_bundle_file                            gdunsafe.Method `hash:"83702148"`
+	add_ios_cpp_code                               gdunsafe.Method `hash:"83702148"`
+	add_macos_plugin_file                          gdunsafe.Method `hash:"83702148"`
+	skip                                           gdunsafe.Method `hash:"3218959716"`
+	get_option                                     gdunsafe.Method `hash:"2760726917"`
+	get_export_preset                              gdunsafe.Method `hash:"1610607222"`
+	get_export_platform                            gdunsafe.Method `hash:"282254641"`
 }
 
 func init() {
@@ -1534,7 +1534,7 @@ func (self class) AddSharedObject(path String.Readable, tags Packed.Strings, tar
 		tags   gdunsafe.PackedArray[gdunsafe.String]
 		target gdunsafe.String
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(tags)), pointers.Get(gd.InternalString(target))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_shared_object), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeString<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_shared_object, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(tags)
@@ -1546,67 +1546,67 @@ func (self class) AddFile(path String.Readable, file Packed.Bytes, remap bool) {
 		file  gdunsafe.PackedArray[byte]
 		remap bool
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](file.Array))), remap}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_file), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(file)
 }
 func (self class) AddAppleEmbeddedPlatformProjectStaticLib(path String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_project_static_lib
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_project_static_lib), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_project_static_lib, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) AddAppleEmbeddedPlatformFramework(path String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_framework
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_framework), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_framework, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) AddAppleEmbeddedPlatformEmbeddedFramework(path String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_embedded_framework
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_embedded_framework), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_embedded_framework, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) AddAppleEmbeddedPlatformPlistContent(plist_content String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_plist_content
 	r_args := struct{ plist_content gdunsafe.String }{pointers.Get(gd.InternalString(plist_content))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_plist_content), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_plist_content, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plist_content)
 }
 func (self class) AddAppleEmbeddedPlatformLinkerFlags(flags String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_linker_flags
 	r_args := struct{ flags gdunsafe.String }{pointers.Get(gd.InternalString(flags))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_linker_flags), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_linker_flags, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(flags)
 }
 func (self class) AddAppleEmbeddedPlatformBundleFile(path String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_bundle_file
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_bundle_file), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_bundle_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) AddAppleEmbeddedPlatformCppCode(code String.Readable) { //gd:EditorExportPlugin.add_apple_embedded_platform_cpp_code
 	r_args := struct{ code gdunsafe.String }{pointers.Get(gd.InternalString(code))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_apple_embedded_platform_cpp_code), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_apple_embedded_platform_cpp_code, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(code)
 }
 func (self class) AddMacosPluginFile(path String.Readable) { //gd:EditorExportPlugin.add_macos_plugin_file
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_macos_plugin_file), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_macos_plugin_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) Skip() { //gd:EditorExportPlugin.skip
 	r_args := struct{}{}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.skip), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.skip, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOption(name String.Name) variant.Any { //gd:EditorExportPlugin.get_option
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_option), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Variant](methods.get_option, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -1614,14 +1614,14 @@ func (self class) GetOption(name String.Name) variant.Any { //gd:EditorExportPlu
 }
 func (self class) GetExportPreset() [1]gdclass.EditorExportPreset { //gd:EditorExportPlugin.get_export_preset
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_export_preset), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_export_preset, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.EditorExportPreset{gdclass.NewEditorExportPreset(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetExportPlatform() [1]gdclass.EditorExportPlatform { //gd:EditorExportPlugin.get_export_platform
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_export_platform), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_export_platform, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.EditorExportPlatform{gdclass.NewEditorExportPlatform(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

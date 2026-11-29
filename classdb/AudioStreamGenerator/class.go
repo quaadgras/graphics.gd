@@ -160,12 +160,12 @@ type Instance [1]gdclass.AudioStreamGenerator
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_mix_rate      gdextension.MethodForClass `hash:"373806689"`
-	get_mix_rate      gdextension.MethodForClass `hash:"1740695150"`
-	set_mix_rate_mode gdextension.MethodForClass `hash:"3354885803"`
-	get_mix_rate_mode gdextension.MethodForClass `hash:"3537132591"`
-	set_buffer_length gdextension.MethodForClass `hash:"373806689"`
-	get_buffer_length gdextension.MethodForClass `hash:"1740695150"`
+	set_mix_rate      gdunsafe.Method `hash:"373806689"`
+	get_mix_rate      gdunsafe.Method `hash:"1740695150"`
+	set_mix_rate_mode gdunsafe.Method `hash:"3354885803"`
+	get_mix_rate_mode gdunsafe.Method `hash:"3537132591"`
+	set_buffer_length gdunsafe.Method `hash:"373806689"`
+	get_buffer_length gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -288,36 +288,36 @@ func (self Instance) SetBufferLength(value Float.X) Instance { //gd:AudioStreamG
 
 func (self class) SetMixRate(hz float64) { //gd:AudioStreamGenerator.set_mix_rate
 	r_args := struct{ hz float64 }{hz}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_mix_rate), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_mix_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMixRate() float64 { //gd:AudioStreamGenerator.get_mix_rate
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mix_rate), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mix_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMixRateMode(mode AudioStreamGeneratorMixRate) { //gd:AudioStreamGenerator.set_mix_rate_mode
 	r_args := struct{ mode AudioStreamGeneratorMixRate }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_mix_rate_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_mix_rate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMixRateMode() AudioStreamGeneratorMixRate { //gd:AudioStreamGenerator.get_mix_rate_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[AudioStreamGeneratorMixRate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_mix_rate_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[AudioStreamGeneratorMixRate](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_mix_rate_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBufferLength(seconds float64) { //gd:AudioStreamGenerator.set_buffer_length
 	r_args := struct{ seconds float64 }{seconds}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_buffer_length), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_buffer_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBufferLength() float64 { //gd:AudioStreamGenerator.get_buffer_length
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_buffer_length), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_buffer_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

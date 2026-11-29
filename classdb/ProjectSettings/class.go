@@ -114,27 +114,27 @@ type Instance [1]gdclass.ProjectSettings
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	has_setting                                   gdextension.MethodForClass `hash:"3927539163"`
-	set_setting                                   gdextension.MethodForClass `hash:"402577236"`
-	get_setting                                   gdextension.MethodForClass `hash:"223050753"`
-	get_setting_with_override                     gdextension.MethodForClass `hash:"2760726917"`
-	get_global_class_list                         gdextension.MethodForClass `hash:"2915620761"`
-	get_setting_with_override_and_custom_features gdextension.MethodForClass `hash:"2434817427"`
-	set_order                                     gdextension.MethodForClass `hash:"2956805083"`
-	get_order                                     gdextension.MethodForClass `hash:"1321353865"`
-	set_initial_value                             gdextension.MethodForClass `hash:"402577236"`
-	set_as_basic                                  gdextension.MethodForClass `hash:"2678287736"`
-	set_as_internal                               gdextension.MethodForClass `hash:"2678287736"`
-	add_property_info                             gdextension.MethodForClass `hash:"4155329257"`
-	set_restart_if_changed                        gdextension.MethodForClass `hash:"2678287736"`
-	clear                                         gdextension.MethodForClass `hash:"83702148"`
-	localize_path                                 gdextension.MethodForClass `hash:"3135753539"`
-	globalize_path                                gdextension.MethodForClass `hash:"3135753539"`
-	save                                          gdextension.MethodForClass `hash:"166280745"`
-	load_resource_pack                            gdextension.MethodForClass `hash:"708980503"`
-	save_custom                                   gdextension.MethodForClass `hash:"166001499"`
-	get_changed_settings                          gdextension.MethodForClass `hash:"1139954409"`
-	check_changed_settings_in_group               gdextension.MethodForClass `hash:"3927539163"`
+	has_setting                                   gdunsafe.Method `hash:"3927539163"`
+	set_setting                                   gdunsafe.Method `hash:"402577236"`
+	get_setting                                   gdunsafe.Method `hash:"223050753"`
+	get_setting_with_override                     gdunsafe.Method `hash:"2760726917"`
+	get_global_class_list                         gdunsafe.Method `hash:"2915620761"`
+	get_setting_with_override_and_custom_features gdunsafe.Method `hash:"2434817427"`
+	set_order                                     gdunsafe.Method `hash:"2956805083"`
+	get_order                                     gdunsafe.Method `hash:"1321353865"`
+	set_initial_value                             gdunsafe.Method `hash:"402577236"`
+	set_as_basic                                  gdunsafe.Method `hash:"2678287736"`
+	set_as_internal                               gdunsafe.Method `hash:"2678287736"`
+	add_property_info                             gdunsafe.Method `hash:"4155329257"`
+	set_restart_if_changed                        gdunsafe.Method `hash:"2678287736"`
+	clear                                         gdunsafe.Method `hash:"83702148"`
+	localize_path                                 gdunsafe.Method `hash:"3135753539"`
+	globalize_path                                gdunsafe.Method `hash:"3135753539"`
+	save                                          gdunsafe.Method `hash:"166280745"`
+	load_resource_pack                            gdunsafe.Method `hash:"708980503"`
+	save_custom                                   gdunsafe.Method `hash:"166001499"`
+	get_changed_settings                          gdunsafe.Method `hash:"1139954409"`
+	check_changed_settings_in_group               gdunsafe.Method `hash:"3927539163"`
 }
 
 func init() {
@@ -434,7 +434,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 func (self class) HasSetting(name String.Readable) bool { //gd:ProjectSettings.has_setting
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_setting), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_setting, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -445,7 +445,7 @@ func (self class) SetSetting(name String.Readable, value variant.Any) { //gd:Pro
 		name  gdunsafe.String
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_setting), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_setting, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
@@ -455,7 +455,7 @@ func (self class) GetSetting(name String.Readable, default_value variant.Any) va
 		name          gdunsafe.String
 		default_value gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(default_value))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_setting), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.get_setting, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(default_value)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -464,7 +464,7 @@ func (self class) GetSetting(name String.Readable, default_value variant.Any) va
 func (self class) GetSettingWithOverride(name String.Name) variant.Any { //gd:ProjectSettings.get_setting_with_override
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_setting_with_override), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.get_setting_with_override, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -472,7 +472,7 @@ func (self class) GetSettingWithOverride(name String.Name) variant.Any { //gd:Pr
 func (self class) GetGlobalClassList() Array.Contains[Dictionary.Any] { //gd:ProjectSettings.get_global_class_list
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_global_class_list), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Array](methods.get_global_class_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
@@ -482,7 +482,7 @@ func (self class) GetSettingWithOverrideAndCustomFeatures(name String.Name, feat
 		name     gdunsafe.StringName
 		features gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalPackedStrings(features))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.get_setting_with_override_and_custom_features), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeStringName<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.get_setting_with_override_and_custom_features, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(features)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -494,13 +494,13 @@ func (self class) SetOrder(name String.Readable, position int64) { //gd:ProjectS
 		name     gdunsafe.String
 		position int64
 	}{pointers.Get(gd.InternalString(name)), position}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_order), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_order, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) GetOrder(name String.Readable) int64 { //gd:ProjectSettings.get_order
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_order), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_order, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -511,7 +511,7 @@ func (self class) SetInitialValue(name String.Readable, value variant.Any) { //g
 		name  gdunsafe.String
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_initial_value), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_initial_value, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
 }
@@ -521,7 +521,7 @@ func (self class) SetAsBasic(name String.Readable, basic bool) { //gd:ProjectSet
 		name  gdunsafe.String
 		basic bool
 	}{pointers.Get(gd.InternalString(name)), basic}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_as_basic), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_as_basic, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) SetAsInternal(name String.Readable, internal_ bool) { //gd:ProjectSettings.set_as_internal
@@ -530,13 +530,13 @@ func (self class) SetAsInternal(name String.Readable, internal_ bool) { //gd:Pro
 		name      gdunsafe.String
 		internal_ bool
 	}{pointers.Get(gd.InternalString(name)), internal_}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_as_internal), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_as_internal, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) AddPropertyInfo(hint Dictionary.Any) { //gd:ProjectSettings.add_property_info
 	once.Do(singleton)
 	r_args := struct{ hint gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(hint))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.add_property_info), gdunsafe.Shape(0|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.add_property_info, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(hint)
 }
 func (self class) SetRestartIfChanged(name String.Readable, restart bool) { //gd:ProjectSettings.set_restart_if_changed
@@ -545,19 +545,19 @@ func (self class) SetRestartIfChanged(name String.Readable, restart bool) { //gd
 		name    gdunsafe.String
 		restart bool
 	}{pointers.Get(gd.InternalString(name)), restart}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_restart_if_changed), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_restart_if_changed, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) Clear(name String.Readable) { //gd:ProjectSettings.clear
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) LocalizePath(path String.Readable) String.Readable { //gd:ProjectSettings.localize_path
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.localize_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.localize_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -565,7 +565,7 @@ func (self class) LocalizePath(path String.Readable) String.Readable { //gd:Proj
 func (self class) GlobalizePath(path String.Readable) String.Readable { //gd:ProjectSettings.globalize_path
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.globalize_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.globalize_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -573,7 +573,7 @@ func (self class) GlobalizePath(path String.Readable) String.Readable { //gd:Pro
 func (self class) Save() Error.Code { //gd:ProjectSettings.save
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.save), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.save, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
@@ -584,7 +584,7 @@ func (self class) LoadResourcePack(pack String.Readable, replace_files bool, off
 		replace_files bool
 		offset        int64
 	}{pointers.Get(gd.InternalString(pack)), replace_files, offset}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.load_resource_pack), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.load_resource_pack, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(pack)
 	var ret = r_ret
 	return ret
@@ -592,7 +592,7 @@ func (self class) LoadResourcePack(pack String.Readable, replace_files bool, off
 func (self class) SaveCustom(file String.Readable) Error.Code { //gd:ProjectSettings.save_custom
 	once.Do(singleton)
 	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.save_custom), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.save_custom, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -600,14 +600,14 @@ func (self class) SaveCustom(file String.Readable) Error.Code { //gd:ProjectSett
 func (self class) GetChangedSettings() Packed.Strings { //gd:ProjectSettings.get_changed_settings
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_changed_settings), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_changed_settings, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) CheckChangedSettingsInGroup(setting_prefix String.Readable) bool { //gd:ProjectSettings.check_changed_settings_in_group
 	once.Do(singleton)
 	r_args := struct{ setting_prefix gdunsafe.String }{pointers.Get(gd.InternalString(setting_prefix))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.check_changed_settings_in_group), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.check_changed_settings_in_group, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(setting_prefix)
 	var ret = r_ret
 	return ret

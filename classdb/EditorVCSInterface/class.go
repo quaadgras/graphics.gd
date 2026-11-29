@@ -107,14 +107,14 @@ type Instance [1]gdclass.EditorVCSInterface
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_diff_line              gdextension.MethodForClass `hash:"2901184053"`
-	create_diff_hunk              gdextension.MethodForClass `hash:"3784842090"`
-	create_diff_file              gdextension.MethodForClass `hash:"2723227684"`
-	create_commit                 gdextension.MethodForClass `hash:"1075983584"`
-	create_status_file            gdextension.MethodForClass `hash:"1083471673"`
-	add_diff_hunks_into_diff_file gdextension.MethodForClass `hash:"4015243225"`
-	add_line_diffs_into_diff_hunk gdextension.MethodForClass `hash:"4015243225"`
-	popup_error                   gdextension.MethodForClass `hash:"83702148"`
+	create_diff_line              gdunsafe.Method `hash:"2901184053"`
+	create_diff_hunk              gdunsafe.Method `hash:"3784842090"`
+	create_diff_file              gdunsafe.Method `hash:"2723227684"`
+	create_commit                 gdunsafe.Method `hash:"1075983584"`
+	create_status_file            gdunsafe.Method `hash:"1083471673"`
+	add_diff_hunks_into_diff_file gdunsafe.Method `hash:"4015243225"`
+	add_line_diffs_into_diff_hunk gdunsafe.Method `hash:"4015243225"`
+	popup_error                   gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
@@ -967,7 +967,7 @@ func (self class) CreateDiffLine(new_line_no int64, old_line_no int64, content S
 		content     gdunsafe.String
 		status      gdunsafe.String
 	}{new_line_no, old_line_no, pointers.Get(gd.InternalString(content)), pointers.Get(gd.InternalString(status))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.create_diff_line), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.create_diff_line, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(content)
 	runtime.KeepAlive(status)
@@ -981,7 +981,7 @@ func (self class) CreateDiffHunk(old_start int64, new_start int64, old_lines int
 		old_lines int64
 		new_lines int64
 	}{old_start, new_start, old_lines, new_lines}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.create_diff_hunk), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.create_diff_hunk, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -991,7 +991,7 @@ func (self class) CreateDiffFile(new_file String.Readable, old_file String.Reada
 		new_file gdunsafe.String
 		old_file gdunsafe.String
 	}{pointers.Get(gd.InternalString(new_file)), pointers.Get(gd.InternalString(old_file))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.create_diff_file), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.create_diff_file, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(new_file)
 	runtime.KeepAlive(old_file)
@@ -1006,7 +1006,7 @@ func (self class) CreateCommit(msg String.Readable, author String.Readable, id S
 		unix_timestamp int64
 		offset_minutes int64
 	}{pointers.Get(gd.InternalString(msg)), pointers.Get(gd.InternalString(author)), pointers.Get(gd.InternalString(id)), unix_timestamp, offset_minutes}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.create_commit), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.create_commit, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(msg)
 	runtime.KeepAlive(author)
@@ -1020,7 +1020,7 @@ func (self class) CreateStatusFile(file_path String.Readable, change_type Change
 		change_type ChangeType
 		area        TreeArea
 	}{pointers.Get(gd.InternalString(file_path)), change_type, area}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.create_status_file), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.create_status_file, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(file_path)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -1031,7 +1031,7 @@ func (self class) AddDiffHunksIntoDiffFile(diff_file Dictionary.Any, diff_hunks 
 		diff_file  gdunsafe.Dictionary
 		diff_hunks gdunsafe.Array
 	}{pointers.Get(gd.InternalDictionary(diff_file)), pointers.Get(gd.InternalArray(diff_hunks))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.add_diff_hunks_into_diff_file), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.add_diff_hunks_into_diff_file, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeDictionary<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(diff_file)
 	runtime.KeepAlive(diff_hunks)
@@ -1043,7 +1043,7 @@ func (self class) AddLineDiffsIntoDiffHunk(diff_hunk Dictionary.Any, line_diffs 
 		diff_hunk  gdunsafe.Dictionary
 		line_diffs gdunsafe.Array
 	}{pointers.Get(gd.InternalDictionary(diff_hunk)), pointers.Get(gd.InternalArray(line_diffs))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.add_line_diffs_into_diff_hunk), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeDictionary<<4)|(gdextension.SizeArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.add_line_diffs_into_diff_hunk, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeDictionary<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(diff_hunk)
 	runtime.KeepAlive(line_diffs)
@@ -1052,7 +1052,7 @@ func (self class) AddLineDiffsIntoDiffHunk(diff_hunk Dictionary.Any, line_diffs 
 }
 func (self class) PopupError(msg String.Readable) { //gd:EditorVCSInterface.popup_error
 	r_args := struct{ msg gdunsafe.String }{pointers.Get(gd.InternalString(msg))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.popup_error), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.popup_error, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(msg)
 }

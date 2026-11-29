@@ -158,7 +158,7 @@ type Instance [1]gdclass.EditorImportPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	append_import_external_resource gdextension.MethodForClass `hash:"320493106"`
+	append_import_external_resource gdunsafe.Method `hash:"320493106"`
 }
 
 func init() {
@@ -813,7 +813,7 @@ func (self class) AppendImportExternalResource(path String.Readable, custom_opti
 		custom_importer      gdunsafe.String
 		generator_parameters gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalDictionary(custom_options)), pointers.Get(gd.InternalString(custom_importer)), pointers.Get(gd.InternalVariant(generator_parameters))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.append_import_external_resource), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeDictionary<<8)|(gdextension.SizeString<<12)|(gdextension.SizeVariant<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.append_import_external_resource, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeDictionary<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(custom_options)

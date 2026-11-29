@@ -109,7 +109,7 @@ type Instance [1]gdclass.VideoStreamPlayback
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	mix_audio gdextension.MethodForClass `hash:"93876830"`
+	mix_audio gdunsafe.Method `hash:"93876830"`
 }
 
 func init() {
@@ -559,7 +559,7 @@ func (self class) MixAudio(num_frames int64, buffer Packed.Array[float32], offse
 		buffer     gdunsafe.PackedArray[float32]
 		offset     int64
 	}{num_frames, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), offset}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.mix_audio), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.mix_audio, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 	var ret = r_ret

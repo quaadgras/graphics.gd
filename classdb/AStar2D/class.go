@@ -113,31 +113,31 @@ type Instance [1]gdclass.AStar2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_available_point_id          gdextension.MethodForClass `hash:"3905245786"`
-	add_point                       gdextension.MethodForClass `hash:"4074201818"`
-	get_point_position              gdextension.MethodForClass `hash:"2299179447"`
-	set_point_position              gdextension.MethodForClass `hash:"163021252"`
-	get_point_weight_scale          gdextension.MethodForClass `hash:"2339986948"`
-	set_point_weight_scale          gdextension.MethodForClass `hash:"1602489585"`
-	remove_point                    gdextension.MethodForClass `hash:"1286410249"`
-	has_point                       gdextension.MethodForClass `hash:"1116898809"`
-	get_point_connections           gdextension.MethodForClass `hash:"2865087369"`
-	get_point_ids                   gdextension.MethodForClass `hash:"3851388692"`
-	set_neighbor_filter_enabled     gdextension.MethodForClass `hash:"2586408642"`
-	is_neighbor_filter_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_point_disabled              gdextension.MethodForClass `hash:"972357352"`
-	is_point_disabled               gdextension.MethodForClass `hash:"1116898809"`
-	connect_points                  gdextension.MethodForClass `hash:"3710494224"`
-	disconnect_points               gdextension.MethodForClass `hash:"3710494224"`
-	are_points_connected            gdextension.MethodForClass `hash:"2288175859"`
-	get_point_count                 gdextension.MethodForClass `hash:"3905245786"`
-	get_point_capacity              gdextension.MethodForClass `hash:"3905245786"`
-	reserve_space                   gdextension.MethodForClass `hash:"1286410249"`
-	clear                           gdextension.MethodForClass `hash:"3218959716"`
-	get_closest_point               gdextension.MethodForClass `hash:"2300324924"`
-	get_closest_position_in_segment gdextension.MethodForClass `hash:"2656412154"`
-	get_point_path                  gdextension.MethodForClass `hash:"3427490392"`
-	get_id_path                     gdextension.MethodForClass `hash:"3136199648"`
+	get_available_point_id          gdunsafe.Method `hash:"3905245786"`
+	add_point                       gdunsafe.Method `hash:"4074201818"`
+	get_point_position              gdunsafe.Method `hash:"2299179447"`
+	set_point_position              gdunsafe.Method `hash:"163021252"`
+	get_point_weight_scale          gdunsafe.Method `hash:"2339986948"`
+	set_point_weight_scale          gdunsafe.Method `hash:"1602489585"`
+	remove_point                    gdunsafe.Method `hash:"1286410249"`
+	has_point                       gdunsafe.Method `hash:"1116898809"`
+	get_point_connections           gdunsafe.Method `hash:"2865087369"`
+	get_point_ids                   gdunsafe.Method `hash:"3851388692"`
+	set_neighbor_filter_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_neighbor_filter_enabled      gdunsafe.Method `hash:"36873697"`
+	set_point_disabled              gdunsafe.Method `hash:"972357352"`
+	is_point_disabled               gdunsafe.Method `hash:"1116898809"`
+	connect_points                  gdunsafe.Method `hash:"3710494224"`
+	disconnect_points               gdunsafe.Method `hash:"3710494224"`
+	are_points_connected            gdunsafe.Method `hash:"2288175859"`
+	get_point_count                 gdunsafe.Method `hash:"3905245786"`
+	get_point_capacity              gdunsafe.Method `hash:"3905245786"`
+	reserve_space                   gdunsafe.Method `hash:"1286410249"`
+	clear                           gdunsafe.Method `hash:"3218959716"`
+	get_closest_point               gdunsafe.Method `hash:"2300324924"`
+	get_closest_position_in_segment gdunsafe.Method `hash:"2656412154"`
+	get_point_path                  gdunsafe.Method `hash:"3427490392"`
+	get_id_path                     gdunsafe.Method `hash:"3136199648"`
 }
 
 func init() {
@@ -690,7 +690,7 @@ func (class) _compute_cost(impl func(ptr gdclass.Receiver, from_id int64, to_id 
 
 func (self class) GetAvailablePointId() int64 { //gd:AStar2D.get_available_point_id
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_available_point_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_available_point_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -701,12 +701,12 @@ func (self class) AddPoint(id int64, position Vector2.XY, weight_scale float64) 
 		position     Vector2.XY
 		weight_scale float64
 	}{id, position, weight_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_point), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPosition(id int64) Vector2.XY { //gd:AStar2D.get_point_position
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_point_position), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_point_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -716,12 +716,12 @@ func (self class) SetPointPosition(id int64, position Vector2.XY) { //gd:AStar2D
 		id       int64
 		position Vector2.XY
 	}{id, position}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_position), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointWeightScale(id int64) float64 { //gd:AStar2D.get_point_weight_scale
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_point_weight_scale), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_point_weight_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -731,43 +731,43 @@ func (self class) SetPointWeightScale(id int64, weight_scale float64) { //gd:ASt
 		id           int64
 		weight_scale float64
 	}{id, weight_scale}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_weight_scale), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_weight_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemovePoint(id int64) { //gd:AStar2D.remove_point
 	r_args := struct{ id int64 }{id}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_point), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasPoint(id int64) bool { //gd:AStar2D.has_point
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_point), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_point, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointConnections(id int64) Packed.Array[int64] { //gd:AStar2D.get_point_connections
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](gdcast.Method(methods.get_point_connections), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](methods.get_point_connections, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) GetPointIds() Packed.Array[int64] { //gd:AStar2D.get_point_ids
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](gdcast.Method(methods.get_point_ids), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](methods.get_point_ids, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) SetNeighborFilterEnabled(enabled bool) { //gd:AStar2D.set_neighbor_filter_enabled
 	r_args := struct{ enabled bool }{enabled}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_neighbor_filter_enabled), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_neighbor_filter_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsNeighborFilterEnabled() bool { //gd:AStar2D.is_neighbor_filter_enabled
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_neighbor_filter_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_neighbor_filter_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -777,12 +777,12 @@ func (self class) SetPointDisabled(id int64, disabled bool) { //gd:AStar2D.set_p
 		id       int64
 		disabled bool
 	}{id, disabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_point_disabled), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_point_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPointDisabled(id int64) bool { //gd:AStar2D.is_point_disabled
 	r_args := struct{ id int64 }{id}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_point_disabled), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_point_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -793,7 +793,7 @@ func (self class) ConnectPoints(id int64, to_id int64, bidirectional bool) { //g
 		to_id         int64
 		bidirectional bool
 	}{id, to_id, bidirectional}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.connect_points), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.connect_points, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DisconnectPoints(id int64, to_id int64, bidirectional bool) { //gd:AStar2D.disconnect_points
@@ -802,7 +802,7 @@ func (self class) DisconnectPoints(id int64, to_id int64, bidirectional bool) { 
 		to_id         int64
 		bidirectional bool
 	}{id, to_id, bidirectional}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_points), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_points, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ArePointsConnected(id int64, to_id int64, bidirectional bool) bool { //gd:AStar2D.are_points_connected
@@ -811,33 +811,33 @@ func (self class) ArePointsConnected(id int64, to_id int64, bidirectional bool) 
 		to_id         int64
 		bidirectional bool
 	}{id, to_id, bidirectional}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.are_points_connected), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.are_points_connected, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointCount() int64 { //gd:AStar2D.get_point_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_point_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_point_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointCapacity() int64 { //gd:AStar2D.get_point_capacity
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_point_capacity), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_point_capacity, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ReserveSpace(num_nodes int64) { //gd:AStar2D.reserve_space
 	r_args := struct{ num_nodes int64 }{num_nodes}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.reserve_space), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.reserve_space, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:AStar2D.clear
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClosestPoint(to_position Vector2.XY, include_disabled bool) int64 { //gd:AStar2D.get_closest_point
@@ -845,14 +845,14 @@ func (self class) GetClosestPoint(to_position Vector2.XY, include_disabled bool)
 		to_position      Vector2.XY
 		include_disabled bool
 	}{to_position, include_disabled}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_closest_point), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeVector2<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_closest_point, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetClosestPositionInSegment(to_position Vector2.XY) Vector2.XY { //gd:AStar2D.get_closest_position_in_segment
 	r_args := struct{ to_position Vector2.XY }{to_position}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](gdcast.Method(methods.get_closest_position_in_segment), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Vector2.XY](methods.get_closest_position_in_segment, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -863,7 +863,7 @@ func (self class) GetPointPath(from_id int64, to_id int64, allow_partial_path bo
 		to_id              int64
 		allow_partial_path bool
 	}{from_id, to_id, allow_partial_path}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](gdcast.Method(methods.get_point_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_point_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
@@ -874,7 +874,7 @@ func (self class) GetIdPath(from_id int64, to_id int64, allow_partial_path bool)
 		to_id              int64
 		allow_partial_path bool
 	}{from_id, to_id, allow_partial_path}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](gdcast.Method(methods.get_id_path), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.PackedArray[int64]](methods.get_id_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret

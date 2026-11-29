@@ -115,7 +115,7 @@ type Instance [1]gdclass.PlaceholderTexture2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_size gdextension.MethodForClass `hash:"743155724"`
+	set_size gdunsafe.Method `hash:"743155724"`
 }
 
 func init() {
@@ -191,7 +191,7 @@ func (self Instance) SetSize(value Vector2.XY) Instance { //gd:PlaceholderTextur
 
 func (self class) SetSize(size Vector2.XY) { //gd:PlaceholderTexture2D.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPlaceholderTexture2D() Advanced         { return Advanced(o) }

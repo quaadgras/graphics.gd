@@ -105,8 +105,8 @@ type Instance [1]gdclass.BlitMaterial
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_blend_mode gdextension.MethodForClass `hash:"80206916"`
-	get_blend_mode gdextension.MethodForClass `hash:"4234246416"`
+	set_blend_mode gdunsafe.Method `hash:"80206916"`
+	get_blend_mode gdunsafe.Method `hash:"4234246416"`
 }
 
 func init() {
@@ -186,12 +186,12 @@ func (self Instance) SetBlendMode(value BlendMode) Instance { //gd:BlitMaterial.
 
 func (self class) SetBlendMode(blend_mode BlendMode) { //gd:BlitMaterial.set_blend_mode
 	r_args := struct{ blend_mode BlendMode }{blend_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_blend_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendMode() BlendMode { //gd:BlitMaterial.get_blend_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[BlendMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_blend_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[BlendMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_blend_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

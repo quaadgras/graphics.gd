@@ -111,7 +111,7 @@ type Instance [1]gdclass.AwaitTweener
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_timeout gdextension.MethodForClass `hash:"3123469156"`
+	set_timeout gdunsafe.Method `hash:"3123469156"`
 }
 
 func init() {
@@ -187,7 +187,7 @@ func New() Instance {
 
 func (self class) SetTimeout(timeout float64) [1]gdclass.AwaitTweener { //gd:AwaitTweener.set_timeout
 	r_args := struct{ timeout float64 }{timeout}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.set_timeout), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.set_timeout, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AwaitTweener{gdclass.NewAwaitTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

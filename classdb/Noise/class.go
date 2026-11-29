@@ -114,15 +114,15 @@ type Instance [1]gdclass.Noise
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_noise_1d          gdextension.MethodForClass `hash:"3919130443"`
-	get_noise_2d          gdextension.MethodForClass `hash:"2753205203"`
-	get_noise_2dv         gdextension.MethodForClass `hash:"2276447920"`
-	get_noise_3d          gdextension.MethodForClass `hash:"973811851"`
-	get_noise_3dv         gdextension.MethodForClass `hash:"1109078154"`
-	get_image             gdextension.MethodForClass `hash:"3180683109"`
-	get_seamless_image    gdextension.MethodForClass `hash:"2770743602"`
-	get_image_3d          gdextension.MethodForClass `hash:"3977814329"`
-	get_seamless_image_3d gdextension.MethodForClass `hash:"451006340"`
+	get_noise_1d          gdunsafe.Method `hash:"3919130443"`
+	get_noise_2d          gdunsafe.Method `hash:"2753205203"`
+	get_noise_2dv         gdunsafe.Method `hash:"2276447920"`
+	get_noise_3d          gdunsafe.Method `hash:"973811851"`
+	get_noise_3dv         gdunsafe.Method `hash:"1109078154"`
+	get_image             gdunsafe.Method `hash:"3180683109"`
+	get_seamless_image    gdunsafe.Method `hash:"2770743602"`
+	get_image_3d          gdunsafe.Method `hash:"3977814329"`
+	get_seamless_image_3d gdunsafe.Method `hash:"451006340"`
 }
 
 func init() {
@@ -323,7 +323,7 @@ func New() Instance {
 
 func (self class) GetNoise1d(x float64) float64 { //gd:Noise.get_noise_1d
 	r_args := struct{ x float64 }{x}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_noise_1d), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_noise_1d, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -333,14 +333,14 @@ func (self class) GetNoise2d(x float64, y float64) float64 { //gd:Noise.get_nois
 		x float64
 		y float64
 	}{x, y}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_noise_2d), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_noise_2d, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNoise2dv(v Vector2.XY) float64 { //gd:Noise.get_noise_2dv
 	r_args := struct{ v Vector2.XY }{v}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_noise_2dv), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_noise_2dv, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -351,14 +351,14 @@ func (self class) GetNoise3d(x float64, y float64, z float64) float64 { //gd:Noi
 		y float64
 		z float64
 	}{x, y, z}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_noise_3d), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_noise_3d, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNoise3dv(v Vector3.XYZ) float64 { //gd:Noise.get_noise_3dv
 	r_args := struct{ v Vector3.XYZ }{v}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_noise_3dv), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeVector3<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_noise_3dv, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -371,7 +371,7 @@ func (self class) GetImage(width int64, height int64, invert bool, in_3d_space b
 		in_3d_space bool
 		normalize   bool
 	}{width, height, invert, in_3d_space, normalize}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_image), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -385,7 +385,7 @@ func (self class) GetSeamlessImage(width int64, height int64, invert bool, in_3d
 		skirt       float64
 		normalize   bool
 	}{width, height, invert, in_3d_space, skirt, normalize}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_seamless_image), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_seamless_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -398,7 +398,7 @@ func (self class) GetImage3d(width int64, height int64, depth int64, invert bool
 		invert    bool
 		normalize bool
 	}{width, height, depth, invert, normalize}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_image_3d), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_image_3d, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -412,7 +412,7 @@ func (self class) GetSeamlessImage3d(width int64, height int64, depth int64, inv
 		skirt     float64
 		normalize bool
 	}{width, height, depth, invert, skirt, normalize}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_seamless_image_3d), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeBool<<24)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_seamless_image_3d, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeBool<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Image](pointers.New[gd.Array](r_ret)))
 	return ret

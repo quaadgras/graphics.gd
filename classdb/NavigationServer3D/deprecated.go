@@ -4,16 +4,20 @@
 
 package NavigationServer3D
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/NavigationMesh"
-import "graphics.gd/classdb/Node"
-import "graphics.gd/variant/RID"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/classdb/NavigationMesh"
+	"graphics.gd/classdb/Node"
+	"graphics.gd/internal/gdclass"
+	"graphics.gd/variant/RID"
+)
 
 /*
 This function immediately forces synchronization of the specified navigation 'map' [Resource.ID]. By default navigation maps are only synchronized at the end of each physics frame. This function can be used to immediately (re)calculate all the navigation meshes and region connections of the navigation map. This makes it possible to query a navigation path for a changed map immediately and in the same frame (multiple times if needed).
@@ -48,7 +52,7 @@ func RegionBakeNavigationMesh(navigation_mesh NavigationMesh.Instance, root_node
 func (self class) MapForceUpdate(mapping RID.Any) { //gd:NavigationServer3D.map_force_update
 	once.Do(singleton)
 	r_args := struct{ mapping RID.Any }{mapping}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.map_force_update), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.map_force_update, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: This method is deprecated due to core threading changes. To upgrade existing code, first create a [NavigationMeshSourceGeometryData3D] resource. Use this resource with [ParseSourceGeometryData] to parse the [SceneTree] for nodes that should contribute to the navigation mesh baking. The [SceneTree] parsing needs to happen on the main thread. After the parsing is finished use the resource with [BakeFromSourceGeometryData] to bake a navigation mesh.
@@ -61,7 +65,7 @@ func (self class) RegionBakeNavigationMesh(navigation_mesh [1]gdclass.Navigation
 		navigation_mesh gdextension.Object
 		root_node       gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMesh(navigation_mesh[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.region_bake_navigation_mesh), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.region_bake_navigation_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_mesh[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
 }

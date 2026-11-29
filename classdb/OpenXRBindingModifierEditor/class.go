@@ -112,8 +112,8 @@ type Instance [1]gdclass.OpenXRBindingModifierEditor
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_binding_modifier gdextension.MethodForClass `hash:"2930765082"`
-	setup                gdextension.MethodForClass `hash:"1284787389"`
+	get_binding_modifier gdunsafe.Method `hash:"2930765082"`
+	setup                gdunsafe.Method `hash:"1284787389"`
 }
 
 func init() {
@@ -196,7 +196,7 @@ func New() Instance {
 
 func (self class) GetBindingModifier() [1]gdclass.OpenXRBindingModifier { //gd:OpenXRBindingModifierEditor.get_binding_modifier
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_binding_modifier), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_binding_modifier, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRBindingModifier{gdclass.NewOpenXRBindingModifier(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -206,7 +206,7 @@ func (self class) Setup(action_map [1]gdclass.OpenXRActionMap, binding_modifier 
 		action_map       gdextension.Object
 		binding_modifier gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRActionMap(action_map[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRBindingModifier(binding_modifier[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.setup), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action_map[0].Anchor())
 	runtime.KeepAlive(binding_modifier[0].Anchor())

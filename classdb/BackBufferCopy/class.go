@@ -116,10 +116,10 @@ type Instance [1]gdclass.BackBufferCopy
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_rect      gdextension.MethodForClass `hash:"2046264180"`
-	get_rect      gdextension.MethodForClass `hash:"1639390495"`
-	set_copy_mode gdextension.MethodForClass `hash:"1713538590"`
-	get_copy_mode gdextension.MethodForClass `hash:"3271169440"`
+	set_rect      gdunsafe.Method `hash:"2046264180"`
+	get_rect      gdunsafe.Method `hash:"1639390495"`
+	set_copy_mode gdunsafe.Method `hash:"1713538590"`
+	get_copy_mode gdunsafe.Method `hash:"3271169440"`
 }
 
 func init() {
@@ -215,24 +215,24 @@ func (self Instance) SetRect(value Rect2.PositionSize) Instance { //gd:BackBuffe
 
 func (self class) SetRect(rect Rect2.PositionSize) { //gd:BackBufferCopy.set_rect
 	r_args := struct{ rect Rect2.PositionSize }{rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_rect), gdunsafe.Shape(0|(gdextension.SizeRect2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRect() Rect2.PositionSize { //gd:BackBufferCopy.get_rect
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Rect2.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_rect), gdunsafe.Shape(gdextension.SizeRect2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Rect2.PositionSize](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCopyMode(copy_mode CopyMode) { //gd:BackBufferCopy.set_copy_mode
 	r_args := struct{ copy_mode CopyMode }{copy_mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_copy_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_copy_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCopyMode() CopyMode { //gd:BackBufferCopy.get_copy_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[CopyMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_copy_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CopyMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_copy_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

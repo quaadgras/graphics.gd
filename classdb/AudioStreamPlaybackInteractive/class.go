@@ -109,9 +109,9 @@ type Instance [1]gdclass.AudioStreamPlaybackInteractive
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	switch_to_clip_by_name gdextension.MethodForClass `hash:"3304788590"`
-	switch_to_clip         gdextension.MethodForClass `hash:"1286410249"`
-	get_current_clip_index gdextension.MethodForClass `hash:"3905245786"`
+	switch_to_clip_by_name gdunsafe.Method `hash:"3304788590"`
+	switch_to_clip         gdunsafe.Method `hash:"1286410249"`
+	get_current_clip_index gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -207,18 +207,18 @@ func New() Instance {
 
 func (self class) SwitchToClipByName(clip_name String.Name) { //gd:AudioStreamPlaybackInteractive.switch_to_clip_by_name
 	r_args := struct{ clip_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(clip_name))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.switch_to_clip_by_name), gdunsafe.Shape(0|(gdextension.SizeStringName<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.switch_to_clip_by_name, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(clip_name)
 }
 func (self class) SwitchToClip(clip_index int64) { //gd:AudioStreamPlaybackInteractive.switch_to_clip
 	r_args := struct{ clip_index int64 }{clip_index}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.switch_to_clip), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.switch_to_clip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentClipIndex() int64 { //gd:AudioStreamPlaybackInteractive.get_current_clip_index
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_current_clip_index), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_current_clip_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

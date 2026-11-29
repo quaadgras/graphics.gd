@@ -4,15 +4,20 @@
 
 package TileData
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/gdreference"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/internal/gdclass"
-import "graphics.gd/classdb/OccluderPolygon2D"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdreference"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/classdb/OccluderPolygon2D"
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
+)
 
 /*
 Sets the occluder for the TileSet occlusion layer with index 'layer_id'.
@@ -62,7 +67,7 @@ func (self class) SetOccluder(layer_id int64, occluder_polygon [1]gdclass.Occlud
 		layer_id         int64
 		occluder_polygon gdextension.Object
 	}{layer_id, gdextension.Object(gdreference.GetObject(gdclass.GetOccluderPolygon2D(occluder_polygon[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_occluder), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_occluder, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(occluder_polygon[0].Anchor())
 }
@@ -77,7 +82,7 @@ func (self class) GetOccluder(layer_id int64, flip_h bool, flip_v bool, transpos
 		flip_v    bool
 		transpose bool
 	}{layer_id, flip_h, flip_v, transpose}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_occluder), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_occluder, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OccluderPolygon2D{gdclass.NewOccluderPolygon2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

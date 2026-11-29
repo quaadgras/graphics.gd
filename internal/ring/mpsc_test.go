@@ -8,8 +8,6 @@ import (
 	"unsafe"
 
 	_ "graphics.gd/internal/ring/internal/stubflush" // stands in for the engine's C flush (unused: dispatch is faked)
-
-	"graphics.gd/internal/gdextension"
 )
 
 func newTestRing() *MPSC {
@@ -186,7 +184,7 @@ func TestMPSCArguments(t *testing.T) {
 	fakeDispatch(t, func(e *Entry) {
 		got = append(got, *(*uint64)(unsafe.Pointer(&e.Args[0])))
 	})
-	const shape = uint64(0 | (gdextension.SizeInt << 4)) // one 8-byte argument
+	const shape = uint64(0 | (4 << 4)) // one 8-byte argument (the code of an int64)
 	for i := range uint64(5) {
 		arg := 0xdead0000 + i
 		r.Buffer(1, uintptr(i), shape, unsafe.Pointer(&arg), 0)

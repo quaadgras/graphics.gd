@@ -118,15 +118,15 @@ type Instance [1]gdclass.PortableCompressedTexture2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_from_image                 gdextension.MethodForClass `hash:"3679243433"`
-	get_compression_mode              gdextension.MethodForClass `hash:"3265612739"`
-	set_size_override                 gdextension.MethodForClass `hash:"743155724"`
-	get_size_override                 gdextension.MethodForClass `hash:"3341600327"`
-	set_keep_compressed_buffer        gdextension.MethodForClass `hash:"2586408642"`
-	is_keeping_compressed_buffer      gdextension.MethodForClass `hash:"36873697"`
-	set_basisu_compressor_params      gdextension.MethodForClass `hash:"1602489585"`
-	set_keep_all_compressed_buffers   gdextension.MethodForClass `hash:"2586408642"`
-	is_keeping_all_compressed_buffers gdextension.MethodForClass `hash:"2240911060"`
+	create_from_image                 gdunsafe.Method `hash:"3679243433"`
+	get_compression_mode              gdunsafe.Method `hash:"3265612739"`
+	set_size_override                 gdunsafe.Method `hash:"743155724"`
+	get_size_override                 gdunsafe.Method `hash:"3341600327"`
+	set_keep_compressed_buffer        gdunsafe.Method `hash:"2586408642"`
+	is_keeping_compressed_buffer      gdunsafe.Method `hash:"36873697"`
+	set_basisu_compressor_params      gdunsafe.Method `hash:"1602489585"`
+	set_keep_all_compressed_buffers   gdunsafe.Method `hash:"2586408642"`
+	is_keeping_all_compressed_buffers gdunsafe.Method `hash:"2240911060"`
 }
 
 func init() {
@@ -295,37 +295,37 @@ func (self class) CreateFromImage(image [1]gdclass.Image, compression_mode Compr
 		normal_map       bool
 		lossy_quality    float64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), compression_mode, normal_map, lossy_quality}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_from_image), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeFloat<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_from_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) GetCompressionMode() CompressionMode { //gd:PortableCompressedTexture2D.get_compression_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[CompressionMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_compression_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[CompressionMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_compression_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSizeOverride(size Vector2.XY) { //gd:PortableCompressedTexture2D.set_size_override
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size_override), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSizeOverride() Vector2.XY { //gd:PortableCompressedTexture2D.get_size_override
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size_override), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size_override, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeepCompressedBuffer(keep bool) { //gd:PortableCompressedTexture2D.set_keep_compressed_buffer
 	r_args := struct{ keep bool }{keep}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_keep_compressed_buffer), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_keep_compressed_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeepingCompressedBuffer() bool { //gd:PortableCompressedTexture2D.is_keeping_compressed_buffer
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_keeping_compressed_buffer), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_keeping_compressed_buffer, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -335,16 +335,16 @@ func (self class) SetBasisuCompressorParams(uastc_level int64, rdo_quality_loss 
 		uastc_level      int64
 		rdo_quality_loss float64
 	}{uastc_level, rdo_quality_loss}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_basisu_compressor_params), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_basisu_compressor_params, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetKeepAllCompressedBuffers(keep bool) { //gd:PortableCompressedTexture2D.set_keep_all_compressed_buffers
 	r_args := struct{ keep bool }{keep}
-	jumponly.Call[struct{}](gdcast.Object(0), gdcast.Method(methods.set_keep_all_compressed_buffers), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(0), methods.set_keep_all_compressed_buffers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsKeepingAllCompressedBuffers() bool { //gd:PortableCompressedTexture2D.is_keeping_all_compressed_buffers
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(0), gdcast.Method(methods.is_keeping_all_compressed_buffers), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(0), methods.is_keeping_all_compressed_buffers, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

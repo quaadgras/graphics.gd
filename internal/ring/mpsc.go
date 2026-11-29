@@ -7,8 +7,6 @@ import (
 	"sync/atomic"
 	"time"
 	"unsafe"
-
-	"graphics.gd/internal/gdextension"
 )
 
 // Threads is the cross-thread (MPSC) command ring described in DESIGN.md.
@@ -215,7 +213,7 @@ func (r *MPSC) fill(i uint32, object, method uintptr, shape uint64, args unsafe.
 	e.Object = object
 	e.Method = method
 	e.Shape = shape
-	n := gdextension.Shape(shape).SizeArguments()
+	n := sizeArguments(shape)
 	if n > 0 && args != nil {
 		copyArgs(&e.Args, args, n)
 	}

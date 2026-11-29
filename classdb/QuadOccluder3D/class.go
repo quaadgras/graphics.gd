@@ -114,8 +114,8 @@ type Instance [1]gdclass.QuadOccluder3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_size gdextension.MethodForClass `hash:"743155724"`
-	get_size gdextension.MethodForClass `hash:"3341600327"`
+	set_size gdunsafe.Method `hash:"743155724"`
+	get_size gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
@@ -195,12 +195,12 @@ func (self Instance) SetSize(value Vector2.XY) Instance { //gd:QuadOccluder3D.si
 
 func (self class) SetSize(size Vector2.XY) { //gd:QuadOccluder3D.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector2<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector2.XY { //gd:QuadOccluder3D.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

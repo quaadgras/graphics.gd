@@ -4,12 +4,16 @@
 
 package RichTextLabel
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+)
 
 /*
 If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always return true.
@@ -28,7 +32,7 @@ func (self Instance) IsReady() bool { //gd:RichTextLabel.is_ready
 // [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 func (self class) IsReady() bool { //gd:RichTextLabel.is_ready
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_ready), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_ready, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -109,10 +109,10 @@ type Instance [1]gdclass.HingeJoint3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_param gdextension.MethodForClass `hash:"3082977519"`
-	get_param gdextension.MethodForClass `hash:"4066002676"`
-	set_flag  gdextension.MethodForClass `hash:"1083494620"`
-	get_flag  gdextension.MethodForClass `hash:"2841369610"`
+	set_param gdunsafe.Method `hash:"3082977519"`
+	get_param gdunsafe.Method `hash:"4066002676"`
+	set_flag  gdunsafe.Method `hash:"1083494620"`
+	get_flag  gdunsafe.Method `hash:"2841369610"`
 }
 
 func init() {
@@ -216,12 +216,12 @@ func (self class) SetParam(param Param, value float64) { //gd:HingeJoint3D.set_p
 		param Param
 		value float64
 	}{param, value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_param), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_param, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParam(param Param) float64 { //gd:HingeJoint3D.get_param
 	r_args := struct{ param Param }{param}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -231,12 +231,12 @@ func (self class) SetFlag(flag Flag, enabled bool) { //gd:HingeJoint3D.set_flag
 		flag    Flag
 		enabled bool
 	}{flag, enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_flag), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlag(flag Flag) bool { //gd:HingeJoint3D.get_flag
 	r_args := struct{ flag Flag }{flag}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_flag), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

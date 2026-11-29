@@ -110,12 +110,12 @@ type Instance [1]gdclass.Sky
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_radiance_size gdextension.MethodForClass `hash:"1512957179"`
-	get_radiance_size gdextension.MethodForClass `hash:"2708733976"`
-	set_process_mode  gdextension.MethodForClass `hash:"875986769"`
-	get_process_mode  gdextension.MethodForClass `hash:"731245043"`
-	set_material      gdextension.MethodForClass `hash:"2757459619"`
-	get_material      gdextension.MethodForClass `hash:"5934680"`
+	set_radiance_size gdunsafe.Method `hash:"1512957179"`
+	get_radiance_size gdunsafe.Method `hash:"2708733976"`
+	set_process_mode  gdunsafe.Method `hash:"875986769"`
+	get_process_mode  gdunsafe.Method `hash:"731245043"`
+	set_material      gdunsafe.Method `hash:"2757459619"`
+	get_material      gdunsafe.Method `hash:"5934680"`
 }
 
 func init() {
@@ -231,37 +231,37 @@ func (self Instance) SetRadianceSize(value RadianceSize) Instance { //gd:Sky.rad
 
 func (self class) SetRadianceSize(size RadianceSize) { //gd:Sky.set_radiance_size
 	r_args := struct{ size RadianceSize }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_radiance_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_radiance_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadianceSize() RadianceSize { //gd:Sky.get_radiance_size
 	r_args := struct{}{}
-	var r_ret = gdcast.To[RadianceSize](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_radiance_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[RadianceSize](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_radiance_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProcessMode(mode ProcessMode) { //gd:Sky.set_process_mode
 	r_args := struct{ mode ProcessMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_process_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessMode() ProcessMode { //gd:Sky.get_process_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ProcessMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_process_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ProcessMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_process_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaterial(material [1]gdclass.Material) { //gd:Sky.set_material
 	r_args := struct{ material gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_material), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) GetMaterial() [1]gdclass.Material { //gd:Sky.get_material
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_material), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](jumponly.Call[gdunsafe.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Material{gdclass.NewMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

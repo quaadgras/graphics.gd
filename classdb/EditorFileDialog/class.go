@@ -122,9 +122,9 @@ type Instance [1]gdclass.EditorFileDialog
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_side_menu                 gdextension.MethodForClass `hash:"402368861"`
-	set_disable_overwrite_warning gdextension.MethodForClass `hash:"2586408642"`
-	is_overwrite_warning_disabled gdextension.MethodForClass `hash:"36873697"`
+	add_side_menu                 gdunsafe.Method `hash:"402368861"`
+	set_disable_overwrite_warning gdunsafe.Method `hash:"2586408642"`
+	is_overwrite_warning_disabled gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -198,12 +198,12 @@ func New() Instance {
 
 func (self class) SetDisableOverwriteWarning(disable bool) { //gd:EditorFileDialog.set_disable_overwrite_warning
 	r_args := struct{ disable bool }{disable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_disable_overwrite_warning), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_disable_overwrite_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOverwriteWarningDisabled() bool { //gd:EditorFileDialog.is_overwrite_warning_disabled
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.is_overwrite_warning_disabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.is_overwrite_warning_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

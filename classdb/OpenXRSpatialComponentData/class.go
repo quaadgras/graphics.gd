@@ -105,8 +105,8 @@ type Instance [1]gdclass.OpenXRSpatialComponentData
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_capacity       gdextension.MethodForClass `hash:"1286410249"`
-	get_component_type gdextension.MethodForClass `hash:"3905245786"`
+	set_capacity       gdunsafe.Method `hash:"1286410249"`
+	get_component_type gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -271,12 +271,12 @@ func (class) _get_structure_data(impl func(ptr gdclass.Receiver, next int64) int
 
 func (self class) SetCapacity(capacity int64) { //gd:OpenXRSpatialComponentData.set_capacity
 	r_args := struct{ capacity int64 }{capacity}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_capacity), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_capacity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetComponentType() int64 { //gd:OpenXRSpatialComponentData.get_component_type
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_component_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_component_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

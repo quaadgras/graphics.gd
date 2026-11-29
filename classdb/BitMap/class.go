@@ -110,19 +110,19 @@ type Instance [1]gdclass.BitMap
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create                  gdextension.MethodForClass `hash:"1130785943"`
-	create_from_image_alpha gdextension.MethodForClass `hash:"106271684"`
-	set_bitv                gdextension.MethodForClass `hash:"4153096796"`
-	set_bit                 gdextension.MethodForClass `hash:"1383440665"`
-	get_bitv                gdextension.MethodForClass `hash:"3900751641"`
-	get_bit                 gdextension.MethodForClass `hash:"2522259332"`
-	set_bit_rect            gdextension.MethodForClass `hash:"472162941"`
-	get_true_bit_count      gdextension.MethodForClass `hash:"3905245786"`
-	get_size                gdextension.MethodForClass `hash:"3690982128"`
-	resize                  gdextension.MethodForClass `hash:"1130785943"`
-	grow_mask               gdextension.MethodForClass `hash:"3317281434"`
-	convert_to_image        gdextension.MethodForClass `hash:"4190603485"`
-	opaque_to_polygons      gdextension.MethodForClass `hash:"48478126"`
+	create                  gdunsafe.Method `hash:"1130785943"`
+	create_from_image_alpha gdunsafe.Method `hash:"106271684"`
+	set_bitv                gdunsafe.Method `hash:"4153096796"`
+	set_bit                 gdunsafe.Method `hash:"1383440665"`
+	get_bitv                gdunsafe.Method `hash:"3900751641"`
+	get_bit                 gdunsafe.Method `hash:"2522259332"`
+	set_bit_rect            gdunsafe.Method `hash:"472162941"`
+	get_true_bit_count      gdunsafe.Method `hash:"3905245786"`
+	get_size                gdunsafe.Method `hash:"3690982128"`
+	resize                  gdunsafe.Method `hash:"1130785943"`
+	grow_mask               gdunsafe.Method `hash:"3317281434"`
+	convert_to_image        gdunsafe.Method `hash:"4190603485"`
+	opaque_to_polygons      gdunsafe.Method `hash:"48478126"`
 }
 
 func init() {
@@ -328,7 +328,7 @@ func New() Instance {
 
 func (self class) Create(size Vector2i.XY) { //gd:BitMap.create
 	r_args := struct{ size Vector2i.XY }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CreateFromImageAlpha(image [1]gdclass.Image, threshold float64) { //gd:BitMap.create_from_image_alpha
@@ -336,7 +336,7 @@ func (self class) CreateFromImageAlpha(image [1]gdclass.Image, threshold float64
 		image     gdextension.Object
 		threshold float64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), threshold}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.create_from_image_alpha), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.create_from_image_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }
@@ -345,7 +345,7 @@ func (self class) SetBitv(position Vector2i.XY, bit bool) { //gd:BitMap.set_bitv
 		position Vector2i.XY
 		bit      bool
 	}{position, bit}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bitv), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bitv, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBit(x int64, y int64, bit bool) { //gd:BitMap.set_bit
@@ -354,12 +354,12 @@ func (self class) SetBit(x int64, y int64, bit bool) { //gd:BitMap.set_bit
 		y   int64
 		bit bool
 	}{x, y, bit}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bit), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBitv(position Vector2i.XY) bool { //gd:BitMap.get_bitv
 	r_args := struct{ position Vector2i.XY }{position}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_bitv), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_bitv, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -369,7 +369,7 @@ func (self class) GetBit(x int64, y int64) bool { //gd:BitMap.get_bit
 		x int64
 		y int64
 	}{x, y}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.get_bit), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.get_bit, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -379,26 +379,26 @@ func (self class) SetBitRect(rect Rect2i.PositionSize, bit bool) { //gd:BitMap.s
 		rect Rect2i.PositionSize
 		bit  bool
 	}{rect, bit}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_bit_rect), gdunsafe.Shape(0|(gdextension.SizeRect2i<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_bit_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrueBitCount() int64 { //gd:BitMap.get_true_bit_count
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_true_bit_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_true_bit_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSize() Vector2i.XY { //gd:BitMap.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector2i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector2i.XY](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Resize(new_size Vector2i.XY) { //gd:BitMap.resize
 	r_args := struct{ new_size Vector2i.XY }{new_size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.resize), gdunsafe.Shape(0|(gdextension.SizeVector2i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.resize, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GrowMask(pixels int64, rect Rect2i.PositionSize) { //gd:BitMap.grow_mask
@@ -406,12 +406,12 @@ func (self class) GrowMask(pixels int64, rect Rect2i.PositionSize) { //gd:BitMap
 		pixels int64
 		rect   Rect2i.PositionSize
 	}{pixels, rect}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.grow_mask), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2i<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.grow_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ConvertToImage() [1]gdclass.Image { //gd:BitMap.convert_to_image
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.convert_to_image), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.convert_to_image, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -421,7 +421,7 @@ func (self class) OpaqueToPolygons(rect Rect2i.PositionSize, epsilon float64) Ar
 		rect    Rect2i.PositionSize
 		epsilon float64
 	}{rect, epsilon}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.opaque_to_polygons), gdunsafe.Shape(gdextension.SizeArray|(gdextension.SizeRect2i<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.opaque_to_polygons, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret

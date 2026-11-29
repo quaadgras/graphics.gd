@@ -114,14 +114,14 @@ type Instance [1]gdclass.XRBodyTracker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_has_tracking_data gdextension.MethodForClass `hash:"2586408642"`
-	get_has_tracking_data gdextension.MethodForClass `hash:"36873697"`
-	set_body_flags        gdextension.MethodForClass `hash:"2103235750"`
-	get_body_flags        gdextension.MethodForClass `hash:"3543166366"`
-	set_joint_flags       gdextension.MethodForClass `hash:"592144999"`
-	get_joint_flags       gdextension.MethodForClass `hash:"1030162609"`
-	set_joint_transform   gdextension.MethodForClass `hash:"2635424328"`
-	get_joint_transform   gdextension.MethodForClass `hash:"3474811534"`
+	set_has_tracking_data gdunsafe.Method `hash:"2586408642"`
+	get_has_tracking_data gdunsafe.Method `hash:"36873697"`
+	set_body_flags        gdunsafe.Method `hash:"2103235750"`
+	get_body_flags        gdunsafe.Method `hash:"3543166366"`
+	set_joint_flags       gdunsafe.Method `hash:"592144999"`
+	get_joint_flags       gdunsafe.Method `hash:"1030162609"`
+	set_joint_transform   gdunsafe.Method `hash:"2635424328"`
+	get_joint_transform   gdunsafe.Method `hash:"3474811534"`
 }
 
 func init() {
@@ -248,24 +248,24 @@ func (self Instance) SetBodyFlags(value BodyFlags) Instance { //gd:XRBodyTracker
 
 func (self class) SetHasTrackingData(has_data bool) { //gd:XRBodyTracker.set_has_tracking_data
 	r_args := struct{ has_data bool }{has_data}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_has_tracking_data), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_has_tracking_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHasTrackingData() bool { //gd:XRBodyTracker.get_has_tracking_data
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_has_tracking_data), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_has_tracking_data, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBodyFlags(flags BodyFlags) { //gd:XRBodyTracker.set_body_flags
 	r_args := struct{ flags BodyFlags }{flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_body_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_body_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodyFlags() BodyFlags { //gd:XRBodyTracker.get_body_flags
 	r_args := struct{}{}
-	var r_ret = gdcast.To[BodyFlags](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_body_flags), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[BodyFlags](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_body_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -275,12 +275,12 @@ func (self class) SetJointFlags(joint Joint, flags JointFlags) { //gd:XRBodyTrac
 		joint Joint
 		flags JointFlags
 	}{joint, flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_joint_flags), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_joint_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointFlags(joint Joint) JointFlags { //gd:XRBodyTracker.get_joint_flags
 	r_args := struct{ joint Joint }{joint}
-	var r_ret = gdcast.To[JointFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_joint_flags), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[JointFlags](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_joint_flags, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -290,12 +290,12 @@ func (self class) SetJointTransform(joint Joint, transform Transform3D.BasisOrig
 		joint     Joint
 		transform Transform3D.BasisOrigin
 	}{joint, gd.Transposed(transform)}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_joint_transform), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_joint_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointTransform(joint Joint) Transform3D.BasisOrigin { //gd:XRBodyTracker.get_joint_transform
 	r_args := struct{ joint Joint }{joint}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](gdcast.Method(methods.get_joint_transform), gdunsafe.Shape(gdextension.SizeTransform3D|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Transform3D.BasisOrigin](methods.get_joint_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret

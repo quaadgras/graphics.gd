@@ -110,7 +110,7 @@ type Instance [1]gdclass.EditorResourcePreviewGenerator
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	request_draw_and_wait gdextension.MethodForClass `hash:"145472570"`
+	request_draw_and_wait gdunsafe.Method `hash:"145472570"`
 }
 
 func init() {
@@ -390,7 +390,7 @@ func (class) _can_generate_small_preview(impl func(ptr gdclass.Receiver) bool) (
 
 func (self class) RequestDrawAndWait(viewport RID.Any) { //gd:EditorResourcePreviewGenerator.request_draw_and_wait
 	r_args := struct{ viewport RID.Any }{viewport}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.request_draw_and_wait), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.request_draw_and_wait, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsEditorResourcePreviewGenerator() Advanced         { return Advanced(o) }

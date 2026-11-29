@@ -114,8 +114,8 @@ type Instance [1]gdclass.InputEventMagnifyGesture
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_factor gdextension.MethodForClass `hash:"373806689"`
-	get_factor gdextension.MethodForClass `hash:"1740695150"`
+	set_factor gdunsafe.Method `hash:"373806689"`
+	get_factor gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -195,12 +195,12 @@ func (self Instance) SetFactor(value Float.X) Instance { //gd:InputEventMagnifyG
 
 func (self class) SetFactor(factor float64) { //gd:InputEventMagnifyGesture.set_factor
 	r_args := struct{ factor float64 }{factor}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_factor), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFactor() float64 { //gd:InputEventMagnifyGesture.get_factor
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_factor), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_factor, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

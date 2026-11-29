@@ -107,8 +107,8 @@ type Instance [1]gdclass.Compositor
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_compositor_effects gdextension.MethodForClass `hash:"381264803"`
-	get_compositor_effects gdextension.MethodForClass `hash:"3995934104"`
+	set_compositor_effects gdunsafe.Method `hash:"381264803"`
+	get_compositor_effects gdunsafe.Method `hash:"3995934104"`
 }
 
 func init() {
@@ -190,13 +190,13 @@ func (self Instance) SetCompositorEffects(value []CompositorEffect.Instance) Ins
 
 func (self class) SetCompositorEffects(compositor_effects Array.Contains[[1]gdclass.CompositorEffect]) { //gd:Compositor.set_compositor_effects
 	r_args := struct{ compositor_effects gdunsafe.Array }{pointers.Get(gd.InternalArray(compositor_effects))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_compositor_effects), gdunsafe.Shape(0|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_compositor_effects, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(compositor_effects)
 }
 func (self class) GetCompositorEffects() Array.Contains[[1]gdclass.CompositorEffect] { //gd:Compositor.get_compositor_effects
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_compositor_effects), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_compositor_effects, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.CompositorEffect](pointers.New[gd.Array](r_ret)))
 	return ret

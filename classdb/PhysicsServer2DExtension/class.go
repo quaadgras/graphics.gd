@@ -116,8 +116,8 @@ type Instance [1]gdclass.PhysicsServer2DExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	body_test_motion_is_excluding_body   gdextension.MethodForClass `hash:"4155700596"`
-	body_test_motion_is_excluding_object gdextension.MethodForClass `hash:"1116898809"`
+	body_test_motion_is_excluding_body   gdunsafe.Method `hash:"4155700596"`
+	body_test_motion_is_excluding_object gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
@@ -4459,14 +4459,14 @@ func (class) _get_process_info(impl func(ptr gdclass.Receiver, process_info Phys
 
 func (self class) BodyTestMotionIsExcludingBody(body RID.Any) bool { //gd:PhysicsServer2DExtension.body_test_motion_is_excluding_body
 	r_args := struct{ body RID.Any }{body}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.body_test_motion_is_excluding_body), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.body_test_motion_is_excluding_body, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BodyTestMotionIsExcludingObject(obj int64) bool { //gd:PhysicsServer2DExtension.body_test_motion_is_excluding_object
 	r_args := struct{ obj int64 }{obj}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.body_test_motion_is_excluding_object), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.body_test_motion_is_excluding_object, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

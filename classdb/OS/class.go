@@ -115,89 +115,89 @@ type Instance [1]gdclass.OS
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_entropy                             gdextension.MethodForClass `hash:"47165747"`
-	get_system_ca_certificates              gdextension.MethodForClass `hash:"2841200299"`
-	get_connected_midi_inputs               gdextension.MethodForClass `hash:"2981934095"`
-	open_midi_inputs                        gdextension.MethodForClass `hash:"3218959716"`
-	close_midi_inputs                       gdextension.MethodForClass `hash:"3218959716"`
-	alert                                   gdextension.MethodForClass `hash:"1783970740"`
-	crash                                   gdextension.MethodForClass `hash:"83702148"`
-	set_low_processor_usage_mode            gdextension.MethodForClass `hash:"2586408642"`
-	is_in_low_processor_usage_mode          gdextension.MethodForClass `hash:"36873697"`
-	set_low_processor_usage_mode_sleep_usec gdextension.MethodForClass `hash:"1286410249"`
-	get_low_processor_usage_mode_sleep_usec gdextension.MethodForClass `hash:"3905245786"`
-	set_delta_smoothing                     gdextension.MethodForClass `hash:"2586408642"`
-	is_delta_smoothing_enabled              gdextension.MethodForClass `hash:"36873697"`
-	get_processor_count                     gdextension.MethodForClass `hash:"3905245786"`
-	get_processor_name                      gdextension.MethodForClass `hash:"201670096"`
-	get_system_fonts                        gdextension.MethodForClass `hash:"1139954409"`
-	get_system_font_path                    gdextension.MethodForClass `hash:"626580860"`
-	get_system_font_path_for_text           gdextension.MethodForClass `hash:"197317981"`
-	get_executable_path                     gdextension.MethodForClass `hash:"201670096"`
-	read_string_from_stdin                  gdextension.MethodForClass `hash:"723587915"`
-	read_buffer_from_stdin                  gdextension.MethodForClass `hash:"3249455752"`
-	get_stdin_type                          gdextension.MethodForClass `hash:"1704816237"`
-	get_stdout_type                         gdextension.MethodForClass `hash:"1704816237"`
-	get_stderr_type                         gdextension.MethodForClass `hash:"1704816237"`
-	execute                                 gdextension.MethodForClass `hash:"1488299882"`
-	execute_with_pipe                       gdextension.MethodForClass `hash:"2851312030"`
-	create_process                          gdextension.MethodForClass `hash:"2903767230"`
-	create_instance                         gdextension.MethodForClass `hash:"1080601263"`
-	open_with_program                       gdextension.MethodForClass `hash:"2848259907"`
-	kill                                    gdextension.MethodForClass `hash:"844576869"`
-	shell_open                              gdextension.MethodForClass `hash:"166001499"`
-	shell_show_in_file_manager              gdextension.MethodForClass `hash:"3565188097"`
-	is_process_running                      gdextension.MethodForClass `hash:"1116898809"`
-	get_process_exit_code                   gdextension.MethodForClass `hash:"923996154"`
-	get_process_id                          gdextension.MethodForClass `hash:"3905245786"`
-	has_environment                         gdextension.MethodForClass `hash:"3927539163"`
-	get_environment                         gdextension.MethodForClass `hash:"3135753539"`
-	set_environment                         gdextension.MethodForClass `hash:"3605043004"`
-	unset_environment                       gdextension.MethodForClass `hash:"3089850668"`
-	get_name                                gdextension.MethodForClass `hash:"201670096"`
-	get_distribution_name                   gdextension.MethodForClass `hash:"201670096"`
-	get_version                             gdextension.MethodForClass `hash:"201670096"`
-	get_version_alias                       gdextension.MethodForClass `hash:"201670096"`
-	get_cmdline_args                        gdextension.MethodForClass `hash:"2981934095"`
-	get_cmdline_user_args                   gdextension.MethodForClass `hash:"2981934095"`
-	get_video_adapter_driver_info           gdextension.MethodForClass `hash:"1139954409"`
-	set_restart_on_exit                     gdextension.MethodForClass `hash:"3331453935"`
-	is_restart_on_exit_set                  gdextension.MethodForClass `hash:"36873697"`
-	get_restart_on_exit_arguments           gdextension.MethodForClass `hash:"1139954409"`
-	delay_usec                              gdextension.MethodForClass `hash:"998575451"`
-	delay_msec                              gdextension.MethodForClass `hash:"998575451"`
-	get_locale                              gdextension.MethodForClass `hash:"201670096"`
-	get_locale_language                     gdextension.MethodForClass `hash:"201670096"`
-	get_model_name                          gdextension.MethodForClass `hash:"201670096"`
-	is_userfs_persistent                    gdextension.MethodForClass `hash:"36873697"`
-	is_stdout_verbose                       gdextension.MethodForClass `hash:"36873697"`
-	is_debug_build                          gdextension.MethodForClass `hash:"36873697"`
-	get_static_memory_usage                 gdextension.MethodForClass `hash:"3905245786"`
-	get_static_memory_peak_usage            gdextension.MethodForClass `hash:"3905245786"`
-	get_memory_info                         gdextension.MethodForClass `hash:"3102165223"`
-	move_to_trash                           gdextension.MethodForClass `hash:"2113323047"`
-	get_user_data_dir                       gdextension.MethodForClass `hash:"201670096"`
-	get_system_dir                          gdextension.MethodForClass `hash:"3073895123"`
-	get_config_dir                          gdextension.MethodForClass `hash:"201670096"`
-	get_data_dir                            gdextension.MethodForClass `hash:"201670096"`
-	get_cache_dir                           gdextension.MethodForClass `hash:"201670096"`
-	get_temp_dir                            gdextension.MethodForClass `hash:"201670096"`
-	get_unique_id                           gdextension.MethodForClass `hash:"201670096"`
-	get_keycode_string                      gdextension.MethodForClass `hash:"2261993717"`
-	is_keycode_unicode                      gdextension.MethodForClass `hash:"1116898809"`
-	find_keycode_from_string                gdextension.MethodForClass `hash:"1084858572"`
-	set_use_file_access_save_and_swap       gdextension.MethodForClass `hash:"2586408642"`
-	set_thread_name                         gdextension.MethodForClass `hash:"166001499"`
-	get_thread_caller_id                    gdextension.MethodForClass `hash:"3905245786"`
-	get_main_thread_id                      gdextension.MethodForClass `hash:"3905245786"`
-	has_feature                             gdextension.MethodForClass `hash:"3927539163"`
-	is_sandboxed                            gdextension.MethodForClass `hash:"36873697"`
-	request_permission                      gdextension.MethodForClass `hash:"2323990056"`
-	request_permissions                     gdextension.MethodForClass `hash:"2240911060"`
-	get_granted_permissions                 gdextension.MethodForClass `hash:"1139954409"`
-	revoke_granted_permissions              gdextension.MethodForClass `hash:"3218959716"`
-	add_logger                              gdextension.MethodForClass `hash:"4261188958"`
-	remove_logger                           gdextension.MethodForClass `hash:"4261188958"`
+	get_entropy                             gdunsafe.Method `hash:"47165747"`
+	get_system_ca_certificates              gdunsafe.Method `hash:"2841200299"`
+	get_connected_midi_inputs               gdunsafe.Method `hash:"2981934095"`
+	open_midi_inputs                        gdunsafe.Method `hash:"3218959716"`
+	close_midi_inputs                       gdunsafe.Method `hash:"3218959716"`
+	alert                                   gdunsafe.Method `hash:"1783970740"`
+	crash                                   gdunsafe.Method `hash:"83702148"`
+	set_low_processor_usage_mode            gdunsafe.Method `hash:"2586408642"`
+	is_in_low_processor_usage_mode          gdunsafe.Method `hash:"36873697"`
+	set_low_processor_usage_mode_sleep_usec gdunsafe.Method `hash:"1286410249"`
+	get_low_processor_usage_mode_sleep_usec gdunsafe.Method `hash:"3905245786"`
+	set_delta_smoothing                     gdunsafe.Method `hash:"2586408642"`
+	is_delta_smoothing_enabled              gdunsafe.Method `hash:"36873697"`
+	get_processor_count                     gdunsafe.Method `hash:"3905245786"`
+	get_processor_name                      gdunsafe.Method `hash:"201670096"`
+	get_system_fonts                        gdunsafe.Method `hash:"1139954409"`
+	get_system_font_path                    gdunsafe.Method `hash:"626580860"`
+	get_system_font_path_for_text           gdunsafe.Method `hash:"197317981"`
+	get_executable_path                     gdunsafe.Method `hash:"201670096"`
+	read_string_from_stdin                  gdunsafe.Method `hash:"723587915"`
+	read_buffer_from_stdin                  gdunsafe.Method `hash:"3249455752"`
+	get_stdin_type                          gdunsafe.Method `hash:"1704816237"`
+	get_stdout_type                         gdunsafe.Method `hash:"1704816237"`
+	get_stderr_type                         gdunsafe.Method `hash:"1704816237"`
+	execute                                 gdunsafe.Method `hash:"1488299882"`
+	execute_with_pipe                       gdunsafe.Method `hash:"2851312030"`
+	create_process                          gdunsafe.Method `hash:"2903767230"`
+	create_instance                         gdunsafe.Method `hash:"1080601263"`
+	open_with_program                       gdunsafe.Method `hash:"2848259907"`
+	kill                                    gdunsafe.Method `hash:"844576869"`
+	shell_open                              gdunsafe.Method `hash:"166001499"`
+	shell_show_in_file_manager              gdunsafe.Method `hash:"3565188097"`
+	is_process_running                      gdunsafe.Method `hash:"1116898809"`
+	get_process_exit_code                   gdunsafe.Method `hash:"923996154"`
+	get_process_id                          gdunsafe.Method `hash:"3905245786"`
+	has_environment                         gdunsafe.Method `hash:"3927539163"`
+	get_environment                         gdunsafe.Method `hash:"3135753539"`
+	set_environment                         gdunsafe.Method `hash:"3605043004"`
+	unset_environment                       gdunsafe.Method `hash:"3089850668"`
+	get_name                                gdunsafe.Method `hash:"201670096"`
+	get_distribution_name                   gdunsafe.Method `hash:"201670096"`
+	get_version                             gdunsafe.Method `hash:"201670096"`
+	get_version_alias                       gdunsafe.Method `hash:"201670096"`
+	get_cmdline_args                        gdunsafe.Method `hash:"2981934095"`
+	get_cmdline_user_args                   gdunsafe.Method `hash:"2981934095"`
+	get_video_adapter_driver_info           gdunsafe.Method `hash:"1139954409"`
+	set_restart_on_exit                     gdunsafe.Method `hash:"3331453935"`
+	is_restart_on_exit_set                  gdunsafe.Method `hash:"36873697"`
+	get_restart_on_exit_arguments           gdunsafe.Method `hash:"1139954409"`
+	delay_usec                              gdunsafe.Method `hash:"998575451"`
+	delay_msec                              gdunsafe.Method `hash:"998575451"`
+	get_locale                              gdunsafe.Method `hash:"201670096"`
+	get_locale_language                     gdunsafe.Method `hash:"201670096"`
+	get_model_name                          gdunsafe.Method `hash:"201670096"`
+	is_userfs_persistent                    gdunsafe.Method `hash:"36873697"`
+	is_stdout_verbose                       gdunsafe.Method `hash:"36873697"`
+	is_debug_build                          gdunsafe.Method `hash:"36873697"`
+	get_static_memory_usage                 gdunsafe.Method `hash:"3905245786"`
+	get_static_memory_peak_usage            gdunsafe.Method `hash:"3905245786"`
+	get_memory_info                         gdunsafe.Method `hash:"3102165223"`
+	move_to_trash                           gdunsafe.Method `hash:"2113323047"`
+	get_user_data_dir                       gdunsafe.Method `hash:"201670096"`
+	get_system_dir                          gdunsafe.Method `hash:"3073895123"`
+	get_config_dir                          gdunsafe.Method `hash:"201670096"`
+	get_data_dir                            gdunsafe.Method `hash:"201670096"`
+	get_cache_dir                           gdunsafe.Method `hash:"201670096"`
+	get_temp_dir                            gdunsafe.Method `hash:"201670096"`
+	get_unique_id                           gdunsafe.Method `hash:"201670096"`
+	get_keycode_string                      gdunsafe.Method `hash:"2261993717"`
+	is_keycode_unicode                      gdunsafe.Method `hash:"1116898809"`
+	find_keycode_from_string                gdunsafe.Method `hash:"1084858572"`
+	set_use_file_access_save_and_swap       gdunsafe.Method `hash:"2586408642"`
+	set_thread_name                         gdunsafe.Method `hash:"166001499"`
+	get_thread_caller_id                    gdunsafe.Method `hash:"3905245786"`
+	get_main_thread_id                      gdunsafe.Method `hash:"3905245786"`
+	has_feature                             gdunsafe.Method `hash:"3927539163"`
+	is_sandboxed                            gdunsafe.Method `hash:"36873697"`
+	request_permission                      gdunsafe.Method `hash:"2323990056"`
+	request_permissions                     gdunsafe.Method `hash:"2240911060"`
+	get_granted_permissions                 gdunsafe.Method `hash:"1139954409"`
+	revoke_granted_permissions              gdunsafe.Method `hash:"3218959716"`
+	add_logger                              gdunsafe.Method `hash:"4261188958"`
+	remove_logger                           gdunsafe.Method `hash:"4261188958"`
 }
 
 func init() {
@@ -1480,33 +1480,33 @@ func SetDeltaSmoothing(value bool) { //gd:OS.delta_smoothing
 func (self class) GetEntropy(size int64) Packed.Bytes { //gd:OS.get_entropy
 	once.Do(singleton)
 	r_args := struct{ size int64 }{size}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.get_entropy), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](methods.get_entropy, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetSystemCaCertificates() String.Readable { //gd:OS.get_system_ca_certificates
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_system_ca_certificates), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_system_ca_certificates, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetConnectedMidiInputs() Packed.Strings { //gd:OS.get_connected_midi_inputs
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_connected_midi_inputs), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_connected_midi_inputs, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) OpenMidiInputs() { //gd:OS.open_midi_inputs
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.open_midi_inputs), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.open_midi_inputs, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) CloseMidiInputs() { //gd:OS.close_midi_inputs
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.close_midi_inputs), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.close_midi_inputs, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) Alert(text String.Readable, title String.Readable) { //gd:OS.alert
 	once.Do(singleton)
@@ -1514,70 +1514,70 @@ func (self class) Alert(text String.Readable, title String.Readable) { //gd:OS.a
 		text  gdunsafe.String
 		title gdunsafe.String
 	}{pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalString(title))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.alert), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.alert, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(title)
 }
 func (self class) Crash(message String.Readable) { //gd:OS.crash
 	once.Do(singleton)
 	r_args := struct{ message gdunsafe.String }{pointers.Get(gd.InternalString(message))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.crash), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.crash, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 }
 func (self class) SetLowProcessorUsageMode(enable bool) { //gd:OS.set_low_processor_usage_mode
 	once.Do(singleton)
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_low_processor_usage_mode), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_low_processor_usage_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsInLowProcessorUsageMode() bool { //gd:OS.is_in_low_processor_usage_mode
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_in_low_processor_usage_mode), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_in_low_processor_usage_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLowProcessorUsageModeSleepUsec(usec int64) { //gd:OS.set_low_processor_usage_mode_sleep_usec
 	once.Do(singleton)
 	r_args := struct{ usec int64 }{usec}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_low_processor_usage_mode_sleep_usec), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_low_processor_usage_mode_sleep_usec, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetLowProcessorUsageModeSleepUsec() int64 { //gd:OS.get_low_processor_usage_mode_sleep_usec
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_low_processor_usage_mode_sleep_usec), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_low_processor_usage_mode_sleep_usec, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeltaSmoothing(delta_smoothing_enabled bool) { //gd:OS.set_delta_smoothing
 	once.Do(singleton)
 	r_args := struct{ delta_smoothing_enabled bool }{delta_smoothing_enabled}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_delta_smoothing), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_delta_smoothing, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsDeltaSmoothingEnabled() bool { //gd:OS.is_delta_smoothing_enabled
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_delta_smoothing_enabled), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_delta_smoothing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessorCount() int64 { //gd:OS.get_processor_count
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_processor_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_processor_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessorName() String.Readable { //gd:OS.get_processor_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_processor_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_processor_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSystemFonts() Packed.Strings { //gd:OS.get_system_fonts
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_system_fonts), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_system_fonts, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
@@ -1589,7 +1589,7 @@ func (self class) GetSystemFontPath(font_name String.Readable, weight int64, str
 		stretch   int64
 		italic    bool
 	}{pointers.Get(gd.InternalString(font_name)), weight, stretch, italic}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_system_font_path), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_system_font_path, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(font_name)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1605,7 +1605,7 @@ func (self class) GetSystemFontPathForText(font_name String.Readable, text Strin
 		stretch   int64
 		italic    bool
 	}{pointers.Get(gd.InternalString(font_name)), pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalString(locale)), pointers.Get(gd.InternalString(script)), weight, stretch, italic}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_system_font_path_for_text), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeBool<<28)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_system_font_path_for_text, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(font_name)
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(locale)
@@ -1616,42 +1616,42 @@ func (self class) GetSystemFontPathForText(font_name String.Readable, text Strin
 func (self class) GetExecutablePath() String.Readable { //gd:OS.get_executable_path
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_executable_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_executable_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ReadStringFromStdin(buffer_size int64) String.Readable { //gd:OS.read_string_from_stdin
 	once.Do(singleton)
 	r_args := struct{ buffer_size int64 }{buffer_size}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.read_string_from_stdin), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.read_string_from_stdin, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ReadBufferFromStdin(buffer_size int64) Packed.Bytes { //gd:OS.read_buffer_from_stdin
 	once.Do(singleton)
 	r_args := struct{ buffer_size int64 }{buffer_size}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](gdcast.Method(methods.read_buffer_from_stdin), gdunsafe.Shape(gdextension.SizePackedArray|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[byte]](methods.read_buffer_from_stdin, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetStdinType() StdHandleType { //gd:OS.get_stdin_type
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_stdin_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_stdin_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStdoutType() StdHandleType { //gd:OS.get_stdout_type
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_stdout_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_stdout_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStderrType() StdHandleType { //gd:OS.get_stderr_type
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_stderr_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[StdHandleType](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_stderr_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
@@ -1664,7 +1664,7 @@ func (self class) Execute(path String.Readable, arguments Packed.Strings, output
 		read_stderr  bool
 		open_console bool
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(arguments)), pointers.Get(gd.InternalArray(output)), read_stderr, open_console}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.execute), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.execute, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(arguments)
 	runtime.KeepAlive(output)
@@ -1678,7 +1678,7 @@ func (self class) ExecuteWithPipe(path String.Readable, arguments Packed.Strings
 		arguments gdunsafe.PackedArray[gdunsafe.String]
 		blocking  bool
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(arguments)), blocking}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.execute_with_pipe), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](methods.execute_with_pipe, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(arguments)
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
@@ -1691,7 +1691,7 @@ func (self class) CreateProcess(path String.Readable, arguments Packed.Strings, 
 		arguments    gdunsafe.PackedArray[gdunsafe.String]
 		open_console bool
 	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalPackedStrings(arguments)), open_console}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.create_process), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.create_process, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(arguments)
 	var ret = r_ret
@@ -1702,7 +1702,7 @@ func (self class) CreateInstance(arguments Packed.Strings) int64 { //gd:OS.creat
 	r_args := struct {
 		arguments gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalPackedStrings(arguments))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.create_instance), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.create_instance, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(arguments)
 	var ret = r_ret
 	return ret
@@ -1713,7 +1713,7 @@ func (self class) OpenWithProgram(program_path String.Readable, paths Packed.Str
 		program_path gdunsafe.String
 		paths        gdunsafe.PackedArray[gdunsafe.String]
 	}{pointers.Get(gd.InternalString(program_path)), pointers.Get(gd.InternalPackedStrings(paths))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.open_with_program), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.open_with_program, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(program_path)
 	runtime.KeepAlive(paths)
 	var ret = Error.Code(r_ret)
@@ -1722,14 +1722,14 @@ func (self class) OpenWithProgram(program_path String.Readable, paths Packed.Str
 func (self class) Kill(pid int64) Error.Code { //gd:OS.kill
 	once.Do(singleton)
 	r_args := struct{ pid int64 }{pid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.kill), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.kill, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) ShellOpen(uri String.Readable) Error.Code { //gd:OS.shell_open
 	once.Do(singleton)
 	r_args := struct{ uri gdunsafe.String }{pointers.Get(gd.InternalString(uri))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.shell_open), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.shell_open, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(uri)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -1740,7 +1740,7 @@ func (self class) ShellShowInFileManager(file_or_dir_path String.Readable, open_
 		file_or_dir_path gdunsafe.String
 		open_folder      bool
 	}{pointers.Get(gd.InternalString(file_or_dir_path)), open_folder}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.shell_show_in_file_manager), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.shell_show_in_file_manager, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(file_or_dir_path)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -1748,28 +1748,28 @@ func (self class) ShellShowInFileManager(file_or_dir_path String.Readable, open_
 func (self class) IsProcessRunning(pid int64) bool { //gd:OS.is_process_running
 	once.Do(singleton)
 	r_args := struct{ pid int64 }{pid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_process_running), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_process_running, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessExitCode(pid int64) int64 { //gd:OS.get_process_exit_code
 	once.Do(singleton)
 	r_args := struct{ pid int64 }{pid}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_process_exit_code), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_process_exit_code, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessId() int64 { //gd:OS.get_process_id
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_process_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_process_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasEnvironment(variable String.Readable) bool { //gd:OS.has_environment
 	once.Do(singleton)
 	r_args := struct{ variable gdunsafe.String }{pointers.Get(gd.InternalString(variable))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_environment), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_environment, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(variable)
 	var ret = r_ret
 	return ret
@@ -1777,7 +1777,7 @@ func (self class) HasEnvironment(variable String.Readable) bool { //gd:OS.has_en
 func (self class) GetEnvironment(variable String.Readable) String.Readable { //gd:OS.get_environment
 	once.Do(singleton)
 	r_args := struct{ variable gdunsafe.String }{pointers.Get(gd.InternalString(variable))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_environment), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_environment, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(variable)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
@@ -1788,62 +1788,62 @@ func (self class) SetEnvironment(variable String.Readable, value String.Readable
 		variable gdunsafe.String
 		value    gdunsafe.String
 	}{pointers.Get(gd.InternalString(variable)), pointers.Get(gd.InternalString(value))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_environment), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_environment, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(variable)
 	runtime.KeepAlive(value)
 }
 func (self class) UnsetEnvironment(variable String.Readable) { //gd:OS.unset_environment
 	once.Do(singleton)
 	r_args := struct{ variable gdunsafe.String }{pointers.Get(gd.InternalString(variable))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.unset_environment), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.unset_environment, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(variable)
 }
 func (self class) GetName() String.Readable { //gd:OS.get_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDistributionName() String.Readable { //gd:OS.get_distribution_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_distribution_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_distribution_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetVersion() String.Readable { //gd:OS.get_version
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_version), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_version, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetVersionAlias() String.Readable { //gd:OS.get_version_alias
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_version_alias), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_version_alias, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCmdlineArgs() Packed.Strings { //gd:OS.get_cmdline_args
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_cmdline_args), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_cmdline_args, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetCmdlineUserArgs() Packed.Strings { //gd:OS.get_cmdline_user_args
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_cmdline_user_args), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_cmdline_user_args, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetVideoAdapterDriverInfo() Packed.Strings { //gd:OS.get_video_adapter_driver_info
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_video_adapter_driver_info), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_video_adapter_driver_info, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
@@ -1853,100 +1853,100 @@ func (self class) SetRestartOnExit(restart bool, arguments Packed.Strings) { //g
 		restart   bool
 		arguments gdunsafe.PackedArray[gdunsafe.String]
 	}{restart, pointers.Get(gd.InternalPackedStrings(arguments))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_restart_on_exit), gdunsafe.Shape(0|(gdextension.SizeBool<<4)|(gdextension.SizePackedArray<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_restart_on_exit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(arguments)
 }
 func (self class) IsRestartOnExitSet() bool { //gd:OS.is_restart_on_exit_set
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_restart_on_exit_set), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_restart_on_exit_set, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRestartOnExitArguments() Packed.Strings { //gd:OS.get_restart_on_exit_arguments
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_restart_on_exit_arguments), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_restart_on_exit_arguments, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) DelayUsec(usec int64) { //gd:OS.delay_usec
 	once.Do(singleton)
 	r_args := struct{ usec int64 }{usec}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.delay_usec), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.delay_usec, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) DelayMsec(msec int64) { //gd:OS.delay_msec
 	once.Do(singleton)
 	r_args := struct{ msec int64 }{msec}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.delay_msec), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.delay_msec, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetLocale() String.Readable { //gd:OS.get_locale
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_locale), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_locale, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLocaleLanguage() String.Readable { //gd:OS.get_locale_language
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_locale_language), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_locale_language, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetModelName() String.Readable { //gd:OS.get_model_name
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_model_name), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_model_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsUserfsPersistent() bool { //gd:OS.is_userfs_persistent
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_userfs_persistent), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_userfs_persistent, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsStdoutVerbose() bool { //gd:OS.is_stdout_verbose
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_stdout_verbose), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_stdout_verbose, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDebugBuild() bool { //gd:OS.is_debug_build
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), gdcast.Method(methods.is_debug_build), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gdreference.GetObject(self.AsObject()[0])), methods.is_debug_build, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStaticMemoryUsage() int64 { //gd:OS.get_static_memory_usage
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_static_memory_usage), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_static_memory_usage, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStaticMemoryPeakUsage() int64 { //gd:OS.get_static_memory_peak_usage
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_static_memory_peak_usage), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_static_memory_peak_usage, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMemoryInfo() Dictionary.Any { //gd:OS.get_memory_info
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_memory_info), gdunsafe.Shape(gdextension.SizeDictionary), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Dictionary](methods.get_memory_info, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) MoveToTrash(path String.Readable) Error.Code { //gd:OS.move_to_trash
 	once.Do(singleton)
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.move_to_trash), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.move_to_trash, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -1954,7 +1954,7 @@ func (self class) MoveToTrash(path String.Readable) Error.Code { //gd:OS.move_to
 func (self class) GetUserDataDir() String.Readable { //gd:OS.get_user_data_dir
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_user_data_dir), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_user_data_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
@@ -1964,63 +1964,63 @@ func (self class) GetSystemDir(dir SystemDir, shared_storage bool) String.Readab
 		dir            SystemDir
 		shared_storage bool
 	}{dir, shared_storage}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_system_dir), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_system_dir, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetConfigDir() String.Readable { //gd:OS.get_config_dir
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_config_dir), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_config_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDataDir() String.Readable { //gd:OS.get_data_dir
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_data_dir), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_data_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCacheDir() String.Readable { //gd:OS.get_cache_dir
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_cache_dir), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_cache_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetTempDir() String.Readable { //gd:OS.get_temp_dir
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_temp_dir), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_temp_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetUniqueId() String.Readable { //gd:OS.get_unique_id
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_unique_id), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_unique_id, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetKeycodeString(code Input.Key) String.Readable { //gd:OS.get_keycode_string
 	once.Do(singleton)
 	r_args := struct{ code Input.Key }{code}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](gdcast.Method(methods.get_keycode_string), gdunsafe.Shape(gdextension.SizeString|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.String](methods.get_keycode_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsKeycodeUnicode(code int64) bool { //gd:OS.is_keycode_unicode
 	once.Do(singleton)
 	r_args := struct{ code int64 }{code}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_keycode_unicode), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_keycode_unicode, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FindKeycodeFromString(s String.Readable) Input.Key { //gd:OS.find_keycode_from_string
 	once.Do(singleton)
 	r_args := struct{ s gdunsafe.String }{pointers.Get(gd.InternalString(s))}
-	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.find_keycode_from_string), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Input.Key](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.find_keycode_from_string, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(s)
 	var ret = r_ret
 	return ret
@@ -2028,12 +2028,12 @@ func (self class) FindKeycodeFromString(s String.Readable) Input.Key { //gd:OS.f
 func (self class) SetUseFileAccessSaveAndSwap(enabled bool) { //gd:OS.set_use_file_access_save_and_swap
 	once.Do(singleton)
 	r_args := struct{ enabled bool }{enabled}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_use_file_access_save_and_swap), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_use_file_access_save_and_swap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetThreadName(name String.Readable) Error.Code { //gd:OS.set_thread_name
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.set_thread_name), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.set_thread_name, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = Error.Code(r_ret)
 	return ret
@@ -2041,21 +2041,21 @@ func (self class) SetThreadName(name String.Readable) Error.Code { //gd:OS.set_t
 func (self class) GetThreadCallerId() int64 { //gd:OS.get_thread_caller_id
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_thread_caller_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_thread_caller_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMainThreadId() int64 { //gd:OS.get_main_thread_id
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_main_thread_id), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_main_thread_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasFeature(tag_name String.Readable) bool { //gd:OS.has_feature
 	once.Do(singleton)
 	r_args := struct{ tag_name gdunsafe.String }{pointers.Get(gd.InternalString(tag_name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.has_feature), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tag_name)
 	var ret = r_ret
 	return ret
@@ -2063,14 +2063,14 @@ func (self class) HasFeature(tag_name String.Readable) bool { //gd:OS.has_featur
 func (self class) IsSandboxed() bool { //gd:OS.is_sandboxed
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.is_sandboxed), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.is_sandboxed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RequestPermission(name String.Readable) bool { //gd:OS.request_permission
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.request_permission), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.request_permission, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
@@ -2078,32 +2078,32 @@ func (self class) RequestPermission(name String.Readable) bool { //gd:OS.request
 func (self class) RequestPermissions() bool { //gd:OS.request_permissions
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.request_permissions), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.request_permissions, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGrantedPermissions() Packed.Strings { //gd:OS.get_granted_permissions
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](gdcast.Method(methods.get_granted_permissions), gdunsafe.Shape(gdextension.SizePackedArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_granted_permissions, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) RevokeGrantedPermissions() { //gd:OS.revoke_granted_permissions
 	once.Do(singleton)
 	r_args := struct{}{}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.revoke_granted_permissions), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.revoke_granted_permissions, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) AddLogger(logger [1]gdclass.Logger) { //gd:OS.add_logger
 	once.Do(singleton)
 	r_args := struct{ logger gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetLogger(logger[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.add_logger), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.add_logger, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(logger[0].Anchor())
 }
 func (self class) RemoveLogger(logger [1]gdclass.Logger) { //gd:OS.remove_logger
 	once.Do(singleton)
 	r_args := struct{ logger gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetLogger(logger[0])[0]))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.remove_logger), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.remove_logger, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(logger[0].Anchor())
 }
 

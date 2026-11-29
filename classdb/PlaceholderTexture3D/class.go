@@ -117,8 +117,8 @@ type Instance [1]gdclass.PlaceholderTexture3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_size gdextension.MethodForClass `hash:"560364750"`
-	get_size gdextension.MethodForClass `hash:"2785653706"`
+	set_size gdunsafe.Method `hash:"560364750"`
+	get_size gdunsafe.Method `hash:"2785653706"`
 }
 
 func init() {
@@ -198,12 +198,12 @@ func (self Instance) SetSize(value Vector3i.XYZ) Instance { //gd:PlaceholderText
 
 func (self class) SetSize(size Vector3i.XYZ) { //gd:PlaceholderTexture3D.set_size
 	r_args := struct{ size Vector3i.XYZ }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_size), gdunsafe.Shape(0|(gdextension.SizeVector3i<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector3i.XYZ { //gd:PlaceholderTexture3D.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3i.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector3i), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3i.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector3i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

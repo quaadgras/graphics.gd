@@ -107,8 +107,8 @@ type Instance [1]gdclass.VisualShaderNodeSample3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_source gdextension.MethodForClass `hash:"3315130991"`
-	get_source gdextension.MethodForClass `hash:"1079494121"`
+	set_source gdunsafe.Method `hash:"3315130991"`
+	get_source gdunsafe.Method `hash:"1079494121"`
 }
 
 func init() {
@@ -188,12 +188,12 @@ func (self Instance) SetSource(value Source) Instance { //gd:VisualShaderNodeSam
 
 func (self class) SetSource(value Source) { //gd:VisualShaderNodeSample3D.set_source
 	r_args := struct{ value Source }{value}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_source), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSource() Source { //gd:VisualShaderNodeSample3D.get_source
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Source](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_source), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Source](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_source, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -117,8 +117,8 @@ type Instance [1]gdclass.OmniLight3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_shadow_mode gdextension.MethodForClass `hash:"121862228"`
-	get_shadow_mode gdextension.MethodForClass `hash:"4181586331"`
+	set_shadow_mode gdunsafe.Method `hash:"121862228"`
+	get_shadow_mode gdunsafe.Method `hash:"4181586331"`
 }
 
 func init() {
@@ -195,12 +195,12 @@ func (self Instance) SetOmniShadowMode(value ShadowMode) Instance { //gd:OmniLig
 
 func (self class) SetShadowMode(mode ShadowMode) { //gd:OmniLight3D.set_shadow_mode
 	r_args := struct{ mode ShadowMode }{mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_shadow_mode), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_shadow_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowMode() ShadowMode { //gd:OmniLight3D.get_shadow_mode
 	r_args := struct{}{}
-	var r_ret = gdcast.To[ShadowMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_shadow_mode), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ShadowMode](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_shadow_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

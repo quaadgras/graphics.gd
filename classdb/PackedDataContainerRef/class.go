@@ -141,7 +141,7 @@ type Instance [1]gdclass.PackedDataContainerRef
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	size gdextension.MethodForClass `hash:"3905245786"`
+	size gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -218,7 +218,7 @@ func New() Instance {
 
 func (self class) Size() int64 { //gd:PackedDataContainerRef.size
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

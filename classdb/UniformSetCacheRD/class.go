@@ -106,7 +106,7 @@ type Instance [1]gdclass.UniformSetCacheRD
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_cache gdextension.MethodForClass `hash:"658571723"`
+	get_cache gdunsafe.Method `hash:"658571723"`
 }
 
 func init() {
@@ -185,7 +185,7 @@ func (self class) GetCache(shader RID.Any, set int64, uniforms Array.Contains[[1
 		set      int64
 		uniforms gdunsafe.Array
 	}{shader, set, pointers.Get(gd.InternalArray(uniforms))}
-	var r_ret = gdcast.Object(0).CallShaped[RID.Any](gdcast.Method(methods.get_cache), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeArray<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(0).CallShaped[RID.Any](methods.get_cache, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(uniforms)
 	var ret = r_ret
 	return ret

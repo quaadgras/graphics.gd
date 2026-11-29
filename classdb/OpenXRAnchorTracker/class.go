@@ -108,9 +108,9 @@ type Instance [1]gdclass.OpenXRAnchorTracker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	has_uuid gdextension.MethodForClass `hash:"36873697"`
-	set_uuid gdextension.MethodForClass `hash:"83702148"`
-	get_uuid gdextension.MethodForClass `hash:"201670096"`
+	has_uuid gdunsafe.Method `hash:"36873697"`
+	set_uuid gdunsafe.Method `hash:"83702148"`
+	get_uuid gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -197,20 +197,20 @@ func (self Instance) SetUuid(value string) Instance { //gd:OpenXRAnchorTracker.u
 
 func (self class) HasUuid() bool { //gd:OpenXRAnchorTracker.has_uuid
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.has_uuid), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.has_uuid, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUuid(uuid String.Readable) { //gd:OpenXRAnchorTracker.set_uuid
 	r_args := struct{ uuid gdunsafe.String }{pointers.Get(gd.InternalString(uuid))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_uuid), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_uuid, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(uuid)
 }
 func (self class) GetUuid() String.Readable { //gd:OpenXRAnchorTracker.get_uuid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_uuid), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_uuid, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

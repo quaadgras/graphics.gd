@@ -111,7 +111,7 @@ type Instance [1]gdclass.AudioStreamPlaybackResampled
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	begin_resample gdextension.MethodForClass `hash:"3218959716"`
+	begin_resample gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -263,7 +263,7 @@ func (class) _get_stream_sampling_rate(impl func(ptr gdclass.Receiver) float64) 
 
 func (self class) BeginResample() { //gd:AudioStreamPlaybackResampled.begin_resample
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.begin_resample), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.begin_resample, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsAudioStreamPlaybackResampled() Advanced         { return Advanced(o) }

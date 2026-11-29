@@ -109,8 +109,8 @@ type Instance [1]gdclass.UDSServer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	listen          gdextension.MethodForClass `hash:"166001499"`
-	take_connection gdextension.MethodForClass `hash:"1623851112"`
+	listen          gdunsafe.Method `hash:"166001499"`
+	take_connection gdunsafe.Method `hash:"1623851112"`
 }
 
 func init() {
@@ -193,7 +193,7 @@ func New() Instance {
 
 func (self class) Listen(path String.Readable) Error.Code { //gd:UDSServer.listen
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.listen), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.listen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -201,7 +201,7 @@ func (self class) Listen(path String.Readable) Error.Code { //gd:UDSServer.liste
 }
 func (self class) TakeConnection() [1]gdclass.StreamPeerUDS { //gd:UDSServer.take_connection
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.take_connection), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.take_connection, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeerUDS{gdclass.NewStreamPeerUDS(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

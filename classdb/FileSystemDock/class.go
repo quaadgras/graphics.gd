@@ -117,9 +117,9 @@ type Instance [1]gdclass.FileSystemDock
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	navigate_to_path               gdextension.MethodForClass `hash:"83702148"`
-	add_resource_tooltip_plugin    gdextension.MethodForClass `hash:"2258356838"`
-	remove_resource_tooltip_plugin gdextension.MethodForClass `hash:"2258356838"`
+	navigate_to_path               gdunsafe.Method `hash:"83702148"`
+	add_resource_tooltip_plugin    gdunsafe.Method `hash:"2258356838"`
+	remove_resource_tooltip_plugin gdunsafe.Method `hash:"2258356838"`
 }
 
 func init() {
@@ -211,19 +211,19 @@ func New() Instance {
 
 func (self class) NavigateToPath(path String.Readable) { //gd:FileSystemDock.navigate_to_path
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.navigate_to_path), gdunsafe.Shape(0|(gdextension.SizeString<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.navigate_to_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) AddResourceTooltipPlugin(plugin [1]gdclass.EditorResourceTooltipPlugin) { //gd:FileSystemDock.add_resource_tooltip_plugin
 	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourceTooltipPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_resource_tooltip_plugin), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_resource_tooltip_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) RemoveResourceTooltipPlugin(plugin [1]gdclass.EditorResourceTooltipPlugin) { //gd:FileSystemDock.remove_resource_tooltip_plugin
 	r_args := struct{ plugin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourceTooltipPlugin(plugin[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_resource_tooltip_plugin), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_resource_tooltip_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
 }

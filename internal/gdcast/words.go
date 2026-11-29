@@ -22,8 +22,8 @@ func Callable(c gdextension.Callable) gdunsafe.Callable { return To[gdunsafe.Cal
 func ClassTag(t gdextension.ObjectType) gdunsafe.ClassTag {
 	return To[gdunsafe.ClassTag](t)
 }
-func Method(m gdextension.MethodForClass) gdunsafe.Method { return To[gdunsafe.Method](m) }
-func Variant(v gdextension.Variant) gdunsafe.Variant      { return gdunsafe.Variant(v) }
+func Method(m gdunsafe.Method) gdunsafe.Method       { return To[gdunsafe.Method](m) }
+func Variant(v gdextension.Variant) gdunsafe.Variant { return gdunsafe.Variant(v) }
 func Variants(v []gdextension.Variant) []gdunsafe.Variant {
 	return Slice[gdunsafe.Variant](v)
 }
@@ -45,8 +45,8 @@ func CallableWord(c gdunsafe.Callable) gdextension.Callable {
 func ClassTagWord(t gdunsafe.ClassTag) gdextension.ObjectType {
 	return To[gdextension.ObjectType](t)
 }
-func MethodWord(m gdunsafe.Method) gdextension.MethodForClass {
-	return To[gdextension.MethodForClass](m)
+func MethodWord(m gdunsafe.Method) gdunsafe.Method {
+	return To[gdunsafe.Method](m)
 }
 func VariantWord(v gdunsafe.Variant) gdextension.Variant { return gdextension.Variant(v) }
 func PointerWord(p gdunsafe.Pointer) gdextension.Pointer { return gdextension.Pointer(p) }

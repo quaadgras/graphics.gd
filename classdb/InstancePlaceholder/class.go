@@ -114,9 +114,9 @@ type Instance [1]gdclass.InstancePlaceholder
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_stored_values gdextension.MethodForClass `hash:"2230153369"`
-	create_instance   gdextension.MethodForClass `hash:"3794612210"`
-	get_instance_path gdextension.MethodForClass `hash:"201670096"`
+	get_stored_values gdunsafe.Method `hash:"2230153369"`
+	create_instance   gdunsafe.Method `hash:"3794612210"`
+	get_instance_path gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
@@ -251,7 +251,7 @@ func New() Instance {
 
 func (self class) GetStoredValues(with_order bool) Dictionary.Any { //gd:InstancePlaceholder.get_stored_values
 	r_args := struct{ with_order bool }{with_order}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](gdcast.Method(methods.get_stored_values), gdunsafe.Shape(gdextension.SizeDictionary|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Dictionary](methods.get_stored_values, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
@@ -261,7 +261,7 @@ func (self class) CreateInstance(replace bool, custom_scene [1]gdclass.PackedSce
 		replace      bool
 		custom_scene gdextension.Object
 	}{replace, gdextension.Object(gdreference.GetObject(gdclass.GetPackedScene(custom_scene[0])[0]))}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.create_instance), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeBool<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.create_instance, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_scene[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gd.PointerWithOwnershipTransferredToGo(r_ret))}
@@ -269,7 +269,7 @@ func (self class) CreateInstance(replace bool, custom_scene [1]gdclass.PackedSce
 }
 func (self class) GetInstancePath() String.Readable { //gd:InstancePlaceholder.get_instance_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_instance_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_instance_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

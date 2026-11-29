@@ -113,24 +113,24 @@ type Instance [1]gdclass.AudioEffectChorus
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_voice_count     gdextension.MethodForClass `hash:"1286410249"`
-	get_voice_count     gdextension.MethodForClass `hash:"3905245786"`
-	set_voice_delay_ms  gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_delay_ms  gdextension.MethodForClass `hash:"2339986948"`
-	set_voice_rate_hz   gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_rate_hz   gdextension.MethodForClass `hash:"2339986948"`
-	set_voice_depth_ms  gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_depth_ms  gdextension.MethodForClass `hash:"2339986948"`
-	set_voice_level_db  gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_level_db  gdextension.MethodForClass `hash:"2339986948"`
-	set_voice_cutoff_hz gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_cutoff_hz gdextension.MethodForClass `hash:"2339986948"`
-	set_voice_pan       gdextension.MethodForClass `hash:"1602489585"`
-	get_voice_pan       gdextension.MethodForClass `hash:"2339986948"`
-	set_wet             gdextension.MethodForClass `hash:"373806689"`
-	get_wet             gdextension.MethodForClass `hash:"1740695150"`
-	set_dry             gdextension.MethodForClass `hash:"373806689"`
-	get_dry             gdextension.MethodForClass `hash:"1740695150"`
+	set_voice_count     gdunsafe.Method `hash:"1286410249"`
+	get_voice_count     gdunsafe.Method `hash:"3905245786"`
+	set_voice_delay_ms  gdunsafe.Method `hash:"1602489585"`
+	get_voice_delay_ms  gdunsafe.Method `hash:"2339986948"`
+	set_voice_rate_hz   gdunsafe.Method `hash:"1602489585"`
+	get_voice_rate_hz   gdunsafe.Method `hash:"2339986948"`
+	set_voice_depth_ms  gdunsafe.Method `hash:"1602489585"`
+	get_voice_depth_ms  gdunsafe.Method `hash:"2339986948"`
+	set_voice_level_db  gdunsafe.Method `hash:"1602489585"`
+	get_voice_level_db  gdunsafe.Method `hash:"2339986948"`
+	set_voice_cutoff_hz gdunsafe.Method `hash:"1602489585"`
+	get_voice_cutoff_hz gdunsafe.Method `hash:"2339986948"`
+	set_voice_pan       gdunsafe.Method `hash:"1602489585"`
+	get_voice_pan       gdunsafe.Method `hash:"2339986948"`
+	set_wet             gdunsafe.Method `hash:"373806689"`
+	get_wet             gdunsafe.Method `hash:"1740695150"`
+	set_dry             gdunsafe.Method `hash:"373806689"`
+	get_dry             gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -338,12 +338,12 @@ func (self Instance) SetWet(value Float.X) Instance { //gd:AudioEffectChorus.wet
 
 func (self class) SetVoiceCount(voices int64) { //gd:AudioEffectChorus.set_voice_count
 	r_args := struct{ voices int64 }{voices}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_count), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceCount() int64 { //gd:AudioEffectChorus.get_voice_count
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_voice_count), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_voice_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -353,12 +353,12 @@ func (self class) SetVoiceDelayMs(voice_idx int64, delay_ms float64) { //gd:Audi
 		voice_idx int64
 		delay_ms  float64
 	}{voice_idx, delay_ms}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_delay_ms), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_delay_ms, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceDelayMs(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_delay_ms
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_delay_ms), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_delay_ms, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -368,12 +368,12 @@ func (self class) SetVoiceRateHz(voice_idx int64, rate_hz float64) { //gd:AudioE
 		voice_idx int64
 		rate_hz   float64
 	}{voice_idx, rate_hz}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_rate_hz), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_rate_hz, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceRateHz(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_rate_hz
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_rate_hz), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_rate_hz, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -383,12 +383,12 @@ func (self class) SetVoiceDepthMs(voice_idx int64, depth_ms float64) { //gd:Audi
 		voice_idx int64
 		depth_ms  float64
 	}{voice_idx, depth_ms}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_depth_ms), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_depth_ms, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceDepthMs(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_depth_ms
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_depth_ms), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_depth_ms, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -398,12 +398,12 @@ func (self class) SetVoiceLevelDb(voice_idx int64, level_db float64) { //gd:Audi
 		voice_idx int64
 		level_db  float64
 	}{voice_idx, level_db}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_level_db), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_level_db, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceLevelDb(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_level_db
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_level_db), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_level_db, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -413,12 +413,12 @@ func (self class) SetVoiceCutoffHz(voice_idx int64, cutoff_hz float64) { //gd:Au
 		voice_idx int64
 		cutoff_hz float64
 	}{voice_idx, cutoff_hz}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_cutoff_hz), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_cutoff_hz, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceCutoffHz(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_cutoff_hz
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_cutoff_hz), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_cutoff_hz, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -428,36 +428,36 @@ func (self class) SetVoicePan(voice_idx int64, pan float64) { //gd:AudioEffectCh
 		voice_idx int64
 		pan       float64
 	}{voice_idx, pan}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_voice_pan), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_voice_pan, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoicePan(voice_idx int64) float64 { //gd:AudioEffectChorus.get_voice_pan
 	r_args := struct{ voice_idx int64 }{voice_idx}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_voice_pan), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_voice_pan, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWet(amount float64) { //gd:AudioEffectChorus.set_wet
 	r_args := struct{ amount float64 }{amount}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_wet), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_wet, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWet() float64 { //gd:AudioEffectChorus.get_wet
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](gdcast.Method(methods.get_wet), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[float64](methods.get_wet, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDry(amount float64) { //gd:AudioEffectChorus.set_dry
 	r_args := struct{ amount float64 }{amount}
-	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_dry), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	jumponly.Call[struct{}](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_dry, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDry() float64 { //gd:AudioEffectChorus.get_dry
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_dry), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_dry, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -27,7 +27,7 @@ func (s Signal) Free() {
 }
 
 func NewSignalOf(object [1]gdreference.Object, signal StringName) Signal {
-	return pointers.New[Signal](makeValue[gdunsafe.Signal](builtin.creation.Signal[2], gdextension.SizeObject<<4|gdextension.SizeStringName<<8, unsafe.Pointer(&struct {
+	return pointers.New[Signal](makeValue[gdunsafe.Signal](builtin.creation.Signal[2], gdunsafe.ShapeSignal|gdunsafe.ShapeObject<<4|gdunsafe.ShapeStringName<<8, unsafe.Pointer(&struct {
 		object gdextension.Object
 		signal gdunsafe.StringName
 	}{

@@ -110,8 +110,8 @@ type Instance [1]gdclass.PhysicsServer3DManager
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	register_server    gdextension.MethodForClass `hash:"2137474292"`
-	set_default_server gdextension.MethodForClass `hash:"2956805083"`
+	register_server    gdunsafe.Method `hash:"2137474292"`
+	set_default_server gdunsafe.Method `hash:"2956805083"`
 }
 
 func init() {
@@ -180,7 +180,7 @@ func (self class) RegisterServer(name String.Readable, create_callback Callable.
 		name            gdunsafe.String
 		create_callback gdunsafe.Callable
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(create_callback))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.register_server), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.register_server, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(create_callback)
 }
@@ -190,7 +190,7 @@ func (self class) SetDefaultServer(name String.Readable, priority int64) { //gd:
 		name     gdunsafe.String
 		priority int64
 	}{pointers.Get(gd.InternalString(name)), priority}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_default_server), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_default_server, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 

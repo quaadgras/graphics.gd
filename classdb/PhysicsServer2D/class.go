@@ -126,125 +126,125 @@ type Instance [1]gdclass.PhysicsServer2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	world_boundary_shape_create                  gdextension.MethodForClass `hash:"529393457"`
-	separation_ray_shape_create                  gdextension.MethodForClass `hash:"529393457"`
-	segment_shape_create                         gdextension.MethodForClass `hash:"529393457"`
-	circle_shape_create                          gdextension.MethodForClass `hash:"529393457"`
-	rectangle_shape_create                       gdextension.MethodForClass `hash:"529393457"`
-	capsule_shape_create                         gdextension.MethodForClass `hash:"529393457"`
-	convex_polygon_shape_create                  gdextension.MethodForClass `hash:"529393457"`
-	concave_polygon_shape_create                 gdextension.MethodForClass `hash:"529393457"`
-	shape_set_data                               gdextension.MethodForClass `hash:"3175752987"`
-	shape_get_type                               gdextension.MethodForClass `hash:"1240598777"`
-	shape_get_data                               gdextension.MethodForClass `hash:"4171304767"`
-	space_create                                 gdextension.MethodForClass `hash:"529393457"`
-	space_set_active                             gdextension.MethodForClass `hash:"1265174801"`
-	space_is_active                              gdextension.MethodForClass `hash:"4155700596"`
-	space_set_param                              gdextension.MethodForClass `hash:"949194586"`
-	space_get_param                              gdextension.MethodForClass `hash:"874111783"`
-	space_get_direct_state                       gdextension.MethodForClass `hash:"3160173886"`
-	area_create                                  gdextension.MethodForClass `hash:"529393457"`
-	area_set_space                               gdextension.MethodForClass `hash:"395945892"`
-	area_get_space                               gdextension.MethodForClass `hash:"3814569979"`
-	area_add_shape                               gdextension.MethodForClass `hash:"339056240"`
-	area_set_shape                               gdextension.MethodForClass `hash:"2310537182"`
-	area_set_shape_transform                     gdextension.MethodForClass `hash:"736082694"`
-	area_set_shape_disabled                      gdextension.MethodForClass `hash:"2658558584"`
-	area_get_shape_count                         gdextension.MethodForClass `hash:"2198884583"`
-	area_get_shape                               gdextension.MethodForClass `hash:"1066463050"`
-	area_get_shape_transform                     gdextension.MethodForClass `hash:"1324854622"`
-	area_remove_shape                            gdextension.MethodForClass `hash:"3411492887"`
-	area_clear_shapes                            gdextension.MethodForClass `hash:"2722037293"`
-	area_set_collision_layer                     gdextension.MethodForClass `hash:"3411492887"`
-	area_get_collision_layer                     gdextension.MethodForClass `hash:"2198884583"`
-	area_set_collision_mask                      gdextension.MethodForClass `hash:"3411492887"`
-	area_get_collision_mask                      gdextension.MethodForClass `hash:"2198884583"`
-	area_set_param                               gdextension.MethodForClass `hash:"1257146028"`
-	area_set_transform                           gdextension.MethodForClass `hash:"1246044741"`
-	area_get_param                               gdextension.MethodForClass `hash:"3047435120"`
-	area_get_transform                           gdextension.MethodForClass `hash:"213527486"`
-	area_attach_object_instance_id               gdextension.MethodForClass `hash:"3411492887"`
-	area_get_object_instance_id                  gdextension.MethodForClass `hash:"2198884583"`
-	area_attach_canvas_instance_id               gdextension.MethodForClass `hash:"3411492887"`
-	area_get_canvas_instance_id                  gdextension.MethodForClass `hash:"2198884583"`
-	area_set_monitor_callback                    gdextension.MethodForClass `hash:"3379118538"`
-	area_set_area_monitor_callback               gdextension.MethodForClass `hash:"3379118538"`
-	area_set_monitorable                         gdextension.MethodForClass `hash:"1265174801"`
-	body_create                                  gdextension.MethodForClass `hash:"529393457"`
-	body_set_space                               gdextension.MethodForClass `hash:"395945892"`
-	body_get_space                               gdextension.MethodForClass `hash:"3814569979"`
-	body_set_mode                                gdextension.MethodForClass `hash:"1658067650"`
-	body_get_mode                                gdextension.MethodForClass `hash:"3261702585"`
-	body_add_shape                               gdextension.MethodForClass `hash:"339056240"`
-	body_set_shape                               gdextension.MethodForClass `hash:"2310537182"`
-	body_set_shape_transform                     gdextension.MethodForClass `hash:"736082694"`
-	body_get_shape_count                         gdextension.MethodForClass `hash:"2198884583"`
-	body_get_shape                               gdextension.MethodForClass `hash:"1066463050"`
-	body_get_shape_transform                     gdextension.MethodForClass `hash:"1324854622"`
-	body_remove_shape                            gdextension.MethodForClass `hash:"3411492887"`
-	body_clear_shapes                            gdextension.MethodForClass `hash:"2722037293"`
-	body_set_shape_disabled                      gdextension.MethodForClass `hash:"2658558584"`
-	body_set_shape_as_one_way_collision          gdextension.MethodForClass `hash:"2389283141"`
-	body_attach_object_instance_id               gdextension.MethodForClass `hash:"3411492887"`
-	body_get_object_instance_id                  gdextension.MethodForClass `hash:"2198884583"`
-	body_attach_canvas_instance_id               gdextension.MethodForClass `hash:"3411492887"`
-	body_get_canvas_instance_id                  gdextension.MethodForClass `hash:"2198884583"`
-	body_set_continuous_collision_detection_mode gdextension.MethodForClass `hash:"1882257015"`
-	body_get_continuous_collision_detection_mode gdextension.MethodForClass `hash:"2661282217"`
-	body_set_collision_layer                     gdextension.MethodForClass `hash:"3411492887"`
-	body_get_collision_layer                     gdextension.MethodForClass `hash:"2198884583"`
-	body_set_collision_mask                      gdextension.MethodForClass `hash:"3411492887"`
-	body_get_collision_mask                      gdextension.MethodForClass `hash:"2198884583"`
-	body_set_collision_priority                  gdextension.MethodForClass `hash:"1794382983"`
-	body_get_collision_priority                  gdextension.MethodForClass `hash:"866169185"`
-	body_set_param                               gdextension.MethodForClass `hash:"2715630609"`
-	body_get_param                               gdextension.MethodForClass `hash:"3208033526"`
-	body_reset_mass_properties                   gdextension.MethodForClass `hash:"2722037293"`
-	body_set_state                               gdextension.MethodForClass `hash:"1706355209"`
-	body_get_state                               gdextension.MethodForClass `hash:"4036367961"`
-	body_apply_central_impulse                   gdextension.MethodForClass `hash:"3201125042"`
-	body_apply_torque_impulse                    gdextension.MethodForClass `hash:"1794382983"`
-	body_apply_impulse                           gdextension.MethodForClass `hash:"205485391"`
-	body_apply_central_force                     gdextension.MethodForClass `hash:"3201125042"`
-	body_apply_force                             gdextension.MethodForClass `hash:"205485391"`
-	body_apply_torque                            gdextension.MethodForClass `hash:"1794382983"`
-	body_add_constant_central_force              gdextension.MethodForClass `hash:"3201125042"`
-	body_add_constant_force                      gdextension.MethodForClass `hash:"205485391"`
-	body_add_constant_torque                     gdextension.MethodForClass `hash:"1794382983"`
-	body_set_constant_force                      gdextension.MethodForClass `hash:"3201125042"`
-	body_get_constant_force                      gdextension.MethodForClass `hash:"2440833711"`
-	body_set_constant_torque                     gdextension.MethodForClass `hash:"1794382983"`
-	body_get_constant_torque                     gdextension.MethodForClass `hash:"866169185"`
-	body_set_axis_velocity                       gdextension.MethodForClass `hash:"3201125042"`
-	body_add_collision_exception                 gdextension.MethodForClass `hash:"395945892"`
-	body_remove_collision_exception              gdextension.MethodForClass `hash:"395945892"`
-	body_set_max_contacts_reported               gdextension.MethodForClass `hash:"3411492887"`
-	body_get_max_contacts_reported               gdextension.MethodForClass `hash:"2198884583"`
-	body_set_omit_force_integration              gdextension.MethodForClass `hash:"1265174801"`
-	body_is_omitting_force_integration           gdextension.MethodForClass `hash:"4155700596"`
-	body_set_state_sync_callback                 gdextension.MethodForClass `hash:"3379118538"`
-	body_set_force_integration_callback          gdextension.MethodForClass `hash:"3059434249"`
-	body_test_motion                             gdextension.MethodForClass `hash:"1699844009"`
-	body_get_direct_state                        gdextension.MethodForClass `hash:"1191931871"`
-	joint_create                                 gdextension.MethodForClass `hash:"529393457"`
-	joint_clear                                  gdextension.MethodForClass `hash:"2722037293"`
-	joint_set_param                              gdextension.MethodForClass `hash:"3972556514"`
-	joint_get_param                              gdextension.MethodForClass `hash:"4016448949"`
-	joint_disable_collisions_between_bodies      gdextension.MethodForClass `hash:"1265174801"`
-	joint_is_disabled_collisions_between_bodies  gdextension.MethodForClass `hash:"4155700596"`
-	joint_make_pin                               gdextension.MethodForClass `hash:"1612646186"`
-	joint_make_groove                            gdextension.MethodForClass `hash:"481430435"`
-	joint_make_damped_spring                     gdextension.MethodForClass `hash:"1994657646"`
-	pin_joint_set_flag                           gdextension.MethodForClass `hash:"3520002352"`
-	pin_joint_get_flag                           gdextension.MethodForClass `hash:"2647867364"`
-	pin_joint_set_param                          gdextension.MethodForClass `hash:"550574241"`
-	pin_joint_get_param                          gdextension.MethodForClass `hash:"348281383"`
-	damped_spring_joint_set_param                gdextension.MethodForClass `hash:"220564071"`
-	damped_spring_joint_get_param                gdextension.MethodForClass `hash:"2075871277"`
-	joint_get_type                               gdextension.MethodForClass `hash:"4262502231"`
-	free_rid                                     gdextension.MethodForClass `hash:"2722037293"`
-	set_active                                   gdextension.MethodForClass `hash:"2586408642"`
-	get_process_info                             gdextension.MethodForClass `hash:"576496006"`
+	world_boundary_shape_create                  gdunsafe.Method `hash:"529393457"`
+	separation_ray_shape_create                  gdunsafe.Method `hash:"529393457"`
+	segment_shape_create                         gdunsafe.Method `hash:"529393457"`
+	circle_shape_create                          gdunsafe.Method `hash:"529393457"`
+	rectangle_shape_create                       gdunsafe.Method `hash:"529393457"`
+	capsule_shape_create                         gdunsafe.Method `hash:"529393457"`
+	convex_polygon_shape_create                  gdunsafe.Method `hash:"529393457"`
+	concave_polygon_shape_create                 gdunsafe.Method `hash:"529393457"`
+	shape_set_data                               gdunsafe.Method `hash:"3175752987"`
+	shape_get_type                               gdunsafe.Method `hash:"1240598777"`
+	shape_get_data                               gdunsafe.Method `hash:"4171304767"`
+	space_create                                 gdunsafe.Method `hash:"529393457"`
+	space_set_active                             gdunsafe.Method `hash:"1265174801"`
+	space_is_active                              gdunsafe.Method `hash:"4155700596"`
+	space_set_param                              gdunsafe.Method `hash:"949194586"`
+	space_get_param                              gdunsafe.Method `hash:"874111783"`
+	space_get_direct_state                       gdunsafe.Method `hash:"3160173886"`
+	area_create                                  gdunsafe.Method `hash:"529393457"`
+	area_set_space                               gdunsafe.Method `hash:"395945892"`
+	area_get_space                               gdunsafe.Method `hash:"3814569979"`
+	area_add_shape                               gdunsafe.Method `hash:"339056240"`
+	area_set_shape                               gdunsafe.Method `hash:"2310537182"`
+	area_set_shape_transform                     gdunsafe.Method `hash:"736082694"`
+	area_set_shape_disabled                      gdunsafe.Method `hash:"2658558584"`
+	area_get_shape_count                         gdunsafe.Method `hash:"2198884583"`
+	area_get_shape                               gdunsafe.Method `hash:"1066463050"`
+	area_get_shape_transform                     gdunsafe.Method `hash:"1324854622"`
+	area_remove_shape                            gdunsafe.Method `hash:"3411492887"`
+	area_clear_shapes                            gdunsafe.Method `hash:"2722037293"`
+	area_set_collision_layer                     gdunsafe.Method `hash:"3411492887"`
+	area_get_collision_layer                     gdunsafe.Method `hash:"2198884583"`
+	area_set_collision_mask                      gdunsafe.Method `hash:"3411492887"`
+	area_get_collision_mask                      gdunsafe.Method `hash:"2198884583"`
+	area_set_param                               gdunsafe.Method `hash:"1257146028"`
+	area_set_transform                           gdunsafe.Method `hash:"1246044741"`
+	area_get_param                               gdunsafe.Method `hash:"3047435120"`
+	area_get_transform                           gdunsafe.Method `hash:"213527486"`
+	area_attach_object_instance_id               gdunsafe.Method `hash:"3411492887"`
+	area_get_object_instance_id                  gdunsafe.Method `hash:"2198884583"`
+	area_attach_canvas_instance_id               gdunsafe.Method `hash:"3411492887"`
+	area_get_canvas_instance_id                  gdunsafe.Method `hash:"2198884583"`
+	area_set_monitor_callback                    gdunsafe.Method `hash:"3379118538"`
+	area_set_area_monitor_callback               gdunsafe.Method `hash:"3379118538"`
+	area_set_monitorable                         gdunsafe.Method `hash:"1265174801"`
+	body_create                                  gdunsafe.Method `hash:"529393457"`
+	body_set_space                               gdunsafe.Method `hash:"395945892"`
+	body_get_space                               gdunsafe.Method `hash:"3814569979"`
+	body_set_mode                                gdunsafe.Method `hash:"1658067650"`
+	body_get_mode                                gdunsafe.Method `hash:"3261702585"`
+	body_add_shape                               gdunsafe.Method `hash:"339056240"`
+	body_set_shape                               gdunsafe.Method `hash:"2310537182"`
+	body_set_shape_transform                     gdunsafe.Method `hash:"736082694"`
+	body_get_shape_count                         gdunsafe.Method `hash:"2198884583"`
+	body_get_shape                               gdunsafe.Method `hash:"1066463050"`
+	body_get_shape_transform                     gdunsafe.Method `hash:"1324854622"`
+	body_remove_shape                            gdunsafe.Method `hash:"3411492887"`
+	body_clear_shapes                            gdunsafe.Method `hash:"2722037293"`
+	body_set_shape_disabled                      gdunsafe.Method `hash:"2658558584"`
+	body_set_shape_as_one_way_collision          gdunsafe.Method `hash:"2389283141"`
+	body_attach_object_instance_id               gdunsafe.Method `hash:"3411492887"`
+	body_get_object_instance_id                  gdunsafe.Method `hash:"2198884583"`
+	body_attach_canvas_instance_id               gdunsafe.Method `hash:"3411492887"`
+	body_get_canvas_instance_id                  gdunsafe.Method `hash:"2198884583"`
+	body_set_continuous_collision_detection_mode gdunsafe.Method `hash:"1882257015"`
+	body_get_continuous_collision_detection_mode gdunsafe.Method `hash:"2661282217"`
+	body_set_collision_layer                     gdunsafe.Method `hash:"3411492887"`
+	body_get_collision_layer                     gdunsafe.Method `hash:"2198884583"`
+	body_set_collision_mask                      gdunsafe.Method `hash:"3411492887"`
+	body_get_collision_mask                      gdunsafe.Method `hash:"2198884583"`
+	body_set_collision_priority                  gdunsafe.Method `hash:"1794382983"`
+	body_get_collision_priority                  gdunsafe.Method `hash:"866169185"`
+	body_set_param                               gdunsafe.Method `hash:"2715630609"`
+	body_get_param                               gdunsafe.Method `hash:"3208033526"`
+	body_reset_mass_properties                   gdunsafe.Method `hash:"2722037293"`
+	body_set_state                               gdunsafe.Method `hash:"1706355209"`
+	body_get_state                               gdunsafe.Method `hash:"4036367961"`
+	body_apply_central_impulse                   gdunsafe.Method `hash:"3201125042"`
+	body_apply_torque_impulse                    gdunsafe.Method `hash:"1794382983"`
+	body_apply_impulse                           gdunsafe.Method `hash:"205485391"`
+	body_apply_central_force                     gdunsafe.Method `hash:"3201125042"`
+	body_apply_force                             gdunsafe.Method `hash:"205485391"`
+	body_apply_torque                            gdunsafe.Method `hash:"1794382983"`
+	body_add_constant_central_force              gdunsafe.Method `hash:"3201125042"`
+	body_add_constant_force                      gdunsafe.Method `hash:"205485391"`
+	body_add_constant_torque                     gdunsafe.Method `hash:"1794382983"`
+	body_set_constant_force                      gdunsafe.Method `hash:"3201125042"`
+	body_get_constant_force                      gdunsafe.Method `hash:"2440833711"`
+	body_set_constant_torque                     gdunsafe.Method `hash:"1794382983"`
+	body_get_constant_torque                     gdunsafe.Method `hash:"866169185"`
+	body_set_axis_velocity                       gdunsafe.Method `hash:"3201125042"`
+	body_add_collision_exception                 gdunsafe.Method `hash:"395945892"`
+	body_remove_collision_exception              gdunsafe.Method `hash:"395945892"`
+	body_set_max_contacts_reported               gdunsafe.Method `hash:"3411492887"`
+	body_get_max_contacts_reported               gdunsafe.Method `hash:"2198884583"`
+	body_set_omit_force_integration              gdunsafe.Method `hash:"1265174801"`
+	body_is_omitting_force_integration           gdunsafe.Method `hash:"4155700596"`
+	body_set_state_sync_callback                 gdunsafe.Method `hash:"3379118538"`
+	body_set_force_integration_callback          gdunsafe.Method `hash:"3059434249"`
+	body_test_motion                             gdunsafe.Method `hash:"1699844009"`
+	body_get_direct_state                        gdunsafe.Method `hash:"1191931871"`
+	joint_create                                 gdunsafe.Method `hash:"529393457"`
+	joint_clear                                  gdunsafe.Method `hash:"2722037293"`
+	joint_set_param                              gdunsafe.Method `hash:"3972556514"`
+	joint_get_param                              gdunsafe.Method `hash:"4016448949"`
+	joint_disable_collisions_between_bodies      gdunsafe.Method `hash:"1265174801"`
+	joint_is_disabled_collisions_between_bodies  gdunsafe.Method `hash:"4155700596"`
+	joint_make_pin                               gdunsafe.Method `hash:"1612646186"`
+	joint_make_groove                            gdunsafe.Method `hash:"481430435"`
+	joint_make_damped_spring                     gdunsafe.Method `hash:"1994657646"`
+	pin_joint_set_flag                           gdunsafe.Method `hash:"3520002352"`
+	pin_joint_get_flag                           gdunsafe.Method `hash:"2647867364"`
+	pin_joint_set_param                          gdunsafe.Method `hash:"550574241"`
+	pin_joint_get_param                          gdunsafe.Method `hash:"348281383"`
+	damped_spring_joint_set_param                gdunsafe.Method `hash:"220564071"`
+	damped_spring_joint_get_param                gdunsafe.Method `hash:"2075871277"`
+	joint_get_type                               gdunsafe.Method `hash:"4262502231"`
+	free_rid                                     gdunsafe.Method `hash:"2722037293"`
+	set_active                                   gdunsafe.Method `hash:"2586408642"`
+	get_process_info                             gdunsafe.Method `hash:"576496006"`
 }
 
 func init() {
@@ -1340,9 +1340,9 @@ func (self class) WorldBoundaryShapeCreate() RID.Any { //gd:PhysicsServer2D.worl
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.world_boundary_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.world_boundary_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.world_boundary_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.world_boundary_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1353,9 +1353,9 @@ func (self class) SeparationRayShapeCreate() RID.Any { //gd:PhysicsServer2D.sepa
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.separation_ray_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.separation_ray_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.separation_ray_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.separation_ray_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1366,9 +1366,9 @@ func (self class) SegmentShapeCreate() RID.Any { //gd:PhysicsServer2D.segment_sh
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.segment_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.segment_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.segment_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.segment_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1379,9 +1379,9 @@ func (self class) CircleShapeCreate() RID.Any { //gd:PhysicsServer2D.circle_shap
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.circle_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.circle_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.circle_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.circle_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1392,9 +1392,9 @@ func (self class) RectangleShapeCreate() RID.Any { //gd:PhysicsServer2D.rectangl
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.rectangle_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.rectangle_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.rectangle_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.rectangle_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1405,9 +1405,9 @@ func (self class) CapsuleShapeCreate() RID.Any { //gd:PhysicsServer2D.capsule_sh
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.capsule_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.capsule_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.capsule_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.capsule_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1418,9 +1418,9 @@ func (self class) ConvexPolygonShapeCreate() RID.Any { //gd:PhysicsServer2D.conv
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.convex_polygon_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.convex_polygon_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.convex_polygon_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.convex_polygon_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1431,9 +1431,9 @@ func (self class) ConcavePolygonShapeCreate() RID.Any { //gd:PhysicsServer2D.con
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.concave_polygon_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.concave_polygon_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.concave_polygon_shape_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.concave_polygon_shape_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1446,9 +1446,9 @@ func (self class) ShapeSetData(shape RID.Any, data variant.Any) { //gd:PhysicsSe
 		data  gdunsafe.Variant
 	}{shape, pointers.Get(gd.InternalVariant(data))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.shape_set_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.shape_set_data, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.shape_set_data), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.shape_set_data, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(data)
 }
@@ -1457,9 +1457,9 @@ func (self class) ShapeGetType(shape RID.Any) ShapeType { //gd:PhysicsServer2D.s
 	r_args := struct{ shape RID.Any }{shape}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.shape_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.shape_get_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.shape_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.shape_get_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[ShapeType](r_made)
 	var ret = r_ret
@@ -1470,9 +1470,9 @@ func (self class) ShapeGetData(shape RID.Any) variant.Any { //gd:PhysicsServer2D
 	r_args := struct{ shape RID.Any }{shape}
 	var r_made gdunsafe.Variant
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.shape_get_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](methods.shape_get_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.shape_get_data), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.shape_get_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -1483,9 +1483,9 @@ func (self class) SpaceCreate() RID.Any { //gd:PhysicsServer2D.space_create
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.space_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.space_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.space_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.space_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1498,9 +1498,9 @@ func (self class) SpaceSetActive(space RID.Any, active bool) { //gd:PhysicsServe
 		active bool
 	}{space, active}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.space_set_active), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.space_set_active, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.space_set_active), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.space_set_active, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) SpaceIsActive(space RID.Any) bool { //gd:PhysicsServer2D.space_is_active
@@ -1508,9 +1508,9 @@ func (self class) SpaceIsActive(space RID.Any) bool { //gd:PhysicsServer2D.space
 	r_args := struct{ space RID.Any }{space}
 	var r_made bool
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.space_is_active), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.space_is_active, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.space_is_active), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.space_is_active, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1524,9 +1524,9 @@ func (self class) SpaceSetParam(space RID.Any, param SpaceParameter, value float
 		value float64
 	}{space, param, value}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.space_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.space_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.space_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.space_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) SpaceGetParam(space RID.Any, param SpaceParameter) float64 { //gd:PhysicsServer2D.space_get_param
@@ -1537,9 +1537,9 @@ func (self class) SpaceGetParam(space RID.Any, param SpaceParameter) float64 { /
 	}{space, param}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.space_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.space_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.space_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.space_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1550,9 +1550,9 @@ func (self class) SpaceGetDirectState(space RID.Any) [1]gdclass.PhysicsDirectSpa
 	r_args := struct{ space RID.Any }{space}
 	var r_made gdunsafe.Object
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.space_get_direct_state), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](methods.space_get_direct_state, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.space_get_direct_state), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.space_get_direct_state, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[gdextension.Object](r_made)
 	var ret = [1]gdclass.PhysicsDirectSpaceState2D{gdclass.NewPhysicsDirectSpaceState2D(gdreference.LetObject(r_ret))}
@@ -1563,9 +1563,9 @@ func (self class) AreaCreate() RID.Any { //gd:PhysicsServer2D.area_create
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.area_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.area_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.area_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.area_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1578,9 +1578,9 @@ func (self class) AreaSetSpace(area RID.Any, space RID.Any) { //gd:PhysicsServer
 		space RID.Any
 	}{area, space}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_space), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_space, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_space), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_space, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetSpace(area RID.Any) RID.Any { //gd:PhysicsServer2D.area_get_space
@@ -1588,9 +1588,9 @@ func (self class) AreaGetSpace(area RID.Any) RID.Any { //gd:PhysicsServer2D.area
 	r_args := struct{ area RID.Any }{area}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.area_get_space), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.area_get_space, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.area_get_space), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.area_get_space, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1605,9 +1605,9 @@ func (self class) AreaAddShape(area RID.Any, shape RID.Any, transform Transform2
 		disabled  bool
 	}{area, shape, transform, disabled}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_add_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_add_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_add_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_add_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaSetShape(area RID.Any, shape_idx int64, shape RID.Any) { //gd:PhysicsServer2D.area_set_shape
@@ -1618,9 +1618,9 @@ func (self class) AreaSetShape(area RID.Any, shape_idx int64, shape RID.Any) { /
 		shape     RID.Any
 	}{area, shape_idx, shape}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaSetShapeTransform(area RID.Any, shape_idx int64, transform Transform2D.OriginXY) { //gd:PhysicsServer2D.area_set_shape_transform
@@ -1631,9 +1631,9 @@ func (self class) AreaSetShapeTransform(area RID.Any, shape_idx int64, transform
 		transform Transform2D.OriginXY
 	}{area, shape_idx, transform}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_shape_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_shape_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_shape_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_shape_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaSetShapeDisabled(area RID.Any, shape_idx int64, disabled bool) { //gd:PhysicsServer2D.area_set_shape_disabled
@@ -1644,9 +1644,9 @@ func (self class) AreaSetShapeDisabled(area RID.Any, shape_idx int64, disabled b
 		disabled  bool
 	}{area, shape_idx, disabled}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_shape_disabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_shape_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_shape_disabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_shape_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetShapeCount(area RID.Any) int64 { //gd:PhysicsServer2D.area_get_shape_count
@@ -1654,9 +1654,9 @@ func (self class) AreaGetShapeCount(area RID.Any) int64 { //gd:PhysicsServer2D.a
 	r_args := struct{ area RID.Any }{area}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.area_get_shape_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.area_get_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.area_get_shape_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.area_get_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1670,9 +1670,9 @@ func (self class) AreaGetShape(area RID.Any, shape_idx int64) RID.Any { //gd:Phy
 	}{area, shape_idx}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.area_get_shape), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.area_get_shape, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.area_get_shape), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.area_get_shape, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1686,9 +1686,9 @@ func (self class) AreaGetShapeTransform(area RID.Any, shape_idx int64) Transform
 	}{area, shape_idx}
 	var r_made Transform2D.OriginXY
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](gdcast.Method(methods.area_get_shape_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](methods.area_get_shape_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](gdcast.Method(methods.area_get_shape_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](methods.area_get_shape_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1701,18 +1701,18 @@ func (self class) AreaRemoveShape(area RID.Any, shape_idx int64) { //gd:PhysicsS
 		shape_idx int64
 	}{area, shape_idx}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_remove_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_remove_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_remove_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_remove_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaClearShapes(area RID.Any) { //gd:PhysicsServer2D.area_clear_shapes
 	once.Do(singleton)
 	r_args := struct{ area RID.Any }{area}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_clear_shapes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_clear_shapes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaSetCollisionLayer(area RID.Any, layer int64) { //gd:PhysicsServer2D.area_set_collision_layer
@@ -1722,9 +1722,9 @@ func (self class) AreaSetCollisionLayer(area RID.Any, layer int64) { //gd:Physic
 		layer int64
 	}{area, layer}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_collision_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_collision_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetCollisionLayer(area RID.Any) int64 { //gd:PhysicsServer2D.area_get_collision_layer
@@ -1732,9 +1732,9 @@ func (self class) AreaGetCollisionLayer(area RID.Any) int64 { //gd:PhysicsServer
 	r_args := struct{ area RID.Any }{area}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.area_get_collision_layer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.area_get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.area_get_collision_layer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.area_get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1747,9 +1747,9 @@ func (self class) AreaSetCollisionMask(area RID.Any, mask int64) { //gd:PhysicsS
 		mask int64
 	}{area, mask}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_collision_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_collision_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetCollisionMask(area RID.Any) int64 { //gd:PhysicsServer2D.area_get_collision_mask
@@ -1757,9 +1757,9 @@ func (self class) AreaGetCollisionMask(area RID.Any) int64 { //gd:PhysicsServer2
 	r_args := struct{ area RID.Any }{area}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.area_get_collision_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.area_get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.area_get_collision_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.area_get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1773,9 +1773,9 @@ func (self class) AreaSetParam(area RID.Any, param AreaParameter, value variant.
 		value gdunsafe.Variant
 	}{area, param, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(value)
 }
@@ -1786,9 +1786,9 @@ func (self class) AreaSetTransform(area RID.Any, transform Transform2D.OriginXY)
 		transform Transform2D.OriginXY
 	}{area, transform}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetParam(area RID.Any, param AreaParameter) variant.Any { //gd:PhysicsServer2D.area_get_param
@@ -1799,9 +1799,9 @@ func (self class) AreaGetParam(area RID.Any, param AreaParameter) variant.Any { 
 	}{area, param}
 	var r_made gdunsafe.Variant
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.area_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](methods.area_get_param, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.area_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.area_get_param, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -1812,9 +1812,9 @@ func (self class) AreaGetTransform(area RID.Any) Transform2D.OriginXY { //gd:Phy
 	r_args := struct{ area RID.Any }{area}
 	var r_made Transform2D.OriginXY
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](gdcast.Method(methods.area_get_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](methods.area_get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](gdcast.Method(methods.area_get_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](methods.area_get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1827,9 +1827,9 @@ func (self class) AreaAttachObjectInstanceId(area RID.Any, id int64) { //gd:Phys
 		id   int64
 	}{area, id}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_attach_object_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_attach_object_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_attach_object_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_attach_object_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetObjectInstanceId(area RID.Any) int64 { //gd:PhysicsServer2D.area_get_object_instance_id
@@ -1837,9 +1837,9 @@ func (self class) AreaGetObjectInstanceId(area RID.Any) int64 { //gd:PhysicsServ
 	r_args := struct{ area RID.Any }{area}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.area_get_object_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.area_get_object_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.area_get_object_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.area_get_object_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1852,9 +1852,9 @@ func (self class) AreaAttachCanvasInstanceId(area RID.Any, id int64) { //gd:Phys
 		id   int64
 	}{area, id}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_attach_canvas_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_attach_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_attach_canvas_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_attach_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) AreaGetCanvasInstanceId(area RID.Any) int64 { //gd:PhysicsServer2D.area_get_canvas_instance_id
@@ -1862,9 +1862,9 @@ func (self class) AreaGetCanvasInstanceId(area RID.Any) int64 { //gd:PhysicsServ
 	r_args := struct{ area RID.Any }{area}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.area_get_canvas_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.area_get_canvas_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.area_get_canvas_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.area_get_canvas_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1877,9 +1877,9 @@ func (self class) AreaSetMonitorCallback(area RID.Any, callback Callable.Functio
 		callback gdunsafe.Callable
 	}{area, pointers.Get(gd.InternalCallable(callback))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_monitor_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_monitor_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(callback)
 }
@@ -1890,9 +1890,9 @@ func (self class) AreaSetAreaMonitorCallback(area RID.Any, callback Callable.Fun
 		callback gdunsafe.Callable
 	}{area, pointers.Get(gd.InternalCallable(callback))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_area_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_area_monitor_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_area_monitor_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_area_monitor_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(callback)
 }
@@ -1903,9 +1903,9 @@ func (self class) AreaSetMonitorable(area RID.Any, monitorable bool) { //gd:Phys
 		monitorable bool
 	}{area, monitorable}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.area_set_monitorable), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.area_set_monitorable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.area_set_monitorable), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.area_set_monitorable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyCreate() RID.Any { //gd:PhysicsServer2D.body_create
@@ -1913,9 +1913,9 @@ func (self class) BodyCreate() RID.Any { //gd:PhysicsServer2D.body_create
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.body_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.body_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.body_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.body_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1928,9 +1928,9 @@ func (self class) BodySetSpace(body RID.Any, space RID.Any) { //gd:PhysicsServer
 		space RID.Any
 	}{body, space}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_space), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_space, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_space), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_space, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetSpace(body RID.Any) RID.Any { //gd:PhysicsServer2D.body_get_space
@@ -1938,9 +1938,9 @@ func (self class) BodyGetSpace(body RID.Any) RID.Any { //gd:PhysicsServer2D.body
 	r_args := struct{ body RID.Any }{body}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.body_get_space), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.body_get_space, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.body_get_space), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.body_get_space, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -1953,9 +1953,9 @@ func (self class) BodySetMode(body RID.Any, mode BodyMode) { //gd:PhysicsServer2
 		mode BodyMode
 	}{body, mode}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetMode(body RID.Any) BodyMode { //gd:PhysicsServer2D.body_get_mode
@@ -1963,9 +1963,9 @@ func (self class) BodyGetMode(body RID.Any) BodyMode { //gd:PhysicsServer2D.body
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[BodyMode](r_made)
 	var ret = r_ret
@@ -1980,9 +1980,9 @@ func (self class) BodyAddShape(body RID.Any, shape RID.Any, transform Transform2
 		disabled  bool
 	}{body, shape, transform, disabled}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_add_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_add_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_add_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeTransform2D<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_add_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeTransform2D<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetShape(body RID.Any, shape_idx int64, shape RID.Any) { //gd:PhysicsServer2D.body_set_shape
@@ -1993,9 +1993,9 @@ func (self class) BodySetShape(body RID.Any, shape_idx int64, shape RID.Any) { /
 		shape     RID.Any
 	}{body, shape_idx, shape}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetShapeTransform(body RID.Any, shape_idx int64, transform Transform2D.OriginXY) { //gd:PhysicsServer2D.body_set_shape_transform
@@ -2006,9 +2006,9 @@ func (self class) BodySetShapeTransform(body RID.Any, shape_idx int64, transform
 		transform Transform2D.OriginXY
 	}{body, shape_idx, transform}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_shape_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_shape_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_shape_transform), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform2D<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_shape_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeTransform2D<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetShapeCount(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_shape_count
@@ -2016,9 +2016,9 @@ func (self class) BodyGetShapeCount(body RID.Any) int64 { //gd:PhysicsServer2D.b
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_shape_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_shape_count), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2032,9 +2032,9 @@ func (self class) BodyGetShape(body RID.Any, shape_idx int64) RID.Any { //gd:Phy
 	}{body, shape_idx}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.body_get_shape), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.body_get_shape, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.body_get_shape), gdunsafe.Shape(gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.body_get_shape, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2048,9 +2048,9 @@ func (self class) BodyGetShapeTransform(body RID.Any, shape_idx int64) Transform
 	}{body, shape_idx}
 	var r_made Transform2D.OriginXY
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](gdcast.Method(methods.body_get_shape_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Transform2D.OriginXY](methods.body_get_shape_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](gdcast.Method(methods.body_get_shape_transform), gdunsafe.Shape(gdextension.SizeTransform2D|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Transform2D.OriginXY](methods.body_get_shape_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2063,18 +2063,18 @@ func (self class) BodyRemoveShape(body RID.Any, shape_idx int64) { //gd:PhysicsS
 		shape_idx int64
 	}{body, shape_idx}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_remove_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_remove_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_remove_shape), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_remove_shape, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyClearShapes(body RID.Any) { //gd:PhysicsServer2D.body_clear_shapes
 	once.Do(singleton)
 	r_args := struct{ body RID.Any }{body}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_clear_shapes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_clear_shapes), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetShapeDisabled(body RID.Any, shape_idx int64, disabled bool) { //gd:PhysicsServer2D.body_set_shape_disabled
@@ -2085,9 +2085,9 @@ func (self class) BodySetShapeDisabled(body RID.Any, shape_idx int64, disabled b
 		disabled  bool
 	}{body, shape_idx, disabled}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_shape_disabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_shape_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_shape_disabled), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_shape_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetShapeAsOneWayCollision(body RID.Any, shape_idx int64, enable bool, margin float64, direction Vector2.XY) { //gd:PhysicsServer2D.body_set_shape_as_one_way_collision
@@ -2100,9 +2100,9 @@ func (self class) BodySetShapeAsOneWayCollision(body RID.Any, shape_idx int64, e
 		direction Vector2.XY
 	}{body, shape_idx, enable, margin, direction}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_shape_as_one_way_collision), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeVector2<<20)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_shape_as_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_shape_as_one_way_collision), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeVector2<<20)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_shape_as_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyAttachObjectInstanceId(body RID.Any, id int64) { //gd:PhysicsServer2D.body_attach_object_instance_id
@@ -2112,9 +2112,9 @@ func (self class) BodyAttachObjectInstanceId(body RID.Any, id int64) { //gd:Phys
 		id   int64
 	}{body, id}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_attach_object_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_attach_object_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_attach_object_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_attach_object_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetObjectInstanceId(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_object_instance_id
@@ -2122,9 +2122,9 @@ func (self class) BodyGetObjectInstanceId(body RID.Any) int64 { //gd:PhysicsServ
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_object_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_object_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_object_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_object_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2137,9 +2137,9 @@ func (self class) BodyAttachCanvasInstanceId(body RID.Any, id int64) { //gd:Phys
 		id   int64
 	}{body, id}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_attach_canvas_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_attach_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_attach_canvas_instance_id), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_attach_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetCanvasInstanceId(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_canvas_instance_id
@@ -2147,9 +2147,9 @@ func (self class) BodyGetCanvasInstanceId(body RID.Any) int64 { //gd:PhysicsServ
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_canvas_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_canvas_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_canvas_instance_id), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_canvas_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2162,9 +2162,9 @@ func (self class) BodySetContinuousCollisionDetectionMode(body RID.Any, mode CCD
 		mode CCDMode
 	}{body, mode}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_continuous_collision_detection_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_continuous_collision_detection_mode, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_continuous_collision_detection_mode), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_continuous_collision_detection_mode, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetContinuousCollisionDetectionMode(body RID.Any) CCDMode { //gd:PhysicsServer2D.body_get_continuous_collision_detection_mode
@@ -2172,9 +2172,9 @@ func (self class) BodyGetContinuousCollisionDetectionMode(body RID.Any) CCDMode 
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_continuous_collision_detection_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_continuous_collision_detection_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_continuous_collision_detection_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_continuous_collision_detection_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[CCDMode](r_made)
 	var ret = r_ret
@@ -2187,9 +2187,9 @@ func (self class) BodySetCollisionLayer(body RID.Any, layer int64) { //gd:Physic
 		layer int64
 	}{body, layer}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_collision_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_collision_layer), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetCollisionLayer(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_collision_layer
@@ -2197,9 +2197,9 @@ func (self class) BodyGetCollisionLayer(body RID.Any) int64 { //gd:PhysicsServer
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_collision_layer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_collision_layer), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2212,9 +2212,9 @@ func (self class) BodySetCollisionMask(body RID.Any, mask int64) { //gd:PhysicsS
 		mask int64
 	}{body, mask}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_collision_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_collision_mask), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetCollisionMask(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_collision_mask
@@ -2222,9 +2222,9 @@ func (self class) BodyGetCollisionMask(body RID.Any) int64 { //gd:PhysicsServer2
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_collision_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_collision_mask), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2237,9 +2237,9 @@ func (self class) BodySetCollisionPriority(body RID.Any, priority float64) { //g
 		priority float64
 	}{body, priority}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_collision_priority), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_collision_priority), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetCollisionPriority(body RID.Any) float64 { //gd:PhysicsServer2D.body_get_collision_priority
@@ -2247,9 +2247,9 @@ func (self class) BodyGetCollisionPriority(body RID.Any) float64 { //gd:PhysicsS
 	r_args := struct{ body RID.Any }{body}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.body_get_collision_priority), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.body_get_collision_priority, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.body_get_collision_priority), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.body_get_collision_priority, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2263,9 +2263,9 @@ func (self class) BodySetParam(body RID.Any, param BodyParameter, value variant.
 		value gdunsafe.Variant
 	}{body, param, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(value)
 }
@@ -2277,9 +2277,9 @@ func (self class) BodyGetParam(body RID.Any, param BodyParameter) variant.Any { 
 	}{body, param}
 	var r_made gdunsafe.Variant
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.body_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](methods.body_get_param, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.body_get_param), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.body_get_param, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -2289,9 +2289,9 @@ func (self class) BodyResetMassProperties(body RID.Any) { //gd:PhysicsServer2D.b
 	once.Do(singleton)
 	r_args := struct{ body RID.Any }{body}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_reset_mass_properties), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_reset_mass_properties, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_reset_mass_properties), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_reset_mass_properties, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetState(body RID.Any, state BodyState, value variant.Any) { //gd:PhysicsServer2D.body_set_state
@@ -2302,9 +2302,9 @@ func (self class) BodySetState(body RID.Any, state BodyState, value variant.Any)
 		value gdunsafe.Variant
 	}{body, state, pointers.Get(gd.InternalVariant(value))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_state), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_state, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_state), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_state, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(value)
 }
@@ -2316,9 +2316,9 @@ func (self class) BodyGetState(body RID.Any, state BodyState) variant.Any { //gd
 	}{body, state}
 	var r_made gdunsafe.Variant
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](gdcast.Method(methods.body_get_state), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Variant](methods.body_get_state, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.body_get_state), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.body_get_state, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
@@ -2331,9 +2331,9 @@ func (self class) BodyApplyCentralImpulse(body RID.Any, impulse Vector2.XY) { //
 		impulse Vector2.XY
 	}{body, impulse}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_central_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_central_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_central_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_central_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyApplyTorqueImpulse(body RID.Any, impulse float64) { //gd:PhysicsServer2D.body_apply_torque_impulse
@@ -2343,9 +2343,9 @@ func (self class) BodyApplyTorqueImpulse(body RID.Any, impulse float64) { //gd:P
 		impulse float64
 	}{body, impulse}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_torque_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_torque_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_torque_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_torque_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyApplyImpulse(body RID.Any, impulse Vector2.XY, position Vector2.XY) { //gd:PhysicsServer2D.body_apply_impulse
@@ -2356,9 +2356,9 @@ func (self class) BodyApplyImpulse(body RID.Any, impulse Vector2.XY, position Ve
 		position Vector2.XY
 	}{body, impulse, position}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_impulse), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyApplyCentralForce(body RID.Any, force Vector2.XY) { //gd:PhysicsServer2D.body_apply_central_force
@@ -2368,9 +2368,9 @@ func (self class) BodyApplyCentralForce(body RID.Any, force Vector2.XY) { //gd:P
 		force Vector2.XY
 	}{body, force}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_central_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_central_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyApplyForce(body RID.Any, force Vector2.XY, position Vector2.XY) { //gd:PhysicsServer2D.body_apply_force
@@ -2381,9 +2381,9 @@ func (self class) BodyApplyForce(body RID.Any, force Vector2.XY, position Vector
 		position Vector2.XY
 	}{body, force, position}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyApplyTorque(body RID.Any, torque float64) { //gd:PhysicsServer2D.body_apply_torque
@@ -2393,9 +2393,9 @@ func (self class) BodyApplyTorque(body RID.Any, torque float64) { //gd:PhysicsSe
 		torque float64
 	}{body, torque}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_apply_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_apply_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_apply_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_apply_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyAddConstantCentralForce(body RID.Any, force Vector2.XY) { //gd:PhysicsServer2D.body_add_constant_central_force
@@ -2405,9 +2405,9 @@ func (self class) BodyAddConstantCentralForce(body RID.Any, force Vector2.XY) { 
 		force Vector2.XY
 	}{body, force}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_add_constant_central_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_add_constant_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_add_constant_central_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_add_constant_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyAddConstantForce(body RID.Any, force Vector2.XY, position Vector2.XY) { //gd:PhysicsServer2D.body_add_constant_force
@@ -2418,9 +2418,9 @@ func (self class) BodyAddConstantForce(body RID.Any, force Vector2.XY, position 
 		position Vector2.XY
 	}{body, force, position}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_add_constant_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_add_constant_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_add_constant_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_add_constant_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyAddConstantTorque(body RID.Any, torque float64) { //gd:PhysicsServer2D.body_add_constant_torque
@@ -2430,9 +2430,9 @@ func (self class) BodyAddConstantTorque(body RID.Any, torque float64) { //gd:Phy
 		torque float64
 	}{body, torque}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_add_constant_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_add_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_add_constant_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_add_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetConstantForce(body RID.Any, force Vector2.XY) { //gd:PhysicsServer2D.body_set_constant_force
@@ -2442,9 +2442,9 @@ func (self class) BodySetConstantForce(body RID.Any, force Vector2.XY) { //gd:Ph
 		force Vector2.XY
 	}{body, force}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_constant_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_constant_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_constant_force), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_constant_force, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetConstantForce(body RID.Any) Vector2.XY { //gd:PhysicsServer2D.body_get_constant_force
@@ -2452,9 +2452,9 @@ func (self class) BodyGetConstantForce(body RID.Any) Vector2.XY { //gd:PhysicsSe
 	r_args := struct{ body RID.Any }{body}
 	var r_made Vector2.XY
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Vector2.XY](gdcast.Method(methods.body_get_constant_force), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[Vector2.XY](methods.body_get_constant_force, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](gdcast.Method(methods.body_get_constant_force), gdunsafe.Shape(gdextension.SizeVector2|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[Vector2.XY](methods.body_get_constant_force, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2467,9 +2467,9 @@ func (self class) BodySetConstantTorque(body RID.Any, torque float64) { //gd:Phy
 		torque float64
 	}{body, torque}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_constant_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_constant_torque), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetConstantTorque(body RID.Any) float64 { //gd:PhysicsServer2D.body_get_constant_torque
@@ -2477,9 +2477,9 @@ func (self class) BodyGetConstantTorque(body RID.Any) float64 { //gd:PhysicsServ
 	r_args := struct{ body RID.Any }{body}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.body_get_constant_torque), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.body_get_constant_torque, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.body_get_constant_torque), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.body_get_constant_torque, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2492,9 +2492,9 @@ func (self class) BodySetAxisVelocity(body RID.Any, axis_velocity Vector2.XY) { 
 		axis_velocity Vector2.XY
 	}{body, axis_velocity}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_axis_velocity), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_axis_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_axis_velocity), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_axis_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyAddCollisionException(body RID.Any, excepted_body RID.Any) { //gd:PhysicsServer2D.body_add_collision_exception
@@ -2504,9 +2504,9 @@ func (self class) BodyAddCollisionException(body RID.Any, excepted_body RID.Any)
 		excepted_body RID.Any
 	}{body, excepted_body}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_add_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_add_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_add_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_add_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyRemoveCollisionException(body RID.Any, excepted_body RID.Any) { //gd:PhysicsServer2D.body_remove_collision_exception
@@ -2516,9 +2516,9 @@ func (self class) BodyRemoveCollisionException(body RID.Any, excepted_body RID.A
 		excepted_body RID.Any
 	}{body, excepted_body}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_remove_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_remove_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_remove_collision_exception), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_remove_collision_exception, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodySetMaxContactsReported(body RID.Any, amount int64) { //gd:PhysicsServer2D.body_set_max_contacts_reported
@@ -2528,9 +2528,9 @@ func (self class) BodySetMaxContactsReported(body RID.Any, amount int64) { //gd:
 		amount int64
 	}{body, amount}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_max_contacts_reported), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_max_contacts_reported, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_max_contacts_reported), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_max_contacts_reported, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyGetMaxContactsReported(body RID.Any) int64 { //gd:PhysicsServer2D.body_get_max_contacts_reported
@@ -2538,9 +2538,9 @@ func (self class) BodyGetMaxContactsReported(body RID.Any) int64 { //gd:PhysicsS
 	r_args := struct{ body RID.Any }{body}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.body_get_max_contacts_reported), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.body_get_max_contacts_reported, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.body_get_max_contacts_reported), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.body_get_max_contacts_reported, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2553,9 +2553,9 @@ func (self class) BodySetOmitForceIntegration(body RID.Any, enable bool) { //gd:
 		enable bool
 	}{body, enable}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_omit_force_integration), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_omit_force_integration, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_omit_force_integration), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_omit_force_integration, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) BodyIsOmittingForceIntegration(body RID.Any) bool { //gd:PhysicsServer2D.body_is_omitting_force_integration
@@ -2563,9 +2563,9 @@ func (self class) BodyIsOmittingForceIntegration(body RID.Any) bool { //gd:Physi
 	r_args := struct{ body RID.Any }{body}
 	var r_made bool
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.body_is_omitting_force_integration), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.body_is_omitting_force_integration, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.body_is_omitting_force_integration), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.body_is_omitting_force_integration, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2578,9 +2578,9 @@ func (self class) BodySetStateSyncCallback(body RID.Any, callable Callable.Funct
 		callable gdunsafe.Callable
 	}{body, pointers.Get(gd.InternalCallable(callable))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_state_sync_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_state_sync_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_state_sync_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_state_sync_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(callable)
 }
@@ -2592,9 +2592,9 @@ func (self class) BodySetForceIntegrationCallback(body RID.Any, callable Callabl
 		userdata gdunsafe.Variant
 	}{body, pointers.Get(gd.InternalCallable(callable)), pointers.Get(gd.InternalVariant(userdata))}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.body_set_force_integration_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.body_set_force_integration_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.body_set_force_integration_callback), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8)|(gdextension.SizeVariant<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.body_set_force_integration_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	}
 	runtime.KeepAlive(callable)
 	runtime.KeepAlive(userdata)
@@ -2608,9 +2608,9 @@ func (self class) BodyTestMotion(body RID.Any, parameters [1]gdclass.PhysicsTest
 	}{body, gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsTestMotionParameters2D(parameters[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsTestMotionResult2D(result[0])[0]))}
 	var r_made bool
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.body_test_motion), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.body_test_motion, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.body_test_motion), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.body_test_motion, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	runtime.KeepAlive(parameters[0].Anchor())
@@ -2623,9 +2623,9 @@ func (self class) BodyGetDirectState(body RID.Any) [1]gdclass.PhysicsDirectBodyS
 	r_args := struct{ body RID.Any }{body}
 	var r_made gdunsafe.Object
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](gdcast.Method(methods.body_get_direct_state), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[gdunsafe.Object](methods.body_get_direct_state, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.body_get_direct_state), gdunsafe.Shape(gdextension.SizeObject|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.body_get_direct_state, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[gdextension.Object](r_made)
 	var ret = [1]gdclass.PhysicsDirectBodyState2D{gdclass.NewPhysicsDirectBodyState2D(gdreference.LetObject(r_ret))}
@@ -2636,9 +2636,9 @@ func (self class) JointCreate() RID.Any { //gd:PhysicsServer2D.joint_create
 	r_args := struct{}{}
 	var r_made RID.Any
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](gdcast.Method(methods.joint_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[RID.Any](methods.joint_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](gdcast.Method(methods.joint_create), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[RID.Any](methods.joint_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2648,9 +2648,9 @@ func (self class) JointClear(joint RID.Any) { //gd:PhysicsServer2D.joint_clear
 	once.Do(singleton)
 	r_args := struct{ joint RID.Any }{joint}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_clear), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_clear, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_clear), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_clear, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) JointSetParam(joint RID.Any, param JointParam, value float64) { //gd:PhysicsServer2D.joint_set_param
@@ -2661,9 +2661,9 @@ func (self class) JointSetParam(joint RID.Any, param JointParam, value float64) 
 		value float64
 	}{joint, param, value}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) JointGetParam(joint RID.Any, param JointParam) float64 { //gd:PhysicsServer2D.joint_get_param
@@ -2674,9 +2674,9 @@ func (self class) JointGetParam(joint RID.Any, param JointParam) float64 { //gd:
 	}{joint, param}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2689,9 +2689,9 @@ func (self class) JointDisableCollisionsBetweenBodies(joint RID.Any, disable boo
 		disable bool
 	}{joint, disable}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_disable_collisions_between_bodies), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_disable_collisions_between_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_disable_collisions_between_bodies), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_disable_collisions_between_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) JointIsDisabledCollisionsBetweenBodies(joint RID.Any) bool { //gd:PhysicsServer2D.joint_is_disabled_collisions_between_bodies
@@ -2699,9 +2699,9 @@ func (self class) JointIsDisabledCollisionsBetweenBodies(joint RID.Any) bool { /
 	r_args := struct{ joint RID.Any }{joint}
 	var r_made bool
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.joint_is_disabled_collisions_between_bodies), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.joint_is_disabled_collisions_between_bodies, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.joint_is_disabled_collisions_between_bodies), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.joint_is_disabled_collisions_between_bodies, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2716,9 +2716,9 @@ func (self class) JointMakePin(joint RID.Any, anchor Vector2.XY, body_a RID.Any,
 		body_b RID.Any
 	}{joint, anchor, body_a, body_b}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_make_pin), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRID<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_make_pin, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeRID<<16)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_make_pin), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeRID<<16)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_make_pin, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeRID<<16)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) JointMakeGroove(joint RID.Any, groove1_a Vector2.XY, groove2_a Vector2.XY, anchor_b Vector2.XY, body_a RID.Any, body_b RID.Any) { //gd:PhysicsServer2D.joint_make_groove
@@ -2732,9 +2732,9 @@ func (self class) JointMakeGroove(joint RID.Any, groove1_a Vector2.XY, groove2_a
 		body_b    RID.Any
 	}{joint, groove1_a, groove2_a, anchor_b, body_a, body_b}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_make_groove), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)|(gdextension.SizeRID<<20)|(gdextension.SizeRID<<24)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_make_groove, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)|(gdunsafe.ShapeRID<<20)|(gdunsafe.ShapeRID<<24)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_make_groove), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeVector2<<16)|(gdextension.SizeRID<<20)|(gdextension.SizeRID<<24)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_make_groove, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeVector2<<16)|(gdunsafe.ShapeRID<<20)|(gdunsafe.ShapeRID<<24)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) JointMakeDampedSpring(joint RID.Any, anchor_a Vector2.XY, anchor_b Vector2.XY, body_a RID.Any, body_b RID.Any) { //gd:PhysicsServer2D.joint_make_damped_spring
@@ -2747,9 +2747,9 @@ func (self class) JointMakeDampedSpring(joint RID.Any, anchor_a Vector2.XY, anch
 		body_b   RID.Any
 	}{joint, anchor_a, anchor_b, body_a, body_b}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.joint_make_damped_spring), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.joint_make_damped_spring, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeRID<<20)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.joint_make_damped_spring), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeRID<<20)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.joint_make_damped_spring, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeRID<<20)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) PinJointSetFlag(joint RID.Any, flag PinJointFlag, enabled bool) { //gd:PhysicsServer2D.pin_joint_set_flag
@@ -2760,9 +2760,9 @@ func (self class) PinJointSetFlag(joint RID.Any, flag PinJointFlag, enabled bool
 		enabled bool
 	}{joint, flag, enabled}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.pin_joint_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.pin_joint_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.pin_joint_set_flag), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.pin_joint_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) PinJointGetFlag(joint RID.Any, flag PinJointFlag) bool { //gd:PhysicsServer2D.pin_joint_get_flag
@@ -2773,9 +2773,9 @@ func (self class) PinJointGetFlag(joint RID.Any, flag PinJointFlag) bool { //gd:
 	}{joint, flag}
 	var r_made bool
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](gdcast.Method(methods.pin_joint_get_flag), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[bool](methods.pin_joint_get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](gdcast.Method(methods.pin_joint_get_flag), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[bool](methods.pin_joint_get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2789,9 +2789,9 @@ func (self class) PinJointSetParam(joint RID.Any, param PinJointParam, value flo
 		value float64
 	}{joint, param, value}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.pin_joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.pin_joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.pin_joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.pin_joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) PinJointGetParam(joint RID.Any, param PinJointParam) float64 { //gd:PhysicsServer2D.pin_joint_get_param
@@ -2802,9 +2802,9 @@ func (self class) PinJointGetParam(joint RID.Any, param PinJointParam) float64 {
 	}{joint, param}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.pin_joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.pin_joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.pin_joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.pin_joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2818,9 +2818,9 @@ func (self class) DampedSpringJointSetParam(joint RID.Any, param DampedSpringPar
 		value float64
 	}{joint, param, value}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.damped_spring_joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.damped_spring_joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.damped_spring_joint_set_param), gdunsafe.Shape(0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.damped_spring_joint_set_param, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) DampedSpringJointGetParam(joint RID.Any, param DampedSpringParam) float64 { //gd:PhysicsServer2D.damped_spring_joint_get_param
@@ -2831,9 +2831,9 @@ func (self class) DampedSpringJointGetParam(joint RID.Any, param DampedSpringPar
 	}{joint, param}
 	var r_made float64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](gdcast.Method(methods.damped_spring_joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[float64](methods.damped_spring_joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](gdcast.Method(methods.damped_spring_joint_get_param), gdunsafe.Shape(gdextension.SizeFloat|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[float64](methods.damped_spring_joint_get_param, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret
@@ -2844,9 +2844,9 @@ func (self class) JointGetType(joint RID.Any) JointType { //gd:PhysicsServer2D.j
 	r_args := struct{ joint RID.Any }{joint}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.joint_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.joint_get_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.joint_get_type), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.joint_get_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = gdcast.To[JointType](r_made)
 	var ret = r_ret
@@ -2856,18 +2856,18 @@ func (self class) FreeRid(rid RID.Any) { //gd:PhysicsServer2D.free_rid
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.free_rid), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.free_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.free_rid), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.free_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) SetActive(active bool) { //gd:PhysicsServer2D.set_active
 	once.Do(singleton)
 	r_args := struct{ active bool }{active}
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](gdcast.Method(methods.set_active), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	} else {
-		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.set_active), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+		gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	}
 }
 func (self class) GetProcessInfo(process_info ProcessInfo) int64 { //gd:PhysicsServer2D.get_process_info
@@ -2875,9 +2875,9 @@ func (self class) GetProcessInfo(process_info ProcessInfo) int64 { //gd:PhysicsS
 	r_args := struct{ process_info ProcessInfo }{process_info}
 	var r_made int64
 	if gd.PhysicsServer2DThreadSafe.Load() {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](gdcast.Method(methods.get_process_info), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShapedAnywhere[int64](methods.get_process_info, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	} else {
-		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.get_process_info), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+		r_made = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.get_process_info, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	}
 	var r_ret = r_made
 	var ret = r_ret

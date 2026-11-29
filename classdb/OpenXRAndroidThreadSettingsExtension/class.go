@@ -106,7 +106,7 @@ type Instance [1]gdclass.OpenXRAndroidThreadSettingsExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_application_thread_type gdextension.MethodForClass `hash:"1558751158"`
+	set_application_thread_type gdunsafe.Method `hash:"1558751158"`
 }
 
 func init() {
@@ -209,7 +209,7 @@ func (self class) SetApplicationThreadType(thread_type ThreadType, thread_id int
 		thread_type ThreadType
 		thread_id   int64
 	}{thread_type, thread_id}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.set_application_thread_type), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.set_application_thread_type, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

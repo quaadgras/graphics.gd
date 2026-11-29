@@ -111,7 +111,7 @@ type Instance [1]gdclass.OpenXRInteractionProfileEditorBase
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	setup gdextension.MethodForClass `hash:"421962938"`
+	setup gdunsafe.Method `hash:"421962938"`
 }
 
 func init() {
@@ -188,7 +188,7 @@ func (self class) Setup(action_map [1]gdclass.OpenXRActionMap, interaction_profi
 		action_map          gdextension.Object
 		interaction_profile gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRActionMap(action_map[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRInteractionProfile(interaction_profile[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.setup), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.setup, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action_map[0].Anchor())
 	runtime.KeepAlive(interaction_profile[0].Anchor())

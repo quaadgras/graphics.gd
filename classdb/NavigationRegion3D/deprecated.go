@@ -4,13 +4,17 @@
 
 package NavigationRegion3D
 
-import "runtime"
-import "graphics.gd/internal/gdextension"
-import "unsafe"
-import "graphics.gd/internal/gdcast"
-import gdunsafe "graphics.gd"
-import gd "graphics.gd/internal"
-import "graphics.gd/variant/RID"
+import (
+	"runtime"
+	"unsafe"
+
+	"graphics.gd/internal/gdcast"
+
+	gdunsafe "graphics.gd"
+
+	gd "graphics.gd/internal"
+	"graphics.gd/variant/RID"
+)
 
 /*
 Returns the [Resource.ID] of this region on the [NavigationServer3D].
@@ -30,7 +34,7 @@ func (self Instance) GetRegionRid() RID.NavigationRegion3D { //gd:NavigationRegi
 // [GetRid]: https://pkg.go.dev/graphics.gd/classdb/NavigationRegion3D#Instance.GetRid
 func (self class) GetRegionRid() RID.Any { //gd:NavigationRegion3D.get_region_rid
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](gdcast.Method(methods.get_region_rid), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[RID.Any](methods.get_region_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

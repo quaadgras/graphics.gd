@@ -109,9 +109,9 @@ type Instance [1]gdclass.OpenXRRenderModel
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_top_level_path gdextension.MethodForClass `hash:"201670096"`
-	get_render_model   gdextension.MethodForClass `hash:"2944877500"`
-	set_render_model   gdextension.MethodForClass `hash:"2722037293"`
+	get_top_level_path gdunsafe.Method `hash:"201670096"`
+	get_render_model   gdunsafe.Method `hash:"2944877500"`
+	set_render_model   gdunsafe.Method `hash:"2722037293"`
 }
 
 func init() {
@@ -201,21 +201,21 @@ func (self Instance) SetRenderModel(value RID.RenderModel) Instance { //gd:OpenX
 
 func (self class) GetTopLevelPath() String.Readable { //gd:OpenXRRenderModel.get_top_level_path
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](gdcast.Method(methods.get_top_level_path), gdunsafe.Shape(gdextension.SizeString), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.String](methods.get_top_level_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetRenderModel() RID.Any { //gd:OpenXRRenderModel.get_render_model
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_render_model), gdunsafe.Shape(gdextension.SizeRID), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[RID.Any](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_render_model, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRenderModel(render_model RID.Any) { //gd:OpenXRRenderModel.set_render_model
 	r_args := struct{ render_model RID.Any }{render_model}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_render_model), gdunsafe.Shape(0|(gdextension.SizeRID<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_render_model, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

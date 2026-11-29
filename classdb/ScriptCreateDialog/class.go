@@ -123,7 +123,7 @@ type Instance [1]gdclass.ScriptCreateDialog
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	config gdextension.MethodForClass `hash:"869314288"`
+	config gdunsafe.Method `hash:"869314288"`
 }
 
 func init() {
@@ -216,7 +216,7 @@ func (self class) Config(inherits String.Readable, path String.Readable, built_i
 		built_in_enabled bool
 		load_enabled     bool
 	}{pointers.Get(gd.InternalString(inherits)), pointers.Get(gd.InternalString(path)), built_in_enabled, load_enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.config), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.config, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(inherits)
 	runtime.KeepAlive(path)

@@ -117,8 +117,8 @@ type Instance [1]gdclass.XRAnchor3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_size  gdextension.MethodForClass `hash:"3360562783"`
-	get_plane gdextension.MethodForClass `hash:"2753500971"`
+	get_size  gdunsafe.Method `hash:"3360562783"`
+	get_plane gdunsafe.Method `hash:"2753500971"`
 }
 
 func init() {
@@ -199,14 +199,14 @@ func New() Instance {
 
 func (self class) GetSize() Vector3.XYZ { //gd:XRAnchor3D.get_size
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_size), gdunsafe.Shape(gdextension.SizeVector3), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[Vector3.XYZ](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlane() Plane.NormalD { //gd:XRAnchor3D.get_plane
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Plane.NormalD](gdcast.Method(methods.get_plane), gdunsafe.Shape(gdextension.SizePlane), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[Plane.NormalD](methods.get_plane, gdunsafe.Shape(gdunsafe.ShapePlane), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

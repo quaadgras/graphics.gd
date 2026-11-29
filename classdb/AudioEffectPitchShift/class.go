@@ -107,12 +107,12 @@ type Instance [1]gdclass.AudioEffectPitchShift
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_pitch_scale  gdextension.MethodForClass `hash:"373806689"`
-	get_pitch_scale  gdextension.MethodForClass `hash:"1740695150"`
-	set_oversampling gdextension.MethodForClass `hash:"1286410249"`
-	get_oversampling gdextension.MethodForClass `hash:"3905245786"`
-	set_fft_size     gdextension.MethodForClass `hash:"2323518741"`
-	get_fft_size     gdextension.MethodForClass `hash:"2361246789"`
+	set_pitch_scale  gdunsafe.Method `hash:"373806689"`
+	get_pitch_scale  gdunsafe.Method `hash:"1740695150"`
+	set_oversampling gdunsafe.Method `hash:"1286410249"`
+	get_oversampling gdunsafe.Method `hash:"3905245786"`
+	set_fft_size     gdunsafe.Method `hash:"2323518741"`
+	get_fft_size     gdunsafe.Method `hash:"2361246789"`
 }
 
 func init() {
@@ -222,36 +222,36 @@ func (self Instance) SetFftSize(value FFTSize) Instance { //gd:AudioEffectPitchS
 
 func (self class) SetPitchScale(rate float64) { //gd:AudioEffectPitchShift.set_pitch_scale
 	r_args := struct{ rate float64 }{rate}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_pitch_scale), gdunsafe.Shape(0|(gdextension.SizeFloat<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPitchScale() float64 { //gd:AudioEffectPitchShift.get_pitch_scale
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_pitch_scale), gdunsafe.Shape(gdextension.SizeFloat), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[float64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_pitch_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOversampling(amount int64) { //gd:AudioEffectPitchShift.set_oversampling
 	r_args := struct{ amount int64 }{amount}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_oversampling), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversampling() int64 { //gd:AudioEffectPitchShift.get_oversampling
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_oversampling), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_oversampling, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFftSize(size FFTSize) { //gd:AudioEffectPitchShift.set_fft_size
 	r_args := struct{ size FFTSize }{size}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_fft_size), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_fft_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFftSize() FFTSize { //gd:AudioEffectPitchShift.get_fft_size
 	r_args := struct{}{}
-	var r_ret = gdcast.To[FFTSize](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_fft_size), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[FFTSize](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_fft_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

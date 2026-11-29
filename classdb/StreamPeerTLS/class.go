@@ -107,12 +107,12 @@ type Instance [1]gdclass.StreamPeerTLS
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	poll                   gdextension.MethodForClass `hash:"3218959716"`
-	accept_stream          gdextension.MethodForClass `hash:"4292689651"`
-	connect_to_stream      gdextension.MethodForClass `hash:"57169517"`
-	get_status             gdextension.MethodForClass `hash:"1128380576"`
-	get_stream             gdextension.MethodForClass `hash:"2741655269"`
-	disconnect_from_stream gdextension.MethodForClass `hash:"3218959716"`
+	poll                   gdunsafe.Method `hash:"3218959716"`
+	accept_stream          gdunsafe.Method `hash:"4292689651"`
+	connect_to_stream      gdunsafe.Method `hash:"57169517"`
+	get_status             gdunsafe.Method `hash:"1128380576"`
+	get_stream             gdunsafe.Method `hash:"2741655269"`
+	disconnect_from_stream gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -251,7 +251,7 @@ func New() Instance {
 
 func (self class) Poll() { //gd:StreamPeerTLS.poll
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.poll), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AcceptStream(stream [1]gdclass.StreamPeer, server_options [1]gdclass.TLSOptions) Error.Code { //gd:StreamPeerTLS.accept_stream
@@ -259,7 +259,7 @@ func (self class) AcceptStream(stream [1]gdclass.StreamPeer, server_options [1]g
 		stream         gdextension.Object
 		server_options gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetStreamPeer(stream[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(server_options[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.accept_stream), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.accept_stream, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 	runtime.KeepAlive(server_options[0].Anchor())
@@ -272,7 +272,7 @@ func (self class) ConnectToStream(stream [1]gdclass.StreamPeer, common_name Stri
 		common_name    gdunsafe.String
 		client_options gdextension.Object
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetStreamPeer(stream[0])[0])), pointers.Get(gd.InternalString(common_name)), gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(client_options[0])[0]))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.connect_to_stream), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeObject<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.connect_to_stream, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 	runtime.KeepAlive(common_name)
@@ -282,21 +282,21 @@ func (self class) ConnectToStream(stream [1]gdclass.StreamPeer, common_name Stri
 }
 func (self class) GetStatus() Status { //gd:StreamPeerTLS.get_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Status](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStream() [1]gdclass.StreamPeer { //gd:StreamPeerTLS.get_stream
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_stream), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_stream, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeer{gdclass.NewStreamPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) DisconnectFromStream() { //gd:StreamPeerTLS.disconnect_from_stream
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_from_stream), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_from_stream, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsStreamPeerTLS() Advanced                 { return Advanced(o) }

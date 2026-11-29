@@ -115,7 +115,7 @@ type Instance [1]gdclass.EditorResourceTooltipPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	request_thumbnail gdextension.MethodForClass `hash:"3245519720"`
+	request_thumbnail gdunsafe.Method `hash:"3245519720"`
 }
 
 func init() {
@@ -333,7 +333,7 @@ func (self class) RequestThumbnail(path String.Readable, control [1]gdclass.Text
 		path    gdunsafe.String
 		control gdextension.Object
 	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetTextureRect(control[0])[0]))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.request_thumbnail), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.request_thumbnail, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(control[0].Anchor())

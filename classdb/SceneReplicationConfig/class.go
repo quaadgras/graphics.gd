@@ -101,19 +101,19 @@ type Instance [1]gdclass.SceneReplicationConfig
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_properties                gdextension.MethodForClass `hash:"3995934104"`
-	add_property                  gdextension.MethodForClass `hash:"4094619021"`
-	has_property                  gdextension.MethodForClass `hash:"861721659"`
-	remove_property               gdextension.MethodForClass `hash:"1348162250"`
-	property_get_index            gdextension.MethodForClass `hash:"1382022557"`
-	property_get_spawn            gdextension.MethodForClass `hash:"3456846888"`
-	property_set_spawn            gdextension.MethodForClass `hash:"3868023870"`
-	property_get_replication_mode gdextension.MethodForClass `hash:"2870606336"`
-	property_set_replication_mode gdextension.MethodForClass `hash:"3200083865"`
-	property_get_sync             gdextension.MethodForClass `hash:"3456846888"`
-	property_set_sync             gdextension.MethodForClass `hash:"3868023870"`
-	property_get_watch            gdextension.MethodForClass `hash:"3456846888"`
-	property_set_watch            gdextension.MethodForClass `hash:"3868023870"`
+	get_properties                gdunsafe.Method `hash:"3995934104"`
+	add_property                  gdunsafe.Method `hash:"4094619021"`
+	has_property                  gdunsafe.Method `hash:"861721659"`
+	remove_property               gdunsafe.Method `hash:"1348162250"`
+	property_get_index            gdunsafe.Method `hash:"1382022557"`
+	property_get_spawn            gdunsafe.Method `hash:"3456846888"`
+	property_set_spawn            gdunsafe.Method `hash:"3868023870"`
+	property_get_replication_mode gdunsafe.Method `hash:"2870606336"`
+	property_set_replication_mode gdunsafe.Method `hash:"3200083865"`
+	property_get_sync             gdunsafe.Method `hash:"3456846888"`
+	property_set_sync             gdunsafe.Method `hash:"3868023870"`
+	property_get_watch            gdunsafe.Method `hash:"3456846888"`
+	property_set_watch            gdunsafe.Method `hash:"3868023870"`
 }
 
 func init() {
@@ -265,7 +265,7 @@ func New() Instance {
 
 func (self class) GetProperties() Array.Contains[Path.ToNode] { //gd:SceneReplicationConfig.get_properties
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_properties), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_properties, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
@@ -275,13 +275,13 @@ func (self class) AddProperty(path Path.ToNode, index int64) { //gd:SceneReplica
 		path  gdunsafe.NodePath
 		index int64
 	}{pointers.Get(gd.InternalNodePath(path)), index}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_property), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_property, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) HasProperty(path Path.ToNode) bool { //gd:SceneReplicationConfig.has_property
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_property), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_property, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -289,13 +289,13 @@ func (self class) HasProperty(path Path.ToNode) bool { //gd:SceneReplicationConf
 }
 func (self class) RemoveProperty(path Path.ToNode) { //gd:SceneReplicationConfig.remove_property
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_property), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_property, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) PropertyGetIndex(path Path.ToNode) int64 { //gd:SceneReplicationConfig.property_get_index
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.property_get_index), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.property_get_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -303,7 +303,7 @@ func (self class) PropertyGetIndex(path Path.ToNode) int64 { //gd:SceneReplicati
 }
 func (self class) PropertyGetSpawn(path Path.ToNode) bool { //gd:SceneReplicationConfig.property_get_spawn
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.property_get_spawn), gdunsafe.Shape(gdextension.SizeBool|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.property_get_spawn, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -314,13 +314,13 @@ func (self class) PropertySetSpawn(path Path.ToNode, enabled bool) { //gd:SceneR
 		path    gdunsafe.NodePath
 		enabled bool
 	}{pointers.Get(gd.InternalNodePath(path)), enabled}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_spawn), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeBool<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.property_set_spawn, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) PropertyGetReplicationMode(path Path.ToNode) ReplicationMode { //gd:SceneReplicationConfig.property_get_replication_mode
 	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
-	var r_ret = gdcast.To[ReplicationMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.property_get_replication_mode), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeNodePath<<4)), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[ReplicationMode](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.property_get_replication_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
@@ -331,7 +331,7 @@ func (self class) PropertySetReplicationMode(path Path.ToNode, mode ReplicationM
 		path gdunsafe.NodePath
 		mode ReplicationMode
 	}{pointers.Get(gd.InternalNodePath(path)), mode}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.property_set_replication_mode), gdunsafe.Shape(0|(gdextension.SizeNodePath<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.property_set_replication_mode, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }

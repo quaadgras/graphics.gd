@@ -107,12 +107,12 @@ type Instance [1]gdclass.VisualShaderNodeDerivativeFunc
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_op_type   gdextension.MethodForClass `hash:"377800221"`
-	get_op_type   gdextension.MethodForClass `hash:"3997800514"`
-	set_function  gdextension.MethodForClass `hash:"1944704156"`
-	get_function  gdextension.MethodForClass `hash:"2389093396"`
-	set_precision gdextension.MethodForClass `hash:"797270566"`
-	get_precision gdextension.MethodForClass `hash:"3822547323"`
+	set_op_type   gdunsafe.Method `hash:"377800221"`
+	get_op_type   gdunsafe.Method `hash:"3997800514"`
+	set_function  gdunsafe.Method `hash:"1944704156"`
+	get_function  gdunsafe.Method `hash:"2389093396"`
+	set_precision gdunsafe.Method `hash:"797270566"`
+	get_precision gdunsafe.Method `hash:"3822547323"`
 }
 
 func init() {
@@ -218,36 +218,36 @@ func (self Instance) SetPrecision(value Precision) Instance { //gd:VisualShaderN
 
 func (self class) SetOpType(atype OpType) { //gd:VisualShaderNodeDerivativeFunc.set_op_type
 	r_args := struct{ atype OpType }{atype}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_op_type), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOpType() OpType { //gd:VisualShaderNodeDerivativeFunc.get_op_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_op_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[OpType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_op_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFunction(fn Function) { //gd:VisualShaderNodeDerivativeFunc.set_function
 	r_args := struct{ fn Function }{fn}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_function), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFunction() Function { //gd:VisualShaderNodeDerivativeFunc.get_function
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Function](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_function), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Function](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_function, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrecision(precision Precision) { //gd:VisualShaderNodeDerivativeFunc.set_precision
 	r_args := struct{ precision Precision }{precision}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_precision), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrecision() Precision { //gd:VisualShaderNodeDerivativeFunc.get_precision
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Precision](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_precision), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Precision](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_precision, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

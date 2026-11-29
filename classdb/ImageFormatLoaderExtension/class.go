@@ -112,8 +112,8 @@ type Instance [1]gdclass.ImageFormatLoaderExtension
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_format_loader    gdextension.MethodForClass `hash:"3218959716"`
-	remove_format_loader gdextension.MethodForClass `hash:"3218959716"`
+	add_format_loader    gdunsafe.Method `hash:"3218959716"`
+	remove_format_loader gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -287,12 +287,12 @@ func (class) _load_image(impl func(ptr gdclass.Receiver, image [1]gdclass.Image,
 
 func (self class) AddFormatLoader() { //gd:ImageFormatLoaderExtension.add_format_loader
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_format_loader), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_format_loader, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveFormatLoader() { //gd:ImageFormatLoaderExtension.remove_format_loader
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.remove_format_loader), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.remove_format_loader, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsImageFormatLoaderExtension() Advanced         { return Advanced(o) }

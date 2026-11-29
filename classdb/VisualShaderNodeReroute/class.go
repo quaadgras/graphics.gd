@@ -107,7 +107,7 @@ type Instance [1]gdclass.VisualShaderNodeReroute
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_port_type gdextension.MethodForClass `hash:"1287173294"`
+	get_port_type gdunsafe.Method `hash:"1287173294"`
 }
 
 func init() {
@@ -178,7 +178,7 @@ func (self Instance) PortType() VisualShaderNode.PortType { //gd:VisualShaderNod
 
 func (self class) GetPortType() VisualShaderNode.PortType { //gd:VisualShaderNodeReroute.get_port_type
 	r_args := struct{}{}
-	var r_ret = gdcast.To[VisualShaderNode.PortType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_port_type), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[VisualShaderNode.PortType](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_port_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

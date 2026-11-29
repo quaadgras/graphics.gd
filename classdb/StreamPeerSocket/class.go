@@ -106,9 +106,9 @@ type Instance [1]gdclass.StreamPeerSocket
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	poll                 gdextension.MethodForClass `hash:"166280745"`
-	get_status           gdextension.MethodForClass `hash:"1156122502"`
-	disconnect_from_host gdextension.MethodForClass `hash:"3218959716"`
+	poll                 gdunsafe.Method `hash:"166280745"`
+	get_status           gdunsafe.Method `hash:"1156122502"`
+	disconnect_from_host gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -198,21 +198,21 @@ func New() Instance {
 
 func (self class) Poll() Error.Code { //gd:StreamPeerSocket.poll
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.poll), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.poll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetStatus() Status { //gd:StreamPeerSocket.get_status
 	r_args := struct{}{}
-	var r_ret = gdcast.To[Status](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_status), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[Status](jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DisconnectFromHost() { //gd:StreamPeerSocket.disconnect_from_host
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.disconnect_from_host), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.disconnect_from_host, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsStreamPeerSocket() Advanced              { return Advanced(o) }

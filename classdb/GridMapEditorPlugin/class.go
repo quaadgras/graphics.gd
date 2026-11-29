@@ -110,14 +110,14 @@ type Instance [1]gdclass.GridMapEditorPlugin
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	get_current_grid_map      gdextension.MethodForClass `hash:"1184264483"`
-	set_selection             gdextension.MethodForClass `hash:"3659408297"`
-	clear_selection           gdextension.MethodForClass `hash:"3218959716"`
-	get_selection             gdextension.MethodForClass `hash:"1068685055"`
-	has_selection             gdextension.MethodForClass `hash:"36873697"`
-	get_selected_cells        gdextension.MethodForClass `hash:"3995934104"`
-	set_selected_palette_item gdextension.MethodForClass `hash:"998575451"`
-	get_selected_palette_item gdextension.MethodForClass `hash:"3905245786"`
+	get_current_grid_map      gdunsafe.Method `hash:"1184264483"`
+	set_selection             gdunsafe.Method `hash:"3659408297"`
+	clear_selection           gdunsafe.Method `hash:"3218959716"`
+	get_selection             gdunsafe.Method `hash:"1068685055"`
+	has_selection             gdunsafe.Method `hash:"36873697"`
+	get_selected_cells        gdunsafe.Method `hash:"3995934104"`
+	set_selected_palette_item gdunsafe.Method `hash:"998575451"`
+	get_selected_palette_item gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
@@ -272,7 +272,7 @@ func New() Instance {
 
 func (self class) GetCurrentGridMap() [1]gdclass.GridMap { //gd:GridMapEditorPlugin.get_current_grid_map
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_current_grid_map), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Object](methods.get_current_grid_map, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.GridMap{gdclass.NewGridMap(gdreference.LetObject(r_ret))}
 	return ret
@@ -282,43 +282,43 @@ func (self class) SetSelection(begin Vector3i.XYZ, end Vector3i.XYZ) { //gd:Grid
 		begin Vector3i.XYZ
 		end   Vector3i.XYZ
 	}{begin, end}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_selection), gdunsafe.Shape(0|(gdextension.SizeVector3i<<4)|(gdextension.SizeVector3i<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_selection, gdunsafe.Shape(0|(gdunsafe.ShapeVector3i<<4)|(gdunsafe.ShapeVector3i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearSelection() { //gd:GridMapEditorPlugin.clear_selection
 	r_args := struct{}{}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.clear_selection), gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.clear_selection, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelection() AABB.PositionSize { //gd:GridMapEditorPlugin.get_selection
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[AABB.PositionSize](gdcast.Method(methods.get_selection), gdunsafe.Shape(gdextension.SizeAABB), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[AABB.PositionSize](methods.get_selection, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSelection() bool { //gd:GridMapEditorPlugin.has_selection
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](gdcast.Method(methods.has_selection), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[bool](methods.has_selection, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedCells() Array.Any { //gd:GridMapEditorPlugin.get_selected_cells
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](gdcast.Method(methods.get_selected_cells), gdunsafe.Shape(gdextension.SizeArray), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[gdunsafe.Array](methods.get_selected_cells, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetSelectedPaletteItem(item int64) { //gd:GridMapEditorPlugin.set_selected_palette_item
 	r_args := struct{ item int64 }{item}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_selected_palette_item), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_selected_palette_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectedPaletteItem() int64 { //gd:GridMapEditorPlugin.get_selected_palette_item
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.get_selected_palette_item), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.get_selected_palette_item, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

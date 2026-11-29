@@ -111,8 +111,8 @@ type Instance [1]gdclass.ResourceImporterOggVorbis
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	load_from_buffer gdextension.MethodForClass `hash:"354904730"`
-	load_from_file   gdextension.MethodForClass `hash:"797568536"`
+	load_from_buffer gdunsafe.Method `hash:"354904730"`
+	load_from_file   gdunsafe.Method `hash:"797568536"`
 }
 
 func init() {

@@ -111,8 +111,8 @@ type Instance [1]gdclass.EditorSceneFormatImporter
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_import_option          gdextension.MethodForClass `hash:"402577236"`
-	add_import_option_advanced gdextension.MethodForClass `hash:"3674075649"`
+	add_import_option          gdunsafe.Method `hash:"402577236"`
+	add_import_option_advanced gdunsafe.Method `hash:"3674075649"`
 }
 
 func init() {
@@ -392,7 +392,7 @@ func (self class) AddImportOption(name String.Readable, value variant.Any) { //g
 		name  gdunsafe.String
 		value gdunsafe.Variant
 	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(value))}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_import_option, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(value)
@@ -406,7 +406,7 @@ func (self class) AddImportOptionAdvanced(atype variant.Type, name String.Readab
 		hint_string   gdunsafe.String
 		usage_flags   int64
 	}{atype, pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalVariant(default_value)), hint, pointers.Get(gd.InternalString(hint_string)), usage_flags}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.add_import_option_advanced), gdunsafe.Shape(0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.add_import_option_advanced, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeVariant<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeString<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(default_value)

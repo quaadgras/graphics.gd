@@ -480,7 +480,7 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 		if method.IsVirtual {
 			continue
 		}
-		fmt.Fprintf(file, "\t%[1]v gdextension.MethodForClass `hash:\"%d\"`\n", fixReserved(method.Name), method.Hash)
+		fmt.Fprintf(file, "\t%[1]v gdunsafe.Method `hash:\"%d\"`\n", fixReserved(method.Name), method.Hash)
 	}
 	fmt.Fprintf(file, "}\n")
 	fmt.Fprintf(file, "func init() {\n")

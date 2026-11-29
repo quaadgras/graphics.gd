@@ -83,7 +83,7 @@ func NotifyClientOptions(method string, params any, client_id int) { //gd:GDScri
 func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScriptLanguageProtocol.get_text_document
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](gdcast.Method(methods.get_text_document), gdunsafe.Shape(gdextension.SizeObject), unsafe.Pointer(&r_args)))
+	var r_ret = gdcast.To[gdextension.Object](gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Object](methods.get_text_document, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args)))
 	var ret = [1]gdclass.GDScriptTextDocument{gdclass.NewGDScriptTextDocument(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
@@ -92,7 +92,7 @@ func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScr
 func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptLanguageProtocol.initialize
 	once.Do(singleton)
 	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](gdcast.Method(methods.initialize), gdunsafe.Shape(gdextension.SizeVariant|(gdextension.SizeDictionary<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[gdunsafe.Variant](methods.initialize, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -102,7 +102,7 @@ func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptL
 func (self class) Initialized(params variant.Any) { //gd:GDScriptLanguageProtocol.initialized
 	once.Do(singleton)
 	r_args := struct{ params gdunsafe.Variant }{pointers.Get(gd.InternalVariant(params))}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.initialized), gdunsafe.Shape(0|(gdextension.SizeVariant<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.initialized, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 }
 
@@ -110,7 +110,7 @@ func (self class) Initialized(params variant.Any) { //gd:GDScriptLanguageProtoco
 func (self class) OnClientConnected() Error.Code { //gd:GDScriptLanguageProtocol.on_client_connected
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](gdcast.Method(methods.on_client_connected), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[int64](methods.on_client_connected, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
@@ -119,7 +119,7 @@ func (self class) OnClientConnected() Error.Code { //gd:GDScriptLanguageProtocol
 func (self class) OnClientDisconnected(client_id int64) { //gd:GDScriptLanguageProtocol.on_client_disconnected
 	once.Do(singleton)
 	r_args := struct{ client_id int64 }{client_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.on_client_disconnected), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.on_client_disconnected, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Might result in unwanted side effects for connected clients.
@@ -130,7 +130,7 @@ func (self class) NotifyClient(method String.Readable, params variant.Any, clien
 		params    gdunsafe.Variant
 		client_id int64
 	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params)), client_id}
-	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](gdcast.Method(methods.notify_client), gdunsafe.Shape(0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	gdcast.Object(gdreference.GetObject(self.AsObject()[0])).CallShaped[struct{}](methods.notify_client, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(params)
 }

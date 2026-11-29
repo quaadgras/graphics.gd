@@ -133,9 +133,9 @@ type Instance [1]gdclass.EditorScript
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_root_node        gdextension.MethodForClass `hash:"1078189570"`
-	get_scene            gdextension.MethodForClass `hash:"3160264692"`
-	get_editor_interface gdextension.MethodForClass `hash:"1976662476"`
+	add_root_node        gdunsafe.Method `hash:"1078189570"`
+	get_scene            gdunsafe.Method `hash:"3160264692"`
+	get_editor_interface gdunsafe.Method `hash:"1976662476"`
 }
 
 func init() {

@@ -112,8 +112,8 @@ type Instance [1]gdclass.ImageTextureLayered
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	create_from_images gdextension.MethodForClass `hash:"2785773503"`
-	update_layer       gdextension.MethodForClass `hash:"3331733361"`
+	create_from_images gdunsafe.Method `hash:"2785773503"`
+	update_layer       gdunsafe.Method `hash:"3331733361"`
 }
 
 func init() {
@@ -242,7 +242,7 @@ func New() Instance {
 
 func (self class) CreateFromImages(images Array.Contains[[1]gdclass.Image]) Error.Code { //gd:ImageTextureLayered.create_from_images
 	r_args := struct{ images gdunsafe.Array }{pointers.Get(gd.InternalArray(images))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.create_from_images), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.create_from_images, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(images)
 	var ret = Error.Code(r_ret)
@@ -253,7 +253,7 @@ func (self class) UpdateLayer(image [1]gdclass.Image, layer int64) { //gd:ImageT
 		image gdextension.Object
 		layer int64
 	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0])), layer}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.update_layer), gdunsafe.Shape(0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.update_layer, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image[0].Anchor())
 }

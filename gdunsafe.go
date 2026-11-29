@@ -240,6 +240,10 @@ const (
 // Size returns the size in bytes of the result a shape describes.
 func (shape Shape) Size() int { return int(shapeSizes[shape&0xF]) }
 
+// Alignment returns the alignment in bytes of the result a shape describes,
+// which is where a value of it starts among packed arguments.
+func (shape Shape) Alignment() int { return int(shapeAligns[shape&0xF]) }
+
 // SizeArguments returns the size in bytes of the packed arguments a shape
 // describes: everything after the result, each at its alignment.
 func (shape Shape) SizeArguments() (size int) {

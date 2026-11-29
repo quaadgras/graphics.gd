@@ -111,8 +111,8 @@ type Instance [1]gdclass.CenterContainer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_use_top_left  gdextension.MethodForClass `hash:"2586408642"`
-	is_using_top_left gdextension.MethodForClass `hash:"36873697"`
+	set_use_top_left  gdunsafe.Method `hash:"2586408642"`
+	is_using_top_left gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -194,12 +194,12 @@ func (self Instance) SetUseTopLeft(value bool) Instance { //gd:CenterContainer.u
 
 func (self class) SetUseTopLeft(enable bool) { //gd:CenterContainer.set_use_top_left
 	r_args := struct{ enable bool }{enable}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_use_top_left), gdunsafe.Shape(0|(gdextension.SizeBool<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_use_top_left, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTopLeft() bool { //gd:CenterContainer.is_using_top_left
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.is_using_top_left), gdunsafe.Shape(gdextension.SizeBool), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[bool](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.is_using_top_left, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -137,7 +137,7 @@ type Instance [1]gdclass.MovieWriter
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_writer gdextension.MethodForClass `hash:"4023702871"`
+	add_writer gdunsafe.Method `hash:"4023702871"`
 }
 
 func init() {
@@ -483,7 +483,7 @@ func (class) _write_end(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCa
 
 func (self class) AddWriter(writer [1]gdclass.MovieWriter) { //gd:MovieWriter.add_writer
 	r_args := struct{ writer gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetMovieWriter(writer[0])[0]))}
-	gdcast.Object(0).CallShaped[struct{}](gdcast.Method(methods.add_writer), gdunsafe.Shape(0|(gdextension.SizeObject<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(0).CallShaped[struct{}](methods.add_writer, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(writer[0].Anchor())
 }
 func (o class) AsMovieWriter() Advanced         { return Advanced(o) }

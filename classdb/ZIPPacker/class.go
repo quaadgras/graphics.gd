@@ -126,14 +126,14 @@ type Instance [1]gdclass.ZIPPacker
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	open                  gdextension.MethodForClass `hash:"1936816515"`
-	set_compression_level gdextension.MethodForClass `hash:"1286410249"`
-	get_compression_level gdextension.MethodForClass `hash:"3905245786"`
-	add_directory         gdextension.MethodForClass `hash:"934773537"`
-	start_file            gdextension.MethodForClass `hash:"4260848715"`
-	write_file            gdextension.MethodForClass `hash:"680677267"`
-	close_file            gdextension.MethodForClass `hash:"166280745"`
-	close                 gdextension.MethodForClass `hash:"166280745"`
+	open                  gdunsafe.Method `hash:"1936816515"`
+	set_compression_level gdunsafe.Method `hash:"1286410249"`
+	get_compression_level gdunsafe.Method `hash:"3905245786"`
+	add_directory         gdunsafe.Method `hash:"934773537"`
+	start_file            gdunsafe.Method `hash:"4260848715"`
+	write_file            gdunsafe.Method `hash:"680677267"`
+	close_file            gdunsafe.Method `hash:"166280745"`
+	close                 gdunsafe.Method `hash:"166280745"`
 }
 
 func init() {
@@ -314,7 +314,7 @@ func (self class) Open(path String.Readable, append ZipAppend) Error.Code { //gd
 		path   gdunsafe.String
 		append ZipAppend
 	}{pointers.Get(gd.InternalString(path)), append}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.open), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.open, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -322,12 +322,12 @@ func (self class) Open(path String.Readable, append ZipAppend) Error.Code { //gd
 }
 func (self class) SetCompressionLevel(compression_level int64) { //gd:ZIPPacker.set_compression_level
 	r_args := struct{ compression_level int64 }{compression_level}
-	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](gdcast.Method(methods.set_compression_level), gdunsafe.Shape(0|(gdextension.SizeInt<<4)), unsafe.Pointer(&r_args))
+	gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[struct{}](methods.set_compression_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCompressionLevel() int64 { //gd:ZIPPacker.get_compression_level
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), gdcast.Method(methods.get_compression_level), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = jumponly.Call[int64](gdcast.Object(gd.ObjectChecked(self.AsObject())), methods.get_compression_level, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -338,7 +338,7 @@ func (self class) AddDirectory(path String.Readable, permissions FileAccess.Unix
 		permissions   FileAccess.UnixPermissionFlags
 		modified_time int64
 	}{pointers.Get(gd.InternalString(path)), permissions, modified_time}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.add_directory), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.add_directory, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -350,7 +350,7 @@ func (self class) StartFile(path String.Readable, permissions FileAccess.UnixPer
 		permissions   FileAccess.UnixPermissionFlags
 		modified_time int64
 	}{pointers.Get(gd.InternalString(path)), permissions, modified_time}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.start_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.start_file, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -358,7 +358,7 @@ func (self class) StartFile(path String.Readable, permissions FileAccess.UnixPer
 }
 func (self class) WriteFile(data Packed.Bytes) Error.Code { //gd:ZIPPacker.write_file
 	r_args := struct{ data gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.write_file), gdunsafe.Shape(gdextension.SizeInt|(gdextension.SizePackedArray<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.write_file, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = Error.Code(r_ret)
@@ -366,14 +366,14 @@ func (self class) WriteFile(data Packed.Bytes) Error.Code { //gd:ZIPPacker.write
 }
 func (self class) CloseFile() Error.Code { //gd:ZIPPacker.close_file
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.close_file), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.close_file, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Close() Error.Code { //gd:ZIPPacker.close
 	r_args := struct{}{}
-	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](gdcast.Method(methods.close), gdunsafe.Shape(gdextension.SizeInt), unsafe.Pointer(&r_args))
+	var r_ret = gdcast.Object(gd.ObjectChecked(self.AsObject())).CallShaped[int64](methods.close, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
