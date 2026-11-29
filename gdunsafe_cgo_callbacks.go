@@ -365,8 +365,8 @@ func go_gd_on_callable_argument_count(id C.gd_callable_id) C.int64_t {
 
 // Scripts.
 
-func script(instance C.gd_instance_id) ExtensionScript {
-	impl, _ := instances.Get(untagged(uintptr(instance))).(ExtensionScript)
+func script(instance C.gd_instance_id) ScriptImplementation {
+	impl, _ := instances.Get(untagged(uintptr(instance))).(ScriptImplementation)
 	return impl
 }
 

@@ -552,7 +552,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("hash %d: %v", integer(hash), err)
 		}
 		again := cv.To[gdunsafe.Callable]()
-		if again.Implementation() != gdunsafe.ExtensionCallable(impl) {
+		if again.Implementation() != gdunsafe.CallableImplementation(impl) {
 			t.Fatal("the callable out of the variant is another")
 		}
 		gdunsafe.Free(again)

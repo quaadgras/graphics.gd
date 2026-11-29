@@ -253,7 +253,7 @@ func TestUnsafe(t *testing.T) {
 	t.Run("Callables", func(t *testing.T) {
 		impl := &unsafeCallable{}
 		callable := gdunsafe.NewCallable(impl, 0)
-		if callable.Implementation() != gdunsafe.ExtensionCallable(impl) {
+		if callable.Implementation() != gdunsafe.CallableImplementation(impl) {
 			t.Fatal("Extension")
 		}
 		cv := gdunsafe.NewVariant(callable)
@@ -354,9 +354,9 @@ func (c *unsafeCallable) Call(args gdunsafe.Variants) (gdunsafe.Variant, gdunsaf
 	b := args.Index(1)
 	return gdunsafe.NewVariant(a.To[int64]() + b.To[int64]()), gdunsafe.Error{}
 }
-func (c *unsafeCallable) IsValid() bool                          { return true }
-func (c *unsafeCallable) Hash() uint32                           { return 1 }
-func (c *unsafeCallable) Compare(gdunsafe.ExtensionCallable) int { return 0 }
+func (c *unsafeCallable) IsValid() bool                               { return true }
+func (c *unsafeCallable) Hash() uint32                                { return 1 }
+func (c *unsafeCallable) Compare(gdunsafe.CallableImplementation) int { return 0 }
 func (c *unsafeCallable) UnsafeString() gdunsafe.String {
 	return gdunsafe.UTF8.DecodeString("unsafeCallable")
 }
@@ -376,8 +376,8 @@ func (c *unsafeClass) Create(bool) gdunsafe.Object {
 	obj.SetInstance(c.name, lastUnsafeInstance)
 	return obj
 }
-func (c *unsafeClass) Recreate(gdunsafe.Object) gdunsafe.ExtensionInstance { return nil }
-func (c *unsafeClass) Virtual(gdunsafe.StringName, uint32) gdunsafe.ExtensionFunction {
+func (c *unsafeClass) Recreate(gdunsafe.Object) gdunsafe.InstanceImplementation { return nil }
+func (c *unsafeClass) Virtual(gdunsafe.StringName, uint32) gdunsafe.MethodImplementation {
 	return nil
 }
 func (c *unsafeClass) IsVirtual() bool       { return false }
@@ -405,9 +405,9 @@ func (i *unsafeInstance) Free()                                    { i.freed = t
 
 type unsafeAnswer struct{}
 
-func (unsafeAnswer) PointerCall(_ gdunsafe.ExtensionInstance, _ gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (unsafeAnswer) PointerCall(_ gdunsafe.InstanceImplementation, _ gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	gdunsafe.MutablePointerTo[int64](result).Set(42)
 }
-func (unsafeAnswer) DynamicCall(gdunsafe.ExtensionInstance, gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+func (unsafeAnswer) DynamicCall(gdunsafe.InstanceImplementation, gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
 	return gdunsafe.NewVariant(int64(42)), gdunsafe.Error{}
 }

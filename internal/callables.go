@@ -21,7 +21,7 @@ var callables_hash = maphash.MakeSeed()
 // comparableCallable wraps a Go function together with a stable identity,
 // so that two Godot callables created from the same [CallableType.Function]
 // can be recognized as equal even though the engine holds them separately.
-// It is what the engine calls: a [gdunsafe.ExtensionCallable].
+// It is what the engine calls: a [gdunsafe.CallableImplementation].
 type comparableCallable struct {
 	fn any
 	id any // comparable
@@ -92,7 +92,7 @@ func (callable *comparableCallable) Hash() uint32 {
 	return uint32(maphash.Comparable(callables_hash, callable.id))
 }
 
-func (callable *comparableCallable) Compare(other gdunsafe.ExtensionCallable) int {
+func (callable *comparableCallable) Compare(other gdunsafe.CallableImplementation) int {
 	if b, ok := other.(*comparableCallable); ok {
 		if callable == b || (callable.id != nil && b.id != nil && callable.id == b.id) {
 			return 0

@@ -363,8 +363,8 @@ func web_on_callable_argument_count(id uint32) int64 {
 
 // Scripts.
 
-func webScript(instance uint32) ExtensionScript {
-	impl, _ := instances.Get(untagged(instance)).(ExtensionScript)
+func webScript(instance uint32) ScriptImplementation {
+	impl, _ := instances.Get(untagged(instance)).(ScriptImplementation)
 	return impl
 }
 

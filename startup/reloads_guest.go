@@ -368,7 +368,7 @@ func (c *reloadsCallable) Hash() uint32 {
 	return uint32(stack[0])
 }
 
-func (c *reloadsCallable) Compare(other gdunsafe.ExtensionCallable) int {
+func (c *reloadsCallable) Compare(other gdunsafe.CallableImplementation) int {
 	theirs, ok := other.(*reloadsCallable)
 	g := c.guest()
 	if !ok || g == nil || !theirs.live() {

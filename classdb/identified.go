@@ -31,9 +31,9 @@ func (class classByID) Create(notifyPostInitialize bool) gdunsafe.Object {
 	return extension{}.ClassCreate(class.id, notifyPostInitialize)
 }
 
-func (class classByID) Recreate(gdunsafe.Object) gdunsafe.ExtensionInstance { return nil }
+func (class classByID) Recreate(gdunsafe.Object) gdunsafe.InstanceImplementation { return nil }
 
-func (class classByID) Virtual(name gdunsafe.StringName, hash uint32) gdunsafe.ExtensionFunction {
+func (class classByID) Virtual(name gdunsafe.StringName, hash uint32) gdunsafe.MethodImplementation {
 	if id := (extension{}).ClassVirtual(class.id, name, hash); id != 0 {
 		return virtualByID(id)
 	}
@@ -76,7 +76,7 @@ func (instance *instanceByID) Free() { extension{}.InstanceFree(instance.id) }
 
 // idOf returns the id of the instance a method is called on, 0 for a
 // static method.
-func idOf(instance gdunsafe.ExtensionInstance) uintptr {
+func idOf(instance gdunsafe.InstanceImplementation) uintptr {
 	if known, ok := instance.(*instanceByID); ok && known != nil {
 		return known.id
 	}
@@ -88,10 +88,10 @@ type methodByID uintptr
 
 func (method methodByID) ID() uintptr { return uintptr(method) }
 
-func (method methodByID) PointerCall(instance gdunsafe.ExtensionInstance, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (method methodByID) PointerCall(instance gdunsafe.InstanceImplementation, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	extension{}.PointerCall(idOf(instance), uintptr(method), args, result)
 }
-func (method methodByID) DynamicCall(instance gdunsafe.ExtensionInstance, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+func (method methodByID) DynamicCall(instance gdunsafe.InstanceImplementation, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
 	return extension{}.DynamicCall(idOf(instance), uintptr(method), args)
 }
 
@@ -101,10 +101,10 @@ type virtualByID uintptr
 
 func (virtual virtualByID) ID() uintptr { return uintptr(virtual) }
 
-func (virtual virtualByID) PointerCall(instance gdunsafe.ExtensionInstance, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+func (virtual virtualByID) PointerCall(instance gdunsafe.InstanceImplementation, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
 	extension{}.VirtualCall(idOf(instance), uintptr(virtual), args, result)
 }
-func (virtual virtualByID) DynamicCall(gdunsafe.ExtensionInstance, gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+func (virtual virtualByID) DynamicCall(gdunsafe.InstanceImplementation, gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
 	return gdunsafe.Variant{}, gdunsafe.ErrInvalidMethod()
 }
 

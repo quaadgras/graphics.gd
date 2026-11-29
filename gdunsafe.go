@@ -379,9 +379,9 @@ type Property struct {
 	Meta       uint32       // GDExtensionClassMethodArgumentMetadata, for an argument or result
 }
 
-// ExtensionClass is implemented to add a class to the engine: see
+// ClassImplementation is implemented to add a class to the engine: see
 // [RegisterClass].
-type ExtensionClass interface {
+type ClassImplementation interface {
 	// Parent returns the engine class (or extension class) this one inherits.
 	Parent() Class
 	// Create returns a new instance: an object of the parent class made
@@ -392,10 +392,10 @@ type ExtensionClass interface {
 	// Recreate returns a new instance for an object that already exists,
 	// nil if that is not supported. The engine asks when it reloads the
 	// extension while objects of the class are alive.
-	Recreate(Object) ExtensionInstance
+	Recreate(Object) InstanceImplementation
 	// Virtual returns the function that overrides the named virtual method
 	// of a parent class, nil if the class does not override it.
-	Virtual(name StringName, hash uint32) ExtensionFunction
+	Virtual(name StringName, hash uint32) MethodImplementation
 
 	IsVirtual() bool  // has methods for scripts to override
 	IsAbstract() bool // cannot be instantiated
@@ -406,10 +406,10 @@ type ExtensionClass interface {
 	Icon() String
 }
 
-// ExtensionInstance is implemented by the instances of an [ExtensionClass]
+// InstanceImplementation is implemented by the instances of an [ClassImplementation]
 // and by script instances. If it has a Free() method, that is called when
 // the engine is done with the instance.
-type ExtensionInstance interface {
+type InstanceImplementation interface {
 	// Set sets a property that has no registered setter. It reports whether
 	// the instance has that property.
 	Set(property StringName, value Variant) bool
@@ -435,20 +435,20 @@ type ExtensionInstance interface {
 	Reference(increment bool)
 }
 
-// ExtensionFunction is implemented by the methods of an extension class.
-type ExtensionFunction interface {
+// MethodImplementation is implemented by the methods of an extension class.
+type MethodImplementation interface {
 	// PointerCall is called with one pointer per argument, each to a value
 	// of the argument's own type, and a place for the result.
-	PointerCall(instance ExtensionInstance, args PointerTo[Pointer], result MutablePointer)
+	PointerCall(instance InstanceImplementation, args PointerTo[Pointer], result MutablePointer)
 	// DynamicCall is called with variants that have not been checked. The
 	// result is handed to the engine.
-	DynamicCall(instance ExtensionInstance, args Variants) (Variant, Error)
+	DynamicCall(instance InstanceImplementation, args Variants) (Variant, Error)
 }
 
-// ExtensionCallable is implemented to make a [Callable]: see [NewCallable].
+// CallableImplementation is implemented to make a [Callable]: see [NewCallable].
 // If it has a Free() method, that is called when the engine has dropped its
 // last reference to the callable.
-type ExtensionCallable interface {
+type CallableImplementation interface {
 	// Call calls the callable. The result is handed to the engine.
 	Call(Variants) (Variant, Error)
 	// IsValid reports whether the callable can still be called.
@@ -456,7 +456,7 @@ type ExtensionCallable interface {
 	// Hash returns a hash that is equal for equal callables.
 	Hash() uint32
 	// Compare orders two callables: negative, zero or positive.
-	Compare(ExtensionCallable) int
+	Compare(CallableImplementation) int
 	// UnsafeString returns the callable as text, which the engine frees.
 	UnsafeString() String
 	// ArgumentCount returns how many arguments the callable takes, -1 if
@@ -464,10 +464,10 @@ type ExtensionCallable interface {
 	ArgumentCount() int
 }
 
-// ExtensionScript is implemented by script instances: see
+// ScriptImplementation is implemented by script instances: see
 // [NewScriptInstance].
-type ExtensionScript interface {
-	ExtensionInstance
+type ScriptImplementation interface {
+	InstanceImplementation
 
 	// Owner returns the object the instance is attached to.
 	Owner() Object
@@ -515,10 +515,10 @@ type Association interface {
 }
 
 var (
-	classes      threadsafe.Handles[ExtensionClass, word]
-	instances    threadsafe.Handles[ExtensionInstance, word]
-	functions    threadsafe.Handles[ExtensionFunction, word]
-	callables    threadsafe.Handles[ExtensionCallable, word]
+	classes      threadsafe.Handles[ClassImplementation, word]
+	instances    threadsafe.Handles[InstanceImplementation, word]
+	functions    threadsafe.Handles[MethodImplementation, word]
+	callables    threadsafe.Handles[CallableImplementation, word]
 	associations threadsafe.Handles[Association, word]
 	tasks        threadsafe.Handles[*task, word]
 
@@ -533,9 +533,9 @@ type virtualKey struct {
 	hash  uint32
 }
 
-// ExtensionInstances is an iterator over every live [ExtensionInstance].
-func ExtensionInstances(yield func(ExtensionInstance) bool) {
-	instances.All(func(instance ExtensionInstance) bool {
+// InstanceImplementations is an iterator over every live [InstanceImplementation].
+func InstanceImplementations(yield func(InstanceImplementation) bool) {
+	instances.All(func(instance InstanceImplementation) bool {
 		return instance == nil || yield(instance)
 	})
 }
@@ -1444,14 +1444,16 @@ func (ptr MutablePointer) SetRef(obj Object) { gd_ref_set(ptr, obj.raw) }
 
 // NewCallable returns a callable backed by impl. If owner is not 0 the
 // callable is bound to that object, and is invalid once the object is gone.
-func NewCallable(impl ExtensionCallable, owner ObjectID) (result Callable) {
+func NewCallable(impl CallableImplementation, owner ObjectID) (result Callable) {
 	gd_callable_new(callables.New(impl), uint64(owner), &result)
 	return result
 }
 
 // Implementation returns the implementation of a callable made by
 // [NewCallable], nil for any other callable.
-func (c Callable) Implementation() ExtensionCallable { return callables.Get(gd_callable_get_id(c.raw)) }
+func (c Callable) Implementation() CallableImplementation {
+	return callables.Get(gd_callable_get_id(c.raw))
+}
 
 // Call calls the callable with the arguments, and returns what it returns.
 // What is called can be Go code, a callable made with [NewCallable] say:
@@ -1522,7 +1524,7 @@ func NewMethodList(capacity int) MethodList {
 // zero PropertyList for nothing) and args its arguments, the last of which
 // default to the values given. The list keeps name, result and args
 // without copying them: they must stay valid until the list is freed.
-func (list MethodList) Push(name StringName, fn ExtensionFunction, flags MethodFlags, result, args PropertyList, values ...Variant) {
+func (list MethodList) Push(name StringName, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
 	var handle word
 	if id, ok := idOf(fn); ok {
 		handle = id
@@ -1545,7 +1547,7 @@ func (list MethodList) Free() {
 
 // RegisterClass registers an extension class under a name, which is the
 // Class it returns.
-func RegisterClass(name StringName, class ExtensionClass) Class {
+func RegisterClass(name StringName, class ClassImplementation) Class {
 	id, ok := idOf(class)
 	if !ok {
 		id = tagged(classes.New(class))
@@ -1613,7 +1615,7 @@ func (class Class) RegisterSignal(signal StringName, args PropertyList) {
 
 // SetInstance makes the object an instance of an extension class: the
 // engine then reports on it through the instance.
-func (obj Object) SetInstance(class Class, instance ExtensionInstance) {
+func (obj Object) SetInstance(class Class, instance InstanceImplementation) {
 	if id, ok := idOf(instance); ok {
 		gd_object_set_instance_id(obj.raw, StringName(class).raw, id)
 		return
@@ -1640,7 +1642,7 @@ func (obj Object) Dissociate() { gd_object_dissociate(obj.raw) }
 
 // NewScriptInstance returns a script instance backed by impl, to be
 // attached with [Object.SetScriptInstance].
-func NewScriptInstance(impl ExtensionScript) ScriptInstance {
+func NewScriptInstance(impl ScriptImplementation) ScriptInstance {
 	return ScriptInstance{raw: gd_script_instance_new(tagged(instances.New(impl)))}
 }
 
@@ -1664,8 +1666,8 @@ func (obj Object) SetScriptInstance(instance ScriptInstance) {
 
 // ScriptInstance returns the instance that a script of the given language
 // attached to the object, nil if there is none.
-func (obj Object) ScriptInstance(language Object) ExtensionScript {
-	script, _ := instances.Get(untagged(gd_object_get_script_instance(obj.raw, language.raw))).(ExtensionScript)
+func (obj Object) ScriptInstance(language Object) ScriptImplementation {
+	script, _ := instances.Get(untagged(gd_object_get_script_instance(obj.raw, language.raw))).(ScriptImplementation)
 	return script
 }
 
@@ -1769,7 +1771,7 @@ type Extension interface {
 // told apart from the entries of the tables.
 type extensionByID interface {
 	// ClassCreate returns a new instance of the class: see
-	// [ExtensionClass].
+	// [ClassImplementation].
 	ClassCreate(class uintptr, notifyPostInitialize bool) Object
 	// ClassRecreate returns the id of an instance for an object that
 	// already exists, 0 if that is not supported.
@@ -1779,7 +1781,7 @@ type extensionByID interface {
 	// ask more than once.
 	ClassVirtual(class uintptr, name StringName, hash uint32) uintptr
 
-	// The following are as the methods of [ExtensionInstance].
+	// The following are as the methods of [InstanceImplementation].
 	InstanceSet(instance uintptr, property StringName, value Variant) bool
 	InstanceGet(instance uintptr, property StringName) (Variant, bool)
 	InstancePropertyList(instance uintptr) PropertyList
