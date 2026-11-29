@@ -986,20 +986,20 @@ func gd_object_set_instance(object, class_name, instance uintptr) {
 	defer threadcheck.LeaveCall()
 	C.gd_object_set_instance(cObject(object), cName(class_name), C.gd_instance_id(instance))
 }
-func gd_object_set_binding(object, binding uintptr) {
+func gd_object_associate(object, association uintptr) {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	C.gd_object_set_binding(cObject(object), C.gd_binding_id(binding))
+	C.gd_object_associate(cObject(object), C.gd_association_id(association))
 }
-func gd_object_get_binding(object uintptr, create bool) uintptr {
+func gd_object_association(object uintptr, create bool) uintptr {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	return uintptr(C.gd_object_get_binding(cObject(object), C.bool(create)))
+	return uintptr(C.gd_object_association(cObject(object), C.bool(create)))
 }
-func gd_object_free_binding(object uintptr) {
+func gd_object_dissociate(object uintptr) {
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
-	C.gd_object_free_binding(cObject(object))
+	C.gd_object_dissociate(cObject(object))
 }
 
 // Extension scripts.

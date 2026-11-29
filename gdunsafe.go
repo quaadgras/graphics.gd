@@ -1556,18 +1556,18 @@ func (obj Object) SetInstance(class Class, instance ExtensionInstance) {
 
 // Associate associates the object with what the extension keeps for it.
 func (obj Object) Associate(association Association) {
-	gd_object_set_binding(obj.raw, associations.New(association))
+	gd_object_associate(obj.raw, associations.New(association))
 }
 
 // Association returns what the object is associated with, nil if nothing.
 // With create, an object without an association is given the one that
 // [Extension.NewAssociation] returns for it.
 func (obj Object) Association(create bool) Association {
-	return associations.Get(gd_object_get_binding(obj.raw, create))
+	return associations.Get(gd_object_association(obj.raw, create))
 }
 
 // Dissociate ends the object's association, after its Removed is called.
-func (obj Object) Dissociate() { gd_object_free_binding(obj.raw) }
+func (obj Object) Dissociate() { gd_object_dissociate(obj.raw) }
 
 // Extension scripts.
 
@@ -1774,7 +1774,7 @@ func idOf(value any) (word, bool) {
 
 // instanceID returns the id of the object's instance, 0 if it has none of
 // its own. It is linked to by classdb and by the reload host.
-func instanceID(obj uintptr) uintptr { return uintptr(gd_object_get_binding(word(obj), false)) }
+func instanceID(obj uintptr) uintptr { return uintptr(gd_object_association(word(obj), false)) }
 
 // Info returns the last property that was pushed to the list.
 func (list PropertyList) Info() Property { return propertyInfo(list.raw) }

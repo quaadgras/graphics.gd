@@ -947,24 +947,24 @@ func gd_object_set_instance_id(object word, class_name word, instance word) {
 	wire_object_set_instance_id(uint64(object), uint64(class_name), uint64(instance))
 }
 
-//go:wasmimport gd gd_object_set_binding
-func wire_object_set_binding(object uint64, binding uint64)
+//go:wasmimport gd gd_object_associate
+func wire_object_associate(object uint64, association uint64)
 
-func gd_object_set_binding(object word, binding word) {
-	wire_object_set_binding(uint64(object), uint64(binding))
+func gd_object_associate(object word, association word) {
+	wire_object_associate(uint64(object), uint64(association))
 }
 
-//go:wasmimport gd gd_object_get_binding
-func wire_object_get_binding(object uint64, create uint32) uint64
+//go:wasmimport gd gd_object_association
+func wire_object_association(object uint64, create uint32) uint64
 
-func gd_object_get_binding(object word, create bool) word {
-	return word(wire_object_get_binding(uint64(object), wireBool(create)))
+func gd_object_association(object word, create bool) word {
+	return word(wire_object_association(uint64(object), wireBool(create)))
 }
 
-//go:wasmimport gd gd_object_free_binding
-func wire_object_free_binding(object uint64)
+//go:wasmimport gd gd_object_dissociate
+func wire_object_dissociate(object uint64)
 
-func gd_object_free_binding(object word) { wire_object_free_binding(uint64(object)) }
+func gd_object_dissociate(object word) { wire_object_dissociate(uint64(object)) }
 
 //go:wasmimport gd gd_script_instance_new
 func wire_script_instance_new(instance uint64) uint64

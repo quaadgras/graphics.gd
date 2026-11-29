@@ -258,16 +258,16 @@ func init() {
 			reloadsInstances[stack[2]] = info
 			reloadsStateMu.Unlock()
 			// An object handed over from an earlier module still has that
-			// module's instance as its binding, which the engine would keep.
+			// module's instance as its association, which the engine would keep.
 			if reloadsInstanceID(uintptr(stack[0])) != 0 {
 				reloadsObject(stack[0]).Dissociate()
 			}
 			next(memory, stack)
 		}
 	}
-	// An object's instance is kept as its binding (see reloadsInstanceID),
+	// An object's instance is kept as its association (see reloadsInstanceID),
 	// which outlives the module that set it.
-	reloadsImports["gd_object_get_binding"] = func(next reloadsImport) reloadsImport {
+	reloadsImports["gd_object_association"] = func(next reloadsImport) reloadsImport {
 		return func(memory unsafe.Pointer, stack []uint64) {
 			stack[1] = 0 // nothing is made for an object that has none
 			next(memory, stack)
@@ -296,7 +296,7 @@ func init() {
 	// What the engine would call back for with a value of the guest's that
 	// the host has no stand-in for.
 	for _, name := range []string{
-		"gd_object_set_instance", "gd_object_set_binding", "gd_object_free_binding",
+		"gd_object_set_instance", "gd_object_associate", "gd_object_dissociate",
 		"gd_script_instance_new", "gd_worker_thread_pool_add_task", "gd_worker_thread_pool_add_group_task",
 	} {
 		reloadsImports[name] = func(reloadsImport) reloadsImport {

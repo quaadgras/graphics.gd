@@ -724,11 +724,11 @@ func gd_object_set_instance(object, class_name, instance word) { missing("Object
 func gd_object_set_instance_id(object, class_name, instance word) {
 	gdextension.Host.Objects.Extension.Setup(xObject(object), xName(class_name), gdextension.ExtensionInstanceID(instance))
 }
-func gd_object_set_binding(object, binding word) { missing("Object.Associate") }
-func gd_object_get_binding(object word, create bool) word {
+func gd_object_associate(object, association word) { missing("Object.Associate") }
+func gd_object_association(object word, create bool) word {
 	return word(gdextension.Host.Objects.Extension.Fetch(xObject(object)))
 }
-func gd_object_free_binding(object word) { gdextension.Host.Objects.Extension.Close(xObject(object)) }
+func gd_object_dissociate(object word) { gdextension.Host.Objects.Extension.Close(xObject(object)) }
 
 func init() {
 	gdextension.On.Extension = gdextension.CallbacksForExtension{

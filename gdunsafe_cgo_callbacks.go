@@ -275,38 +275,38 @@ func go_gd_on_instance_dynamic_call(instance C.gd_instance_id, function C.gd_fun
 	setResult(result, v, err, e)
 }
 
-// Bindings.
+// Associations.
 
-//export go_gd_on_binding_created
-func go_gd_on_binding_created(object C.gd_object) C.gd_binding_id {
+//export go_gd_on_association_created
+func go_gd_on_association_created(object C.gd_object) C.gd_association_id {
 	threadcheck.Mark()
 	if extension == nil {
 		return 0
 	}
-	binding := extension.NewAssociation(goObject(object))
-	if binding == nil {
+	association := extension.NewAssociation(goObject(object))
+	if association == nil {
 		return 0
 	}
-	return C.gd_binding_id(associations.New(binding))
+	return C.gd_association_id(associations.New(association))
 }
 
-//export go_gd_on_binding_removed
-func go_gd_on_binding_removed(object C.gd_object, binding C.gd_binding_id) {
+//export go_gd_on_association_removed
+func go_gd_on_association_removed(object C.gd_object, association C.gd_association_id) {
 	threadcheck.Mark()
-	if binding == 0 {
+	if association == 0 {
 		return
 	}
-	associations.Get(uintptr(binding)).Removed()
-	associations.Del(uintptr(binding))
+	associations.Get(uintptr(association)).Removed()
+	associations.Del(uintptr(association))
 }
 
-//export go_gd_on_binding_reference
-func go_gd_on_binding_reference(binding C.gd_binding_id, reference C.bool) C.bool {
+//export go_gd_on_association_reference
+func go_gd_on_association_reference(association C.gd_association_id, reference C.bool) C.bool {
 	threadcheck.Mark()
-	if binding == 0 {
+	if association == 0 {
 		return true
 	}
-	return C.bool(associations.Get(uintptr(binding)).ReferenceCount(bool(reference)))
+	return C.bool(associations.Get(uintptr(association)).ReferenceCount(bool(reference)))
 }
 
 // Callables.

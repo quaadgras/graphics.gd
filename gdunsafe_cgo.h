@@ -152,12 +152,12 @@ static void gdu_set_frame_notifications(bool wanted) { gdu_frame_notifications =
 
 // gdu_object_set_instance_id is gd_object_set_instance for an extension
 // that keeps its own instance ids: the id is also recorded as the object's
-// binding, with no callbacks, which is how the instance of an object is
-// found again (gd_object_get_binding).
-static GDExtensionInstanceBindingCallbacks gdu_no_binding_callbacks;
+// association, with no callbacks, which is how the instance of an object is
+// found again (gd_object_association).
+static GDExtensionInstanceBindingCallbacks gdu_no_association_callbacks;
 static void gdu_object_set_instance_id(gd_object object, gd_string_name class_name, gd_instance_id instance) {
     gde_object_set_instance((GDExtensionObjectPtr)object.opaque, (GDExtensionConstStringNamePtr)&class_name, (GDExtensionClassInstancePtr)instance);
-    gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)instance, &gdu_no_binding_callbacks);
+    gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)instance, &gdu_no_association_callbacks);
 }
 
 // The ring. Calls with no result are written by Go to a ring of entries,

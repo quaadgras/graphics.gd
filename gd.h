@@ -879,22 +879,22 @@ GD_API void gd_class_register_signal(gd_string_name class_name, gd_string_name s
 // class: the engine then reports on it through gd_on_instance_*.
 GD_API void gd_object_set_instance(gd_object object, gd_string_name class_name, gd_instance_id instance);
 
-// gd_binding_id is whatever the extension uses to identify what it keeps
+// gd_association_id is whatever the extension uses to identify what it keeps
 // alongside an engine object it holds on to, of any class: its wrapper for
 // the object, or for an instance of its own class the gd_instance_id.
-typedef uintptr_t gd_binding_id;
+typedef uintptr_t gd_association_id;
 
-// gd_object_set_binding attaches the extension's binding to an object. The
-// engine reports on it through gd_on_binding_removed and
-// gd_on_binding_reference.
-GD_API void gd_object_set_binding(gd_object object, gd_binding_id binding);
-// gd_object_get_binding returns the extension's binding for an object, 0
-// if it has none. With create, an object without one is given the binding
-// that gd_on_binding_created returns for it.
-GD_API gd_binding_id gd_object_get_binding(gd_object object, bool create);
-// gd_object_free_binding detaches the extension's binding from an object,
-// with gd_on_binding_removed called for it.
-GD_API void gd_object_free_binding(gd_object object);
+// gd_object_associate associates an object with what the extension keeps
+// for it. The engine reports on the association through
+// gd_on_association_removed and gd_on_association_reference.
+GD_API void gd_object_associate(gd_object object, gd_association_id association);
+// gd_object_association returns what an object is associated with, 0 if
+// nothing. With create, an object without an association is given the one
+// that gd_on_association_created returns for it.
+GD_API gd_association_id gd_object_association(gd_object object, bool create);
+// gd_object_dissociate ends an object's association, with
+// gd_on_association_removed called for it.
+GD_API void gd_object_dissociate(gd_object object);
 
 //
 // Extension scripts
@@ -1081,15 +1081,16 @@ GD_CALLBACK(void, gd_on_instance_checked_call, (gd_instance_id instance, gd_func
 // have not been checked. args points to one pointer per argument.
 GD_CALLBACK(void, gd_on_instance_dynamic_call, (gd_instance_id instance, gd_function_id function, int64_t arg_count, const gd_variant *const *args, GD_OWNED gd_variant *result, gd_call_error *err));
 
-// gd_on_binding_created returns the binding for an object that has none,
-// when gd_object_get_binding asks for one to be created.
-GD_CALLBACK(gd_binding_id, gd_on_binding_created, (gd_object object));
-// gd_on_binding_removed is called as an object with a binding is destroyed.
-GD_CALLBACK(void, gd_on_binding_removed, (gd_object object, gd_binding_id binding));
-// gd_on_binding_reference is called as the reference count of a RefCounted
-// object with a binding goes up (reference) or down. It reports whether
+// gd_on_association_created returns the association for an object that
+// has none, when gd_object_association asks for one to be created.
+GD_CALLBACK(gd_association_id, gd_on_association_created, (gd_object object));
+// gd_on_association_removed is called as an associated object is
+// destroyed, or dissociated.
+GD_CALLBACK(void, gd_on_association_removed, (gd_object object, gd_association_id association));
+// gd_on_association_reference is called as the reference count of an
+// associated RefCounted object goes up (reference) or down. It reports whether
 // the object may be destroyed when the count reaches zero.
-GD_CALLBACK(bool, gd_on_binding_reference, (gd_binding_id binding, bool reference));
+GD_CALLBACK(bool, gd_on_association_reference, (gd_association_id association, bool reference));
 
 // gd_on_callable_call calls a callable made by gd_callable_new. args
 // points to one pointer per argument.

@@ -292,9 +292,9 @@ var GuestImports = map[string]GuestImport{
 	"gd_class_register_signal":  {"III", "", func(m wireMemory, s []uint64) { gd_class_register_signal(word(s[0]), word(s[1]), word(s[2])) }},
 	"gd_object_set_instance":    {"III", "", func(m wireMemory, s []uint64) { gd_object_set_instance(word(s[0]), word(s[1]), word(s[2])) }},
 	"gd_object_set_instance_id": {"III", "", func(m wireMemory, s []uint64) { gd_object_set_instance_id(word(s[0]), word(s[1]), word(s[2])) }},
-	"gd_object_set_binding":     {"II", "", func(m wireMemory, s []uint64) { gd_object_set_binding(word(s[0]), word(s[1])) }},
-	"gd_object_get_binding":     {"Ii", "I", func(m wireMemory, s []uint64) { s[0] = uint64(gd_object_get_binding(word(s[0]), uint32(s[1]) != 0)) }},
-	"gd_object_free_binding":    {"I", "", func(m wireMemory, s []uint64) { gd_object_free_binding(word(s[0])) }},
+	"gd_object_associate":     {"II", "", func(m wireMemory, s []uint64) { gd_object_associate(word(s[0]), word(s[1])) }},
+	"gd_object_association":     {"Ii", "I", func(m wireMemory, s []uint64) { s[0] = uint64(gd_object_association(word(s[0]), uint32(s[1]) != 0)) }},
+	"gd_object_dissociate":    {"I", "", func(m wireMemory, s []uint64) { gd_object_dissociate(word(s[0])) }},
 	"gd_script_instance_new":    {"I", "I", func(m wireMemory, s []uint64) { s[0] = uint64(gd_script_instance_new(word(s[0]))) }},
 	"gd_script_placeholder_new": {"III", "I", func(m wireMemory, s []uint64) {
 		s[0] = uint64(gd_script_placeholder_new(word(s[0]), word(s[1]), word(s[2])))

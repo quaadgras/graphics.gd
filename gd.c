@@ -1605,39 +1605,40 @@ GD_API void gd_object_set_instance(gd_object object, gd_string_name class_name, 
     gde_object_set_instance((GDExtensionObjectPtr)object.opaque, (GDExtensionConstStringNamePtr)&class_name, (GDExtensionClassInstancePtr)instance);
 }
 
-static void *gd_trampoline_binding_created(void *p_token, void *p_instance) {
+static void *gd_trampoline_association_created(void *p_token, void *p_instance) {
     (void)p_token;
     gd_object object = { (uintptr_t)p_instance };
-    return (void *)GD_ON(binding_created)(object);
+    return (void *)GD_ON(association_created)(object);
 }
-static void gd_trampoline_binding_removed(void *p_token, void *p_instance, void *p_binding) {
+static void gd_trampoline_association_removed(void *p_token, void *p_instance, void *p_binding) {
     (void)p_token;
     gd_object object = { (uintptr_t)p_instance };
-    GD_ON(binding_removed)(object, (gd_binding_id)p_binding);
+    GD_ON(association_removed)(object, (gd_association_id)p_binding);
 }
-static GDExtensionBool gd_trampoline_binding_reference(void *p_token, void *p_binding, GDExtensionBool p_reference) {
+static GDExtensionBool gd_trampoline_association_reference(void *p_token, void *p_binding, GDExtensionBool p_reference) {
     (void)p_token;
-    return GD_ON(binding_reference)((gd_binding_id)p_binding, p_reference);
+    return GD_ON(association_reference)((gd_association_id)p_binding, p_reference);
 }
-// The engine keeps the pointer to an object's binding callbacks.
-static const GDExtensionInstanceBindingCallbacks *gd_binding_callbacks(void) {
+// The engine keeps the pointer to the callbacks for an object's
+// association, which it keeps as the object's instance binding.
+static const GDExtensionInstanceBindingCallbacks *gd_association_callbacks(void) {
     static GDExtensionInstanceBindingCallbacks callbacks;
-    callbacks.create_callback = gd_trampoline_binding_created;
-    callbacks.free_callback = gd_trampoline_binding_removed;
-    callbacks.reference_callback = gd_trampoline_binding_reference;
+    callbacks.create_callback = gd_trampoline_association_created;
+    callbacks.free_callback = gd_trampoline_association_removed;
+    callbacks.reference_callback = gd_trampoline_association_reference;
     return &callbacks;
 }
 
-GD_API void gd_object_set_binding(gd_object object, gd_binding_id binding) {
-    gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)binding, gd_binding_callbacks());
+GD_API void gd_object_associate(gd_object object, gd_association_id association) {
+    gde_object_set_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, (void *)association, gd_association_callbacks());
 }
-GD_API gd_binding_id gd_object_get_binding(gd_object object, bool create) {
+GD_API gd_association_id gd_object_association(gd_object object, bool create) {
     // Without callbacks this is a plain lookup. With them, the engine asks
-    // for a binding when the object has none, and records whatever it is
+    // for an association when the object has none, and records whatever it is
     // given, a null one included, as one more entry every time it is asked.
-    return (gd_binding_id)gde_object_get_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, create ? gd_binding_callbacks() : NULL);
+    return (gd_association_id)gde_object_get_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library, create ? gd_association_callbacks() : NULL);
 }
-GD_API void gd_object_free_binding(gd_object object) {
+GD_API void gd_object_dissociate(gd_object object) {
     gde_object_free_instance_binding((GDExtensionObjectPtr)object.opaque, gd_library);
 }
 
