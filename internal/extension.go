@@ -10,7 +10,7 @@ import (
 // given, which gdunsafe has no reason to export.
 //
 //go:linkname CurrentExtension graphics%2egd.currentExtension
-func CurrentExtension() gdunsafe.Extension
+func CurrentExtension() gdunsafe.ExtensionImplementation
 
 // EngineLog reports a message the way the engine reports its own, as an
 // error (level 0), a warning (1) or an error in a script (2), which gdunsafe

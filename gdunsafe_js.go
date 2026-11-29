@@ -24,7 +24,7 @@ func missing(name string) { panic("gdunsafe: " + name + " is not available on th
 // Init sets what the engine calls (there is one for the program). Here the
 // engine was set up before the program started, so there is nothing more
 // to do: the engine's pointers are not needed, and may be nil.
-func Init(impl Extension, getProcAddress, library, initialization unsafe.Pointer) bool {
+func Init(impl ExtensionImplementation, getProcAddress, library, initialization unsafe.Pointer) bool {
 	setExtension(impl)
 	return true
 }

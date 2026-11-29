@@ -27,7 +27,7 @@ func (lifecycleCallbacks) EditorClassesUsed(*gdunsafe.PackedArray[gdunsafe.Strin
 // extension is what the engine is to call, which the program gives to
 // gdunsafe.Init as it starts: this package's part, and classdb's, which has
 // the classes.
-var extension gdunsafe.Extension = lifecycleCallbacks{}
+var extension gdunsafe.ExtensionImplementation = lifecycleCallbacks{}
 
 func init() {
 	if internal.ExtensionWithClasses != nil {

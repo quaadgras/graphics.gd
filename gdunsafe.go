@@ -1630,7 +1630,7 @@ func (obj Object) Associate(association Association) {
 
 // Association returns what the object is associated with, nil if nothing.
 // With create, an object without an association is given the one that
-// [Extension.NewAssociation] returns for it.
+// [ExtensionImplementation.NewAssociation] returns for it.
 func (obj Object) Association(create bool) Association {
 	return associations.Get(gd_object_association(obj.raw, create))
 }
@@ -1733,11 +1733,11 @@ type task struct {
 	left   atomic.Int32
 }
 
-// Extension is implemented by the program, to be called by the engine: see
+// ExtensionImplementation is implemented by the program, to be called by the engine: see
 // [Init]. It is gd.h's callbacks, but for those of the values that
 // are given to the engine one at a time ([NewCallable], [Object.SetInstance]
 // and the like).
-type Extension interface {
+type ExtensionImplementation interface {
 	// EngineInit is called as the engine reaches each level of its
 	// start-up.
 	EngineInit(level InitializationLevel)
@@ -1759,7 +1759,7 @@ type Extension interface {
 	EditorClassesUsed(classes *PackedArray[String])
 }
 
-// extensionByID is what an [Extension] may have as well, to be called for
+// extensionByID is what an [ExtensionImplementation] may have as well, to be called for
 // the classes, instances and functions that have ids of their own.
 //
 // [RegisterClass] and its companions keep a table of what the engine holds
@@ -1808,19 +1808,19 @@ type extensionByID interface {
 type identified interface{ ID() uintptr }
 
 var (
-	extension Extension
+	extension ExtensionImplementation
 	ids       extensionByID // extension, if it answers by id
 )
 
 // setExtension sets what the engine calls, for [Init].
-func setExtension(impl Extension) {
+func setExtension(impl ExtensionImplementation) {
 	extension = impl
 	ids, _ = impl.(extensionByID)
 }
 
 // currentExtension returns what [Init] was given. graphics.gd/internal
 // links to it.
-func currentExtension() Extension { return extension }
+func currentExtension() ExtensionImplementation { return extension }
 
 // byID reports whether id is one of the extension's own.
 func byID(id word) bool { return id&1 == 0 && ids != nil }

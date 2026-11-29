@@ -137,7 +137,7 @@ func reloadsNameOf(name uint64) string {
 // introduced each class, duplicate registrations from later sessions are
 // skipped, and the engine's id for the class is mapped to the live module's.
 // The engine is only ever given ids of the host's own (which are even, as
-// gdunsafe.Extension's have to be): every module numbers its own from
+// gdunsafe.ExtensionImplementation's have to be): every module numbers its own from
 // scratch.
 func init() {
 	reloadsImports["gd_class_register"] = func(next reloadsImport) reloadsImport {

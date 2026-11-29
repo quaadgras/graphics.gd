@@ -27,7 +27,7 @@ var ExtensionInstanceGoOnly func(gdextension.Object, bool) (gdreference.Object, 
 // ExtensionWithClasses returns the program's extension with what the engine
 // calls for the classes that classdb registers, which sets it, added to it.
 // The start-up sets what it returns (see gdunsafe.Init).
-var ExtensionWithClasses func(gdunsafe.Extension) gdunsafe.Extension
+var ExtensionWithClasses func(gdunsafe.ExtensionImplementation) gdunsafe.ExtensionImplementation
 
 // ExtensionInstanceAdopt wraps an existing engine object of the given
 // registered class in a fresh Go instance and rebinds the object's

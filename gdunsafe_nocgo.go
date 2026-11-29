@@ -14,7 +14,7 @@ func noEngine() { panic("gdunsafe: there is no engine in a build without cgo") }
 func missing(name string) { noEngine() }
 
 // Init reports that there is no engine.
-func Init(impl Extension, getProcAddress, library, initialization unsafe.Pointer) bool {
+func Init(impl ExtensionImplementation, getProcAddress, library, initialization unsafe.Pointer) bool {
 	setExtension(impl)
 	return false
 }

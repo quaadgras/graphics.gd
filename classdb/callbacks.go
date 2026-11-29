@@ -136,7 +136,7 @@ func init() {
 		pinnedVirtualCache = threadsafe.Map[[2]uintptr, uintptr]{}
 	})
 
-	gd.ExtensionWithClasses = func(program gdunsafe.Extension) gdunsafe.Extension {
+	gd.ExtensionWithClasses = func(program gdunsafe.ExtensionImplementation) gdunsafe.ExtensionImplementation {
 		return extension{program}
 	}
 }
@@ -147,7 +147,9 @@ func init() {
 // methods, an instance by its dispatch word (see instanceID) and a virtual
 // function by its own word (see virtualWord). The rest of the program's
 // extension is the start-up's, which is what it has here.
-type extension struct{ gdunsafe.Extension }
+type extension struct {
+	gdunsafe.ExtensionImplementation
+}
 
 func classOf(id uintptr) *classImplementation {
 	return classes.Get(gdextension.ExtensionClassID(id >> 1))
