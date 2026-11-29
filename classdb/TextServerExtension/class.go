@@ -2636,12 +2636,7 @@ func (Instance) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Font(font_rid), size, int(texture_index))
-		ptr, ok := gdreference.EndObject(gdclass.GetImage(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetImage(ret[0])[0]))
 	}
 }
 
@@ -5766,12 +5761,7 @@ func (class) _font_get_texture_image(impl func(ptr gdclass.Receiver, font_rid RI
 		var texture_index = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, font_rid, size, texture_index)
-		ptr, ok := gdreference.EndObject(gdclass.GetImage(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetImage(ret[0])[0]))
 	}
 }
 func (class) _font_set_texture_offsets(impl func(ptr gdclass.Receiver, font_rid RID.Any, size Vector2i.XY, texture_index int64, offset Packed.Array[int32])) (cb gd.ExtensionClassCallVirtualFunc) {

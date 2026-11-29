@@ -1372,12 +1372,16 @@ func (obj Object) Call(method Method, args ...Variant) (result Variant, err Erro
 	return result, err
 }
 
-// RefGet returns the object that the Ref at ref refers to.
-func RefGet(ref Pointer) Object { return Object{raw: gd_ref_get(ref)} }
+// GetRefCounted returns the object that the Ref<T> at ref refers to: the
+// engine's smart pointer to a RefCounted object, which is what a pointer
+// call has where its argument or result is one.
+func GetRefCounted(ref Pointer) Object { return Object{raw: gd_ref_get(ref)} }
 
-// RefSet makes the Ref at ref refer to obj, taking a reference to it and
-// dropping the one it held.
-func RefSet(ref MutablePointer, obj Object) { gd_ref_set(ref, obj.raw) }
+// SetRefCounted makes the Ref<T> at ref refer to obj, taking a reference to
+// it and dropping the one it held. It is how a method or virtual that
+// returns a RefCounted object writes its result: the engine's Ref has its
+// own reference, and the caller keeps the one it had.
+func SetRefCounted(ref MutablePointer, obj Object) { gd_ref_set(ref, obj.raw) }
 
 // Callables.
 

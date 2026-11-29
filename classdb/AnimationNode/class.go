@@ -301,12 +301,7 @@ func (Instance) _get_child_by_name(impl func(ptr gdclass.Receiver, name string) 
 		defer pointers.End(gd.InternalStringName(name))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, name.String())
-		ptr, ok := gdreference.EndObject(gdclass.GetAnimationNode(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetAnimationNode(ret[0])[0]))
 	}
 }
 
@@ -643,12 +638,7 @@ func (class) _get_child_by_name(impl func(ptr gdclass.Receiver, name String.Name
 		defer pointers.End(gd.InternalStringName(name))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, name)
-		ptr, ok := gdreference.EndObject(gdclass.GetAnimationNode(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetAnimationNode(ret[0])[0]))
 	}
 }
 func (class) _get_parameter_default_value(impl func(ptr gdclass.Receiver, parameter String.Name) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {

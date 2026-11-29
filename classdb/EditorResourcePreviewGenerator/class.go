@@ -223,12 +223,7 @@ func (Instance) _generate(impl func(ptr gdclass.Receiver, resource Resource.Inst
 		defer pointers.End(gd.InternalDictionary(metadata))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, size, gd.DictionaryAs[map[string]any](metadata))
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -253,12 +248,7 @@ func (Instance) _generate_from_path(impl func(ptr gdclass.Receiver, path string,
 		defer pointers.End(gd.InternalDictionary(metadata))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String(), size, gd.DictionaryAs[map[string]any](metadata))
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -363,12 +353,7 @@ func (class) _generate(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resou
 		defer pointers.End(gd.InternalDictionary(metadata))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, size, metadata)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _generate_from_path(impl func(ptr gdclass.Receiver, path String.Readable, size Vector2i.XY, metadata Dictionary.Any) [1]gdclass.Texture2D) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -380,12 +365,7 @@ func (class) _generate_from_path(impl func(ptr gdclass.Receiver, path String.Rea
 		defer pointers.End(gd.InternalDictionary(metadata))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path, size, metadata)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _generate_small_preview_automatically(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {

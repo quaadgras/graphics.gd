@@ -413,12 +413,7 @@ func (Instance) _surface_get_material(impl func(ptr gdclass.Receiver, index int)
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
-		ptr, ok := gdreference.EndObject(gdclass.GetMaterial(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetMaterial(ret[0])[0]))
 	}
 }
 
@@ -766,12 +761,7 @@ func (class) _surface_get_material(impl func(ptr gdclass.Receiver, index int64) 
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
-		ptr, ok := gdreference.EndObject(gdclass.GetMaterial(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetMaterial(ret[0])[0]))
 	}
 }
 func (class) _get_blend_shape_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {

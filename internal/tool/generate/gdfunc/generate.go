@@ -28,7 +28,7 @@ var ThreadSafeSingletons = map[string]string{
 	"NavigationServer3D": "",
 	"ResourceLoader":     "", // loading resources from threads is supported
 	"ResourceSaver":      "",
-	"WorkerThreadPool":   "", // built for use from threads
+	"WorkerThreadPool":   "",                          // built for use from threads
 	"PhysicsServer2D":    "PhysicsServer2DThreadSafe", // only when run_on_separate_thread is enabled
 	"PhysicsServer3D":    "PhysicsServer3DThreadSafe",
 }
@@ -228,7 +228,9 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, ")\n")
 		if result != "" {
 			ret := gdtype.Name(result).ToUnderlying("ret")
-			if strings.HasPrefix(result, "Engine.Pointer[") {
+			if set, ok := gdtype.Name(result).SetRefCountedResult(prefix, ret); ok {
+				fmt.Fprintf(w, "\t\t%s\n", set)
+			} else if strings.HasPrefix(result, "Engine.Pointer[") {
 				// Engine.Pointer returns are unwrapped back to gdextension.Pointer.
 				fmt.Fprintf(w, "\t\t"+prefix+"UnsafeSet(p_back, %s)\n", gdtype.Name(result).CallframeValue(ret))
 			} else if isPtr {

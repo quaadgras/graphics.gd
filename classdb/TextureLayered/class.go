@@ -293,12 +293,7 @@ func (Instance) _get_layer_data(impl func(ptr gdclass.Receiver, layer_index int)
 		var layer_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(layer_index))
-		ptr, ok := gdreference.EndObject(gdclass.GetImage(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetImage(ret[0])[0]))
 	}
 }
 
@@ -445,12 +440,7 @@ func (class) _get_layer_data(impl func(ptr gdclass.Receiver, layer_index int64) 
 		var layer_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, layer_index)
-		ptr, ok := gdreference.EndObject(gdclass.GetImage(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetImage(ret[0])[0]))
 	}
 }
 

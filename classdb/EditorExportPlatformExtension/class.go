@@ -514,12 +514,7 @@ func (Instance) _get_logo(impl func(ptr gdclass.Receiver) Texture2D.Instance) (c
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -571,12 +566,7 @@ func (Instance) _get_option_icon(impl func(ptr gdclass.Receiver, device int) Tex
 		var device = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(device))
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -673,12 +663,7 @@ func (Instance) _get_run_icon(impl func(ptr gdclass.Receiver) Texture2D.Instance
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -1124,12 +1109,7 @@ func (class) _get_logo(impl func(ptr gdclass.Receiver) [1]gdclass.Texture2D) (cb
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _poll_export(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1163,12 +1143,7 @@ func (class) _get_option_icon(impl func(ptr gdclass.Receiver, device int64) [1]g
 		var device = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, device)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _get_option_label(impl func(ptr gdclass.Receiver, device int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1237,12 +1212,7 @@ func (class) _get_run_icon(impl func(ptr gdclass.Receiver) [1]gdclass.Texture2D)
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _can_export(impl func(ptr gdclass.Receiver, preset [1]gdclass.EditorExportPreset, debug bool) bool) (cb gd.ExtensionClassCallVirtualFunc) {

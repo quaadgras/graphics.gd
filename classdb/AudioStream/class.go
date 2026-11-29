@@ -225,12 +225,7 @@ func (Instance) _instantiate_playback(impl func(ptr gdclass.Receiver) AudioStrea
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetAudioStreamPlayback(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetAudioStreamPlayback(ret[0])[0]))
 	}
 }
 
@@ -462,12 +457,7 @@ func (class) _instantiate_playback(impl func(ptr gdclass.Receiver) [1]gdclass.Au
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetAudioStreamPlayback(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetAudioStreamPlayback(ret[0])[0]))
 	}
 }
 func (class) _get_stream_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {

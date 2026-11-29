@@ -360,6 +360,19 @@ func (name Name) EndPointer(val string) string {
 	}
 }
 
+// SetRefCountedResult returns the statement that writes val to a pointer
+// call's result p_back, for a result whose type is a RefCounted class: the
+// result is the engine's Ref<T>, which takes its own reference (see
+// gd.UnsafeSetRefCounted), as godot-cpp writes one. prefix is how the
+// generated file names graphics.gd/internal.
+func (name Name) SetRefCountedResult(prefix, val string) (string, bool) {
+	class, ok := ClassDB[strings.TrimPrefix(strings.TrimPrefix(string(name), "classdb."), "[1]gdclass.")]
+	if !ok || !class.IsRefcounted {
+		return "", false
+	}
+	return fmt.Sprintf("%sUnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", prefix, class.Name, val), true
+}
+
 func (name Name) LoadOntoCallFrame(val string) string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") {
 		elem := enginePointerElem(name)

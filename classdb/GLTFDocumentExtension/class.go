@@ -585,12 +585,7 @@ func (Instance) _import_object_model_property(impl func(ptr gdclass.Receiver, st
 		defer pointers.End(gd.InternalArray(partial_paths))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, split_json_pointer.Strings(), gd.ArrayAs[[]string](gd.InternalArray(partial_paths)))
-		ptr, ok := gdreference.EndObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0]))
 	}
 }
 
@@ -888,12 +883,7 @@ func (Instance) _export_object_model_property(impl func(ptr gdclass.Receiver, st
 		var target_depth = gd.UnsafeGet[int64](p_args, 5)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, node_path.String(), godot_node, int(gltf_node_index), target_object, int(target_depth))
-		ptr, ok := gdreference.EndObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0]))
 	}
 }
 
@@ -1238,12 +1228,7 @@ func (class) _import_object_model_property(impl func(ptr gdclass.Receiver, state
 		defer pointers.End(gd.InternalArray(partial_paths))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, split_json_pointer, partial_paths)
-		ptr, ok := gdreference.EndObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0]))
 	}
 }
 func (class) _import_post_parse(impl func(ptr gdclass.Receiver, state [1]gdclass.GLTFState) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1435,12 +1420,7 @@ func (class) _export_object_model_property(impl func(ptr gdclass.Receiver, state
 		var target_depth = gd.UnsafeGet[int64](p_args, 5)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, node_path, godot_node, gltf_node_index, target_object, target_depth)
-		ptr, ok := gdreference.EndObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetGLTFObjectModelProperty(ret[0])[0]))
 	}
 }
 func (class) _get_saveable_image_formats(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {

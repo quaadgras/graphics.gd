@@ -473,7 +473,9 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 	if resultSimple != "" {
 		simple := classDB.convertTypeSimple(class, class.Name+"."+method.Name+".", method.ReturnValue.Meta, method.ReturnValue.Type)
 		ret := gdtype.Name(resultExpert).ToUnderlying(gdtype.Name(resultExpert).ConvertToSimple("ret", simple))
-		if strings.HasPrefix(resultExpert, "Engine.Pointer[") {
+		if set, ok := gdtype.Name(resultExpert).SetRefCountedResult("gd.", ret); ok {
+			fmt.Fprintf(w, "\t\t%s\n", set)
+		} else if strings.HasPrefix(resultExpert, "Engine.Pointer[") {
 			// Engine.Pointer returns are unwrapped back to gdextension.Pointer.
 			fmt.Fprintf(w, "\t\tgd.UnsafeSet(p_back, %s)\n", gdtype.Name(resultExpert).CallframeValue(ret))
 		} else if needsLifetime {

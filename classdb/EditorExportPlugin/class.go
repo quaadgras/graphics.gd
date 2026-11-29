@@ -573,12 +573,7 @@ func (Instance) _customize_resource(impl func(ptr gdclass.Receiver, resource Res
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, path.String())
-		ptr, ok := gdreference.EndObject(gdclass.GetResource(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetResource(ret[0])[0]))
 	}
 }
 
@@ -1256,12 +1251,7 @@ func (class) _customize_resource(impl func(ptr gdclass.Receiver, resource [1]gdc
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, path)
-		ptr, ok := gdreference.EndObject(gdclass.GetResource(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetResource(ret[0])[0]))
 	}
 }
 func (class) _begin_customize_scenes(impl func(ptr gdclass.Receiver, platform [1]gdclass.EditorExportPlatform, features Packed.Strings) bool) (cb gd.ExtensionClassCallVirtualFunc) {

@@ -215,12 +215,7 @@ func (Instance) _create_data_channel(impl func(ptr gdclass.Receiver, label strin
 		defer pointers.End(gd.InternalDictionary(config))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, label.String(), gd.DictionaryAs[map[string]any](config))
-		ptr, ok := gdreference.EndObject(gdclass.GetWebRTCDataChannel(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetWebRTCDataChannel(ret[0])[0]))
 	}
 }
 func (Instance) _create_offer(impl func(ptr gdclass.Receiver) error) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -387,12 +382,7 @@ func (class) _create_data_channel(impl func(ptr gdclass.Receiver, label String.R
 		defer pointers.End(gd.InternalDictionary(config))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, label, config)
-		ptr, ok := gdreference.EndObject(gdclass.GetWebRTCDataChannel(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetWebRTCDataChannel(ret[0])[0]))
 	}
 }
 func (class) _create_offer(impl func(ptr gdclass.Receiver) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {

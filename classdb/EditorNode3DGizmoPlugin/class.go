@@ -332,12 +332,7 @@ func (Instance) _create_gizmo(impl func(ptr gdclass.Receiver, for_node_3d Node3D
 		defer gdreference.EndObject(gdclass.GetNode3D(for_node_3d[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_node_3d)
-		ptr, ok := gdreference.EndObject(gdclass.GetEditorNode3DGizmo(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetEditorNode3DGizmo(ret[0])[0]))
 	}
 }
 
@@ -817,12 +812,7 @@ func (class) _create_gizmo(impl func(ptr gdclass.Receiver, for_node_3d [1]gdclas
 		defer gdreference.EndObject(gdclass.GetNode3D(for_node_3d[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_node_3d)
-		ptr, ok := gdreference.EndObject(gdclass.GetEditorNode3DGizmo(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetEditorNode3DGizmo(ret[0])[0]))
 	}
 }
 func (class) _get_gizmo_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {

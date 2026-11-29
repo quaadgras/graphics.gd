@@ -480,12 +480,7 @@ func (Instance) _make_template(impl func(ptr gdclass.Receiver, template string, 
 		defer pointers.End(gd.InternalString(base_class_name))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, template.String(), class_name.String(), base_class_name.String())
-		ptr, ok := gdreference.EndObject(gdclass.GetScript(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetScript(ret[0])[0]))
 	}
 }
 func (Instance) _get_built_in_templates(impl func(ptr gdclass.Receiver, obj string) []Template) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1201,12 +1196,7 @@ func (class) _make_template(impl func(ptr gdclass.Receiver, template String.Read
 		defer pointers.End(gd.InternalString(base_class_name))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, template, class_name, base_class_name)
-		ptr, ok := gdreference.EndObject(gdclass.GetScript(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetScript(ret[0])[0]))
 	}
 }
 func (class) _get_built_in_templates(impl func(ptr gdclass.Receiver, obj String.Name) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {

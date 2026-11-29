@@ -156,12 +156,7 @@ func (Instance) _instantiate_playback(impl func(ptr gdclass.Receiver) VideoStrea
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetVideoStreamPlayback(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetVideoStreamPlayback(ret[0])[0]))
 	}
 }
 
@@ -228,12 +223,7 @@ func (class) _instantiate_playback(impl func(ptr gdclass.Receiver) [1]gdclass.Vi
 	return func(class any, p_args, p_back gdextension.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetVideoStreamPlayback(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetVideoStreamPlayback(ret[0])[0]))
 	}
 }
 

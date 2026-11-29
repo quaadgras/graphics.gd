@@ -238,12 +238,7 @@ func (Instance) _convert(impl func(ptr gdclass.Receiver, resource Resource.Insta
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource)
-		ptr, ok := gdreference.EndObject(gdclass.GetResource(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetResource(ret[0])[0]))
 	}
 }
 
@@ -317,12 +312,7 @@ func (class) _convert(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resour
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource)
-		ptr, ok := gdreference.EndObject(gdclass.GetResource(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetResource(ret[0])[0]))
 	}
 }
 
