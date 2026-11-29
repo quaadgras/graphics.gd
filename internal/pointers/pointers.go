@@ -47,6 +47,12 @@ import (
 	"sync/atomic"
 	"time"
 	"unsafe"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector3"
+	"graphics.gd/variant/Vector4"
 )
 
 const panicMessage = "use of an invalid reference (please read https://the.graphics.gd/guide/memory)"
@@ -401,8 +407,8 @@ func Let[T Generic[T, P], P Size](ptr P) T {
 
 func malloc[T Generic[T, P], P Size](ptr P, free func(T)) T {
 	allocs.Add(1)
-	tab := &tables[len(ptr)]
-	wat := &writes[len(ptr)]
+	tab := &tables[shape[P]()]
+	wat := &writes[shape[P]()]
 	for {
 		idx := wat.Load()
 		page, addr := idx/pageSize, idx%pageSize
@@ -410,7 +416,7 @@ func malloc[T Generic[T, P], P Size](ptr P, free func(T)) T {
 		rev := revision(arr[addr+offsetRevision].Load())
 		nxt := arr[addr+offsetPointers].Load()
 		if rev == 0 {
-			nxt = idx + offsetPointers + uint64(len(ptr))
+			nxt = idx + offsetPointers + uint64(shape[P]())
 		}
 		if wat.CompareAndSwap(idx, nxt) && rev != revisionLocked && rev.isClosed() && arr[addr+offsetRevision].CompareAndSwap(uint64(rev), revisionLocked) {
 			var current Structure[T, P]
@@ -426,12 +432,12 @@ func malloc[T Generic[T, P], P Size](ptr P, free func(T)) T {
 				// Stamp the nursery BEFORE publishing the revision: the slot
 				// is still revisionLocked here, which the Cycle scan skips,
 				// so the newborn is never visible unprotected.
-				nurseryKeep(len(ptr), idx, time.Now().UnixNano())
+				nurseryKeep(shape[P](), idx, time.Now().UnixNano())
 			} else {
-				nurseryClear(len(ptr), idx)
+				nurseryClear(shape[P](), idx)
 			}
 			arr[addr+offsetRevision].Store(uint64(rev))
-			needsCycle(len(ptr), idx)
+			needsCycle(shape[P](), idx)
 			//
 			// NOTE the below function extraction is somewhat unsafe and
 			// relies on specific assumptions on how static function pointers
@@ -448,7 +454,7 @@ func malloc[T Generic[T, P], P Size](ptr P, free func(T)) T {
 			)
 			*(*P)(unsafe.Pointer(&local)) = ptr
 			arr[addr+offsetFreeFunc].Store(jump)
-			for i := range uint64(len(ptr)) {
+			for i := range uint64(shape[P]()) {
 				arr[addr+offsetPointers+i].Store(local[i])
 			}
 			current.revision = rev
@@ -519,15 +525,15 @@ func Get[T Generic[T, P], P Size](ptr T) P {
 	}
 	if p.revision == 0 {
 		var result [3]uint64
-		for i := 0; i < len(p.checksum); i++ {
-			result[i] = static[len(p.checksum)][p.sentinal/pageSize][uintptr(p.sentinal)%pageSize+uintptr(i)]
+		for i := 0; i < shape[P](); i++ {
+			result[i] = static[shape[P]()][p.sentinal/pageSize][uintptr(p.sentinal)%pageSize+uintptr(i)]
 		}
 		return *(*P)(unsafe.Pointer(&result))
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	var ptrs [3]uint64
-	for i := 0; i < len(p.checksum); i++ {
+	for i := 0; i < shape[P](); i++ {
 		ptrs[i] = arr[addr+offsetPointers+uint64(i)].Load()
 	}
 	for {
@@ -536,7 +542,7 @@ func Get[T Generic[T, P], P Size](ptr T) P {
 			continue
 		}
 		if !rev.matches(p.revision) {
-			panic(fmt.Sprintf("%s [get: slot=%d shape=%d table_rev=%x handle_rev=%x]", panicMessage, p.sentinal, len(p.checksum), uint64(rev), uint64(p.revision)))
+			panic(fmt.Sprintf("%s [get: slot=%d shape=%d table_rev=%x handle_rev=%x]", panicMessage, p.sentinal, shape[P](), uint64(rev), uint64(p.revision)))
 		}
 		if !rev.isActive() {
 			if live, ok := any(T(*p)).(Liveness[P]); ok && !live.IsAlive(*(*P)(unsafe.Pointer(&ptrs))) {
@@ -555,7 +561,7 @@ func Get[T Generic[T, P], P Size](ptr T) P {
 			if !arr[addr+offsetRevision].CompareAndSwap(uint64(rev), uint64(rev.active())) {
 				continue
 			}
-			needsCycle(len(p.checksum), p.sentinal)
+			needsCycle(shape[P](), p.sentinal)
 		}
 		return *(*P)(unsafe.Pointer(&ptrs))
 	}
@@ -565,13 +571,13 @@ func Get[T Generic[T, P], P Size](ptr T) P {
 func Bad[T Generic[T, P], P Size](ptr T) bool {
 	p := (Structure[T, P])(ptr)
 	if p.revision == 0 && p.sentinal == 0 {
-		return p.checksum != [1]P{}[0]
+		return p.checksum != zero[P]()
 	}
 	if p.revision == 0 {
 		return true
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	for {
 		rev := revision(arr[addr+offsetRevision].Load())
 		if rev == revisionLocked {
@@ -586,7 +592,7 @@ func Bad[T Generic[T, P], P Size](ptr T) bool {
 		// Same rescue rule as [Get]: reporting the pointer as good requires
 		// winning the activation CAS against a concurrent [Cycle] condemn.
 		if arr[addr+offsetRevision].CompareAndSwap(uint64(rev), uint64(rev.active())) {
-			needsCycle(len(p.checksum), p.sentinal)
+			needsCycle(shape[P](), p.sentinal)
 			return false
 		}
 	}
@@ -594,15 +600,15 @@ func Bad[T Generic[T, P], P Size](ptr T) bool {
 
 // Add allocates a new pointer that can be mutated with [Set].
 func Add[T Generic[T, P], P Size](val P) T {
-	addr := counts[len(val)].Add(uint64(len(val)))
+	addr := counts[shape[P]()].Add(uint64(shape[P]()))
 	var result Structure[T, P]
-	if len(static[len(val)]) <= int(addr/pageSize) {
-		static[len(val)] = append(static[len(val)], [pageSize]uint64{})
+	if len(static[shape[P]()]) <= int(addr/pageSize) {
+		static[shape[P]()] = append(static[shape[P]()], [pageSize]uint64{})
 	}
 	var local [3]uint64
 	*(*P)(unsafe.Pointer(&local)) = val
-	for i := 0; i < len(val); i++ {
-		static[len(val)][addr/pageSize][addr%pageSize+uint64(i)] = uint64(local[i])
+	for i := 0; i < shape[P](); i++ {
+		static[shape[P]()][addr/pageSize][addr%pageSize+uint64(i)] = uint64(local[i])
 	}
 	result.sentinal = addr
 	return T(result)
@@ -617,13 +623,13 @@ func Set[T Generic[T, P], P Size](ptr T, val P) {
 	if p.revision == 0 {
 		var local [3]uint64
 		*(*P)(unsafe.Pointer(&local)) = val
-		for i := 0; i < len(val); i++ {
-			static[len(val)][p.sentinal/pageSize][uint64(p.sentinal)%pageSize+uint64(i)] = uint64(local[i])
+		for i := 0; i < shape[P](); i++ {
+			static[shape[P]()][p.sentinal/pageSize][uint64(p.sentinal)%pageSize+uint64(i)] = uint64(local[i])
 		}
 		return
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	for {
 		rev := revision(arr[addr+offsetRevision].Load())
 		if !rev.matches(p.revision) {
@@ -632,11 +638,11 @@ func Set[T Generic[T, P], P Size](ptr T, val P) {
 		if rev != revisionLocked && arr[addr+offsetRevision].CompareAndSwap(uint64(rev), revisionLocked) {
 			var local [3]uint64
 			*(*P)(unsafe.Pointer(&local)) = val
-			for i := 0; i < len(val); i++ {
+			for i := 0; i < shape[P](); i++ {
 				arr[addr+offsetPointers+uint64(i)].Store(uint64(local[i]))
 			}
 			arr[addr+offsetRevision].Store(uint64(rev.active()))
-			needsCycle(len(p.checksum), p.sentinal)
+			needsCycle(shape[P](), p.sentinal)
 			return
 		}
 	}
@@ -694,7 +700,7 @@ func Pin[T Generic[T, P], P Size](ptr T) T {
 		panic("cannot pin an invalid reference (please read https://the.graphics.gd/guide/memory)")
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	for {
 		rev := revision(arr[addr+offsetRevision].Load())
 		if rev == revisionLocked {
@@ -726,7 +732,7 @@ func Debug[T Generic[T, P], P Size](ptr T) {
 		fmt.Printf("pointer static %d\n", p.sentinal)
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	rev := revision(arr[addr+offsetRevision].Load())
 	free := arr[addr+offsetFreeFunc].Load()
 	fmt.Printf("pointer %d active %v closed %v freefunc %v\n", p.sentinal, rev.isActive(), rev.isClosed(), free != 0)
@@ -739,7 +745,7 @@ func Lay[T Generic[T, P], P Size](ptr T) T {
 		return ptr // raw and static pointers get laid for free
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	for {
 		rev := revision(arr[addr+offsetRevision].Load())
 		if !rev.matches(p.revision) {
@@ -748,7 +754,7 @@ func Lay[T Generic[T, P], P Size](ptr T) T {
 		if rev != revisionLocked && arr[addr+offsetRevision].CompareAndSwap(uint64(rev), revisionLocked) {
 			arr[addr+offsetFreeFunc].Store(0)
 			arr[addr+offsetRevision].Store(uint64(rev.active()))
-			needsCycle(len(p.checksum), p.sentinal)
+			needsCycle(shape[P](), p.sentinal)
 			return ptr
 		}
 	}
@@ -766,10 +772,25 @@ func Load[T Generic[T, P], P Size](data complex128) T {
 	return T(result)
 }
 
-// Size of a pointer up to [3]uintptr's, suitable for supporting fat pointers.
+// Size is what a pointer can hold: up to three words, in an array of them or
+// as one of graphics.gd's (gdunsafe's) handles, which are laid out as the
+// array of as many words.
 type Size interface {
-	~[1]uint32 | ~[1]uintptr | ~[1]uint64 | ~[2]uint64 | ~[3]uint64 | ~[2]uint32
+	~[1]uint32 | ~[1]uintptr | ~[1]uint64 | ~[2]uint64 | ~[3]uint64 | ~[2]uint32 |
+		gdunsafe.String | gdunsafe.StringName | gdunsafe.NodePath | gdunsafe.Object |
+		gdunsafe.Array | gdunsafe.Dictionary | gdunsafe.Callable | gdunsafe.Signal |
+		gdunsafe.PackedArray[byte] | gdunsafe.PackedArray[int32] | gdunsafe.PackedArray[int64] |
+		gdunsafe.PackedArray[float32] | gdunsafe.PackedArray[float64] | gdunsafe.PackedArray[gdunsafe.String] |
+		gdunsafe.PackedArray[Vector2.XY] | gdunsafe.PackedArray[Vector3.XYZ] |
+		gdunsafe.PackedArray[Color.RGBA] | gdunsafe.PackedArray[Vector4.XYZW]
 }
+
+// shape returns the number of 64-bit words that a P is kept in, which is the
+// table it is kept in.
+func shape[P Size]() int { return int((unsafe.Sizeof([1]P{}[0]) + 7) / 8) }
+
+// zero returns the zero P.
+func zero[P Size]() (p P) { return p }
 
 // Generic pointer.
 type Generic[T any, S Size] interface {
@@ -800,12 +821,12 @@ type Liveness[S Size] interface {
 func End[T Generic[T, Raw], Raw Size](ptr T) (Raw, bool) {
 	p := (Structure[T, Raw])(ptr)
 	var live [3]uint64
-	if end(p.revision, len(p.checksum), uint64(p.sentinal), &live) {
-		if raw := *(*Raw)(unsafe.Pointer(&live)); raw != [1]Raw{}[0] {
+	if end(p.revision, shape[Raw](), uint64(p.sentinal), &live) {
+		if raw := *(*Raw)(unsafe.Pointer(&live)); raw != zero[Raw]() {
 			return raw, true
 		}
 	}
-	return [1]Raw{}[0], false
+	return zero[Raw](), false
 }
 
 // Owned reports whether the value behind the pointer is ours to free: a
@@ -820,7 +841,7 @@ func Owned[T Generic[T, P], P Size](ptr T) bool {
 		return false
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	return tables[len(p.checksum)].Index(page)[addr+offsetFreeFunc].Load() != 0
+	return tables[shape[P]()].Index(page)[addr+offsetFreeFunc].Load() != 0
 }
 
 // AsA unsafely converts between different pointer types of the same size.
@@ -857,15 +878,15 @@ func Ask[T Generic[T, P], P Size](ptr T) (P, Kind) {
 	}
 	if p.revision == 0 {
 		var result [3]uint64
-		for i := 0; i < len(p.checksum); i++ {
-			result[i] = static[len(p.checksum)][p.sentinal/pageSize][uintptr(p.sentinal)%pageSize+uintptr(i)]
+		for i := 0; i < shape[P](); i++ {
+			result[i] = static[shape[P]()][p.sentinal/pageSize][uintptr(p.sentinal)%pageSize+uintptr(i)]
 		}
 		return *(*P)(unsafe.Pointer(&result)), Static
 	}
 	page, addr := uint64(p.sentinal/pageSize), uint64(p.sentinal%pageSize)
-	arr := tables[len(p.checksum)].Index(page)
+	arr := tables[shape[P]()].Index(page)
 	var ptrs [3]uint64
-	for i := 0; i < len(p.checksum); i++ {
+	for i := 0; i < shape[P](); i++ {
 		ptrs[i] = arr[addr+offsetPointers+uint64(i)].Load()
 	}
 	for {
@@ -874,7 +895,7 @@ func Ask[T Generic[T, P], P Size](ptr T) (P, Kind) {
 			continue
 		}
 		if !rev.matches(p.revision) {
-			panic(fmt.Sprintf("%s [ask: slot=%d shape=%d table_rev=%x handle_rev=%x]", panicMessage, p.sentinal, len(p.checksum), uint64(rev), uint64(p.revision)))
+			panic(fmt.Sprintf("%s [ask: slot=%d shape=%d table_rev=%x handle_rev=%x]", panicMessage, p.sentinal, shape[P](), uint64(rev), uint64(p.revision)))
 		}
 		if !rev.isActive() {
 			if live, ok := any(T(p)).(Liveness[P]); ok && !live.IsAlive(*(*P)(unsafe.Pointer(&ptrs))) {
@@ -885,7 +906,7 @@ func Ask[T Generic[T, P], P Size](ptr T) (P, Kind) {
 			if !arr[addr+offsetRevision].CompareAndSwap(uint64(rev), uint64(rev.active())) {
 				continue
 			}
-			needsCycle(len(p.checksum), p.sentinal)
+			needsCycle(shape[P](), p.sentinal)
 		}
 		switch {
 		case rev.isPinned():
