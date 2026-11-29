@@ -112,7 +112,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("StreamPeerTCP")
+		sname = gdunsafe.UTF8.DecodeName("StreamPeerTCP")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

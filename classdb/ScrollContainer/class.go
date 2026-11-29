@@ -139,7 +139,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("ScrollContainer")
+		sname = gdunsafe.UTF8.DecodeName("ScrollContainer")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

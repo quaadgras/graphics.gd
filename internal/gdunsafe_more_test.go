@@ -27,10 +27,10 @@ func (b *unsafeAssociation) Removed()                           { b.removed = tr
 // types and the functions looked up for them, shapes, and more of what an
 // object and a class can do.
 func TestUnsafeMore(t *testing.T) {
-	intern := func(s string) gdunsafe.StringName { return gdunsafe.UTF8.Intern(s) }
+	intern := func(s string) gdunsafe.StringName { return gdunsafe.UTF8.DecodeName(s) }
 	text := func(s gdunsafe.String) string {
 		defer gdunsafe.Free(s)
-		return gdunsafe.UTF8.Text(s)
+		return gdunsafe.UTF8.EncodeToString(s)
 	}
 	integer := func(v gdunsafe.Variant) int64 { return v.To[int64]() }
 
@@ -51,7 +51,7 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("Memory", func(t *testing.T) {
-		ptr := gdunsafe.Alloc(16, false)
+		ptr := gdunsafe.Alloc(16)
 		if ptr == 0 {
 			t.Fatal("Alloc returned nothing")
 		}
@@ -64,7 +64,7 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		want := [16]byte{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
 		ptr.Write(unsafe.Pointer(&want), 16)
-		ptr = ptr.Resize(64, false)
+		ptr = ptr.Resize(64)
 		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&got), 16)
 		if got != want {
 			t.Fatalf("after Resize: %v", got)
@@ -74,7 +74,7 @@ func TestUnsafeMore(t *testing.T) {
 		if got := gdunsafe.PointerTo[uint32](ptr).Add(8).Get(); got != 0xCAFEF00D {
 			t.Fatalf("word at 8: %x", got)
 		}
-		ptr.Free(false)
+		ptr.Free()
 
 		// AudioFrame is two 32-bit floats.
 		if size := gdunsafe.TypeByName("AudioFrame").Size(); size != 8 {
@@ -101,12 +101,12 @@ func TestUnsafeMore(t *testing.T) {
 		// An encoding's text is a Go string of its bytes: UTF-16 in the
 		// platform's byte order, two bytes to a unit.
 		const sample = "héllo, wörld ✓"
-		s8 := gdunsafe.UTF8.String(sample)
-		if got := gdunsafe.UTF8.Text(s8); got != sample {
+		s8 := gdunsafe.UTF8.DecodeString(sample)
+		if got := gdunsafe.UTF8.EncodeToString(s8); got != sample {
 			t.Fatalf("UTF-8: %q", got)
 		}
 		units := utf16.Encode([]rune(sample))
-		encoded := gdunsafe.UTF16.Text(s8)
+		encoded := gdunsafe.UTF16.EncodeToString(s8)
 		if len(encoded) != len(units)*2 {
 			t.Fatalf("UTF-16: %d bytes for %d units", len(encoded), len(units))
 		}
@@ -116,23 +116,23 @@ func TestUnsafeMore(t *testing.T) {
 			}
 		}
 		for _, enc := range []gdunsafe.Encoding{gdunsafe.UTF16, gdunsafe.UTF32, gdunsafe.Wide} {
-			back := enc.String(enc.Text(s8))
-			if got := gdunsafe.UTF8.Text(back); got != sample {
+			back := enc.DecodeString(enc.EncodeToString(s8))
+			if got := gdunsafe.UTF8.EncodeToString(back); got != sample {
 				t.Fatalf("encoding %d and back: %q", enc, got)
 			}
 			gdunsafe.Free(back)
 		}
-		if got := len(gdunsafe.UTF32.Text(s8)); got != len([]rune(sample))*4 {
+		if got := len(gdunsafe.UTF32.EncodeToString(s8)); got != len([]rune(sample))*4 {
 			t.Fatalf("UTF-32: %d bytes", got)
 		}
 		gdunsafe.Free(s8)
-		latin := gdunsafe.Latin1.String("plain")
-		if got := gdunsafe.Latin1.Text(latin); got != "plain" {
+		latin := gdunsafe.Latin1.DecodeString("plain")
+		if got := gdunsafe.Latin1.EncodeToString(latin); got != "plain" {
 			t.Fatalf("latin1: %q", got)
 		}
 		gdunsafe.Free(latin)
 
-		s := gdunsafe.UTF8.String("añb")
+		s := gdunsafe.UTF8.DecodeString("añb")
 		if got := []rune{s.Index(0), s.Index(1), s.Index(2)}; string(got) != "añb" {
 			t.Fatalf("runes %q", string(got))
 		}
@@ -144,7 +144,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("Encode into a short buffer reports %d bytes, want the 4 it needs", n)
 		}
 		s.Resize(2) // one character and the terminator
-		if got := gdunsafe.UTF8.Text(s); got != "a" {
+		if got := gdunsafe.UTF8.EncodeToString(s); got != "a" {
 			t.Fatalf("after Resize: %q", got)
 		}
 		gdunsafe.Free(s)
@@ -152,20 +152,20 @@ func TestUnsafeMore(t *testing.T) {
 		if intern("the_same_name") != intern("the_same_name") {
 			t.Fatal("a name interned twice is two names")
 		}
-		if gdunsafe.Latin1.Intern("the_same_name") != intern("the_same_name") {
+		if gdunsafe.Latin1.DecodeName("the_same_name") != intern("the_same_name") {
 			t.Fatal("a name interned from Latin-1 is another name")
 		}
 	})
 
 	t.Run("VariantValues", func(t *testing.T) {
-		a, b := gdunsafe.VariantFrom(int64(42)), gdunsafe.VariantFrom(int64(42))
+		a, b := gdunsafe.NewVariant(int64(42)), gdunsafe.NewVariant(int64(42))
 		if a.Hash(0) != b.Hash(0) || !a.HashCompare(b) {
 			t.Fatal("equal integers hash differently")
 		}
-		if a.HashCompare(gdunsafe.VariantFrom(int64(43))) {
+		if a.HashCompare(gdunsafe.NewVariant(int64(43))) {
 			t.Fatal("42 compares equal to 43")
 		}
-		if a.Type() != variant.TypeInt || !a.Bool() || gdunsafe.VariantFrom(int64(0)).Bool() {
+		if a.Type() != variant.TypeInt || !a.Bool() || gdunsafe.NewVariant(int64(0)).Bool() {
 			t.Fatal("type or truth of an integer")
 		}
 		if got := text(a.UnsafeString()); got != "42" {
@@ -186,7 +186,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("unsafe round trip: %v %v", f.Type(), back)
 		}
 
-		v := gdunsafe.VariantFrom(Vector2.XY{X: 3, Y: 4})
+		v := gdunsafe.NewVariant(Vector2.XY{X: 3, Y: 4})
 		x, ok := v.Field(intern("x"))
 		if !ok || x.To[float64]() != 3 {
 			t.Fatal("Vector2.x")
@@ -194,7 +194,7 @@ func TestUnsafeMore(t *testing.T) {
 		if _, ok := v.Field(intern("no_such_field")); ok {
 			t.Fatal("found a field that does not exist")
 		}
-		if !v.SetField(intern("y"), gdunsafe.VariantFrom(float64(8))) {
+		if !v.SetField(intern("y"), gdunsafe.NewVariant(float64(8))) {
 			t.Fatal("SetField")
 		}
 		if got := v.To[Vector2.XY](); got != (Vector2.XY{X: 3, Y: 8}) {
@@ -221,12 +221,12 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		defer array.Free()
 		for i := range int64(4) {
-			array.Call(intern("push_back"), gdunsafe.VariantFrom(i+1))
+			array.Call(intern("push_back"), gdunsafe.NewVariant(i+1))
 		}
-		if ok, out := array.SetIndex(0, gdunsafe.VariantFrom(int64(10))); !ok || out {
+		if ok, out := array.SetIndex(0, gdunsafe.NewVariant(int64(10))); !ok || out {
 			t.Fatal("SetIndex")
 		}
-		if _, out := array.SetIndex(9, gdunsafe.VariantFrom(int64(1))); !out {
+		if _, out := array.SetIndex(9, gdunsafe.NewVariant(int64(1))); !out {
 			t.Fatal("array[9] is not out of bounds")
 		}
 		iter, ok := array.Iterator()
@@ -234,8 +234,8 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatal("an array cannot be iterated")
 		}
 		var sum int64
-		for more := true; more; more = iter.Next(array) {
-			value, ok := iter.Value(array)
+		for more := true; more; more = iter.Next() {
+			value, ok := iter.Value()
 			if !ok {
 				t.Fatal("no value at the iterator")
 			}
@@ -245,14 +245,14 @@ func TestUnsafeMore(t *testing.T) {
 		if sum != 10+2+3+4 {
 			t.Fatalf("sum of the array: %d", sum)
 		}
-		if _, ok := gdunsafe.VariantFrom(int64(1)).Field(intern("x")); ok {
+		if _, ok := gdunsafe.NewVariant(int64(1)).Field(intern("x")); ok {
 			t.Fatal("an integer has a field")
 		}
 
 		dict, _ := gdunsafe.TypeFrom(variant.TypeDictionary).Construct()
 		defer dict.Free()
-		key := gdunsafe.VariantFrom(int64(7))
-		if !dict.Set(key, gdunsafe.VariantFrom(int64(49))) {
+		key := gdunsafe.NewVariant(int64(7))
+		if !dict.Set(key, gdunsafe.NewVariant(int64(49))) {
 			t.Fatal("Set")
 		}
 		if got, ok := dict.Get(key); !ok || integer(got) != 49 {
@@ -261,7 +261,7 @@ func TestUnsafeMore(t *testing.T) {
 		if has, valid := dict.Has(key); !has || !valid {
 			t.Fatal("Has")
 		}
-		if has, _ := dict.Has(gdunsafe.VariantFrom(int64(8))); has {
+		if has, _ := dict.Has(gdunsafe.NewVariant(int64(8))); has {
 			t.Fatal("has a key that was never set")
 		}
 		typed := dict.To[gdunsafe.Dictionary]()
@@ -272,8 +272,8 @@ func TestUnsafeMore(t *testing.T) {
 		if got := integer(entries.Get(typed, key)); got != 49 {
 			t.Fatalf("Keyer.Get: %d", got)
 		}
-		other := gdunsafe.VariantFrom(int64(9))
-		entries.Set(&typed, other, gdunsafe.VariantFrom(int64(81)))
+		other := gdunsafe.NewVariant(int64(9))
+		entries.Set(&typed, other, gdunsafe.NewVariant(int64(81)))
 		if !entries.Has(typed, other) || integer(entries.Get(typed, other)) != 81 {
 			t.Fatal("Keyer.Set")
 		}
@@ -282,11 +282,11 @@ func TestUnsafeMore(t *testing.T) {
 		// An object's elements by key are its properties.
 		node := gdunsafe.New(gdunsafe.Class(intern("Node")))
 		properties := gdunsafe.KeyerFor[gdunsafe.Object]()
-		nameKey := gdunsafe.VariantFrom(intern("name"))
+		nameKey := gdunsafe.NewVariant(intern("name"))
 		if !properties.Has(node, nameKey) {
 			t.Fatal("a Node has no name")
 		}
-		properties.Set(&node, nameKey, gdunsafe.VariantFrom(intern("Keyed")))
+		properties.Set(&node, nameKey, gdunsafe.NewVariant(intern("Keyed")))
 		named := properties.Get(node, nameKey)
 		if named.Type() != variant.TypeStringName || named.To[gdunsafe.StringName]() != intern("Keyed") {
 			t.Fatal("the Node was not renamed")
@@ -303,9 +303,9 @@ func TestUnsafeMore(t *testing.T) {
 		if nodes.Variant() != variant.TypeObject || nodes.Shape() != gdunsafe.ShapeObject || nodes.Class() != gdunsafe.Class(intern("Node")) {
 			t.Fatal("the type of a class is not that of its objects")
 		}
-		na := gdunsafe.ConstructorFor[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
+		na := gdunsafe.ConstructorFor[gdunsafe.Array](0).ShapedCall(gdunsafe.ShapeArray, nil)
 		na.SetType(nodes)
-		nv := gdunsafe.VariantFrom(na)
+		nv := gdunsafe.NewVariant(na)
 		gdunsafe.Free(na)
 		if got, _ := nv.Call(intern("get_typed_class_name")); text(got.To[gdunsafe.String]()) != "Node" {
 			t.Fatal("the array is not typed by class")
@@ -313,9 +313,9 @@ func TestUnsafeMore(t *testing.T) {
 		nv.Free()
 
 		// An array can be told its type while there is one reference to it.
-		ta := gdunsafe.ConstructorFor[gdunsafe.Array](0).Call(gdunsafe.ShapeArray, nil)
+		ta := gdunsafe.ConstructorFor[gdunsafe.Array](0).ShapedCall(gdunsafe.ShapeArray, nil)
 		ta.SetType(gdunsafe.TypeFor[int64]())
-		tv := gdunsafe.VariantFrom(ta)
+		tv := gdunsafe.NewVariant(ta)
 		defer tv.Free()
 		if is, err := tv.Call(intern("is_typed")); err.Failed() || !is.Bool() {
 			t.Fatal("the array is not typed")
@@ -325,8 +325,8 @@ func TestUnsafeMore(t *testing.T) {
 		}
 		var second gdunsafe.Array
 		second.Set(ta)
-		sv := gdunsafe.VariantFrom(second)
-		tv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(5)))
+		sv := gdunsafe.NewVariant(second)
+		tv.Call(intern("push_back"), gdunsafe.NewVariant(int64(5)))
 		if size, _ := sv.Call(intern("size")); integer(size) != 1 {
 			t.Fatal("a reference to the array does not see what is added to it")
 		}
@@ -364,22 +364,22 @@ func TestUnsafeMore(t *testing.T) {
 		if got := one.To[Vector2.XY](); got != (Vector2.XY{X: 1, Y: 1}) {
 			t.Fatalf("Vector2.ONE = %v", got)
 		}
-		right, err := gdunsafe.TypeFrom(variant.TypeVector2).Call(intern("from_angle"), gdunsafe.VariantFrom(float64(0)))
+		right, err := gdunsafe.TypeFrom(variant.TypeVector2).Call(intern("from_angle"), gdunsafe.NewVariant(float64(0)))
 		if err.Failed() || right.To[Vector2.XY]() != (Vector2.XY{X: 1, Y: 0}) {
 			t.Fatalf("Vector2.from_angle(0): %v", err)
 		}
-		made, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.VariantFrom(float64(5)), gdunsafe.VariantFrom(float64(6)))
+		made, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.NewVariant(float64(5)), gdunsafe.NewVariant(float64(6)))
 		if err.Failed() || made.To[Vector2.XY]() != (Vector2.XY{X: 5, Y: 6}) {
 			t.Fatalf("Vector2(5, 6): %v", err)
 		}
-		if _, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.VariantFrom(int64(1))); !err.Failed() {
+		if _, err := gdunsafe.TypeFrom(variant.TypeVector2).Construct(gdunsafe.NewVariant(int64(1))); !err.Failed() {
 			t.Fatal("Vector2(1) was constructed")
 		}
-		sum, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.VariantFrom(int64(2)), gdunsafe.VariantFrom(float64(0.5)))
+		sum, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.NewVariant(int64(2)), gdunsafe.NewVariant(float64(0.5)))
 		if !ok || sum.To[float64]() != 2.5 {
 			t.Fatal("2 + 0.5")
 		}
-		if _, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.VariantFrom(int64(2)), made); ok {
+		if _, ok := gdunsafe.Evaluate(variant.OpAdd, gdunsafe.NewVariant(int64(2)), made); ok {
 			t.Fatal("an integer was added to a vector")
 		}
 	})
@@ -388,18 +388,18 @@ func TestUnsafeMore(t *testing.T) {
 		// Vector2(x: float, y: float) is the fourth of its constructors.
 		args := struct{ x, y float64 }{3, 4}
 		shape := gdunsafe.ShapeVector2.With(gdunsafe.ShapeFloat).With(gdunsafe.ShapeFloat)
-		if got := gdunsafe.ConstructorFor[Vector2.XY](3).Call(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
+		if got := gdunsafe.ConstructorFor[Vector2.XY](3).ShapedCall(shape, unsafe.Pointer(&args)); got != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) = %v", got)
 		}
 		var made Vector2.XY
-		gdunsafe.TypeFrom(variant.TypeVector2).DynamicConstructor(3).Call(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
+		gdunsafe.TypeFrom(variant.TypeVector2).DynamicConstructor(3).ShapedCall(shape, unsafe.Pointer(&args), unsafe.Pointer(&made))
 		if made != (Vector2.XY{X: 3, Y: 4}) {
 			t.Fatalf("Vector2(3, 4) by its type = %v", made)
 		}
 		// String.length() takes nothing and returns an integer.
-		s := gdunsafe.UTF8.String("four")
+		s := gdunsafe.UTF8.DecodeString("four")
 		var length int64
-		gdunsafe.TypeFrom(variant.TypeString).DynamicMethod(intern("length"), 3173160232).Call(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
+		gdunsafe.TypeFrom(variant.TypeString).DynamicMethod(intern("length"), 3173160232).ShapedCall(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
 		gdunsafe.Free(s)
 		if length != 4 {
 			t.Fatalf("length of \"four\" = %d", length)
@@ -407,8 +407,8 @@ func TestUnsafeMore(t *testing.T) {
 		// rid_allocate_id() takes nothing and returns an integer.
 		allocate := gdunsafe.UtilityOf(intern("rid_allocate_id"), 701202648)
 		var first, second int64
-		allocate.Call(gdunsafe.ShapeInt, nil, unsafe.Pointer(&first))
-		allocate.Call(gdunsafe.ShapeInt, nil, unsafe.Pointer(&second))
+		allocate.ShapedCall(gdunsafe.ShapeInt, nil, unsafe.Pointer(&first))
+		allocate.ShapedCall(gdunsafe.ShapeInt, nil, unsafe.Pointer(&second))
 		if first == 0 || second == first {
 			t.Fatalf("ids %d and %d", first, second)
 		}
@@ -463,17 +463,17 @@ func TestUnsafeMore(t *testing.T) {
 		if got := parent.ShapedCallNow[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children, asked at once: %d", got)
 		}
-		if _, err := parent.Call(count, gdunsafe.VariantFrom(false), gdunsafe.VariantFrom(false)); !err.Failed() {
+		if _, err := parent.Call(count, gdunsafe.NewVariant(false), gdunsafe.NewVariant(false)); !err.Failed() {
 			t.Fatal("a call with too many arguments succeeded")
 		}
-		if _, err := parent.Call(count, gdunsafe.VariantFrom(Vector2.XY{})); !err.Failed() {
+		if _, err := parent.Call(count, gdunsafe.NewVariant(Vector2.XY{})); !err.Failed() {
 			t.Fatal("a call with a vector for a boolean succeeded")
 		}
 		if parent.HasScriptMethod(intern("anything")) {
 			t.Fatal("an object with no script has a script method")
 		}
 
-		ov := gdunsafe.VariantFrom(parent)
+		ov := gdunsafe.NewVariant(parent)
 		if ov.ObjectID() != parent.ID() {
 			t.Fatal("the ID of an object in a variant")
 		}
@@ -514,7 +514,7 @@ func TestUnsafeMore(t *testing.T) {
 		ring.Threads.Run(func() {
 			name.RegisterConstant(intern(""), intern("ANSWER"), 42, false)
 			arguments := gdunsafe.NewPropertyList(1)
-			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.String("")})
+			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.DecodeString("")})
 			if info := arguments.Info(); info.Type != variant.TypeInt || info.Name != intern("amount") {
 				t.Errorf("the property that was pushed reads back as %v", info)
 			}
@@ -525,8 +525,8 @@ func TestUnsafeMore(t *testing.T) {
 		class := &unsafeClass{name: name}
 		obj := class.Create(false)
 		defer obj.Free()
-		ov := gdunsafe.VariantFrom(obj)
-		if has, err := ov.Call(intern("has_signal"), gdunsafe.VariantFrom(intern("changed_by"))); err.Failed() || !has.Bool() {
+		ov := gdunsafe.NewVariant(obj)
+		if has, err := ov.Call(intern("has_signal"), gdunsafe.NewVariant(intern("changed_by"))); err.Failed() || !has.Bool() {
 			t.Fatalf("an instance does not have the signal: %v", err)
 		}
 		if constant, ok := ov.Field(intern("ANSWER")); !ok || integer(constant) != 42 {
@@ -537,7 +537,7 @@ func TestUnsafeMore(t *testing.T) {
 	t.Run("Callables", func(t *testing.T) {
 		impl := &unsafeCallable{}
 		callable := gdunsafe.NewCallable(impl, 0)
-		cv := gdunsafe.VariantFrom(callable)
+		cv := gdunsafe.NewVariant(callable)
 		gdunsafe.Free(callable)
 		if count, err := cv.Call(intern("get_argument_count")); err.Failed() || integer(count) != 2 {
 			t.Fatalf("argument count %d: %v", integer(count), err)
@@ -552,7 +552,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("hash %d: %v", integer(hash), err)
 		}
 		again := cv.To[gdunsafe.Callable]()
-		if again.Extension() != gdunsafe.ExtensionCallable(impl) {
+		if again.Implementation() != gdunsafe.ExtensionCallable(impl) {
 			t.Fatal("the callable out of the variant is another")
 		}
 		gdunsafe.Free(again)
@@ -560,7 +560,7 @@ func TestUnsafeMore(t *testing.T) {
 		if !impl.freed {
 			t.Fatal("callable was not freed")
 		}
-		if (gdunsafe.Callable{}).Extension() != nil {
+		if (gdunsafe.Callable{}).Implementation() != nil {
 			t.Fatal("a null callable has an implementation")
 		}
 	})

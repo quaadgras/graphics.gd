@@ -80,7 +80,7 @@ var otype gdextension.ObjectType
 func init() {
 	gdclass.Register("Object", func(ptr gdreference.Object) any { return Instance{ptr} })
 	gd.Links = append(gd.Links, func() {
-		sname := gdcast.StringNameWord(gdunsafe.UTF8.Intern("Object"))
+		sname := gdcast.StringNameWord(gdunsafe.UTF8.DecodeName("Object"))
 		otype = gdcast.ClassTagWord(gdcast.Class(sname).Tag())
 		noescape.Free(gdextension.TypeStringName, &sname)
 	})

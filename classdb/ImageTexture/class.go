@@ -176,7 +176,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("ImageTexture")
+		sname = gdunsafe.UTF8.DecodeName("ImageTexture")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

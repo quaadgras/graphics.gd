@@ -109,7 +109,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("OpenXRFutureResult")
+		sname = gdunsafe.UTF8.DecodeName("OpenXRFutureResult")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

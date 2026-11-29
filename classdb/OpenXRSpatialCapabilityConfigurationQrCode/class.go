@@ -108,7 +108,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("OpenXRSpatialCapabilityConfigurationQrCode")
+		sname = gdunsafe.UTF8.DecodeName("OpenXRSpatialCapabilityConfigurationQrCode")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

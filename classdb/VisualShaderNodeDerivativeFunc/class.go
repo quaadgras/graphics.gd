@@ -112,7 +112,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("VisualShaderNodeDerivativeFunc")
+		sname = gdunsafe.UTF8.DecodeName("VisualShaderNodeDerivativeFunc")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

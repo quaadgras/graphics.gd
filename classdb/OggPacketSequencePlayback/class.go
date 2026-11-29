@@ -99,7 +99,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("OggPacketSequencePlayback")
+		sname = gdunsafe.UTF8.DecodeName("OggPacketSequencePlayback")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

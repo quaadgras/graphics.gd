@@ -54,7 +54,7 @@ func (t *instanceTable) Del(id gdextension.ExtensionInstanceID) {
 	if impl, ok := t.table.Lookup(id); ok && impl != nil {
 		impl.pinner.Unpin()
 		for _, addr := range impl.engineMemory {
-			gdunsafe.MutablePointer(addr).Free(false)
+			gdunsafe.MutablePointer(addr).Free()
 		}
 		impl.engineMemory = nil
 	}

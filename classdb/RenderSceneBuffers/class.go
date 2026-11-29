@@ -108,7 +108,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("RenderSceneBuffers")
+		sname = gdunsafe.UTF8.DecodeName("RenderSceneBuffers")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

@@ -681,18 +681,17 @@ func engineLog(level uint32, text, code, fn, file string, line int, notifyEditor
 
 // Engine memory.
 
-// Alloc allocates size bytes with the engine's allocator. With padded, the
-// engine keeps its own bookkeeping before the address, as it does for
-// memory it will later resize or free itself.
-func Alloc(size uintptr, padded bool) MutablePointer { return gd_memory_alloc(int64(size), padded) }
+// Alloc allocates size bytes with the engine's allocator.
+func Alloc(size uintptr) MutablePointer { return gd_memory_alloc(int64(size), false) }
 
-// Resize resizes an allocation, keeping its contents. It may move.
-func (ptr MutablePointer) Resize(size uintptr, padded bool) MutablePointer {
-	return gd_memory_resize(ptr, int64(size), padded)
+// Resize resizes an allocation made by [Alloc], keeping its contents. It
+// may move.
+func (ptr MutablePointer) Resize(size uintptr) MutablePointer {
+	return gd_memory_resize(ptr, int64(size), false)
 }
 
-// Free releases an allocation.
-func (ptr MutablePointer) Free(padded bool) { gd_memory_free(ptr, padded) }
+// Free releases an allocation made by [Alloc].
+func (ptr MutablePointer) Free() { gd_memory_free(ptr, false) }
 
 // Clear zeroes size bytes.
 func (ptr MutablePointer) Clear(size uintptr) { gd_memory_clear(ptr, int64(size)) }
@@ -720,15 +719,15 @@ const (
 	Wide    Encoding = 6 // wchar_t
 )
 
-// String returns a new [String] with the text of s, which is in the
-// encoding.
-func (enc Encoding) String(s string) String {
+// DecodeString returns a new [String] with the text of s, whose bytes are
+// in the encoding.
+func (enc Encoding) DecodeString(s string) String {
 	return String{raw: gd_string_decode(uint32(enc), unsafe.Pointer(unsafe.StringData(s)), len(s))}
 }
 
-// Intern returns the [StringName] for the text of s. The encoding has to
-// be [Latin1] or [UTF8].
-func (enc Encoding) Intern(s string) StringName {
+// DecodeName returns the [StringName] for the text of s, whose bytes are in
+// the encoding, which has to be [Latin1] or [UTF8].
+func (enc Encoding) DecodeName(s string) StringName {
 	return StringName{raw: gd_string_intern(uint32(enc), unsafe.Pointer(unsafe.StringData(s)), len(s))}
 }
 
@@ -738,8 +737,8 @@ func (enc Encoding) Encode(s String, buf []byte) int {
 	return int(gd_string_encode(uint32(enc), s.raw, unsafe.Pointer(unsafe.SliceData(buf)), len(buf)))
 }
 
-// Text returns s as a Go string, of bytes in the encoding.
-func (enc Encoding) Text(s String) string {
+// EncodeToString returns s as a Go string, of bytes in the encoding.
+func (enc Encoding) EncodeToString(s String) string {
 	buf := make([]byte, enc.Encode(s, nil))
 	enc.Encode(s, buf)
 	return unsafe.String(unsafe.SliceData(buf), len(buf))
@@ -789,7 +788,7 @@ func Free[T Freeable](value T) {
 // it releases the value of the type that value points to.
 func (t Type) FreeUnsafe(value unsafe.Pointer) { gd_builtin_free(uint32(t.vtype), value) }
 
-// VariantFromUnsafe is [VariantFrom] for a caller that only knows the type
+// VariantFromUnsafe is [NewVariant] for a caller that only knows the type
 // at run time: it returns a variant holding the value of the type that
 // value points to, with its own reference to it.
 func (t Type) VariantFromUnsafe(value unsafe.Pointer) (v Variant) {
@@ -816,9 +815,9 @@ func Nil() (v Variant) {
 	return v
 }
 
-// VariantFrom returns a variant holding value, with its own reference to
+// NewVariant returns a variant holding value, with its own reference to
 // it: the caller still owns value.
-func VariantFrom[T Any](value T) (v Variant) {
+func NewVariant[T Any](value T) (v Variant) {
 	gd_variant_from(uint32(variantTypeOf[T]()), unsafe.Pointer(&value), &v)
 	return v
 }
@@ -928,28 +927,36 @@ func (v *Variant) SetIndex(index int, value Variant) (ok, outOfBounds bool) {
 	return ok, outOfBounds
 }
 
-// Iterator is the state of an iteration over a variant, which the caller
-// owns as it would a variant.
-type Iterator Variant
+// Iterator iterates over a variant's elements, as `for x in v` does: it
+// keeps a reference to the variant, and the state of the iteration, which
+// [Iterator.Free] releases.
+type Iterator struct {
+	over  Variant
+	state Variant
+}
 
-// Iterator starts iterating the variant, as `for x in v` does. It reports
-// whether there is a first element.
+// Iterator starts iterating the variant. It reports whether there is a
+// first element.
 func (v Variant) Iterator() (iter Iterator, ok bool) {
-	ok = gd_variant_iter_init(v, (*Variant)(&iter))
+	iter.over = v.Copy(false)
+	ok = gd_variant_iter_init(iter.over, &iter.state)
 	return iter, ok
 }
 
 // Next advances the iterator and reports whether there is another element.
-func (iter *Iterator) Next(v Variant) bool { return gd_variant_iter_next(v, (*Variant)(iter)) }
+func (iter *Iterator) Next() bool { return gd_variant_iter_next(iter.over, &iter.state) }
 
 // Value gets the element the iterator is at.
-func (iter Iterator) Value(v Variant) (result Variant, ok bool) {
-	ok = gd_variant_iter_get(v, Variant(iter), &result)
+func (iter Iterator) Value() (result Variant, ok bool) {
+	ok = gd_variant_iter_get(iter.over, iter.state, &result)
 	return result, ok
 }
 
-// Free releases the iterator's state.
-func (iter Iterator) Free() { gd_variant_free(Variant(iter)) }
+// Free releases the iterator's state and its reference to the variant.
+func (iter Iterator) Free() {
+	gd_variant_free(iter.state)
+	gd_variant_free(iter.over)
+}
 
 // Variant types.
 
@@ -978,7 +985,7 @@ func TypeByName(name string) Type {
 	if name == "Variant" {
 		return Type{}
 	}
-	text := UTF8.String(name)
+	text := UTF8.DecodeString(name)
 	vtype := variant.Type(gd_type_find(text.raw))
 	Free(text)
 	if vtype != variant.TypeNil {
@@ -988,7 +995,7 @@ func TypeByName(name string) Type {
 		return class.Type()
 	}
 	if nativeStructs[name] {
-		return Type{native: UTF8.Intern(name)}
+		return Type{native: UTF8.DecodeName(name)}
 	}
 	return Type{}
 }
@@ -1009,7 +1016,7 @@ var nativeStructs = map[string]bool{
 // Class if the engine has none (yet: an extension's own classes are there
 // once they are registered).
 func ClassByName(name string) Class {
-	class := Class(UTF8.Intern(name))
+	class := Class(UTF8.DecodeName(name))
 	if class.Tag() == (ClassTag{}) {
 		return Class{}
 	}
@@ -1068,7 +1075,7 @@ func init() {
 	gdextension.VariantTypeName = func(vtype gdextension.VariantType) string {
 		name := TypeFrom(variant.Type(vtype)).Name()
 		defer Free(name)
-		return UTF8.Text(name)
+		return UTF8.EncodeToString(name)
 	}
 }
 
@@ -1115,8 +1122,8 @@ func ConstructorFor[T Any](n int) Constructor[T] {
 	return Constructor[T]{raw: gd_builtin_constructor_find(uint32(variantTypeOf[T]()), int64(n))}
 }
 
-// Call constructs a T from the arguments at args, packed as shape says.
-func (fn Constructor[T]) Call(shape Shape, args unsafe.Pointer) (result T) {
+// ShapedCall constructs a T from the arguments at args, packed as shape says.
+func (fn Constructor[T]) ShapedCall(shape Shape, args unsafe.Pointer) (result T) {
 	gd_builtin_construct(fn.raw, shape, args, unsafe.Pointer(&result))
 	return result
 }
@@ -1133,10 +1140,10 @@ func BuiltinMethodFor[T Any](method StringName, hash int64) BuiltinMethod[T] {
 	return BuiltinMethod[T]{raw: gd_builtin_method_find(uint32(variantTypeOf[T]()), method.raw, hash)}
 }
 
-// Call calls the method on self, which it may modify in place, with the
+// ShapedCall calls the method on self, which it may modify in place, with the
 // arguments at args packed as shape says (whose first argument is self's
 // own shape). The result is written to result.
-func (fn BuiltinMethod[T]) Call(self *T, shape Shape, args, result unsafe.Pointer) {
+func (fn BuiltinMethod[T]) ShapedCall(self *T, shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_call(fn.raw, unsafe.Pointer(self), shape, args, result)
 }
 
@@ -1317,9 +1324,9 @@ func UtilityOf(name StringName, hash int64) Utility {
 	return Utility{raw: gd_utility_find(name.raw, hash)}
 }
 
-// Call calls the function with the arguments at args, packed as shape
+// ShapedCall calls the function with the arguments at args, packed as shape
 // says, and writes its result to result.
-func (fn Utility) Call(shape Shape, args, result unsafe.Pointer) {
+func (fn Utility) ShapedCall(shape Shape, args, result unsafe.Pointer) {
 	gd_utility_call(fn.raw, shape, args, result)
 }
 
@@ -1442,23 +1449,23 @@ func NewCallable(impl ExtensionCallable, owner ObjectID) (result Callable) {
 	return result
 }
 
-// Extension returns the implementation of a callable made by
+// Implementation returns the implementation of a callable made by
 // [NewCallable], nil for any other callable.
-func (c Callable) Extension() ExtensionCallable { return callables.Get(gd_callable_get_id(c.raw)) }
+func (c Callable) Implementation() ExtensionCallable { return callables.Get(gd_callable_get_id(c.raw)) }
 
 // Call calls the callable with the arguments, and returns what it returns.
 // What is called can be Go code, a callable made with [NewCallable] say:
 // nothing the engine reads or writes during the call is where that code
 // could move it.
 func (c Callable) Call(args ...Variant) (result Variant, err Error) {
-	v := VariantFrom(c)
+	v := NewVariant(c)
 	result, err = v.Call(callMethod(), args...)
 	v.Free()
 	return result, err
 }
 
 // callMethod is the name of a callable's method that calls it.
-var callMethod = sync.OnceValue(func() StringName { return UTF8.Intern("call") })
+var callMethod = sync.OnceValue(func() StringName { return UTF8.DecodeName("call") })
 
 // Extension classes.
 
@@ -1493,6 +1500,19 @@ func propertyInfo(info word) Property {
 // arguments in, until the list is freed.
 var defaults threadsafe.Map[word, []MutablePointer]
 
+// MethodFlags say what kind of method a method is, or a virtual method is.
+type MethodFlags uint32
+
+const (
+	MethodNormal          MethodFlags = 1   // an ordinary method
+	MethodEditor          MethodFlags = 2   // only for the editor
+	MethodConst           MethodFlags = 4   // does not change what it is called on
+	MethodVirtual         MethodFlags = 8   // may be overridden
+	MethodVararg          MethodFlags = 16  // takes any number of arguments
+	MethodStatic          MethodFlags = 32  // is not called on an instance
+	MethodVirtualRequired MethodFlags = 128 // has to be overridden
+)
+
 // NewMethodList returns an empty list with room for capacity entries.
 func NewMethodList(capacity int) MethodList {
 	return MethodList{raw: gd_method_list_new(int64(capacity))}
@@ -1502,7 +1522,7 @@ func NewMethodList(capacity int) MethodList {
 // zero PropertyList for nothing) and args its arguments, the last of which
 // default to the values given. The list keeps name, result and args
 // without copying them: they must stay valid until the list is freed.
-func (list MethodList) Push(name StringName, fn ExtensionFunction, flags uint32, result, args PropertyList, values ...Variant) {
+func (list MethodList) Push(name StringName, fn ExtensionFunction, flags MethodFlags, result, args PropertyList, values ...Variant) {
 	var handle word
 	if id, ok := idOf(fn); ok {
 		handle = id
@@ -1517,7 +1537,7 @@ func (list MethodList) Free() {
 	gd_method_list_free(list.raw)
 	if kept, ok := defaults.Lookup(list.raw); ok {
 		for _, memory := range kept {
-			memory.Free(false)
+			memory.Free()
 		}
 		defaults.Remove(list.raw)
 	}
@@ -1546,8 +1566,8 @@ func (class Class) RegisterMethods(methods MethodList) {
 
 // RegisterVirtual declares a virtual method that scripts and classes
 // inheriting this one may override.
-func (class Class) RegisterVirtual(method StringName, flags uint32, result, args PropertyList) {
-	gd_class_register_virtual(StringName(class).raw, method.raw, flags, result.raw, args.raw)
+func (class Class) RegisterVirtual(method StringName, flags MethodFlags, result, args PropertyList) {
+	gd_class_register_virtual(StringName(class).raw, method.raw, uint32(flags), result.raw, args.raw)
 }
 
 // RegisterConstant registers an integer constant, which belongs to the
@@ -1826,16 +1846,16 @@ func instanceID(obj uintptr) uintptr { return uintptr(gd_object_association(word
 // Info returns the last property that was pushed to the list.
 func (list PropertyList) Info() Property { return propertyInfo(list.raw) }
 
-func (list MethodList) push(name StringName, function word, flags uint32, result, args PropertyList, values []Variant) {
+func (list MethodList) push(name StringName, function word, flags MethodFlags, result, args PropertyList, values []Variant) {
 	var memory MutablePointer
 	if len(values) > 0 {
 		size := unsafe.Sizeof(Variant{}) * uintptr(len(values))
-		memory = Alloc(size, false)
+		memory = Alloc(size)
 		memory.Write(unsafe.Pointer(unsafe.SliceData(values)), size)
 		kept, _ := defaults.Lookup(list.raw)
 		defaults.Insert(list.raw, append(kept, memory))
 	}
-	gd_method_list_push(list.raw, name.raw, function, flags, result.raw, args.raw, int64(len(values)), Pointer(memory))
+	gd_method_list_push(list.raw, name.raw, function, uint32(flags), result.raw, args.raw, int64(len(values)), Pointer(memory))
 }
 
 // The functions of a builtin type that is only known as the program runs.
@@ -1855,9 +1875,9 @@ func (t Type) DynamicConstructor(n int) DynamicConstructor {
 	return DynamicConstructor{raw: gd_builtin_constructor_find(uint32(t.vtype), int64(n))}
 }
 
-// Call constructs a value where result points from the arguments at args,
+// ShapedCall constructs a value where result points from the arguments at args,
 // packed as shape says.
-func (fn DynamicConstructor) Call(shape Shape, args, result unsafe.Pointer) {
+func (fn DynamicConstructor) ShapedCall(shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_construct(fn.raw, shape, args, result)
 }
 
@@ -1873,9 +1893,9 @@ func (t Type) DynamicMethod(method StringName, hash int64) DynamicMethod {
 	return DynamicMethod{raw: gd_builtin_method_find(uint32(t.vtype), method.raw, hash)}
 }
 
-// Call calls the method on the value at self, which it may modify in
+// ShapedCall calls the method on the value at self, which it may modify in
 // place, with the arguments at args packed as shape says (whose first
 // argument is self's own shape). The result is written to result.
-func (fn DynamicMethod) Call(self unsafe.Pointer, shape Shape, args, result unsafe.Pointer) {
+func (fn DynamicMethod) ShapedCall(self unsafe.Pointer, shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_call(fn.raw, self, shape, args, result)
 }

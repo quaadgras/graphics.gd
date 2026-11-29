@@ -87,7 +87,7 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 					return result
 				},
 			}))<<1,
-			uint32(0), returns, arguments)
+			gdunsafe.MethodFlags(0), returns, arguments)
 		defer arguments.Free()
 		defer returns.Free()
 	}
@@ -123,7 +123,7 @@ func registerStaticMethod(class gd.StringName, name string, fn reflect.Value) {
 				return result
 			},
 		}))<<1,
-		uint32(gdextension.MethodFlagStatic), returns, arguments)
+		gdunsafe.MethodStatic, returns, arguments)
 	gdcast.Class(pointers.Get(class)).RegisterMethods(method)
 	method.Free()
 	arguments.Free()

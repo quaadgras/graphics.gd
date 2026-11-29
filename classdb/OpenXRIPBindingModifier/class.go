@@ -104,7 +104,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("OpenXRIPBindingModifier")
+		sname = gdunsafe.UTF8.DecodeName("OpenXRIPBindingModifier")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

@@ -163,7 +163,7 @@ func InternalString(s StringType.Unicode) String {
 		if name, ok := static_strings[str]; ok {
 			return pointers.Raw[String](name)
 		}
-		name := gdcast.StringWord(gdunsafe.UTF8.String(str))
+		name := gdcast.StringWord(gdunsafe.UTF8.DecodeString(str))
 		static_strings[str] = name
 		return pointers.Raw[String](name)
 	}
@@ -233,7 +233,7 @@ func InternalNodePath(s Path.ToNode) NodePath {
 		if name, ok := static_nodepaths[str]; ok {
 			return pointers.Raw[NodePath](name)
 		}
-		name := gdcast.StringWord(gdunsafe.UTF8.String(str))
+		name := gdcast.StringWord(gdunsafe.UTF8.DecodeString(str))
 		path := noescape.Make[gdextension.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&name))
 		static_nodepaths[str] = path
 		noescape.Free(gdextension.TypeString, &name)
@@ -307,7 +307,7 @@ func InternalStringName(s StringType.Name) StringName {
 		if name, ok := static_string_names[str]; ok {
 			return pointers.Raw[StringName](name)
 		}
-		name := gdcast.StringNameWord(gdunsafe.UTF8.Intern(str))
+		name := gdcast.StringNameWord(gdunsafe.UTF8.DecodeName(str))
 		static_string_names[str] = name
 		return pointers.Raw[StringName](name)
 	}

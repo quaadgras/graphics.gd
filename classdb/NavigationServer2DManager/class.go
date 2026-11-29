@@ -110,7 +110,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("NavigationServer2DManager")
+		sname = gdunsafe.UTF8.DecodeName("NavigationServer2DManager")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

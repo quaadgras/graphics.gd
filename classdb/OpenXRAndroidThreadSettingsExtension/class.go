@@ -106,7 +106,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("OpenXRAndroidThreadSettingsExtension")
+		sname = gdunsafe.UTF8.DecodeName("OpenXRAndroidThreadSettingsExtension")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

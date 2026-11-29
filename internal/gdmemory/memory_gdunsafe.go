@@ -18,7 +18,7 @@ func copyIntoEngine(bytes int, args unsafe.Pointer, into gdextension.Pointer) gd
 // CopyBufferToEngine returns a copy of buf in the engine's memory, which
 // [CopyBufferToGo] frees.
 func CopyBufferToEngine(buf []byte) gdextension.Pointer {
-	ptr := gdunsafe.Alloc(uintptr(len(buf)), false)
+	ptr := gdunsafe.Alloc(uintptr(len(buf)))
 	if len(buf) > 0 {
 		ptr.Write(unsafe.Pointer(&buf[0]), uintptr(len(buf)))
 	}
@@ -33,5 +33,5 @@ func CopyBufferToGo(ptr gdextension.Pointer, buf []byte) {
 	if len(buf) > 0 {
 		gdunsafe.Pointer(ptr).Read(unsafe.Pointer(&buf[0]), uintptr(len(buf)))
 	}
-	gdunsafe.MutablePointer(ptr).Free(false)
+	gdunsafe.MutablePointer(ptr).Free()
 }

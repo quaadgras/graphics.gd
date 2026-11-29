@@ -112,7 +112,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("PolygonPathFinder")
+		sname = gdunsafe.UTF8.DecodeName("PolygonPathFinder")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

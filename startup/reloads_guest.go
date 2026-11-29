@@ -288,7 +288,7 @@ func init() {
 		return func(memory unsafe.Pointer, stack []uint64) {
 			callable := *(*gdunsafe.Callable)(unsafe.Add(memory, uint32(stack[0])))
 			stack[0] = 0
-			if guest, ok := callable.Extension().(*reloadsCallable); ok && guest.live() {
+			if guest, ok := callable.Implementation().(*reloadsCallable); ok && guest.live() {
 				stack[0] = guest.id
 			}
 		}
@@ -393,7 +393,7 @@ func (c *reloadsCallable) Compare(other gdunsafe.ExtensionCallable) int {
 func (c *reloadsCallable) UnsafeString() gdunsafe.String {
 	g := c.guest()
 	if g == nil {
-		return gdunsafe.UTF8.String("")
+		return gdunsafe.UTF8.DecodeString("")
 	}
 	stack := []uint64{c.id}
 	reloadsCall(g.on_callable_to_string, stack)

@@ -110,7 +110,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("EditorResourcePreviewGenerator")
+		sname = gdunsafe.UTF8.DecodeName("EditorResourcePreviewGenerator")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
 	})

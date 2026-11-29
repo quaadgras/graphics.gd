@@ -490,7 +490,7 @@ func generateTypeDecls(file io.Writer, classDB ClassDB, class gdjson.Class, sing
 			links = "PlatformLinks" // registered by the platform after the extension links
 		}
 		fmt.Fprintf(file, "\tgd.%[1]s = append(gd.%[1]s, func() {\n", links)
-		fmt.Fprintf(file, "\t\tsname = gdunsafe.UTF8.Intern(%q)\n", class.Name)
+		fmt.Fprintf(file, "\t\tsname = gdunsafe.UTF8.DecodeName(%q)\n", class.Name)
 		fmt.Fprintf(file, "\t\totype = gdunsafe.Class(sname).Tag()\n")
 		fmt.Fprintf(file, "\t\tgd.LinkMethods(gdcast.StringNameWord(sname), &methods, %v)\n", class.APIType == "editor")
 		fmt.Fprintf(file, "\t\t})\n")

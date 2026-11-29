@@ -18,12 +18,12 @@ import (
 
 // String returns a [String] from a standard UTF8 Go string.
 func NewString(s string) String {
-	return pointers.New[String](gdcast.StringWord(gdunsafe.UTF8.String(s)))
+	return pointers.New[String](gdcast.StringWord(gdunsafe.UTF8.DecodeString(s)))
 }
 
 // StringName returns a [StringName] from a standard UTF8 Go string.
 func NewStringName(s string) StringName {
-	return pointers.New[StringName](gdcast.StringNameWord(gdunsafe.UTF8.Intern(s)))
+	return pointers.New[StringName](gdcast.StringNameWord(gdunsafe.UTF8.DecodeName(s)))
 }
 
 var traceALL = os.Getenv("GOTRACEBACK") == "all" || os.Getenv("GOTRACEBACK") == "1"

@@ -125,7 +125,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("NavigationMeshSourceGeometryData3D")
+		sname = gdunsafe.UTF8.DecodeName("NavigationMeshSourceGeometryData3D")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

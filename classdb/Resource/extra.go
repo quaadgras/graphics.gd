@@ -38,7 +38,7 @@ var (
 func AllocateID() ID { //gd:rid_allocate_id
 	rid_allocate_id_setup()
 	var id int64
-	gdcast.To[gdunsafe.Utility](rid_allocate_id).Call(gdunsafe.Shape(gdextension.SizeInt), nil, unsafe.Pointer(&id))
+	gdcast.To[gdunsafe.Utility](rid_allocate_id).ShapedCall(gdunsafe.Shape(gdextension.SizeInt), nil, unsafe.Pointer(&id))
 	return Int64(id)
 }
 
@@ -109,7 +109,7 @@ var loader_methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		loader_sname = gdunsafe.UTF8.Intern("ResourceLoader")
+		loader_sname = gdunsafe.UTF8.DecodeName("ResourceLoader")
 		gd.LinkMethods(gdcast.StringNameWord(loader_sname), &loader_methods, false)
 	})
 	gd.RegisterCleanup(func() {

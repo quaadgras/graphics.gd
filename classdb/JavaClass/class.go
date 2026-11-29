@@ -115,7 +115,7 @@ var methods struct {
 
 func init() {
 	gd.PlatformLinks = append(gd.PlatformLinks, func() {
-		sname = gdunsafe.UTF8.Intern("JavaClass")
+		sname = gdunsafe.UTF8.DecodeName("JavaClass")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

@@ -157,7 +157,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("PhysicsDirectBodyState2D")
+		sname = gdunsafe.UTF8.DecodeName("PhysicsDirectBodyState2D")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

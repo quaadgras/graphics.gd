@@ -103,7 +103,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("EditorSceneFormatImporterUFBX")
+		sname = gdunsafe.UTF8.DecodeName("EditorSceneFormatImporterUFBX")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
 	})

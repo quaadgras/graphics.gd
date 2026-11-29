@@ -160,7 +160,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("CopyTransformModifier3D")
+		sname = gdunsafe.UTF8.DecodeName("CopyTransformModifier3D")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

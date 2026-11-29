@@ -6,6 +6,7 @@ import (
 	"reflect"
 
 	gdunsafe "graphics.gd"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
@@ -72,8 +73,11 @@ func (s Variant) Free() {
 	gdunsafe.Variant(ptr).Free()
 }
 
+// Iterator iterates over a variant's elements. It is gdunsafe's, kept as
+// its two halves, each of which lives as long as values here do: the
+// variant it holds a reference to, and the state of the iteration.
 type Iterator struct {
-	self Variant
+	over Variant
 	iter iterator
 }
 
@@ -85,15 +89,20 @@ func (iter iterator) Free() {
 	}
 }
 
+// unsafeIterator is gdunsafe's iterator, put back together.
+func (iter Iterator) unsafeIterator() gdunsafe.Iterator {
+	return gdcast.To[gdunsafe.Iterator]([2][3]uint64{pointers.Get(iter.over), [3]uint64(pointers.Get(iter.iter))})
+}
+
 func (iter Iterator) Next() bool {
-	var raw = gdunsafe.Iterator(pointers.Get(iter.iter))
-	next := raw.Next(gdunsafe.Variant(pointers.Get(iter.self)))
-	pointers.Set(iter.iter, gdextension.Iterator(raw))
+	raw := iter.unsafeIterator()
+	next := raw.Next()
+	pointers.Set(iter.iter, gdextension.Iterator(gdcast.To[[2][3]uint64](raw)[1]))
 	return next
 }
 
 func (iter Iterator) Value() Variant {
-	raw, ok := gdunsafe.Iterator(pointers.Get(iter.iter)).Value(gdunsafe.Variant(pointers.Get(iter.self)))
+	raw, ok := iter.unsafeIterator().Value()
 	if !ok {
 		panic("failed to get iterator value")
 	}

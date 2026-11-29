@@ -143,7 +143,7 @@ var methods struct {
 
 func init() {
 	gd.PlatformLinks = append(gd.PlatformLinks, func() {
-		sname = gdunsafe.UTF8.Intern("JavaScriptObject")
+		sname = gdunsafe.UTF8.DecodeName("JavaScriptObject")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

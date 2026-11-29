@@ -53,9 +53,10 @@ func (variant Variant) Iterator() Iterator {
 	if !ok {
 		panic("failed to initialize iterator")
 	}
+	halves := gdcast.To[[2][3]uint64](raw)
 	return Iterator{
-		self: variant,
-		iter: pointers.New[iterator](gdextension.Iterator(raw)),
+		over: pointers.New[Variant](halves[0]),
+		iter: pointers.New[iterator](gdextension.Iterator(halves[1])),
 	}
 }
 

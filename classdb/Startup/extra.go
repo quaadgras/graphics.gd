@@ -8,7 +8,7 @@ import (
 
 func init() {
 	gd.LinkStartup = func() {
-		sname = gdunsafe.UTF8.Intern("GodotInstance")
+		sname = gdunsafe.UTF8.DecodeName("GodotInstance")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	}

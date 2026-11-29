@@ -107,7 +107,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("ResourceImporterBitMap")
+		sname = gdunsafe.UTF8.DecodeName("ResourceImporterBitMap")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, true)
 	})

@@ -425,7 +425,7 @@ func reloadsModuleToken(token uint64) uint64 {
 		return 0
 	}
 	if key.kind == reloadsTokenVirtual {
-		name := gdunsafe.UTF8.Intern(key.method)
+		name := gdunsafe.UTF8.DecodeName(key.method)
 		reloadsExtension{}.ClassVirtual(uintptr(engineID), name, key.hash)
 		gdunsafe.Free(name)
 	}

@@ -133,7 +133,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("GLTFObjectModelProperty")
+		sname = gdunsafe.UTF8.DecodeName("GLTFObjectModelProperty")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})

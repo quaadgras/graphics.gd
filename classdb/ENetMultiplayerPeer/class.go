@@ -120,7 +120,7 @@ var methods struct {
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdunsafe.UTF8.Intern("ENetMultiplayerPeer")
+		sname = gdunsafe.UTF8.DecodeName("ENetMultiplayerPeer")
 		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(gdcast.StringNameWord(sname), &methods, false)
 	})
