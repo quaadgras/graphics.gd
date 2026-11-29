@@ -363,8 +363,18 @@ func gd_variant_iter_get(v, iter Variant, result *Variant) bool {
 func gd_type_name(vtype uint32) word {
 	return word(gdextension.Host.Builtin.Types.Name(xType(vtype))[0])
 }
+// gd_type_find compares the name with each type's, as the table has no
+// way to look one up.
 func gd_type_find(name word) uint32 {
-	missing("TypeByName")
+	want := UTF8.Text(String{raw: name})
+	for vtype := variant.TypeBool; vtype <= variant.TypePackedVector4Array; vtype++ {
+		typeName := String{raw: gd_type_name(uint32(vtype))}
+		found := UTF8.Text(typeName) == want
+		Free(typeName)
+		if found {
+			return uint32(vtype)
+		}
+	}
 	return 0
 }
 func gd_type_convertible(from, to uint32, strict bool) bool {
