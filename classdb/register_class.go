@@ -268,7 +268,7 @@ func Register[T Class](exports ...any) {
 		if icon, ok := tags.Lookup("icon"); ok {
 			iconString = gd.NewString(icon)
 		}
-		gdunsafe.RegisterClass(gdcast.Class(pointers.Get(className)), classByID{
+		gdunsafe.RegisterClass(gdcast.StringName(pointers.Get(className)), classByID{
 			id:     uintptr(classes.New(impl)) << 1,
 			parent: gdcast.Class(pointers.Get(superName)),
 			icon:   gdcast.String(pointers.Get(iconString)),

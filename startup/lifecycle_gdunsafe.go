@@ -19,9 +19,9 @@ func (lifecycleCallbacks) FirstFrame() { lifecycle.MainLoop.FirstFrame() }
 func (lifecycleCallbacks) EveryFrame() { lifecycle.MainLoop.EveryFrame() }
 func (lifecycleCallbacks) FinalFrame() { lifecycle.MainLoop.FinalFrame() }
 
-// Nothing here keeps a binding of its own for an engine object, or tells the
-// editor which classes are in use.
-func (lifecycleCallbacks) BindingCreated(gdunsafe.Object) gdunsafe.ExtensionBinding { return nil }
+// Nothing here keeps an association of its own for an engine object, or
+// tells the editor which classes are in use.
+func (lifecycleCallbacks) NewAssociation(gdunsafe.Object) gdunsafe.Association      { return nil }
 func (lifecycleCallbacks) EditorClassesUsed(*gdunsafe.PackedArray[gdunsafe.String]) {}
 
 // extension is what the engine is to call, which the program gives to

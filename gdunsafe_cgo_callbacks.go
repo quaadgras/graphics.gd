@@ -283,11 +283,11 @@ func go_gd_on_binding_created(object C.gd_object) C.gd_binding_id {
 	if extension == nil {
 		return 0
 	}
-	binding := extension.BindingCreated(goObject(object))
+	binding := extension.NewAssociation(goObject(object))
 	if binding == nil {
 		return 0
 	}
-	return C.gd_binding_id(bindings.New(binding))
+	return C.gd_binding_id(associations.New(binding))
 }
 
 //export go_gd_on_binding_removed
@@ -296,8 +296,8 @@ func go_gd_on_binding_removed(object C.gd_object, binding C.gd_binding_id) {
 	if binding == 0 {
 		return
 	}
-	bindings.Get(uintptr(binding)).Removed()
-	bindings.Del(uintptr(binding))
+	associations.Get(uintptr(binding)).Removed()
+	associations.Del(uintptr(binding))
 }
 
 //export go_gd_on_binding_reference
@@ -306,7 +306,7 @@ func go_gd_on_binding_reference(binding C.gd_binding_id, reference C.bool) C.boo
 	if binding == 0 {
 		return true
 	}
-	return C.bool(bindings.Get(uintptr(binding)).ReferenceCount(bool(reference)))
+	return C.bool(associations.Get(uintptr(binding)).ReferenceCount(bool(reference)))
 }
 
 // Callables.
@@ -481,7 +481,7 @@ func go_gd_on_script_call(instance C.gd_instance_id, method C.gd_string_name, co
 	threadcheck.Mark()
 	impl := script(instance)
 	if impl == nil {
-		setResult(result, Nil(), err, InstanceIsNull())
+		setResult(result, Nil(), err, ErrInstanceIsNull())
 		return
 	}
 	v, e := impl.Call(goName(method), goVariants(args, count))

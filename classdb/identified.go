@@ -105,7 +105,7 @@ func (virtual virtualByID) PointerCall(instance gdunsafe.ExtensionInstance, args
 	extension{}.VirtualCall(idOf(instance), uintptr(virtual), args, result)
 }
 func (virtual virtualByID) DynamicCall(gdunsafe.ExtensionInstance, gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
-	return gdunsafe.Variant{}, gdunsafe.InvalidMethod()
+	return gdunsafe.Variant{}, gdunsafe.ErrInvalidMethod()
 }
 
 // objectInstanceID returns the id an object's instance was given, 0 if it

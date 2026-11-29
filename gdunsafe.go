@@ -323,11 +323,11 @@ func (err Error) Argument() (index int, expected variant.Type) {
 	return int(err.argument), variant.Type(err.expected)
 }
 
-// InvalidMethod is the [Error] for a method that does not exist.
-func InvalidMethod() Error { return Error{code: errorInvalidMethod} }
+// ErrInvalidMethod is the [Error] for a method that does not exist.
+func ErrInvalidMethod() Error { return Error{code: errorInvalidMethod} }
 
-// InstanceIsNull is the [Error] for a call on a null instance.
-func InstanceIsNull() Error { return Error{code: errorInstanceIsNull} }
+// ErrInstanceIsNull is the [Error] for a call on a null instance.
+func ErrInstanceIsNull() Error { return Error{code: errorInstanceIsNull} }
 
 // Variants are the arguments of a call that takes variants, as the engine
 // passes them: they are only valid during the call they arrive in.
@@ -503,10 +503,10 @@ type ExtensionScript interface {
 	ReferenceCount(increment bool) bool
 }
 
-// ExtensionBinding is what the extension keeps alongside an engine object
-// it holds on to: see [Object.SetBinding].
-type ExtensionBinding interface {
-	// Removed is called as the object is destroyed, or the binding freed.
+// Association is what the extension keeps alongside an engine object it
+// holds on to: see [Object.Associate].
+type Association interface {
+	// Removed is called as the object is destroyed, or dissociated.
 	Removed()
 	// ReferenceCount is called when the reference count of a RefCounted
 	// object goes up (increment) or down. It reports whether the object
@@ -515,12 +515,12 @@ type ExtensionBinding interface {
 }
 
 var (
-	classes   threadsafe.Handles[ExtensionClass, word]
-	instances threadsafe.Handles[ExtensionInstance, word]
-	functions threadsafe.Handles[ExtensionFunction, word]
-	callables threadsafe.Handles[ExtensionCallable, word]
-	bindings  threadsafe.Handles[ExtensionBinding, word]
-	tasks     threadsafe.Handles[*task, word]
+	classes      threadsafe.Handles[ExtensionClass, word]
+	instances    threadsafe.Handles[ExtensionInstance, word]
+	functions    threadsafe.Handles[ExtensionFunction, word]
+	callables    threadsafe.Handles[ExtensionCallable, word]
+	associations threadsafe.Handles[Association, word]
+	tasks        threadsafe.Handles[*task, word]
 
 	// virtuals remembers the function handed out for each virtual method of
 	// each class: the engine asks again for every object.
@@ -1088,12 +1088,6 @@ func (fn Constructor[T]) Call(shape Shape, args unsafe.Pointer) (result T) {
 	return result
 }
 
-// CallUnsafe constructs a value from the arguments at args, packed as
-// shape says, where result points.
-func (fn Constructor[T]) CallUnsafe(shape Shape, args, result unsafe.Pointer) {
-	gd_builtin_construct(fn.raw, shape, args, result)
-}
-
 // BuiltinMethod is a method of the variant type T.
 type BuiltinMethod[T Any] struct {
 	_   [0]*T
@@ -1309,9 +1303,9 @@ func (array Array) Index(index int) (result Variant) {
 // array takes its own reference to the value.
 func (array Array) SetIndex(index int, value Variant) { gd_array_set(array.raw, int64(index), value) }
 
-// Ref makes the array refer to the same elements as from, dropping the
+// Set makes the array refer to the same elements as from, dropping the
 // reference it held.
-func (array *Array) Ref(from Array) { gd_array_ref(&array.raw, from.raw) }
+func (array *Array) Set(from Array) { gd_array_ref(&array.raw, from.raw) }
 
 // SetType restricts an empty array to elements of one type.
 func (array Array) SetType(t Type) {
@@ -1395,16 +1389,16 @@ func (obj Object) Call(method Method, args ...Variant) (result Variant, err Erro
 	return result, err
 }
 
-// RefCounted returns the object that the Ref<T> at ptr refers to: the
+// Ref returns the object that the Ref<T> at ptr refers to: the
 // engine's smart pointer to a RefCounted object, which is what a pointer
 // call has where its argument or result is one.
-func (ptr Pointer) RefCounted() Object { return Object{raw: gd_ref_get(ptr)} }
+func (ptr Pointer) Ref() Object { return Object{raw: gd_ref_get(ptr)} }
 
-// SetRefCounted makes the Ref<T> at ptr refer to obj, taking a reference to
+// SetRef makes the Ref<T> at ptr refer to obj, taking a reference to
 // it and dropping the one it held. It is how a method or virtual that
 // returns a RefCounted object writes its result: the engine's Ref has its
 // own reference, and the caller keeps the one it had.
-func (ptr MutablePointer) SetRefCounted(obj Object) { gd_ref_set(ptr, obj.raw) }
+func (ptr MutablePointer) SetRef(obj Object) { gd_ref_set(ptr, obj.raw) }
 
 // Callables.
 
@@ -1482,14 +1476,16 @@ func (list MethodList) Free() {
 	}
 }
 
-// RegisterClass registers an extension class under a name.
-func RegisterClass(name Class, class ExtensionClass) {
+// RegisterClass registers an extension class under a name, which is the
+// Class it returns.
+func RegisterClass(name StringName, class ExtensionClass) Class {
 	id, ok := idOf(class)
 	if !ok {
 		id = tagged(classes.New(class))
 	}
-	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, id,
+	gd_class_register(name.raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
+	return Class(name)
 }
 
 // Unregister removes an extension class. Classes that inherit it must be
@@ -1558,20 +1554,20 @@ func (obj Object) SetInstance(class Class, instance ExtensionInstance) {
 	gd_object_set_instance(obj.raw, StringName(class).raw, tagged(instances.New(instance)))
 }
 
-// SetBinding attaches a binding to the object.
-func (obj Object) SetBinding(binding ExtensionBinding) {
-	gd_object_set_binding(obj.raw, bindings.New(binding))
+// Associate associates the object with what the extension keeps for it.
+func (obj Object) Associate(association Association) {
+	gd_object_set_binding(obj.raw, associations.New(association))
 }
 
-// Binding returns the object's binding, nil if it has none. With create,
-// an object without one is given the binding that the function set by
-// [Extension.BindingCreated] returns for it.
-func (obj Object) Binding(create bool) ExtensionBinding {
-	return bindings.Get(gd_object_get_binding(obj.raw, create))
+// Association returns what the object is associated with, nil if nothing.
+// With create, an object without an association is given the one that
+// [Extension.NewAssociation] returns for it.
+func (obj Object) Association(create bool) Association {
+	return associations.Get(gd_object_get_binding(obj.raw, create))
 }
 
-// FreeBinding detaches the object's binding, after its Removed is called.
-func (obj Object) FreeBinding() { gd_object_free_binding(obj.raw) }
+// Dissociate ends the object's association, after its Removed is called.
+func (obj Object) Dissociate() { gd_object_free_binding(obj.raw) }
 
 // Extension scripts.
 
@@ -1685,9 +1681,9 @@ type Extension interface {
 	// FinalFrame is called once, after the last frame.
 	FinalFrame()
 
-	// BindingCreated supplies a binding for an object that has none, when
-	// [Object.Binding] is asked to create one: nil for none.
-	BindingCreated(obj Object) ExtensionBinding
+	// NewAssociation supplies an association for an object that has none,
+	// when [Object.Association] is asked to create one: nil for none.
+	NewAssociation(obj Object) Association
 	// EditorClassesUsed appends the names of the engine classes the program
 	// uses to a packed array of strings, which the editor asks for when it
 	// works out what an export can leave out.

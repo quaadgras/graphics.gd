@@ -260,7 +260,7 @@ func init() {
 			// An object handed over from an earlier module still has that
 			// module's instance as its binding, which the engine would keep.
 			if reloadsInstanceID(uintptr(stack[0])) != 0 {
-				reloadsObject(stack[0]).FreeBinding()
+				reloadsObject(stack[0]).Dissociate()
 			}
 			next(memory, stack)
 		}

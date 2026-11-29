@@ -296,7 +296,7 @@ func (extension) DynamicCall(instance uintptr, fn uintptr, args gdunsafe.Variant
 	v, err := methodOf(fn).dynamic(receiver, variants...)
 	gdreference.Barrier()
 	if err != nil {
-		return result, gdunsafe.InvalidMethod()
+		return result, gdunsafe.ErrInvalidMethod()
 	}
 	return handover(v), failure
 }

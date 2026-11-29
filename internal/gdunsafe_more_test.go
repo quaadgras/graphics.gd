@@ -15,12 +15,12 @@ import (
 	"graphics.gd/variant/Vector2"
 )
 
-type unsafeBinding struct {
+type unsafeAssociation struct {
 	removed bool
 }
 
-func (b *unsafeBinding) ReferenceCount(increment bool) bool { return true }
-func (b *unsafeBinding) Removed()                           { b.removed = true }
+func (b *unsafeAssociation) ReferenceCount(increment bool) bool { return true }
+func (b *unsafeAssociation) Removed()                           { b.removed = true }
 
 // TestUnsafeMore covers the parts of gdunsafe that TestUnsafe leaves alone:
 // the engine's memory, the other encodings, what a variant can be asked,
@@ -324,7 +324,7 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("typed as %d", integer(got))
 		}
 		var second gdunsafe.Array
-		second.Ref(ta)
+		second.Set(ta)
 		sv := gdunsafe.VariantFrom(second)
 		tv.Call(intern("push_back"), gdunsafe.VariantFrom(int64(5)))
 		if size, _ := sv.Call(intern("size")); integer(size) != 1 {
@@ -483,25 +483,24 @@ func TestUnsafeMore(t *testing.T) {
 		}
 	})
 
-	t.Run("Bindings", func(t *testing.T) {
+	t.Run("Associations", func(t *testing.T) {
 		obj := gdunsafe.New(gdunsafe.Class(intern("Node")))
-		if obj.Binding(false) != nil {
-			t.Fatal("a new object has a binding")
+		if obj.Association(false) != nil {
+			t.Fatal("a new object has an association")
 		}
-		binding := &unsafeBinding{}
-		obj.SetBinding(binding)
-		if obj.Binding(false) != gdunsafe.ExtensionBinding(binding) {
-			t.Fatal("the binding that was set is not the one returned")
+		association := &unsafeAssociation{}
+		obj.Associate(association)
+		if obj.Association(false) != gdunsafe.Association(association) {
+			t.Fatal("the association that was made is not the one returned")
 		}
 		obj.Free()
-		if !binding.removed {
-			t.Fatal("the binding was not told that its object is gone")
+		if !association.removed {
+			t.Fatal("the association was not told that its object is gone")
 		}
 	})
 
 	t.Run("ClassMembers", func(t *testing.T) {
-		name := gdunsafe.Class(intern("GdunsafeMembersTest"))
-		gdunsafe.RegisterClass(name, &unsafeClass{name: name})
+		name := gdunsafe.RegisterClass(intern("GdunsafeMembersTest"), &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
 		defer name.Unregister()
 		// The engine takes a class's members on its main thread, which the
 		// tests are not on.
