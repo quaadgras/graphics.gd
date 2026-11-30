@@ -1,4 +1,4 @@
-//go:build unix && cgo && !android
+//go:build unix && cgo && !android && !cpp
 
 package startup
 

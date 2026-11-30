@@ -1,4 +1,4 @@
-//go:build linux && cgo && !O0
+//go:build linux && cgo && !O0 && !cpp
 
 // Package rodatacheck detects whether a Go string is backed by the
 // binary's read-only data section (i.e. a compile-time literal).

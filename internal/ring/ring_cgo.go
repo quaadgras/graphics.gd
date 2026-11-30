@@ -1,4 +1,4 @@
-//go:build cgo && !(gd && wasm)
+//go:build cgo && !(gd && wasm) && !cpp
 
 package ring
 

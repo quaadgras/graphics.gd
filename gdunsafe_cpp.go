@@ -133,11 +133,11 @@ func addressOf[P ~address](ptr P) uintptr { return uintptr(address(ptr).raw) }
 // missing is what is not here yet.
 func missing(name string) { panic("gdunsafe: " + name + " is not in the cpp build yet") }
 
-// Init panics: the engine does not load the program as an extension, and
-// what an extension registers is not here yet.
+// Init has the engine call impl. The engine is started by the program, not the
+// program by the engine: see engineNew.
 func Init(impl ExtensionImplementation, getProcAddress, library, initialization unsafe.Pointer) bool {
-	missing("Init")
-	return false
+	setExtension(impl)
+	return true
 }
 
 func bool8(b bool) uint8 {
@@ -1708,134 +1708,8 @@ func gd_ref_get(ref Pointer) (_ word) {
 	return
 }
 
-func gd_ref_set(ref MutablePointer, object word) {
-	missing("gd_ref_set")
-}
-
-func gd_callable_new(id token, object_id uint64, result *Callable) {
-	missing("gd_callable_new")
-}
-
-func gd_callable_get_id(callable callableWords) (_ token) {
-	missing("gd_callable_get_id")
-	return
-}
-
-func gd_property_list_new(capacity int64) (_ word) {
-	missing("gd_property_list_new")
-	return
-}
-
-func gd_property_list_push(list word, vtype uint32, name word, class_name word, hint uint32, hint_string word, usage uint32, meta uint32) {
-	missing("gd_property_list_push")
-}
-
-func gd_property_list_free(list word) {
-	missing("gd_property_list_free")
-}
-
-func gd_property_info_type(info word) (_ uint32) {
-	missing("gd_property_info_type")
-	return
-}
-
-func gd_property_info_name(info word) (_ word) {
-	missing("gd_property_info_name")
-	return
-}
-
-func gd_property_info_class_name(info word) (_ word) {
-	missing("gd_property_info_class_name")
-	return
-}
-
-func gd_property_info_hint(info word) (_ uint32) {
-	missing("gd_property_info_hint")
-	return
-}
-
-func gd_property_info_hint_string(info word) (_ word) {
-	missing("gd_property_info_hint_string")
-	return
-}
-
-func gd_property_info_usage(info word) (_ uint32) {
-	missing("gd_property_info_usage")
-	return
-}
-
-func gd_property_info_set(info word, vtype uint32, name word, class_name word, hint uint32, hint_string word, usage uint32) {
-	missing("gd_property_info_set")
-}
-
-func gd_method_list_new(capacity int64) (_ word) {
-	missing("gd_method_list_new")
-	return
-}
-
-func gd_method_list_push(list word, name word, function token, flags uint32, result word, arguments word, default_count int64, defaults Pointer) {
-	missing("gd_method_list_push")
-}
-
-func gd_method_list_free(list word) {
-	missing("gd_method_list_free")
-}
-
-func gd_class_register(name word, parent word, id token, is_virtual bool, is_abstract bool, is_exposed bool, is_runtime bool, icon_path word) {
-	missing("gd_class_register")
-}
-
-func gd_class_unregister(name word) {
-	missing("gd_class_unregister")
-}
-
-func gd_class_register_methods(class_name word, methods word) {
-	missing("gd_class_register_methods")
-}
-
-func gd_class_register_virtual(class_name word, method word, flags uint32, result word, arguments word) {
-	missing("gd_class_register_virtual")
-}
-
-func gd_class_register_constant(class_name word, enum_name word, constant word, value int64, bitfield bool) {
-	missing("gd_class_register_constant")
-}
-
-func gd_class_register_property(class_name word, property word, setter word, getter word) {
-	missing("gd_class_register_property")
-}
-
-func gd_class_register_property_indexed(class_name word, property word, setter word, getter word, index int64) {
-	missing("gd_class_register_property_indexed")
-}
-
-func gd_class_register_property_group(class_name word, group word, prefix word) {
-	missing("gd_class_register_property_group")
-}
-
-func gd_class_register_property_subgroup(class_name word, subgroup word, prefix word) {
-	missing("gd_class_register_property_subgroup")
-}
-
-func gd_class_register_signal(class_name word, signal word, arguments word) {
-	missing("gd_class_register_signal")
-}
-
-func gd_object_set_instance(object word, class_name word, instance token) {
-	missing("gd_object_set_instance")
-}
-
-func gd_object_set_instance_id(object word, class_name word, instance token) {
-	missing("gd_object_set_instance_id")
-}
-
 func gd_object_associate(object word, association token) {
 	missing("gd_object_associate")
-}
-
-func gd_object_association(object word, create bool) (_ token) {
-	missing("gd_object_association")
-	return
 }
 
 func gd_object_dissociate(object word) {
