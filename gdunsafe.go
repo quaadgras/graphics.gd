@@ -1,16 +1,7 @@
-// Package gdunsafe is the engine's C interface (gd.h) in Go, with nothing
-// added to make it safe: values are freed by hand, a value used after it is
-// freed is used after it is freed, and nothing checks which thread it is on.
+// Package gdunsafe provides direct access to the engine's gd extension API.
 //
-// The package draws one line. Whatever the engine itself keeps consistent is
-// reached through ordinary types: a [String] is a string and cannot be passed
-// where an [Object] is wanted. Whatever depends on the layout of memory that
-// only the caller knows (a block of packed arguments, a place for a result, a
-// copy between Go memory and the engine's) takes an [unsafe.Pointer], so that
-// a program has to import unsafe to do it.
-//
-// Ownership follows gd.h: arguments are borrowed, results are owned by the
-// caller and are released with [Free] or [Variant.Free].
+// Arguments are borrowed, results are owned by the caller and are released
+// with [Free] or [Variant.Free].
 package gdunsafe
 
 import (
