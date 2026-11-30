@@ -1283,19 +1283,20 @@ type builtin struct {
 	index int32
 	op    uint32
 	other uint32
+	call  direct // if it is called directly
 }
 
 func gd_builtin_constructor_find(vtype uint32, n int64) word {
 	if n < 0 || n >= int64(type_get_constructor_count(vtype)) {
 		return nil
 	}
-	return word(&builtin{vtype: vtype, index: int32(n)})
+	return word(&builtin{vtype: vtype, index: int32(n), call: directConstructors[constructorKey{variant.Type(vtype), int32(n)}]})
 }
 func gd_builtin_method_find(vtype uint32, method word, hash int64) word {
 	if type_has_builtin_method(vtype, &method) == 0 {
 		return nil
 	}
-	return word(&builtin{vtype: vtype, name: keptName(method)})
+	return word(&builtin{vtype: vtype, name: keptName(method), call: directMethod(vtype, method)})
 }
 func gd_builtin_operator_find(op uint32, a uint32, b uint32) word {
 	return word(&builtin{vtype: a, other: b, op: op})
@@ -1324,6 +1325,10 @@ func keptName(name word) (kept word) {
 
 func gd_builtin_construct(fn word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
 	f := (*builtin)(fn)
+	if f.call != nil {
+		f.call(nil, args, result)
+		return
+	}
 	values := boxedArguments(shape, 1, args, func(i int32) uint32 {
 		return type_get_constructor_argument(f.vtype, f.index, i)
 	})
@@ -1338,6 +1343,10 @@ func gd_builtin_construct(fn word, shape Shape, args unsafe.Pointer, result unsa
 
 func gd_builtin_call(fn word, self unsafe.Pointer, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
 	f := (*builtin)(fn)
+	if f.call != nil {
+		f.call(self, args, result)
+		return
+	}
 	vararg := type_is_builtin_method_vararg(f.vtype, &f.name) != 0
 	values := boxedArguments(shape, 2, args, func(i int32) uint32 {
 		if vararg {

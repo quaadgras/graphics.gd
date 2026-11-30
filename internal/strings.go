@@ -132,7 +132,7 @@ func (s String) NodePath() NodePath {
 
 func (n NodePath) InternalString() String {
 	var ptr = pointers.Get(n)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
 }
 
 func (n NodePath) String() string {
