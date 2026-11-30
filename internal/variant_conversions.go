@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"reflect"
 	"time"
-	"unsafe"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdreference"
@@ -47,14 +46,11 @@ func CutVariant(v any, cut bool) Variant {
 	value := reflect.ValueOf(v)
 	switch rtype.Kind() {
 	case reflect.Bool:
-		var arg = value.Bool()
-		loadVariant(&ret, VariantPkg.TypeBool, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(value.Bool())
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		var arg = Int(value.Int())
-		loadVariant(&ret, VariantPkg.TypeInt, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Int(value.Int()))
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32:
-		var arg = Int(value.Uint())
-		loadVariant(&ret, VariantPkg.TypeInt, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Int(value.Uint()))
 	case reflect.Uint64:
 		if instance := value.MethodByName("Instance"); instance.IsValid() && instance.Type().NumOut() == 2 && instance.Type().NumIn() == 0 {
 			result := instance.Call(nil)
@@ -69,20 +65,18 @@ func CutVariant(v any, cut bool) Variant {
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			loadVariant(&ret, VariantPkg.TypeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
-			var arg = RID(value.Uint())
-			loadVariant(&ret, VariantPkg.TypeRID, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(RID(value.Uint()))
 		}
 	case reflect.Float32, reflect.Float64:
-		var arg = Float(value.Float())
-		loadVariant(&ret, VariantPkg.TypeFloat, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Float(value.Float()))
 	case reflect.Complex64, reflect.Complex128:
 		var arg = Vector2{
 			X: FloatType.X(real(value.Complex())),
 			Y: FloatType.X(imag(value.Complex())),
 		}
-		loadVariant(&ret, VariantPkg.TypeVector2, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(arg)
 	case reflect.Pointer:
 		if value.IsNil() {
 			return Variant{}
@@ -96,7 +90,7 @@ func CutVariant(v any, cut bool) Variant {
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			loadVariant(&ret, VariantPkg.TypeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
 			return NewVariant(value.Elem().Interface())
 		}
@@ -115,143 +109,104 @@ func CutVariant(v any, cut bool) Variant {
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			loadVariant(&ret, VariantPkg.TypeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
-			var arg = pointers.Cut(newArray(value), cut)
-			loadVariant(&ret, VariantPkg.TypeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newArray(value), cut))
 		}
 	case reflect.Slice:
 		switch value := value.Interface().(type) {
 		case []byte:
-			var arg = pointers.Cut(NewPackedByteSlice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedByteArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedByteSlice(value), cut))
 		case []int32:
-			var arg = pointers.Cut(NewPackedInt32Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedInt32Slice(value), cut))
 		case []int64:
-			var arg = pointers.Cut(NewPackedInt64Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedInt64Slice(value), cut))
 		case []float32:
-			var arg = pointers.Cut(NewPackedFloat32Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedFloat32Slice(value), cut))
 		case []float64:
-			var arg = pointers.Cut(NewPackedFloat64Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedFloat64Slice(value), cut))
 		case []string:
-			var arg = pointers.Cut(NewPackedStringSlice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedStringArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedStringSlice(value), cut))
 		case []StringType.Unicode:
-			var arg = pointers.Cut(NewPackedReadableStringSlice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedStringArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedReadableStringSlice(value), cut))
 		case []Vector2:
-			var arg = pointers.Cut(NewPackedVector2Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector2Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector2Slice(value), cut))
 		case []Vector3:
-			var arg = pointers.Cut(NewPackedVector3Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector3Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector3Slice(value), cut))
 		case []Color:
-			var arg = pointers.Cut(NewPackedColorSlice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedColorArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedColorSlice(value), cut))
 		case []Vector4:
-			var arg = pointers.Cut(NewPackedVector4Slice(value), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector4Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector4Slice(value), cut))
 		default:
-			var arg = pointers.Cut(newArray(reflect.ValueOf(value)), cut)
-			loadVariant(&ret, VariantPkg.TypeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newArray(reflect.ValueOf(value)), cut))
 		}
 	case reflect.Func:
 		if value.IsNil() {
 			return Variant{}
 		}
-		var arg = pointers.Get(NewCallable(value))
-		loadVariant(&ret, VariantPkg.TypeCallable, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(pointers.Get(NewCallable(value)))
 	case reflect.Map:
 		if value.IsNil() {
 			return Variant{}
 		}
-		var arg = pointers.Cut(newDictionary(value), cut)
-		loadVariant(&ret, VariantPkg.TypeDictionary, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(pointers.Cut(newDictionary(value), cut))
 	case reflect.String:
 		switch rtype {
 		case reflect.TypeFor[Path.ToNode]():
 			var s = NewString(value.String()).NodePath()
-			var arg = pointers.Cut(s, true)
-			loadVariant(&ret, VariantPkg.TypeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		case reflect.TypeFor[StringType.Name]():
 			var s = NewStringName(value.String())
-			var arg = pointers.Cut(s, true)
-			loadVariant(&ret, VariantPkg.TypeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		case reflect.TypeFor[StringType.Unicode]():
 			var s = NewString(value.String())
-			var arg = pointers.Cut(s, true)
-			loadVariant(&ret, VariantPkg.TypeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		default:
 			var s = NewString(value.String())
-			var arg = pointers.Cut(s, cut)
-			loadVariant(&ret, VariantPkg.TypeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, cut))
 		}
 	case reflect.Struct:
 		switch val := v.(type) {
 		case PackedType.Bytes:
-			var arg = pointers.Cut(InternalPacked[PackedByteArray, byte](PackedType.Array[byte](val.Array)), cut)
-			loadVariant(&ret, VariantPkg.TypePackedByteArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedByteArray, byte](PackedType.Array[byte](val.Array)), cut))
 		case PackedType.Array[byte]:
-			var arg = pointers.Cut(InternalPacked[PackedByteArray, byte](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedByteArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedByteArray, byte](val), cut))
 		case PackedType.Array[int32]:
-			var arg = pointers.Cut(InternalPacked[PackedInt32Array, int32](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedInt32Array, int32](val), cut))
 		case PackedType.Array[int64]:
-			var arg = pointers.Cut(InternalPacked[PackedInt64Array, int64](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedInt64Array, int64](val), cut))
 		case PackedType.Array[float32]:
-			var arg = pointers.Cut(InternalPacked[PackedFloat32Array, float32](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedFloat32Array, float32](val), cut))
 		case PackedType.Array[float64]:
-			var arg = pointers.Cut(InternalPacked[PackedFloat64Array, float64](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedFloat64Array, float64](val), cut))
 		case PackedType.Strings:
-			var arg = pointers.Cut(InternalPackedStrings(val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedStringArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPackedStrings(val), cut))
 		case PackedType.Array[Vector2]:
-			var arg = pointers.Cut(InternalPacked[PackedVector2Array, Vector2](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector2Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector2Array, Vector2](val), cut))
 		case PackedType.Array[Vector3]:
-			var arg = pointers.Cut(InternalPacked[PackedVector3Array, Vector3](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector3Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector3Array, Vector3](val), cut))
 		case PackedType.Array[Color]:
-			var arg = pointers.Cut(InternalPacked[PackedColorArray, Color](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedColorArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedColorArray, Color](val), cut))
 		case PackedType.Array[Vector4]:
-			var arg = pointers.Cut(InternalPacked[PackedVector4Array, Vector4](val), cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector4Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector4Array, Vector4](val), cut))
 		case ArrayType.Any:
-			var arg = pointers.Cut(InternalArray(val), cut)
-			loadVariant(&ret, VariantPkg.TypeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalArray(val), cut))
 		case ArrayType.Interface:
-			var arg = pointers.Cut(InternalArray(val.Any()), cut)
-			loadVariant(&ret, VariantPkg.TypeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalArray(val.Any()), cut))
 		case DictionaryType.Any:
-			var arg = pointers.Cut(InternalDictionary(val), cut)
-			loadVariant(&ret, VariantPkg.TypeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalDictionary(val), cut))
 		case DictionaryType.Interface:
-			var arg = pointers.Cut(InternalDictionary(val.Any()), cut)
-			loadVariant(&ret, VariantPkg.TypeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalDictionary(val.Any()), cut))
 		case StringType.Unicode:
-			var arg = pointers.Cut(InternalString(val), cut)
-			loadVariant(&ret, VariantPkg.TypeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalString(val), cut))
 		case Path.ToNode:
-			var arg = pointers.Cut(InternalNodePath(val), cut)
-			loadVariant(&ret, VariantPkg.TypeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalNodePath(val), cut))
 		case StringType.Name:
-			var arg = pointers.Cut(InternalStringName(val), cut)
-			loadVariant(&ret, VariantPkg.TypeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalStringName(val), cut))
 		case CallableType.Function:
-			var arg = pointers.Cut(InternalCallable(val), cut)
-			loadVariant(&ret, VariantPkg.TypeCallable, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalCallable(val), cut))
 		case SignalType.Any:
-			var arg = pointers.Cut(InternalSignal(val), cut)
-			loadVariant(&ret, VariantPkg.TypeSignal, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalSignal(val), cut))
 		case Variant:
 			return val
 		case VariantPkg.Any:
@@ -261,164 +216,127 @@ func CutVariant(v any, cut bool) Variant {
 			// caused wasm memory corruption when the same handle was still live.
 			return CutVariant(val.Interface(), cut)
 		case Vector2:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector2, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector2i:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector2i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Rect2:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeRect2, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Rect2i:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeRect2i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector3:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Euler.Radians:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Vector3{X: FloatType.X(val.X), Y: FloatType.X(val.Y), Z: FloatType.X(val.Z)})
 		case Euler.Degrees:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Vector3{X: FloatType.X(val.X), Y: FloatType.X(val.Y), Z: FloatType.X(val.Z)})
 		case Vector3i:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector3i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Transform2D:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeTransform2D, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector4:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector4, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector4i:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeVector4i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Plane:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypePlane, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Quaternion:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeQuaternion, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case AABB:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeAABB, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Basis:
-			var arg = BasisType.Transposed(val)
-			loadVariant(&ret, VariantPkg.TypeBasis, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(BasisType.Transposed(val))
 		case Transform3D:
-			var arg = Transposed(val)
-			loadVariant(&ret, VariantPkg.TypeTransform3D, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Transposed(val))
 		case Projection:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeProjection, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Color:
-			var arg = val
-			loadVariant(&ret, VariantPkg.TypeColor, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case String:
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case StringName:
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case NodePath:
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case gdreference.Object:
 			var arg = gdreference.CutObject(val, cut)
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			loadVariant(&ret, VariantPkg.TypeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		case Callable:
 			if pointers.Get(val) == (gdunsafe.Callable{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeCallable, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Signal:
 			if pointers.Get(val) == (gdunsafe.Signal{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeSignal, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Dictionary:
 			if pointers.Get(val) == (gdunsafe.Dictionary{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Array:
 			if pointers.Get(val) == (gdunsafe.Array{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedByteArray:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedByteArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedInt32Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedInt64Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedInt64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedFloat32Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat32Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedFloat64Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedFloat64Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedStringArray:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedStringArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector2Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector2Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector3Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector3Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector4Array:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedVector4Array, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedColorArray:
 			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			loadVariant(&ret, VariantPkg.TypePackedColorArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case time.Time:
-			var arg = val.UnixNano()
-			loadVariant(&ret, VariantPkg.TypeInt, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val.UnixNano())
 		default:
-			var arg = pointers.Cut(newDictionary(value), cut)
-			loadVariant(&ret, VariantPkg.TypeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newDictionary(value), cut))
 		}
 
 	default:

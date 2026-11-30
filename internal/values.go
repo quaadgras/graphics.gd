@@ -6,16 +6,10 @@ import (
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
-	"graphics.gd/variant"
 )
 
 // Values of the engine's builtin types, made, converted and freed through
 // graphics.gd, which keeps what they are given on the caller's stack.
-
-// loadVariant makes v hold the value of the type that ptr points to.
-func loadVariant(v *gdunsafe.Variant, vtype variant.Type, ptr unsafe.Pointer) {
-	*v = gdunsafe.TypeFrom(variant.Type(vtype)).VariantFromUnsafe(ptr)
-}
 
 // makeValue constructs a T with a builtin constructor from the arguments at
 // ptr, packed as shape (which includes the result) says.
