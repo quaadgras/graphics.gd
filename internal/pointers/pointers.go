@@ -1,3 +1,5 @@
+//go:build !cpp
+
 // Package pointers provides managed pointers that are invisible to the Go runtime.
 //
 // Usually, the Go runtime attempts to scan all pointers within a program and as such,

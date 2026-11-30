@@ -1,4 +1,4 @@
-//go:build go1.26 && windows && amd64
+//go:build (go1.26 && windows && amd64) && !cpp
 
 #include "textflag.h"
 

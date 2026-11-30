@@ -2,8 +2,6 @@
 
 package classdb
 
-import gdunsafe "graphics.gd"
-
 // virtualWord returns the word the engine holds for a virtual function and
 // hands back on every call of it. With compiler.gd's WebAssembly GC port a
 // pointer cannot be made of an integer, so the word is where the function
@@ -12,6 +10,6 @@ import gdunsafe "graphics.gd"
 func virtualWord(pv *pinnedVirtualFunc) uintptr { return uintptr(len(pinnedVirtuals)) * 2 }
 
 // virtualOf returns the virtual function that the engine's word is for.
-func virtualOf(callData gdunsafe.Pointer) *pinnedVirtualFunc {
+func virtualOf(callData uintptr) *pinnedVirtualFunc {
 	return pinnedVirtuals[callData/2-1]
 }

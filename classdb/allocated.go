@@ -38,7 +38,7 @@ func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdunsafe.Pointer 
 		}
 		addr := gdunsafe.Pointer(gdunsafe.Allocation(uintptr(int(elem.Size()))))
 		gdunsafe.MutablePointer(addr).Clear(uintptr(int(elem.Size())))
-		*(*unsafe.Pointer)(unsafe.Add(base, field.Offset)) = unsafe.Pointer(uintptr(addr))
+		*(*unsafe.Pointer)(unsafe.Add(base, field.Offset)) = pointerTo(addr)
 		allocs = append(allocs, addr)
 	}
 	return allocs

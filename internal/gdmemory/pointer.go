@@ -19,7 +19,7 @@ type Pointer[T any] struct {
 
 // Uintptr returns the underlying pointer as a raw [uintptr] value.
 func (ptr *Pointer[T]) Uintptr() uintptr {
-	return uintptr(ptr.raw)
+	return addressOf(ptr.raw)
 }
 
 // Put the given value into the given pointer.
