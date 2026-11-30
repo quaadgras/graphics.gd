@@ -42,12 +42,6 @@ struct gd_callable {
 // so that cc gives Go the types.
 static void gd_layouts(struct gd_variant *v, struct gd_callable *c) { (void)v; (void)c; }
 
-// gd_method_call is MethodBind::call, the fifth of its virtual functions.
-static void gd_method_call(void *method, void *result, void *object, void *args, int32_t count, void *err) {
-	typedef void (*call)(void *, void *, void *, void *, int32_t, void *);
-	((call)(*(void ***)method)[4])(result, method, object, args, count, err);
-}
-
 static void *gd_alloc(uint64_t size) { return malloc(size); }
 static void *gd_resize(void *p, uint64_t size) { return realloc(p, size); }
 static void gd_release(void *p) { free(p); }
@@ -668,6 +662,9 @@ func class_instantiate(name *word) word
 
 //go:linkname class_get_method godot.c__ZN7ClassDB29get_method_with_compatibilityERK10StringNameS2_mPbS3_
 func class_get_method(class, name *word, hash uint64, exists, deprecated *uint8) word
+
+//go:linkname method_call godot.c_gd_method_call
+func method_call(method, object word, args **Variant, count int32, result *Variant, err *Error)
 
 //go:linkname method_get_argument godot.c_gd_method_argument
 func method_get_argument(method word, argument int32) uint32
@@ -1651,7 +1648,7 @@ func gd_object_singleton(name word) word { return engine_get_singleton(engine_si
 
 func gd_object_call(method word, object word, args []Variant, result *Variant, err *Error) {
 	frame, count := pointersTo(args)
-	C.gd_method_call(method, unsafe.Pointer(result), object, unsafe.Pointer(frame), C.int32_t(count), unsafe.Pointer(err))
+	method_call(method, object, frame, count, result, err)
 }
 
 // CallShaped calls a method with the arguments at args, packed as shape

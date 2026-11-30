@@ -454,6 +454,10 @@ uint64_t gd_instance_id(const Object *object) {
 	return object ? gd_id(object->_get_extension_instance()) : 0;
 }
 
+void gd_method_call(const MethodBind *method, Object *object, const Variant **args, int32_t count, Variant *result, Callable::CallError *err) {
+	*result = method->call(object, args, count, *err);
+}
+
 // What is inline in the engine is only in the program if the engine uses it.
 uint32_t gd_method_argument(const MethodBind *method, int32_t argument) {
 	return (uint32_t)method->get_argument_type(argument);
