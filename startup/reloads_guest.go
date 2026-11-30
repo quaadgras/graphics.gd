@@ -399,12 +399,6 @@ func (c *reloadsCallable) EngineString() gdunsafe.String {
 	return gdcast.To[gdunsafe.String](uintptr(stack[0]))
 }
 
-func (c *reloadsCallable) String() string {
-	text := c.EngineString()
-	defer gdunsafe.Free(text)
-	return gdunsafe.UTF8.EncodeToString(text)
-}
-
 func (c *reloadsCallable) ArgumentCount() int {
 	g := c.guest()
 	if g == nil {

@@ -481,8 +481,6 @@ type InstanceImplementation interface {
 	// EngineString returns the instance as text, which the engine frees.
 	// The zero String leaves it to the engine.
 	EngineString() String
-	// String returns the instance as text, as a Go string.
-	String() string
 	// Reference is called when the reference count of a RefCounted object
 	// goes up (increment) or down. Going down, it reports whether the object
 	// may be destroyed when the count reaches zero, which the engine asks of
@@ -515,8 +513,6 @@ type CallableImplementation interface {
 	Compare(CallableImplementation) int
 	// EngineString returns the callable as text, which the engine frees.
 	EngineString() String
-	// String returns the callable as text, as a Go string.
-	String() string
 	// ArgumentCount returns how many arguments the callable takes, -1 if
 	// that is not known.
 	ArgumentCount() int

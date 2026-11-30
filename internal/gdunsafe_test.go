@@ -363,9 +363,8 @@ func (c *unsafeCallable) IsValid() bool                               { return t
 func (c *unsafeCallable) Hash() uint32                                { return 1 }
 func (c *unsafeCallable) Compare(gdunsafe.CallableImplementation) int { return 0 }
 func (c *unsafeCallable) EngineString() gdunsafe.String {
-	return gdunsafe.UTF8.Decode(c.String())
+	return gdunsafe.UTF8.Decode("unsafeCallable")
 }
-func (c *unsafeCallable) String() string     { return "unsafeCallable" }
 func (c *unsafeCallable) ArgumentCount() int { return 2 }
 func (c *unsafeCallable) Free()              { c.freed = true }
 
@@ -406,7 +405,6 @@ func (i *unsafeInstance) GetDefault(gdunsafe.StringName) (gdunsafe.Variant, bool
 func (i *unsafeInstance) ValidateProperty(*gdunsafe.Property) bool { return false }
 func (i *unsafeInstance) Notification(int32, bool)                 {}
 func (i *unsafeInstance) EngineString() gdunsafe.String            { return gdunsafe.String{} }
-func (i *unsafeInstance) String() string                           { return "" }
 func (i *unsafeInstance) Reference(bool) bool                      { return true }
 func (i *unsafeInstance) Free()                                    { i.freed = true }
 

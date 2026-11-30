@@ -69,14 +69,6 @@ func (instance *instanceByID) Notification(what int32, reversed bool) {
 func (instance *instanceByID) EngineString() gdunsafe.String {
 	return extension{}.InstanceString(instance.id)
 }
-func (instance *instanceByID) String() string {
-	text := instance.EngineString()
-	if text == (gdunsafe.String{}) {
-		return ""
-	}
-	defer gdunsafe.Free(text)
-	return gdunsafe.UTF8.EncodeToString(text)
-}
 func (instance *instanceByID) Reference(increment bool) bool {
 	extension{}.InstanceReference(instance.id, increment)
 	return true
