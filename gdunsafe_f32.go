@@ -1,4 +1,4 @@
-//go:build !precision_double
+//go:build !precision_double && !cpp
 
 package gdunsafe
 

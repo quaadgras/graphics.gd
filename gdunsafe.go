@@ -69,12 +69,12 @@ type (
 	// Callable is a reference to something that can be called.
 	Callable struct {
 		_   [0]distinct[Callable]
-		raw [2]uint64
+		raw callableWords
 	}
 	// Signal identifies a signal of an object.
 	Signal struct {
 		_   [0]distinct[Signal]
-		raw [2]uint64
+		raw signalWords
 	}
 	// Object points to an instance of an engine class. The zero Object is
 	// null. Nothing here counts references to it.
@@ -123,7 +123,7 @@ type (
 
 // Pointer is an address in the engine's memory, for reading. It is not a Go
 // pointer: where the engine has its own address space, Go cannot follow it.
-type Pointer word
+type Pointer address
 
 // Read copies from the engine's memory at the address into p, as an
 // [io.Reader], and advances the address past it, so that the next Read
@@ -131,13 +131,13 @@ type Pointer word
 func (ptr *Pointer) Read(p []byte) (int, error) {
 	if len(p) > 0 {
 		ptr.read(unsafe.Pointer(unsafe.SliceData(p)), uintptr(len(p)))
-		*ptr += Pointer(len(p))
+		*ptr = advance(*ptr, uintptr(len(p)))
 	}
 	return len(p), nil
 }
 
 // MutablePointer is an address in the engine's memory, for writing.
-type MutablePointer word
+type MutablePointer address
 
 // Write copies p to the engine's memory at the address, as an [io.Writer],
 // and advances the address past it, so that the next Write follows on.
@@ -145,16 +145,16 @@ type MutablePointer word
 func (ptr *MutablePointer) Write(p []byte) (int, error) {
 	if len(p) > 0 {
 		ptr.write(unsafe.Pointer(unsafe.SliceData(p)), uintptr(len(p)))
-		*ptr += MutablePointer(len(p))
+		*ptr = advance(*ptr, uintptr(len(p)))
 	}
 	return len(p), nil
 }
 
 // Add returns the address offset bytes further on.
-func (ptr Pointer) Add(offset uintptr) Pointer { return ptr + Pointer(offset) }
+func (ptr Pointer) Add(offset uintptr) Pointer { return advance(ptr, offset) }
 
 // Add returns the address offset bytes further on.
-func (ptr MutablePointer) Add(offset uintptr) MutablePointer { return ptr + MutablePointer(offset) }
+func (ptr MutablePointer) Add(offset uintptr) MutablePointer { return advance(ptr, offset) }
 
 // PointerTo is a [Pointer] to a T in the engine's memory.
 type PointerTo[T Addressable] Pointer
@@ -230,9 +230,6 @@ const (
 	bytes8x3              // three 8-byte values
 )
 
-// wide is 1 where a pointer is 8 bytes, 0 where it is 4.
-const wide = Shape(unsafe.Sizeof(word(0)) / 8)
-
 const (
 	ShapeEmpty    Shape = empty    // shape of nothing
 	ShapeBool     Shape = bytes1   // shape of a bool
@@ -244,7 +241,7 @@ const (
 	ShapeRect2i   Shape = bytes4x4 // shape of a [Rect2i.PositionSize]
 	ShapeColor    Shape = bytes4x4 // shape of a [Color.RGBA]
 	ShapeRID      Shape = bytes8   // shape of an [RID.Any]
-	ShapeCallable Shape = bytes8x2 // shape of a [Callable]
+	ShapeCallable Shape = bytesCallable // shape of a [Callable]
 	ShapeSignal   Shape = bytes8x2 // shape of a [Signal]
 
 	ShapePointer     Shape = bytes4 + wide     // shape of a pointer
@@ -386,7 +383,7 @@ func (args Variants) Index(i int) Variant {
 	if i < 0 || i >= args.count {
 		panic("gdunsafe: argument index out of range")
 	}
-	return args.first.AddBytes(uintptr(i) * unsafe.Sizeof(Pointer(0))).Get().Get()
+	return args.first.AddBytes(uintptr(i) * unsafe.Sizeof(args.first)).Get().Get()
 }
 
 // ExpectedLen returns an error unless there are exactly n arguments.
@@ -557,23 +554,23 @@ type ObjectAssociation interface {
 }
 
 var (
-	classes      threadsafe.Handles[ClassImplementation, word]
-	instances    threadsafe.Handles[InstanceImplementation, word]
-	functions    threadsafe.Handles[MethodImplementation, word]
-	callables    threadsafe.Handles[CallableImplementation, word]
-	associations threadsafe.Handles[ObjectAssociation, word]
-	tasks        threadsafe.Handles[*task, word]
+	classes      threadsafe.Handles[ClassImplementation, token]
+	instances    threadsafe.Handles[InstanceImplementation, token]
+	functions    threadsafe.Handles[MethodImplementation, token]
+	callables    threadsafe.Handles[CallableImplementation, token]
+	associations threadsafe.Handles[ObjectAssociation, token]
+	tasks        threadsafe.Handles[*task, token]
 
 	// virtuals remembers the function handed out for each virtual method of
 	// each class: the engine asks again for every object.
-	virtuals threadsafe.Map[virtualKey, word]
+	virtuals threadsafe.Map[virtualKey, token]
 )
 
 // registration is what the tables hold for an extension class that is
 // registered, to be released when it no longer is.
 type registration struct {
-	class     word   // its entry in classes
-	functions []word // its methods' entries in functions
+	class     token   // its entry in classes
+	functions []token // its methods' entries in functions
 }
 
 var (
@@ -582,11 +579,11 @@ var (
 	registrations threadsafe.Map[word, *registration]
 	// pushed has the entries in functions made for each method list, until
 	// the list is registered (they are then the class's) or freed.
-	pushed threadsafe.Map[word, []word]
+	pushed threadsafe.Map[word, []token]
 )
 
 type virtualKey struct {
-	class word
+	class token
 	name  word
 	hash  uint32
 }
@@ -750,12 +747,12 @@ func (ptr MutablePointer) Clear(size uintptr) { gd_memory_clear(ptr, int64(size)
 
 // AddBytes returns the pointer offset bytes further on: bytes, as
 // [Pointer.Add] counts, not Ts.
-func (ptr PointerTo[T]) AddBytes(offset uintptr) PointerTo[T] { return ptr + PointerTo[T](offset) }
+func (ptr PointerTo[T]) AddBytes(offset uintptr) PointerTo[T] { return advance(ptr, offset) }
 
 // AddBytes returns the pointer offset bytes further on: bytes, as
 // [MutablePointer.Add] counts, not Ts.
 func (ptr MutablePointerTo[T]) AddBytes(offset uintptr) MutablePointerTo[T] {
-	return ptr + MutablePointerTo[T](offset)
+	return advance(ptr, offset)
 }
 
 // Strings.
@@ -1630,7 +1627,7 @@ func NewMethodList(capacity int) MethodList {
 // default to the values given. The list keeps name, result and args without
 // copying them: they must stay valid until the list is freed.
 func (list MethodList) Push(name StringName, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
-	var handle word
+	var handle token
 	if id, ok := idOf(fn); ok {
 		handle = id
 	} else if fn != nil {
@@ -1860,8 +1857,8 @@ func fileAccessRead(file uintptr, buf []byte) int {
 	return int(gd_file_access_read(word(file), buf))
 }
 func imageByte(image uintptr, offset int) byte { return gd_image_byte(word(image), int64(offset)) }
-func imageData(image uintptr) uintptr          { return uintptr(gd_image_data(word(image))) }
-func imageEdit(image uintptr) uintptr          { return uintptr(gd_image_edit(word(image))) }
+func imageData(image uintptr) uintptr          { return addressOf(gd_image_data(word(image))) }
+func imageEdit(image uintptr) uintptr          { return addressOf(gd_image_edit(word(image))) }
 func xmlParserLoad(parser uintptr, buf unsafe.Pointer, size int) int {
 	return int(gd_xml_parser_load(word(parser), buf, size))
 }
@@ -1977,14 +1974,14 @@ func setExtension(impl ExtensionImplementation) {
 func currentExtension() ExtensionImplementation { return extension }
 
 // byID reports whether id is one of the extension's own.
-func byID(id word) bool { return id&1 == 0 && ids != nil }
+func byID(id token) bool { return id&1 == 0 && ids != nil }
 
 // The entries of the tables are given to the engine as odd numbers.
-func tagged(handle word) word { return handle<<1 | 1 }
-func untagged(id word) word   { return id >> 1 }
+func tagged(handle token) token { return handle<<1 | 1 }
+func untagged(id token) token   { return id >> 1 }
 
 // idOf returns the id of a value that has one (see extensionByID).
-func idOf(value any) (word, bool) {
+func idOf(value any) (token, bool) {
 	if ids == nil {
 		return 0, false
 	}
@@ -1992,7 +1989,7 @@ func idOf(value any) (word, bool) {
 	if !ok {
 		return 0, false
 	}
-	return word(known.ID()), true
+	return token(known.ID()), true
 }
 
 // instanceID returns the id of the object's instance, 0 if it has none of
@@ -2002,7 +1999,7 @@ func instanceID(obj uintptr) uintptr { return uintptr(gd_object_association(word
 // Info returns the last property that was pushed to the list.
 func (list PropertyList) Info() Property { return propertyInfo(list.raw) }
 
-func (list MethodList) push(name StringName, function word, flags MethodFlags, result, args PropertyList, values []Variant) {
+func (list MethodList) push(name StringName, function token, flags MethodFlags, result, args PropertyList, values []Variant) {
 	var memory MutablePointer
 	if len(values) > 0 {
 		size := unsafe.Sizeof(Variant{}) * uintptr(len(values))
