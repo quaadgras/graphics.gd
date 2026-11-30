@@ -54,7 +54,11 @@ func As[P Proxy[K, V], K comparable, V any](dict Map[K, V], alloc func() (P, com
 	if !ok {
 		view, ok := any(dict.proxy).(anyView)
 		if ok {
-			if _, state, ok := view.lift(); ok {
+			if proxy, state, ok := view.lift(); ok {
+				// A proxy of which the state says nothing is made from the other.
+				if like, ok := any([1]P{}[0]).(interface{ From(any) any }); ok {
+					return like.From(proxy).(P), state
+				}
 				return [1]P{}[0], state
 			}
 			proxy, state := alloc()

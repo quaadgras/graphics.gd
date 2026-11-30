@@ -35,68 +35,55 @@ func (p PackedVector3Array) New() PackedVector3Array { return NewPackedVector3Ar
 func (p PackedVector4Array) New() PackedVector4Array { return NewPackedVector4Array() }
 
 func InternalPacked[P Packed[P, V], V packable](array PackedType.Array[V]) P {
-	_, state := ArrayVariant.As(ArrayType.Contains[V](array), NewPackedProxy[P, V])
-	return pointers.Load[P, gdunsafe.PackedArray[V]](state)
+	proxy, state := ArrayVariant.As(ArrayType.Contains[V](array), NewPackedProxy[P, V])
+	return proxy.load(state)
 }
 
 func InternalPackedStrings(array PackedType.Strings) PackedStringArray {
-	_, state := ArrayVariant.As(ArrayType.Contains[StringType.Unicode](array), NewPackedStringProxy)
-	return pointers.Load[PackedStringArray](state)
+	proxy, state := ArrayVariant.As(ArrayType.Contains[StringType.Unicode](array), NewPackedStringProxy)
+	return proxy.load(state)
 }
 
 func NewPackedProxy[P Packed[P, V], V gdunsafe.Packable]() (PackedProxy[P, V], complex128) {
 	return WrapPacked[P, V]([1]P{}[0].New())
 }
 
-// PackedProxy is engine-backed proxy state for a packed array, the anchor
-// carries the GC lifetime of goroutine-created arrays — see anchors.go.
-type PackedProxy[P Packed[P, V], V gdunsafe.Packable] struct {
-	anchor *P
-}
-
 func (PackedProxy[P, V]) Any(raw complex128) ArrayType.Any {
 	panic("cannot convert packed array to any array! NOT IMPLEMENTED")
 }
-func (PackedProxy[P, V]) Resize(raw complex128, n int) {
-	pointers.Load[P, gdunsafe.PackedArray[V]](raw).Resize(Int(n))
+func (proxy PackedProxy[P, V]) Resize(raw complex128, n int) {
+	proxy.load(raw).Resize(Int(n))
 }
-func (PackedProxy[P, V]) Index(raw complex128, i int) V {
-	return pointers.Load[P, gdunsafe.PackedArray[V]](raw).Index(Int(i))
+func (proxy PackedProxy[P, V]) Index(raw complex128, i int) V {
+	return proxy.load(raw).Index(Int(i))
 }
-func (PackedProxy[P, V]) SetIndex(raw complex128, i int, v V) {
-	pointers.Load[P, gdunsafe.PackedArray[V]](raw).SetIndex(Int(i), v)
+func (proxy PackedProxy[P, V]) SetIndex(raw complex128, i int, v V) {
+	proxy.load(raw).SetIndex(Int(i), v)
 }
 
 // SetSlice replaces the array's contents with src in a single bulk host copy
 // (the [Array.As] bulk fast path). The packed types implement CopyFromSlice via
 // LoadSlice (one memcpy); anything that doesn't falls back to a per-element loop,
 // so this is always correct even if a type lacks the bulk method.
-func (PackedProxy[P, V]) SetSlice(raw complex128, src []V) {
+func (proxy PackedProxy[P, V]) SetSlice(raw complex128, src []V) {
 	// Re-Load raw for each operation (matching the per-element path); a handle is
 	// not necessarily valid to reuse across a Resize that reallocates the buffer.
-	pointers.Load[P, gdunsafe.PackedArray[V]](raw).Resize(Int(len(src)))
-	if bulk, ok := any(pointers.Load[P, gdunsafe.PackedArray[V]](raw)).(interface{ CopyFromSlice([]V) }); ok {
+	proxy.load(raw).Resize(Int(len(src)))
+	if bulk, ok := any(proxy.load(raw)).(interface{ CopyFromSlice([]V) }); ok {
 		bulk.CopyFromSlice(src)
 		return
 	}
 	for i := range src {
-		pointers.Load[P, gdunsafe.PackedArray[V]](raw).SetIndex(Int(i), src[i])
+		proxy.load(raw).SetIndex(Int(i), src[i])
 	}
 }
-func (PackedProxy[P, V]) Len(raw complex128) int {
-	return int(pointers.Load[P, gdunsafe.PackedArray[V]](raw).Len())
+func (proxy PackedProxy[P, V]) Len(raw complex128) int {
+	return int(proxy.load(raw).Len())
 }
 func (PackedProxy[P, V]) IsReadOnly(complex128) bool {
 	return false
 }
 func (PackedProxy[P, V]) MakeReadOnly(complex128) {}
-
-// PackedStringArrayProxy is engine-backed proxy state for a packed string
-// array, the anchor carries the GC lifetime of goroutine-created arrays —
-// see anchors.go.
-type PackedStringArrayProxy struct {
-	anchor *PackedStringArray
-}
 
 func NewPackedStringProxy() (PackedStringArrayProxy, complex128) {
 	return WrapPackedStrings(NewPackedStringArray())
@@ -105,19 +92,19 @@ func NewPackedStringProxy() (PackedStringArrayProxy, complex128) {
 func (PackedStringArrayProxy) Any(raw complex128) ArrayType.Any {
 	panic("cannot convert packed array to any array! NOT IMPLEMENTED")
 }
-func (PackedStringArrayProxy) Resize(raw complex128, n int) {
-	pointers.Load[PackedStringArray](raw).Resize(Int(n))
+func (proxy PackedStringArrayProxy) Resize(raw complex128, n int) {
+	proxy.load(raw).Resize(Int(n))
 }
-func (PackedStringArrayProxy) Index(raw complex128, i int) StringType.Unicode {
-	s := pointers.Load[PackedStringArray](raw).Index(Int(i))
+func (proxy PackedStringArrayProxy) Index(raw complex128, i int) StringType.Unicode {
+	s := proxy.load(raw).Index(Int(i))
 	return StringType.Via(WrapString(s))
 }
-func (PackedStringArrayProxy) SetIndex(raw complex128, i int, v StringType.Unicode) {
-	_, s := StringType.Proxy(v, StringCacheCheck, NewStringProxy)
-	pointers.Load[PackedStringArray](raw).SetIndex(Int(i), pointers.Load[String](s))
+func (proxy PackedStringArrayProxy) SetIndex(raw complex128, i int, v StringType.Unicode) {
+	text, s := StringType.Proxy(v, StringCacheCheck, NewStringProxy)
+	proxy.load(raw).SetIndex(Int(i), text.load(s))
 }
-func (PackedStringArrayProxy) Len(raw complex128) int {
-	return int(pointers.Load[PackedStringArray](raw).Size())
+func (proxy PackedStringArrayProxy) Len(raw complex128) int {
+	return int(proxy.load(raw).Size())
 }
 func (PackedStringArrayProxy) IsReadOnly(complex128) bool {
 	return false

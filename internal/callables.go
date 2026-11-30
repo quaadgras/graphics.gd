@@ -137,22 +137,16 @@ func InternalCallable(fn CallableType.Function) Callable {
 	return NewComparableCallable(fn.Call, fn)
 }
 
-// CallableProxy is engine-backed proxy state for a callable, the anchor
-// carries the GC lifetime of goroutine-created callables — see anchors.go.
-type CallableProxy struct {
-	anchor *Callable
+func (proxy CallableProxy) Name(state complex128) string {
+	return proxy.load(state).GetMethod().String()
 }
-
-func (CallableProxy) Name(state complex128) string {
-	return pointers.Load[Callable](state).GetMethod().String()
-}
-func (CallableProxy) Args(state complex128) (args int, bind ArrayType.Any) {
-	c := pointers.Load[Callable](state)
+func (proxy CallableProxy) Args(state complex128) (args int, bind ArrayType.Any) {
+	c := proxy.load(state)
 	b := c.GetBoundArguments()
 	return int(c.GetArgumentCount()), ArrayType.Through(WrapArray[VariantPkg.Any](b))
 }
-func (CallableProxy) Call(state complex128, args ...VariantPkg.Any) VariantPkg.Any {
-	c := pointers.Load[Callable](state)
+func (proxy CallableProxy) Call(state complex128, args ...VariantPkg.Any) VariantPkg.Any {
+	c := proxy.load(state)
 	vargs := make([]Variant, len(args))
 	for i, arg := range args {
 		// Rebuild engine variants from the Go representation. InternalVariant on a
@@ -162,8 +156,8 @@ func (CallableProxy) Call(state complex128, args ...VariantPkg.Any) VariantPkg.A
 	}
 	return VariantPkg.New(c.Call(vargs...).ConvenientInterface())
 }
-func (CallableProxy) Bind(state complex128, args ...VariantPkg.Any) (CallableType.Proxy, complex128) {
-	c := pointers.Load[Callable](state)
+func (proxy CallableProxy) Bind(state complex128, args ...VariantPkg.Any) (CallableType.Proxy, complex128) {
+	c := proxy.load(state)
 	vargs := make([]Variant, len(args))
 	for i, arg := range args {
 		vargs[i] = NewVariant(arg.Interface())

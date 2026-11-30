@@ -9,7 +9,6 @@ import (
 	"graphics.gd/classdb/Area2D"
 	"graphics.gd/classdb/Node2D"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/pointers"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Object"
@@ -111,7 +110,7 @@ func TestSignalString(t *testing.T) {
 			}
 			triggered++
 		}))
-		Signal.Via(gd.SignalProxy{}, pointers.Pack(signal)).Emit(variant.New("Hello World"))
+		Signal.Via(gd.WrapSignal(signal)).Emit(variant.New("Hello World"))
 		signal.Emit(gd.NewVariant("Hello World"))
 		if triggered != 4 {
 			t.Fatalf("Expected 4 triggers, got %d", triggered)

@@ -455,8 +455,8 @@ func NewPackedReadableStringSlice(data []StringType.Unicode) PackedStringArray {
 	var array = NewPackedStringArray()
 	array.Resize(Int(len(data)))
 	for i, str := range data {
-		_, raw := StringType.Proxy(str, StringCacheCheck, NewStringProxy)
-		array.SetIndex(Int(i), pointers.Load[String](raw))
+		text, raw := StringType.Proxy(str, StringCacheCheck, NewStringProxy)
+		array.SetIndex(Int(i), text.load(raw))
 	}
 	return array
 }

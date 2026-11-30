@@ -65,8 +65,8 @@ func ArrayAs[S []T, T any](array Array) []T {
 }
 
 func InternalArray[T any](array ArrayVariant.Contains[T]) Array {
-	_, state := ArrayVariant.As(array, NewArrayProxy[T])
-	return pointers.Load[Array](state)
+	proxy, state := ArrayVariant.As(array, NewArrayProxy[T])
+	return proxy.load(state)
 }
 
 func ArrayFromSlice[T ArrayVariant.Contains[A], A, B any](slice []B) T {
@@ -91,35 +91,29 @@ func NewArrayProxy[T any]() (ArrayProxy[T], complex128) {
 	return WrapArray[T](NewArray())
 }
 
-// ArrayProxy is engine-backed proxy state for an array, the anchor carries
-// the GC lifetime of goroutine-created arrays — see anchors.go.
-type ArrayProxy[T any] struct {
-	anchor *Array
-}
-
 func (proxy ArrayProxy[T]) Any(state complex128) ArrayVariant.Any {
-	return ArrayVariant.Through(ArrayProxy[VariantPkg.Any]{anchor: proxy.anchor}, state)
+	return ArrayVariant.Through(ArrayProxy[VariantPkg.Any](proxy), state)
 }
 
-func (ArrayProxy[T]) Resize(state complex128, i int) {
-	pointers.Load[Array](state).Resize(int64(i))
+func (proxy ArrayProxy[T]) Resize(state complex128, i int) {
+	proxy.load(state).Resize(int64(i))
 }
-func (ArrayProxy[T]) Index(state complex128, i int) T {
-	value, err := convertVariantToDesiredGoType(pointers.Load[Array](state).Index(int64(i)), reflect.TypeFor[T]())
+func (proxy ArrayProxy[T]) Index(state complex128, i int) T {
+	value, err := convertVariantToDesiredGoType(proxy.load(state).Index(int64(i)), reflect.TypeFor[T]())
 	if err != nil {
 		panic(fmt.Sprintf("could not convert variant to desired go type: %v", err))
 	}
 	return value.Interface().(T)
 }
-func (ArrayProxy[T]) SetIndex(state complex128, i int, val T) {
-	pointers.Load[Array](state).SetIndex(int64(i), NewVariant(val))
+func (proxy ArrayProxy[T]) SetIndex(state complex128, i int, val T) {
+	proxy.load(state).SetIndex(int64(i), NewVariant(val))
 }
-func (ArrayProxy[T]) Len(state complex128) int {
-	return int(pointers.Load[Array](state).Size())
+func (proxy ArrayProxy[T]) Len(state complex128) int {
+	return int(proxy.load(state).Size())
 }
-func (ArrayProxy[T]) IsReadOnly(state complex128) bool {
-	return bool(pointers.Load[Array](state).IsReadOnly())
+func (proxy ArrayProxy[T]) IsReadOnly(state complex128) bool {
+	return bool(proxy.load(state).IsReadOnly())
 }
-func (ArrayProxy[T]) MakeReadOnly(state complex128) {
-	pointers.Load[Array](state).MakeReadOnly()
+func (proxy ArrayProxy[T]) MakeReadOnly(state complex128) {
+	proxy.load(state).MakeReadOnly()
 }

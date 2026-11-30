@@ -11,7 +11,6 @@
 package pointers
 
 import (
-	"math"
 	"runtime"
 	"sync"
 	"sync/atomic"
@@ -23,13 +22,26 @@ const panicMessage = "use of an invalid reference (please read https://the.graph
 
 // entry is what the copies of a pointer share.
 type entry[S Size] struct {
-	value  S
-	owned  bool // to be freed by End
-	static bool
-	pinned atomic.Bool
-	ended  atomic.Bool
-	packed atomic.Uint64 // its id among the packed, if it is one
-	drop   runtime.Cleanup
+	value S
+	state atomic.Uint32
+	drop  *runtime.Cleanup // of an entry that owns more than memory
+}
+
+// what the state of an entry is made of.
+const (
+	owned  = 1 << iota // to be freed by End
+	static             // made by Add, and not freed
+	raw                // made by Raw, with no protections
+	pinned
+	ended
+)
+
+func (e *entry[S]) is(bits uint32) bool { return e.state.Load()&bits != 0 }
+
+func made[S Size](value S, state uint32) *entry[S] {
+	e := &entry[S]{value: value}
+	e.state.Store(state)
+	return e
 }
 
 // OffMain reports whether the caller is not on the main thread. Nothing here
@@ -57,23 +69,6 @@ var dropped struct {
 	free []func()
 }
 
-// packed are the pointers that a complex128 stands for, which the collector
-// does not see: they are kept until they are not used for two cycles, unless
-// they are pinned or static.
-var packed struct {
-	sync.Mutex
-	next    uint64
-	entries map[uint64]*packedEntry
-}
-
-type packedEntry struct {
-	entry any
-	keep  func() bool // whether it is kept, however long it is not used
-	used  uint64      // the cycle that it was last used in
-}
-
-var cycle uint64
-
 // Cycle frees what was let go of. Main thread only.
 func Cycle() {
 	dropped.Lock()
@@ -83,43 +78,38 @@ func Cycle() {
 	for _, f := range free {
 		f()
 	}
-	packed.Lock()
-	defer packed.Unlock()
-	cycle++
-	for id, e := range packed.entries {
-		if cycle-e.used > 2 && !e.keep() {
-			delete(packed.entries, id)
-		}
-	}
 }
 
 // New manages the given pointer value discretely.
 func New[T Generic[T, P], P Size](ptr P) T {
-	e := &entry[P]{value: ptr, owned: true}
+	e := made(ptr, owned)
 	if owns(ptr) {
-		e.drop = runtime.AddCleanup(e, func(value P) {
+		drop := runtime.AddCleanup(e, func(value P) {
 			dropped.Lock()
 			defer dropped.Unlock()
 			dropped.free = append(dropped.free, func() {
-				T(Structure[T, P]{entry: &entry[P]{value: value, owned: true}}).Free()
+				T(Structure[T, P]{entry: made(value, owned)}).Free()
 			})
 		}, ptr)
+		e.drop = &drop
 	}
 	return T(Structure[T, P]{entry: e})
 }
 
 // Let returns a borrowed pointer, which we will not be freed when [End] is called.
-func Let[T Generic[T, P], P Size](ptr P) T {
-	return T(Structure[T, P]{entry: &entry[P]{value: ptr}})
-}
+func Let[T Generic[T, P], P Size](ptr P) T { return T(Structure[T, P]{entry: made(ptr, 0)}) }
 
 // Add allocates a new pointer that can be mutated with [Set].
-func Add[T Generic[T, P], P Size](val P) T {
-	return T(Structure[T, P]{entry: &entry[P]{value: val, static: true}})
-}
+func Add[T Generic[T, P], P Size](val P) T { return T(Structure[T, P]{entry: made(val, static)}) }
 
-// Raw returns an [unsafe.Pointer] equivalent to [Pointer], zero overhead, but it provides no protections on use.
-func Raw[T Generic[T, P], P Size](ptr P) T { return T(Structure[T, P]{checksum: ptr}) }
+// Raw returns a pointer with no protections on use. The zero value has the zero
+// pointer.
+func Raw[T Generic[T, P], P Size](ptr P) T {
+	if ptr == zero[P]() {
+		return T(Structure[T, P]{})
+	}
+	return T(Structure[T, P]{entry: made(ptr, raw)})
+}
 
 // Cut either ends the pointer (true) or gets it (false).
 func Cut[T Generic[T, P], P Size](ptr T, end bool) P {
@@ -136,8 +126,7 @@ func Cut[T Generic[T, P], P Size](ptr T, end bool) P {
 type Structure[T Generic[T, P], P Size] = struct {
 	_ [0]*T
 
-	entry    *entry[P]
-	checksum P
+	entry *entry[P]
 }
 
 // Get returns the underlying pointer value, or panics if the pointer
@@ -145,9 +134,9 @@ type Structure[T Generic[T, P], P Size] = struct {
 func Get[T Generic[T, P], P Size](ptr T) P {
 	p := Structure[T, P](ptr)
 	if p.entry == nil {
-		return p.checksum
+		return zero[P]()
 	}
-	if p.entry.ended.Load() {
+	if p.entry.is(ended) {
 		panic(panicMessage)
 	}
 	return p.entry.value
@@ -156,28 +145,25 @@ func Get[T Generic[T, P], P Size](ptr T) P {
 // Bad returns true if the pointer is nil, or freed.
 func Bad[T Generic[T, P], P Size](ptr T) bool {
 	p := Structure[T, P](ptr)
-	if p.entry == nil {
-		return p.checksum != zero[P]()
-	}
-	return p.entry.ended.Load()
+	return p.entry != nil && p.entry.is(raw|ended)
 }
 
 // Set overwrites the underlying pointer value.
 func Set[T Generic[T, P], P Size](ptr T, val P) {
 	p := Structure[T, P](ptr)
-	if p.entry == nil {
+	if p.entry == nil || p.entry.is(raw) {
 		return
 	}
-	if p.entry.ended.Load() {
+	if p.entry.is(ended) {
 		panic(panicMessage)
 	}
 	p.entry.value = val
 }
 
-// Pin the pointer, so that what was packed of it is kept until it is freed.
+// Pin returns the pointer, which does not expire.
 func Pin[T Generic[T, P], P Size](ptr T) T {
-	if p := Structure[T, P](ptr); p.entry != nil {
-		p.entry.pinned.Store(true)
+	if p := Structure[T, P](ptr); p.entry != nil && !p.entry.is(raw) {
+		p.entry.state.Or(pinned)
 	}
 	return ptr
 }
@@ -188,58 +174,17 @@ func Debug[T Generic[T, P], P Size](ptr T) {}
 // Lay the pointer, preventing the free operation from being called on it.
 func Lay[T Generic[T, P], P Size](ptr T) T {
 	if p := Structure[T, P](ptr); p.entry != nil {
-		p.entry.owned = false
-		p.entry.drop.Stop()
+		p.entry.state.And(^uint32(owned))
+		p.entry.keep()
 	}
 	return ptr
 }
 
-// Pack returns what [Load] returns the pointer for.
-func Pack[T Generic[T, P], P Size](ptr T) complex128 {
-	p := Structure[T, P](ptr)
-	if p.entry == nil {
-		if p.checksum == zero[P]() {
-			return 0
-		}
-		p.entry = &entry[P]{value: p.checksum}
+// keep stops the value from being freed when the entry is let go of.
+func (e *entry[S]) keep() {
+	if e.drop != nil {
+		e.drop.Stop()
 	}
-	e := p.entry
-	packed.Lock()
-	defer packed.Unlock()
-	id := e.packed.Load()
-	if id == 0 {
-		packed.next++
-		id = packed.next
-		e.packed.Store(id)
-	}
-	if packed.entries == nil {
-		packed.entries = make(map[uint64]*packedEntry)
-	}
-	packed.entries[id] = &packedEntry{entry: e, used: cycle, keep: func() bool {
-		return e.static || e.pinned.Load() && !e.ended.Load()
-	}}
-	return complex(math.Float64frombits(id), 0)
-}
-
-func Load[T Generic[T, P], P Size](data complex128) T {
-	id := math.Float64bits(real(data))
-	if id == 0 {
-		return T(Structure[T, P]{})
-	}
-	packed.Lock()
-	found, ok := packed.entries[id]
-	if ok {
-		found.used = cycle
-	}
-	packed.Unlock()
-	if !ok {
-		panic(panicMessage)
-	}
-	e, ok := found.entry.(*entry[P])
-	if !ok || e.ended.Load() {
-		panic(panicMessage)
-	}
-	return T(Structure[T, P]{entry: e})
 }
 
 // Size is what a pointer can hold.
@@ -255,8 +200,7 @@ type Generic[T any, S Size] interface {
 	~struct {
 		_ [0]*T
 
-		entry    *entry[S]
-		checksum S
+		entry *entry[S]
 	}
 
 	Free()
@@ -271,16 +215,15 @@ type Liveness[S Size] interface {
 // ours to free.
 func End[T Generic[T, Raw], Raw Size](ptr T) (Raw, bool) {
 	p := Structure[T, Raw](ptr)
-	if p.entry == nil || p.entry.static || !p.entry.ended.CompareAndSwap(false, true) {
+	if p.entry == nil || p.entry.is(static|raw) {
 		return zero[Raw](), false
 	}
-	p.entry.drop.Stop()
-	if id := p.entry.packed.Load(); id != 0 {
-		packed.Lock()
-		delete(packed.entries, id)
-		packed.Unlock()
+	was := p.entry.state.Or(ended)
+	if was&ended != 0 {
+		return zero[Raw](), false
 	}
-	if !p.entry.owned || p.entry.value == zero[Raw]() {
+	p.entry.keep()
+	if was&owned == 0 || p.entry.value == zero[Raw]() {
 		return zero[Raw](), false
 	}
 	return p.entry.value, true
@@ -289,13 +232,13 @@ func End[T Generic[T, Raw], Raw Size](ptr T) (Raw, bool) {
 // Owned reports whether the value behind the pointer is ours to free.
 func Owned[T Generic[T, P], P Size](ptr T) bool {
 	p := Structure[T, P](ptr)
-	return p.entry != nil && p.entry.owned
+	return p.entry != nil && p.entry.is(owned)
 }
 
 // AsA unsafely converts between different pointer types of the same size.
 func AsA[T Generic[T, P], U Generic[U, P], P Size](ptr U) T {
 	p := Structure[U, P](ptr)
-	return T(Structure[T, P]{entry: p.entry, checksum: p.checksum})
+	return T(Structure[T, P]{entry: p.entry})
 }
 
 type Kind int
@@ -313,14 +256,16 @@ func Ask[T Generic[T, P], P Size](ptr T) (P, Kind) {
 	p := Structure[T, P](ptr)
 	switch {
 	case p.entry == nil:
-		return p.checksum, Unsafe
-	case p.entry.ended.Load():
+		return zero[P](), Unsafe
+	case p.entry.is(raw):
+		return p.entry.value, Unsafe
+	case p.entry.is(ended):
 		panic(panicMessage)
-	case p.entry.static:
+	case p.entry.is(static):
 		return p.entry.value, Static
-	case p.entry.pinned.Load():
+	case p.entry.is(pinned):
 		return p.entry.value, Pinned
-	case !p.entry.owned:
+	case !p.entry.is(owned):
 		return p.entry.value, Letted
 	}
 	return p.entry.value, Normal
@@ -330,6 +275,5 @@ func Ask[T Generic[T, P], P Size](ptr T) (P, Kind) {
 type Type[T any, S Size] struct {
 	_ [0]*T // prevents converting between different pointer types.
 
-	entry    *entry[S]
-	checksum S
+	entry *entry[S]
 }
