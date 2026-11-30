@@ -600,13 +600,6 @@ type virtualKey struct {
 	hash  uint32
 }
 
-// InstanceImplementations is an iterator over every live [InstanceImplementation].
-func InstanceImplementations(yield func(InstanceImplementation) bool) {
-	instances.All(func(instance InstanceImplementation) bool {
-		return instance == nil || yield(instance)
-	})
-}
-
 // InitializationLevel is a stage of the engine's start-up.
 type InitializationLevel uint32
 
@@ -1833,9 +1826,9 @@ func (obj Object) SetScriptInstance(instance ScriptInstance) {
 	gd_object_set_script_instance(obj.raw, instance.raw)
 }
 
-// ScriptInstance returns the instance that a script of the given language
-// attached to the object, nil if there is none.
-func (obj Object) ScriptInstance(language Object) ScriptImplementation {
+// ScriptImplementation returns the implementation of the instance that a
+// script of the given language attached to the object, nil if there is none.
+func (obj Object) ScriptImplementation(language Object) ScriptImplementation {
 	script, _ := instances.Get(untagged(gd_object_get_script_instance(obj.raw, language.raw))).(ScriptImplementation)
 	return script
 }
