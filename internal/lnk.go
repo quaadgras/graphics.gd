@@ -85,7 +85,9 @@ func linkBuiltin() {
 				panic("gd.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 			}
 			vtype, _ := variantTypeFromName(class.Name)
-			*(direct.Interface().(*gdunsafe.DynamicMethod)) = gdcast.To[gdunsafe.DynamicMethod](gdunsafe.TypeFrom(variant.Type(vtype)).MethodByName(method.Name, hash))
+			name := gdunsafe.UTF8.DecodeName(method.Name)
+			*(direct.Interface().(*gdunsafe.DynamicMethod)) = gdcast.To[gdunsafe.DynamicMethod](gdunsafe.TypeFrom(variant.Type(vtype)).MethodByName(name, hash))
+			gdunsafe.Free(name)
 		}
 	}
 }
@@ -108,7 +110,9 @@ func LinkMethods(className gdunsafe.StringName, methods any, editor bool) {
 			panic("gd.Link: invalid gd.API builtin function hash for " + method.Name + ": " + err.Error())
 		}
 		// 0 for a method that the engine was built without.
-		*(direct.Interface().(*gdunsafe.Method)) = gdcast.Class(className).MethodByName(method.Name, hash)
+		name := gdunsafe.UTF8.DecodeName(method.Name)
+		*(direct.Interface().(*gdunsafe.Method)) = gdcast.Class(className).MethodByName(name, hash)
+		gdunsafe.Free(name)
 	}
 }
 

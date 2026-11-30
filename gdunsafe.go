@@ -1047,9 +1047,11 @@ func TypeByName(name string) Type {
 	if vtype != variant.TypeNil {
 		return Type{vtype: vtype}
 	}
-	if class := ClassByName(name); class != (Class{}) {
+	class := Class(UTF8.DecodeName(name))
+	if class.Tag() != (ClassTag{}) {
 		return class.Type()
 	}
+	Free(StringName(class))
 	if nativeStructs[name] {
 		return Type{native: name}
 	}
@@ -1066,17 +1068,6 @@ var nativeStructs = map[string]bool{
 	"PhysicsServer3DExtensionMotionCollision": true, "PhysicsServer3DExtensionMotionResult": true,
 	"PhysicsServer3DExtensionRayResult": true, "PhysicsServer3DExtensionShapeRestInfo": true,
 	"PhysicsServer3DExtensionShapeResult": true, "ScriptLanguageExtensionProfilingInfo": true,
-}
-
-// ClassByName returns the class of that name, such as "Node", the zero
-// Class if the engine has none (yet: an extension's own classes are there
-// once they are registered).
-func ClassByName(name string) Class {
-	class := Class(UTF8.DecodeName(name))
-	if class.Tag() == (ClassTag{}) {
-		return Class{}
-	}
-	return class
 }
 
 // Type returns the type of the objects of the class.
@@ -1188,10 +1179,8 @@ type BuiltinMethod[T Any] struct {
 
 // BuiltinMethodFor returns a method of T. The hash is the one the engine's
 // API description gives for it.
-func BuiltinMethodFor[T Any](name string, hash int64) BuiltinMethod[T] {
-	n := UTF8.DecodeName(name)
-	defer Free(n)
-	return BuiltinMethod[T]{raw: gd_builtin_method_find(uint32(variantTypeOf[T]()), n.raw, hash)}
+func BuiltinMethodFor[T Any](name StringName, hash int64) BuiltinMethod[T] {
+	return BuiltinMethod[T]{raw: gd_builtin_method_find(uint32(variantTypeOf[T]()), name.raw, hash)}
 }
 
 // CallShaped calls the method on self, which it may modify in place, with the
@@ -1374,10 +1363,8 @@ type Utility struct {
 
 // UtilityByName returns a utility function. The hash is the one the
 // engine's API description gives for it.
-func UtilityByName(name string, hash int64) Utility {
-	n := UTF8.DecodeName(name)
-	defer Free(n)
-	return Utility{raw: gd_utility_find(n.raw, hash)}
+func UtilityByName(name StringName, hash int64) Utility {
+	return Utility{raw: gd_utility_find(name.raw, hash)}
 }
 
 // CallShaped calls the function with the arguments at args, packed as shape
@@ -1479,10 +1466,8 @@ func (class Class) Tag() ClassTag { return ClassTag{raw: gd_class_find(StringNam
 // MethodByName returns a method of the class, the zero Method if the
 // engine has none of that name. The hash is the one the engine's API
 // description gives for it.
-func (class Class) MethodByName(name string, hash int64) Method {
-	n := UTF8.DecodeName(name)
-	defer Free(n)
-	return Method{raw: gd_method_find(StringName(class).raw, n.raw, hash)}
+func (class Class) MethodByName(name StringName, hash int64) Method {
+	return Method{raw: gd_method_find(StringName(class).raw, name.raw, hash)}
 }
 
 // New returns a new instance of the class, null if it cannot be
@@ -1604,34 +1589,21 @@ func NewMethodList(capacity int) MethodList {
 
 // Push adds a method to the list. result describes what it returns (the
 // zero PropertyList for nothing) and args its arguments, the last of which
-// default to the values given. The list keeps result and args without
+// default to the values given. The list keeps name, result and args without
 // copying them: they must stay valid until the list is freed.
-func (list MethodList) Push(name string, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
+func (list MethodList) Push(name StringName, fn MethodImplementation, flags MethodFlags, result, args PropertyList, values ...Variant) {
 	var handle word
 	if id, ok := idOf(fn); ok {
 		handle = id
 	} else if fn != nil {
 		handle = tagged(functions.New(fn))
 	}
-	sname := UTF8.DecodeName(name)
-	kept, _ := names.Lookup(list.raw)
-	names.Insert(list.raw, append(kept, sname))
-	list.push(sname, handle, flags, result, args, values)
+	list.push(name, handle, flags, result, args, values)
 }
-
-// names has the names of the methods of each list, which the list keeps
-// until it is freed.
-var names threadsafe.Map[word, []StringName]
 
 // Free frees the list.
 func (list MethodList) Free() {
 	gd_method_list_free(list.raw)
-	if kept, ok := names.Lookup(list.raw); ok {
-		for _, name := range kept {
-			Free(name)
-		}
-		names.Remove(list.raw)
-	}
 	if kept, ok := defaults.Lookup(list.raw); ok {
 		for _, memory := range kept {
 			memory.Free()
@@ -1640,17 +1612,14 @@ func (list MethodList) Free() {
 	}
 }
 
-// RegisterClass registers an extension class under a name, and returns
-// the Class, which keeps a reference to the name.
-func RegisterClass(name string, class ClassImplementation) Class {
-	sname := UTF8.DecodeName(name)
+// RegisterClass registers an extension class under a name.
+func RegisterClass(name Class, class ClassImplementation) {
 	id, ok := idOf(class)
 	if !ok {
 		id = tagged(classes.New(class))
 	}
-	gd_class_register(sname.raw, StringName(class.Parent()).raw, id,
+	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
-	return Class(sname)
 }
 
 // Unregister removes an extension class. Classes that inherit it must be
@@ -1664,43 +1633,32 @@ func (class Class) RegisterMethods(methods MethodList) {
 
 // RegisterVirtual declares a virtual method that scripts and classes
 // inheriting this one may override.
-func (class Class) RegisterVirtual(method string, flags MethodFlags, result, args PropertyList) {
-	m := UTF8.DecodeName(method)
-	gd_class_register_virtual(StringName(class).raw, m.raw, uint32(flags), result.raw, args.raw)
-	Free(m)
+func (class Class) RegisterVirtual(method StringName, flags MethodFlags, result, args PropertyList) {
+	gd_class_register_virtual(StringName(class).raw, method.raw, uint32(flags), result.raw, args.raw)
 }
 
 // RegisterConstant registers an integer constant, which belongs to the
-// named enum unless enum is empty. bitfield marks the enum as a set of
-// flags.
-func (class Class) RegisterConstant(enum, name string, value int64, bitfield bool) {
-	e, n := UTF8.DecodeName(enum), UTF8.DecodeName(name)
-	gd_class_register_constant(StringName(class).raw, e.raw, n.raw, value, bitfield)
-	Free(e)
-	Free(n)
+// named enum unless enum is empty (the zero StringName). bitfield marks the
+// enum as a set of flags.
+func (class Class) RegisterConstant(enum, name StringName, value int64, bitfield bool) {
+	gd_class_register_constant(StringName(class).raw, enum.raw, name.raw, value, bitfield)
 }
 
 // RegisterProperty registers a property. setter and getter name
-// registered methods (empty for none).
-func (class Class) RegisterProperty(property Property, setter, getter string) {
+// registered methods (the zero StringName for none).
+func (class Class) RegisterProperty(property Property, setter, getter StringName) {
 	list := NewPropertyList(1)
 	list.Push(property)
-	s, g := UTF8.DecodeName(setter), UTF8.DecodeName(getter)
-	gd_class_register_property(StringName(class).raw, list.raw, s.raw, g.raw)
-	Free(s)
-	Free(g)
+	gd_class_register_property(StringName(class).raw, list.raw, setter.raw, getter.raw)
 	list.Free()
 }
 
 // RegisterPropertyIndexed is RegisterProperty for a setter and getter
 // shared by several properties, which take index as their first argument.
-func (class Class) RegisterPropertyIndexed(property Property, setter, getter string, index int) {
+func (class Class) RegisterPropertyIndexed(property Property, setter, getter StringName, index int) {
 	list := NewPropertyList(1)
 	list.Push(property)
-	s, g := UTF8.DecodeName(setter), UTF8.DecodeName(getter)
-	gd_class_register_property_indexed(StringName(class).raw, list.raw, s.raw, g.raw, int64(index))
-	Free(s)
-	Free(g)
+	gd_class_register_property_indexed(StringName(class).raw, list.raw, setter.raw, getter.raw, int64(index))
 	list.Free()
 }
 
@@ -1722,10 +1680,8 @@ func (class Class) RegisterPropertySubgroup(subgroup, prefix string) {
 }
 
 // RegisterSignal registers a signal with one argument per entry of args.
-func (class Class) RegisterSignal(signal string, args PropertyList) {
-	s := UTF8.DecodeName(signal)
-	gd_class_register_signal(StringName(class).raw, s.raw, args.raw)
-	Free(s)
+func (class Class) RegisterSignal(signal StringName, args PropertyList) {
+	gd_class_register_signal(StringName(class).raw, signal.raw, args.raw)
 }
 
 // SetInstance makes the object an instance of an extension class: the
@@ -2008,10 +1964,8 @@ type DynamicMethod struct {
 
 // MethodByName returns a method of the type. The hash is the one the
 // engine's API description gives for it.
-func (t Type) MethodByName(name string, hash int64) DynamicMethod {
-	n := UTF8.DecodeName(name)
-	defer Free(n)
-	return DynamicMethod{raw: gd_builtin_method_find(uint32(t.vtype), n.raw, hash)}
+func (t Type) MethodByName(name StringName, hash int64) DynamicMethod {
+	return DynamicMethod{raw: gd_builtin_method_find(uint32(t.vtype), name.raw, hash)}
 }
 
 // CallShaped calls the method on the value at self, which it may modify in

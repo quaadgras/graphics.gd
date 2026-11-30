@@ -27,7 +27,9 @@ type UID int
 var (
 	rid_allocate_id       gdunsafe.Utility
 	rid_allocate_id_setup = sync.OnceFunc(func() {
-		rid_allocate_id = gdunsafe.UtilityByName("rid_allocate_id", 701202648)
+		name := gdunsafe.UTF8.DecodeName("rid_allocate_id")
+		rid_allocate_id = gdunsafe.UtilityByName(name, 701202648)
+		gdunsafe.Free(name)
 	})
 )
 

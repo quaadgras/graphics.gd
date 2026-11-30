@@ -136,7 +136,7 @@ func TestUnsafe(t *testing.T) {
 		}
 		// Vector2.length() takes no arguments and returns a float.
 		var length float64
-		method := gdunsafe.BuiltinMethodFor[Vector2.XY]("length", 466405837)
+		method := gdunsafe.BuiltinMethodFor[Vector2.XY](intern("length"), 466405837)
 		v = Vector2.XY{X: 3, Y: 4}
 		method.CallShaped(&v, gdunsafe.ShapeFloat.With(gdunsafe.ShapeVector2), nil, unsafe.Pointer(&length))
 		if length != 5 {
@@ -230,7 +230,7 @@ func TestUnsafe(t *testing.T) {
 			t.Fatal("lookup by ID")
 		}
 		// Node.get_child_count(include_internal bool) int
-		count := node.MethodByName("get_child_count", 894402480)
+		count := node.MethodByName(intern("get_child_count"), 894402480)
 		if count == (gdunsafe.Method{}) {
 			t.Fatal("no Node.get_child_count")
 		}
@@ -243,7 +243,7 @@ func TestUnsafe(t *testing.T) {
 		if err.Failed() || result.To[int64]() != 0 {
 			t.Fatalf("variant call: %v", err)
 		}
-		if node.MethodByName("no_such_method", 1) != (gdunsafe.Method{}) {
+		if node.MethodByName(intern("no_such_method"), 1) != (gdunsafe.Method{}) {
 			t.Fatal("found a method that does not exist")
 		}
 		id := obj.ID()
@@ -287,12 +287,13 @@ func TestUnsafe(t *testing.T) {
 	})
 
 	t.Run("Classes", func(t *testing.T) {
-		name := gdunsafe.RegisterClass("GdunsafeTestNode", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeTestNode"))})
+		name := gdunsafe.Class(intern("GdunsafeTestNode"))
+		gdunsafe.RegisterClass(name, &unsafeClass{name: name})
 		defer name.Unregister()
 		methods := gdunsafe.NewMethodList(1)
 		result := gdunsafe.NewPropertyList(1)
 		result.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern(""), ClassName: intern(""), HintString: gdunsafe.UTF8.Decode("")})
-		methods.Push("answer", unsafeAnswer{}, 1, result, gdunsafe.PropertyList{})
+		methods.Push(intern("answer"), unsafeAnswer{}, 1, result, gdunsafe.PropertyList{})
 		name.RegisterMethods(methods)
 		methods.Free()
 		result.Free()

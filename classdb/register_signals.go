@@ -64,7 +64,7 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 					})
 				}
 			}
-			gdcast.Class(pointers.Get(class)).RegisterSignal(name, args)
+			gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
 			args.Free()
 		}
 		if field.Type.Kind() == reflect.Chan && field.Type.ChanDir() == reflect.SendDir {
@@ -90,7 +90,7 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 						})
 					}
 				}
-				gdcast.Class(pointers.Get(class)).RegisterSignal(name, args)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
 				args.Free()
 			} else if !(etype.Kind() == reflect.Struct && etype.NumField() == 0) {
 				var args = gdunsafe.NewPropertyList(1)
@@ -110,11 +110,11 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 						Meta:       0,
 					})
 				}
-				gdcast.Class(pointers.Get(class)).RegisterSignal(name, args)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
 				args.Free()
 			} else {
 				var args = gdunsafe.NewPropertyList(0)
-				gdcast.Class(pointers.Get(class)).RegisterSignal(name, args)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
 				args.Free()
 			}
 		}

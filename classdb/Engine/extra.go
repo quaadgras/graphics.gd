@@ -50,12 +50,17 @@ var (
 	push_error_fn,
 	push_warning_fn gdunsafe.Utility
 	print_setup = sync.OnceFunc(func() {
-		print_fn = gdunsafe.UtilityByName("print", 2648703342)
-		print_rich_fn = gdunsafe.UtilityByName("print_rich", 2648703342)
-		print_err_fn = gdunsafe.UtilityByName("printerr", 2648703342)
-		print_verbose_fn = gdunsafe.UtilityByName("print_verbose", 2648703342)
-		push_error_fn = gdunsafe.UtilityByName("push_error", 2648703342)
-		push_warning_fn = gdunsafe.UtilityByName("push_warning", 2648703342)
+		utility := func(name string, hash int64) gdunsafe.Utility {
+			n := gdunsafe.UTF8.DecodeName(name)
+			defer gdunsafe.Free(n)
+			return gdunsafe.UtilityByName(n, hash)
+		}
+		print_fn = utility("print", 2648703342)
+		print_rich_fn = utility("print_rich", 2648703342)
+		print_err_fn = utility("printerr", 2648703342)
+		print_verbose_fn = utility("print_verbose", 2648703342)
+		push_error_fn = utility("push_error", 2648703342)
+		push_warning_fn = utility("push_warning", 2648703342)
 	})
 )
 

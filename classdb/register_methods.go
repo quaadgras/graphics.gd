@@ -71,7 +71,7 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 			}
 		}
 		call := variantCall(method)
-		minfo.Push(method.Name,
+		minfo.Push(pointers.Get(gd.NewStringName(method.Name)),
 			methodByID(methods.New(&methodImplementation{
 				arg_count: method.Type.NumIn(),
 				dynamic:   call,
@@ -111,7 +111,7 @@ func registerStaticMethod(class gd.StringName, name string, fn reflect.Value) {
 	}
 	var method = gdunsafe.NewMethodList(1)
 	var call = variantCallStatic(fn)
-	method.Push(name,
+	method.Push(pointers.Get(gd.NewStringName(name)),
 		methodByID(methods.New(&methodImplementation{
 			arg_count: ftype.NumIn(),
 			dynamic:   call,

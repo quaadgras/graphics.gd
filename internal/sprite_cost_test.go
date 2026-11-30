@@ -106,7 +106,7 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 				class, method := gd.NewStringName("Node2D"), gd.NewStringName("set_position")
 				defer class.Free()
 				defer method.Free()
-				bind := gdcast.Class(pointers.Get(class)).MethodByName(method.String(), setPositionHash)
+				bind := gdcast.Class(pointers.Get(class)).MethodByName(pointers.Get(method), setPositionHash)
 				if bind == (gdunsafe.Method{}) {
 					B.Fatal("Node2D.set_position method bind not found: the hash has drifted from this engine build")
 				}

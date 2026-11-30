@@ -397,12 +397,6 @@ func TestUnsafeMore(t *testing.T) {
 		if got := gdunsafe.TypeByName("Vector9").Variant(); got != variant.TypeNil {
 			t.Fatalf("a type that does not exist, by name: %v", got)
 		}
-		if got := gdunsafe.ClassByName("Node"); got != gdunsafe.Class(intern("Node")) {
-			t.Fatal("Node by name is not Node")
-		}
-		if got := gdunsafe.ClassByName("NoSuchClassAnywhere"); got != (gdunsafe.Class{}) {
-			t.Fatal("a class that does not exist was found by name")
-		}
 		if !gdunsafe.TypeFrom(variant.TypeInt).ConvertibleTo(gdunsafe.TypeFrom(variant.TypeFloat), false) {
 			t.Fatal("an integer does not convert to a float")
 		}
@@ -451,13 +445,13 @@ func TestUnsafeMore(t *testing.T) {
 		// String.length() takes nothing and returns an integer.
 		s := gdunsafe.UTF8.Decode("four")
 		var length int64
-		gdunsafe.TypeFrom(variant.TypeString).MethodByName("length", 3173160232).CallShaped(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
+		gdunsafe.TypeFrom(variant.TypeString).MethodByName(intern("length"), 3173160232).CallShaped(unsafe.Pointer(&s), gdunsafe.ShapeInt.With(gdunsafe.ShapeString), nil, unsafe.Pointer(&length))
 		gdunsafe.Free(s)
 		if length != 4 {
 			t.Fatalf("length of \"four\" = %d", length)
 		}
 		// rid_allocate_id() takes nothing and returns an integer.
-		allocate := gdunsafe.UtilityByName("rid_allocate_id", 701202648)
+		allocate := gdunsafe.UtilityByName(intern("rid_allocate_id"), 701202648)
 		var first, second int64
 		allocate.CallShaped(gdunsafe.ShapeInt, nil, unsafe.Pointer(&first))
 		allocate.CallShaped(gdunsafe.ShapeInt, nil, unsafe.Pointer(&second))
@@ -490,8 +484,8 @@ func TestUnsafeMore(t *testing.T) {
 		node := gdunsafe.Class(intern("Node"))
 		parent, child := gdunsafe.New(node), gdunsafe.New(node)
 		defer parent.Free() // frees its children with it
-		count := node.MethodByName("get_child_count", 894402480)
-		addChild := node.MethodByName("add_child", 3863233950)
+		count := node.MethodByName(intern("get_child_count"), 894402480)
+		addChild := node.MethodByName(intern("add_child"), 3863233950)
 		if count == (gdunsafe.Method{}) || addChild == (gdunsafe.Method{}) {
 			t.Fatal("methods of Node")
 		}
@@ -559,18 +553,19 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("ClassMembers", func(t *testing.T) {
-		name := gdunsafe.RegisterClass("GdunsafeMembersTest", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
+		name := gdunsafe.Class(intern("GdunsafeMembersTest"))
+		gdunsafe.RegisterClass(name, &unsafeClass{name: name})
 		defer name.Unregister()
 		// The engine takes a class's members on its main thread, which the
 		// tests are not on.
 		ring.Threads.Run(func() {
-			name.RegisterConstant("", "ANSWER", 42, false)
+			name.RegisterConstant(gdunsafe.StringName{}, intern("ANSWER"), 42, false)
 			arguments := gdunsafe.NewPropertyList(1)
 			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.Decode("")})
 			if info := arguments.Info(); info.Type != variant.TypeInt || info.Name != intern("amount") {
 				t.Errorf("the property that was pushed reads back as %v", info)
 			}
-			name.RegisterSignal("changed_by", arguments)
+			name.RegisterSignal(intern("changed_by"), arguments)
 			arguments.Free()
 
 		})

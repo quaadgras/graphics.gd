@@ -75,7 +75,7 @@ func BenchmarkVirtualProcess(B *testing.B) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdcast.Class(pointers.Get(class)).MethodByName(method.String(), notificationHash)
+		notify := gdcast.Class(pointers.Get(class)).MethodByName(pointers.Get(method), notificationHash)
 		if notify == (gdunsafe.Method{}) {
 			B.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}
