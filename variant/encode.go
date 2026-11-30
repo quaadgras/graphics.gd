@@ -10,6 +10,7 @@ import (
 	"graphics.gd/variant/AABB"
 	"graphics.gd/variant/Basis"
 	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/Plane"
 	"graphics.gd/variant/Quaternion"
@@ -20,6 +21,18 @@ import (
 	"graphics.gd/variant/Vector2"
 	"graphics.gd/variant/Vector3"
 )
+
+// realFlag marks the header of a value whose reals are encoded as 64-bit
+// floats, which they are with precision_double.
+const realFlag = uint32(unsafe.Sizeof(Float.X(0))/8) * encodeFlag64 << 16
+
+// appendReal appends a real at the precision it has.
+func appendReal(buf []byte, x Float.X) []byte {
+	if unsafe.Sizeof(x) == 8 {
+		return binary.LittleEndian.AppendUint64(buf, math.Float64bits(float64(x)))
+	}
+	return binary.LittleEndian.AppendUint32(buf, math.Float32bits(float32(x)))
+}
 
 // Marshal a variant-encoded value.
 func Marshal(value any) ([]byte, error) { //gd:var_to_bytes var_to_bytes_with_objects
@@ -97,76 +110,76 @@ func Marshal(value any) ([]byte, error) { //gd:var_to_bytes var_to_bytes_with_ob
 			buf = append(buf, 0)
 		}
 	case Vector2.XY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector2)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y))
+		buf = binary.LittleEndian.AppendUint32(buf, typeVector2|realFlag)
+		buf = appendReal(buf, value.X)
+		buf = appendReal(buf, value.Y)
 	case Rect2.PositionSize:
-		buf = binary.LittleEndian.AppendUint32(buf, typeRect2)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Y))
+		buf = binary.LittleEndian.AppendUint32(buf, typeRect2|realFlag)
+		buf = appendReal(buf, value.Position.X)
+		buf = appendReal(buf, value.Position.Y)
+		buf = appendReal(buf, value.Size.X)
+		buf = appendReal(buf, value.Size.Y)
 	case Vector3.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector3)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z))
+		buf = binary.LittleEndian.AppendUint32(buf, typeVector3|realFlag)
+		buf = appendReal(buf, value.X)
+		buf = appendReal(buf, value.Y)
+		buf = appendReal(buf, value.Z)
 	case Transform2D.OriginXY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeTransform2D)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Y))
+		buf = binary.LittleEndian.AppendUint32(buf, typeTransform2D|realFlag)
+		buf = appendReal(buf, value.X.X)
+		buf = appendReal(buf, value.X.Y)
+		buf = appendReal(buf, value.Y.X)
+		buf = appendReal(buf, value.Y.Y)
+		buf = appendReal(buf, value.Origin.X)
+		buf = appendReal(buf, value.Origin.Y)
 	case Plane.NormalD:
-		buf = binary.LittleEndian.AppendUint32(buf, typePlane)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.Z))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.D))
+		buf = binary.LittleEndian.AppendUint32(buf, typePlane|realFlag)
+		buf = appendReal(buf, value.Normal.X)
+		buf = appendReal(buf, value.Normal.Y)
+		buf = appendReal(buf, value.Normal.Z)
+		buf = appendReal(buf, value.D)
 	case Quaternion.IJKX:
-		buf = binary.LittleEndian.AppendUint32(buf, typeQuaternion)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.I))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.J))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.K))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
+		buf = binary.LittleEndian.AppendUint32(buf, typeQuaternion|realFlag)
+		buf = appendReal(buf, value.I)
+		buf = appendReal(buf, value.J)
+		buf = appendReal(buf, value.K)
+		buf = appendReal(buf, value.X)
 	case AABB.PositionSize:
-		buf = binary.LittleEndian.AppendUint32(buf, typeAABB)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Z))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Z))
+		buf = binary.LittleEndian.AppendUint32(buf, typeAABB|realFlag)
+		buf = appendReal(buf, value.Position.X)
+		buf = appendReal(buf, value.Position.Y)
+		buf = appendReal(buf, value.Position.Z)
+		buf = appendReal(buf, value.Size.X)
+		buf = appendReal(buf, value.Size.Y)
+		buf = appendReal(buf, value.Size.Z)
 	case Basis.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeBasis)
+		buf = binary.LittleEndian.AppendUint32(buf, typeBasis|realFlag)
 		// Serialize in row-major order: X.X, Y.X, Z.X, X.Y, Y.Y, Z.Y, X.Z, Y.Z, Z.Z
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.X)) // m00
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.X)) // m01
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.X)) // m02
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Y)) // m10
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Y)) // m11
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.Y)) // m12
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Z)) // m20
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Z)) // m21
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.Z)) // m22
+		buf = appendReal(buf, value.X.X) // m00
+		buf = appendReal(buf, value.Y.X) // m01
+		buf = appendReal(buf, value.Z.X) // m02
+		buf = appendReal(buf, value.X.Y) // m10
+		buf = appendReal(buf, value.Y.Y) // m11
+		buf = appendReal(buf, value.Z.Y) // m12
+		buf = appendReal(buf, value.X.Z) // m20
+		buf = appendReal(buf, value.Y.Z) // m21
+		buf = appendReal(buf, value.Z.Z) // m22
 	case Transform3D.BasisOrigin:
-		buf = binary.LittleEndian.AppendUint32(buf, typeTransform3D)
+		buf = binary.LittleEndian.AppendUint32(buf, typeTransform3D|realFlag)
 		// Serialize Basis in row-major order: X.X, Y.X, Z.X, X.Y, Y.Y, Z.Y, X.Z, Y.Z, Z.Z
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.X)) // m00
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.X)) // m01
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.X)) // m02
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.Y)) // m10
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.Y)) // m11
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.Y)) // m12
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.Z)) // m20
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.Z)) // m21
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.Z)) // m22
+		buf = appendReal(buf, value.Basis.X.X) // m00
+		buf = appendReal(buf, value.Basis.Y.X) // m01
+		buf = appendReal(buf, value.Basis.Z.X) // m02
+		buf = appendReal(buf, value.Basis.X.Y) // m10
+		buf = appendReal(buf, value.Basis.Y.Y) // m11
+		buf = appendReal(buf, value.Basis.Z.Y) // m12
+		buf = appendReal(buf, value.Basis.X.Z) // m20
+		buf = appendReal(buf, value.Basis.Y.Z) // m21
+		buf = appendReal(buf, value.Basis.Z.Z) // m22
 		// Serialize Origin
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Z))
+		buf = appendReal(buf, value.Origin.X)
+		buf = appendReal(buf, value.Origin.Y)
+		buf = appendReal(buf, value.Origin.Z)
 	case Color.RGBA:
 		buf = binary.LittleEndian.AppendUint32(buf, typeColor)
 		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.R))
@@ -213,19 +226,19 @@ func Marshal(value any) ([]byte, error) { //gd:var_to_bytes var_to_bytes_with_ob
 			}
 		}
 	case []Vector2.XY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector2Array)
+		buf = binary.LittleEndian.AppendUint32(buf, typeVector2Array|realFlag)
 		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
 		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.X))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Y))
+			buf = appendReal(buf, v.X)
+			buf = appendReal(buf, v.Y)
 		}
 	case []Vector3.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector3Array)
+		buf = binary.LittleEndian.AppendUint32(buf, typeVector3Array|realFlag)
 		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
 		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.X))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Y))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Z))
+			buf = appendReal(buf, v.X)
+			buf = appendReal(buf, v.Y)
+			buf = appendReal(buf, v.Z)
 		}
 	case []Color.RGBA:
 		buf = binary.LittleEndian.AppendUint32(buf, typeColorArray)

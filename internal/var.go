@@ -52,7 +52,7 @@ type (
 	Projection = struct{ X, Y, Z, W Vector4 }
 )
 
-type Color = struct{ R, G, B, A float.X }
+type Color = struct{ R, G, B, A float32 }
 
 type RID = rid.Any
 

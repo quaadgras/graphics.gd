@@ -1,12 +1,15 @@
 package variant
 
 import (
+	"encoding/binary"
 	"fmt"
+	"math"
 	"unsafe"
 
 	"graphics.gd/variant/AABB"
 	"graphics.gd/variant/Basis"
 	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/Plane"
 	"graphics.gd/variant/Quaternion"
@@ -29,6 +32,38 @@ func decode[T decodable](data []byte) (T, error) {
 		return [1]T{}[0], fmt.Errorf("decode: data too short for type %T", [1]T{}[0])
 	}
 	return *(*T)(unsafe.Pointer(&data[0])), nil
+}
+
+// decodeReals decodes a T that is made of reals, which are 64-bit floats in
+// the data if its header's flags say so, and 32-bit floats otherwise: either
+// way they are converted to the precision that this program has.
+func decodeReals[T decodable](data []byte, flags uint32) (T, error) {
+	var result T
+	wide := flags&encodeFlag64 != 0
+	if wide == (unsafe.Sizeof(Float.X(0)) == 8) {
+		return decode[T](data)
+	}
+	if sizeReals[T](flags) > uintptr(len(data)) {
+		return result, fmt.Errorf("decode: data too short for type %T", result)
+	}
+	reals := unsafe.Slice((*Float.X)(unsafe.Pointer(&result)), unsafe.Sizeof(result)/unsafe.Sizeof(Float.X(0)))
+	for i := range reals {
+		if wide {
+			reals[i] = Float.X(math.Float64frombits(binary.LittleEndian.Uint64(data[i*8:])))
+		} else {
+			reals[i] = Float.X(math.Float32frombits(binary.LittleEndian.Uint32(data[i*4:])))
+		}
+	}
+	return result, nil
+}
+
+// sizeReals returns the size in the data of a T that is made of reals.
+func sizeReals[T decodable](flags uint32) uintptr {
+	count := unsafe.Sizeof([1]T{}[0]) / unsafe.Sizeof(Float.X(0))
+	if flags&encodeFlag64 != 0 {
+		return count * 8
+	}
+	return count * 4
 }
 
 func decodePacked[T decodable](data []byte) ([]T, error) {
@@ -125,23 +160,23 @@ func UnmarshalAny(data []byte) (any, error) { //gd:bytes_to_var bytes_to_var_wit
 	case typeString:
 		return decodeString(data)
 	case typeVector2:
-		return decode[Vector2.XY](data)
+		return decodeReals[Vector2.XY](data, flags)
 	case typeRect2:
-		return decode[Rect2.PositionSize](data)
+		return decodeReals[Rect2.PositionSize](data, flags)
 	case typeVector3:
-		return decode[Vector3.XYZ](data)
+		return decodeReals[Vector3.XYZ](data, flags)
 	case typeTransform2D:
-		return decode[Transform2D.OriginXY](data)
+		return decodeReals[Transform2D.OriginXY](data, flags)
 	case typePlane:
-		return decode[Plane.NormalD](data)
+		return decodeReals[Plane.NormalD](data, flags)
 	case typeQuaternion:
-		return decode[Quaternion.IJKX](data)
+		return decodeReals[Quaternion.IJKX](data, flags)
 	case typeAABB:
-		return decode[AABB.PositionSize](data)
+		return decodeReals[AABB.PositionSize](data, flags)
 	case typeBasis:
-		return decode[Basis.XYZ](data)
+		return decodeReals[Basis.XYZ](data, flags)
 	case typeTransform3D:
-		return decode[Transform3D.BasisOrigin](data)
+		return decodeReals[Transform3D.BasisOrigin](data, flags)
 	case typeColor:
 		return decode[Color.RGBA](data)
 	case typeNodePath:
@@ -290,23 +325,23 @@ func UnmarshalSize(data []byte) (uintptr, error) {
 		}
 		return 4 + uintptr(length), nil
 	case typeVector2:
-		return 4 + unsafe.Sizeof(Vector2.XY{}), nil
+		return 4 + sizeReals[Vector2.XY](flags), nil
 	case typeRect2:
-		return 4 + unsafe.Sizeof(Rect2.PositionSize{}), nil
+		return 4 + sizeReals[Rect2.PositionSize](flags), nil
 	case typeVector3:
-		return 4 + unsafe.Sizeof(Vector3.XYZ{}), nil
+		return 4 + sizeReals[Vector3.XYZ](flags), nil
 	case typeTransform2D:
-		return 4 + unsafe.Sizeof(Transform2D.OriginXY{}), nil
+		return 4 + sizeReals[Transform2D.OriginXY](flags), nil
 	case typePlane:
-		return 4 + unsafe.Sizeof(Plane.NormalD{}), nil
+		return 4 + sizeReals[Plane.NormalD](flags), nil
 	case typeQuaternion:
-		return 4 + unsafe.Sizeof(Quaternion.IJKX{}), nil
+		return 4 + sizeReals[Quaternion.IJKX](flags), nil
 	case typeAABB:
-		return 4 + unsafe.Sizeof(AABB.PositionSize{}), nil
+		return 4 + sizeReals[AABB.PositionSize](flags), nil
 	case typeBasis:
-		return 4 + unsafe.Sizeof(Basis.XYZ{}), nil
+		return 4 + sizeReals[Basis.XYZ](flags), nil
 	case typeTransform3D:
-		return 4 + unsafe.Sizeof(Transform3D.BasisOrigin{}), nil
+		return 4 + sizeReals[Transform3D.BasisOrigin](flags), nil
 	case typeColor:
 		return 4 + unsafe.Sizeof(Color.RGBA{}), nil
 	case typeNodePath:
