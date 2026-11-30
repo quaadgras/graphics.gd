@@ -39,7 +39,7 @@ func TestUnsafe(t *testing.T) {
 		if got := s.Index(1); got != 'é' {
 			t.Fatalf("Index(1) = %q", got)
 		}
-		if got := s.Pointer().Add(4 * 4).Get(); got != 'o' {
+		if got := s.Pointer().AddBytes(4 * 4).Get(); got != 'o' {
 			t.Fatalf("Pointer()[4] = %q", got)
 		}
 		tail := gdunsafe.UTF8.Decode(", world")
@@ -100,7 +100,9 @@ func TestUnsafe(t *testing.T) {
 		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("TypeName %q", got)
 		}
-		if gdunsafe.TypeByName("Vector2").Variant() != variant.TypeVector2 {
+		vector2 := gdunsafe.TypeByName("Vector2")
+		defer vector2.Free()
+		if vector2.Variant() != variant.TypeVector2 {
 			t.Fatal("TypeByName")
 		}
 		one := gdunsafe.TypeFrom(variant.TypeVector2).Constant(intern("ONE"))
@@ -405,7 +407,7 @@ func (i *unsafeInstance) ValidateProperty(*gdunsafe.Property) bool { return fals
 func (i *unsafeInstance) Notification(int32, bool)                 {}
 func (i *unsafeInstance) EngineString() gdunsafe.String            { return gdunsafe.String{} }
 func (i *unsafeInstance) String() string                           { return "" }
-func (i *unsafeInstance) Reference(bool)                           {}
+func (i *unsafeInstance) Reference(bool) bool                      { return true }
 func (i *unsafeInstance) Free()                                    { i.freed = true }
 
 type unsafeAnswer struct{}

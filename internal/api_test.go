@@ -85,7 +85,10 @@ func TestNativeStructSize(t *testing.T) {
 		"PhysicsServer3DExtensionMotionCollision": unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionCollision{}),
 		"PhysicsServer3DExtensionMotionResult":    unsafe.Sizeof(gd.PhysicsServer3DExtensionMotionResult{}),
 	} {
-		if size := gdunsafe.TypeByName(name).Size(); uintptr(size) != expectation {
+		named := gdunsafe.TypeByName(name)
+		size := named.Size()
+		named.Free()
+		if uintptr(size) != expectation {
 			t.Fatalf("Our size of %v is %v, but Godot's is %v", name, expectation, size)
 		}
 	}

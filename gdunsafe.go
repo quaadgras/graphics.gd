@@ -104,7 +104,7 @@ type (
 		_   [0]distinct[ClassTag]
 		raw word
 	}
-	// Method is a method of an engine class, found with [Class.Method].
+	// Method is a method of an engine class, found with [Class.MethodByName].
 	Method struct {
 		_   [0]distinct[Method]
 		raw word
@@ -158,6 +158,12 @@ func (ptr *MutablePointer) Write(p []byte) (int, error) {
 	}
 	return len(p), nil
 }
+
+// Add returns the address offset bytes further on.
+func (ptr Pointer) Add(offset uintptr) Pointer { return ptr + Pointer(offset) }
+
+// Add returns the address offset bytes further on.
+func (ptr MutablePointer) Add(offset uintptr) MutablePointer { return ptr + MutablePointer(offset) }
 
 // PointerTo is a [Pointer] to a T in the engine's memory.
 type PointerTo[T Addressable] Pointer
@@ -279,11 +285,14 @@ func (shape Shape) SizeArguments() (size int) {
 }
 
 // With returns the shape with one more argument (or, first, the self) of
-// the given shape after those it has.
+// the given shape after those it has. It panics if there are 15 already.
 func (shape Shape) With(arg Shape) Shape {
 	shift := 4
 	for s := shape >> 4; s != 0; s >>= 4 {
 		shift += 4
+	}
+	if shift >= 64 {
+		panic("gdunsafe: a shape has room for 15 arguments")
 	}
 	return shape | arg&0xF<<shift
 }
@@ -292,10 +301,14 @@ func (shape Shape) With(arg Shape) Shape {
 func ShapeFor[T Returnable]() Shape { return shapeOf(reflect.TypeFor[T]()) }
 
 // ShapeForArguments returns result with one argument for each field of the
-// struct Args, which is how arguments are packed.
+// struct Args, which is how arguments are packed. It panics if Args has more
+// than 15 fields.
 func ShapeForArguments[Args any](result Shape) Shape {
 	shape, shift := result&0xF, 4
 	rtype := reflect.TypeFor[Args]()
+	if rtype.NumField() > 15 {
+		panic("gdunsafe: a shape has room for 15 arguments, " + rtype.String() + " has more")
+	}
 	for i := range rtype.NumField() {
 		shape |= shapeOf(rtype.Field(i).Type) << shift
 		shift += 4
@@ -351,10 +364,15 @@ func (err Error) Error() string {
 func (err Error) Failed() bool { return err.code != errorNone }
 
 // Argument returns the index of the argument an invalid-argument error is
-// about, and the type that was expected there.
+// about, and the type that was expected there. It means nothing for any
+// other error (see [Error.ExpectedLen]).
 func (err Error) Argument() (index int, expected variant.Type) {
 	return int(err.argument), variant.Type(err.expected)
 }
+
+// ExpectedLen returns the number of arguments that a too-many or too-few
+// arguments error says were wanted.
+func (err Error) ExpectedLen() int { return int(err.expected) }
 
 // ErrInvalidMethod is the [Error] for a method that does not exist.
 func ErrInvalidMethod() Error { return Error{code: errorInvalidMethod} }
@@ -377,7 +395,7 @@ func (args Variants) Index(i int) Variant {
 	if i < 0 || i >= args.count {
 		panic("gdunsafe: argument index out of range")
 	}
-	return args.first.Add(uintptr(i) * unsafe.Sizeof(Pointer(0))).Get().Get()
+	return args.first.AddBytes(uintptr(i) * unsafe.Sizeof(Pointer(0))).Get().Get()
 }
 
 // ExpectedLen returns an error unless there are exactly n arguments.
@@ -465,9 +483,12 @@ type InstanceImplementation interface {
 	EngineString() String
 	// String returns the instance as text, as a Go string.
 	String() string
-	// Reference is called when the reference count of a RefCounted instance
-	// goes up (increment) or down.
-	Reference(increment bool)
+	// Reference is called when the reference count of a RefCounted object
+	// goes up (increment) or down. Going down, it reports whether the object
+	// may be destroyed when the count reaches zero, which the engine asks of
+	// a script instance and of an [ObjectAssociation]: what the instance of
+	// a class reports is ignored.
+	Reference(increment bool) bool
 }
 
 // MethodImplementation is implemented by the methods of an extension class.
@@ -534,10 +555,6 @@ type ScriptImplementation interface {
 	MethodArgumentCount(method StringName) int
 	// Call calls one of the script's methods.
 	Call(method StringName, args Variants) (Variant, Error)
-	// ReferenceCount is called when the reference count of the owner goes
-	// up (increment) or down. Going down, it reports whether the owner may
-	// be destroyed at zero.
-	ReferenceCount(increment bool) bool
 }
 
 // ObjectAssociation is what the extension keeps alongside an engine object
@@ -546,10 +563,10 @@ type ObjectAssociation interface {
 	// Removed is called as the object is destroyed, or its association is
 	// set to nil.
 	Removed()
-	// ReferenceCount is called when the reference count of a RefCounted
-	// object goes up (increment) or down. It reports whether the object
+	// Reference is called when the reference count of a RefCounted object
+	// goes up (increment) or down. Going down, it reports whether the object
 	// may be destroyed when the count reaches zero.
-	ReferenceCount(increment bool) bool
+	Reference(increment bool) bool
 }
 
 var (
@@ -563,6 +580,22 @@ var (
 	// virtuals remembers the function handed out for each virtual method of
 	// each class: the engine asks again for every object.
 	virtuals threadsafe.Map[virtualKey, word]
+)
+
+// registration is what the tables hold for an extension class that is
+// registered, to be released when it no longer is.
+type registration struct {
+	class     word   // its entry in classes
+	functions []word // its methods' entries in functions
+}
+
+var (
+	// registrations has each registered class that has an entry in the
+	// tables, by its name.
+	registrations threadsafe.Map[word, *registration]
+	// pushed has the entries in functions made for each method list, until
+	// the list is registered (they are then the class's) or freed.
+	pushed threadsafe.Map[word, []word]
 )
 
 type virtualKey struct {
@@ -735,11 +768,13 @@ func (ptr MutablePointer) Free() { gd_memory_free(ptr, false) }
 // Clear zeroes size bytes.
 func (ptr MutablePointer) Clear(size uintptr) { gd_memory_clear(ptr, int64(size)) }
 
-// Add returns the pointer offset bytes further on.
-func (ptr PointerTo[T]) Add(offset uintptr) PointerTo[T] { return ptr + PointerTo[T](offset) }
+// AddBytes returns the pointer offset bytes further on: bytes, as
+// [Pointer.Add] counts, not Ts.
+func (ptr PointerTo[T]) AddBytes(offset uintptr) PointerTo[T] { return ptr + PointerTo[T](offset) }
 
-// Add returns the pointer offset bytes further on.
-func (ptr MutablePointerTo[T]) Add(offset uintptr) MutablePointerTo[T] {
+// AddBytes returns the pointer offset bytes further on: bytes, as
+// [MutablePointer.Add] counts, not Ts.
+func (ptr MutablePointerTo[T]) AddBytes(offset uintptr) MutablePointerTo[T] {
 	return ptr + MutablePointerTo[T](offset)
 }
 
@@ -855,9 +890,9 @@ func NewVariant[T Any](value T) (v Variant) {
 	return v
 }
 
-// VariantData returns the address of the T inside a variant, for the types
+// Data returns the address of the T inside the variant, for the types
 // whose value a variant keeps outside itself (see gd_variant_data in gd.h).
-func VariantData[T Any](v Variant) PointerTo[T] {
+func (v Variant) Data[T Any]() PointerTo[T] {
 	return PointerTo[T](gd_variant_data(uint32(variantTypeOf[T]()), v))
 }
 
@@ -1020,6 +1055,9 @@ func (v Variant) Values() iter.Seq[Variant] {
 // and for objects the class and the script that narrow it, if any, or one
 // of the engine's native structs (such as AudioFrame), which are not
 // variant types. The zero Type is nil's.
+//
+// A Type borrows its class and its script, but for one that [TypeByName]
+// found, which is released with [Type.Free].
 type Type struct {
 	vtype  variant.Type
 	class  Class
@@ -1036,7 +1074,8 @@ func TypeFor[T Any]() Type { return Type{vtype: variantTypeOf[T]()} }
 // TypeByName returns the type of that name: a variant type (such as
 // "Vector2", or "Variant" for nil's, which a variant holds any value of), the
 // type of the objects of a class (such as "Node"), or a native struct (such
-// as "AudioFrame"). It is nil's if there is none of that name.
+// as "AudioFrame"). It is nil's if there is none of that name. The
+// caller owns the result, which holds the name of a class: see [Type.Free].
 func TypeByName(name string) Type {
 	if name == "Variant" {
 		return Type{}
@@ -1070,7 +1109,20 @@ var nativeStructs = map[string]bool{
 	"PhysicsServer3DExtensionShapeResult": true, "ScriptLanguageExtensionProfilingInfo": true,
 }
 
-// Type returns the type of the objects of the class.
+// Free releases the class and the script of a type that owns them, as one
+// from [TypeByName] does. A type that borrows them ([Class.Type],
+// [TypeObject]) is not freed.
+func (t Type) Free() {
+	if t.class != (Class{}) {
+		Free(StringName(t.class))
+	}
+	if t.script != (Variant{}) {
+		t.script.Free()
+	}
+}
+
+// Type returns the type of the objects of the class, which borrows the
+// class: it must outlive the type.
 func (class Class) Type() Type { return Type{vtype: variant.TypeObject, class: class} }
 
 // TypeObject returns the type of the objects of the class (empty for any)
@@ -1089,11 +1141,15 @@ func (t Type) Class() Class { return t.class }
 // Script returns the script that objects of the type have, nil for any.
 func (t Type) Script() Variant { return t.script }
 
-// Shape returns how a value of the type is packed for a call, which is
-// nothing for a native struct.
+// Shape returns how a value of the type is packed for a call: as a variant
+// for nil's type, which a variant holds any value of, and as nothing for a
+// native struct.
 func (t Type) Shape() Shape {
-	if t.native != "" || int(t.vtype) >= len(shapes) {
+	switch {
+	case t.native != "" || int(t.vtype) >= len(shapes):
 		return 0
+	case t.vtype == variant.TypeNil:
+		return ShapeVariant
 	}
 	return shapes[t.vtype]
 }
@@ -1102,13 +1158,10 @@ func (t Type) Shape() Shape {
 // a variant for nil's type, which a variant holds any value of, a pointer
 // for an object's, and for a native struct the size the engine says.
 func (t Type) Size() int {
-	switch {
-	case t.native != "":
+	if t.native != "" {
 		name := UTF8.DecodeName(t.native)
 		defer Free(name)
 		return int(gd_memory_sizeof(name.raw))
-	case t.vtype == variant.TypeNil:
-		return int(unsafe.Sizeof(Variant{}))
 	}
 	return t.Shape().Size()
 }
@@ -1155,7 +1208,7 @@ func (t Type) Call(method StringName, args ...Variant) (result Variant, err Erro
 
 // Constructor constructs a T from packed arguments.
 type Constructor[T Any] struct {
-	_   [0]*T
+	_   [0]distinct[Constructor[T]]
 	raw word
 }
 
@@ -1173,7 +1226,7 @@ func (fn Constructor[T]) CallShaped(shape Shape, args unsafe.Pointer) (result T)
 
 // BuiltinMethod is a method of the variant type T.
 type BuiltinMethod[T Any] struct {
-	_   [0]*T
+	_   [0]distinct[BuiltinMethod[T]]
 	raw word
 }
 
@@ -1196,9 +1249,7 @@ type Operand interface{ Any | struct{} }
 
 // Operator applies an operator to an A and a B, giving an R.
 type Operator[A Any, B Operand, R Any] struct {
-	_     [0]*A
-	_     [0]*B
-	_     [0]*R
+	_     [0]distinct[Operator[A, B, R]]
 	raw   word
 	shape Shape
 }
@@ -1223,43 +1274,48 @@ func (fn Operator[A, B, R]) Call(a A, b B) (result R) {
 
 // Getter gets a member of type E from a T.
 type Getter[T, E Any] struct {
-	_   [0]*T
-	_   [0]*E
-	raw word
+	_     [0]distinct[Getter[T, E]]
+	raw   word
+	shape Shape
 }
 
 // GetterFor returns the getter of a member of T.
 func GetterFor[T, E Any](member StringName) Getter[T, E] {
-	return Getter[T, E]{raw: gd_builtin_getter_find(uint32(variantTypeOf[T]()), member.raw)}
+	return Getter[T, E]{
+		raw:   gd_builtin_getter_find(uint32(variantTypeOf[T]()), member.raw),
+		shape: ShapeFor[E]().With(ShapeFor[T]()),
+	}
 }
 
 // Call gets the member.
 func (fn Getter[T, E]) Call(self T) (result E) {
-	gd_builtin_get(fn.raw, unsafe.Pointer(&self), ShapeFor[E]().With(ShapeFor[T]()), unsafe.Pointer(&result))
+	gd_builtin_get(fn.raw, unsafe.Pointer(&self), fn.shape, unsafe.Pointer(&result))
 	return result
 }
 
 // Setter sets a member of type E of a T.
 type Setter[T, E Any] struct {
-	_   [0]*T
-	_   [0]*E
-	raw word
+	_     [0]distinct[Setter[T, E]]
+	raw   word
+	shape Shape
 }
 
 // SetterFor returns the setter of a member of T.
 func SetterFor[T, E Any](member StringName) Setter[T, E] {
-	return Setter[T, E]{raw: gd_builtin_setter_find(uint32(variantTypeOf[T]()), member.raw)}
+	return Setter[T, E]{
+		raw:   gd_builtin_setter_find(uint32(variantTypeOf[T]()), member.raw),
+		shape: empty.With(ShapeFor[T]()).With(ShapeFor[E]()),
+	}
 }
 
 // Call sets the member of self, in place.
 func (fn Setter[T, E]) Call(self *T, value E) {
-	gd_builtin_set(fn.raw, unsafe.Pointer(self), empty.With(ShapeFor[T]()).With(ShapeFor[E]()), unsafe.Pointer(&value))
+	gd_builtin_set(fn.raw, unsafe.Pointer(self), fn.shape, unsafe.Pointer(&value))
 }
 
 // Indexer gets and sets the elements, of type E, of a T by index.
 type Indexer[T Indexable, E Any | Variant] struct {
-	_        [0]*T
-	_        [0]*E
+	_        [0]distinct[Indexer[T, E]]
 	vtype    uint32
 	get, set Shape
 }
@@ -1323,7 +1379,7 @@ var elementTypes = map[reflect.Type]reflect.Type{
 // variants, as the keys are: the entries of a Dictionary, and the
 // properties of an Object.
 type Keyer[T Keyed] struct {
-	_             [0]*T
+	_             [0]distinct[Keyer[T]]
 	vtype         uint32
 	get, set, has Shape
 }
@@ -1357,7 +1413,7 @@ func (kx Keyer[T]) Has(self T, key Variant) bool {
 
 // Utility is one of the engine's global functions, such as lerp or print.
 type Utility struct {
-	_   [0]*Utility
+	_   [0]distinct[Utility]
 	raw word
 }
 
@@ -1553,7 +1609,8 @@ func (list PropertyList) Push(p Property) {
 // Free frees a list the caller still owns.
 func (list PropertyList) Free() { gd_property_list_free(list.raw) }
 
-// propertyInfo reads the last entry of a list.
+// propertyInfo reads the property an info handle refers to (its Meta is not
+// the engine's to give back).
 func propertyInfo(info word) Property {
 	return Property{
 		Type:       variant.Type(gd_property_info_type(info)),
@@ -1596,12 +1653,16 @@ func (list MethodList) Push(name StringName, fn MethodImplementation, flags Meth
 	if id, ok := idOf(fn); ok {
 		handle = id
 	} else if fn != nil {
-		handle = tagged(functions.New(fn))
+		entry := functions.New(fn)
+		handle = tagged(entry)
+		entries, _ := pushed.Lookup(list.raw)
+		pushed.Insert(list.raw, append(entries, entry))
 	}
 	list.push(name, handle, flags, result, args, values)
 }
 
-// Free frees the list.
+// Free frees the list. The methods of a list that was not registered are
+// let go of with it.
 func (list MethodList) Free() {
 	gd_method_list_free(list.raw)
 	if kept, ok := defaults.Lookup(list.raw); ok {
@@ -1609,6 +1670,12 @@ func (list MethodList) Free() {
 			memory.Free()
 		}
 		defaults.Remove(list.raw)
+	}
+	if entries, ok := pushed.Lookup(list.raw); ok {
+		for _, entry := range entries {
+			functions.Del(entry)
+		}
+		pushed.Remove(list.raw)
 	}
 }
 
@@ -1618,7 +1685,9 @@ func RegisterClass(name string, class ClassImplementation) Class {
 	sname := UTF8.DecodeName(name)
 	id, ok := idOf(class)
 	if !ok {
-		id = tagged(classes.New(class))
+		entry := classes.New(class)
+		id = tagged(entry)
+		registrations.Insert(sname.raw, &registration{class: entry})
 	}
 	gd_class_register(sname.raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
@@ -1627,11 +1696,44 @@ func RegisterClass(name string, class ClassImplementation) Class {
 
 // Unregister removes an extension class. Classes that inherit it must be
 // removed first.
-func (class Class) Unregister() { gd_class_unregister(StringName(class).raw) }
+func (class Class) Unregister() {
+	name := StringName(class).raw
+	gd_class_unregister(name)
+	// The engine is done with the class, and so with what the tables kept
+	// for it: the implementation, its methods and its virtuals.
+	reg, ok := registrations.Lookup(name)
+	if !ok {
+		return
+	}
+	registrations.Remove(name)
+	for _, entry := range reg.functions {
+		functions.Del(entry)
+	}
+	id := tagged(reg.class)
+	var overridden []virtualKey
+	for key := range virtuals.Iter() {
+		if key.class == id {
+			overridden = append(overridden, key)
+		}
+	}
+	for _, key := range overridden {
+		if handle, _ := virtuals.Lookup(key); handle != 0 {
+			functions.Del(untagged(handle))
+		}
+		virtuals.Remove(key)
+	}
+	classes.Del(reg.class)
+}
 
 // RegisterMethods registers every method in the list.
 func (class Class) RegisterMethods(methods MethodList) {
 	gd_class_register_methods(StringName(class).raw, methods.raw)
+	if entries, ok := pushed.Lookup(methods.raw); ok {
+		pushed.Remove(methods.raw)
+		if reg, ok := registrations.Lookup(StringName(class).raw); ok {
+			reg.functions = append(reg.functions, entries...)
+		}
+	}
 }
 
 // RegisterVirtual declares a virtual method that scripts and classes
@@ -1666,20 +1768,15 @@ func (class Class) RegisterPropertyIndexed(property Property, setter, getter Str
 }
 
 // RegisterPropertyGroup starts a group in the inspector. The properties
-// registered after it whose names begin with prefix are in it.
-func (class Class) RegisterPropertyGroup(group, prefix string) {
-	g, p := UTF8.Decode(group), UTF8.Decode(prefix)
-	gd_class_register_property_group(StringName(class).raw, g.raw, p.raw)
-	Free(g)
-	Free(p)
+// registered after it whose names begin with prefix are in it. Both stay
+// the caller's.
+func (class Class) RegisterPropertyGroup(group, prefix String) {
+	gd_class_register_property_group(StringName(class).raw, group.raw, prefix.raw)
 }
 
 // RegisterPropertySubgroup starts a subgroup of the current group.
-func (class Class) RegisterPropertySubgroup(subgroup, prefix string) {
-	g, p := UTF8.Decode(subgroup), UTF8.Decode(prefix)
-	gd_class_register_property_subgroup(StringName(class).raw, g.raw, p.raw)
-	Free(g)
-	Free(p)
+func (class Class) RegisterPropertySubgroup(subgroup, prefix String) {
+	gd_class_register_property_subgroup(StringName(class).raw, subgroup.raw, prefix.raw)
 }
 
 // RegisterSignal registers a signal with one argument per entry of args.
@@ -1707,7 +1804,7 @@ func (obj Object) SetAssociation(association ObjectAssociation) {
 	gd_object_associate(obj.raw, associations.New(association))
 }
 
-// ObjectAssociation returns what the object is associated with, nil if nothing.
+// Association returns what the object is associated with, nil if nothing.
 // With create, an object without an association is given the one that
 // [ExtensionImplementation.NewAssociation] returns for it.
 func (obj Object) Association(create bool) ObjectAssociation {
@@ -1943,7 +2040,7 @@ func (list MethodList) push(name StringName, function word, flags MethodFlags, r
 // DynamicConstructor is a [Constructor] of a type found by its
 // [variant.Type].
 type DynamicConstructor struct {
-	_   [0]*DynamicConstructor
+	_   [0]distinct[DynamicConstructor]
 	raw word
 }
 
@@ -1961,7 +2058,7 @@ func (fn DynamicConstructor) CallShaped(shape Shape, args, result unsafe.Pointer
 
 // DynamicMethod is a [BuiltinMethod] of a type found by its [variant.Type].
 type DynamicMethod struct {
-	_   [0]*DynamicMethod
+	_   [0]distinct[DynamicMethod]
 	raw word
 }
 

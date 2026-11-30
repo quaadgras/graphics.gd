@@ -306,7 +306,7 @@ func go_gd_on_association_reference(association C.gd_association_id, reference C
 	if association == 0 {
 		return true
 	}
-	return C.bool(associations.Get(uintptr(association)).ReferenceCount(bool(reference)))
+	return C.bool(associations.Get(uintptr(association)).Reference(bool(reference)))
 }
 
 // Callables.
@@ -456,7 +456,7 @@ func go_gd_on_script_get_method_list(instance C.gd_instance_id) C.gd_method_list
 func go_gd_on_script_reference(instance C.gd_instance_id, increment C.bool) C.bool {
 	threadcheck.Mark()
 	impl := script(instance)
-	return C.bool(impl == nil || impl.ReferenceCount(bool(increment)))
+	return C.bool(impl == nil || impl.Reference(bool(increment)))
 }
 
 //export go_gd_on_script_has_method

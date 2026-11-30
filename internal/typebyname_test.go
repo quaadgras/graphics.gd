@@ -19,23 +19,34 @@ func TestTypeByName(t *testing.T) {
 		"PackedVector4Array": variant.TypePackedVector4Array,
 		"Vector9":            variant.TypeNil,
 	} {
-		if got := gdunsafe.TypeByName(name).Variant(); got != want {
+		named := gdunsafe.TypeByName(name)
+		got := named.Variant()
+		named.Free()
+		if got != want {
 			t.Fatalf("TypeByName(%q) = %v, not %v", name, got, want)
 		}
 	}
-	if node := gdunsafe.TypeByName("Node"); node.Variant() != variant.TypeObject || node.Class() != gdunsafe.Class(gdunsafe.UTF8.DecodeName("Node")) {
+	node, nodeName := gdunsafe.TypeByName("Node"), gdunsafe.UTF8.DecodeName("Node")
+	defer node.Free()
+	defer gdunsafe.Free(nodeName)
+	if node.Variant() != variant.TypeObject || node.Class() != gdunsafe.Class(nodeName) {
 		t.Fatal("Node by name is not the type of a Node")
 	}
 	frame := gdunsafe.TypeByName("AudioFrame")
+	defer frame.Free()
 	name := frame.Name()
 	if got := gdunsafe.UTF8.EncodeToString(name); got != "AudioFrame" || frame.Size() != 8 {
 		t.Fatalf("AudioFrame by name is %q, of %d bytes", got, frame.Size())
 	}
 	gdunsafe.Free(name)
-	if variantType := gdunsafe.TypeByName("Variant"); variantType.Variant() != variant.TypeNil || variantType.Size() != int(unsafe.Sizeof(gdunsafe.Variant{})) {
+	variantType := gdunsafe.TypeByName("Variant")
+	defer variantType.Free()
+	if variantType.Variant() != variant.TypeNil || variantType.Size() != int(unsafe.Sizeof(gdunsafe.Variant{})) {
 		t.Fatal("Variant by name is not nil's type, the size of a variant")
 	}
-	if gdunsafe.TypeByName("NoSuchClassAnywhere").Class() != (gdunsafe.Class{}) {
+	missing := gdunsafe.TypeByName("NoSuchClassAnywhere")
+	defer missing.Free()
+	if missing.Class() != (gdunsafe.Class{}) {
 		t.Fatal("a class that does not exist was found")
 	}
 }

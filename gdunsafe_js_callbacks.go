@@ -304,7 +304,7 @@ func web_on_association_reference(association uint32, reference uint32) uint32 {
 	if association == 0 {
 		return 1
 	}
-	return webBool(associations.Get(association).ReferenceCount(reference != 0))
+	return webBool(associations.Get(association).Reference(reference != 0))
 }
 
 // Callables.
@@ -449,7 +449,7 @@ func web_on_script_get_method_list(instance uint32) uint32 {
 func web_on_script_reference(instance uint32, increment uint32) uint32 {
 	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
-	return webBool(impl == nil || impl.ReferenceCount(increment != 0))
+	return webBool(impl == nil || impl.Reference(increment != 0))
 }
 
 //go:wasmexport gd_on_script_has_method

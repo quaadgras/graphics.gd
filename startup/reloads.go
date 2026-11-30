@@ -594,7 +594,7 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 func reloadsPrepareRuntime() error {
 	// The guest's memory is allocated in one piece, up to the most a guest
 	// can have, so that it never moves: the engine is handed addresses in it
-	// (see gdunsafe.GuestImports), and what it calls can make the guest
+	// (see gdunsafe's guestImports), and what it calls can make the guest
 	// grow before it is done with them.
 	runtimeConfig := wazero.NewRuntimeConfig().WithMemoryLimitPages(reloadsGuestPages).WithMemoryCapacityFromMax(true)
 	if dir, err := os.UserCacheDir(); err == nil {

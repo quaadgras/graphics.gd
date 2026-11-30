@@ -3,7 +3,7 @@
 package startup
 
 // The guest of the reloads host imports gd.h (the module "gd", see
-// gdunsafe.GuestImports) and exports its callbacks. This file has the two
+// gdunsafe's guestImports) and exports its callbacks. This file has the two
 // directions: the imports, with what the host keeps track of as the guest
 // registers classes, sets up instances and makes callables, and the engine's
 // callbacks, which are passed on to the module that is live.
@@ -56,8 +56,8 @@ func reloadsValueTypes(letters string) []api.ValueType {
 // reloadsInstantiateHostModule gives the guest gd.h.
 func reloadsInstantiateHostModule(ctx context.Context, rt wazero.Runtime) error {
 	builder := rt.NewHostModuleBuilder("gd")
-	for name, fn := range gdunsafe.GuestImports {
-		call := reloadsImport(fn.Call)
+	reloadsGuestImports(func(name, params, results string, fn func(memory unsafe.Pointer, stack []uint64)) {
+		call := reloadsImport(fn)
 		if wrap, ok := reloadsImports[name]; ok {
 			call = wrap(call)
 		}
@@ -66,8 +66,8 @@ func reloadsInstantiateHostModule(ctx context.Context, rt wazero.Runtime) error 
 			// reloadsPrepareRuntime), so this is where it stays.
 			memory, _ := m.Memory().Read(0, 1)
 			call(unsafe.Pointer(unsafe.SliceData(memory)), stack)
-		}), reloadsValueTypes(fn.Params), reloadsValueTypes(fn.Results)).Export(name)
-	}
+		}), reloadsValueTypes(params), reloadsValueTypes(results)).Export(name)
+	})
 	_, err := builder.Instantiate(ctx)
 	return err
 }
@@ -330,7 +330,7 @@ func (c *reloadsCallable) Call(args gdunsafe.Variants) (gdunsafe.Variant, gdunsa
 	// goroutine's stack: that may move while the guest runs.
 	out := new(reloadsCallResult)
 	if g := c.guest(); g != nil {
-		first, count := gdunsafe.GuestVariants(args)
+		first, count := reloadsGuestVariants(args)
 		reloadsCall(g.on_callable_call, []uint64{c.id, uint64(count), first, uint64(uintptr(unsafe.Pointer(&out.result))), uint64(uintptr(unsafe.Pointer(&out.err)))})
 	}
 	return out.result, out.err
@@ -435,6 +435,29 @@ func init() { extension = reloadsExtension{} }
 //go:linkname reloadsInstanceID graphics%2egd.instanceID
 func reloadsInstanceID(object uintptr) uintptr
 
+// reloadsGuestImports calls yield for each of gd.h's functions as a guest
+// imports it: see gdunsafe's guestImportsAll.
+//
+//go:linkname reloadsGuestImports graphics%2egd.guestImportsAll
+func reloadsGuestImports(yield func(name, params, results string, call func(memory unsafe.Pointer, stack []uint64)))
+
+// reloadsGuestVariants returns where the engine has the arguments of a
+// call, and how many there are, to pass them on to a guest.
+//
+//go:linkname reloadsGuestVariants graphics%2egd.guestVariants
+func reloadsGuestVariants(args gdunsafe.Variants) (first uint64, count int)
+
+// reloadsGuestPropertyList returns the property list that a guest returned.
+//
+//go:linkname reloadsGuestPropertyList graphics%2egd.guestPropertyList
+func reloadsGuestPropertyList(raw uint64) gdunsafe.PropertyList
+
+// reloadsGuestPropertyListWord returns a property list as a guest is passed
+// it.
+//
+//go:linkname reloadsGuestPropertyListWord graphics%2egd.guestPropertyListWord
+func reloadsGuestPropertyListWord(list gdunsafe.PropertyList) uint64
+
 func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.To[gdunsafe.Object](uintptr(raw)) }
 
 func reloadsNameWord(name gdunsafe.StringName) uint64 {
@@ -520,7 +543,7 @@ func (reloadsExtension) InstancePropertyList(instance uintptr) gdunsafe.Property
 	}
 	stack := []uint64{uint64(instance)}
 	reloadsCall(g.on_instance_property_list, stack)
-	return gdunsafe.GuestPropertyList(stack[0])
+	return reloadsGuestPropertyList(stack[0])
 }
 
 func (reloadsExtension) InstanceHasDefault(instance uintptr, property gdunsafe.StringName) bool {
@@ -553,7 +576,7 @@ func (reloadsExtension) InstanceValidateProperty(instance uintptr, property *gdu
 	list := gdunsafe.NewPropertyList(1)
 	defer list.Free()
 	list.Push(*property)
-	stack := []uint64{uint64(instance), gdunsafe.GuestPropertyListWord(list)}
+	stack := []uint64{uint64(instance), reloadsGuestPropertyListWord(list)}
 	reloadsCall(g.on_instance_property_validation, stack)
 	if uint32(stack[0]) == 0 {
 		return false
@@ -618,7 +641,7 @@ func (reloadsExtension) DynamicCall(instance uintptr, function uintptr, args gdu
 	out := new(reloadsCallResult)
 	if g := reloadsInstanceGuest(instance); g != nil {
 		if fn := reloadsModuleToken(uint64(function)); fn != 0 {
-			first, count := gdunsafe.GuestVariants(args)
+			first, count := reloadsGuestVariants(args)
 			reloadsCall(g.on_instance_dynamic_call, []uint64{uint64(instance), fn, uint64(count), first, uint64(uintptr(unsafe.Pointer(&out.result))), uint64(uintptr(unsafe.Pointer(&out.err)))})
 		}
 	}

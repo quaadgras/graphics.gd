@@ -77,8 +77,9 @@ func (instance *instanceByID) String() string {
 	defer gdunsafe.Free(text)
 	return gdunsafe.UTF8.EncodeToString(text)
 }
-func (instance *instanceByID) Reference(increment bool) {
+func (instance *instanceByID) Reference(increment bool) bool {
 	extension{}.InstanceReference(instance.id, increment)
+	return true
 }
 func (instance *instanceByID) Free() { extension{}.InstanceFree(instance.id) }
 

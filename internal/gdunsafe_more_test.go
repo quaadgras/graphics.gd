@@ -21,7 +21,7 @@ type unsafeAssociation struct {
 	removed bool
 }
 
-func (b *unsafeAssociation) ReferenceCount(increment bool) bool { return true }
+func (b *unsafeAssociation) Reference(increment bool) bool { return true }
 func (b *unsafeAssociation) Removed()                           { b.removed = true }
 
 // TestUnsafeMore covers the parts of gdunsafe that TestUnsafe leaves alone:
@@ -90,14 +90,16 @@ func TestUnsafeMore(t *testing.T) {
 			t.Fatalf("after Resize: %v", got)
 		}
 		words := gdunsafe.MutablePointerTo[uint32](ptr)
-		words.Add(8).Set(0xCAFEF00D)
-		if got := gdunsafe.PointerTo[uint32](ptr).Add(8).Get(); got != 0xCAFEF00D {
+		words.AddBytes(8).Set(0xCAFEF00D)
+		if got := gdunsafe.PointerTo[uint32](ptr).AddBytes(8).Get(); got != 0xCAFEF00D {
 			t.Fatalf("word at 8: %x", got)
 		}
 		ptr.Free()
 
 		// AudioFrame is two 32-bit floats.
-		if size := gdunsafe.TypeByName("AudioFrame").Size(); size != 8 {
+		frame := gdunsafe.TypeByName("AudioFrame")
+		defer frame.Free()
+		if size := frame.Size(); size != 8 {
 			t.Fatalf("sizeof(AudioFrame) = %d", size)
 		}
 		// The builtin types are as this module lays them out.
@@ -111,7 +113,10 @@ func TestUnsafeMore(t *testing.T) {
 			"Object":           unsafe.Sizeof(uintptr(0)),
 			"Variant":          unsafe.Sizeof(gdunsafe.Variant{}),
 		} {
-			if size := gdunsafe.TypeByName(name).Size(); size != int(want) {
+			named := gdunsafe.TypeByName(name)
+			size := named.Size()
+			named.Free()
+			if size != int(want) {
 				t.Fatalf("sizeof(%s) = %d, not %d", name, size, want)
 			}
 		}
@@ -156,7 +161,7 @@ func TestUnsafeMore(t *testing.T) {
 		if got := []rune{s.Index(0), s.Index(1), s.Index(2)}; string(got) != "añb" {
 			t.Fatalf("runes %q", string(got))
 		}
-		if got := rune(s.Pointer().Add(4).Get()); got != 'ñ' {
+		if got := rune(s.Pointer().AddBytes(4).Get()); got != 'ñ' {
 			t.Fatalf("rune through the pointer: %q", got)
 		}
 		buf := make([]byte, 2)
@@ -194,7 +199,7 @@ func TestUnsafeMore(t *testing.T) {
 		if got := integer(a.Copy(false)); got != 42 {
 			t.Fatalf("copy: %d", got)
 		}
-		if got := gdunsafe.VariantData[int64](a).Get(); got != 42 {
+		if got := a.Data[int64]().Get(); got != 42 {
 			t.Fatalf("data: %d", got)
 		}
 
@@ -391,10 +396,14 @@ func TestUnsafeMore(t *testing.T) {
 		if got := text(gdunsafe.TypeFrom(variant.TypeVector2).Name()); got != "Vector2" {
 			t.Fatalf("name of Vector2: %q", got)
 		}
-		if got := gdunsafe.TypeByName("Vector2").Variant(); got != variant.TypeVector2 {
+		vector2 := gdunsafe.TypeByName("Vector2")
+		defer vector2.Free()
+		if got := vector2.Variant(); got != variant.TypeVector2 {
 			t.Fatalf("Vector2 by name: %v", got)
 		}
-		if got := gdunsafe.TypeByName("Vector9").Variant(); got != variant.TypeNil {
+		vector9 := gdunsafe.TypeByName("Vector9")
+		defer vector9.Free()
+		if got := vector9.Variant(); got != variant.TypeNil {
 			t.Fatalf("a type that does not exist, by name: %v", got)
 		}
 		if !gdunsafe.TypeFrom(variant.TypeInt).ConvertibleTo(gdunsafe.TypeFrom(variant.TypeFloat), false) {

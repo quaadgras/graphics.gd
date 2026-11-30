@@ -9,20 +9,30 @@ package gdunsafe
 
 import "unsafe"
 
-// GuestImport is one of gd.h's functions as a WebAssembly guest imports it.
-type GuestImport struct {
-	// Params and Results have a letter for each WebAssembly value the
+// What follows is graphics.gd/startup's, which links to it: nothing else
+// has a guest.
+
+// guestImport is one of gd.h's functions as a WebAssembly guest imports it.
+type guestImport struct {
+	// params and results have a letter for each WebAssembly value the
 	// function takes and returns: i for an i32, I for an i64.
-	Params, Results string
+	params, results string
 
 	call func(m wireMemory, s []uint64)
 }
 
-// Call calls the function for a guest whose memory starts at memory, which
-// must stay where it is for as long as the guest runs. The stack holds the
-// arguments, and the result afterwards.
-func (fn GuestImport) Call(memory unsafe.Pointer, stack []uint64) {
-	fn.call(wireMemory{memory}, stack)
+// guestImportsAll calls yield for each of gd.h's functions (see
+// guestImports), with its name, its params and results (a letter for each
+// WebAssembly value: i for an i32, I for an i64) and a function that calls
+// it for a guest whose memory starts at memory, which must stay where it is
+// for as long as the guest runs. The stack holds the arguments, and the
+// result afterwards.
+func guestImportsAll(yield func(name, params, results string, call func(memory unsafe.Pointer, stack []uint64))) {
+	for name, fn := range guestImports {
+		yield(name, fn.params, fn.results, func(memory unsafe.Pointer, stack []uint64) {
+			fn.call(wireMemory{memory}, stack)
+		})
+	}
 }
 
 // wireMemory is where a guest's memory starts.
@@ -43,18 +53,18 @@ func wireBool(b bool) uint32 {
 	return 0
 }
 
-// GuestVariants returns where the engine has the arguments of a call, and
+// guestVariants returns where the engine has the arguments of a call, and
 // how many there are, to pass them on to a guest.
-func GuestVariants(args Variants) (first uint64, count int) { return uint64(args.first), args.count }
+func guestVariants(args Variants) (first uint64, count int) { return uint64(args.first), args.count }
 
-// GuestPropertyList returns the property list that a guest returned.
-func GuestPropertyList(raw uint64) PropertyList { return PropertyList{raw: word(raw)} }
+// guestPropertyList returns the property list that a guest returned.
+func guestPropertyList(raw uint64) PropertyList { return PropertyList{raw: word(raw)} }
 
-// GuestPropertyListWord returns a property list as a guest is passed it.
-func GuestPropertyListWord(list PropertyList) uint64 { return uint64(list.raw) }
+// guestPropertyListWord returns a property list as a guest is passed it.
+func guestPropertyListWord(list PropertyList) uint64 { return uint64(list.raw) }
 
-// GuestImports is gd.h for a guest, by the name of each function.
-var GuestImports = map[string]GuestImport{
+// guestImports is gd.h for a guest, by the name of each function.
+var guestImports = map[string]guestImport{
 	// The engine's memory is this program's.
 	"gd_memory_load_u8":   {"I", "i", func(m wireMemory, s []uint64) { s[0] = uint64(*(*uint8)(addr(Pointer(s[0])))) }},
 	"gd_memory_load_u64":  {"I", "I", func(m wireMemory, s []uint64) { s[0] = *(*uint64)(addr(Pointer(s[0]))) }},

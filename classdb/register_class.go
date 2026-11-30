@@ -581,7 +581,10 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 		registerField(field)
 	}
 	for groupName, fields := range groupedFields {
-		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(groupName, "")
+		group, prefix := gdunsafe.UTF8.Decode(groupName), gdunsafe.UTF8.Decode("")
+		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(group, prefix)
+		gdunsafe.Free(group)
+		gdunsafe.Free(prefix)
 		for _, field := range fields {
 			registerField(field)
 		}

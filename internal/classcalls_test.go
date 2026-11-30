@@ -47,10 +47,10 @@ func TestClassCalls(t *testing.T) {
 				t.Fatalf("ByteAt(%d) = %d, want %d", i, got, b)
 			}
 		}
-		if got := image.UnsafeData().Add(4).Get(); got != 255 {
+		if got := image.UnsafeData().AddBytes(4).Get(); got != 255 {
 			t.Fatalf("UnsafeData: red of the second pixel is %d", got)
 		}
-		image.UnsafeMutate().Add(5).Set(128)
+		image.UnsafeMutate().AddBytes(5).Set(128)
 		if got := image.ByteAt(5); got != 128 {
 			t.Fatalf("UnsafeMutate: green of the second pixel is %d", got)
 		}
