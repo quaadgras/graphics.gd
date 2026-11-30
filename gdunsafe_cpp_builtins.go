@@ -37,217 +37,217 @@ func directMethod(vtype uint32, name word) direct {
 	return directMethods[methodKey{variant.Type(vtype), method}]
 }
 
-//go:linkname string_copy godot.c__ZN6StringC1ERKS_
+//go:linkname string_copy github.com/splizard/godot.c__ZN6StringC1ERKS_
 func string_copy(self, from unsafe.Pointer)
 
-//go:linkname string_substr godot.c__ZNK6String6substrEii
+//go:linkname string_substr github.com/splizard/godot.c__ZNK6String6substrEii
 func string_substr(result, self unsafe.Pointer, from, chars int32)
 
-//go:linkname string_casecmp_to godot.c__ZNK6String10casecmp_toERKS_
+//go:linkname string_casecmp_to github.com/splizard/godot.c__ZNK6String10casecmp_toERKS_
 func string_casecmp_to(self, other unsafe.Pointer) int8
 
-//go:linkname string_name_text godot.c__ZNK10StringNamecv6StringEv
+//go:linkname string_name_text github.com/splizard/godot.c__ZNK10StringNamecv6StringEv
 func string_name_text(result, self unsafe.Pointer)
 
-//go:linkname node_path_text godot.c__ZNK8NodePathcv6StringEv
+//go:linkname node_path_text github.com/splizard/godot.c__ZNK8NodePathcv6StringEv
 func node_path_text(result, self unsafe.Pointer)
 
-//go:linkname node_path_new godot.c__ZN8NodePathC1ERK6String
+//go:linkname node_path_new github.com/splizard/godot.c__ZN8NodePathC1ERK6String
 func node_path_new(self, text unsafe.Pointer)
 
-//go:linkname signal_new godot.c__ZN6SignalC1EPK6ObjectRK10StringName
+//go:linkname signal_new github.com/splizard/godot.c__ZN6SignalC1EPK6ObjectRK10StringName
 func signal_new(self unsafe.Pointer, object word, name unsafe.Pointer)
 
-//go:linkname signal_connect godot.c__ZN6Signal7connectERK8Callablej
+//go:linkname signal_connect github.com/splizard/godot.c__ZN6Signal7connectERK8Callablej
 func signal_connect(self, callable unsafe.Pointer, flags uint32) uint32
 
-//go:linkname signal_disconnect godot.c__ZN6Signal10disconnectERK8Callable
+//go:linkname signal_disconnect github.com/splizard/godot.c__ZN6Signal10disconnectERK8Callable
 func signal_disconnect(self, callable unsafe.Pointer)
 
-//go:linkname signal_get_name godot.c__ZNK6Signal8get_nameEv
+//go:linkname signal_get_name github.com/splizard/godot.c__ZNK6Signal8get_nameEv
 func signal_get_name(result, self unsafe.Pointer)
 
-//go:linkname signal_get_connections godot.c__ZNK6Signal15get_connectionsEv
+//go:linkname signal_get_connections github.com/splizard/godot.c__ZNK6Signal15get_connectionsEv
 func signal_get_connections(result, self unsafe.Pointer)
 
-//go:linkname signal_get_object godot.c__ZNK6Signal10get_objectEv
+//go:linkname signal_get_object github.com/splizard/godot.c__ZNK6Signal10get_objectEv
 func signal_get_object(self unsafe.Pointer) word
 
-//go:linkname callable_get_method godot.c__ZNK8Callable10get_methodEv
+//go:linkname callable_get_method github.com/splizard/godot.c__ZNK8Callable10get_methodEv
 func callable_get_method(result, self unsafe.Pointer)
 
-//go:linkname callable_get_bound_arguments godot.c__ZNK8Callable19get_bound_argumentsEv
+//go:linkname callable_get_bound_arguments github.com/splizard/godot.c__ZNK8Callable19get_bound_argumentsEv
 func callable_get_bound_arguments(result, self unsafe.Pointer)
 
-//go:linkname callable_get_argument_count godot.c__ZNK8Callable18get_argument_countEPb
+//go:linkname callable_get_argument_count github.com/splizard/godot.c__ZNK8Callable18get_argument_countEPb
 func callable_get_argument_count(self unsafe.Pointer, valid *uint8) int32
 
-//go:linkname callable_bindv godot.c__ZN8Callable5bindvERK5Array
+//go:linkname callable_bindv github.com/splizard/godot.c__ZN8Callable5bindvERK5Array
 func callable_bindv(result, self, args unsafe.Pointer)
 
-//go:linkname array_new godot.c__ZN5ArrayC1Ev
+//go:linkname array_new github.com/splizard/godot.c__ZN5ArrayC1Ev
 func array_new(self unsafe.Pointer)
 
-//go:linkname array_size godot.c__ZNK5Array4sizeEv
+//go:linkname array_size github.com/splizard/godot.c__ZNK5Array4sizeEv
 func array_size(self unsafe.Pointer) int32
 
-//go:linkname array_resize godot.c__ZN5Array6resizeEi
+//go:linkname array_resize github.com/splizard/godot.c__ZN5Array6resizeEi
 func array_resize(self unsafe.Pointer, size int32) uint32
 
-//go:linkname array_is_read_only godot.c__ZNK5Array12is_read_onlyEv
+//go:linkname array_is_read_only github.com/splizard/godot.c__ZNK5Array12is_read_onlyEv
 func array_is_read_only(self unsafe.Pointer) uint8
 
-//go:linkname array_make_read_only godot.c__ZN5Array14make_read_onlyEv
+//go:linkname array_make_read_only github.com/splizard/godot.c__ZN5Array14make_read_onlyEv
 func array_make_read_only(self unsafe.Pointer)
 
-//go:linkname dictionary_new godot.c__ZN10DictionaryC1Ev
+//go:linkname dictionary_new github.com/splizard/godot.c__ZN10DictionaryC1Ev
 func dictionary_new(self unsafe.Pointer)
 
-//go:linkname dictionary_keys godot.c__ZNK10Dictionary4keysEv
+//go:linkname dictionary_keys github.com/splizard/godot.c__ZNK10Dictionary4keysEv
 func dictionary_keys(result, self unsafe.Pointer)
 
-//go:linkname dictionary_has godot.c__ZNK10Dictionary3hasERK7Variant
+//go:linkname dictionary_has github.com/splizard/godot.c__ZNK10Dictionary3hasERK7Variant
 func dictionary_has(self, key unsafe.Pointer) uint8
 
-//go:linkname dictionary_clear godot.c__ZN10Dictionary5clearEv
+//go:linkname dictionary_clear github.com/splizard/godot.c__ZN10Dictionary5clearEv
 func dictionary_clear(self unsafe.Pointer)
 
-//go:linkname dictionary_sort godot.c__ZN10Dictionary4sortEv
+//go:linkname dictionary_sort github.com/splizard/godot.c__ZN10Dictionary4sortEv
 func dictionary_sort(self unsafe.Pointer)
 
-//go:linkname dictionary_erase godot.c__ZN10Dictionary5eraseERK7Variant
+//go:linkname dictionary_erase github.com/splizard/godot.c__ZN10Dictionary5eraseERK7Variant
 func dictionary_erase(self, key unsafe.Pointer) uint8
 
-//go:linkname dictionary_hash godot.c__ZNK10Dictionary4hashEv
+//go:linkname dictionary_hash github.com/splizard/godot.c__ZNK10Dictionary4hashEv
 func dictionary_hash(self unsafe.Pointer) uint32
 
-//go:linkname dictionary_size godot.c__ZNK10Dictionary4sizeEv
+//go:linkname dictionary_size github.com/splizard/godot.c__ZNK10Dictionary4sizeEv
 func dictionary_size(self unsafe.Pointer) int32
 
-//go:linkname dictionary_is_read_only godot.c__ZNK10Dictionary12is_read_onlyEv
+//go:linkname dictionary_is_read_only github.com/splizard/godot.c__ZNK10Dictionary12is_read_onlyEv
 func dictionary_is_read_only(self unsafe.Pointer) uint8
 
-//go:linkname dictionary_make_read_only godot.c__ZN10Dictionary14make_read_onlyEv
+//go:linkname dictionary_make_read_only github.com/splizard/godot.c__ZN10Dictionary14make_read_onlyEv
 func dictionary_make_read_only(self unsafe.Pointer)
 
-//go:linkname bytes_size godot.c__ZNK6VectorIhE4sizeEv
+//go:linkname bytes_size github.com/splizard/godot.c__ZNK6VectorIhE4sizeEv
 func bytes_size(self unsafe.Pointer) int64
 
-//go:linkname bytes_resize godot.c__ZN6VectorIhE18resize_initializedEl
+//go:linkname bytes_resize github.com/splizard/godot.c__ZN6VectorIhE18resize_initializedEl
 func bytes_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname bytes_set godot.c__ZN6VectorIhE3setElRKh
+//go:linkname bytes_set github.com/splizard/godot.c__ZN6VectorIhE3setElRKh
 func bytes_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname bytes_copy godot.c__ZN6VectorIhEC1ERKS_
+//go:linkname bytes_copy github.com/splizard/godot.c__ZN6VectorIhEC1ERKS_
 func bytes_copy(self, from unsafe.Pointer)
 
-//go:linkname int32s_size godot.c__ZNK6VectorIiE4sizeEv
+//go:linkname int32s_size github.com/splizard/godot.c__ZNK6VectorIiE4sizeEv
 func int32s_size(self unsafe.Pointer) int64
 
-//go:linkname int32s_resize godot.c__ZN6VectorIiE18resize_initializedEl
+//go:linkname int32s_resize github.com/splizard/godot.c__ZN6VectorIiE18resize_initializedEl
 func int32s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname int32s_set godot.c__ZN6VectorIiE3setElRKi
+//go:linkname int32s_set github.com/splizard/godot.c__ZN6VectorIiE3setElRKi
 func int32s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname int32s_copy godot.c__ZN6VectorIiEC1ERKS_
+//go:linkname int32s_copy github.com/splizard/godot.c__ZN6VectorIiEC1ERKS_
 func int32s_copy(self, from unsafe.Pointer)
 
-//go:linkname int64s_size godot.c__ZNK6VectorIlE4sizeEv
+//go:linkname int64s_size github.com/splizard/godot.c__ZNK6VectorIlE4sizeEv
 func int64s_size(self unsafe.Pointer) int64
 
-//go:linkname int64s_resize godot.c__ZN6VectorIlE18resize_initializedEl
+//go:linkname int64s_resize github.com/splizard/godot.c__ZN6VectorIlE18resize_initializedEl
 func int64s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname int64s_set godot.c__ZN6VectorIlE3setElRKl
+//go:linkname int64s_set github.com/splizard/godot.c__ZN6VectorIlE3setElRKl
 func int64s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname int64s_copy godot.c__ZN6VectorIlEC1ERKS_
+//go:linkname int64s_copy github.com/splizard/godot.c__ZN6VectorIlEC1ERKS_
 func int64s_copy(self, from unsafe.Pointer)
 
-//go:linkname float32s_size godot.c__ZNK6VectorIfE4sizeEv
+//go:linkname float32s_size github.com/splizard/godot.c__ZNK6VectorIfE4sizeEv
 func float32s_size(self unsafe.Pointer) int64
 
-//go:linkname float32s_resize godot.c__ZN6VectorIfE18resize_initializedEl
+//go:linkname float32s_resize github.com/splizard/godot.c__ZN6VectorIfE18resize_initializedEl
 func float32s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname float32s_set godot.c__ZN6VectorIfE3setElRKf
+//go:linkname float32s_set github.com/splizard/godot.c__ZN6VectorIfE3setElRKf
 func float32s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname float32s_copy godot.c__ZN6VectorIfEC1ERKS_
+//go:linkname float32s_copy github.com/splizard/godot.c__ZN6VectorIfEC1ERKS_
 func float32s_copy(self, from unsafe.Pointer)
 
-//go:linkname float64s_size godot.c__ZNK6VectorIdE4sizeEv
+//go:linkname float64s_size github.com/splizard/godot.c__ZNK6VectorIdE4sizeEv
 func float64s_size(self unsafe.Pointer) int64
 
-//go:linkname float64s_resize godot.c__ZN6VectorIdE18resize_initializedEl
+//go:linkname float64s_resize github.com/splizard/godot.c__ZN6VectorIdE18resize_initializedEl
 func float64s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname float64s_set godot.c__ZN6VectorIdE3setElRKd
+//go:linkname float64s_set github.com/splizard/godot.c__ZN6VectorIdE3setElRKd
 func float64s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname float64s_copy godot.c__ZN6VectorIdEC1ERKS_
+//go:linkname float64s_copy github.com/splizard/godot.c__ZN6VectorIdEC1ERKS_
 func float64s_copy(self, from unsafe.Pointer)
 
-//go:linkname strings_size godot.c__ZNK6VectorI6StringE4sizeEv
+//go:linkname strings_size github.com/splizard/godot.c__ZNK6VectorI6StringE4sizeEv
 func strings_size(self unsafe.Pointer) int64
 
-//go:linkname strings_resize godot.c__ZN6VectorI6StringE18resize_initializedEl
+//go:linkname strings_resize github.com/splizard/godot.c__ZN6VectorI6StringE18resize_initializedEl
 func strings_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname strings_set godot.c__ZN6VectorI6StringE3setElRK6String
+//go:linkname strings_set github.com/splizard/godot.c__ZN6VectorI6StringE3setElRK6String
 func strings_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname strings_copy godot.c__ZN6VectorI6StringEC1ERKS_
+//go:linkname strings_copy github.com/splizard/godot.c__ZN6VectorI6StringEC1ERKS_
 func strings_copy(self, from unsafe.Pointer)
 
-//go:linkname vector2s_size godot.c__ZNK6VectorI7Vector2E4sizeEv
+//go:linkname vector2s_size github.com/splizard/godot.c__ZNK6VectorI7Vector2E4sizeEv
 func vector2s_size(self unsafe.Pointer) int64
 
-//go:linkname vector2s_resize godot.c__ZN6VectorI7Vector2E18resize_initializedEl
+//go:linkname vector2s_resize github.com/splizard/godot.c__ZN6VectorI7Vector2E18resize_initializedEl
 func vector2s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname vector2s_set godot.c__ZN6VectorI7Vector2E3setElRK7Vector2
+//go:linkname vector2s_set github.com/splizard/godot.c__ZN6VectorI7Vector2E3setElRK7Vector2
 func vector2s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname vector2s_copy godot.c__ZN6VectorI7Vector2EC1ERKS_
+//go:linkname vector2s_copy github.com/splizard/godot.c__ZN6VectorI7Vector2EC1ERKS_
 func vector2s_copy(self, from unsafe.Pointer)
 
-//go:linkname vector3s_size godot.c__ZNK6VectorI7Vector3E4sizeEv
+//go:linkname vector3s_size github.com/splizard/godot.c__ZNK6VectorI7Vector3E4sizeEv
 func vector3s_size(self unsafe.Pointer) int64
 
-//go:linkname vector3s_resize godot.c__ZN6VectorI7Vector3E18resize_initializedEl
+//go:linkname vector3s_resize github.com/splizard/godot.c__ZN6VectorI7Vector3E18resize_initializedEl
 func vector3s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname vector3s_set godot.c__ZN6VectorI7Vector3E3setElRK7Vector3
+//go:linkname vector3s_set github.com/splizard/godot.c__ZN6VectorI7Vector3E3setElRK7Vector3
 func vector3s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname vector3s_copy godot.c__ZN6VectorI7Vector3EC1ERKS_
+//go:linkname vector3s_copy github.com/splizard/godot.c__ZN6VectorI7Vector3EC1ERKS_
 func vector3s_copy(self, from unsafe.Pointer)
 
-//go:linkname colors_size godot.c__ZNK6VectorI5ColorE4sizeEv
+//go:linkname colors_size github.com/splizard/godot.c__ZNK6VectorI5ColorE4sizeEv
 func colors_size(self unsafe.Pointer) int64
 
-//go:linkname colors_resize godot.c__ZN6VectorI5ColorE18resize_initializedEl
+//go:linkname colors_resize github.com/splizard/godot.c__ZN6VectorI5ColorE18resize_initializedEl
 func colors_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname colors_set godot.c__ZN6VectorI5ColorE3setElRK5Color
+//go:linkname colors_set github.com/splizard/godot.c__ZN6VectorI5ColorE3setElRK5Color
 func colors_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname colors_copy godot.c__ZN6VectorI5ColorEC1ERKS_
+//go:linkname colors_copy github.com/splizard/godot.c__ZN6VectorI5ColorEC1ERKS_
 func colors_copy(self, from unsafe.Pointer)
 
-//go:linkname vector4s_size godot.c__ZNK6VectorI7Vector4E4sizeEv
+//go:linkname vector4s_size github.com/splizard/godot.c__ZNK6VectorI7Vector4E4sizeEv
 func vector4s_size(self unsafe.Pointer) int64
 
-//go:linkname vector4s_resize godot.c__ZN6VectorI7Vector4E18resize_initializedEl
+//go:linkname vector4s_resize github.com/splizard/godot.c__ZN6VectorI7Vector4E18resize_initializedEl
 func vector4s_resize(self unsafe.Pointer, size int64) uint32
 
-//go:linkname vector4s_set godot.c__ZN6VectorI7Vector4E3setElRK7Vector4
+//go:linkname vector4s_set github.com/splizard/godot.c__ZN6VectorI7Vector4E3setElRK7Vector4
 func vector4s_set(self unsafe.Pointer, index int64, value unsafe.Pointer)
 
-//go:linkname vector4s_copy godot.c__ZN6VectorI7Vector4EC1ERKS_
+//go:linkname vector4s_copy github.com/splizard/godot.c__ZN6VectorI7Vector4EC1ERKS_
 func vector4s_copy(self, from unsafe.Pointer)
 
 // intAt returns the integer at an offset of packed arguments.

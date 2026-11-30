@@ -22,7 +22,7 @@ import (
 	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Float"
 
-	_ "godot" // the engine, as cmd/cc translates it
+	_ "github.com/splizard/godot" // the engine, which cmd/cc translates to Go
 )
 
 // The engine is part of the program, which starts it.

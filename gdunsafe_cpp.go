@@ -3,7 +3,8 @@
 package gdunsafe
 
 // With the cpp tag the engine is part of the program: compiler.gd's cmd/cc
-// translates its C++ to Go, as the package godot, which the program imports.
+// translates its C++ to Go, as the package github.com/splizard/godot, which
+// graphics.gd/startup imports and the program's go.mod has.
 // There is no cgo, no extension interface and no second heap. A function of
 // the engine's is a Go function with the name that C++ gives it, which this
 // file links to and calls, and a value of the engine's is memory that Go's
@@ -143,560 +144,560 @@ func bool8(b bool) uint8 {
 
 // Variants.
 
-//go:linkname variant_copy godot.c__ZN7VariantC1ERKS_
+//go:linkname variant_copy github.com/splizard/godot.c__ZN7VariantC1ERKS_
 func variant_copy(self, from *Variant)
 
-//go:linkname variant_destroy godot.c__ZN7VariantD1Ev
+//go:linkname variant_destroy github.com/splizard/godot.c__ZN7VariantD1Ev
 func variant_destroy(self *Variant)
 
-//go:linkname variant_duplicate godot.c__ZNK7Variant9duplicateEb
+//go:linkname variant_duplicate github.com/splizard/godot.c__ZNK7Variant9duplicateEb
 func variant_duplicate(result, self *Variant, deep uint8)
 
-//go:linkname variant_booleanize godot.c__ZNK7Variant10booleanizeEv
+//go:linkname variant_booleanize github.com/splizard/godot.c__ZNK7Variant10booleanizeEv
 func variant_booleanize(self *Variant) uint8
 
-//go:linkname variant_stringify godot.c__ZNK7Variant9stringifyEi
+//go:linkname variant_stringify github.com/splizard/godot.c__ZNK7Variant9stringifyEi
 func variant_stringify(result *word, self *Variant, recursion int32)
 
-//go:linkname variant_recursive_hash godot.c__ZNK7Variant14recursive_hashEi
+//go:linkname variant_recursive_hash github.com/splizard/godot.c__ZNK7Variant14recursive_hashEi
 func variant_recursive_hash(self *Variant, recursion int32) uint32
 
-//go:linkname variant_hash_compare godot.c__ZNK7Variant12hash_compareERKS_ib
+//go:linkname variant_hash_compare github.com/splizard/godot.c__ZNK7Variant12hash_compareERKS_ib
 func variant_hash_compare(self, other *Variant, recursion int32, semantic uint8) uint8
 
-//go:linkname variant_callp godot.c__ZN7Variant5callpERK10StringNamePPKS_iRS_RN8Callable9CallErrorE
+//go:linkname variant_callp github.com/splizard/godot.c__ZN7Variant5callpERK10StringNamePPKS_iRS_RN8Callable9CallErrorE
 func variant_callp(self *Variant, method *word, args **Variant, count int32, result *Variant, err *Error)
 
-//go:linkname variant_call_static godot.c__ZN7Variant11call_staticENS_4TypeERK10StringNamePPKS_iRS_RN8Callable9CallErrorE
+//go:linkname variant_call_static github.com/splizard/godot.c__ZN7Variant11call_staticENS_4TypeERK10StringNamePPKS_iRS_RN8Callable9CallErrorE
 func variant_call_static(vtype uint32, method *word, args **Variant, count int32, result *Variant, err *Error)
 
-//go:linkname variant_construct godot.c__ZN7Variant9constructENS_4TypeERS_PPKS_iRN8Callable9CallErrorE
+//go:linkname variant_construct github.com/splizard/godot.c__ZN7Variant9constructENS_4TypeERS_PPKS_iRN8Callable9CallErrorE
 func variant_construct(vtype uint32, result *Variant, args **Variant, count int32, err *Error)
 
-//go:linkname variant_evaluate godot.c__ZN7Variant8evaluateERKNS_8OperatorERKS_S4_RS_Rb
+//go:linkname variant_evaluate github.com/splizard/godot.c__ZN7Variant8evaluateERKNS_8OperatorERKS_S4_RS_Rb
 func variant_evaluate(op *uint32, a, b, result *Variant, valid *uint8)
 
-//go:linkname variant_has_method godot.c__ZNK7Variant10has_methodERK10StringName
+//go:linkname variant_has_method github.com/splizard/godot.c__ZNK7Variant10has_methodERK10StringName
 func variant_has_method(self *Variant, method *word) uint8
 
-//go:linkname variant_get godot.c__ZNK7Variant3getERKS_PbPNS_15VariantGetErrorE
+//go:linkname variant_get github.com/splizard/godot.c__ZNK7Variant3getERKS_PbPNS_15VariantGetErrorE
 func variant_get(result, self, key *Variant, valid *uint8, code *uint32)
 
-//go:linkname variant_set godot.c__ZN7Variant3setERKS_S1_PbPNS_15VariantSetErrorE
+//go:linkname variant_set github.com/splizard/godot.c__ZN7Variant3setERKS_S1_PbPNS_15VariantSetErrorE
 func variant_set(self, key, value *Variant, valid *uint8, code *uint32)
 
-//go:linkname variant_get_named godot.c__ZNK7Variant9get_namedERK10StringNameRb
+//go:linkname variant_get_named github.com/splizard/godot.c__ZNK7Variant9get_namedERK10StringNameRb
 func variant_get_named(result, self *Variant, name *word, valid *uint8)
 
-//go:linkname variant_set_named godot.c__ZN7Variant9set_namedERK10StringNameRKS_Rb
+//go:linkname variant_set_named github.com/splizard/godot.c__ZN7Variant9set_namedERK10StringNameRKS_Rb
 func variant_set_named(self *Variant, name *word, value *Variant, valid *uint8)
 
-//go:linkname variant_get_keyed godot.c__ZNK7Variant9get_keyedERKS_Rb
+//go:linkname variant_get_keyed github.com/splizard/godot.c__ZNK7Variant9get_keyedERKS_Rb
 func variant_get_keyed(result, self, key *Variant, valid *uint8)
 
-//go:linkname variant_set_keyed godot.c__ZN7Variant9set_keyedERKS_S1_Rb
+//go:linkname variant_set_keyed github.com/splizard/godot.c__ZN7Variant9set_keyedERKS_S1_Rb
 func variant_set_keyed(self, key, value *Variant, valid *uint8)
 
-//go:linkname variant_has_key godot.c__ZNK7Variant7has_keyERKS_Rb
+//go:linkname variant_has_key github.com/splizard/godot.c__ZNK7Variant7has_keyERKS_Rb
 func variant_has_key(self, key *Variant, valid *uint8) uint8
 
-//go:linkname variant_get_indexed godot.c__ZNK7Variant11get_indexedElRbS0_
+//go:linkname variant_get_indexed github.com/splizard/godot.c__ZNK7Variant11get_indexedElRbS0_
 func variant_get_indexed(result, self *Variant, index int64, valid, outOfBounds *uint8)
 
-//go:linkname variant_set_indexed godot.c__ZN7Variant11set_indexedElRKS_RbS2_
+//go:linkname variant_set_indexed github.com/splizard/godot.c__ZN7Variant11set_indexedElRKS_RbS2_
 func variant_set_indexed(self *Variant, index int64, value *Variant, valid, outOfBounds *uint8)
 
-//go:linkname variant_iter_init godot.c__ZNK7Variant9iter_initERS_Rb
+//go:linkname variant_iter_init github.com/splizard/godot.c__ZNK7Variant9iter_initERS_Rb
 func variant_iter_init(self, iter *Variant, valid *uint8) uint8
 
-//go:linkname variant_iter_next godot.c__ZNK7Variant9iter_nextERS_Rb
+//go:linkname variant_iter_next github.com/splizard/godot.c__ZNK7Variant9iter_nextERS_Rb
 func variant_iter_next(self, iter *Variant, valid *uint8) uint8
 
-//go:linkname variant_iter_get godot.c__ZNK7Variant8iter_getERKS_Rb
+//go:linkname variant_iter_get github.com/splizard/godot.c__ZNK7Variant8iter_getERKS_Rb
 func variant_iter_get(result, self, iter *Variant, valid *uint8)
 
 // Variant types.
 
-//go:linkname type_get_name godot.c__ZN7Variant13get_type_nameENS_4TypeE
+//go:linkname type_get_name github.com/splizard/godot.c__ZN7Variant13get_type_nameENS_4TypeE
 func type_get_name(result *word, vtype uint32)
 
-//go:linkname type_by_name godot.c__ZN7Variant16get_type_by_nameERK6String
+//go:linkname type_by_name github.com/splizard/godot.c__ZN7Variant16get_type_by_nameERK6String
 func type_by_name(name *word) uint32
 
-//go:linkname type_can_convert godot.c__ZN7Variant11can_convertENS_4TypeES0_
+//go:linkname type_can_convert github.com/splizard/godot.c__ZN7Variant11can_convertENS_4TypeES0_
 func type_can_convert(from, to uint32) uint8
 
-//go:linkname type_can_convert_strict godot.c__ZN7Variant18can_convert_strictENS_4TypeES0_
+//go:linkname type_can_convert_strict github.com/splizard/godot.c__ZN7Variant18can_convert_strictENS_4TypeES0_
 func type_can_convert_strict(from, to uint32) uint8
 
-//go:linkname type_has_member godot.c__ZN7Variant10has_memberENS_4TypeERK10StringName
+//go:linkname type_has_member github.com/splizard/godot.c__ZN7Variant10has_memberENS_4TypeERK10StringName
 func type_has_member(vtype uint32, member *word) uint8
 
-//go:linkname type_get_member_type godot.c__ZN7Variant15get_member_typeENS_4TypeERK10StringName
+//go:linkname type_get_member_type github.com/splizard/godot.c__ZN7Variant15get_member_typeENS_4TypeERK10StringName
 func type_get_member_type(vtype uint32, member *word) uint32
 
-//go:linkname type_get_element_type godot.c__ZN7Variant24get_indexed_element_typeENS_4TypeE
+//go:linkname type_get_element_type github.com/splizard/godot.c__ZN7Variant24get_indexed_element_typeENS_4TypeE
 func type_get_element_type(vtype uint32) uint32
 
-//go:linkname type_get_constant godot.c__ZN7Variant18get_constant_valueENS_4TypeERK10StringNamePb
+//go:linkname type_get_constant github.com/splizard/godot.c__ZN7Variant18get_constant_valueENS_4TypeERK10StringNamePb
 func type_get_constant(result *Variant, vtype uint32, name *word, valid *uint8)
 
-//go:linkname type_get_constructor_count godot.c__ZN7Variant21get_constructor_countENS_4TypeE
+//go:linkname type_get_constructor_count github.com/splizard/godot.c__ZN7Variant21get_constructor_countENS_4TypeE
 func type_get_constructor_count(vtype uint32) int32
 
-//go:linkname type_get_constructor_argument godot.c__ZN7Variant29get_constructor_argument_typeENS_4TypeEii
+//go:linkname type_get_constructor_argument github.com/splizard/godot.c__ZN7Variant29get_constructor_argument_typeENS_4TypeEii
 func type_get_constructor_argument(vtype uint32, constructor, argument int32) uint32
 
-//go:linkname type_has_builtin_method godot.c__ZN7Variant18has_builtin_methodENS_4TypeERK10StringName
+//go:linkname type_has_builtin_method github.com/splizard/godot.c__ZN7Variant18has_builtin_methodENS_4TypeERK10StringName
 func type_has_builtin_method(vtype uint32, method *word) uint8
 
-//go:linkname type_is_builtin_method_const godot.c__ZN7Variant23is_builtin_method_constENS_4TypeERK10StringName
+//go:linkname type_is_builtin_method_const github.com/splizard/godot.c__ZN7Variant23is_builtin_method_constENS_4TypeERK10StringName
 func type_is_builtin_method_const(vtype uint32, method *word) uint8
 
-//go:linkname type_is_builtin_method_static godot.c__ZN7Variant24is_builtin_method_staticENS_4TypeERK10StringName
+//go:linkname type_is_builtin_method_static github.com/splizard/godot.c__ZN7Variant24is_builtin_method_staticENS_4TypeERK10StringName
 func type_is_builtin_method_static(vtype uint32, method *word) uint8
 
-//go:linkname type_is_builtin_method_vararg godot.c__ZN7Variant24is_builtin_method_varargENS_4TypeERK10StringName
+//go:linkname type_is_builtin_method_vararg github.com/splizard/godot.c__ZN7Variant24is_builtin_method_varargENS_4TypeERK10StringName
 func type_is_builtin_method_vararg(vtype uint32, method *word) uint8
 
-//go:linkname type_get_builtin_method_argument godot.c__ZN7Variant32get_builtin_method_argument_typeENS_4TypeERK10StringNamei
+//go:linkname type_get_builtin_method_argument github.com/splizard/godot.c__ZN7Variant32get_builtin_method_argument_typeENS_4TypeERK10StringNamei
 func type_get_builtin_method_argument(vtype uint32, method *word, argument int32) uint32
 
-//go:linkname type_get_builtin_method_result godot.c__ZN7Variant30get_builtin_method_return_typeENS_4TypeERK10StringName
+//go:linkname type_get_builtin_method_result github.com/splizard/godot.c__ZN7Variant30get_builtin_method_return_typeENS_4TypeERK10StringName
 func type_get_builtin_method_result(vtype uint32, method *word) uint32
 
-//go:linkname type_get_operator_result godot.c__ZN7Variant24get_operator_return_typeENS_8OperatorENS_4TypeES1_
+//go:linkname type_get_operator_result github.com/splizard/godot.c__ZN7Variant24get_operator_return_typeENS_8OperatorENS_4TypeES1_
 func type_get_operator_result(op, a, b uint32) uint32
 
-//go:linkname utility_exists godot.c__ZN7Variant20has_utility_functionERK10StringName
+//go:linkname utility_exists github.com/splizard/godot.c__ZN7Variant20has_utility_functionERK10StringName
 func utility_exists(name *word) uint8
 
-//go:linkname utility_is_vararg godot.c__ZN7Variant26is_utility_function_varargERK10StringName
+//go:linkname utility_is_vararg github.com/splizard/godot.c__ZN7Variant26is_utility_function_varargERK10StringName
 func utility_is_vararg(name *word) uint8
 
-//go:linkname utility_get_argument godot.c__ZN7Variant34get_utility_function_argument_typeERK10StringNamei
+//go:linkname utility_get_argument github.com/splizard/godot.c__ZN7Variant34get_utility_function_argument_typeERK10StringNamei
 func utility_get_argument(name *word, argument int32) uint32
 
-//go:linkname utility_get_result godot.c__ZN7Variant32get_utility_function_return_typeERK10StringName
+//go:linkname utility_get_result github.com/splizard/godot.c__ZN7Variant32get_utility_function_return_typeERK10StringName
 func utility_get_result(name *word) uint32
 
-//go:linkname utility_call godot.c__ZN7Variant21call_utility_functionERK10StringNamePS_PPKS_iRN8Callable9CallErrorE
+//go:linkname utility_call github.com/splizard/godot.c__ZN7Variant21call_utility_functionERK10StringNamePS_PPKS_iRN8Callable9CallErrorE
 func utility_call(name *word, result *Variant, args **Variant, count int32, err *Error)
 
 // From a value to a variant.
 
-//go:linkname variant_from_bool godot.c__ZN7VariantC1Eb
+//go:linkname variant_from_bool github.com/splizard/godot.c__ZN7VariantC1Eb
 func variant_from_bool(result *Variant, value uint8)
 
-//go:linkname variant_from_int godot.c__ZN7VariantC1El
+//go:linkname variant_from_int github.com/splizard/godot.c__ZN7VariantC1El
 func variant_from_int(result *Variant, value int64)
 
-//go:linkname variant_from_float godot.c__ZN7VariantC1Ed
+//go:linkname variant_from_float github.com/splizard/godot.c__ZN7VariantC1Ed
 func variant_from_float(result *Variant, value float64)
 
-//go:linkname variant_from_string godot.c__ZN7VariantC1ERK6String
+//go:linkname variant_from_string github.com/splizard/godot.c__ZN7VariantC1ERK6String
 func variant_from_string(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector2 godot.c__ZN7VariantC1ERK7Vector2
+//go:linkname variant_from_vector2 github.com/splizard/godot.c__ZN7VariantC1ERK7Vector2
 func variant_from_vector2(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector2i godot.c__ZN7VariantC1ERK8Vector2i
+//go:linkname variant_from_vector2i github.com/splizard/godot.c__ZN7VariantC1ERK8Vector2i
 func variant_from_vector2i(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_rect2 godot.c__ZN7VariantC1ERK5Rect2
+//go:linkname variant_from_rect2 github.com/splizard/godot.c__ZN7VariantC1ERK5Rect2
 func variant_from_rect2(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_rect2i godot.c__ZN7VariantC1ERK6Rect2i
+//go:linkname variant_from_rect2i github.com/splizard/godot.c__ZN7VariantC1ERK6Rect2i
 func variant_from_rect2i(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector3 godot.c__ZN7VariantC1ERK7Vector3
+//go:linkname variant_from_vector3 github.com/splizard/godot.c__ZN7VariantC1ERK7Vector3
 func variant_from_vector3(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector3i godot.c__ZN7VariantC1ERK8Vector3i
+//go:linkname variant_from_vector3i github.com/splizard/godot.c__ZN7VariantC1ERK8Vector3i
 func variant_from_vector3i(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_transform2d godot.c__ZN7VariantC1ERK11Transform2D
+//go:linkname variant_from_transform2d github.com/splizard/godot.c__ZN7VariantC1ERK11Transform2D
 func variant_from_transform2d(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector4 godot.c__ZN7VariantC1ERK7Vector4
+//go:linkname variant_from_vector4 github.com/splizard/godot.c__ZN7VariantC1ERK7Vector4
 func variant_from_vector4(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector4i godot.c__ZN7VariantC1ERK8Vector4i
+//go:linkname variant_from_vector4i github.com/splizard/godot.c__ZN7VariantC1ERK8Vector4i
 func variant_from_vector4i(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_plane godot.c__ZN7VariantC1ERK5Plane
+//go:linkname variant_from_plane github.com/splizard/godot.c__ZN7VariantC1ERK5Plane
 func variant_from_plane(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_quaternion godot.c__ZN7VariantC1ERK10Quaternion
+//go:linkname variant_from_quaternion github.com/splizard/godot.c__ZN7VariantC1ERK10Quaternion
 func variant_from_quaternion(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_aabb godot.c__ZN7VariantC1ERK4AABB
+//go:linkname variant_from_aabb github.com/splizard/godot.c__ZN7VariantC1ERK4AABB
 func variant_from_aabb(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_basis godot.c__ZN7VariantC1ERK5Basis
+//go:linkname variant_from_basis github.com/splizard/godot.c__ZN7VariantC1ERK5Basis
 func variant_from_basis(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_transform3d godot.c__ZN7VariantC1ERK11Transform3D
+//go:linkname variant_from_transform3d github.com/splizard/godot.c__ZN7VariantC1ERK11Transform3D
 func variant_from_transform3d(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_projection godot.c__ZN7VariantC1ERK10Projection
+//go:linkname variant_from_projection github.com/splizard/godot.c__ZN7VariantC1ERK10Projection
 func variant_from_projection(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_color godot.c__ZN7VariantC1ERK5Color
+//go:linkname variant_from_color github.com/splizard/godot.c__ZN7VariantC1ERK5Color
 func variant_from_color(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_string_name godot.c__ZN7VariantC1ERK10StringName
+//go:linkname variant_from_string_name github.com/splizard/godot.c__ZN7VariantC1ERK10StringName
 func variant_from_string_name(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_node_path godot.c__ZN7VariantC1ERK8NodePath
+//go:linkname variant_from_node_path github.com/splizard/godot.c__ZN7VariantC1ERK8NodePath
 func variant_from_node_path(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_rid godot.c__ZN7VariantC1ERK3RID
+//go:linkname variant_from_rid github.com/splizard/godot.c__ZN7VariantC1ERK3RID
 func variant_from_rid(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_object godot.c__ZN7VariantC1EPK6Object
+//go:linkname variant_from_object github.com/splizard/godot.c__ZN7VariantC1EPK6Object
 func variant_from_object(result *Variant, object word)
 
-//go:linkname variant_from_callable godot.c__ZN7VariantC1ERK8Callable
+//go:linkname variant_from_callable github.com/splizard/godot.c__ZN7VariantC1ERK8Callable
 func variant_from_callable(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_signal godot.c__ZN7VariantC1ERK6Signal
+//go:linkname variant_from_signal github.com/splizard/godot.c__ZN7VariantC1ERK6Signal
 func variant_from_signal(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_dictionary godot.c__ZN7VariantC1ERK10Dictionary
+//go:linkname variant_from_dictionary github.com/splizard/godot.c__ZN7VariantC1ERK10Dictionary
 func variant_from_dictionary(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_array godot.c__ZN7VariantC1ERK5Array
+//go:linkname variant_from_array github.com/splizard/godot.c__ZN7VariantC1ERK5Array
 func variant_from_array(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_bytes godot.c__ZN7VariantC1ERK6VectorIhE
+//go:linkname variant_from_bytes github.com/splizard/godot.c__ZN7VariantC1ERK6VectorIhE
 func variant_from_bytes(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_int32s godot.c__ZN7VariantC1ERK6VectorIiE
+//go:linkname variant_from_int32s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorIiE
 func variant_from_int32s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_int64s godot.c__ZN7VariantC1ERK6VectorIlE
+//go:linkname variant_from_int64s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorIlE
 func variant_from_int64s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_float32s godot.c__ZN7VariantC1ERK6VectorIfE
+//go:linkname variant_from_float32s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorIfE
 func variant_from_float32s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_float64s godot.c__ZN7VariantC1ERK6VectorIdE
+//go:linkname variant_from_float64s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorIdE
 func variant_from_float64s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_strings godot.c__ZN7VariantC1ERK6VectorI6StringE
+//go:linkname variant_from_strings github.com/splizard/godot.c__ZN7VariantC1ERK6VectorI6StringE
 func variant_from_strings(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector2s godot.c__ZN7VariantC1ERK6VectorI7Vector2E
+//go:linkname variant_from_vector2s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorI7Vector2E
 func variant_from_vector2s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector3s godot.c__ZN7VariantC1ERK6VectorI7Vector3E
+//go:linkname variant_from_vector3s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorI7Vector3E
 func variant_from_vector3s(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_colors godot.c__ZN7VariantC1ERK6VectorI5ColorE
+//go:linkname variant_from_colors github.com/splizard/godot.c__ZN7VariantC1ERK6VectorI5ColorE
 func variant_from_colors(result *Variant, value unsafe.Pointer)
 
-//go:linkname variant_from_vector4s godot.c__ZN7VariantC1ERK6VectorI7Vector4E
+//go:linkname variant_from_vector4s github.com/splizard/godot.c__ZN7VariantC1ERK6VectorI7Vector4E
 func variant_from_vector4s(result *Variant, value unsafe.Pointer)
 
 // From a variant to a value.
 
-//go:linkname variant_to_bool godot.c__ZNK7VariantcvbEv
+//go:linkname variant_to_bool github.com/splizard/godot.c__ZNK7VariantcvbEv
 func variant_to_bool(self *Variant) uint8
 
-//go:linkname variant_to_int godot.c__ZNK7VariantcvlEv
+//go:linkname variant_to_int github.com/splizard/godot.c__ZNK7VariantcvlEv
 func variant_to_int(self *Variant) int64
 
-//go:linkname variant_to_float godot.c__ZNK7VariantcvdEv
+//go:linkname variant_to_float github.com/splizard/godot.c__ZNK7VariantcvdEv
 func variant_to_float(self *Variant) float64
 
-//go:linkname variant_to_string godot.c__ZNK7Variantcv6StringEv
+//go:linkname variant_to_string github.com/splizard/godot.c__ZNK7Variantcv6StringEv
 func variant_to_string(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector2 godot.c__ZNK7Variantcv7Vector2Ev
+//go:linkname variant_to_vector2 github.com/splizard/godot.c__ZNK7Variantcv7Vector2Ev
 func variant_to_vector2(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector2i godot.c__ZNK7Variantcv8Vector2iEv
+//go:linkname variant_to_vector2i github.com/splizard/godot.c__ZNK7Variantcv8Vector2iEv
 func variant_to_vector2i(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_rect2 godot.c__ZNK7Variantcv5Rect2Ev
+//go:linkname variant_to_rect2 github.com/splizard/godot.c__ZNK7Variantcv5Rect2Ev
 func variant_to_rect2(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_rect2i godot.c__ZNK7Variantcv6Rect2iEv
+//go:linkname variant_to_rect2i github.com/splizard/godot.c__ZNK7Variantcv6Rect2iEv
 func variant_to_rect2i(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector3 godot.c__ZNK7Variantcv7Vector3Ev
+//go:linkname variant_to_vector3 github.com/splizard/godot.c__ZNK7Variantcv7Vector3Ev
 func variant_to_vector3(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector3i godot.c__ZNK7Variantcv8Vector3iEv
+//go:linkname variant_to_vector3i github.com/splizard/godot.c__ZNK7Variantcv8Vector3iEv
 func variant_to_vector3i(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_transform2d godot.c__ZNK7Variantcv11Transform2DEv
+//go:linkname variant_to_transform2d github.com/splizard/godot.c__ZNK7Variantcv11Transform2DEv
 func variant_to_transform2d(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector4 godot.c__ZNK7Variantcv7Vector4Ev
+//go:linkname variant_to_vector4 github.com/splizard/godot.c__ZNK7Variantcv7Vector4Ev
 func variant_to_vector4(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector4i godot.c__ZNK7Variantcv8Vector4iEv
+//go:linkname variant_to_vector4i github.com/splizard/godot.c__ZNK7Variantcv8Vector4iEv
 func variant_to_vector4i(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_plane godot.c__ZNK7Variantcv5PlaneEv
+//go:linkname variant_to_plane github.com/splizard/godot.c__ZNK7Variantcv5PlaneEv
 func variant_to_plane(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_quaternion godot.c__ZNK7Variantcv10QuaternionEv
+//go:linkname variant_to_quaternion github.com/splizard/godot.c__ZNK7Variantcv10QuaternionEv
 func variant_to_quaternion(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_aabb godot.c__ZNK7Variantcv4AABBEv
+//go:linkname variant_to_aabb github.com/splizard/godot.c__ZNK7Variantcv4AABBEv
 func variant_to_aabb(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_basis godot.c__ZNK7Variantcv5BasisEv
+//go:linkname variant_to_basis github.com/splizard/godot.c__ZNK7Variantcv5BasisEv
 func variant_to_basis(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_transform3d godot.c__ZNK7Variantcv11Transform3DEv
+//go:linkname variant_to_transform3d github.com/splizard/godot.c__ZNK7Variantcv11Transform3DEv
 func variant_to_transform3d(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_projection godot.c__ZNK7Variantcv10ProjectionEv
+//go:linkname variant_to_projection github.com/splizard/godot.c__ZNK7Variantcv10ProjectionEv
 func variant_to_projection(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_color godot.c__ZNK7Variantcv5ColorEv
+//go:linkname variant_to_color github.com/splizard/godot.c__ZNK7Variantcv5ColorEv
 func variant_to_color(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_string_name godot.c__ZNK7Variantcv10StringNameEv
+//go:linkname variant_to_string_name github.com/splizard/godot.c__ZNK7Variantcv10StringNameEv
 func variant_to_string_name(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_node_path godot.c__ZNK7Variantcv8NodePathEv
+//go:linkname variant_to_node_path github.com/splizard/godot.c__ZNK7Variantcv8NodePathEv
 func variant_to_node_path(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_rid godot.c__ZNK7Variantcv3RIDEv
+//go:linkname variant_to_rid github.com/splizard/godot.c__ZNK7Variantcv3RIDEv
 func variant_to_rid(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_object godot.c__ZNK7VariantcvP6ObjectEv
+//go:linkname variant_to_object github.com/splizard/godot.c__ZNK7VariantcvP6ObjectEv
 func variant_to_object(self *Variant) word
 
-//go:linkname variant_to_object_id godot.c__ZNK7Variantcv8ObjectIDEv
+//go:linkname variant_to_object_id github.com/splizard/godot.c__ZNK7Variantcv8ObjectIDEv
 func variant_to_object_id(result *uint64, self *Variant)
 
-//go:linkname variant_to_callable godot.c__ZNK7Variantcv8CallableEv
+//go:linkname variant_to_callable github.com/splizard/godot.c__ZNK7Variantcv8CallableEv
 func variant_to_callable(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_signal godot.c__ZNK7Variantcv6SignalEv
+//go:linkname variant_to_signal github.com/splizard/godot.c__ZNK7Variantcv6SignalEv
 func variant_to_signal(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_dictionary godot.c__ZNK7Variantcv10DictionaryEv
+//go:linkname variant_to_dictionary github.com/splizard/godot.c__ZNK7Variantcv10DictionaryEv
 func variant_to_dictionary(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_array godot.c__ZNK7Variantcv5ArrayEv
+//go:linkname variant_to_array github.com/splizard/godot.c__ZNK7Variantcv5ArrayEv
 func variant_to_array(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_bytes godot.c__ZNK7Variantcv6VectorIhEEv
+//go:linkname variant_to_bytes github.com/splizard/godot.c__ZNK7Variantcv6VectorIhEEv
 func variant_to_bytes(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_int32s godot.c__ZNK7Variantcv6VectorIiEEv
+//go:linkname variant_to_int32s github.com/splizard/godot.c__ZNK7Variantcv6VectorIiEEv
 func variant_to_int32s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_int64s godot.c__ZNK7Variantcv6VectorIlEEv
+//go:linkname variant_to_int64s github.com/splizard/godot.c__ZNK7Variantcv6VectorIlEEv
 func variant_to_int64s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_float32s godot.c__ZNK7Variantcv6VectorIfEEv
+//go:linkname variant_to_float32s github.com/splizard/godot.c__ZNK7Variantcv6VectorIfEEv
 func variant_to_float32s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_float64s godot.c__ZNK7Variantcv6VectorIdEEv
+//go:linkname variant_to_float64s github.com/splizard/godot.c__ZNK7Variantcv6VectorIdEEv
 func variant_to_float64s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_strings godot.c__ZNK7Variantcv6VectorI6StringEEv
+//go:linkname variant_to_strings github.com/splizard/godot.c__ZNK7Variantcv6VectorI6StringEEv
 func variant_to_strings(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector2s godot.c__ZNK7Variantcv6VectorI7Vector2EEv
+//go:linkname variant_to_vector2s github.com/splizard/godot.c__ZNK7Variantcv6VectorI7Vector2EEv
 func variant_to_vector2s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector3s godot.c__ZNK7Variantcv6VectorI7Vector3EEv
+//go:linkname variant_to_vector3s github.com/splizard/godot.c__ZNK7Variantcv6VectorI7Vector3EEv
 func variant_to_vector3s(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_colors godot.c__ZNK7Variantcv6VectorI5ColorEEv
+//go:linkname variant_to_colors github.com/splizard/godot.c__ZNK7Variantcv6VectorI5ColorEEv
 func variant_to_colors(result unsafe.Pointer, self *Variant)
 
-//go:linkname variant_to_vector4s godot.c__ZNK7Variantcv6VectorI7Vector4EEv
+//go:linkname variant_to_vector4s github.com/splizard/godot.c__ZNK7Variantcv6VectorI7Vector4EEv
 func variant_to_vector4s(result unsafe.Pointer, self *Variant)
 
 // Destructors.
 
-//go:linkname string_destroy godot.c__ZN6StringD1Ev
+//go:linkname string_destroy github.com/splizard/godot.c__ZN6StringD1Ev
 func string_destroy(self unsafe.Pointer)
 
-//go:linkname string_name_destroy godot.c__ZN10StringNameD1Ev
+//go:linkname string_name_destroy github.com/splizard/godot.c__ZN10StringNameD1Ev
 func string_name_destroy(self unsafe.Pointer)
 
-//go:linkname node_path_destroy godot.c__ZN8NodePathD1Ev
+//go:linkname node_path_destroy github.com/splizard/godot.c__ZN8NodePathD1Ev
 func node_path_destroy(self unsafe.Pointer)
 
-//go:linkname callable_destroy godot.c__ZN8CallableD1Ev
+//go:linkname callable_destroy github.com/splizard/godot.c__ZN8CallableD1Ev
 func callable_destroy(self unsafe.Pointer)
 
-//go:linkname signal_destroy godot.c__ZN6SignalD1Ev
+//go:linkname signal_destroy github.com/splizard/godot.c__ZN6SignalD1Ev
 func signal_destroy(self unsafe.Pointer)
 
-//go:linkname dictionary_destroy godot.c__ZN10DictionaryD1Ev
+//go:linkname dictionary_destroy github.com/splizard/godot.c__ZN10DictionaryD1Ev
 func dictionary_destroy(self unsafe.Pointer)
 
-//go:linkname array_destroy godot.c__ZN5ArrayD1Ev
+//go:linkname array_destroy github.com/splizard/godot.c__ZN5ArrayD1Ev
 func array_destroy(self unsafe.Pointer)
 
-//go:linkname bytes_destroy godot.c__ZN6VectorIhED1Ev
+//go:linkname bytes_destroy github.com/splizard/godot.c__ZN6VectorIhED1Ev
 func bytes_destroy(self unsafe.Pointer)
 
-//go:linkname int32s_destroy godot.c__ZN6VectorIiED1Ev
+//go:linkname int32s_destroy github.com/splizard/godot.c__ZN6VectorIiED1Ev
 func int32s_destroy(self unsafe.Pointer)
 
-//go:linkname int64s_destroy godot.c__ZN6VectorIlED1Ev
+//go:linkname int64s_destroy github.com/splizard/godot.c__ZN6VectorIlED1Ev
 func int64s_destroy(self unsafe.Pointer)
 
-//go:linkname float32s_destroy godot.c__ZN6VectorIfED1Ev
+//go:linkname float32s_destroy github.com/splizard/godot.c__ZN6VectorIfED1Ev
 func float32s_destroy(self unsafe.Pointer)
 
-//go:linkname float64s_destroy godot.c__ZN6VectorIdED1Ev
+//go:linkname float64s_destroy github.com/splizard/godot.c__ZN6VectorIdED1Ev
 func float64s_destroy(self unsafe.Pointer)
 
-//go:linkname strings_destroy godot.c__ZN6VectorI6StringED1Ev
+//go:linkname strings_destroy github.com/splizard/godot.c__ZN6VectorI6StringED1Ev
 func strings_destroy(self unsafe.Pointer)
 
-//go:linkname vector2s_destroy godot.c__ZN6VectorI7Vector2ED1Ev
+//go:linkname vector2s_destroy github.com/splizard/godot.c__ZN6VectorI7Vector2ED1Ev
 func vector2s_destroy(self unsafe.Pointer)
 
-//go:linkname vector3s_destroy godot.c__ZN6VectorI7Vector3ED1Ev
+//go:linkname vector3s_destroy github.com/splizard/godot.c__ZN6VectorI7Vector3ED1Ev
 func vector3s_destroy(self unsafe.Pointer)
 
-//go:linkname colors_destroy godot.c__ZN6VectorI5ColorED1Ev
+//go:linkname colors_destroy github.com/splizard/godot.c__ZN6VectorI5ColorED1Ev
 func colors_destroy(self unsafe.Pointer)
 
-//go:linkname vector4s_destroy godot.c__ZN6VectorI7Vector4ED1Ev
+//go:linkname vector4s_destroy github.com/splizard/godot.c__ZN6VectorI7Vector4ED1Ev
 func vector4s_destroy(self unsafe.Pointer)
 
 // The elements of packed arrays, for writing.
 
-//go:linkname bytes_ptrw godot.c__ZN6VectorIhE4ptrwEv
+//go:linkname bytes_ptrw github.com/splizard/godot.c__ZN6VectorIhE4ptrwEv
 func bytes_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname int32s_ptrw godot.c__ZN6VectorIiE4ptrwEv
+//go:linkname int32s_ptrw github.com/splizard/godot.c__ZN6VectorIiE4ptrwEv
 func int32s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname int64s_ptrw godot.c__ZN6VectorIlE4ptrwEv
+//go:linkname int64s_ptrw github.com/splizard/godot.c__ZN6VectorIlE4ptrwEv
 func int64s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname float32s_ptrw godot.c__ZN6VectorIfE4ptrwEv
+//go:linkname float32s_ptrw github.com/splizard/godot.c__ZN6VectorIfE4ptrwEv
 func float32s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname float64s_ptrw godot.c__ZN6VectorIdE4ptrwEv
+//go:linkname float64s_ptrw github.com/splizard/godot.c__ZN6VectorIdE4ptrwEv
 func float64s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname strings_ptrw godot.c__ZN6VectorI6StringE4ptrwEv
+//go:linkname strings_ptrw github.com/splizard/godot.c__ZN6VectorI6StringE4ptrwEv
 func strings_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname vector2s_ptrw godot.c__ZN6VectorI7Vector2E4ptrwEv
+//go:linkname vector2s_ptrw github.com/splizard/godot.c__ZN6VectorI7Vector2E4ptrwEv
 func vector2s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname vector3s_ptrw godot.c__ZN6VectorI7Vector3E4ptrwEv
+//go:linkname vector3s_ptrw github.com/splizard/godot.c__ZN6VectorI7Vector3E4ptrwEv
 func vector3s_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname colors_ptrw godot.c__ZN6VectorI5ColorE4ptrwEv
+//go:linkname colors_ptrw github.com/splizard/godot.c__ZN6VectorI5ColorE4ptrwEv
 func colors_ptrw(self *packed) unsafe.Pointer
 
-//go:linkname vector4s_ptrw godot.c__ZN6VectorI7Vector4E4ptrwEv
+//go:linkname vector4s_ptrw github.com/splizard/godot.c__ZN6VectorI7Vector4E4ptrwEv
 func vector4s_ptrw(self *packed) unsafe.Pointer
 
 // Strings.
 
-//go:linkname string_resize godot.c__ZN6String20resize_uninitializedEl
+//go:linkname string_resize github.com/splizard/godot.c__ZN6String20resize_uninitializedEl
 func string_resize(self *word, size int64) uint32
 
-//go:linkname string_length godot.c__ZNK6String6lengthEv
+//go:linkname string_length github.com/splizard/godot.c__ZNK6String6lengthEv
 func string_length(self *word) int32
 
-//go:linkname string_ptrw godot.c__ZN6String4ptrwEv
+//go:linkname string_ptrw github.com/splizard/godot.c__ZN6String4ptrwEv
 func string_ptrw(self *word) *uint32
 
-//go:linkname string_append godot.c__ZN6StringpLERKS_
+//go:linkname string_append github.com/splizard/godot.c__ZN6StringpLERKS_
 func string_append(self, other *word) *word
 
-//go:linkname string_append_rune godot.c__ZN6StringpLEDi
+//go:linkname string_append_rune github.com/splizard/godot.c__ZN6StringpLEDi
 func string_append_rune(self *word, r uint32) *word
 
-//go:linkname string_name_new godot.c__ZN10StringNameC1ERK6Stringb
+//go:linkname string_name_new github.com/splizard/godot.c__ZN10StringNameC1ERK6Stringb
 func string_name_new(self, name *word, static uint8)
 
-//go:linkname string_name_copy godot.c__ZN10StringNameC1ERKS_
+//go:linkname string_name_copy github.com/splizard/godot.c__ZN10StringNameC1ERKS_
 func string_name_copy(self, from *word)
 
 // Arrays and dictionaries.
 
-//go:linkname array_at godot.c__ZNK5Array3getEi
+//go:linkname array_at github.com/splizard/godot.c__ZNK5Array3getEi
 func array_at(self *word, index int32) *Variant
 
-//go:linkname array_set godot.c__ZN5Array3setEiRK7Variant
+//go:linkname array_set github.com/splizard/godot.c__ZN5Array3setEiRK7Variant
 func array_set(self *word, index int32, value *Variant)
 
-//go:linkname array_ref godot.c__ZNK5Array4_refERKS_
+//go:linkname array_ref github.com/splizard/godot.c__ZNK5Array4_refERKS_
 func array_ref(self, from *word)
 
-//go:linkname array_set_typed godot.c__ZN5Array9set_typedEjRK10StringNameRK7Variant
+//go:linkname array_set_typed github.com/splizard/godot.c__ZN5Array9set_typedEjRK10StringNameRK7Variant
 func array_set_typed(self *word, vtype uint32, class *word, script *Variant)
 
-//go:linkname dictionary_getptr godot.c__ZNK10Dictionary6getptrERK7Variant
+//go:linkname dictionary_getptr github.com/splizard/godot.c__ZNK10Dictionary6getptrERK7Variant
 func dictionary_getptr(self *word, key *Variant) *Variant
 
-//go:linkname dictionary_set godot.c__ZN10Dictionary3setERK7VariantS2_
+//go:linkname dictionary_set github.com/splizard/godot.c__ZN10Dictionary3setERK7VariantS2_
 func dictionary_set(self *word, key, value *Variant) uint8
 
-//go:linkname dictionary_set_typed godot.c__ZN10Dictionary9set_typedEjRK10StringNameRK7VariantjS2_S5_
+//go:linkname dictionary_set_typed github.com/splizard/godot.c__ZN10Dictionary9set_typedEjRK10StringNameRK7VariantjS2_S5_
 func dictionary_set_typed(self *word, keyType uint32, keyClass *word, keyScript *Variant, valueType uint32, valueClass *word, valueScript *Variant)
 
 // Objects.
 
-//go:linkname class_exists godot.c__ZN7ClassDB12class_existsERK10StringName
+//go:linkname class_exists github.com/splizard/godot.c__ZN7ClassDB12class_existsERK10StringName
 func class_exists(name *word) uint8
 
-//go:linkname class_is_parent godot.c__ZN7ClassDB15is_parent_classERK10StringNameS2_
+//go:linkname class_is_parent github.com/splizard/godot.c__ZN7ClassDB15is_parent_classERK10StringNameS2_
 func class_is_parent(class, inherits *word) uint8
 
-//go:linkname class_instantiate godot.c__ZN7ClassDB52instantiate_without_postinitialization_with_refcountERK10StringName
+//go:linkname class_instantiate github.com/splizard/godot.c__ZN7ClassDB52instantiate_without_postinitialization_with_refcountERK10StringName
 func class_instantiate(name *word) word
 
-//go:linkname class_get_method godot.c__ZN7ClassDB29get_method_with_compatibilityERK10StringNameS2_mPbS3_
+//go:linkname class_get_method github.com/splizard/godot.c__ZN7ClassDB29get_method_with_compatibilityERK10StringNameS2_mPbS3_
 func class_get_method(class, name *word, hash uint64, exists, deprecated *uint8) word
 
-//go:linkname method_call godot.c_gd_method_call
+//go:linkname method_call github.com/splizard/godot.c_gd_method_call
 func method_call(method, object word, args **Variant, count int32, result *Variant, err *Error)
 
-//go:linkname method_get_argument godot.c_gd_method_argument
+//go:linkname method_get_argument github.com/splizard/godot.c_gd_method_argument
 func method_get_argument(method word, argument int32) uint32
 
-//go:linkname object_destroy godot.c__Z9memdeleteI6ObjectEP6Object
+//go:linkname object_destroy github.com/splizard/godot.c__Z9memdeleteI6ObjectEP6Object
 func object_destroy(object word)
 
-//go:linkname object_get_class_name godot.c__ZNK6Object14get_class_nameEv
+//go:linkname object_get_class_name github.com/splizard/godot.c__ZNK6Object14get_class_nameEv
 func object_get_class_name(object word) *word
 
-//go:linkname object_get_instance_id godot.c__ZNK6Object15get_instance_idEv
+//go:linkname object_get_instance_id github.com/splizard/godot.c__ZNK6Object15get_instance_idEv
 func object_get_instance_id(result *uint64, object word)
 
-//go:linkname object_by_id godot.c__ZN8ObjectDB12get_instanceE8ObjectID
+//go:linkname object_by_id github.com/splizard/godot.c__ZN8ObjectDB12get_instanceE8ObjectID
 func object_by_id(id *uint64) word
 
-//go:linkname refcounted_reference godot.c__ZN10RefCounted9referenceEv
+//go:linkname refcounted_reference github.com/splizard/godot.c__ZN10RefCounted9referenceEv
 func refcounted_reference(object word) uint8
 
-//go:linkname engine_singleton godot.c__ZN6Engine13get_singletonEv
+//go:linkname engine_singleton github.com/splizard/godot.c__ZN6Engine13get_singletonEv
 func engine_singleton() word
 
-//go:linkname engine_get_singleton godot.c__ZNK6Engine20get_singleton_objectERK10StringName
+//go:linkname engine_get_singleton github.com/splizard/godot.c__ZNK6Engine20get_singleton_objectERK10StringName
 func engine_get_singleton(engine word, name *word) word
 
-//go:linkname engine_version_info godot.c__ZNK6Engine16get_version_infoEv
+//go:linkname engine_version_info github.com/splizard/godot.c__ZNK6Engine16get_version_infoEv
 func engine_version_info(result *word, engine word)
 
-//go:linkname thread_is_main godot.c__ZN6Thread14is_main_threadEv
+//go:linkname thread_is_main github.com/splizard/godot.c__ZN6Thread14is_main_threadEv
 func thread_is_main() uint8
 
-//go:linkname err_print_error godot.c__Z16_err_print_errorPKcS0_iS0_RK6Stringb16ErrorHandlerType
+//go:linkname err_print_error github.com/splizard/godot.c__Z16_err_print_errorPKcS0_iS0_RK6Stringb16ErrorHandlerType
 func err_print_error(fn, file *int8, line int32, text *int8, message *word, notifyEditor uint8, kind uint32)
 
 // Engine memory, which is memory that C's malloc gives: what is in it is what

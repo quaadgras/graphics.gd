@@ -13,7 +13,11 @@
 //
 //	go run ./internal/tool/cpplinks -engine dir -out dir [-classdb dir]
 //
-// The overlay is out/overlay.json. C++ names are read with c++filt.
+// The overlay is out/overlay.json. C++ names are read with c++filt. The
+// directory of the engine is the one in the build cache that a build of it
+// leaves its Go in, $GOCACHE/gd-cc/*, which has that of every configuration that
+// was built (the editor, a template): what is bound in one of a file's
+// translations only is not called directly, so the overlay is for all of them.
 package main
 
 import (
@@ -102,23 +106,25 @@ func readAPI() error {
 }
 
 var (
-	funcLine = regexp.MustCompile(`^func (c_\w+)\((.*)\)( \S+)? \{$`)
-	bindLine = regexp.MustCompile(`(c__ZN7ClassDB11bind_method\w+)\(c23\.String\("(\w+)"\), &(g_\w+)`)
-	pmfLine  = regexp.MustCompile(`(g_\w+)\.__pfn = fd_(c_\w+)$`)
-	adjLine  = regexp.MustCompile(`(g_\w+)\.__adj = c23\.Long\(([^)]*)\)$`)
-	inLine   = regexp.MustCompile(`^func c_(_ZN\w+)13_bind_methodsEv\(`)
+	funcLine  = regexp.MustCompile(`^func (c_\w+)\((.*)\)( \S+)? \{$`)
+	bindLine  = regexp.MustCompile(`(c__ZN7ClassDB11bind_method\w+)\(c23\.String\("(\w+)"\), &(g_\w+)`)
+	nameLine  = regexp.MustCompile(`c__Z8D_METHOD\w+\(\w+, c23\.String\("(\w+)"`)
+	debugLine = regexp.MustCompile(`(c__ZN7ClassDB11bind_methodI16MethodDefinition\w+)\(&\w+, &(g_\w+)`)
+	pmfLine   = regexp.MustCompile(`(g_\w+)\.__pfn = fd_(c_\w+)$`)
+	adjLine   = regexp.MustCompile(`(g_\w+)\.__adj = c23\.Long\(([^)]*)\)$`)
+	inLine    = regexp.MustCompile(`^func c_(_ZN\w+)13_bind_methodsEv\(`)
 )
 
 // readEngine reads the translated engine's files.
 func readEngine() error {
-	files, err := filepath.Glob(filepath.Join(*engineDir, "w_*.go"))
+	files, err := filepath.Glob(filepath.Join(*engineDir, "*.go"))
 	if err != nil {
 		return err
 	}
 	if len(files) == 0 {
 		return fmt.Errorf("%s has no translated files", *engineDir)
 	}
-	type bound struct{ class, method, template, pmf string }
+	type bound struct{ class, method, template, pmf, file string }
 	var found []bound
 	pmfs := make(map[string]string)
 	adjusted := make(map[string]bool)
@@ -129,21 +135,29 @@ func readEngine() error {
 		}
 		lines := bufio.NewScanner(f)
 		lines.Buffer(make([]byte, 1<<20), 1<<28)
-		class := ""
+		class, method := "", ""
 		for lines.Scan() {
 			line := lines.Text()
 			switch {
 			case strings.HasPrefix(line, "func "):
-				class = ""
+				class, method = "", ""
 				if m := inLine.FindStringSubmatch(line); m != nil {
 					class = m[1] + "E"
 				}
 				if m := funcLine.FindStringSubmatch(line); m != nil {
 					functions[m[1]] = function{params: paramTypes(m[2]), result: strings.TrimSpace(m[3])}
 				}
+			case class != "" && strings.Contains(line, "c__Z8D_METHOD"):
+				// The name of the method that is bound next, in a debug build.
+				if m := nameLine.FindStringSubmatch(line); m != nil {
+					method = m[1]
+				}
 			case class != "" && strings.Contains(line, "bind_methodI"):
-				if m := bindLine.FindStringSubmatch(line); m != nil {
-					found = append(found, bound{class, m[2], m[1], m[3]})
+				if m := debugLine.FindStringSubmatch(line); m != nil && method != "" {
+					found = append(found, bound{class, method, m[1], m[2], source(file)})
+					method = ""
+				} else if m := bindLine.FindStringSubmatch(line); m != nil {
+					found = append(found, bound{class, m[2], m[1], m[3], source(file)})
 				}
 			case strings.Contains(line, ".__pfn = fd_"):
 				if m := pmfLine.FindStringSubmatch(line); m != nil {
@@ -160,6 +174,14 @@ func readEngine() error {
 			return err
 		}
 	}
+	// How many translations there are of each file, and bind each method.
+	translations, binds := make(map[string]int), make(map[bound]int)
+	for _, file := range files {
+		translations[source(file)]++
+	}
+	for _, b := range found {
+		binds[bound{class: b.class, method: b.method, file: b.file}]++
+	}
 	var names []string
 	for _, b := range found {
 		names = append(names, strings.TrimPrefix(b.template, "c_"), b.class)
@@ -169,6 +191,9 @@ func readEngine() error {
 		return err
 	}
 	for i, b := range found {
+		if binds[bound{class: b.class, method: b.method, file: b.file}] < translations[b.file] {
+			continue // not in every configuration
+		}
 		symbol, ok := pmfs[b.pmf]
 		if !ok || adjusted[b.pmf] || strings.HasPrefix(symbol, "c_w_") {
 			continue
@@ -181,6 +206,16 @@ func readEngine() error {
 		bindings[class+"."+b.method] = &binding{symbol: symbol, result: result, params: params}
 	}
 	return nil
+}
+
+// source returns what the translations of a file have in common in their names,
+// which end with a hash of what they were translated with.
+func source(file string) string {
+	name := strings.TrimSuffix(filepath.Base(file), ".go")
+	if i := strings.LastIndexByte(name, '_'); i >= 0 {
+		name = name[:i]
+	}
+	return name
 }
 
 // className returns the last part of a mangled class name.
@@ -584,7 +619,7 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 			if written {
 				returns = ""
 			}
-			fmt.Fprintf(&decls, "\n//go:linkname %s godot.%s\nfunc %s(%s) %s\n", link, bound.symbol, link, strings.Join(declaration, ", "), returns)
+			fmt.Fprintf(&decls, "\n//go:linkname %s github.com/splizard/godot.%s\nfunc %s(%s) %s\n", link, bound.symbol, link, strings.Join(declaration, ", "), returns)
 		}
 		for _, call := range calls {
 			self, _, _ := shaped(call, text)

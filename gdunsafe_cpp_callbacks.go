@@ -2,7 +2,7 @@
 
 package gdunsafe
 
-// What the engine calls in the cpp build, as internal/engine's gdunsafe.cpp
+// What the engine calls in the cpp build, as the engine's compiler_gd/gdunsafe.cpp
 // declares it.
 
 import (
@@ -17,7 +17,7 @@ func variantsAt(args **Variant, count int64) Variants {
 
 // Lifecycle.
 
-//go:linkname on_engine_init godot.c_gd_on_engine_init
+//go:linkname on_engine_init github.com/splizard/godot.c_gd_on_engine_init
 func on_engine_init(level uint32) {
 	threadcheck.Mark()
 	if extension != nil {
@@ -25,7 +25,7 @@ func on_engine_init(level uint32) {
 	}
 }
 
-//go:linkname on_engine_exit godot.c_gd_on_engine_exit
+//go:linkname on_engine_exit github.com/splizard/godot.c_gd_on_engine_exit
 func on_engine_exit(level uint32) {
 	threadcheck.Mark()
 	if extension != nil {
@@ -33,7 +33,7 @@ func on_engine_exit(level uint32) {
 	}
 }
 
-//go:linkname on_first_frame godot.c_gd_on_first_frame
+//go:linkname on_first_frame github.com/splizard/godot.c_gd_on_first_frame
 func on_first_frame() {
 	threadcheck.Mark()
 	if extension != nil {
@@ -41,7 +41,7 @@ func on_first_frame() {
 	}
 }
 
-//go:linkname on_every_frame godot.c_gd_on_every_frame
+//go:linkname on_every_frame github.com/splizard/godot.c_gd_on_every_frame
 func on_every_frame() {
 	threadcheck.Mark()
 	if extension != nil {
@@ -49,7 +49,7 @@ func on_every_frame() {
 	}
 }
 
-//go:linkname on_final_frame godot.c_gd_on_final_frame
+//go:linkname on_final_frame github.com/splizard/godot.c_gd_on_final_frame
 func on_final_frame() {
 	threadcheck.Mark()
 	if extension != nil {
@@ -59,7 +59,7 @@ func on_final_frame() {
 
 // Classes.
 
-//go:linkname on_class_create godot.c_gd_on_class_create
+//go:linkname on_class_create github.com/splizard/godot.c_gd_on_class_create
 func on_class_create(id uint64, notify uint8) word {
 	threadcheck.Mark()
 	if byID(token(id)) {
@@ -68,7 +68,7 @@ func on_class_create(id uint64, notify uint8) word {
 	return classes.Get(untagged(token(id))).Create(notify != 0).raw
 }
 
-//go:linkname on_class_virtual godot.c_gd_on_class_virtual
+//go:linkname on_class_virtual github.com/splizard/godot.c_gd_on_class_virtual
 func on_class_virtual(id uint64, method *word, hash uint32) uint64 {
 	threadcheck.Mark()
 	name := StringName{raw: *method}
@@ -89,7 +89,7 @@ func on_class_virtual(id uint64, method *word, hash uint32) uint64 {
 
 // Instances.
 
-//go:linkname on_instance_set godot.c_gd_on_instance_set
+//go:linkname on_instance_set github.com/splizard/godot.c_gd_on_instance_set
 func on_instance_set(instance uint64, property *word, value *Variant) uint8 {
 	threadcheck.Mark()
 	name := StringName{raw: *property}
@@ -99,7 +99,7 @@ func on_instance_set(instance uint64, property *word, value *Variant) uint8 {
 	return bool8(instances.Get(untagged(token(instance))).Set(name, *value))
 }
 
-//go:linkname on_instance_get godot.c_gd_on_instance_get
+//go:linkname on_instance_get github.com/splizard/godot.c_gd_on_instance_get
 func on_instance_get(instance uint64, property *word, result *Variant) uint8 {
 	threadcheck.Mark()
 	var v Variant
@@ -115,7 +115,7 @@ func on_instance_get(instance uint64, property *word, result *Variant) uint8 {
 	return bool8(ok)
 }
 
-//go:linkname on_instance_property_list godot.c_gd_on_instance_property_list
+//go:linkname on_instance_property_list github.com/splizard/godot.c_gd_on_instance_property_list
 func on_instance_property_list(instance uint64) word {
 	threadcheck.Mark()
 	if byID(token(instance)) {
@@ -124,7 +124,7 @@ func on_instance_property_list(instance uint64) word {
 	return instances.Get(untagged(token(instance))).PropertyList().raw
 }
 
-//go:linkname on_instance_property_has_default godot.c_gd_on_instance_property_has_default
+//go:linkname on_instance_property_has_default github.com/splizard/godot.c_gd_on_instance_property_has_default
 func on_instance_property_has_default(instance uint64, property *word) uint8 {
 	threadcheck.Mark()
 	if byID(token(instance)) {
@@ -133,7 +133,7 @@ func on_instance_property_has_default(instance uint64, property *word) uint8 {
 	return bool8(instances.Get(untagged(token(instance))).HasDefault(StringName{raw: *property}))
 }
 
-//go:linkname on_instance_property_get_default godot.c_gd_on_instance_property_get_default
+//go:linkname on_instance_property_get_default github.com/splizard/godot.c_gd_on_instance_property_get_default
 func on_instance_property_get_default(instance uint64, property *word, result *Variant) uint8 {
 	threadcheck.Mark()
 	var v Variant
@@ -149,7 +149,7 @@ func on_instance_property_get_default(instance uint64, property *word, result *V
 	return bool8(ok)
 }
 
-//go:linkname on_instance_property_validation godot.c_gd_on_instance_property_validation
+//go:linkname on_instance_property_validation github.com/splizard/godot.c_gd_on_instance_property_validation
 func on_instance_property_validation(instance uint64, info word) uint8 {
 	threadcheck.Mark()
 	property := propertyInfo(info)
@@ -166,7 +166,7 @@ func on_instance_property_validation(instance uint64, info word) uint8 {
 	return bool8(ok)
 }
 
-//go:linkname on_instance_notification godot.c_gd_on_instance_notification
+//go:linkname on_instance_notification github.com/splizard/godot.c_gd_on_instance_notification
 func on_instance_notification(instance uint64, what int32, reversed uint8) {
 	threadcheck.Mark()
 	if byID(token(instance)) {
@@ -176,7 +176,7 @@ func on_instance_notification(instance uint64, what int32, reversed uint8) {
 	instances.Get(untagged(token(instance))).Notification(what, reversed != 0)
 }
 
-//go:linkname on_instance_to_string godot.c_gd_on_instance_to_string
+//go:linkname on_instance_to_string github.com/splizard/godot.c_gd_on_instance_to_string
 func on_instance_to_string(instance uint64, result *word) uint8 {
 	threadcheck.Mark()
 	var s String
@@ -192,7 +192,7 @@ func on_instance_to_string(instance uint64, result *word) uint8 {
 	return 1
 }
 
-//go:linkname on_instance_reference godot.c_gd_on_instance_reference
+//go:linkname on_instance_reference github.com/splizard/godot.c_gd_on_instance_reference
 func on_instance_reference(instance uint64, increment uint8) {
 	threadcheck.Mark()
 	if byID(token(instance)) {
@@ -202,7 +202,7 @@ func on_instance_reference(instance uint64, increment uint8) {
 	instances.Get(untagged(token(instance))).Reference(increment != 0)
 }
 
-//go:linkname on_instance_free godot.c_gd_on_instance_free
+//go:linkname on_instance_free github.com/splizard/godot.c_gd_on_instance_free
 func on_instance_free(instance uint64) {
 	threadcheck.Mark()
 	if byID(token(instance)) {
@@ -215,7 +215,7 @@ func on_instance_free(instance uint64) {
 	instances.Del(untagged(token(instance)))
 }
 
-//go:linkname on_instance_virtual_call godot.c_gd_on_instance_virtual_call
+//go:linkname on_instance_virtual_call github.com/splizard/godot.c_gd_on_instance_virtual_call
 func on_instance_virtual_call(instance, function uint64, args *unsafe.Pointer, result unsafe.Pointer) {
 	threadcheck.Mark()
 	first, dest := PointerTo[Pointer]{unsafe.Pointer(args)}, MutablePointer{result}
@@ -226,7 +226,7 @@ func on_instance_virtual_call(instance, function uint64, args *unsafe.Pointer, r
 	functions.Get(untagged(token(function))).PointerCall(instances.Get(untagged(token(instance))), first, dest)
 }
 
-//go:linkname on_instance_checked_call godot.c_gd_on_instance_checked_call
+//go:linkname on_instance_checked_call github.com/splizard/godot.c_gd_on_instance_checked_call
 func on_instance_checked_call(instance, function uint64, args *unsafe.Pointer, result unsafe.Pointer) {
 	threadcheck.Mark()
 	first, dest := PointerTo[Pointer]{unsafe.Pointer(args)}, MutablePointer{result}
@@ -237,7 +237,7 @@ func on_instance_checked_call(instance, function uint64, args *unsafe.Pointer, r
 	functions.Get(untagged(token(function))).PointerCall(instances.Get(untagged(token(instance))), first, dest)
 }
 
-//go:linkname on_instance_dynamic_call godot.c_gd_on_instance_dynamic_call
+//go:linkname on_instance_dynamic_call github.com/splizard/godot.c_gd_on_instance_dynamic_call
 func on_instance_dynamic_call(instance, function uint64, count int64, args **Variant, result *Variant, err *Error) {
 	threadcheck.Mark()
 	if byID(token(function)) {
@@ -249,19 +249,19 @@ func on_instance_dynamic_call(instance, function uint64, count int64, args **Var
 
 // Callables.
 
-//go:linkname on_callable_call godot.c_gd_on_callable_call
+//go:linkname on_callable_call github.com/splizard/godot.c_gd_on_callable_call
 func on_callable_call(id uint64, count int64, args **Variant, result *Variant, err *Error) {
 	threadcheck.Mark()
 	*result, *err = callables.Get(token(id)).Call(variantsAt(args, count))
 }
 
-//go:linkname on_callable_is_valid godot.c_gd_on_callable_is_valid
+//go:linkname on_callable_is_valid github.com/splizard/godot.c_gd_on_callable_is_valid
 func on_callable_is_valid(id uint64) uint8 {
 	threadcheck.Mark()
 	return bool8(callables.Get(token(id)).IsValid())
 }
 
-//go:linkname on_callable_free godot.c_gd_on_callable_free
+//go:linkname on_callable_free github.com/splizard/godot.c_gd_on_callable_free
 func on_callable_free(id uint64) {
 	threadcheck.Mark()
 	if freed, ok := callables.Get(token(id)).(interface{ Free() }); ok {
@@ -270,25 +270,25 @@ func on_callable_free(id uint64) {
 	callables.Del(token(id))
 }
 
-//go:linkname on_callable_hash godot.c_gd_on_callable_hash
+//go:linkname on_callable_hash github.com/splizard/godot.c_gd_on_callable_hash
 func on_callable_hash(id uint64) uint32 {
 	threadcheck.Mark()
 	return callables.Get(token(id)).Hash()
 }
 
-//go:linkname on_callable_equal godot.c_gd_on_callable_equal
+//go:linkname on_callable_equal github.com/splizard/godot.c_gd_on_callable_equal
 func on_callable_equal(a, b uint64) uint8 {
 	threadcheck.Mark()
 	return bool8(callables.Get(token(a)).Compare(callables.Get(token(b))) == 0)
 }
 
-//go:linkname on_callable_less_than godot.c_gd_on_callable_less_than
+//go:linkname on_callable_less_than github.com/splizard/godot.c_gd_on_callable_less_than
 func on_callable_less_than(a, b uint64) uint8 {
 	threadcheck.Mark()
 	return bool8(callables.Get(token(a)).Compare(callables.Get(token(b))) < 0)
 }
 
-//go:linkname on_callable_to_string godot.c_gd_on_callable_to_string
+//go:linkname on_callable_to_string github.com/splizard/godot.c_gd_on_callable_to_string
 func on_callable_to_string(id uint64, result *word) uint8 {
 	threadcheck.Mark()
 	s := callables.Get(token(id)).EngineString()
@@ -299,7 +299,7 @@ func on_callable_to_string(id uint64, result *word) uint8 {
 	return 1
 }
 
-//go:linkname on_callable_argument_count godot.c_gd_on_callable_argument_count
+//go:linkname on_callable_argument_count github.com/splizard/godot.c_gd_on_callable_argument_count
 func on_callable_argument_count(id uint64) int64 {
 	threadcheck.Mark()
 	return int64(callables.Get(token(id)).ArgumentCount())

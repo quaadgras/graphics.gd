@@ -3,8 +3,8 @@
 package gdunsafe
 
 // What the program and the engine have of each other in the cpp build: the
-// engine's start, and the program's classes and callables. internal/engine's
-// gdunsafe.cpp has the engine's side, which is part of the package godot. The
+// engine's start, and the program's classes and callables. compiler_gd/gdunsafe.cpp
+// of the engine's module has the engine's side. The
 // engine calls the program by functions that are only declared there, and that
 // are defined here, by the name that they have there.
 
@@ -12,16 +12,16 @@ import "unsafe"
 
 // Starting the engine, which graphics.gd/startup links to.
 
-//go:linkname engine_new godot.c_gd_engine_new
+//go:linkname engine_new github.com/splizard/godot.c_gd_engine_new
 func engine_new(argc int32, argv **int8) word
 
-//go:linkname engine_start godot.c_gd_engine_start
+//go:linkname engine_start github.com/splizard/godot.c_gd_engine_start
 func engine_start(engine word) uint8
 
-//go:linkname engine_iteration godot.c_gd_engine_iteration
+//go:linkname engine_iteration github.com/splizard/godot.c_gd_engine_iteration
 func engine_iteration(engine word) uint8
 
-//go:linkname engine_free godot.c_gd_engine_free
+//go:linkname engine_free github.com/splizard/godot.c_gd_engine_free
 func engine_free(engine word)
 
 // engineNew returns the engine's instance (see classdb/Startup), or null if it
@@ -45,37 +45,37 @@ func engineFree(engine Object) { engine_free(engine.raw) }
 
 // Property and method lists.
 
-//go:linkname properties_new godot.c_gd_properties_new
+//go:linkname properties_new github.com/splizard/godot.c_gd_properties_new
 func properties_new(capacity int64) word
 
-//go:linkname properties_push godot.c_gd_properties_push
+//go:linkname properties_push github.com/splizard/godot.c_gd_properties_push
 func properties_push(list word, vtype uint32, name, class *word, hint uint32, hintString *word, usage, meta uint32)
 
-//go:linkname properties_free godot.c_gd_properties_free
+//go:linkname properties_free github.com/splizard/godot.c_gd_properties_free
 func properties_free(list word)
 
-//go:linkname properties_type godot.c_gd_properties_type
+//go:linkname properties_type github.com/splizard/godot.c_gd_properties_type
 func properties_type(list word) uint32
 
-//go:linkname properties_hint godot.c_gd_properties_hint
+//go:linkname properties_hint github.com/splizard/godot.c_gd_properties_hint
 func properties_hint(list word) uint32
 
-//go:linkname properties_usage godot.c_gd_properties_usage
+//go:linkname properties_usage github.com/splizard/godot.c_gd_properties_usage
 func properties_usage(list word) uint32
 
-//go:linkname properties_text godot.c_gd_properties_text
+//go:linkname properties_text github.com/splizard/godot.c_gd_properties_text
 func properties_text(list word, name, class, hintString *word)
 
-//go:linkname properties_set godot.c_gd_properties_set
+//go:linkname properties_set github.com/splizard/godot.c_gd_properties_set
 func properties_set(list word, vtype uint32, name, class *word, hint uint32, hintString *word, usage uint32)
 
-//go:linkname methods_new godot.c_gd_methods_new
+//go:linkname methods_new github.com/splizard/godot.c_gd_methods_new
 func methods_new(capacity int64) word
 
-//go:linkname methods_push godot.c_gd_methods_push
+//go:linkname methods_push github.com/splizard/godot.c_gd_methods_push
 func methods_push(list word, name *word, function uint64, flags uint32, result, args word, defaultCount int64, defaults **Variant)
 
-//go:linkname methods_free godot.c_gd_methods_free
+//go:linkname methods_free github.com/splizard/godot.c_gd_methods_free
 func methods_free(list word)
 
 func gd_property_list_new(capacity int64) word { return properties_new(capacity) }
@@ -127,37 +127,37 @@ func gd_method_list_free(list word) { methods_free(list) }
 
 // Classes.
 
-//go:linkname class_register godot.c_gd_class_register
+//go:linkname class_register github.com/splizard/godot.c_gd_class_register
 func class_register(name, parent *word, id uint64, isVirtual, isAbstract, isExposed, isRuntime uint8, icon *word)
 
-//go:linkname class_unregister godot.c_gd_class_unregister
+//go:linkname class_unregister github.com/splizard/godot.c_gd_class_unregister
 func class_unregister(name *word)
 
-//go:linkname class_register_methods godot.c_gd_class_register_methods
+//go:linkname class_register_methods github.com/splizard/godot.c_gd_class_register_methods
 func class_register_methods(name *word, list word)
 
-//go:linkname class_register_virtual godot.c_gd_class_register_virtual
+//go:linkname class_register_virtual github.com/splizard/godot.c_gd_class_register_virtual
 func class_register_virtual(name, method *word, flags uint32, result, args word)
 
-//go:linkname class_register_constant godot.c_gd_class_register_constant
+//go:linkname class_register_constant github.com/splizard/godot.c_gd_class_register_constant
 func class_register_constant(name, enum, constant *word, value int64, bitfield uint8)
 
-//go:linkname class_register_property godot.c_gd_class_register_property
+//go:linkname class_register_property github.com/splizard/godot.c_gd_class_register_property
 func class_register_property(name *word, property word, setter, getter *word, index int64)
 
-//go:linkname class_register_group godot.c_gd_class_register_group
+//go:linkname class_register_group github.com/splizard/godot.c_gd_class_register_group
 func class_register_group(name, group, prefix *word, sub uint8)
 
-//go:linkname class_register_signal godot.c_gd_class_register_signal
+//go:linkname class_register_signal github.com/splizard/godot.c_gd_class_register_signal
 func class_register_signal(name, signal *word, args word)
 
-//go:linkname instance_assign godot.c_gd_instance_assign
+//go:linkname instance_assign github.com/splizard/godot.c_gd_instance_assign
 func instance_assign(object word, class *word, id uint64)
 
-//go:linkname instance_id godot.c_gd_instance_id
+//go:linkname instance_id github.com/splizard/godot.c_gd_instance_id
 func instance_id(object word) uint64
 
-//go:linkname ref_assign godot.c_gd_ref_assign
+//go:linkname ref_assign github.com/splizard/godot.c_gd_ref_assign
 func ref_assign(ref unsafe.Pointer, object word)
 
 func gd_class_register(name word, parent word, id token, is_virtual bool, is_abstract bool, is_exposed bool, is_runtime bool, icon_path word) {
@@ -203,10 +203,10 @@ func gd_ref_set(ref MutablePointer, object word) { ref_assign(ref.raw, object) }
 
 // Callables.
 
-//go:linkname callable_make godot.c_gd_callable_make
+//go:linkname callable_make github.com/splizard/godot.c_gd_callable_make
 func callable_make(result *callableWords, id, object uint64)
 
-//go:linkname callable_id godot.c_gd_callable_id
+//go:linkname callable_id github.com/splizard/godot.c_gd_callable_id
 func callable_id(callable *callableWords) uint64
 
 func gd_callable_new(id token, object_id uint64, result *Callable) {
