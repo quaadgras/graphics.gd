@@ -2,8 +2,11 @@ package variant
 
 import (
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"math"
+	"reflect"
+	"strings"
 	"unsafe"
 
 	"graphics.gd/variant/AABB"
@@ -12,448 +15,339 @@ import (
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/Plane"
+	"graphics.gd/variant/Projection"
 	"graphics.gd/variant/Quaternion"
+	"graphics.gd/variant/RID"
 	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
 	"graphics.gd/variant/String"
 	"graphics.gd/variant/Transform2D"
 	"graphics.gd/variant/Transform3D"
 	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
 	"graphics.gd/variant/Vector3"
+	"graphics.gd/variant/Vector3i"
+	"graphics.gd/variant/Vector4"
+	"graphics.gd/variant/Vector4i"
 )
 
-type decodable interface {
-	uint8 | uint16 | uint32 | uint64 | int8 | int16 | int32 | int64 | float32 | float64 |
-		Vector2.XY | Rect2.PositionSize | Vector3.XYZ | Transform2D.OriginXY | Plane.NormalD | Quaternion.IJKX |
-		AABB.PositionSize | Basis.XYZ | Transform3D.BasisOrigin | Color.RGBA
+var errShort = errors.New("variant.Unmarshal: unexpected end of data")
+
+// decoder reads the engine's binary serialization of a variant (see
+// encode.go) from the front of data.
+type decoder struct {
+	data []byte
+	read int // bytes read so far
+	err  error
 }
 
-func decode[T decodable](data []byte) (T, error) {
-	if unsafe.Sizeof([1]T{}[0]) > uintptr(len(data)) {
-		return [1]T{}[0], fmt.Errorf("decode: data too short for type %T", [1]T{}[0])
+// take returns the next n bytes, nil if there are not that many.
+func (d *decoder) take(n int) []byte {
+	if d.err != nil {
+		return nil
 	}
-	return *(*T)(unsafe.Pointer(&data[0])), nil
+	if n < 0 || n > len(d.data) {
+		d.err = errShort
+		return nil
+	}
+	taken := d.data[:n]
+	d.data = d.data[n:]
+	d.read += n
+	return taken
 }
 
-// decodeReals decodes a T that is made of reals, which are 64-bit floats in
-// the data if its header's flags say so, and 32-bit floats otherwise: either
-// way they are converted to the precision that this program has.
-func decodeReals[T decodable](data []byte, flags uint32) (T, error) {
-	var result T
-	wide := flags&encodeFlag64 != 0
-	if wide == (unsafe.Sizeof(Float.X(0)) == 8) {
-		return decode[T](data)
+func (d *decoder) uint32() uint32 {
+	if b := d.take(4); b != nil {
+		return binary.LittleEndian.Uint32(b)
 	}
-	if sizeReals[T](flags) > uintptr(len(data)) {
-		return result, fmt.Errorf("decode: data too short for type %T", result)
+	return 0
+}
+
+func (d *decoder) uint64() uint64 {
+	if b := d.take(8); b != nil {
+		return binary.LittleEndian.Uint64(b)
 	}
-	reals := unsafe.Slice((*Float.X)(unsafe.Pointer(&result)), unsafe.Sizeof(result)/unsafe.Sizeof(Float.X(0)))
-	for i := range reals {
-		if wide {
-			reals[i] = Float.X(math.Float64frombits(binary.LittleEndian.Uint64(data[i*8:])))
+	return 0
+}
+
+// padding skips to a multiple of four bytes, after length of them.
+func (d *decoder) padding(length int) {
+	if length%4 != 0 {
+		d.take(4 - length%4)
+	}
+}
+
+// string reads a string: its length, its bytes and padding.
+func (d *decoder) string() string {
+	length := int(d.uint32())
+	s := string(d.take(length))
+	d.padding(length)
+	return s
+}
+
+// length reads a number of elements, each of which takes at least size
+// bytes of what is left: a length that the data cannot hold is an error,
+// before anything is allocated for it.
+func (d *decoder) length(size int) int {
+	length := int(d.uint32() &^ sharedContainer)
+	if d.err == nil && length > len(d.data)/size {
+		d.err = errShort
+		return 0
+	}
+	return length
+}
+
+// memory reads a T that is laid out in memory as it is encoded.
+func memory[T any](d *decoder) (value T) {
+	if b := d.take(int(unsafe.Sizeof(value))); b != nil && len(b) > 0 {
+		copy(unsafe.Slice((*byte)(unsafe.Pointer(&value)), len(b)), b)
+	}
+	return value
+}
+
+// reals reads a T that is made of reals, which are 64-bit floats in the
+// data if the flags say so and 32-bit floats otherwise: either way they are
+// converted to the precision that this program has.
+func reals[T any](d *decoder, flags uint32) (value T) {
+	if (flags&encodeFlag64 != 0) == (unsafe.Sizeof(Float.X(0)) == 8) {
+		return memory[T](d)
+	}
+	into := unsafe.Slice((*Float.X)(unsafe.Pointer(&value)), unsafe.Sizeof(value)/unsafe.Sizeof(Float.X(0)))
+	for i := range into {
+		if flags&encodeFlag64 != 0 {
+			into[i] = Float.X(math.Float64frombits(d.uint64()))
 		} else {
-			reals[i] = Float.X(math.Float32frombits(binary.LittleEndian.Uint32(data[i*4:])))
+			into[i] = Float.X(math.Float32frombits(d.uint32()))
 		}
 	}
-	return result, nil
+	return value
 }
 
-// sizeReals returns the size in the data of a T that is made of reals.
-func sizeReals[T decodable](flags uint32) uintptr {
-	count := unsafe.Sizeof([1]T{}[0]) / unsafe.Sizeof(Float.X(0))
+// packed reads a length and that many Ts, each laid out in memory as it is
+// encoded.
+func packed[T any](d *decoder) []T {
+	values := make([]T, d.length(int(unsafe.Sizeof([1]T{}[0]))))
+	if size := len(values) * int(unsafe.Sizeof([1]T{}[0])); size > 0 {
+		copy(unsafe.Slice((*byte)(unsafe.Pointer(unsafe.SliceData(values))), size), d.take(size))
+	}
+	return values
+}
+
+// packedReals reads a length and that many Ts, each made of reals.
+func packedReals[T any](d *decoder, flags uint32) []T {
+	if (flags&encodeFlag64 != 0) == (unsafe.Sizeof(Float.X(0)) == 8) {
+		return packed[T](d)
+	}
+	count := int(unsafe.Sizeof([1]T{}[0]) / unsafe.Sizeof(Float.X(0)))
+	width := 4
 	if flags&encodeFlag64 != 0 {
-		return count * 8
+		width = 8
 	}
-	return count * 4
+	values := make([]T, d.length(count*width))
+	for i := range values {
+		values[i] = reals[T](d, flags)
+	}
+	return values
 }
 
-func decodePacked[T decodable](data []byte) ([]T, error) {
-	if len(data) < 4 {
-		return nil, fmt.Errorf("decodePacked: data too short for length")
+// containerType skips what a typed array or dictionary says its elements
+// are, which nothing here keeps.
+func (d *decoder) containerType(kind uint32) {
+	switch kind & containerKindMask {
+	case containerKindBuiltin:
+		d.uint32()
+	case containerKindClassName, containerKindScript:
+		d.string()
 	}
-	length, err := decode[uint32](data)
-	if err != nil {
-		return nil, err
-	}
-	if uint32(len(data)) < 4+length*uint32(unsafe.Sizeof([1]T{}[0])) {
-		return nil, fmt.Errorf("decodePacked: data too short for packed array of type %T", [1]T{}[0])
-	}
-	return *(*[]T)(unsafe.Pointer(&data[4])), nil
 }
 
-// DecodeString decodes a length-prefixed string from the bytes starting at offset. Fails if the byte count is
-// insufficient. Returns an empty string if a valid string can't be decoded.
-func decodeString(data []byte) (string, error) {
-	length, err := decode[uint32](data)
-	if err != nil {
-		return "", err
+func (d *decoder) nodePath() Path.ToNode {
+	first := d.uint32()
+	if first&nodePathNames == 0 {
+		// the old format: the path as a string, of this length.
+		s := string(d.take(int(first)))
+		d.padding(int(first))
+		return Path.ToNode(String.New(s))
 	}
-	if length > uint32(len(data)) {
-		return "", fmt.Errorf("decodeString: data too short for string of length %d", length)
+	names := int(first &^ nodePathNames)
+	subnames := int(d.uint32())
+	absolute := d.uint32()&1 != 0
+	var path strings.Builder
+	if absolute {
+		path.WriteByte('/')
 	}
-	return string(data[4 : 4+length]), nil
+	for i := 0; i < names && d.err == nil; i++ {
+		if i > 0 {
+			path.WriteByte('/')
+		}
+		path.WriteString(d.string())
+	}
+	for i := 0; i < subnames && d.err == nil; i++ {
+		path.WriteByte(':')
+		path.WriteString(d.string())
+	}
+	return Path.ToNode(String.New(path.String()))
 }
 
-const (
-	typeNull = iota
-	typeBool
-	typeInteger
-	typeFloat
-	typeString
-	typeVector2
-	typeRect2
-	typeVector3
-	typeTransform2D
-	typePlane
-	typeQuaternion
-	typeAABB
-	typeBasis
-	typeTransform3D
-	typeColor
-	typeNodePath
-	typeRID
-	typeObject
-	typeDictionary
-	typeArray
-	typeRawArray
-	typeInt32Array
-	typeInt64Array
-	typeFloat32Array
-	typeFloat64Array
-	typeStringArray
-	typeVector2Array
-	typeVector3Array
-	typeColorArray
-)
+// value reads one variant.
+func (d *decoder) value() any {
+	header := d.uint32()
+	if d.err != nil {
+		return nil
+	}
+	flags := header &^ 0xFFFF
+	switch vtype := Type(header & 0xFF); vtype {
+	case TypeNil:
+		return nil
+	case TypeBool:
+		return d.uint32() != 0
+	case TypeInt:
+		if flags&encodeFlag64 != 0 {
+			return int64(d.uint64())
+		}
+		return int64(int32(d.uint32()))
+	case TypeFloat:
+		if flags&encodeFlag64 != 0 {
+			return math.Float64frombits(d.uint64())
+		}
+		return float64(math.Float32frombits(d.uint32()))
+	case TypeString:
+		return d.string()
+	case TypeVector2:
+		return reals[Vector2.XY](d, flags)
+	case TypeVector2i:
+		return memory[Vector2i.XY](d)
+	case TypeRect2:
+		return reals[Rect2.PositionSize](d, flags)
+	case TypeRect2i:
+		return memory[Rect2i.PositionSize](d)
+	case TypeVector3:
+		return reals[Vector3.XYZ](d, flags)
+	case TypeVector3i:
+		return memory[Vector3i.XYZ](d)
+	case TypeTransform2D:
+		return reals[Transform2D.OriginXY](d, flags)
+	case TypeVector4:
+		return reals[Vector4.XYZW](d, flags)
+	case TypeVector4i:
+		return memory[Vector4i.XYZW](d)
+	case TypePlane:
+		return reals[Plane.NormalD](d, flags)
+	case TypeQuaternion:
+		return reals[Quaternion.IJKX](d, flags)
+	case TypeAABB:
+		return reals[AABB.PositionSize](d, flags)
+	case TypeBasis:
+		// a basis is encoded by row, and held here by column.
+		return Basis.Transposed(reals[Basis.XYZ](d, flags))
+	case TypeTransform3D:
+		transform := reals[Transform3D.BasisOrigin](d, flags)
+		transform.Basis = Basis.Transposed(transform.Basis)
+		return transform
+	case TypeProjection:
+		return reals[Projection.XYZW](d, flags)
+	case TypeColor:
+		return memory[Color.RGBA](d) // 32-bit floats, whatever the precision
+	case TypeStringName:
+		return String.Name(String.New(d.string()))
+	case TypeNodePath:
+		return d.nodePath()
+	case TypeRID:
+		return RID.Any(d.uint64())
+	case TypeObject:
+		// an object cannot be made here: what was encoded of it is skipped.
+		if flags&encodeFlagObjectAsID != 0 {
+			d.uint64()
+			return nil
+		}
+		if class := d.string(); class == "" {
+			return nil
+		}
+		for range d.length(8) {
+			d.string()
+			d.value()
+		}
+		return nil
+	case TypeCallable:
+		return nil // nothing is encoded of a callable
+	case TypeSignal:
+		d.string()
+		d.uint64()
+		return nil
+	case TypeDictionary:
+		d.containerType(flags >> 16)
+		d.containerType(flags >> 18)
+		length := d.length(8)
+		dictionary := make(map[any]any, length)
+		for i := 0; i < length && d.err == nil; i++ {
+			key := d.value()
+			if key != nil && !reflect.TypeOf(key).Comparable() {
+				d.err = fmt.Errorf("variant.Unmarshal: a %T cannot be the key of a map", key)
+				return nil
+			}
+			dictionary[key] = d.value()
+		}
+		return dictionary
+	case TypeArray:
+		d.containerType(flags >> 16)
+		array := make([]any, d.length(4))
+		for i := 0; i < len(array) && d.err == nil; i++ {
+			array[i] = d.value()
+		}
+		return array
+	case TypePackedByteArray:
+		bytes := packed[byte](d)
+		d.padding(len(bytes))
+		return bytes
+	case TypePackedInt32Array:
+		return packed[int32](d)
+	case TypePackedInt64Array:
+		return packed[int64](d)
+	case TypePackedFloat32Array:
+		return packed[float32](d)
+	case TypePackedFloat64Array:
+		return packed[float64](d)
+	case TypePackedStringArray:
+		strs := make([]string, d.length(4))
+		for i := 0; i < len(strs) && d.err == nil; i++ {
+			// each with its terminator, which its length counts.
+			strs[i], _, _ = strings.Cut(d.string(), "\x00")
+		}
+		return strs
+	case TypePackedVector2Array:
+		return packedReals[Vector2.XY](d, flags)
+	case TypePackedVector3Array:
+		return packedReals[Vector3.XYZ](d, flags)
+	case TypePackedColorArray:
+		return packed[Color.RGBA](d)
+	case TypePackedVector4Array:
+		return packedReals[Vector4.XYZW](d, flags)
+	default:
+		d.err = fmt.Errorf("variant.Unmarshal: unknown type %d", vtype)
+		return nil
+	}
+}
 
-const (
-	encodeFlag64 = 1 << 0
-)
-
-// UnmarshalAny a variant-encoded value from the byte slice.
+// UnmarshalAny decodes a value from the engine's serialization of a variant,
+// what its var_to_bytes returns and [Marshal] does. Integers are int64 and
+// floats float64, an array is a []any, a dictionary a map[any]any and a
+// packed array a slice. Objects, callables and signals decode as nil.
 func UnmarshalAny(data []byte) (any, error) { //gd:bytes_to_var bytes_to_var_with_objects
-	header, err := decode[uint32](data)
-	if err != nil {
-		return nil, err
+	d := decoder{data: data}
+	value := d.value()
+	if d.err != nil {
+		return nil, d.err
 	}
-	vtype := header & 0xFF
-	flags := header >> 16
-	data = data[4:]
-	switch vtype {
-	case typeNull:
-		return nil, nil
-	case typeBool:
-		b, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		return b != 0, nil
-	case typeInteger:
-		if flags&encodeFlag64 != 0 {
-			return decode[int64](data)
-		}
-		return decode[int32](data)
-	case typeFloat:
-		if flags&encodeFlag64 != 0 {
-			return decode[float64](data)
-		}
-		return decode[float32](data)
-	case typeString:
-		return decodeString(data)
-	case typeVector2:
-		return decodeReals[Vector2.XY](data, flags)
-	case typeRect2:
-		return decodeReals[Rect2.PositionSize](data, flags)
-	case typeVector3:
-		return decodeReals[Vector3.XYZ](data, flags)
-	case typeTransform2D:
-		return decodeReals[Transform2D.OriginXY](data, flags)
-	case typePlane:
-		return decodeReals[Plane.NormalD](data, flags)
-	case typeQuaternion:
-		return decodeReals[Quaternion.IJKX](data, flags)
-	case typeAABB:
-		return decodeReals[AABB.PositionSize](data, flags)
-	case typeBasis:
-		return decodeReals[Basis.XYZ](data, flags)
-	case typeTransform3D:
-		return decodeReals[Transform3D.BasisOrigin](data, flags)
-	case typeColor:
-		return decode[Color.RGBA](data)
-	case typeNodePath:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		data = data[4:]
-		if length&0x80000000 != 0 {
-			count := length & 0x7FFFFFFF
-			flags, err := decode[uint32](data)
-			if err != nil {
-				return nil, err
-			}
-			absolute := flags&1 != 0
-			var path Path.ToNode
-			if absolute {
-				path = Path.ToNode(String.New("/"))
-			}
-			for i := uintptr(0); i < uintptr(count); i++ {
-				s, err := decodeString(data)
-				if err != nil {
-					return nil, err
-				}
-				path = String.Append(path, Path.ToNode(String.New(s)))
-				data = data[(len(s)+3)&^3:] // must be multiple of 4 bytes
-			}
-			return path, nil
-		}
-		s, err := decodeString(data)
-		if err != nil {
-			return nil, err
-		}
-		return Path.ToNode(String.New(s)), nil
-	case typeRID:
-		return decode[uint64](data)
-	case typeObject:
-		return nil, nil
-	case typeDictionary:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		var dictionary = make(map[any]any)
-		for i := uintptr(0); i < uintptr(length)&0x7FFFFFFF; i++ {
-			keySize, err := UnmarshalSize(data)
-			if err != nil {
-				return nil, err
-			}
-			valSize, err := UnmarshalSize(data[keySize:])
-			if err != nil {
-				return nil, err
-			}
-			key, err := UnmarshalAny(data)
-			if err != nil {
-				return nil, err
-			}
-			value, err := UnmarshalAny(data[keySize:])
-			if err != nil {
-				return nil, err
-			}
-			dictionary[key] = value
-			data = data[keySize+valSize:]
-		}
-		return dictionary, nil
-	case typeArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		var result = make([]any, length&0x7FFFFFFF)
-		for i := range result {
-			size, err := UnmarshalSize(data)
-			if err != nil {
-				return nil, err
-			}
-			result[i], err = UnmarshalAny(data)
-			if err != nil {
-				return nil, err
-			}
-			data = data[size:]
-		}
-		return result, nil
-	case typeRawArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		return data[4 : 4+uintptr(length)], nil
-	case typeInt32Array:
-		return decodePacked[int32](data)
-	case typeInt64Array:
-		return decodePacked[int64](data)
-	case typeFloat32Array:
-		return decodePacked[float32](data)
-	case typeFloat64Array:
-		return decodePacked[float64](data)
-	case typeStringArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return nil, err
-		}
-		result := make([]string, length)
-		for i := range length {
-			result[i], err = decodeString(data)
-			if err != nil {
-				return nil, err
-			}
-			data = data[(len(result[i])+3)&^3:] // must be multiple of 4 bytes
-		}
-		return result, nil
-	case typeVector2Array:
-		return decodePacked[Vector2.XY](data)
-	case typeVector3Array:
-		return decodePacked[Vector3.XYZ](data)
-	case typeColorArray:
-		return decodePacked[Color.RGBA](data)
-	}
-	return nil, fmt.Errorf("unsupported variant type %d", vtype)
+	return value, nil
 }
 
-// Decodes a size of a Variant from the bytes starting at offset. Requires at least 4 bytes of data
-// starting at the offset, otherwise fails.
+// UnmarshalSize returns the number of bytes that the value encoded at the
+// start of data takes.
 func UnmarshalSize(data []byte) (uintptr, error) {
-	header, err := decode[uint32](data)
-	if err != nil {
-		return 0, err
+	d := decoder{data: data}
+	d.value()
+	if d.err != nil {
+		return 0, d.err
 	}
-	vtype := header & 0xFF
-	flags := header >> 16
-	data = data[4:]
-	switch vtype {
-	case typeNull:
-		return 4, nil
-	case typeBool:
-		return 4 + 4, nil
-	case typeInteger, typeFloat:
-		if flags&encodeFlag64 != 0 {
-			return 4 + 8, nil
-		}
-		return 4 + 4, nil
-	case typeString:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + uintptr(length), nil
-	case typeVector2:
-		return 4 + sizeReals[Vector2.XY](flags), nil
-	case typeRect2:
-		return 4 + sizeReals[Rect2.PositionSize](flags), nil
-	case typeVector3:
-		return 4 + sizeReals[Vector3.XYZ](flags), nil
-	case typeTransform2D:
-		return 4 + sizeReals[Transform2D.OriginXY](flags), nil
-	case typePlane:
-		return 4 + sizeReals[Plane.NormalD](flags), nil
-	case typeQuaternion:
-		return 4 + sizeReals[Quaternion.IJKX](flags), nil
-	case typeAABB:
-		return 4 + sizeReals[AABB.PositionSize](flags), nil
-	case typeBasis:
-		return 4 + sizeReals[Basis.XYZ](flags), nil
-	case typeTransform3D:
-		return 4 + sizeReals[Transform3D.BasisOrigin](flags), nil
-	case typeColor:
-		return 4 + unsafe.Sizeof(Color.RGBA{}), nil
-	case typeNodePath:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		if length&0x80000000 != 0 {
-			count := length & 0x7FFFFFFF
-			var size uintptr = 4
-			for i := uintptr(0); i < uintptr(count); i++ {
-				length, err := decode[uint32](data[size:])
-				if err != nil {
-					return 0, err
-				}
-				size += 4 + uintptr(length)
-				data = data[size:]
-			}
-			return size, nil
-		}
-		return 4 + uintptr(length), nil
-	case typeRID:
-		return 4 + 8, nil
-	case typeObject:
-		return 4, nil
-	case typeDictionary:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		size := uintptr(4)
-		for range length {
-			s, err := UnmarshalSize(data[size:])
-			if err != nil {
-				return 0, err
-			}
-			size += s
-			data = data[size:]
-		}
-		return size, nil
-	case typeArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		size := uintptr(4)
-		for range length {
-			s, err := UnmarshalSize(data[size:])
-			if err != nil {
-				return 0, err
-			}
-			size += s
-			data = data[size:]
-		}
-		return size, nil
-	case typeInt32Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(int32(0)), nil
-	case typeInt64Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(int64(0)), nil
-	case typeFloat32Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(float32(0)), nil
-	case typeFloat64Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(float64(0)), nil
-	case typeStringArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		size := uintptr(4)
-		for range length {
-			length, err := decode[uint32](data[size:])
-			if err != nil {
-				return 0, err
-			}
-			size += 4 + uintptr(length)
-			data = data[size:]
-		}
-		return size, nil
-	case typeVector2Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(Vector2.XY{}), nil
-	case typeVector3Array:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(Vector3.XYZ{}), nil
-	case typeColorArray:
-		length, err := decode[uint32](data)
-		if err != nil {
-			return 0, err
-		}
-		return 4 + 4 + uintptr(length)*unsafe.Sizeof(Color.RGBA{}), nil
-	}
-	return 0, fmt.Errorf("unknown type %d", vtype)
+	return uintptr(d.read), nil
 }
